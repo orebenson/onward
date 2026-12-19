@@ -381,6 +381,9 @@ function addAffixes(e){
   if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
 }
 function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);foe.size*=.85}
+const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_BOSS_CAP=3,ADAPT_ELITE_CAP=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
+// Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
+const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
@@ -399,6 +402,14 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   e.arch=ARCH[rig];
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
+  // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop
+  // faster than the target gets more HP (and a little more damage), capped, so stacking still shows but never trivialises
+  // it. Driven by real damage dealt, because tap rate, not stats, made 6 km bosses fall in 2 s in bot runs. Trash never scales.
+  const dps=heroDps();
+  if((boss||el)&&!practice&&G.dist>=ADAPT_FROM&&dps>0){
+    const target=boss?ADAPT_BOSS_TTK:ADAPT_ELITE_TTK,fast=e.maxHp/dps;
+    if(fast<target){const m=Math.min(boss?ADAPT_BOSS_CAP:ADAPT_ELITE_CAP,Math.pow(target/fast,.7));e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
+  }
   if(el&&!practice)addAffixes(e);
   e.hp=e.maxHp;return e;
 }
@@ -1006,6 +1017,7 @@ function update(dt){
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
+  {const f=Math.pow(.985,dt),busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter"));G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f} // fighting time includes out-of-reach dashes
   G.walk=!inRange&&(G.hs==="home"||G.hs==="enter");
   const altitude=RIG.chars[S.look.armour]?.flight?1:0;
   G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
@@ -1120,6 +1132,7 @@ function dodgeTap(){
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
 function attackTap(){
+  if(G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
   const tgt=heroTarget();
   const w=S.look.weapon;
@@ -1154,7 +1167,7 @@ function heroHit(tgt,i){
   let armoured=false;
   if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
-  tgt.hp-=dmg;
+  tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
   if(tgt.guarding){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
     tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
