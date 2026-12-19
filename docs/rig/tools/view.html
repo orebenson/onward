@@ -114,10 +114,10 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <script src="../weapon-moves.js"></script>
 <script>/*WEAPON_FALLBACK*/</script>
 <script>/*WORLD*/</script>
-<script>
+<script type=text/plain id=studio-src>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
 if(document.fonts)document.fonts.load('12px "Russo One"') // canvas text only uses the font once it is loaded
-// Player stats: STATS table and calc() are copied from the game by tools/assemble.py, so both pages share one source.
+// Player stats and the move/attack code are spliced in at load from the live game page (see the loader at the end), so both pages share one source.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),S={lvl:15,stats:{}}
 /*STATS*/
 // Scenery is the page background of the canvas so exports stay transparent.
@@ -242,7 +242,7 @@ function showcase(weaponCombo){
  const S={look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
- const G={enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
+ const G={t:0,lastTap:-9,chainT:0,taps:0,enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
  const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
  const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
  // No campaign rewards, toasts or audio in the offline player.
@@ -260,7 +260,7 @@ function showcase(weaponCombo){
  stats.moves=MOVES
  return {
   time:0,amp:0,swing:0,loaded:false,jump:0,
-  complete(){return !weaponCombo||G.combo===3},
+  complete(){return !weaponCombo||G.taps===3&&G.hs==='home'},
   sceneSilhouette,
   accent(){
    const frame=G.impactFrame
@@ -290,7 +290,10 @@ function showcase(weaponCombo){
     G.hx??=HX
     G.lastBladeExchange??=lastPreviewBlade
     G.exchangeVariant??=lastPreviewVariant
-    if(G.combo!==3){
+    if(!(G.taps===3&&G.hs==='home')){
+     G.t+=dt
+     // the game is tap-driven now: three taps a beat apart play the full string, finisher last
+     if(G.taps<3&&(G.hs!=='combo'||G.hitDone)&&G.t-G.lastTap>=.3){attackTap();G.taps++}
      heroCombat(enemy,dt)
      lastPreviewBlade=G.lastBladeExchange??lastPreviewBlade
      lastPreviewVariant=G.exchangeVariant
@@ -516,7 +519,7 @@ for(const st of STATS){
  row.innerHTML=`<div class=ic>${st.ic}</div><div class=nm>${st.name}<small>${st.d||''}</small></div><div class=v><input type=number min=0 max=${st.cap} value=0><i>/${st.cap}</i></div>`
  num[st.id]=row.querySelector('input');rows[st.id]=row;get('stats').append(row)
 }
-for(const [k,v] of [['str',5],['vit',9],['agi',3]])num[k].value=v // the game's old practice build
+for(const [k,v] of [['str',5],['vit',9],['luck',3]])if(num[k])num[k].value=v // the game's practice build; skips any stat the live game no longer has
 const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
 function applyStats(){
  S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
@@ -558,8 +561,31 @@ get('rand').onclick=()=>{
  for(const [k] of ROWS){if(k==='body'||k==='foe')continue;const o=[...(OPTIONAL.includes(k)?['none']:[]),...pickList(k)];choice[k]=o[Math.floor(Math.random()*o.length)]}
  renderGear();syncControls();if(get('moves').classList.contains('on'))playMove()
 }
-// Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
-get('refresh').onclick=()=>{const q=new URLSearchParams(location.search);q.set('r',Date.now());location.href=location.pathname+'?'+q}
+// Home-screen (standalone Safari) apps keep serving cached copies, so first force-refetch this page under every URL a
+// bookmark may use, plus the game page and its scripts, then open with a fresh ?r= (keeps the chosen ?enemy).
+async function getLatest(){
+ const btn=get('refresh');btn.disabled=true;btn.textContent='Updating…'
+ const root=location.pathname.replace(/rig\/(index\.html)?$/,'').replace(/[^/]*$/,'')
+ const urls=new Set([location.pathname,root,root+'index.html',root+'rig/',root+'rig/index.html',root+'weapon-moves.js',...[...document.scripts].map(x=>x.src).filter(Boolean)])
+ await Promise.allSettled([...urls].map(u=>fetch(u,{cache:'reload'})))
+ try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+ const q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q)
+}
+get('refresh').onclick=getLatest
+// Like the game: on opening, or coming back, update by itself when GitHub Pages has a newer deploy (Last-Modified).
+let updateChecked=0
+async function checkForUpdate(){
+ if(Date.now()-updateChecked<60000)return;updateChecked=Date.now()
+ try{if(Date.now()-(+sessionStorage.getItem('studio_autoupdate')||0)<120000)return}catch(e){}
+ try{
+  const r=await fetch(location.pathname,{cache:'no-cache'});if(!r.ok)return
+  if(!(Date.parse(r.headers.get('last-modified'))>Date.parse(document.lastModified)+2000))return
+  try{sessionStorage.setItem('studio_autoupdate',Date.now())}catch(e){}
+  getLatest()
+ }catch(e){}
+}
+checkForUpdate()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdate()})
 // Download, or open the share sheet where the browser supports sharing files. Exports the hero alone on a transparent background.
 get('save').onclick=()=>{
  const t=performance.now(),r=collect(hero.value,uiSel(),clip.value,sine(t,m.clips[clip.value]),t)
@@ -580,4 +606,28 @@ foe.value=foeIds.includes(requested)?requested:foeIds.find(k=>chars[k].enemy==='
 renderGear();resize();syncControls()
 if(location.hash==="#moves")document.querySelector("[data-p=moves]").click()
 requestAnimationFrame(draw)
+</script>
+<!--STUDIO_FALLBACK-->
+<script>
+// One source with the game: the studio code above is inert text. Here it fetches the game page itself (revalidated, so
+// never stale), cuts out the same spans tools/assemble.py lists (stats table, calc(), attack, moves and effects), splices
+// them in and runs the result. Offline, or if the game page has changed shape, the copy embedded at build time is used.
+;(async()=>{
+ const src=document.getElementById('studio-src').textContent,fallback=JSON.parse(document.getElementById('studio-fallback').textContent)
+ let code=fallback
+ try{
+  const r=await fetch('../index.html',{cache:'no-cache'});if(!r.ok)throw new Error(r.status)
+  const game=(await r.text()).split('\n')
+  const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
+   const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
+  code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
+   moves:[span('const heroReach=',l=>l.startsWith('const meleeRange=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
+    span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
+    span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
+    span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}
+ }catch(e){console.warn('Character Preview: using the game code embedded at build time',e)}
+ const run=document.createElement('script')
+ run.text=src.replace('/*STATS*/',()=>code.stats).replace('/*MOVES*/',()=>code.moves)
+ document.body.appendChild(run)
+})()
 </script>
