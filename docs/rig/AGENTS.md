@@ -14,7 +14,7 @@ Keep the approved wrist, hand mask and 94% display scale. Use master.shoulders, 
 
 Read OUTLINE.md before authoring or accepting new art. It defines the mandatory outer stroke, material shading and four-way comparison. Its visual checks supplement the current geometry validator. Preserve the original 18 native assets and the current calibrated eyes. Use the donor sheet, assembled view and matching references together.
 
-Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. Do not redraw existing assets for assembly.
+Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. The game uses the weapon's farthest opaque pixel from the grip as its contact point: `tools/assemble.py` publishes it as `manifest.tips`, and it sets reach and the moment a hit lands. Keep nothing opaque beyond the real tip. Do not redraw existing assets for assembly.
 
 ## Ears
 

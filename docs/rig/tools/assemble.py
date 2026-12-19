@@ -70,13 +70,22 @@ def row(frames):
  out=Image.new('RGB',(len(frames)*w,h),'#77a3a1')
  for i,p in enumerate(frames):out.paste(p,(i*w,0),p)
  return out
+def weapon_tip(id):
+ # Contact point for collisions: the opaque pixel farthest from the grip along the blade (weapons are drawn grip left,
+ # tip right), in part-local logical units. The game lands a hit when this point reaches the target's body.
+ v=sources[id]['parts']['weapon'];im=Image.open(parts_dir(id)/'weapon.png').convert('RGBA').resize((v['size'][0]*S,v['size'][1]*S))
+ a=im.getchannel('A').point(lambda n:255 if n>=128 else 0);box=a.getbbox()
+ if not box:return None
+ right=v['anchor'][0]<=v['size'][0]/2;x=box[2]-1 if right else box[0]
+ col=[y for y in range(im.height) if a.getpixel((x,y))]
+ return [round(x/S,1),round(sum(col)/len(col)/S,1)]
 def manifest():
  # Characters with "enemy": "small"|"big" in rig.json are enemy art for the game: listed under enemies, kept out of the GEAR pickers.
  hero={i:c for i,c in chars.items() if not c.get('enemy')}
  slots={'body':sorted(hero)}
  for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in {**hero,**gear}.items() if slot in c['parts'])
  enemies={k:sorted(i for i,c in chars.items() if c.get('enemy')==k) for k in ('small','big')}
- return {'flight':sorted(i for i,g in gear.items() if g.get('flight')),'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
+ return {'flight':sorted(i for i,g in gear.items() if g.get('flight')),'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'tips':{i:weapon_tip(i) for i,c in sources.items() if 'weapon' in c['parts']},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
 def build():
  (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}

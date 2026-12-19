@@ -317,8 +317,40 @@ function enemyLoadout(e){
   const id=e.rig,p=RIG.chars[id].parts;
   return {body:id,head:id,weapon:p.weapon?id:null,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null};
 }
-const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
-const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
+// Reach comes from the rig art (owner, 2026-12-19: hits land on visual contact, so bigger weapons reach further).
+// A fighter's strike reach is the farthest its weapon tip (manifest.tips, measured by assemble.py) gets over the strike
+// clip, or for an unarmed creature the farthest any part gets; the target's hurtbox front is its body's leading edge.
+// Distances are game px from the fighter's ground point; CONTACT lets the tip sink in a little so swings connect.
+const GEO={},CONTACT=6;
+function tipLocal(L,v){const t=RIG.manifest?.tips?.[L.weapon];return t?[t[0]-v.anchor[0],t[1]-v.anchor[1]]:[v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0],0]}
+function strikeFront(L,style){
+  const key="s"+style+JSON.stringify(L);if(key in GEO)return GEO[key];
+  if(!RIG.master)return null;
+  const wim=L.weapon&&RIG.imgs[L.weapon+"/weapon"];let r=-1e9;
+  for(let a=-1;a<=1.001;a+=.125){
+    const ly=rigLayers(L,{clip:"strike",pose:a,style});if(!ly)return null;
+    for(const[im,v,M]of ly){
+      if(wim){if(im!==wim)continue;const[tx,ty]=tipLocal(L,v);r=Math.max(r,M.transformPoint(new DOMPoint(tx,ty)).x)}
+      else for(const i of[0,v.size[0]])for(const j of[0,v.size[1]])r=Math.max(r,M.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1])).x);
+    }
+  }
+  return GEO[key]=r>-1e9?r-RIG.master.ground[0]:null;
+}
+function bodyFront(L){
+  const key="b"+JSON.stringify(L);if(key in GEO)return GEO[key];
+  const x=RIG.master&&rigExtent(L,{only:["body","head","armour","helmet"]});if(!x)return null;
+  return GEO[key]=x[2]-RIG.master.ground[0];
+}
+const foeScale=e=>RIG_K*Math.min(e.size,1.6); // drawEnemy caps the art at 1.6x
+const foeFront=e=>{const b=bodyFront(enemyLoadout(e));return b==null?30*e.size:b*foeScale(e)}; // hurtbox: px ahead of e.x toward the hero
+function heroReach(e,weapon=S.look.weapon){
+  const tip=strikeFront({...S.look,weapon},WEAPON_COMBAT[weapon]?.style);
+  return tip==null?96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0):tip*RIG_K+foeFront(e)+(e.p.frontExtent||0)-CONTACT;
+}
+function meleeRange(e){
+  const tip=strikeFront(enemyLoadout(e),e.style),hb=bodyFront(S.look);
+  return tip==null||hb==null?84+e.size*14+(e.p.frontExtent||0):tip*foeScale(e)+hb*RIG_K+(e.p.frontExtent||0)-CONTACT;
+}
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
 const PILE_WAIT=35; // melee foes wait this far behind their spot and step in to swing
 const HOP_T=.4,HOP_V=300,HOP_REST=2.6; // shooter retreat hop: duration, speed, rest
@@ -399,7 +431,8 @@ function updateEnemy(e,dt,scroll,front){
   e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
-  const stop=ranged(e)&&!changing?(e.style==="spell"?215:235):meleeRange(e);
+  const close=Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
+  const stop=ranged(e)&&!changing?(e.style==="spell"?215:235):close;
   // Hold the file on the hero's right even when a faster follower reaches the front.
   // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
   // px apart only so they don't read as one sprite. Seeing every body does not matter; drawEnemy steps the attacker in.
@@ -407,7 +440,7 @@ function updateEnemy(e,dt,scroll,front){
   e.rank=pack?Math.min(3,(front.rank||0)+1):0;
   const gap=pack?2+e.seed%5:28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
   const lane=front?front.x+gap:-Infinity;
-  const floor=pack?Math.max(G.hx+20,lane):Math.max(HX+meleeRange(e),G.hx+20,lane); // a piled foe takes the front foe's spot, whatever its own reach
+  const floor=pack?Math.max(G.hx+20,lane):Math.max(HX+close,G.hx+20,lane); // a piled foe takes the front foe's spot, whatever its own reach
   e.x=Math.max(floor,e.x-scroll*dt);
   // Shooters keep their distance (owner, 2026-12-19): when the hero closes in they hop back, then need a rest before
   // the next hop, so walking at them still catches them and the hero can always hit back.
@@ -990,7 +1023,13 @@ function heroCombat(tgt,dt){
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?12:6)*Math.sin(Math.PI*G.atkAnim))-G.hx)*Math.min(1,dt*18); // every swing steps into the target, the finisher further
     // the swing lands about a third in, so a tap is felt at once; with nothing in reach it simply whiffs
-    if(!G.hitDone&&G.swT>=d*.36){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
+    // Damage lands when the drawn weapon tip touches the target's body; a swing that passes without touching whiffs.
+    // Headless (no frame drawn, so no fresh tip) falls back to the reach check a third of the way in.
+    if(!G.hitDone&&G.swT>=d*.15){
+      const fresh=G.tip&&G.t-G.tip.t<.07,front=live?tgt.x+tgt.ko+(tgt.step||0)-foeFront(tgt):Infinity;
+      if(fresh?G.tip.x>=front:G.swT>=d*.36){G.hitDone=true;if(live&&(fresh||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
+      else if(fresh&&G.swT>=d*.75)G.hitDone=true;
+    }
     if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
   }
 }
@@ -1287,7 +1326,7 @@ function render(){
   for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
-  const toWorld=swingTrail?c.getTransform().inverse():null;
+  const toWorld=ink?null:c.getTransform().inverse(); // also records the weapon tip each frame for contact hits
   c.save();
   const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
   const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
@@ -1321,6 +1360,7 @@ function render(){
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
   if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:weaponStrokePose(stroke,G.atkAnim),
     weaponTip:toWorld?tip=>{
+      const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
       const beat=G.t-G.swT;
       if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}
       const p=toWorld.transformPoint(tip),last=weaponTrail.at(-1);

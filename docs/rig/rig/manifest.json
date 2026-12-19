@@ -390,6 +390,204 @@
    "power": 1.14
   }
  },
+ "tips": {
+  "samurai": [
+   136.5,
+   7.9
+  ],
+  "ash_reaver": [
+   124.5,
+   18.9
+  ],
+  "bandit_assassin": [
+   94.5,
+   2.9
+  ],
+  "bandit_raider": [
+   87.8,
+   16.0
+  ],
+  "crescent_samurai": [
+   136.5,
+   7.9
+  ],
+  "frost_seer": [
+   124.5,
+   32.9
+  ],
+  "ghoul": [
+   90.2,
+   16.8
+  ],
+  "goblin_archer": [
+   89.8,
+   31.9
+  ],
+  "goblin_scout": [
+   94.5,
+   2.9
+  ],
+  "goblin_shaman": [
+   120.8,
+   25.9
+  ],
+  "moon_duelist": [
+   137.5,
+   1.9
+  ],
+  "neris": [
+   154.5,
+   30.9
+  ],
+  "orc_warrior": [
+   121.2,
+   15.0
+  ],
+  "roman_legionnaire": [
+   119.8,
+   16.0
+  ],
+  "salt_imp": [
+   83.8,
+   24.9
+  ],
+  "skeleton_guard": [
+   119.8,
+   16.0
+  ],
+  "solara": [
+   132.5,
+   20.9
+  ],
+  "sun_knight": [
+   135.5,
+   23.9
+  ],
+  "thorn_sentinel": [
+   148.5,
+   15.9
+  ],
+  "vesper_cartographer": [
+   129.8,
+   2.2
+  ],
+  "abyss_harpoon": [
+   156.5,
+   25.9
+  ],
+  "bolt_cleaver": [
+   146.5,
+   8.9
+  ],
+  "branch_fork": [
+   152.5,
+   28.9
+  ],
+  "crow_pick": [
+   135.5,
+   1.9
+  ],
+  "dawn_chakram": [
+   148.5,
+   33.9
+  ],
+  "dune_khopesh": [
+   139.5,
+   18.9
+  ],
+  "fin_falchion": [
+   136.5,
+   1.9
+  ],
+  "foxfire_blade": [
+   144.5,
+   1.9
+  ],
+  "frost_splitter": [
+   142.5,
+   20.9
+  ],
+  "hive_pike": [
+   155.5,
+   19.9
+  ],
+  "jade_sabre": [
+   137.5,
+   1.9
+  ],
+  "lunar_sickle": [
+   150.5,
+   33.9
+  ],
+  "magma_fist": [
+   125.5,
+   27.9
+  ],
+  "oni_club": [
+   124.5,
+   18.9
+  ],
+  "ratchet_axe": [
+   140.5,
+   34.9
+  ],
+  "rift_splitter": [
+   202.8,
+   18.0
+  ],
+  "riptide_trident": [
+   158.5,
+   31.9
+  ],
+  "rose_rapier": [
+   145.5,
+   15.9
+  ],
+  "seam_ripper": [
+   154.8,
+   15.0
+  ],
+  "soul_beacon": [
+   151.5,
+   24.9
+  ],
+  "spore_mallet": [
+   140.8,
+   36.0
+  ],
+  "starfall_glaive": [
+   202.5,
+   41.0
+  ],
+  "storm_maul": [
+   124.5,
+   32.9
+  ],
+  "sun_sceptre": [
+   150.5,
+   23.9
+  ],
+  "sunblade": [
+   135.5,
+   23.9
+  ],
+  "talon_hook": [
+   131.5,
+   40.0
+  ],
+  "thorn_lance": [
+   148.5,
+   15.9
+  ],
+  "tide_axe": [
+   130.5,
+   59.9
+  ],
+  "wind_shear": [
+   150.5,
+   15.9
+  ]
+ },
  "version": 3,
  "equipment": [
   "abyss_harpoon",
