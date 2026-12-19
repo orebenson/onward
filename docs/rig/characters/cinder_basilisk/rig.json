@@ -1,0 +1,168 @@
+{
+  "id": "cinder_basilisk",
+  "enemy": "big",
+  "bones": {
+    "stride": [
+      51,
+      146
+    ],
+    "brace": [
+      133,
+      146
+    ],
+    "hood": [
+      119,
+      135
+    ],
+    "shell": [
+      82,
+      107
+    ],
+    "jaw": [
+      143,
+      79
+    ],
+    "fangs": [
+      132,
+      73
+    ]
+  },
+  "parts": {
+    "stride": {
+      "bone": "stride",
+      "size": [
+        53,
+        59
+      ],
+      "anchor": [
+        25,
+        16
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        53,
+        59
+      ],
+      "anchor": [
+        25,
+        16
+      ],
+      "rotation": 0
+    },
+    "hood": {
+      "bone": "hood",
+      "size": [
+        108,
+        136
+      ],
+      "anchor": [
+        47,
+        116
+      ],
+      "rotation": 0
+    },
+    "shell": {
+      "bone": "shell",
+      "size": [
+        156,
+        135
+      ],
+      "anchor": [
+        81,
+        75
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        71,
+        33
+      ],
+      "anchor": [
+        9,
+        5
+      ],
+      "rotation": 0
+    },
+    "fangs": {
+      "bone": "fangs",
+      "size": [
+        96,
+        72
+      ],
+      "anchor": [
+        18,
+        38
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "stride": [
+      0,
+      14,
+      5
+    ],
+    "brace": [
+      0,
+      -14,
+      -5
+    ],
+    "hood": [
+      3,
+      7,
+      13
+    ],
+    "shell": [
+      1,
+      4,
+      360
+    ],
+    "jaw": [
+      1,
+      3,
+      9
+    ],
+    "fangs": [
+      3,
+      6,
+      9
+    ]
+  },
+  "prepare": {
+    "stride": -9,
+    "brace": 9,
+    "hood": -9,
+    "shell": -12,
+    "jaw": 15,
+    "fangs": -8
+  },
+  "draw_order": [
+    "stride",
+    "brace",
+    "hood",
+    "shell",
+    "jaw",
+    "fangs"
+  ],
+  "combat": {
+    "family": "cinder_basilisk",
+    "unlock": 7500,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 97,
+    "style": "slam",
+    "secondMove": "pounce",
+    "signature": "meteor",
+    "airborne": false
+  }
+}

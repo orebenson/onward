@@ -1,0 +1,191 @@
+{
+  "id": "sunbreaker",
+  "enemy": "big",
+  "bones": {
+    "standard": [
+      72,
+      132
+    ],
+    "foot_far": [
+      128,
+      154
+    ],
+    "foot_near": [
+      79,
+      154
+    ],
+    "axe_arm": [
+      141,
+      122
+    ],
+    "cuirass": [
+      105,
+      137
+    ],
+    "cyclops": [
+      109,
+      102
+    ],
+    "spiked_guard": [
+      77,
+      119
+    ]
+  },
+  "parts": {
+    "standard": {
+      "bone": "standard",
+      "size": [
+        75,
+        139
+      ],
+      "anchor": [
+        43,
+        127
+      ],
+      "rotation": 0
+    },
+    "foot_far": {
+      "bone": "foot_far",
+      "size": [
+        51,
+        47
+      ],
+      "anchor": [
+        24,
+        11
+      ],
+      "rotation": 0
+    },
+    "foot_near": {
+      "bone": "foot_near",
+      "size": [
+        51,
+        47
+      ],
+      "anchor": [
+        24,
+        11
+      ],
+      "rotation": 0
+    },
+    "axe_arm": {
+      "bone": "axe_arm",
+      "size": [
+        89,
+        117
+      ],
+      "anchor": [
+        14,
+        79
+      ],
+      "rotation": 0
+    },
+    "cuirass": {
+      "bone": "cuirass",
+      "size": [
+        103,
+        75
+      ],
+      "anchor": [
+        49,
+        39
+      ],
+      "rotation": 0
+    },
+    "cyclops": {
+      "bone": "cyclops",
+      "size": [
+        126,
+        121
+      ],
+      "anchor": [
+        63,
+        83
+      ],
+      "rotation": 0
+    },
+    "spiked_guard": {
+      "bone": "spiked_guard",
+      "size": [
+        65,
+        107
+      ],
+      "anchor": [
+        50,
+        43
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "standard": [
+      2,
+      6,
+      -9
+    ],
+    "foot_far": [
+      0,
+      13,
+      0
+    ],
+    "foot_near": [
+      0,
+      -13,
+      0
+    ],
+    "axe_arm": [
+      2,
+      8,
+      77
+    ],
+    "cuirass": [
+      1,
+      4,
+      6
+    ],
+    "cyclops": [
+      3,
+      -5,
+      10
+    ],
+    "spiked_guard": [
+      -2,
+      -12,
+      -14
+    ]
+  },
+  "prepare": {
+    "standard": 10,
+    "foot_far": 0,
+    "foot_near": 0,
+    "axe_arm": -13,
+    "cuirass": 0,
+    "cyclops": -12,
+    "spiked_guard": 13
+  },
+  "draw_order": [
+    "standard",
+    "foot_far",
+    "foot_near",
+    "axe_arm",
+    "cuirass",
+    "cyclops",
+    "spiked_guard"
+  ],
+  "combat": {
+    "family": "sunbreaker",
+    "unlock": 9000,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 122,
+    "style": "block",
+    "secondMove": "chop",
+    "signature": "laststand",
+    "airborne": false
+  }
+}

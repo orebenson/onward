@@ -255,6 +255,8 @@ function showcase(weaponCombo){
   B.text.length=0
   float(x/K,Math.max(168,GY/K-155*B.sc),hits===1?txt:total+' · '+hits+' hits',col)
  }
+ // Studio poses use the shared reach fallback without a campaign texture cache.
+ const strikeFront=()=>null,bodyFront=()=>null,rigPt=()=>null,foeScale=e=>K*e.size,foeFront=e=>30*e.size,enemyLoadout=()=>({})
  /*MOVES*/
  // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
  stats.moves=MOVES
@@ -621,7 +623,7 @@ requestAnimationFrame(draw)
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
-   moves:[span('const heroReach=',l=>l.startsWith('const meleeRange=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
+   moves:[span('const extraReach=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
     span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}

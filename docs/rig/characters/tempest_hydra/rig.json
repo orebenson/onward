@@ -1,0 +1,214 @@
+{
+  "id": "tempest_hydra",
+  "enemy": "big",
+  "bones": {
+    "stride": [
+      72,
+      149
+    ],
+    "brace": [
+      133,
+      149
+    ],
+    "breast": [
+      110,
+      135
+    ],
+    "hood": [
+      54,
+      126
+    ],
+    "jaw": [
+      135,
+      134
+    ],
+    "fangs": [
+      67,
+      64
+    ],
+    "snout": [
+      125,
+      132
+    ],
+    "upper_jaw": [
+      78,
+      70
+    ]
+  },
+  "parts": {
+    "stride": {
+      "bone": "stride",
+      "size": [
+        57,
+        61
+      ],
+      "anchor": [
+        22,
+        21
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        57,
+        61
+      ],
+      "anchor": [
+        22,
+        21
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        111,
+        98
+      ],
+      "anchor": [
+        59,
+        64
+      ],
+      "rotation": 0
+    },
+    "hood": {
+      "bone": "hood",
+      "size": [
+        108,
+        136
+      ],
+      "anchor": [
+        47,
+        116
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        90,
+        44
+      ],
+      "anchor": [
+        20,
+        4
+      ],
+      "rotation": 0
+    },
+    "fangs": {
+      "bone": "fangs",
+      "size": [
+        96,
+        72
+      ],
+      "anchor": [
+        18,
+        38
+      ],
+      "rotation": 0
+    },
+    "snout": {
+      "bone": "snout",
+      "size": [
+        157,
+        121
+      ],
+      "anchor": [
+        72,
+        84
+      ],
+      "rotation": 0
+    },
+    "upper_jaw": {
+      "bone": "upper_jaw",
+      "size": [
+        71,
+        33
+      ],
+      "anchor": [
+        9,
+        5
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "stride": [
+      0,
+      12,
+      4
+    ],
+    "brace": [
+      0,
+      -12,
+      -4
+    ],
+    "breast": [
+      2,
+      4,
+      5
+    ],
+    "hood": [
+      3,
+      7,
+      13
+    ],
+    "jaw": [
+      2,
+      5,
+      8
+    ],
+    "fangs": [
+      3,
+      6,
+      9
+    ],
+    "snout": [
+      2,
+      5,
+      10
+    ],
+    "upper_jaw": [
+      1,
+      3,
+      9
+    ]
+  },
+  "prepare": {
+    "stride": -8,
+    "brace": 8,
+    "breast": -6,
+    "hood": -9,
+    "jaw": 16,
+    "fangs": -8,
+    "snout": -10,
+    "upper_jaw": 15
+  },
+  "draw_order": [
+    "stride",
+    "brace",
+    "breast",
+    "hood",
+    "upper_jaw",
+    "fangs",
+    "jaw",
+    "snout"
+  ],
+  "combat": {
+    "family": "tempest_hydra",
+    "unlock": 11000,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 100,
+    "style": "flurry",
+    "secondMove": "slam",
+    "signature": "tempest",
+    "airborne": false
+  }
+}

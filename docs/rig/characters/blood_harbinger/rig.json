@@ -1,0 +1,168 @@
+{
+  "id": "blood_harbinger",
+  "enemy": "big",
+  "bones": {
+    "talons": [
+      108,
+      121
+    ],
+    "plumes": [
+      101,
+      121
+    ],
+    "chest": [
+      109,
+      104
+    ],
+    "mandible": [
+      139,
+      85
+    ],
+    "skull": [
+      121,
+      81
+    ],
+    "pinion": [
+      88,
+      110
+    ]
+  },
+  "parts": {
+    "talons": {
+      "bone": "talons",
+      "size": [
+        82,
+        67
+      ],
+      "anchor": [
+        29,
+        7
+      ],
+      "rotation": 0
+    },
+    "plumes": {
+      "bone": "plumes",
+      "size": [
+        111,
+        78
+      ],
+      "anchor": [
+        89,
+        28
+      ],
+      "rotation": 0
+    },
+    "chest": {
+      "bone": "chest",
+      "size": [
+        94,
+        98
+      ],
+      "anchor": [
+        46,
+        50
+      ],
+      "rotation": 0
+    },
+    "mandible": {
+      "bone": "mandible",
+      "size": [
+        66,
+        38
+      ],
+      "anchor": [
+        24,
+        10
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        107,
+        78
+      ],
+      "anchor": [
+        37,
+        63
+      ],
+      "rotation": 0
+    },
+    "pinion": {
+      "bone": "pinion",
+      "size": [
+        98,
+        111
+      ],
+      "anchor": [
+        76,
+        87
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "talons": [
+      4,
+      9,
+      -29
+    ],
+    "plumes": [
+      5,
+      10,
+      -15
+    ],
+    "chest": [
+      3,
+      6,
+      12
+    ],
+    "mandible": [
+      2,
+      5,
+      4
+    ],
+    "skull": [
+      2,
+      5,
+      11
+    ],
+    "pinion": [
+      9,
+      16,
+      -35
+    ]
+  },
+  "prepare": {
+    "talons": 21,
+    "plumes": 20,
+    "chest": -9,
+    "mandible": 11,
+    "skull": -12,
+    "pinion": 26
+  },
+  "draw_order": [
+    "talons",
+    "plumes",
+    "chest",
+    "mandible",
+    "skull",
+    "pinion"
+  ],
+  "combat": {
+    "family": "blood_harbinger",
+    "unlock": 10500,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 121,
+    "style": "frenzy",
+    "secondMove": "pounce",
+    "signature": "bloodrite",
+    "airborne": true
+  }
+}

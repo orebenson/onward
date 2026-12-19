@@ -1,0 +1,168 @@
+{
+  "id": "abyss_leviathan",
+  "enemy": "big",
+  "bones": {
+    "coil": [
+      98,
+      163
+    ],
+    "hood": [
+      98,
+      147
+    ],
+    "jaw": [
+      122,
+      91
+    ],
+    "fangs": [
+      111,
+      85
+    ],
+    "sail": [
+      93,
+      126
+    ],
+    "claw": [
+      80,
+      152
+    ]
+  },
+  "parts": {
+    "coil": {
+      "bone": "coil",
+      "size": [
+        152,
+        79
+      ],
+      "anchor": [
+        80,
+        52
+      ],
+      "rotation": 0
+    },
+    "hood": {
+      "bone": "hood",
+      "size": [
+        108,
+        136
+      ],
+      "anchor": [
+        47,
+        116
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        71,
+        33
+      ],
+      "anchor": [
+        9,
+        5
+      ],
+      "rotation": 0
+    },
+    "fangs": {
+      "bone": "fangs",
+      "size": [
+        96,
+        72
+      ],
+      "anchor": [
+        18,
+        38
+      ],
+      "rotation": 0
+    },
+    "sail": {
+      "bone": "sail",
+      "size": [
+        101,
+        125
+      ],
+      "anchor": [
+        86,
+        111
+      ],
+      "rotation": 0
+    },
+    "claw": {
+      "bone": "claw",
+      "size": [
+        75,
+        79
+      ],
+      "anchor": [
+        64,
+        59
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "coil": [
+      0,
+      0,
+      0
+    ],
+    "hood": [
+      3,
+      7,
+      13
+    ],
+    "jaw": [
+      1,
+      3,
+      9
+    ],
+    "fangs": [
+      3,
+      6,
+      9
+    ],
+    "sail": [
+      4,
+      8,
+      -15
+    ],
+    "claw": [
+      -4,
+      -9,
+      49
+    ]
+  },
+  "prepare": {
+    "coil": 0,
+    "hood": -9,
+    "jaw": 15,
+    "fangs": -8,
+    "sail": 12,
+    "claw": -22
+  },
+  "draw_order": [
+    "coil",
+    "hood",
+    "jaw",
+    "fangs",
+    "sail",
+    "claw"
+  ],
+  "combat": {
+    "family": "abyss_leviathan",
+    "unlock": 9500,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 87,
+    "style": "pounce",
+    "secondMove": "slam",
+    "signature": "blackhole",
+    "airborne": false
+  }
+}

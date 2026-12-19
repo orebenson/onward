@@ -392,7 +392,7 @@ const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 const BIOME_MOD_FROM=1440;
-// Route tiers (difficulty plan step 8): bosses restart their rotation at 7,000 m; each full rotation is a tier that makes
+// Route tiers (difficulty plan step 8): difficulty still steps up at 7,000 m and every 6,500 m thereafter. Each step is a tier that makes
 // every foe tougher and elites stranger, so a hero who has stacked everything still meets new pressure.
 const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
 const routeTier=()=>practice||G.dist<TIER_FIRST?0:1+Math.floor((G.dist-TIER_FIRST)/TIER_LEN);
@@ -434,7 +434,7 @@ function hitHero(amount,src){
   if(G.dead>0)return;
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
     if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
-    const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)));
+    const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
     G.hp=Math.max(0,G.hp-dmg);G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
     if(!G.hp)die();return;
@@ -460,9 +460,17 @@ function beginAttack(e){
   e.wind=e.p.windup*e.tempo;
   // Every third attack of a boss or elite past HEAVY_FROM is a heavy: a longer, magenta windup that guard and armour do
   // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
-  e.heavy=(e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0;
+  e.signature=e.cycle%3===0&&e.p.signature;
+  e.heavy=!!e.signature||((e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0);
   if(e.heavy){e.wind*=HEAVY_WIND;floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
   e.hits=e.move==="flurry"&&!e.heavy?[e.wind,e.wind+.22]:[e.wind]; // a heavy is one blow
+  if(e.signature){
+    // The full sequence fits inside one well-timed dodge. Split the existing heavy damage budget.
+    const beats=SIGNATURE_BEATS[e.signature]||[0];
+    e.wind=Math.max(1.1,e.wind);
+    e.hits=beats.map(t=>e.wind+t);
+    e.pulses=beats.length;
+  }
   if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
   e.hit=0;e.atk=.0001;e.guarding=false;
@@ -475,10 +483,26 @@ function attackPose(e){
     const q=t/e.wind;
     return q<.7?-.45*q/.7:-.45+1.45*(q-.7)/.3;
   }
+  if(e.signature&&t<=e.hits.at(-1))return 1;
   if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/.22);
   return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
 }
+const SIGNATURE_BEATS={
+  whirlwind:[0,.16],storm:[0,.09,.18],barrage:[0,.06,.12,.18],
+  tempest:[0,.17],cataclysm:[0,.12,.2]
+};
 function enemyContact(e,touched){
+  if(e.signature){
+    if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
+    burst(HX,GY-55,SPECIAL_INK[e.signature],12);
+    const hp=G.hp;
+    hitHero(e.dmg,e);
+    if(e.signature==="bloodrite"&&G.hp<hp){
+      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05);
+      floatText(e.x,GY-120,"+5%","#7dff8a");
+    }
+    return;
+  }
   if(ranged(e)){
     if(e.style==="arrow")sfx("swing");
     const dist=e.x-HX;
@@ -529,7 +553,7 @@ function updateEnemy(e,dt,scroll,front){
       if(e.dead||G.dead)return;
     }
     if(e.atk>=e.end){
-      e.atk=0;e.cd=e.cdMax=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
+      e.atk=0;e.signature=null;e.pulses=1;e.cd=e.cdMax=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
     }
     return;
   }
@@ -617,7 +641,7 @@ function drawEnemy(c,e,t,noBar,ink){
   if(wq>0){
     c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
     c.fillStyle=e.atk?(e.heavy?(Math.sin(G.t*40)>0?"#ff4df5":"#fff"):Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
-    if(e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText("!",ex,by-6)} // heavy: dodge it
+    if(e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
   if(e.armor){c.strokeStyle="#c9d3dc";c.lineWidth=1.5;rr(ex-bw/2-1.5,by-1.5,bw+3,8,3);c.stroke()} // steel rim marks armour
@@ -804,8 +828,7 @@ function startScene(id,target){
 function sceneSilhouette(){
   return !reducedEffects&&G.scene&&G.scene.id!=="blackhole"&&G.scene.time<.19;
 }
-function drawScene(c){
-  const scene=G.scene;
+function drawScene(c,scene=G.scene){
   if(!scene)return;
   const {id,x,y}=scene,p=scene.time/(id==="blackhole"?1.23:.84);
   if(p>=1)return;
@@ -1462,6 +1485,23 @@ function render(){
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
+  // Keep the boss clock independent of the hero's special, including time stops.
+  for(const e of G.enemies){
+    if(!e.signature||!e.atk||e.dead)continue;
+    const id=e.signature,elapsed=e.atk-e.wind;
+    if(elapsed<0){
+      const q=e.atk/e.wind,r=40+145*(1-q);
+      c.save();c.translate(HX,GY-54);
+      c.strokeStyle=SPECIAL_INK[id];c.lineWidth=5;
+      c.beginPath();c.arc(0,0,r,-Math.PI/2,TAU*q-Math.PI/2);c.stroke();
+      c.strokeStyle="#ff4df5";c.lineWidth=3;
+      c.beginPath();c.ellipse(0,51,r,.19*r,0,0,TAU);c.stroke();
+      c.restore();
+    }else{
+      const duration=id==="blackhole"?1.23:.84;
+      drawScene(c,{id,x:HX,y:GY-55,time:duration*elapsed/(e.end-e.wind)});
+    }
+  }
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
   for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);

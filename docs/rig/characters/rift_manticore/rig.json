@@ -1,0 +1,214 @@
+{
+  "id": "rift_manticore",
+  "enemy": "big",
+  "bones": {
+    "metasoma": [
+      66,
+      125
+    ],
+    "far_rear": [
+      70,
+      146
+    ],
+    "far_front": [
+      111,
+      146
+    ],
+    "carapace": [
+      85,
+      132
+    ],
+    "near_rear": [
+      83,
+      146
+    ],
+    "near_front": [
+      130,
+      146
+    ],
+    "jaw": [
+      132,
+      128
+    ],
+    "snout": [
+      122,
+      126
+    ]
+  },
+  "parts": {
+    "metasoma": {
+      "bone": "metasoma",
+      "size": [
+        165,
+        130
+      ],
+      "anchor": [
+        52,
+        116
+      ],
+      "rotation": 0
+    },
+    "far_rear": {
+      "bone": "far_rear",
+      "size": [
+        64,
+        59
+      ],
+      "anchor": [
+        42,
+        14
+      ],
+      "rotation": 0
+    },
+    "far_front": {
+      "bone": "far_front",
+      "size": [
+        61,
+        59
+      ],
+      "anchor": [
+        24,
+        14
+      ],
+      "rotation": 0
+    },
+    "carapace": {
+      "bone": "carapace",
+      "size": [
+        115,
+        74
+      ],
+      "anchor": [
+        60,
+        40
+      ],
+      "rotation": 0
+    },
+    "near_rear": {
+      "bone": "near_rear",
+      "size": [
+        68,
+        59
+      ],
+      "anchor": [
+        46,
+        14
+      ],
+      "rotation": 0
+    },
+    "near_front": {
+      "bone": "near_front",
+      "size": [
+        61,
+        59
+      ],
+      "anchor": [
+        25,
+        14
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        90,
+        44
+      ],
+      "anchor": [
+        20,
+        4
+      ],
+      "rotation": 0
+    },
+    "snout": {
+      "bone": "snout",
+      "size": [
+        157,
+        121
+      ],
+      "anchor": [
+        72,
+        84
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "metasoma": [
+      1,
+      3,
+      22
+    ],
+    "far_rear": [
+      0,
+      3,
+      0
+    ],
+    "far_front": [
+      0,
+      -3,
+      0
+    ],
+    "carapace": [
+      1,
+      2,
+      -2
+    ],
+    "near_rear": [
+      0,
+      -3,
+      0
+    ],
+    "near_front": [
+      0,
+      3,
+      0
+    ],
+    "jaw": [
+      2,
+      5,
+      8
+    ],
+    "snout": [
+      2,
+      5,
+      10
+    ]
+  },
+  "prepare": {
+    "metasoma": -12,
+    "far_rear": 0,
+    "far_front": 0,
+    "carapace": 1,
+    "near_rear": 0,
+    "near_front": 0,
+    "jaw": 16,
+    "snout": -10
+  },
+  "draw_order": [
+    "metasoma",
+    "far_rear",
+    "far_front",
+    "carapace",
+    "near_rear",
+    "near_front",
+    "jaw",
+    "snout"
+  ],
+  "combat": {
+    "family": "rift_manticore",
+    "unlock": 8500,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 97,
+    "style": "flurry",
+    "secondMove": "frenzy",
+    "signature": "barrage",
+    "airborne": false
+  }
+}

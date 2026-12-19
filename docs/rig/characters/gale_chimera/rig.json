@@ -1,0 +1,191 @@
+{
+  "id": "gale_chimera",
+  "enemy": "big",
+  "bones": {
+    "tail": [
+      76,
+      145
+    ],
+    "stride": [
+      58,
+      151
+    ],
+    "brace": [
+      130,
+      151
+    ],
+    "breast": [
+      110,
+      135
+    ],
+    "helm": [
+      125,
+      120
+    ],
+    "tusk": [
+      122,
+      145
+    ],
+    "pinion": [
+      88,
+      110
+    ]
+  },
+  "parts": {
+    "tail": {
+      "bone": "tail",
+      "size": [
+        93,
+        94
+      ],
+      "anchor": [
+        66,
+        69
+      ],
+      "rotation": 0
+    },
+    "stride": {
+      "bone": "stride",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        42,
+        54
+      ],
+      "anchor": [
+        21,
+        15
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        111,
+        98
+      ],
+      "anchor": [
+        59,
+        64
+      ],
+      "rotation": 0
+    },
+    "helm": {
+      "bone": "helm",
+      "size": [
+        135,
+        109
+      ],
+      "anchor": [
+        56,
+        65
+      ],
+      "rotation": 0
+    },
+    "tusk": {
+      "bone": "tusk",
+      "size": [
+        68,
+        63
+      ],
+      "anchor": [
+        21,
+        41
+      ],
+      "rotation": 0
+    },
+    "pinion": {
+      "bone": "pinion",
+      "size": [
+        98,
+        111
+      ],
+      "anchor": [
+        76,
+        87
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "tail": [
+      4,
+      8,
+      -17
+    ],
+    "stride": [
+      0,
+      14,
+      5
+    ],
+    "brace": [
+      0,
+      -14,
+      -5
+    ],
+    "breast": [
+      2,
+      4,
+      5
+    ],
+    "helm": [
+      3,
+      7,
+      -11
+    ],
+    "tusk": [
+      2,
+      4,
+      -32
+    ],
+    "pinion": [
+      9,
+      16,
+      -35
+    ]
+  },
+  "prepare": {
+    "tail": 14,
+    "stride": -9,
+    "brace": 9,
+    "breast": -6,
+    "helm": 18,
+    "tusk": 21,
+    "pinion": 26
+  },
+  "draw_order": [
+    "tail",
+    "stride",
+    "brace",
+    "breast",
+    "helm",
+    "tusk",
+    "pinion"
+  ],
+  "combat": {
+    "family": "gale_chimera",
+    "unlock": 7000,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 132,
+    "style": "pounce",
+    "secondMove": "flurry",
+    "signature": "whirlwind",
+    "airborne": false
+  }
+}

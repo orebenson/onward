@@ -1,0 +1,191 @@
+{
+  "id": "frost_harrow",
+  "enemy": "big",
+  "bones": {
+    "rear_leg": [
+      60,
+      133
+    ],
+    "middle_leg": [
+      96,
+      133
+    ],
+    "front_leg": [
+      128,
+      133
+    ],
+    "elytra": [
+      93,
+      115
+    ],
+    "pronotum": [
+      109,
+      106
+    ],
+    "crest": [
+      124,
+      101
+    ],
+    "pincer": [
+      146,
+      147
+    ]
+  },
+  "parts": {
+    "rear_leg": {
+      "bone": "rear_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "middle_leg": {
+      "bone": "middle_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "front_leg": {
+      "bone": "front_leg",
+      "size": [
+        49,
+        70
+      ],
+      "anchor": [
+        17,
+        14
+      ],
+      "rotation": 0
+    },
+    "elytra": {
+      "bone": "elytra",
+      "size": [
+        118,
+        112
+      ],
+      "anchor": [
+        83,
+        70
+      ],
+      "rotation": 0
+    },
+    "pronotum": {
+      "bone": "pronotum",
+      "size": [
+        88,
+        109
+      ],
+      "anchor": [
+        49,
+        68
+      ],
+      "rotation": 0
+    },
+    "crest": {
+      "bone": "crest",
+      "size": [
+        124,
+        101
+      ],
+      "anchor": [
+        60,
+        69
+      ],
+      "rotation": 0
+    },
+    "pincer": {
+      "bone": "pincer",
+      "size": [
+        81,
+        105
+      ],
+      "anchor": [
+        10,
+        86
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "rear_leg": [
+      0,
+      13,
+      6
+    ],
+    "middle_leg": [
+      0,
+      -13,
+      6
+    ],
+    "front_leg": [
+      0,
+      13,
+      6
+    ],
+    "elytra": [
+      2,
+      4,
+      -13
+    ],
+    "pronotum": [
+      2,
+      5,
+      8
+    ],
+    "crest": [
+      3,
+      7,
+      21
+    ],
+    "pincer": [
+      5,
+      10,
+      31
+    ]
+  },
+  "prepare": {
+    "rear_leg": -10,
+    "middle_leg": -10,
+    "front_leg": -10,
+    "elytra": 17,
+    "pronotum": -13,
+    "crest": -15,
+    "pincer": -6
+  },
+  "draw_order": [
+    "rear_leg",
+    "middle_leg",
+    "front_leg",
+    "elytra",
+    "pronotum",
+    "crest",
+    "pincer"
+  ],
+  "combat": {
+    "family": "frost_harrow",
+    "unlock": 10000,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 124,
+    "style": "chop",
+    "secondMove": "flurry",
+    "signature": "guillotine",
+    "airborne": false
+  }
+}

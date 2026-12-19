@@ -34,7 +34,18 @@ anatomy={
  'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},
  'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
- 'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'}
+ 'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'},
+ # Titans
+ 'gale_chimera':set(['tail', 'stride', 'brace', 'breast', 'helm', 'tusk', 'pinion']),
+ 'cinder_basilisk':set(['stride', 'brace', 'hood', 'shell', 'jaw', 'fangs']),
+ 'thunder_revenant':set(['mantle', 'greave_far', 'greave_near', 'chest', 'hammer_fist', 'mandible', 'skull', 'anchor_fist']),
+ 'rift_manticore':set(['metasoma', 'far_rear', 'far_front', 'carapace', 'near_rear', 'near_front', 'jaw', 'snout']),
+ 'sunbreaker':set(['standard', 'foot_far', 'foot_near', 'axe_arm', 'cuirass', 'cyclops', 'spiked_guard']),
+ 'abyss_leviathan':set(['coil', 'hood', 'jaw', 'fangs', 'sail', 'claw']),
+ 'frost_harrow':set(['rear_leg', 'middle_leg', 'front_leg', 'elytra', 'pronotum', 'crest', 'pincer']),
+ 'blood_harbinger':set(['talons', 'plumes', 'chest', 'mandible', 'skull', 'pinion']),
+ 'tempest_hydra':set(['stride', 'brace', 'breast', 'hood', 'upper_jaw', 'fangs', 'jaw', 'snout']),
+ 'eclipse_devourer':set(['crags', 'foot_far', 'foot_near', 'chest', 'jaw', 'croak', 'crown', 'pincer', 'claw']),
 }
 for id,c in chars.items():
  def check(ok,msg):

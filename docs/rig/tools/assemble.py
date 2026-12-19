@@ -152,7 +152,7 @@ def build_view():
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
   # Keep the move player on the campaign's casting and impact code (the studio re-cuts these spans live; see view.html).
-  moves='\n'.join([span('const heroReach=',lambda l:l.startswith('const meleeRange=')),
+  moves='\n'.join([span('const extraReach=',lambda l:l.startswith('const RANK=')),
    span('const DASH=',lambda l:l.startswith('// A finisher checks')),
    span('function slash(',lambda l:l=='}'),
    span('const MOVES=',lambda l:l.endswith('}};')),

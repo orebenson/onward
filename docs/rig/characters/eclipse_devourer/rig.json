@@ -1,0 +1,237 @@
+{
+  "id": "eclipse_devourer",
+  "enemy": "big",
+  "bones": {
+    "crags": [
+      91,
+      118
+    ],
+    "foot_far": [
+      128,
+      154
+    ],
+    "foot_near": [
+      79,
+      154
+    ],
+    "chest": [
+      101,
+      136
+    ],
+    "jaw": [
+      103,
+      100
+    ],
+    "croak": [
+      111,
+      83
+    ],
+    "crown": [
+      123,
+      62
+    ],
+    "pincer": [
+      146,
+      158
+    ],
+    "claw": [
+      74,
+      160
+    ]
+  },
+  "parts": {
+    "crags": {
+      "bone": "crags",
+      "size": [
+        153,
+        115
+      ],
+      "anchor": [
+        71,
+        100
+      ],
+      "rotation": 0
+    },
+    "foot_far": {
+      "bone": "foot_far",
+      "size": [
+        51,
+        47
+      ],
+      "anchor": [
+        24,
+        11
+      ],
+      "rotation": 0
+    },
+    "foot_near": {
+      "bone": "foot_near",
+      "size": [
+        51,
+        47
+      ],
+      "anchor": [
+        24,
+        11
+      ],
+      "rotation": 0
+    },
+    "chest": {
+      "bone": "chest",
+      "size": [
+        127,
+        107
+      ],
+      "anchor": [
+        65,
+        74
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        138,
+        60
+      ],
+      "anchor": [
+        44,
+        18
+      ],
+      "rotation": 0
+    },
+    "croak": {
+      "bone": "croak",
+      "size": [
+        184,
+        113
+      ],
+      "anchor": [
+        90,
+        74
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        86,
+        67
+      ],
+      "anchor": [
+        48,
+        58
+      ],
+      "rotation": 0
+    },
+    "pincer": {
+      "bone": "pincer",
+      "size": [
+        81,
+        105
+      ],
+      "anchor": [
+        10,
+        86
+      ],
+      "rotation": 0
+    },
+    "claw": {
+      "bone": "claw",
+      "size": [
+        75,
+        79
+      ],
+      "anchor": [
+        64,
+        59
+      ],
+      "rotation": 0
+    }
+  },
+  "motion": {
+    "crags": [
+      1,
+      3,
+      -7
+    ],
+    "foot_far": [
+      0,
+      13,
+      0
+    ],
+    "foot_near": [
+      0,
+      -13,
+      0
+    ],
+    "chest": [
+      1,
+      3,
+      5
+    ],
+    "jaw": [
+      1,
+      3,
+      4
+    ],
+    "croak": [
+      2,
+      5,
+      5
+    ],
+    "crown": [
+      2,
+      5,
+      5
+    ],
+    "pincer": [
+      5,
+      10,
+      31
+    ],
+    "claw": [
+      -4,
+      -9,
+      49
+    ]
+  },
+  "prepare": {
+    "crags": 6,
+    "foot_far": 0,
+    "foot_near": 0,
+    "chest": 0,
+    "jaw": 14,
+    "croak": -6,
+    "crown": -6,
+    "pincer": -6,
+    "claw": -22
+  },
+  "draw_order": [
+    "crags",
+    "foot_far",
+    "foot_near",
+    "chest",
+    "jaw",
+    "croak",
+    "crown",
+    "pincer",
+    "claw"
+  ],
+  "combat": {
+    "family": "eclipse_devourer",
+    "unlock": 11500,
+    "scale": 1.25,
+    "health": 1.22,
+    "speed": 1.08,
+    "windup": 0.89,
+    "recovery": 0.56,
+    "cooldown": 1.24,
+    "power": 1.48,
+    "frontExtent": 124,
+    "style": "slam",
+    "secondMove": "frenzy",
+    "signature": "cataclysm",
+    "airborne": false
+  }
+}
