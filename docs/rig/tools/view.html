@@ -325,7 +325,7 @@ function showcase(weaponCombo){
    for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
    B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
    for(const f of G.fx)f.t+=dt
-   G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24))
+   G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)))
    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
    G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
    const shake=reducedEffects?G.shake*.25:G.shake
