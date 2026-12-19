@@ -915,8 +915,8 @@ function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
 // power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
-function impact(x,y,power){
-  G.fx.push({k:"ring",x,y,t:0,p:power});
+function impact(x,y,power,angle=0){
+  G.fx.push({k:"ring",x,y,t:0,p:power,angle});
   burst(x,y,"#fff",Math.round(3+power*3));
   G.shake=Math.max(G.shake,Math.min(10,2+power*3.2));
 }
@@ -930,6 +930,20 @@ function drawFx(c){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
       c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+      if(!reducedEffects){
+        const reach=34+17*Math.min(f.p,3),fade=1-q;
+        c.save();c.translate(f.x,f.y);c.rotate(f.angle);
+        c.globalCompositeOperation="lighter";
+        for(let j=0;j<7;j++){
+          const a=(j-3)*.36,len=reach*(j%2?.72:1)*(1+q);
+          c.save();c.rotate(a);
+          c.globalAlpha=fade*.85;c.fillStyle=j%2?"#ff7833":"#ffda64";
+          c.beginPath();c.moveTo(len*q,0);c.lineTo(len*(.4+.6*q),-3*fade);
+          c.lineTo(len,0);c.lineTo(len*(.4+.6*q),3*fade);c.fill();
+          c.restore();
+        }
+        c.restore();
+      }
     }else if(f.k==="block"){
       const q=f.t/.24;
       c.save();c.translate(f.x,f.y);c.globalAlpha=1-q;
@@ -1195,7 +1209,7 @@ function heroHit(tgt,i){
     tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
   }else{
     tgt.hurt=fin||crit?.2:.14;if(!tgt.unyielding)tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
-    impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
+    impact(cx,cy,pw,G.exchange?.[i]?.arc??[-.5,.6,0][i]);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);

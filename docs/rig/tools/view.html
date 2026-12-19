@@ -239,6 +239,8 @@ get('play').onclick=()=>playMove()
 move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(weaponCombo){
+ // Studio has no campaign geometry cache. Use the shared reach functions’ unloaded-art paths.
+ const strikeFront=()=>null,bodyFront=()=>null,enemyLoadout=()=>null,rigPt=()=>null,RIG_K=K
  const S={look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
@@ -621,7 +623,7 @@ requestAnimationFrame(draw)
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
-   moves:[span('const heroReach=',l=>l.startsWith('const meleeRange=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
+   moves:[span('const foeScale=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
     span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}
