@@ -916,7 +916,9 @@ function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
 // power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
 function impact(x,y,power,angle=0){
-  G.fx.push({k:"ring",x,y,t:0,p:power,angle});
+  const progress=Math.max((G.dist||0)/500,((S.lvl||1)-1)/6);
+  const surge=reducedEffects?0:Math.min(5,Math.sqrt(progress*3));
+  G.fx.push({k:"ring",x,y,t:0,p:power,angle,surge});
   burst(x,y,"#fff",Math.round(3+power*3));
   G.shake=Math.max(G.shake,Math.min(10,2+power*3.2));
 }
@@ -934,8 +936,23 @@ function drawFx(c){
         const reach=34+17*Math.min(f.p,3),fade=1-q;
         c.save();c.translate(f.x,f.y);c.rotate(f.angle);
         c.globalCompositeOperation="lighter";
+        const s=f.surge;
+        // Offset crescents wrap the hit while the forks follow the weapon.
+        for(let i=0;i<Math.floor(s);i++){
+          const a=i*2.4+q*(i%2?-2:2),d=(23+8*i)*(1+q);
+          c.strokeStyle=["#31eeff","#b354ff","#ff485c","#33ffba","#ffb52e"][i];
+          c.globalAlpha=fade*.76;c.lineWidth=4;
+          c.beginPath();c.arc(0,0,d,a,a+1.9);c.stroke();
+          c.save();c.rotate((i%2?-1:1)*(.24+i*.27));
+          const length=reach*(1.1+s*.27)*(1+q*.7);
+          c.beginPath();c.moveTo(12,0);
+          for(let k=1;k<=8;k++)c.lineTo(length*k/8,Math.sin(k*13.9+i*7+q*6)*11);
+          c.globalAlpha=fade*.32;c.lineWidth=10;c.stroke();
+          c.globalAlpha=fade;c.lineWidth=4;c.stroke();
+          c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();c.restore();
+        }
         for(let j=0;j<7;j++){
-          const a=(j-3)*.36,len=reach*(j%2?.72:1)*(1+q);
+          const a=(j-3)*.36,len=reach*(1+s*.17)*(j%2?.72:1)*(1+q);
           c.save();c.rotate(a);
           c.globalAlpha=fade*.85;c.fillStyle=j%2?"#ff7833":"#ffda64";
           c.beginPath();c.moveTo(len*q,0);c.lineTo(len*(.4+.6*q),-3*fade);
