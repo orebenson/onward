@@ -969,9 +969,11 @@ function update(dt){
     }else toast("Enemy unavailable","#ffb04a");
   }
   if(!practice&&RIG.ready)spawnEncounter(dt);
+  // A shooter queues behind the hindmost melee foe even when it arrived first, so the hero's walk never shoves it into the pile.
+  const lastMelee=r=>G.enemies.reduce((m,e)=>e!==r&&e.dead<=0&&!ranged(e)&&(!m||e.x>m.x)?e:m,null);
   let front=null,meleeFront=null; // melee only queues behind melee, so a shooter never blocks the pack's way to the hero
   for(const e of G.enemies){
-    updateEnemy(e,dt,scroll,ranged(e)?front:meleeFront);
+    updateEnemy(e,dt,scroll,ranged(e)?lastMelee(e)||front:meleeFront);
     if(G.dead)break;
     if(!e.dead){front=e;if(!ranged(e))meleeFront=e}
   }
