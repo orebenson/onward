@@ -103,6 +103,10 @@
   #menuBtn.on{background:#ffe598}
   #menu{display:none;position:absolute;right:8px;top:42px;z-index:5;flex-direction:column;gap:4px;padding:5px;background:#3a1d0e;border:2px solid #271108;box-shadow:0 3px 0 #1e0d07;line-height:1}
   #menu.on{display:flex}
+  /* Pause and speed sit on the ground, bottom left of the combat view (owner, 2026-12-19), not in the menu */
+  #quick{position:absolute;left:8px;bottom:8px;z-index:4;display:flex;gap:6px;line-height:1}
+  #quick button{width:38px;height:30px;padding:0;border:2px solid #2e1d0e;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 13px/1 "Russo One",system-ui,sans-serif}
+  #quick button:active{transform:translateY(2px);box-shadow:none}
   #menu>*{display:block;min-width:150px;padding:8px 10px;border:2px solid #271108;border-radius:0;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:400 12px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-align:left;text-decoration:none;box-shadow:var(--edge)}
   #menu>[hidden]{display:none}
   #menu>:active,#menuBtn:active{transform:translateY(2px);box-shadow:none}
@@ -125,7 +129,7 @@
 <body>
 <canvas id="fs"></canvas>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="quick"><button id="pause" aria-label="Pause">&#10074;&#10074;</button><button id="spd" aria-label="Speed">x1</button></div><div id="menu"><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
     <div id="acts"><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b></button></div>
@@ -318,6 +322,7 @@ function enemyLoadout(e){
 const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
 const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
+const HOP_T=.4,HOP_V=300,HOP_REST=2.6; // shooter retreat hop: duration, speed, rest
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
@@ -396,14 +401,19 @@ function updateEnemy(e,dt,scroll,front){
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
   const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
   // Hold the file on the hero's right even when a faster follower reaches the front.
-  // Melee behind melee packs in tight and overlapping (owner, 2026-12-19) so a mob visibly swings at the hero together
-  // instead of queueing in a file; drawEnemy lifts each rank a little so the bodies read as side by side, not hidden.
+  // Melee behind melee packs into a tight row on the same ground (owner, 2026-12-19), so a mob visibly swings at the hero
+  // together instead of queueing in a file. No depth offset: the owner wants them side by side, partly overlapping.
   const pack=front&&!ranged(e)&&!ranged(front);
   e.rank=pack?Math.min(3,(front.rank||0)+1):0;
-  const gap=pack?16+8*Math.min(1.6,e.size):28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
+  const gap=pack?22+10*Math.min(1.6,e.size):28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
   const lane=front?front.x+gap:-Infinity;
   const floor=Math.max(HX+meleeRange(e),G.hx+20,lane);
   e.x=Math.max(floor,e.x-scroll*dt);
+  // Shooters keep their distance (owner, 2026-12-19): when the hero closes in they hop back, then need a rest before
+  // the next hop, so walking at them still catches them and the hero can always hit back.
+  e.hopCd=(e.hopCd||0)-dt;
+  if(e.hop>0){e.hop=Math.max(0,e.hop-dt);e.x+=HOP_V*dt;return}
+  if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&e.x-G.hx<stop*.62){e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
   if(e.atk>0){
     e.atk+=dt;
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
@@ -411,16 +421,17 @@ function updateEnemy(e,dt,scroll,front){
       if(e.dead||G.dead)return;
     }
     if(e.atk>=e.end){
-      e.atk=0;e.cd=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
+      e.atk=0;e.cd=e.cdMax=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
     }
     return;
   }
   const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK*Math.max(1,e.rank||0)); // a second-rank melee foe reaches past the front one
-  e.moving=e.x>position+.5;
+  e.moving=e.x>position+.5;e.ready=false;
   if(e.moving){
     const speed=e.waveFollower?Math.max(96,e.spd):e.spd;
     e.x=Math.max(position,e.x-speed*dt);e.guarding=false;
   }else if(inRange){
+    e.ready=true;if(!(e.cdMax>=e.cd))e.cdMax=e.cd;
     e.cd-=dt;e.guarding=e.style==="block"&&e.cd>.28;
     if(e.cd<=0)beginAttack(e); // enemies no longer take turns: several can swing at once
   }else e.guarding=false;
@@ -450,8 +461,9 @@ function drawShots(c){
       c.fillStyle="#ffb832";c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-22);
       c.lineTo(x+6,y-6);c.lineTo(x+16,y-13);c.lineTo(x+20,y);c.closePath();
     }else if(shot.style==="arrow"){
-      c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y);c.stroke();
-      c.fillStyle="#f9efce";c.beginPath();c.moveTo(x-4,y);c.lineTo(x+5,y-4);c.lineTo(x+5,y+4);c.closePath();
+      c.strokeStyle="#6b4424";c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+30,y);c.stroke(); // shaft, fletching, head: readable in flight
+      c.fillStyle="#e8412c";c.fillRect(x+24,y-4,7,3);c.fillRect(x+24,y+1,7,3);c.strokeStyle="#1e192b";c.lineWidth=2;
+      c.fillStyle="#f9efce";c.beginPath();c.moveTo(x-6,y);c.lineTo(x+5,y-5);c.lineTo(x+5,y+5);c.closePath();
     }else{
       c.fillStyle="#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU);
     }
@@ -461,8 +473,8 @@ function drawShots(c){
 }
 function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
-  const lift=e.dead>0?0:11*(e.rank||0);
-  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY-lift);
+  const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
+  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
@@ -488,8 +500,11 @@ function drawEnemy(c,e,t,noBar,ink){
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
   const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max((practice?55:42)*VIEW_W/W,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
-  if(e.atk&&e.atk<e.wind){
-    c.fillStyle="#ffe275";rr(ex-bw/2,by+7,bw*e.atk/e.wind,3,1);c.fill();
+  // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
+  const wq=e.atk?(e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
+  if(wq>0){
+    c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
+    c.fillStyle=e.atk?(Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
   if(e.elite){c.fillStyle="#d9b8ff";c.font="11px 'Russo One',system-ui";c.textAlign="center";c.fillText("ELITE",ex,by-4)}
@@ -914,11 +929,11 @@ function update(dt){
     }else toast("Enemy unavailable","#ffb04a");
   }
   if(!practice&&RIG.ready)spawnEncounter(dt);
-  let front=null;
+  let front=null,meleeFront=null; // melee only queues behind melee, so a shooter never blocks the pack's way to the hero
   for(const e of G.enemies){
-    updateEnemy(e,dt,scroll,front);
+    updateEnemy(e,dt,scroll,ranged(e)?front:meleeFront);
     if(G.dead)break;
-    if(!e.dead)front=e;
+    if(!e.dead){front=e;if(!ranged(e))meleeFront=e}
   }
   if(!G.dead)updateShots(dt);
   if(G.dead<=0){
@@ -1261,7 +1276,7 @@ function render(){
   c.globalAlpha=1;
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
-  for(let i=G.enemies.length;i--;)drawEnemy(c,G.enemies[i],G.t,false,ink); // back ranks first, so the front foe overlaps them
+  for(const e of [...G.enemies].sort((a,b)=>b.x-a.x))drawEnemy(c,e,G.t,false,ink); // far ones first, so the nearest foe overlaps them
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
   const toWorld=swingTrail?c.getTransform().inverse():null;
@@ -1575,9 +1590,9 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 /* ============ loop ============ */
 let last=performance.now(),paused=false,speed=1;
 try{speed=clamp(+localStorage.getItem("onward_speed")||1,1,3)|0||1}catch(e){} // own key, like mute: never touches the campaign save
-$("#spd").textContent="SPEED x"+speed;
-$("#spd").onclick=()=>{speed=speed%3+1;$("#spd").textContent="SPEED x"+speed;try{localStorage.setItem("onward_speed",speed)}catch(e){}};
-$("#pause").onclick=()=>{paused=!paused;$("#pause").innerHTML=paused?"&#9654; RESUME":"&#10074;&#10074; PAUSE";menuShow(false)};
+$("#spd").textContent="x"+speed;
+$("#spd").onclick=()=>{speed=speed%3+1;$("#spd").textContent="x"+speed;try{localStorage.setItem("onward_speed",speed)}catch(e){}};
+$("#pause").onclick=()=>{paused=!paused;$("#pause").innerHTML=paused?"&#9654;":"&#10074;&#10074;"};
 $("#reset").onclick=()=>{
   if(!confirm("Reset the game? Your level, stats, gear and distance will be erased."))return;
   resetting=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload();
