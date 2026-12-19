@@ -245,6 +245,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
    - Evasive and ranged (Archer, Shaman, Frost Seer, Wisp, Manta): cost time and chip damage, answered by walk speed (Speed, Stride), a gap-closer move or burst, not by damage. Fix the "21 s to catch a shaman" feel at the same time (shorter hop rest at depth, never hop twice in a row).
    - **Built 2026-12-19 (ranged chase):** each shooter hops back at most twice (`HOP_MAX`), then stands and fights. Bot, slow tapper: Goblin Shaman 13.7 s → 8.7 s, Goblin Archer 10.5 s → 8.3 s (counted from spawn, so time spent behind a melee pile is included), deaths 27 → 23. Walk speed still shortens the chase.
    - Swarm (new weak small foes, many at once): answered by area moves (Whirlwind, Shockwave, Chain Lightning), punishes single-target builds.
+   - **Built 2026-12-19 (swarm):** from 1.5 km, 15% of waves are a SWARM (toast): eight copies of one quick foe (Goblin Scout, Ghoul, Dire Wolf or Fire Wisp, whichever distance allows) at 30% HP, 45% damage and 30% XP, drawn at 85% size, up to eight alive at once. No new rig art. Bot: slow tapper deaths unchanged (26), more kills (399 vs 336); fast tapper unchanged.
    - Bruiser (Ogre, Warchief, Tyrant): hits for a percentage of max HP, so Vitality stops being a free answer. Answered by guard and dodging.
 4. **Skill checks that ignore stats.** Add one telegraphed, unblockable attack to each boss and elite: a distinct red flash and long windup, damage as a percentage of max HP (about 25 to 40%) that Guard and the invulnerability window do not reduce, avoided only by DODGE (already built). The stacked hero still wins, but must play. Starts at 1.5 km so the opening stays forgiving.
 5. **Elite affixes (finishes the Decided "elites get a visible change and an ability").** One affix per elite, each with a visible tell: Shielded (armour), Hasted, Vampiric (heals on hit), Warded (takes extra damage only from crit or specials), Summoner (calls swarm), Unyielding (ignores knockback). Affix count rises with depth (two from 3 km, three from 6 km). Affixes are the long-term source of "certain enemies are still hard".
@@ -348,6 +349,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Difficulty step 3c (2026-12-19): swarm waves of eight weak quick foes from 1.5 km.
 - Difficulty step 3b (2026-12-19): shooters hop back at most twice, so a chase ends.
 - Difficulty step 3a (2026-12-19): armoured foes take a flat bite out of every hit (steel-rimmed bar), bruisers hit for a share of max HP.
 - Difficulty step 2 (2026-12-19): hero per-level bonus tapers past level 51 and stacked % damage and % HP have diminishing returns, so fast tapping no longer snowballs into 2 s boss kills at 6 km (see Difficulty scaling plan).
