@@ -241,7 +241,7 @@ foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(weaponCombo){
  // Studio has no campaign geometry cache. Use the shared reach functions’ unloaded-art paths.
  const strikeFront=()=>null,bodyFront=()=>null,enemyLoadout=()=>null,rigPt=()=>null,RIG_K=K
- const S={look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
+ const S={lvl:clamp(+get("lvl").value||1,1,99),look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
  const G={t:0,lastTap:-9,chainT:0,taps:0,enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
