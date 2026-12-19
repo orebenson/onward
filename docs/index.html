@@ -411,7 +411,7 @@ function attackPose(e){
   if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/.22);
   return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
 }
-function enemyContact(e){
+function enemyContact(e,touched){
   if(ranged(e)){
     if(e.style==="arrow")sfx("swing");
     const dist=e.x-HX;
@@ -427,7 +427,7 @@ function enemyContact(e){
   }
   sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
-  if(e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
+  if(touched||e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -454,7 +454,11 @@ function updateEnemy(e,dt,scroll,front){
   if(e.atk>0){
     e.atk+=dt;
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
-      e.hit++;enemyContact(e);
+      // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
+      // contact, then whiffs (a dodge pulls the hero out of it). No fresh tip (unarmed creature, headless) keeps the old timing.
+      const tip=!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
+      if(tip&&tip.x>front&&e.atk<e.hits[e.hit]+.2)break;
+      e.hit++;if(!tip||tip.x<=front)enemyContact(e,!!tip);
       if(e.dead||G.dead)return;
     }
     if(e.atk>=e.end){
@@ -510,7 +514,7 @@ function drawShots(c){
 }
 function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
-  const toW=ink?null:c.getTransform().inverse(); // world space, to record the bow or staff tip for the muzzle
+  const toW=ink?null:c.getTransform().inverse(); // world space, to record the weapon tip: muzzle for shooters, contact for melee
   const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
   const dx=e.x+e.ko+(e.step||0);
   c.save();pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
@@ -532,13 +536,14 @@ function drawEnemy(c,e,t,noBar,ink){
     if(e.hurt){c.translate(-e.hurt*44,0);c.scale(1+e.hurt*.5,1-e.hurt*.5)}
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
-      weaponTip:toW&&ranged(e)?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
+      weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
   const ex=dx,bw=34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
   const wq=e.atk?(e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
@@ -547,6 +552,7 @@ function drawEnemy(c,e,t,noBar,ink){
     c.fillStyle=e.atk?(Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  c.globalAlpha=1;
   if(e.elite){c.fillStyle="#d9b8ff";c.font="11px 'Russo One',system-ui";c.textAlign="center";c.fillText("ELITE",ex,by-4)}
 }
 
@@ -559,7 +565,12 @@ const G={cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
-function floatText(x,y,txt,col,big){G.floats.push({x,y,txt,col,t:0,big})}
+// Combat text stacks (owner, 2026-12-19: they like it and want more): each pop near still-fresh ones starts a row higher,
+// zigzagging, so a busy fight builds a tower of numbers up the screen instead of hiding them.
+function floatText(x,y,txt,col,big){
+  const near=G.floats.filter(f=>f.t<.6&&Math.abs(f.x0-x)<60).length;
+  G.floats.push({x:x+(near%2?12:-12),y:Math.max(30,y-15*near),x0:x,txt,col,t:0,big});
+}
 function burst(x,y,col,n){n=Math.min(n,160-G.parts.length); // particle cap protects phone frame rate
   for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-80,80),vy:rnd(-140,-20),t:0,l:rnd(.4,.8),col,r:rnd(2,4.5)})}
 
@@ -608,6 +619,7 @@ function sfx(name){
     case"crit":noise(.14,.5,"lowpass",1800);tone(150,40,.22,"sine",.45);tone(1300,2100,.14,"triangle",.12,.02);break;
     case"block":tone(950,900,.07,"square",.06);tone(1420,1380,.12,"triangle",.08,.01);noise(.04,.25,"highpass",3000);break;
     case"swing":noise(.11,.22,"bandpass",1100);tone(420,1100,.09,"sine",.04);break;
+    case"whiff":noise(.16,.14,"bandpass",700);break;
     case"death":tone(320,55,.32,"sawtooth",.08);noise(.25,.3,"lowpass",900);break;
     case"hurt":tone(190,95,.14,"square",.08);noise(.06,.3,"bandpass",1200);break;
     case"record":tone(784,784,.09,"triangle",.15);tone(1047,1047,.09,"triangle",.15,.09);tone(1319,1319,.14,"triangle",.15,.18);break;
@@ -900,6 +912,7 @@ function die(){
   if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
 }
 
+const MAX_LIVE=6; // was 4: room for a full pile plus shooters
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
@@ -916,22 +929,22 @@ function spawnEncounter(dt){
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
     const roll=Math.random();
-    G.waveLeft=G.dist>=300&&roll<.15?4:G.dist>=150&&roll<.4?3:G.dist>=40&&roll<.75?2:1;
+    G.waveLeft=G.dist>=800&&roll<.12?6:G.dist>=450&&roll<.22?5:G.dist>=300&&roll<.4?4:G.dist>=150&&roll<.6?3:G.dist>=40&&roll<.85?2:1;
     G.waveDelay=0;
   }
   G.waveDelay-=dt;
-  if(G.waveDelay>0||live.length>=4)return;
+  if(G.waveDelay>0||live.length>=MAX_LIVE)return;
   const previous=live.at(-1);
   const foe=makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
   if(!foe)return;
   if(previous){
-    foe.x=Math.max(W+VIEW_MARGIN+10,previous.x+60);
+    foe.x=Math.max(W+VIEW_MARGIN+10,previous.x+45);
     foe.waveFollower=true;
   }else foe.x=W+VIEW_MARGIN+15;
   G.enemies.push(foe);
   if(foe.elite&&G.toastT<=0)toast("ELITE "+enemyName(foe.rig),"#d9b8ff");
   G.waveLeft--;
-  G.waveDelay=rnd(.3,.7); // subsequent entries can begin while the camera is stationary
+  G.waveDelay=0; // a wave arrives together as one group (owner, 2026-12-19), so a full pile forms; the gap comes between waves
   G.nextSpawn=G.dist+rnd(4,9);
 }
 
@@ -960,7 +973,9 @@ function update(dt){
   }
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen)}}
-  const scroll=G.walk?sp:0;
+  G.lunge=Math.max(0,(G.lunge||0)-dt);
+  const lunging=G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
+  if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
     if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
@@ -970,7 +985,8 @@ function update(dt){
   }
   if(!practice&&RIG.ready)spawnEncounter(dt);
   // A shooter queues behind the hindmost melee foe even when it arrived first, so the hero's walk never shoves it into the pile.
-  const lastMelee=r=>G.enemies.reduce((m,e)=>e!==r&&e.dead<=0&&!ranged(e)&&(!m||e.x>m.x)?e:m,null);
+  // Only melee foes already ahead of it count: one arriving later walks past instead of teleporting the shooter back.
+  const lastMelee=r=>G.enemies.reduce((m,e)=>e!==r&&e.dead<=0&&!ranged(e)&&e.x<r.x&&(!m||e.x>m.x)?e:m,null);
   let front=null,meleeFront=null; // melee only queues behind melee, so a shooter never blocks the pack's way to the hero
   for(const e of G.enemies){
     updateEnemy(e,dt,scroll,ranged(e)?lastMelee(e)||front:meleeFront);
@@ -985,7 +1001,7 @@ function update(dt){
         const {level}=G.meteorCast;G.meteorCast=null;fireMove("meteor",level,true);
       }
     }
-    heroCombat(heroTarget(),dt); // the walk still follows the nearest foe; blows go to the one on top of the pile
+    heroCombat(G.pileTop=heroTarget(),dt); // the walk still follows the nearest foe; blows go to the one on top of the pile
   }
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
@@ -1036,7 +1052,7 @@ function heroCombat(tgt,dt){
     if(!G.hitDone&&G.swT>=d*.15){
       const fresh=G.tip&&G.t-G.tip.t<.07,front=live?tgt.x+tgt.ko+(tgt.step||0)-foeFront(tgt):Infinity;
       if(fresh?G.tip.x>=front:G.swT>=d*.36){G.hitDone=true;if(live&&(fresh||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
-      else if(fresh&&G.swT>=d*.75)G.hitDone=true;
+      else if(fresh&&G.swT>=d*.75){G.hitDone=true;whiff()}
     }
     if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
   }
@@ -1045,6 +1061,7 @@ function heroCombat(tgt,dt){
 // previous swing's blow has landed (and 0.12 s after the last tap, so nobody out-taps the animation). Taps within 0.7 s
 // of each other chain into a 3-swing string, the third being the heavy finisher; a longer pause starts a fresh string.
 // Agility sets how fast each swing plays, so it also sets how fast taps are taken.
+const LUNGE_T=.15,LUNGE_V=380; // out-of-reach tap: a 57 px dash, so tapping closes on a foe (a kiting archer can't stall)
 const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are no longer paced by a cooldown
 // DODGE: a quick hop back and forward again. Hits are ignored for most of it, and it cancels a swing.
 // It can be used again shortly after landing, so it cannot be chained into permanent safety.
@@ -1059,10 +1076,24 @@ function attackTap(){
   const tgt=heroTarget();
   const w=S.look.weapon;
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
+  const chained=G.hs==="combo";G.blendPose=chained?G.lastPose??null:null;G.blendRot=chained?G.lastRot??null:null;
   if(G.chainT>0&&G.combo<2)G.combo++;
   else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
+  if(!tgt||tgt.x-G.hx>heroReach(tgt,w))G.lunge=LUNGE_T; // nothing in reach: the tap also dashes the hero a step forward
   G.chainT=.7+stats.tempo;G.lastTap=G.t;
   G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false;sfx("swing");
+}
+// Miss feedback (owner, 2026-12-19): a softer whoosh, a pale fading streak along the swing and a grey MISS.
+const BLEND_T=.09;
+function heroPose(stroke,bq,ink){
+  let p=weaponStrokePose(stroke,G.atkAnim);
+  if(G.blendPose!=null&&bq<1)p=G.blendPose+(p-G.blendPose)*bq;
+  if(!ink)G.lastPose=p;return p;
+}
+function whiff(){
+  sfx("whiff");
+  const tp=weaponTrail.at(-1)||{x:G.hx+60,y:GY-70};floatText(tp.x,tp.y-10,"MISS","#d8d8d8");
+  for(const p of weaponTrail)G.parts.push({x:p.x,y:p.y,vx:rnd(-10,10),vy:rnd(-12,-4),g:0,t:0,l:.35,col:"#ffffffaa",r:2});
 }
 function heroHit(tgt,i){
   const fin=i===2;
@@ -1358,15 +1389,21 @@ function render(){
   }
   if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)}
   if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-.22*Math.sin(Math.PI*Math.min(1,1-G.dodgeT/DODGE_T)));c.translate(-hx,-hy);c.globalAlpha=.75} // lean into the dash, back on the retreat
+  // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
+  // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
+  const bq=G.hs==="combo"&&G.blendPose!=null?clamp(G.swT/BLEND_T,0,1):1;
   if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
     const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
     if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
-    c.translate(hx,hy);c.rotate(r+.14*aerialDive()+swing*(stroke?.arc??0)*.15);c.scale(sx,sy);c.translate(-hx,-hy)}
+    let rot=r+.14*aerialDive()+swing*(stroke?.arc??0)*.15;
+    if(G.blendRot!=null&&bq<1)rot=G.blendRot+(rot-G.blendRot)*bq;
+    if(!ink)G.lastRot=rot;
+    c.translate(hx,hy);c.rotate(rot);c.scale(sx,sy);c.translate(-hx,-hy)}
   if(ink)c.filter=ink;
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:weaponStrokePose(stroke,G.atkAnim),
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
     weaponTip:toWorld?tip=>{
       const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
       const beat=G.t-G.swT;
@@ -1431,7 +1468,10 @@ function renderStats(){
       <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
   // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
-  for(const id of[...S.order].reverse())if(STAT[id].kind!=="base")h+=row(STAT[id]);
+  // Special moves stay pinned on top (owner, 2026-12-19) so new unlocks never push them out of thumb reach: usable ones
+  // first, then the rest of the moves, then the other stats newest first.
+  const order=[...S.order].reverse().filter(id=>STAT[id].kind!=="base"),mvs=order.filter(id=>STAT[id].kind==="move");
+  for(const id of[...mvs.filter(id=>S.stats[id]>0),...mvs.filter(id=>!(S.stats[id]>0)),...order.filter(id=>STAT[id].kind!=="move")])h+=row(STAT[id]);
   for(const s of STATS)if(s.kind==="base")h+=row(s);
   // Locked rows show only the frontier (every prerequisite stat already open) so the list hints at more without listing the whole tree.
   const lockRow=s=>`<div class="row lk"><div class="ic"><b>${s.ic}</b></div><div class="nm">???<small>${Object.entries(s.req).map(([k,n])=>{const c=Math.min(S.stats[k]||0,n);return`<span class="${c>=n?"met":""}">${STAT[k].name} ${c}/${n}</span>`}).join(" · ")}</small></div><div class="lock">🔒</div></div>`;
