@@ -387,7 +387,7 @@ function enemyContact(e){
   }
   sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
-  if(e.x-G.hx<=meleeRange(e)+6+RANK)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
+  if(e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -396,7 +396,11 @@ function updateEnemy(e,dt,scroll,front){
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
   const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
   // Hold the file on the hero's right even when a faster follower reaches the front.
-  const gap=28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
+  // Melee behind melee packs in tight and overlapping (owner, 2026-12-19) so a mob visibly swings at the hero together
+  // instead of queueing in a file; drawEnemy lifts each rank a little so the bodies read as side by side, not hidden.
+  const pack=front&&!ranged(e)&&!ranged(front);
+  e.rank=pack?Math.min(3,(front.rank||0)+1):0;
+  const gap=pack?16+8*Math.min(1.6,e.size):28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
   const lane=front?front.x+gap:-Infinity;
   const floor=Math.max(HX+meleeRange(e),G.hx+20,lane);
   e.x=Math.max(floor,e.x-scroll*dt);
@@ -411,7 +415,7 @@ function updateEnemy(e,dt,scroll,front){
     }
     return;
   }
-  const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK); // a second-rank melee foe reaches past the front one
+  const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK*Math.max(1,e.rank||0)); // a second-rank melee foe reaches past the front one
   e.moving=e.x>position+.5;
   if(e.moving){
     const speed=e.waveFollower?Math.max(96,e.spd):e.spd;
@@ -457,7 +461,8 @@ function drawShots(c){
 }
 function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
-  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY);
+  const lift=e.dead>0?0:11*(e.rank||0);
+  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY-lift);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
@@ -1256,7 +1261,7 @@ function render(){
   c.globalAlpha=1;
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
-  for(const e of G.enemies)drawEnemy(c,e,G.t,false,ink);
+  for(let i=G.enemies.length;i--;)drawEnemy(c,G.enemies[i],G.t,false,ink); // back ranks first, so the front foe overlaps them
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
   const toWorld=swingTrail?c.getTransform().inverse():null;
