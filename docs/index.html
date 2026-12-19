@@ -297,16 +297,17 @@ const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
+const EASE_LO=.6,EASE_END=700;
 const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(Math.max(0,d-500)/3000,1.3);
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=p.scale;
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
-  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,hpM=baseHp*dh,dmM=rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist));
-  const openingDmg=practice||boss||el?1:1-.15*clamp(1-G.dist/500,0,1);
+  const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
+  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,hpM=baseHp*dh*ease,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist));
   const e={boss,elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((16+lvl*9)*hpM),
-    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM*openingDmg)),
+    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh))}; // XP follows only the square root of the depth HP, so levels do not run away
@@ -788,7 +789,12 @@ function die(){
   if(practice){toast("Try again","#ffb04a");return}
   const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
-  const n=free();
+  let n=free();
+  if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
+    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","agi"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
+    stats=calc();G.hp=stats.maxHp;renderStats();save();
+    toast("You fell! Unspent points went to Strength, Vitality and Agility (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
+  }else
   toast(n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -100m","#ff8a7a");
   if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
 }
@@ -809,7 +815,7 @@ function spawnEncounter(dt){
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
     const roll=Math.random();
-    G.waveLeft=G.dist>=250&&roll<.22?3:G.dist>=45&&roll<.55?2:1;
+    G.waveLeft=G.dist>=400&&roll<.22?3:G.dist>=120&&roll<.5?2:1;
     G.waveDelay=0;
   }
   G.waveDelay-=dt;
