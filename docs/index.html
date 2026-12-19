@@ -384,6 +384,16 @@ function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP
 const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_BOSS_CAP=3,ADAPT_ELITE_CAP=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
+// Biome modifiers (difficulty plan step 7): from the route's second pass, four biomes punish one way of stacking, so where a
+// build is weak changes with the scenery. The biome follows the world rig's route (120 m each, looping).
+const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
+  "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
+const BIOME_MOD_FROM=1440;
+function biomeMod(){
+  if(practice||G.dist<BIOME_MOD_FROM||typeof worldRig==="undefined")return null;
+  const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length];
+  return BIOME_MOD[b?.name]?{key:BIOME_MOD[b.name][0],text:b.name.toUpperCase()+" · "+BIOME_MOD[b.name][1]}:null;
+}
 const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
@@ -1017,11 +1027,15 @@ function update(dt){
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
-  {const f=Math.pow(.985,dt),busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter"));G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f} // fighting time includes out-of-reach dashes
+  const busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter")); // fighting, out-of-reach dashes included
+  {const f=Math.pow(.985,dt);G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f}
+  if(G.mod==="burn"&&busy&&G.inv<=0){G.hp-=stats.maxHp*.01*dt;if(G.hp<=0){G.hp=0;die();return}} // 1% of max HP per second, guard does not help
   G.walk=!inRange&&(G.hs==="home"||G.hs==="enter");
   const altitude=RIG.chars[S.look.armour]?.flight?1:0;
   G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
-  const sp=WALK*stats.walk*(1+.3*G.lift);
+  const mod=biomeMod();
+  if((mod?.key||null)!==(G.mod||null)){G.mod=mod?.key||null;if(mod){toast(mod.text,"#9fdcff");G.toastT=3}}
+  const sp=WALK*stats.walk*(1+.3*G.lift)*(G.mod==="chill"?.8:1);
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
     if(G.lift<.05&&G.dustT<=0){G.dustT=.16/stats.walk;const ft=rigPt(S.look.body,"feet");G.parts.push({x:(ft?G.hx+(rnd(0,1)<.5?ft[0]:ft[1])*RIG_K-RIG.master.ground[0]*RIG_K:G.hx-6)+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
     if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
@@ -1032,7 +1046,7 @@ function update(dt){
       if(!rec&&m%500){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
   }
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
-    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen)}}
+    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1))}}
   G.lunge=Math.max(0,(G.lunge||0)-dt);
   const lunging=G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
   if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
@@ -1136,7 +1150,7 @@ function attackTap(){
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
   const tgt=heroTarget();
   const w=S.look.weapon;
-  const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
+  const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1)*(G.mod==="chill"?1.2:1);
   const chained=G.hs==="combo";G.blendPose=chained?G.lastPose??null:null;G.blendRot=chained?G.lastRot??null:null;
   if(G.chainT>0&&G.combo<2)G.combo++;
   else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
@@ -1159,7 +1173,7 @@ function whiff(){
 function heroHit(tgt,i){
   const fin=i===2;
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
-  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const hp=rigPt(tgt.rig,"hit"),k=foeScale(tgt),cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*.8:18*tgt.size),cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0):GY-(fin?46:56)*Math.min(tgt.size,1.6); // spark on the body's leading edge
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
@@ -1179,7 +1193,7 @@ function heroHit(tgt,i){
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
-  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
+  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1));
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
   if(tgt.summoner&&tgt.hp>0&&tgt.hp<tgt.maxHp*.5){tgt.summoner=false;summon(tgt)} // once, at half health
   if(tgt.hp<=0)killEnemy(tgt);
@@ -1511,6 +1525,7 @@ function hud(c,accent){
   const dx=W-8-MENU_W-8-dw;
   c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
   c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
+  if(G.mod){const t=G.mod.toUpperCase();c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10;c.fillStyle="#000a";c.fillRect(dx+dw-tw,y+h+2,tw,13);c.fillStyle="#9fdcff";c.fillText(t,dx+dw-tw/2,y+h+9)} // active biome modifier stays readable after its toast
   if(practice){
     c.fillStyle=accent&&!reducedEffects?"#fff4cc":"#24162c";c.fillText(enemyName(practice)+"  ·  NOT SAVED",W/2,43);
   }
