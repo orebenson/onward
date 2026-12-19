@@ -320,6 +320,7 @@ function enemyLoadout(e){
 const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
 const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
+const PILE_WAIT=15; // melee foes wait this far behind their spot and step in to swing
 const HOP_T=.4,HOP_V=300,HOP_REST=2.6; // shooter retreat hop: duration, speed, rest
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
@@ -394,18 +395,19 @@ function enemyContact(e){
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
+  if(!ranged(e))e.step=(e.step??PILE_WAIT)+((e.atk>0&&e.atk<e.end?0:PILE_WAIT)-(e.step??PILE_WAIT))*Math.min(1,dt*14); // drawn only: waiting half a step back, in for the swing
   e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
   const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
   // Hold the file on the hero's right even when a faster follower reaches the front.
-  // Melee behind melee packs into a tight row on the same ground (owner, 2026-12-19), so a mob visibly swings at the hero
-  // together instead of queueing in a file. No depth offset: the owner wants them side by side, partly overlapping.
+  // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
+  // px apart only so they don't read as one sprite. Seeing every body does not matter; drawEnemy steps the attacker in.
   const pack=front&&!ranged(e)&&!ranged(front);
   e.rank=pack?Math.min(3,(front.rank||0)+1):0;
-  const gap=pack?22+10*Math.min(1.6,e.size):28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
+  const gap=pack?2+e.seed%5:28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
   const lane=front?front.x+gap:-Infinity;
-  const floor=Math.max(HX+meleeRange(e),G.hx+20,lane);
+  const floor=pack?Math.max(G.hx+20,lane):Math.max(HX+meleeRange(e),G.hx+20,lane); // a piled foe takes the front foe's spot, whatever its own reach
   e.x=Math.max(floor,e.x-scroll*dt);
   // Shooters keep their distance (owner, 2026-12-19): when the hero closes in they hop back, then need a rest before
   // the next hop, so walking at them still catches them and the hero can always hit back.
@@ -423,7 +425,7 @@ function updateEnemy(e,dt,scroll,front){
     }
     return;
   }
-  const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK*Math.max(1,e.rank||0)); // a second-rank melee foe reaches past the front one
+  const position=pack?floor:Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK*Math.max(1,e.rank||0)); // a second-rank melee foe reaches past the front one
   e.moving=e.x>position+.5;e.ready=false;
   if(e.moving){
     const speed=e.waveFollower?Math.max(96,e.spd):e.spd;
@@ -472,7 +474,8 @@ function drawShots(c){
 function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
   const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
-  c.save();pullIntoVoid(c,e,e.x+e.ko,GY);c.translate(e.x+e.ko,GY-hop);
+  const dx=e.x+e.ko+(e.step||0);
+  c.save();pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
   if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
@@ -496,7 +499,7 @@ function drawEnemy(c,e,t,noBar,ink){
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=e.x+e.ko,bw=34*Math.max(1,s*.8),by=Math.max((practice?55:42)*VIEW_W/W,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=dx,bw=34*Math.max(1,s*.8),by=Math.max((practice?55:42)*VIEW_W/W,GY-(e.boss?146:127)*rs-12-(e.p.airborne||e.p.family==="flying"?22:0));
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
   const wq=e.atk?(e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
@@ -941,7 +944,7 @@ function update(dt){
         const {level}=G.meteorCast;G.meteorCast=null;fireMove("meteor",level,true);
       }
     }
-    heroCombat(tgt,dt);
+    heroCombat(heroTarget(),dt); // the walk still follows the nearest foe; blows go to the one on top of the pile
   }
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
@@ -966,6 +969,13 @@ function chooseExchange(tgt){
   return weaponExchange(style,next);
 }
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
+// Pile draw order: far before near, attackers over waiters, the newest windup on top. heroTarget hits that top foe.
+const pileOrder=(a,b)=>(a.atk>0)-(b.atk>0)||(a.atk>0?b.atk-a.atk:b.x-a.x);
+function heroTarget(){
+  let near=null,top=null;
+  for(const e of G.enemies){if(e.dead>0)continue;if(!near||e.x<near.x)near=e;if(e.atk>0&&!ranged(e)&&e.x-HX<=heroReach(e)&&(!top||e.atk<top.atk))top=e}
+  return top||near;
+}
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.meteorCast)return;
@@ -999,7 +1009,7 @@ function dodgeTap(){
 }
 function attackTap(){
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
-  const tgt=G.enemies.filter(e=>e.dead<=0).reduce((a,e)=>!a||e.x<a.x?e:a,null);
+  const tgt=heroTarget();
   const w=S.look.weapon;
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
   if(G.chainT>0&&G.combo<2)G.combo++;
@@ -1274,7 +1284,7 @@ function render(){
   c.globalAlpha=1;
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
-  for(const e of [...G.enemies].sort((a,b)=>b.x-a.x))drawEnemy(c,e,G.t,false,ink); // far ones first, so the nearest foe overlaps them
+  for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
   const toWorld=swingTrail?c.getTransform().inverse():null;
