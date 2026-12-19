@@ -37,7 +37,7 @@
   #atk small{display:block;font-size:10px;letter-spacing:0;color:#ffd9a8;margin-top:2px}
   #atk b{position:relative;font-weight:400}#atk small{position:relative}
   #atkFill{position:absolute;inset:0;background:#000b;transform-origin:left;transform:scaleX(0);pointer-events:none}
-  #atk:active{transform:translateY(2px);box-shadow:none}
+  #atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
   #atk.no{animation:nope .25s}
   @keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
@@ -519,11 +519,11 @@ function noise(dur,vol,type,freq,at=0){
 function sfx(name){
   if(!AC||muted||AC.state!=="running")return;
   switch(name){
-    case"hit":noise(.07,.35,"bandpass",2400);tone(260,110,.08,"square",.05);break;
+    case"hit":noise(.08,.45,"bandpass",2400);tone(240,90,.1,"square",.08);tone(90,50,.09,"sine",.25);break;
     case"heavy":noise(.14,.5,"lowpass",1400);tone(160,45,.2,"sine",.45);break;
     case"crit":noise(.14,.5,"lowpass",1800);tone(150,40,.22,"sine",.45);tone(1300,2100,.14,"triangle",.12,.02);break;
     case"block":tone(950,900,.07,"square",.06);tone(1420,1380,.12,"triangle",.08,.01);noise(.04,.25,"highpass",3000);break;
-    case"swing":noise(.13,.2,"bandpass",900);break;
+    case"swing":noise(.11,.22,"bandpass",1100);tone(420,1100,.09,"sine",.04);break;
     case"death":tone(320,55,.32,"sawtooth",.08);noise(.25,.3,"lowpass",900);break;
     case"hurt":tone(190,95,.14,"square",.08);noise(.06,.3,"bandpass",1200);break;
     case"record":tone(784,784,.09,"triangle",.15);tone(1047,1047,.09,"triangle",.15,.09);tone(1319,1319,.14,"triangle",.15,.18);break;
@@ -753,7 +753,7 @@ function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
 function impact(x,y,power){
   G.fx.push({k:"ring",x,y,t:0,p:power});
   burst(x,y,"#fff",Math.round(3+power*3));
-  G.shake=Math.max(G.shake,Math.min(9,1+power*2.5));
+  G.shake=Math.max(G.shake,Math.min(10,2+power*3.2));
 }
 function slash(x,y,power,crit,i,stroke){
   G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:stroke?.arc??[-.5,.6,0][i]??0,thrust:stroke?.thrust});
@@ -934,9 +934,9 @@ function heroCombat(tgt,dt){
     const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
     const fin=G.combo===2,d=sd*(fin?1.3:1);
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
-    if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?6*Math.sin(Math.PI*G.atkAnim):0))-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
-    // the swing lands 45% in; with nothing in reach it simply whiffs
-    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
+    if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?12:6)*Math.sin(Math.PI*G.atkAnim))-G.hx)*Math.min(1,dt*18); // every swing steps into the target, the finisher further
+    // the swing lands about a third in, so a tap is felt at once; with nothing in reach it simply whiffs
+    if(!G.hitDone&&G.swT>=d*.36){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
     if(G.swT>=(fin?d+.1:per)){G.hs="home";G.atkAnim=0}
   }
 }
@@ -966,13 +966,13 @@ function heroHit(tgt,i){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
     tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
   }else{
-    tgt.hurt=fin||crit?.18:.12;tgt.ko=Math.min(50,tgt.ko+(fin?30:12)*pw/tgt.size);
+    tgt.hurt=fin||crit?.2:.14;tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
     impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
-  else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin)hitstop(.07);
+  else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
@@ -1230,7 +1230,7 @@ function render(){
   if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)} // lean into the dash, back on the retreat
   if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
     const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
-    if(a<.45){const q=a/.45;sx=1+.04*q*k;sy=1-.04*q*k;r=-.06*q*k}else if(a<.65){const q=1-(a-.45)/.2;sx=1-.05*q*k;sy=1+.05*q*k;r=.08*q*k}
+    if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
     c.translate(hx,hy);c.rotate(r+.14*aerialDive()+swing*(stroke?.arc??0)*.15);c.scale(sx,sy);c.translate(-hx,-hy)}
   if(ink)c.filter=ink;
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
