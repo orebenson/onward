@@ -14,7 +14,7 @@ Keep the approved wrist, hand mask and 94% display scale. Use master.shoulders, 
 
 Read OUTLINE.md before authoring or accepting new art. It defines the mandatory outer stroke, material shading and four-way comparison. Its visual checks supplement the current geometry validator. Preserve the original 18 native assets and the current calibrated eyes. Use the donor sheet, assembled view and matching references together.
 
-Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. Do not redraw existing assets for assembly.
+Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. The game uses the weapon's farthest opaque pixel from the grip as its contact point: `tools/assemble.py` publishes it as `manifest.tips`, and it sets reach and the moment a hit lands. Keep nothing opaque beyond the real tip. Do not redraw existing assets for assembly.
 
 ## Ears
 
@@ -55,6 +55,16 @@ Use separate armour, helmet, accessory, weapon and shield slots over a complete 
 ## Game wiring
 
 The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies are characters with `"enemy": "small"` or `"big"` in `rig.json` (listed under `enemies` in the manifest, kept out of the LOOK pickers); the hero defaults to `samurai`. Keep those folders valid.
+
+## Measured combat data
+
+`tools/assemble.py` measures these from the art and publishes them in the manifest. The game reads them; never hand-tune the matching numbers in code.
+
+- `tips`: each weapon's contact point (farthest opaque pixel from the grip). It sets reach, the moment a hit lands and where arrows and spells leave a bow or staff.
+- `trails`: swing trail colour per weapon, from the tip half of the blade.
+- `points` per character, in logical canvas units: `body` box (hurtbox), `bar` (health bar), `hit` (spark point, the body's leading edge), `core` (buff glow), `feet` (left x, right x, ground y). Override any of them with a `points` object in `rig.json` when the measurement misreads the art.
+- `gear_stats`: optional `"stats": {"rarity": "Rare", "fx": {"dmgP": 0.1}}` in `equipment/<id>/rig.json` fixes a piece's rarity and stats; without it the game picks them by unlock depth.
+- Optional `combat.standoff` (game px) sets how far back a ranged enemy holds; the default is 280 for arrows and 260 for spells.
 
 ## Gear shading
 
