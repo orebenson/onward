@@ -33,11 +33,10 @@
   .tab:before{left:12px}.tab:after{right:12px}
   #tabs .tab{letter-spacing:1px;padding-left:0;padding-right:0}#tabs .tab:before{left:7px}#tabs .tab:after{right:7px} /* three tabs: keep the dots clear of the lettering */
   .tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
-  #acts{display:flex;gap:8px;flex:none;margin:8px 10px 0}
-  #dodge{flex:1;position:relative;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#4a8fc0,#24506f);color:#e6f6ff;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #0d2333;box-shadow:0 3px 0 #0d2333;touch-action:manipulation;user-select:none}
+  #dodge{flex:1;position:relative;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#4a8fc0,#24506f);color:#e6f6ff;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #0d2333;box-shadow:0 3px 0 #0d2333;touch-action:manipulation;user-select:none}
   #dodge b{font-weight:400}
   #dodge:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
-  #atk{position:relative;overflow:hidden;flex:1;margin:0;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
+  #atk{position:relative;overflow:hidden;flex:1;margin:0;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
   #atk small{display:block;font-size:10px;letter-spacing:0;color:#ffd9a8;margin-top:2px}
   #atk b{position:relative;font-weight:400}#atk small{position:relative}
   #atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
@@ -104,9 +103,9 @@
   #menu{display:none;position:absolute;right:8px;top:42px;z-index:5;flex-direction:column;gap:4px;padding:5px;background:#3a1d0e;border:2px solid #271108;box-shadow:0 3px 0 #1e0d07;line-height:1}
   #menu.on{display:flex}
   /* Pause and speed sit on the ground, bottom left of the combat view (owner, 2026-12-19), not in the menu */
-  #quick{position:absolute;left:8px;bottom:8px;z-index:4;display:flex;gap:6px;line-height:1}
-  #quick button{width:38px;height:30px;padding:0;border:2px solid #2e1d0e;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 13px/1 "Russo One",system-ui,sans-serif}
-  #quick button:active{transform:translateY(2px);box-shadow:none}
+  #quick{position:absolute;left:8px;right:8px;bottom:6px;z-index:4;display:flex;align-items:flex-end;gap:6px;line-height:1} /* DODGE and ATTACK share this ground row (owner, 2026-12-19) */
+  #quick>#pause,#quick>#spd{flex:none;width:38px;height:40px;padding:0;border:2px solid #2e1d0e;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 13px/1 "Russo One",system-ui,sans-serif}
+  #quick>#pause:active,#quick>#spd:active{transform:translateY(2px);box-shadow:none}
   #menu>*{display:block;min-width:150px;padding:8px 10px;border:2px solid #271108;border-radius:0;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:400 12px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-align:left;text-decoration:none;box-shadow:var(--edge)}
   #menu>[hidden]{display:none}
   #menu>:active,#menuBtn:active{transform:translateY(2px);box-shadow:none}
@@ -129,10 +128,9 @@
 <body>
 <canvas id="fs"></canvas>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="quick"><button id="pause" aria-label="Pause">&#10074;&#10074;</button><button id="spd" aria-label="Speed">x1</button></div><div id="menu"><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="quick"><button id="pause" aria-label="Pause">&#10074;&#10074;</button><button id="spd" aria-label="Speed">x1</button><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b></button></div><div id="menu"><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
-    <div id="acts"><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b></button></div>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
   </div>
