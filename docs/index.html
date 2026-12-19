@@ -938,8 +938,15 @@ function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
 // power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
-function impact(x,y,power){
-  G.fx.push({k:"ring",x,y,t:0,p:power});
+function impact(x,y,power,angle=0,defeat=0){
+  const progress=Math.max((G.dist||0)/500,((S.lvl||1)-1)/6);
+  const surge=reducedEffects?0:Math.min(5,Math.sqrt(progress*3));
+  if(defeat&&!reducedEffects){
+    const active=G.fx.filter(f=>f.k==="nova");
+    if(active.length>=3&&defeat===2)G.fx.splice(G.fx.indexOf(active[0]),1);
+    if(active.length<3||defeat===2)G.fx.push({k:"nova",x,y,t:0,surge,boss:defeat===2,life:.72});
+  }
+  G.fx.push({k:"ring",x,y,t:0,p:power,angle,surge:defeat?0:surge});
   burst(x,y,"#fff",Math.round(3+power*3));
   G.shake=Math.max(G.shake,Math.min(10,2+power*3.2));
 }
@@ -949,10 +956,59 @@ function slash(x,y,power,crit,i,stroke){
 function drawFx(c){
   c.save();c.lineCap="round";
   for(const f of G.fx){
-    if(f.k==="ring"){
+    if(f.k==="nova"){
+      if(reducedEffects)continue;
+      const waves=1+Math.floor(f.surge*.6)+(f.boss?2:0);
+      c.save();c.translate(f.x,f.y);c.globalCompositeOperation="lighter";
+      for(let i=0;i<waves;i++){
+        const q=(f.t-i*.06)/.42;
+        if(q<0||q>=1)continue;
+        const radius=(1-(1-q)**3)*(54+f.surge*13+i*12)*(f.boss?1.55:1);
+        c.save();c.rotate(i*2.4+q*.4);c.scale(1,i%2?.38:.86);
+        c.globalAlpha=(1-q)**2;c.strokeStyle=c.fillStyle=["#ffab35","#33ddff","#ad56ff"][i%3];
+        c.lineWidth=6*(1-q);c.beginPath();c.arc(0,0,radius,0,TAU);c.stroke();
+        c.beginPath();
+        for(let j=0;j<14;j++){
+          c.rotate(TAU/14);
+          c.moveTo(radius*.72,0);c.lineTo(radius,-5);
+          c.lineTo(radius*(j%2?1.25:1.72),0);c.lineTo(radius,5);c.closePath();
+        }
+        c.fill();c.restore();
+      }
+      c.restore();
+    }else if(f.k==="ring"){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();
       c.strokeStyle="#ffe08a";c.lineWidth=3*(1-q)+1;c.beginPath();c.arc(f.x,f.y,r,0,TAU);c.stroke();
+      if(!reducedEffects){
+        const reach=34+17*Math.min(f.p,3),fade=1-q;
+        c.save();c.translate(f.x,f.y);c.rotate(f.angle);
+        c.globalCompositeOperation="lighter";
+        const s=f.surge;
+        // Offset crescents wrap the hit while the forks follow the weapon.
+        for(let i=0;i<Math.floor(s);i++){
+          const a=i*2.4+q*(i%2?-2:2),d=(23+8*i)*(1+q);
+          c.strokeStyle=["#31eeff","#b354ff","#ff485c","#33ffba","#ffb52e"][i];
+          c.globalAlpha=fade*.76;c.lineWidth=4;
+          c.beginPath();c.arc(0,0,d,a,a+1.9);c.stroke();
+          c.save();c.rotate((i%2?-1:1)*(.24+i*.27));
+          const length=reach*(1.1+s*.27)*(1+q*.7);
+          c.beginPath();c.moveTo(12,0);
+          for(let k=1;k<=8;k++)c.lineTo(length*k/8,Math.sin(k*13.9+i*7+q*6)*11);
+          c.globalAlpha=fade*.32;c.lineWidth=10;c.stroke();
+          c.globalAlpha=fade;c.lineWidth=4;c.stroke();
+          c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke();c.restore();
+        }
+        for(let j=0;j<7;j++){
+          const a=(j-3)*.36,len=reach*(1+s*.17)*(j%2?.72:1)*(1+q);
+          c.save();c.rotate(a);
+          c.globalAlpha=fade*.85;c.fillStyle=j%2?"#ff7833":"#ffda64";
+          c.beginPath();c.moveTo(len*q,0);c.lineTo(len*(.4+.6*q),-3*fade);
+          c.lineTo(len,0);c.lineTo(len*(.4+.6*q),3*fade);c.fill();
+          c.restore();
+        }
+        c.restore();
+      }
     }else if(f.k==="block"){
       const q=f.t/.24;
       c.save();c.translate(f.x,f.y);c.globalAlpha=1-q;
@@ -1218,7 +1274,7 @@ function heroHit(tgt,i){
     tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
   }else{
     tgt.hurt=fin||crit?.2:.14;if(!tgt.unyielding)tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
-    impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
+    impact(cx,cy,pw,G.exchange?.[i]?.arc??[-.5,.6,0][i]);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
@@ -1308,14 +1364,14 @@ function fireMove(id,L,landing=false){
 }
 function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
-  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){G.fails=0;sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}
   if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt}G.parts=G.parts.filter(p=>p.t<p.l);
-  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24));
+  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)));
   G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
   for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
   const boss=G.enemies.find(e=>e.boss);

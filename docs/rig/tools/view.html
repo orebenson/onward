@@ -239,7 +239,9 @@ get('play').onclick=()=>playMove()
 move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(weaponCombo){
- const S={look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
+ // Studio has no campaign geometry cache. Use the shared reach functions’ unloaded-art paths.
+ const strikeFront=()=>null,bodyFront=()=>null,enemyLoadout=()=>null,rigPt=()=>null,RIG_K=K
+ const S={lvl:clamp(+get("lvl").value||1,1,99),look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
  const G={t:0,lastTap:-9,chainT:0,taps:0,enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
@@ -255,8 +257,6 @@ function showcase(weaponCombo){
   B.text.length=0
   float(x/K,Math.max(168,GY/K-155*B.sc),hits===1?txt:total+' · '+hits+' hits',col)
  }
- // Studio poses use the shared reach fallback without a campaign texture cache.
- const strikeFront=()=>null,bodyFront=()=>null,rigPt=()=>null,foeScale=e=>K*e.size,foeFront=e=>30*e.size,enemyLoadout=()=>({})
  /*MOVES*/
  // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
  stats.moves=MOVES
@@ -325,7 +325,7 @@ function showcase(weaponCombo){
    for(const hit of pending)if(!hit.done&&elapsed>=hit.at){hit.fn();hit.done=true}
    B.fx+=enemy.ko/K;B.fHurt=enemy.hurt
    for(const f of G.fx)f.t+=dt
-   G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24))
+   G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)))
    for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt}
    G.zoom*=Math.exp(-9*dt);G.shake=Math.max(0,G.shake-20*dt)
    const shake=reducedEffects?G.shake*.25:G.shake
@@ -623,7 +623,7 @@ requestAnimationFrame(draw)
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
-   moves:[span('const extraReach=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
+   moves:[span('const foeScale=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
     span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}
