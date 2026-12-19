@@ -121,7 +121,7 @@
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
-    <button id="atk"><span id="atkFill"></span><b>⚔️ ATTACK</b><small>tap 1-3 times: swing, 2-hit, 3-hit combo</small></button>
+    <button id="atk"><span id="atkFill"></span><b>ATTACK</b></button>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
   </div>
@@ -484,7 +484,7 @@ function drawEnemy(c,e,t,noBar,ink){
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={cd:{},want:0,lock:0,lockMax:1,grace:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const G={cd:{},lock:0,lockMax:1,chainT:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
@@ -802,7 +802,7 @@ function addXp(n){
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;G.xpShow=0;G.lvlFlash=.6;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.dead=2;G.want=0;G.waiting=false;G.lock=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
+  G.dead=2;G.lock=0;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
@@ -918,63 +918,40 @@ function chooseExchange(tgt){
   }
   const last=G.lastBladeExchange??-1;
   // An incoming enemy near the edge of reach gets a thrust-led opening.
-  const atReach=tgt.x-HX>heroReach(tgt)-10;
+  const atReach=!!tgt&&tgt.x-HX>heroReach(tgt)-10; // no target at all (a swing at thin air) is not at reach
   const next=atReach&&!G.bladeAtReach&&last!==1?1:(last+1)%BLADE_EXCHANGES.length;
   G.lastBladeExchange=next;G.bladeAtReach=atReach;
   return weaponExchange(style,next);
 }
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
-// ATTACK row: 1 tap = a swing, 2 = two-hit, 3 = three-hit with the heavy finisher. Taps just before or after a swing
-// extend the string; a longer string leaves less recovery per hit, so three taps are the best damage over time.
-function endChain(){
-  const n=Math.max(1,G.combo),i=G.exchangeInterval??stats.atkInt;
-  G.lockMax=G.lock=i*[.5,.45,.3][Math.min(n,3)-1];
-  G.waiting=false;G.want=0;G.hs="back";G.atkAnim=0;
-}
-function attackTap(){
-  const live=G.enemies.filter(e=>e.dead<=0),tgt=live.reduce((a,e)=>!a||e.x<a.x?e:a,null);
-  const btn=$("#atk");
-  if(G.dead>0||G.meteorCast||G.scene?.targets)return;
-  if(G.hs==="home"||G.hs==="enter"){
-    if(!tgt||tgt.x-HX>heroReach(tgt)||G.lock>0){btn.classList.remove("no");void btn.offsetWidth;btn.classList.add("no");return}
-    G.hs="dash";G.combo=0;G.want=1;G.waiting=false;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;
-    G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
-    return;
-  }
-  if(G.hs==="dash"||G.hs==="combo"){
-    if(G.want<3)G.want++;
-    if(G.waiting){G.waiting=false;G.swT=0;G.hitDone=false;G.atkAnim=.01}
-  }
-}
 function heroCombat(tgt,dt){
-  G.atkT-=dt;G.lock-=dt;G.inv-=dt;G.buff-=dt;
+  G.atkT-=dt;G.lock-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
-  if(G.hs==="home"){
-    const inReach=live&&tgt.x-HX<=heroReach(tgt);
-    if(!inReach)G.hx=Math.max(HX,G.hx-BACK*dt);
-  }
-  if(G.hs==="dash"){
-    if(!live)G.hs="back";
-    else{const gx=Math.max(HX,tgt.x-standOff(tgt));G.hx+=clamp(gx-G.hx,-BACK*dt,DASH*dt);if(Math.abs(G.hx-gx)<=.5){G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false}}
-  }
+  if(G.hs==="home"&&G.hx!==HX)G.hx+=clamp(HX-G.hx,-BACK*dt,BACK*dt);
   if(G.hs==="combo"){
     const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
     const fin=G.combo===2,d=sd*(fin?1.3:1);
-    if(!G.waiting)G.swT+=dt;
-    G.atkAnim=G.waiting?0:Math.max(.01,Math.min(1,G.swT/d));
+    G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?6*Math.sin(Math.PI*G.atkAnim):0))-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
-    if(!G.waiting&&!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
-    if(!G.waiting&&G.swT>=(fin?d+.1:per)){
-      G.combo++;G.swT=0;G.hitDone=false;
-      if(!live||tgt.dead>0||G.combo>=3)endChain();
-      else if(G.combo<G.want)G.atkAnim=.01;
-      else{G.waiting=true;G.grace=.3;G.atkAnim=0} // short window for one more tap to extend the string
-    }
-    if(G.waiting){G.grace-=dt;if(G.grace<=0)endChain()}
+    // the swing lands 45% in; with nothing in reach it simply whiffs
+    if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
+    if(G.swT>=(fin?d+.1:per)){G.hs="home";G.atkAnim=0}
   }
-  if(G.hs==="back"){G.atkAnim=0;G.hx=Math.max(HX,G.hx-BACK*dt);if(G.hx<=HX)G.hs="home"}
+}
+// ATTACK row: every tap swings at once, wherever the enemy is; nothing queues. Taps close together chain into a
+// 3-hit string (the third is the heavy finisher). A swing can start again once one attack interval has passed, which
+// the shadow on the row shows; Agility shortens it.
+function attackTap(){
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.lock>0)return;
+  const tgt=G.enemies.filter(e=>e.dead<=0).reduce((a,e)=>!a||e.x<a.x?e:a,null);
+  const w=S.look.weapon;
+  const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
+  if(G.chainT>0&&G.combo<2)G.combo++;
+  else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
+  G.chainT=interval+.45;G.lockMax=G.lock=interval;
+  G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false;sfx("swing");
 }
 function heroHit(tgt,i){
   const fin=i===2;
@@ -1089,16 +1066,30 @@ function updateFx(dt){
 // Draws characters from docs/rig/ (JS port of rig/tools/view.html draw()). Parts are composed per slot
 // from a loadout, so anything added to the rig shows up via manifest.json.
 const RIG={failed:{},ready:false,master:null,manifest:null,chars:{},imgs:{},loading:{}};
-// ?r=<time> (set by the temporary UPDATE button) makes every rig file bypass the browser cache.
-const BUST=new URLSearchParams(location.search).get("r"),bust=u=>BUST?u+"?r="+BUST:u;
-$("#refresh").onclick=()=>{location.href=practice?"rig/?enemy="+encodeURIComponent(practice):location.pathname+"?r="+Date.now()};
-const rigJson=u=>fetch(bust(u),BUST?{cache:"reload"}:undefined).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
+// GET LATEST. A home-screen (standalone Safari) app keeps serving cached copies of the page and its files, so the button
+// (1) force-refetches the page under every URL a bookmark may use, plus its scripts, into the HTTP cache,
+// (2) then opens the page with ?r=<time>, and in that mode (BUST) every rig file is also force-refetched under its normal
+// URL. So the next plain launch of the bookmark finds fresh copies too. GitHub Pages itself takes about a minute to deploy.
+const BUST=new URLSearchParams(location.search).get("r");
+const rigUrl=u=>fetch(u,BUST?{cache:"reload"}:undefined);
+async function getLatest(btn){
+  btn.disabled=true;btn.textContent="UPDATING…";
+  const root=location.pathname.replace(/rig\/(index\.html)?$/,"").replace(/[^/]*$/,"");
+  const urls=new Set([location.pathname,root,root+"index.html",root+"rig/",root+"rig/index.html",...[...document.scripts].map(x=>x.src).filter(Boolean)]);
+  await Promise.allSettled([...urls].map(u=>fetch(u,{cache:"reload"})));
+  try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+  location.replace(location.pathname+"?r="+Date.now());
+}
+$("#refresh").onclick=()=>{if(practice)location.href="rig/?enemy="+encodeURIComponent(practice);else getLatest($("#refresh"))};
+const rigJson=u=>rigUrl(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
   const dir=(RIG.manifest.equipment?.includes(id)?"rig/equipment/":"rig/characters/")+id+"/";
   return RIG.loading[id]=rigJson(dir+"rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
-    im.src=bust(dir+"parts/"+k+".png");RIG.imgs[id+"/"+k]=im;
+    const u=dir+"parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
+    if(BUST)rigUrl(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{im.src=URL.createObjectURL(b)}).catch(()=>{im.src=u}); // refetched under its normal URL, shown from the blob
+    else im.src=u;
   }))).then(()=>{RIG.chars[id]=j}))
   .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
 }

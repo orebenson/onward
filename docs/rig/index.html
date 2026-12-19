@@ -2484,7 +2484,15 @@ get('rand').onclick=()=>{
  renderGear();syncControls();if(get('moves').classList.contains('on'))playMove()
 }
 // Reloads past the browser cache (same trick as the game's Get latest) and keeps the chosen ?enemy.
-get('refresh').onclick=()=>{const q=new URLSearchParams(location.search);q.set('r',Date.now());location.href=location.pathname+'?'+q}
+// Home-screen (standalone Safari) apps keep serving cached copies, so first force-refetch this page under every URL a
+// bookmark may use, plus the game page and its scripts, then open with a fresh ?r=. GitHub Pages itself takes about a minute to deploy.
+get('refresh').onclick=async()=>{
+  const btn=get('refresh');btn.disabled=true;btn.textContent='Updating…';
+  const root=location.pathname.replace(/rig\/(index\.html)?$/,'').replace(/[^/]*$/,'');
+  const urls=new Set([location.pathname,root,root+'index.html',root+'rig/',root+'rig/index.html',root+'weapon-moves.js',...[...document.scripts].map(x=>x.src).filter(Boolean)]);
+  await Promise.allSettled([...urls].map(u=>fetch(u,{cache:'reload'})));
+  try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+  const q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q)}
 // Download, or open the share sheet where the browser supports sharing files. Exports the hero alone on a transparent background.
 get('save').onclick=()=>{
  const t=performance.now(),r=collect(hero.value,uiSel(),clip.value,sine(t,m.clips[clip.value]),t)
