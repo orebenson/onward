@@ -41,6 +41,12 @@
   .row{display:flex;align-items:center;gap:8px;background:linear-gradient(#ffbb5914,#48160440),var(--grain),#854622;padding:7px 8px;margin-bottom:9px;text-shadow:0 2px #351707}
   .row:nth-child(odd){background-position:105px 0}
   .row.move{background:linear-gradient(#ffd77a26,#2a060366),var(--grain),#6b2416;border-color:#e9b453}
+  .row[data-mv]{position:relative;overflow:hidden;cursor:pointer;user-select:none}
+  .row[data-mv]>*:not(.cd):not(.cs){position:relative}
+  .row .cd{position:absolute;inset:0;background:#000a;transform-origin:left;transform:scaleX(var(--f,0));pointer-events:none}
+  .row .cs{position:absolute;left:8px;width:34px;text-align:center;top:50%;transform:translateY(-50%);font-size:18px;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000}
+  .row[data-mv].rdy{box-shadow:inset 0 0 0 2px #ffd95a}
+  .row[data-mv]:active{filter:brightness(1.2)}
   .row.move .ic{background:radial-gradient(#7a2a12,#2a0c06);box-shadow:inset 0 0 0 2px #e9b453,0 1px #d08b49}
   .row.move .nm:after{content:"SPECIAL MOVE";display:block;color:#ffc95e;font-size:9px;letter-spacing:1px;margin-top:2px}
   .row.lk{background:var(--grain),#4a2a18;filter:grayscale(.85) brightness(.8)}
@@ -468,7 +474,7 @@ function drawEnemy(c,e,t,noBar,ink){
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={mvCd:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const G={cd:{},inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
@@ -837,6 +843,7 @@ function spawnEncounter(dt){
 
 function update(dt){
   G.t+=dt;
+  for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
   if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
@@ -908,7 +915,7 @@ function chooseExchange(tgt){
 }
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
 function heroCombat(tgt,dt){
-  G.atkT-=dt;G.mvCd-=dt;G.inv-=dt;G.buff-=dt;
+  G.atkT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
@@ -958,7 +965,6 @@ function heroHit(tgt,i){
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
-    tryMove(crit);
   }
 }
 function followThrough(tgt,weapon,stroke){
@@ -981,47 +987,21 @@ const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIN
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
   meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
-const MOVE_TRIGGERS={
-  blackhole:{label:"Two or more nearby enemies",when:({near})=>near>=2},
-  laststand:{label:"Below 35% health",when:({hp})=>hp<.35},
-  bloodrite:{label:"Below 65% health",when:({hp})=>hp<.65},
-  shieldcharge:{label:"Against a guarding enemy or incoming attack",when:({front,incoming})=>front.guarding||incoming},
-  timeslip:{label:"During an incoming heavy attack",when:({incoming})=>incoming},
-  storm:{label:"Against a boss or a crowd of three",when:({front,near})=>front.boss||near>=3},
-  cataclysm:{label:"At least two nearby enemies while below 75% health",when:({near,hp})=>near>=2&&hp<.75},
-  tempest:{label:"Critical finisher against a pair or crowd",when:({crit,near})=>crit&&near>=2},
-  meteor:{label:"Against an elite, a boss, or a pair or crowd",when:({front,near})=>front.elite||front.boss||near>=2},
-  whirlwind:{label:"At least two nearby enemies",when:({near})=>near>=2},
-  shockwave:{label:"Against a guarding enemy or a pair or crowd",when:({front,near})=>front.guarding||near>=2},
-  chain:{label:"At least two nearby enemies or a ranged enemy",when:({near,ranged})=>near>=2||ranged},
-  barrage:{label:"Against a ranged enemy or one above half health",when:({front,ranged})=>ranged||front.hp>front.maxHp*.5},
-  guillotine:{label:"Critical finisher or enemy below 40% health",when:({crit,front})=>crit||front.hp<front.maxHp*.4}
-};
-function tryMove(crit){
-  if(G.mvCd>0||G.meteorCast)return;
-  const candidates=Object.keys(MOVE_TRIGGERS).filter(id=>stats.moves[id]);
-  if(!candidates.length)return;
-  const live=G.enemies.filter(e=>!e.dead);
-  const front=live[0];if(!front)return;
-  const context={
-    front,crit,hp:G.hp/stats.maxHp,
-    near:live.filter(e=>e.x-G.hx<=heroReach(e)+96).length,
-    ranged:live.some(e=>e.style==="arrow"||e.style==="spell"),
-    incoming:live.some(e=>(e.boss||e.move==="slam"||e.move==="charge")&&e.atk>0&&e.atk<e.wind&&e.wind-e.atk<=.4)
-  };
-  const from=candidates.indexOf(G.lastMove)+1;
-  const order=candidates.slice(from).concat(candidates.slice(0,from));
-  const id=order.find(id=>MOVE_TRIGGERS[id].when(context));
-  if(!id)return;
-  G.lastMove=id;G.mvCd=stats.moveCooldown;fireMove(id,stats.moves[id]);
+// Moves are tapped in the STATS list. Each has its own cooldown (stronger moves wait longer, shortened by the same
+// cooldown stats as before); G.cd holds seconds left per move and is not saved.
+const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
+function useMove(id){
+  if(!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
+  G.cd[id]=moveCd(id);fireMove(id,stats.moves[id]);
 }
 const METEOR_WINDUP=.24;
 function fireMove(id,L,landing=false){
-  if(id==="tempest"&&G.enemies.some(e=>!e.dead))startScene(id,G.enemies.find(e=>!e.dead));
+  if(id==="tempest")startScene(id,G.enemies.find(e=>!e.dead)||{x:W*.6,size:1});
   if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]&&k!=="blackhole");for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
-  const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M||!alive.length)return;
+  const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M)return;
+  const aim=alive[0]||{x:W*.6,size:1}; // no enemy: the move still plays, it just hits nothing
   if(id==="blackhole"){
-    startScene(id,alive[0]);
+    startScene(id,aim);
     const scene=G.scene;
     scene.x=W*.64;scene.y=GY*.54;
     scene.damage=Math.round(stats.dmg*M.m*(1+.3*(L-1)));
@@ -1036,13 +1016,13 @@ function fireMove(id,L,landing=false){
     }
     return;
   }
-  startScene(id,alive[0]);
+  startScene(id,aim);
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
-  const targets=M.a?alive:[alive[0]],hits=1+(M.n||0)+(M.n?L>>1:0);
+  const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
@@ -1289,8 +1269,8 @@ function renderStats(){
   const row=s=>{
     const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
     // the negative delay keeps the glow's phase when the list re-renders mid-animation
-    return `<div class="row ${s.kind}${age<GLOW?" new":""}"${age<GLOW?` style="animation-delay:-${age}ms"`:""}><div class="ic">${s.ic}</div>
-      <div class="nm">${s.name}<small>${s.d}${s.kind==="move"&&MOVE_TRIGGERS[s.id]?` · ${MOVE_TRIGGERS[s.id].label}`:""}</small></div>
+    return `<div class="row ${s.kind}${age<GLOW?" new":""}"${s.kind==="move"&&v>0?` data-mv="${s.id}"`:""}${age<GLOW?` style="animation-delay:-${age}ms"`:""}>${s.kind==="move"&&v>0?'<div class="cd"></div><div class="cs"></div>':""}<div class="ic">${s.ic}</div>
+      <div class="nm">${s.name}<small>${s.d}${s.kind==="move"&&v>0?` · Tap to use · ${Math.round(moveCd(s.id))}s`:""}</small></div>
       <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
   // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
@@ -1322,7 +1302,8 @@ $("#stats").addEventListener("pointerdown",e=>{
 });
 for(const ev of["pointerup","pointercancel"])window.addEventListener(ev,holdStop);
 $("#stats").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-s]");if(!b)return;
+  const b=e.target.closest("button[data-s]");
+  if(!b){const r=e.target.closest("[data-mv]");if(r)useMove(r.dataset.mv);return}
   if(held){held=false;return} // the hold already applied this press
   const id=b.dataset.s,d=+b.dataset.d;
   if(id==="#"){mult=mult===1?5:mult===5?"max":1;renderStats();return}
@@ -1488,13 +1469,19 @@ if(practice)$("#reset").hidden=true; // Practice has no campaign save to reset
 function menuShow(on){$("#menu").classList.toggle("on",on);$("#menuBtn").classList.toggle("on",on);$("#menuBtn").setAttribute("aria-expanded",on)}
 $("#menuBtn").onclick=e=>{e.stopPropagation();menuShow(!$("#menu").classList.contains("on"))};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#menuBtn"))menuShow(false)});
+function moveUi(){ // shadow sweeps off a move row as it recharges; only touches rows that are on screen
+  for(const r of document.querySelectorAll("#stats [data-mv]")){
+    const id=r.dataset.mv,left=G.cd[id]||0,f=left>0?left/moveCd(id):0,k=f.toFixed(2),c=r.firstChild,t=c.nextSibling;
+    if(c.dataset.k===k)continue;c.dataset.k=k;c.style.setProperty("--f",k);t.textContent=left>0?Math.ceil(left)+"s":"";r.classList.toggle("rdy",left<=0);
+  }
+}
 function frame(now){
   const raw=Math.min(.05,(now-last)/1000);last=now;
   let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
   if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
   if(!paused)advanceScene(raw);
   if(!paused&&!G.scene?.targets)for(let i=0;i<speed;i++)update(dt);
-  render();
+  render();moveUi();
   const best=S.best||0;
   S.best=Math.max(best,G.dist);
   if(!practice&&Math.floor(best/10)<Math.floor(S.best/10))renderLook(); // refresh distance labels every 10 m as the pool grows
