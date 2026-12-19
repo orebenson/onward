@@ -320,7 +320,7 @@ function enemyLoadout(e){
 const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
 const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
-const PILE_WAIT=15; // melee foes wait this far behind their spot and step in to swing
+const PILE_WAIT=35; // melee foes wait this far behind their spot and step in to swing
 const HOP_T=.4,HOP_V=300,HOP_REST=2.6; // shooter retreat hop: duration, speed, rest
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
@@ -399,7 +399,7 @@ function updateEnemy(e,dt,scroll,front){
   e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
   const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
-  const stop=ranged(e)&&!changing?(e.style==="spell"?174:192):meleeRange(e);
+  const stop=ranged(e)&&!changing?(e.style==="spell"?215:235):meleeRange(e);
   // Hold the file on the hero's right even when a faster follower reaches the front.
   // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
   // px apart only so they don't read as one sprite. Seeing every body does not matter; drawEnemy steps the attacker in.
