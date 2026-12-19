@@ -5,6 +5,7 @@ Name: **Onward**.
 > Sections are strictly separated: **Decided** = confirmed by the owner. **Proposed** = ideas/placeholders in the prototype that are not confirmed. **Open** = not yet decided.
 
 ## Decided
+Bosses grow with distance. The camera pulls back to keep large encounters in view. Later bosses can use attacks on the scale of hero specials.
 
 ### Concept
 - Endless side-scrolling auto-battler RPG.

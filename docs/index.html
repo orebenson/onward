@@ -346,15 +346,17 @@ function bodyFront(L){
   const x=RIG.master&&rigExtent(L,{only:["body","head","armour","helmet"]});if(!x)return null;
   return GEO[key]=x[2]-RIG.master.ground[0];
 }
-const foeScale=e=>RIG_K*Math.min(e.size,1.6); // drawEnemy caps the art at 1.6x
+const foeScale=e=>RIG_K*e.size;
 const foeFront=e=>{const b=bodyFront(enemyLoadout(e));return b==null?30*e.size:b*foeScale(e)}; // hurtbox: px ahead of e.x toward the hero
+// Creature profiles measure the forward projection at their authored scale.
+const extraReach=e=>(e.p.frontExtent||0)*e.size/e.p.scale;
 function heroReach(e,weapon=S.look.weapon){
   const tip=strikeFront({...S.look,weapon},WEAPON_COMBAT[weapon]?.style);
-  return tip==null?96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0):tip*RIG_K+foeFront(e)+(e.p.frontExtent||0)-CONTACT;
+  return tip==null?96+e.size*14+extraReach(e)+(WEAPON_COMBAT[weapon]?.reach??0):tip*RIG_K+foeFront(e)-CONTACT;
 }
 function meleeRange(e){
   const tip=strikeFront(enemyLoadout(e),e.style),hb=bodyFront(S.look);
-  return tip==null||hb==null?84+e.size*14+(e.p.frontExtent||0):tip*foeScale(e)+hb*RIG_K+(e.p.frontExtent||0)-CONTACT;
+  return tip==null||hb==null?84+e.size*14+extraReach(e):tip*foeScale(e)+hb*RIG_K-CONTACT;
 }
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
 const PILE_WAIT=45; // melee foes wait this far behind their spot and step in to swing
@@ -403,7 +405,7 @@ const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
-  const p=RIG.manifest.combat[rig],size=p.scale;
+  const p=RIG.manifest.combat[rig],size=boss?Math.max(p.scale,1.18+p.unlock/8500):p.scale;
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
   const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
   const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
@@ -588,8 +590,8 @@ function drawEnemy(c,e,t,noBar,ink){
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
     c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
   }
-  const rs=Math.min(s,1.6); // rig art is capped so a mini-boss fits under the HUD; hitbox/stats keep e.size
-  c.save();c.scale(rs/s,rs/s);
+  const rs=s;
+  c.save();
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
     const pose=attackPose(e),flight=e.p.airborne||e.p.family==="flying";
@@ -607,7 +609,7 @@ function drawEnemy(c,e,t,noBar,ink){
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=dx,bw=34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=dx,bw=34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
   if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
@@ -628,7 +630,7 @@ const HX=95; // hero screen x
 const WALK=110; // base walk speed in world units/s (was 70: felt like a stroll)
 const G={cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
-  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
+  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,pullback:0,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
@@ -1293,6 +1295,9 @@ function updateFx(dt){
   for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.k==="ring"?.2:.24));
   G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
   for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
+  const boss=G.enemies.find(e=>e.boss);
+  const target=boss?Math.max(0,boss.size-1.4)*.34:0;
+  G.pullback+=(target-G.pullback)*(1-Math.exp(-dt*4));
   G.zoom*=Math.exp(-dt*9);
 }
 
@@ -1435,6 +1440,11 @@ function drawWeaponTrail(c){
   }
   c.restore();
 }
+// Widen the world around the lane without moving the baseline or scaling the HUD.
+function frameLane(c){
+  const k=1/(1+G.pullback);
+  c.translate(W/2,GY);c.scale(k,k);c.translate(-W/2,-GY);
+}
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
   const accent=G.impactFrame&&performance.now()<G.impactFrame.until?G.impactFrame:null;
@@ -1442,12 +1452,13 @@ function render(){
   c.save();
   c.scale(W/VIEW_W,W/VIEW_W);
   // Center the original combat coordinates inside the wider view. HUD draws after restore.
-  c.translate(VIEW_MARGIN,0);
+  c.translate(VIEW_MARGIN,0);frameLane(c);
   if(G.zoom>.002){c.translate(G.zx,G.zy);c.scale(1+G.zoom,1+G.zoom);c.translate(-G.zx,-G.zy)}
   const shake=reducedEffects?G.shake*.25:G.shake;
   if(shake>0)c.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);
-  c.save();c.translate(-VIEW_MARGIN,0);
-  World.draw(c,VIEW_W,H*VIEW_W/W,GY,G.dist,G.t);
+  const wide=VIEW_W*(1+G.pullback);
+  c.save();c.translate((W-wide)/2,-GY*G.pullback);
+  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t);
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
@@ -1815,7 +1826,7 @@ function fullscreenFx(){
     c.beginPath();
     if(region){c.rect(m.left,m.top,m.width,m.height);c.clip()}
     else{c.rect(0,0,w,h);c.rect(r.left,r.top,r.width,r.height);c.clip("evenodd")} // everything except the game canvas
-    c.translate(r.left+VIEW_MARGIN*k,r.top);c.scale(k,k);
+    c.translate(r.left+VIEW_MARGIN*k,r.top);c.scale(k,k);frameLane(c);
     if(sceneOn)drawScene(c);
     if(af)drawImpactFrame(c,af);
     c.restore();
