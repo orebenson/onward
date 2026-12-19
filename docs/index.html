@@ -32,6 +32,13 @@
   .tab:before{left:12px}.tab:after{right:12px}
   #tabs .tab{letter-spacing:1px;padding-left:0;padding-right:0}#tabs .tab:before{left:7px}#tabs .tab:after{right:7px} /* three tabs: keep the dots clear of the lettering */
   .tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
+  #atk{position:relative;overflow:hidden;flex:none;margin:8px 10px 0;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
+  #atk small{display:block;font-size:10px;letter-spacing:0;color:#ffd9a8;margin-top:2px}
+  #atk b{position:relative;font-weight:400}#atk small{position:relative}
+  #atkFill{position:absolute;inset:0;background:#000b;transform-origin:left;transform:scaleX(0);pointer-events:none}
+  #atk:active{transform:translateY(2px);box-shadow:none}
+  #atk.no{animation:nope .25s}
+  @keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
   .page.on{display:block}
   #pts,.grow h4{display:flex;align-items:center;gap:10px;margin:0 2px 8px;color:#ffe2a0;text-shadow:0 2px #241009}
@@ -112,6 +119,7 @@
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
+    <button id="atk"><span id="atkFill"></span><b>⚔️ ATTACK</b><small>tap 1-3 times: swing, 2-hit, 3-hit combo</small></button>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
   </div>
@@ -474,7 +482,7 @@ function drawEnemy(c,e,t,noBar,ink){
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={cd:{},inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const G={cd:{},want:0,lock:0,lockMax:1,grace:0,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
@@ -792,7 +800,7 @@ function addXp(n){
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;G.xpShow=0;G.lvlFlash=.6;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.dead=2;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
+  G.dead=2;G.want=0;G.waiting=false;G.lock=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
@@ -914,15 +922,36 @@ function chooseExchange(tgt){
   return weaponExchange(style,next);
 }
 const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
+// ATTACK row: 1 tap = a swing, 2 = two-hit, 3 = three-hit with the heavy finisher. Taps just before or after a swing
+// extend the string; a longer string leaves less recovery per hit, so three taps are the best damage over time.
+function endChain(){
+  const n=Math.max(1,G.combo),i=G.exchangeInterval??stats.atkInt;
+  G.lockMax=G.lock=i*[1.2,1,.4][Math.min(n,3)-1];
+  G.waiting=false;G.want=0;G.hs="back";G.atkAnim=0;
+}
+function attackTap(){
+  const live=G.enemies.filter(e=>e.dead<=0),tgt=live.reduce((a,e)=>!a||e.x<a.x?e:a,null);
+  const btn=$("#atk");
+  if(G.dead>0||G.meteorCast||G.scene?.targets)return;
+  if(G.hs==="home"||G.hs==="enter"){
+    if(!tgt||tgt.x-HX>heroReach(tgt)||G.lock>0){btn.classList.remove("no");void btn.offsetWidth;btn.classList.add("no");return}
+    G.hs="dash";G.combo=0;G.want=1;G.waiting=false;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;
+    G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
+    return;
+  }
+  if(G.hs==="dash"||G.hs==="combo"){
+    if(G.want<3)G.want++;
+    if(G.waiting){G.waiting=false;G.swT=0;G.hitDone=false;G.atkAnim=.01}
+  }
+}
 function heroCombat(tgt,dt){
-  G.atkT-=dt;G.inv-=dt;G.buff-=dt;
+  G.atkT-=dt;G.lock-=dt;G.inv-=dt;G.buff-=dt;
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"){
     const inReach=live&&tgt.x-HX<=heroReach(tgt);
     if(!inReach)G.hx=Math.max(HX,G.hx-BACK*dt);
-    if(inReach&&G.atkT<=0){G.hs="dash";G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=S.look.weapon;G.exchangeInterval=stats.atkInt*(WEAPON_COMBAT[G.exchangeWeapon]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);G.atkT=3*G.exchangeInterval}
   }
   if(G.hs==="dash"){
     if(!live)G.hs="back";
@@ -934,10 +963,13 @@ function heroCombat(tgt,dt){
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?6*Math.sin(Math.PI*G.atkAnim):0))-G.hx)*Math.min(1,dt*14); // finisher lunges a step further
     if(!G.hitDone&&G.swT>=d*.45){G.hitDone=true;if(live&&tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon))heroHit(tgt,G.combo)}
-    if(G.swT>=(fin?d+.1:per)){
+    if(!G.waiting&&G.swT>=(fin?d+.1:per)){
       G.combo++;G.swT=0;G.hitDone=false;
-      if(fin||!tgt||tgt.dead>0){G.hs="home";G.atkAnim=0}else G.atkAnim=.01;
+      if(!live||tgt.dead>0||G.combo>=3)endChain();
+      else if(G.combo<G.want)G.atkAnim=.01;
+      else{G.waiting=true;G.grace=.3;G.atkAnim=0} // short window for one more tap to extend the string
     }
+    if(G.waiting){G.grace-=dt;if(G.grace<=0)endChain()}
   }
   if(G.hs==="back"){G.atkAnim=0;G.hx=Math.max(HX,G.hx-BACK*dt);if(G.hx<=HX)G.hs="home"}
 }
@@ -1469,7 +1501,9 @@ if(practice)$("#reset").hidden=true; // Practice has no campaign save to reset
 function menuShow(on){$("#menu").classList.toggle("on",on);$("#menuBtn").classList.toggle("on",on);$("#menuBtn").setAttribute("aria-expanded",on)}
 $("#menuBtn").onclick=e=>{e.stopPropagation();menuShow(!$("#menu").classList.contains("on"))};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#menuBtn"))menuShow(false)});
-function moveUi(){ // shadow sweeps off a move row as it recharges; only touches rows that are on screen
+$("#atk").addEventListener("pointerdown",e=>{e.preventDefault();attackTap()});
+function moveUi(){
+  const f=G.lock>0?(G.lock/G.lockMax).toFixed(2):"0";$("#atkFill").style.transform="scaleX("+f+")"; // shadow sweeps off a move row as it recharges; only touches rows that are on screen
   for(const r of document.querySelectorAll("#stats [data-mv]")){
     const id=r.dataset.mv,left=G.cd[id]||0,f=left>0?left/moveCd(id):0,k=f.toFixed(2),c=r.firstChild,t=c.nextSibling;
     if(c.dataset.k===k)continue;c.dataset.k=k;c.style.setProperty("--f",k);t.textContent=left>0?Math.ceil(left)+"s":"";r.classList.toggle("rdy",left<=0);
