@@ -33,7 +33,11 @@
   .tab:before{left:12px}.tab:after{right:12px}
   #tabs .tab{letter-spacing:1px;padding-left:0;padding-right:0}#tabs .tab:before{left:7px}#tabs .tab:after{right:7px} /* three tabs: keep the dots clear of the lettering */
   .tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
-  #atk{position:relative;overflow:hidden;flex:none;margin:8px 10px 0;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
+  #acts{display:flex;gap:8px;flex:none;margin:8px 10px 0}
+  #dodge{flex:1;position:relative;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#4a8fc0,#24506f);color:#e6f6ff;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #0d2333;box-shadow:0 3px 0 #0d2333;touch-action:manipulation;user-select:none}
+  #dodge b{font-weight:400}
+  #dodge:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
+  #atk{position:relative;overflow:hidden;flex:1;margin:0;padding:10px 8px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 20px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
   #atk small{display:block;font-size:10px;letter-spacing:0;color:#ffd9a8;margin-top:2px}
   #atk b{position:relative;font-weight:400}#atk small{position:relative}
   #atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
@@ -120,7 +124,7 @@
   <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
-    <button id="atk"><b>ATTACK</b></button>
+    <div id="acts"><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b></button></div>
     <div id="stats" class="page on"></div>
     <div id="look" class="page"></div>
   </div>
@@ -197,7 +201,9 @@ const STATS=[
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",
   guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
-for(const s of STATS)if(s.fx)s.d=Object.entries(s.fx).map(([k,v])=>FXT[k].replace("#",FXT[k].includes("%")?+(v*100).toFixed(1):v)).join(", ");
+// A row shows what it gives at its current level (MAX counts one bonus level); at 0 it shows what one level gives.
+const fxText=(s,v=0)=>{const l=v>0?v+(v>=s.cap?1:0):1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
+for(const s of STATS)if(s.fx)s.d=fxText(s);
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
   if(!p||STATS.indexOf(p)>=i||s.req[k]>p.cap)console.error("STATS: "+s.id+" needs "+k+" "+s.req[k]+", which is not an earlier stat within its cap")}});
@@ -306,6 +312,7 @@ function enemyLoadout(e){
 }
 const heroReach=(e,weapon=S.look.weapon)=>96+e.size*14+(e.p.frontExtent||0)+(WEAPON_COMBAT[weapon]?.reach??0);
 const meleeRange=e=>84+e.size*14+(e.p.frontExtent||0);
+const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
@@ -327,7 +334,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   e.hp=e.maxHp;return e;
 }
 function hitHero(amount){
-  if(G.dead>0||G.inv>0)return;
+  if(G.dead>0)return;
+  if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
   G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
@@ -374,7 +382,7 @@ function enemyContact(e){
   }
   sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
-  if(e.x-HX<=meleeRange(e)+6)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
+  if(e.x-G.hx<=meleeRange(e)+6+RANK)hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -398,14 +406,14 @@ function updateEnemy(e,dt,scroll,front){
     }
     return;
   }
-  const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5;
+  const position=Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK); // a second-rank melee foe reaches past the front one
   e.moving=e.x>position+.5;
   if(e.moving){
     const speed=e.waveFollower?Math.max(96,e.spd):e.spd;
     e.x=Math.max(position,e.x-speed*dt);e.guarding=false;
   }else if(inRange){
     e.cd-=dt;e.guarding=e.style==="block"&&e.cd>.28;
-    if(e.cd<=0&&!G.enemies.some(other=>other!==e&&!other.dead&&other.atk>0&&other.atk<=other.hits.at(-1)+.16))beginAttack(e);
+    if(e.cd<=0)beginAttack(e); // enemies no longer take turns: several can swing at once
   }else e.guarding=false;
 }
 // Dive toward the hit frame (45% of a swing), then climb back to the hover.
@@ -479,7 +487,8 @@ function drawEnemy(c,e,t,noBar,ink){
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
-const G={cd:{},chainT:0,lastTap:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const WALK=110; // base walk speed in world units/s (was 70: felt like a stroll)
+const G={cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
@@ -842,11 +851,11 @@ function spawnEncounter(dt){
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
     const roll=Math.random();
-    G.waveLeft=G.dist>=400&&roll<.22?3:G.dist>=120&&roll<.5?2:1;
+    G.waveLeft=G.dist>=300&&roll<.15?4:G.dist>=150&&roll<.4?3:G.dist>=40&&roll<.75?2:1;
     G.waveDelay=0;
   }
   G.waveDelay-=dt;
-  if(G.waveDelay>0||live.length>=3)return;
+  if(G.waveDelay>0||live.length>=4)return;
   const previous=live.at(-1);
   const foe=makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
   if(!foe)return;
@@ -858,7 +867,7 @@ function spawnEncounter(dt){
   if(foe.elite&&G.toastT<=0)toast("ELITE "+enemyName(foe.rig),"#d9b8ff");
   G.waveLeft--;
   G.waveDelay=rnd(.3,.7); // subsequent entries can begin while the camera is stationary
-  G.nextSpawn=G.dist+rnd(7,15);
+  G.nextSpawn=G.dist+rnd(4,9);
 }
 
 function update(dt){
@@ -874,7 +883,7 @@ function update(dt){
   G.walk=!inRange&&(G.hs==="home"||G.hs==="enter");
   const altitude=RIG.chars[S.look.armour]?.flight?1:0;
   G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
-  const sp=70*stats.walk*(1+.3*G.lift);
+  const sp=WALK*stats.walk*(1+.3*G.lift);
   if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
     if(G.lift<.05&&G.dustT<=0){G.dustT=.16/stats.walk;G.parts.push({x:G.hx-6+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
     if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
@@ -938,6 +947,8 @@ function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
+  G.dodgeT-=dt;
+  if(G.hs==="dodge"){const p=Math.min(1,1-G.dodgeT/DODGE_T);G.hx=G.dodgeX-DODGE_BACK*Math.sin(Math.PI*p);if(p>=1){G.hx=G.dodgeX;G.hs="home"}return}
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"&&G.hx!==HX)G.hx+=clamp(HX-G.hx,-BACK*dt,BACK*dt);
   if(G.hs==="combo"){
@@ -955,8 +966,16 @@ function heroCombat(tgt,dt){
 // of each other chain into a 3-swing string, the third being the heavy finisher; a longer pause starts a fresh string.
 // Agility sets how fast each swing plays, so it also sets how fast taps are taken.
 const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are no longer paced by a cooldown
+// DODGE: a quick hop back and forward again. Hits are ignored for most of it, and it cancels a swing.
+// It can be used again shortly after landing, so it cannot be chained into permanent safety.
+const DODGE_T=.4,DODGE_SAFE=.3,DODGE_REST=.2,DODGE_BACK=52;
+function dodgeTap(){
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
+  G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_SAFE);G.dodged=false;
+  G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
+}
 function attackTap(){
-  if(G.dead>0||G.meteorCast||G.scene?.targets||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
   const tgt=G.enemies.filter(e=>e.dead<=0).reduce((a,e)=>!a||e.x<a.x?e:a,null);
   const w=S.look.weapon;
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
@@ -1251,13 +1270,14 @@ function render(){
     c.globalAlpha=clamp(1-q*q*1.1,0,1)*.8;
     c.filter="grayscale(1) brightness(1.7) sepia(.3) hue-rotate(150deg)";
   }
-  const moving=G.hs==="dash"||G.hs==="back";
+  const moving=G.hs==="dash"||G.hs==="back"||G.hs==="dodge";
   const heavy=G.hs==="home"&&!G.walk&&!G.hurt&&!G.meteorCast&&G.dead<=0&&G.enemies.find(e=>!e.dead&&(e.boss||e.move==="slam"||e.move==="charge")&&e.atk>0&&e.atk<e.wind&&e.wind-e.atk<.22&&e.x-hx<=meleeRange(e)+24);
   const brace=heavy?clamp(1-(heavy.wind-heavy.atk)/.22,0,1):0;
   if(brace){
     c.translate(hx,hy);c.rotate(-.13*brace);c.scale(1+.04*brace,1-.08*brace);c.translate(-hx,-hy);
   }
-  if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)} // lean into the dash, back on the retreat
+  if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)}
+  if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-.22*Math.sin(Math.PI*Math.min(1,1-G.dodgeT/DODGE_T)));c.translate(-hx,-hy);c.globalAlpha=.75} // lean into the dash, back on the retreat
   if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
     const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
     if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
@@ -1326,7 +1346,7 @@ function renderStats(){
     const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
     // the negative delay keeps the glow's phase when the list re-renders mid-animation
     return `<div class="row ${s.kind}${age<GLOW?" new":""}"${s.kind==="move"&&v>0?` data-mv="${s.id}"`:""}${age<GLOW?` style="animation-delay:-${age}ms"`:""}>${s.kind==="move"&&v>0?'<div class="cd"></div><div class="cs"></div>':""}<div class="ic">${s.ic}</div>
-      <div class="nm">${s.name}<small>${s.d}${s.kind==="move"&&v>0?` · Tap to use · ${Math.round(moveCd(s.id))}s`:""}</small></div>
+      <div class="nm">${s.name}<small>${s.fx?fxText(s,v):s.d}${s.kind==="move"&&v>0?` · Tap to use · ${Math.round(moveCd(s.id))}s`:""}</small></div>
       <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
   // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
@@ -1526,6 +1546,7 @@ function menuShow(on){$("#menu").classList.toggle("on",on);$("#menuBtn").classLi
 $("#menuBtn").onclick=e=>{e.stopPropagation();menuShow(!$("#menu").classList.contains("on"))};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#menuBtn"))menuShow(false)});
 $("#atk").addEventListener("pointerdown",e=>{e.preventDefault();attackTap()});
+$("#dodge").addEventListener("pointerdown",e=>{e.preventDefault();dodgeTap()});
 // The biggest special moves take over the whole phone screen, menu included. The game canvas keeps drawing the scene
 // as before; this overlay repeats the same drawing outside the canvas rectangle with the same transform, so the
 // effect runs on seamlessly across the panel, dropdown and browser chrome area.
