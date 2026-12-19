@@ -317,6 +317,7 @@ Reactions are animation and timing only; they do not change damage taken. Cost i
 Build order if confirmed: weapon classes, then packs, then reactions.
 
 ### Combat effects plan (proposed)
+- Full effects fan gold and ember sparks along the strike angle. Reduced effects keeps the original contact ring.
 
 1. **Capture a baseline reel.** Use the Moves tab in Character Preview to record each move before changing its effects.
 2. **Give hits different weights.** Trace the weapon tip during the swing and taper the trail after contact. Use small directional sparks for ordinary hits. On combo finishers and crits, use the existing hit-stop for a bold ink burst behind the target, a bright silhouette for 35 ms of real time, then a widening dust ring. Keep damage text above the effects.
