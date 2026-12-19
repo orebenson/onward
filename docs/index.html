@@ -369,6 +369,7 @@ const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(M
 // Vitality stops being a free answer. Flat amounts follow the foe's own HP, so they scale with depth, not with the hero.
 const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",bone_colossus:"armour",amber_stag:"armour",prism_scorpion:"armour",
   orc_warrior:"bruiser",ash_reaver:"bruiser",ogre_brute:"bruiser",orc_warchief:"bruiser",reef_tyrant:"bruiser",iron_boar:"bruiser",mire_king:"bruiser"};
+const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
@@ -390,6 +391,13 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
 }
 function hitHero(amount,src){
   if(G.dead>0)return;
+  if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
+    if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
+    const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)));
+    G.hp=Math.max(0,G.hp-dmg);G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
+    burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
+    if(!G.hp)die();return;
+  }
   if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp); // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
@@ -408,7 +416,11 @@ function beginAttack(e){
   e.cycle++;
   e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
   e.wind=e.p.windup*e.tempo;
-  e.hits=e.move==="flurry"?[e.wind,e.wind+.22]:[e.wind];
+  // Every third attack of a boss or elite past HEAVY_FROM is a heavy: a longer, magenta windup that guard and armour do
+  // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
+  e.heavy=(e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0;
+  if(e.heavy){e.wind*=HEAVY_WIND;floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
+  e.hits=e.move==="flurry"&&!e.heavy?[e.wind,e.wind+.22]:[e.wind]; // a heavy is one blow
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
@@ -428,13 +440,13 @@ function enemyContact(e,touched){
     if(e.style==="arrow")sfx("swing");
     const dist=e.x-HX;
     const muzzle=e.tip&&G.t-e.tip.t<.1?e.tip:{x:e.x-foeFront(e),y:GY-34*e.size}; // arrows and spells leave the drawn bow or staff tip
-    G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg});
+    G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
     return;
   }
   if(e.style==="slam"){
     const x=e.x-59*e.size;
     burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
-    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg});
+    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
     return;
   }
   sfx("swing");
@@ -502,7 +514,7 @@ function updateShots(dt){
     if(shot.style==="quake")shot.y=GY-3;
     else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
     shot.x-=dx;
-    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg);if(G.dead)return}
+    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg,shot.src);if(G.dead)return}
   }
 }
 function drawShots(c){
@@ -561,7 +573,8 @@ function drawEnemy(c,e,t,noBar,ink){
   const wq=e.atk?(e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
   if(wq>0){
     c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
-    c.fillStyle=e.atk?(Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
+    c.fillStyle=e.atk?(e.heavy?(Math.sin(G.t*40)>0?"#ff4df5":"#fff"):Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
+    if(e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText("!",ex,by-6)} // heavy: dodge it
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
   if(e.armor){c.strokeStyle="#c9d3dc";c.lineWidth=1.5;rr(ex-bw/2-1.5,by-1.5,bw+3,8,3);c.stroke()} // steel rim marks armour
