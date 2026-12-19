@@ -114,6 +114,10 @@
   #mult{order:2;padding:3px 8px;border:2px solid #271108;background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;font:inherit;font-size:11px;letter-spacing:1px;box-shadow:var(--edge)}
   #mult:active,#respec:active{transform:translateY(2px);box-shadow:none}
   .empty{color:#ffddab;font-size:12px;padding:20px 4px}
+  .card.st{border-color:var(--rc)}
+  .card small.cmp i{font-style:normal;margin:0 3px}.card small .up{color:#7dff8a}.card small .dn{color:#ff7a6a}
+  .gear-stats{margin:0 0 5px;color:#fff2ce;font:bold 11px/1.3 system-ui}
+  .gear-stats b{display:inline-block;margin:0 4px 3px 0;padding:1px 6px;border:1px solid;border-radius:9px;background:#2c1309}
   .gear-note{margin:0 0 5px;color:#ffddab;font-size:11px;line-height:1.3}
   #toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}
 </style>
@@ -245,6 +249,7 @@ function calc(){
     const l=v+(v>=s.cap?1:0); // MAX gives one bonus level
     for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
   }
+  if(typeof gearFx==="function")for(const[k,v]of Object.entries(gearFx()))t[k]=(t[k]||0)+v; // equipped gear adds to the same effects
   const g=k=>t[k]||0,lv=1+.04*(S.lvl-1); // per-level and per-point compounding so every upgrade is felt
   return{
     dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
@@ -1147,7 +1152,7 @@ async function rigInit(){
     [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
     const en=Object.values(RIG.manifest.enemies||{}).flat();
     await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...en].filter(Boolean))].map(rigLoad)); // allSettled: a failed enemy only drops that enemy
-    lookFix();renderLook();RIG.ready=true;
+    const full=G.hp>=stats.maxHp;gearOn=true;lookFix();renderLook();if(full)G.hp=stats.maxHp;RIG.ready=true; // worn gear can raise max HP once the manifest is known
   }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
 }
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
@@ -1406,6 +1411,36 @@ function gate(s,id){
   if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
   return GATE[s+"|"+id]??0;
 }
+// Gear stats (owner, 2026-12-19): weapon, armour, helmet and shield pieces each have a rarity and 1 to 3 stats from the
+// stat tree's own effects. Rarity follows how deep a piece unlocks (boss rares are Legendary); which stats a piece has
+// is fixed per piece (picked from its slot's pool by a hash of its id), so a piece always means the same thing.
+const RARITY=[{n:"Common",c:"#c9b79a",m:1,k:1},{n:"Rare",c:"#5aaeff",m:1.6,k:2},{n:"Epic",c:"#c07bff",m:2.3,k:2},{n:"Legendary",c:"#ffb43a",m:3.2,k:3}];
+const GEAR_POOL={weapon:[["dmgP",.06],["crit",.03],["critX",.15],["fin",.08],["leech",.02]],armour:[["hpP",.08],["guard",.04],["regen",.002]],
+  helmet:[["crit",.02],["guard",.03],["xp",.06],["move",.04]],shield:[["guard",.05],["hpP",.06],["regen",.002]]};
+const GEAR_CHIP={dmgP:"DMG",crit:"CRIT",critX:"CRIT DMG",fin:"FINISHER",leech:"LEECH",hpP:"HP",guard:"GUARD",regen:"REGEN",xp:"XP",move:"COOLDOWN"};
+const gearCache={};
+var gearOn=false; // var, not let: calc() runs before this line at startup and must see "no gear yet" instead of a TDZ error
+function gearStats(slot,id){
+  const key=slot+"|"+id;if(gearCache[key])return gearCache[key];
+  const pool=GEAR_POOL[slot];if(!pool||!id||!RIG.manifest)return null;
+  const g=gate(slot,id),r=Object.hasOwn(RARES,id)?3:g<=200?0:g<=600?1:2,R=RARITY[r];
+  let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
+  const left=[...pool],fx={};
+  for(let i=0;i<Math.min(R.k,left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
+  return gearCache[key]={r,fx};
+}
+function gearFx(){
+  const t={};if(!gearOn||!S.look)return t;
+  for(const slot in GEAR_POOL){const st=gearStats(slot,S.look[slot]);if(st)for(const k in st.fx)t[k]=(t[k]||0)+st.fx[k]}
+  return t;
+}
+// Card compare against what is worn: how many stats go up and down if this piece is put on.
+function cmpLabel(gs,worn){
+  const a=gs.fx,b=worn?worn.fx:{};let up=0,dn=0;
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const d=(a[k]||0)-(b[k]||0);if(d>1e-9)up++;else if(d<-1e-9)dn++}
+  return up||dn?`<small class="cmp">${up?`<i class="up">▲${up}</i>`:""}${dn?`<i class="dn">▼${dn}</i>`:""}</small>`:"";
+}
+const chipText=(k,v)=>"+"+(k==="regen"?+(v*100).toFixed(1):Math.round(v*100))+"% "+GEAR_CHIP[k];
 const OPENING_WEAPON="thorn_lance";
 function openingReward(e){
   if(e.boss||e.elite||Math.max(S.best||0,G.dist)>=250||S.openingKills>=2||!locked("weapon",OPENING_WEAPON))return false;
@@ -1471,6 +1506,7 @@ function gearBadge(){
   t.innerHTML="GEAR"+(t.classList.contains("nw")?`<span>${n}</span>`:"");
 }
 function renderLook(){
+  stats=calc();G.hp=Math.min(G.hp,stats.maxHp); // gear changed or became known: its stats count at once
   gearBadge();
   const pg=$("#look");if(!RIG.manifest){return}
   const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
@@ -1479,14 +1515,15 @@ function renderLook(){
     const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
     const cur=S.look[slot],profiles=slot==="weapon"?WEAPON_COMBAT:slot==="armour"?ARMOUR_COMBAT:null;
     const note=profiles?.[cur]?.note;
-    h+=`<div class="grow"><h4>${name}<span>${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4>${note?`<p class="gear-note">${note}</p>`:""}<div class="strip" data-slot="${slot}">`;
+    const worn=gearStats(slot,cur),wr=worn?RARITY[worn.r]:null;
+    h+=`<div class="grow"><h4>${name}<span>${wr?`<em style="color:${wr.c}">${wr.n}</em> `:""}${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4>${worn?`<p class="gear-stats">${Object.entries(worn.fx).map(([k,v])=>`<b style="border-color:${wr.c}">${chipText(k,v)}</b>`).join("")}</p>`:""}${note?`<p class="gear-note">${note}</p>`:""}<div class="strip" data-slot="${slot}">`;
     if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
     ids.sort((a,b)=>locked(slot,a)-locked(slot,b)||gate(slot,a)-gate(slot,b)); // owned first, then locked by distance
     const best=S.best||0;
     for(const id of ids){
-      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id);
+      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
-      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:""}</button>`;
+      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
     }
     h+=`</div></div>`;
   }
