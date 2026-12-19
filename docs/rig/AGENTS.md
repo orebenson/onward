@@ -56,6 +56,16 @@ Use separate armour, helmet, accessory, weapon and shield slots over a complete 
 
 The game (`docs/index.html`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies are characters with `"enemy": "small"` or `"big"` in `rig.json` (listed under `enemies` in the manifest, kept out of the LOOK pickers); the hero defaults to `samurai`. Keep those folders valid.
 
+## Measured combat data
+
+`tools/assemble.py` measures these from the art and publishes them in the manifest. The game reads them; never hand-tune the matching numbers in code.
+
+- `tips`: each weapon's contact point (farthest opaque pixel from the grip). It sets reach, the moment a hit lands and where arrows and spells leave a bow or staff.
+- `trails`: swing trail colour per weapon, from the tip half of the blade.
+- `points` per character, in logical canvas units: `body` box (hurtbox), `bar` (health bar), `hit` (spark point, the body's leading edge), `core` (buff glow), `feet` (left x, right x, ground y). Override any of them with a `points` object in `rig.json` when the measurement misreads the art.
+- `gear_stats`: optional `"stats": {"rarity": "Rare", "fx": {"dmgP": 0.1}}` in `equipment/<id>/rig.json` fixes a piece's rarity and stats; without it the game picks them by unlock depth.
+- Optional `combat.standoff` (game px) sets how far back a ranged enemy holds; the default is 280 for arrows and 260 for spells.
+
 ## Gear shading
 
 Apply the gear shading checks in OUTLINE.md to every removable part, including character defaults and standalone equipment. Reject flat fills even when geometry validation passes.

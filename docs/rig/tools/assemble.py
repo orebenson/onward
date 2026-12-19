@@ -79,13 +79,30 @@ def weapon_tip(id):
  right=v['anchor'][0]<=v['size'][0]/2;x=box[2]-1 if right else box[0]
  col=[y for y in range(im.height) if a.getpixel((x,y))]
  return [round(x/S,1),round(sum(col)/len(col)/S,1)]
+def body_points(id):
+ # Measured from the art in the rest pose, in logical canvas units (ground at master.ground): the hurtbox, where the
+ # health bar, hit sparks and buff glows sit, and where the feet touch down. rig.json "points" overrides any of them.
+ im,ox,oy=render(id,state='unarmed',offset=True)
+ a=im.getchannel('A').point(lambda n:255 if n>=128 else 0);l,t,r,b=a.getbbox()
+ L=lambda n,o:round((n-o)/S,1);box=[L(l,ox),L(t,oy),L(r,ox),L(b,oy)]
+ band=a.crop((l,b-3*S,r,b)).getbbox()
+ cx,my=round((box[0]+box[2])/2,1),round((box[1]+box[3])/2,1)
+ pts={'body':box,'bar':[cx,box[1]],'hit':[box[2],my],'core':[cx,my],'feet':[L(l+band[0],ox),L(l+band[2],ox),box[3]]}
+ return {**pts,**chars[id].get('points',{})}
+def weapon_trail(id):
+ # Swing trail colour: the mean colour of the outer (tip) half of the blade, so new weapons get a matching trail.
+ v=sources[id]['parts']['weapon'];im=Image.open(parts_dir(id)/'weapon.png').convert('RGBA')
+ half=im.crop((im.width//2,0,im.width,im.height)) if v['anchor'][0]<=v['size'][0]/2 else im.crop((0,0,im.width//2,im.height))
+ px=[q for q in half.getdata() if q[3]>=200 and sum(q[:3])>90]
+ if not px:return None
+ return '#%02x%02x%02x'%tuple(min(255,int(sum(q[i] for q in px)/len(px)*1.25)) for i in range(3))
 def manifest():
  # Characters with "enemy": "small"|"big" in rig.json are enemy art for the game: listed under enemies, kept out of the GEAR pickers.
  hero={i:c for i,c in chars.items() if not c.get('enemy')}
  slots={'body':sorted(hero)}
  for slot in ['head','weapon','shield','helmet','armour','accessory']:slots[slot]=sorted(i for i,c in {**hero,**gear}.items() if slot in c['parts'])
  enemies={k:sorted(i for i,c in chars.items() if c.get('enemy')==k) for k in ('small','big')}
- return {'flight':sorted(i for i,g in gear.items() if g.get('flight')),'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'tips':{i:weapon_tip(i) for i,c in sources.items() if 'weapon' in c['parts']},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
+ return {'flight':sorted(i for i,g in gear.items() if g.get('flight')),'combat':{i:c['combat'] for i,c in chars.items() if c.get('enemy')},'tips':{i:weapon_tip(i) for i,c in sources.items() if 'weapon' in c['parts']},'trails':{i:weapon_trail(i) for i,c in sources.items() if 'weapon' in c['parts']},'points':{i:body_points(i) for i in chars},'gear_stats':{i:g['stats'] for i,g in gear.items() if 'stats' in g},'version':3,'equipment':sorted(gear),'characters':sorted(hero),'slots':slots,'enemies':enemies}
 def build():
  (root/'rig/manifest.json').write_text(json.dumps(manifest(),indent=1)+'\n')
  base={id:render(id,offset=True) for id in chars}
