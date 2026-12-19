@@ -204,6 +204,45 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - **Early difficulty pass (2026-12-19, proposed, headless bot runs at 30 fps game time):** before, a fresh hero who never spent points died four times by 200 m and stalled; one who spent only the starting 3 points on Strength died repeatedly at the 500 m boss. Changes: (1) enemy HP and damage ease in from 0.6x at 0 m to 1x at 700 m (`EASE_LO`, `EASE_END`; replaces the old 15% opening damage cut; Practice unaffected); (2) pairs start at 120 m (was 45) with 50% chance (was 55%), triples at 400 m (was 250); (3) the first death with unspent points spends them on Strength, Vitality and Agility in turn and says so (respec stays free). Results: no-spend hero reaches about 900 m in 5 game-minutes with 2 deaths (was ~190 m, 4 deaths); starting-3-only hero passes the 500 m boss (2 deaths at it, was a wall); a balanced build is unchanged at 0 deaths, ~3.7 km in 15 game-minutes. A build spent only on Luck or Speed still stalls near 350 m and relies on the "Stuck? Rebuild" toast. Needs a hands-on feel check.
 - **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
 
+### Difficulty scaling plan (2026-12-19, proposed, plan only, nothing built)
+
+**Goal (owner).** A hero with stacked stats still feels strong (trash falls fast, packs get mown down), yet certain enemies or enemy types still threaten them, so there is always a reason to respec, dodge or change gear. Today stacked stats make every fight trivial.
+
+**Playthrough findings** (headless bot at 390x844, drives `update()` at 30 fps, taps `attackTap()` every N s, no dodging, no specials; spends points by a priority list; Practice off):
+
+| Run | Result |
+|---|---|
+| Balanced build, tap 0.9 s, 20 min | 4.0 km, 12 deaths (clustered at 0.6 to 1.0 km, then one per ~2 min from 3.5 km). Level 55: 2.1k HP, 476 dmg. |
+| Glass build (Str / crit / Fury), tap 0.5 s, 20 min | walled at ~1.0 km: 27 deaths. 86 HP at level 30, so archers and shamans do ~800 damage in total and kill it. |
+| Tank build (Vit / guard), tap 0.5 s, 20 min | 1.5 km, 9 deaths. 7 dmg per hit: trash takes 9 to 23 s, Skeleton Guard 23 s, Ash Reaver 43 s. A pure tank cannot kill. |
+| Fully stacked hero (every stat at cap, level ~60: ~7k HP, ~4k dmg, 75% crit, 44% guard) started at 1, 2, 3.5, 5 and 7 km | 0 deaths in every run. Trash dies in ~3 s (the swing and tap floor, not enemy HP), melee foes deal almost nothing. Bosses (Siege Tortoise, Reef Tyrant, Amber Stag) fall in 1.4 to 2.2 s with 0 damage taken. |
+| Same stacked hero vs ranged foes | The only things that cost anything: Goblin Archer chip damage (up to ~8k over 4 min at 7 km) and the 11 to 23 s it takes to catch Goblin Shaman and Frost Seer because they hop away. Neither is a stat check. |
+
+**Diagnosis.**
+1. The hero curve is multiplicative and enemies are polynomial. `calc()` stacks `1.06^Str` x `1.05^Vit` x `+4%/level` x `% damage` stats, with crit 75% and guard 44 to 60%. Enemy HP (`16+9*lvl`, x`depthHp`) and damage (`3+0.9*lvl`, x`depthDmg`) grow roughly linearly in distance. At the same depth a maxed hero has ~8x the damage of a reasonable 20-minute build (4.0k vs 0.48k), so no single enemy curve fits both.
+2. Everything is a stat check. Every enemy is "HP sponge that hits for X", so more stats beat all of them equally. Nothing needs a different build or a skill input.
+3. Percentage-free damage dies to Vitality and Guard: a 7k-HP hero shrugs off flat 20 to 200 damage hits.
+4. Both ends fail the owner's goal: an under-built hero walls hard at 0.6 to 1.0 km (glass, tank), a fully stacked hero is never threatened.
+
+**Proposed design (in build order; each step is tuned with the bot before the next).**
+
+1. **Target numbers first (no code).** Fix a time-to-kill (TTK) and pressure table per enemy class, "on-curve" meaning a sensible build for the distance. Trash 3 to 5 s on-curve, 1 to 2 s when over-built (strong feeling). Elite 8 to 12 s on-curve, never under 5 s. Boss 15 to 25 s on-curve, never under 8 s. A maxed hero still loses roughly 20 to 40% of HP to a boss and an elite pack unless it dodges. Deaths: 0 to 1 per 500 m on-curve.
+2. **Soften the hero's compounding.** Replace the open-ended product with diminishing returns: `1.06^Str` and `1.05^Vit` become a curve that flattens past about 12 points, and put a ceiling on stacked `dmgP`. Goal: a good build and a maxed build differ by at most ~3x damage, not 8x. This protects "strong" without "invincible".
+3. **Counter-archetypes that stats cannot trivially beat.** Enemies get a type tag; each type is strong against one way of stacking and weak against another, which is what makes respec worth doing.
+   - Armoured (Skeleton Guard, Sun Knight, Tortoise, Colossus): a flat per-hit reduction that grows with depth. Many small hits (Rhythm, fast tapping) are weak, big hits (Finisher, crit, Guillotine) are strong.
+   - Evasive and ranged (Archer, Shaman, Frost Seer, Wisp, Manta): cost time and chip damage, answered by walk speed (Speed, Stride), a gap-closer move or burst, not by damage. Fix the "21 s to catch a shaman" feel at the same time (shorter hop rest at depth, never hop twice in a row).
+   - Swarm (new weak small foes, many at once): answered by area moves (Whirlwind, Shockwave, Chain Lightning), punishes single-target builds.
+   - Bruiser (Ogre, Warchief, Tyrant): hits for a percentage of max HP, so Vitality stops being a free answer. Answered by guard and dodging.
+4. **Skill checks that ignore stats.** Add one telegraphed, unblockable attack to each boss and elite: a distinct red flash and long windup, damage as a percentage of max HP (about 25 to 40%) that Guard and the invulnerability window do not reduce, avoided only by DODGE (already built). The stacked hero still wins, but must play. Starts at 1.5 km so the opening stays forgiving.
+5. **Elite affixes (finishes the Decided "elites get a visible change and an ability").** One affix per elite, each with a visible tell: Shielded (armour), Hasted, Vampiric (heals on hit), Warded (takes extra damage only from crit or specials), Summoner (calls swarm), Unyielding (ignores knockback). Affix count rises with depth (two from 3 km, three from 6 km). Affixes are the long-term source of "certain enemies are still hard".
+6. **Soft adaptive scaling, bosses and elites only.** Compute a hero power index (`dmg x maxHp` against the expected value at this distance) and add up to +50% HP and +25% damage to bosses and elites when the hero is far above curve (never below 1x, never applied to trash and not in Practice). Trash is never scaled, so stomping packs stays the reward for stacking. Stacking raises the floor but not the fear of bosses. Decided: respec is how players beat bosses, so adaptive scaling must stay mild and the curve in step 2 does most of the work.
+7. **Biome modifiers (open question, see below).** A per-biome condition (Frostpeak: chill slows tap and walk; Cinder Wastes: burn damage over time; Mire Hollow: regen and leech halved; Hollow Sun: crit damage reduced) so some places punish one stacking style and reward another. Changes where a build is weak, not how hard the game is overall.
+8. **Beyond 7 km.** The route loops every 1,440 m and bosses restart at 7,000 m. Open whether the loop adds a tier (all enemy HP and damage x1.5, new affix slot) so a stacked hero still meets new pressure.
+
+**Measurement (needed before and after each step).** Use the headless bot against five fixed profiles (balanced, glass, tank, luck, maxed), tap rates 0.35 / 0.5 / 0.9 s, and report per enemy class: TTK, damage taken per fight, deaths per 500 m, distance in 20 min. Add a dodging bot once step 4 exists. Pass criteria are the TTK table in step 1. The bot script lives outside the repo for now (new files need owner approval, see root `CLAUDE.md`).
+
+**Known caveats of these findings.** The bot never dodges or fires specials, so the stacked hero's real boss fights are probably a little harder than shown, and a real player is better at both. Damage taken is credited to the nearest living foe, which over-credits archers behind a pile. A 0.35 s tap run stuck at 47 m after two kills (distance never advanced, no console error): not yet known whether that is a bot artefact or a real hang (a tap-rate-dependent spawn or walk stall); needs a check before relying on fast-tap numbers.
+
 ### Combat, encounter pacing and progression plan
 
 **Target experience.** A fast, continuous auto-battle. The hero varies normal attacks, reacts to enemy wind-ups and flows into the next fight. Crowds build from the right. The opening gives the player a spectacle moment and a meaningful gear choice before testing them with more pressure.
@@ -287,7 +326,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Further gear progression
 - Enemy progression
 - Bosses
-- Difficulty
+- [ ] **Difficulty.** A plan exists (see Proposed, "Difficulty scaling plan"). Owner still to decide: (a) how far the maxed hero may out-scale content (the plan proposes at most ~3x damage over a good build), (b) whether bosses and elites may scale with hero power (the plan proposes a mild adaptive factor), (c) whether unblockable boss attacks that only DODGE avoids are acceptable, (d) whether biomes carry stat-punishing modifiers, (e) what happens after the 7 km loop.
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
 - [x] **Interactive combat**: resolved 2026-12-19. The owner chose manual combat: an ATTACK button with tap combos, a DODGE button and tap-to-fire special moves in the STATS list (see Decided and Proposed).
@@ -296,6 +335,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Difficulty scaling plan (2026-12-19, design only, no code): headless playthroughs (balanced, glass, tank and fully stacked heroes) show under-built heroes wall at 0.6 to 1.5 km while a stacked hero takes no damage from melee foes and kills bosses in under 2.5 s. Plan and open questions added under Proposed and Open.
 - Asset batch candidate (2026-12-19): Vesper Cartographer (body/head), Salt Imp (small encounter), Prism Scorpion (big encounter), Porcelain Vanguard (modular armour), Glassmariner (helmet), Waypoint Pin (accessory), Seam Ripper (weapon), and Tessera Guard (shield). The studio exposes the independent Accessory slot; campaign Gear still has no accessory row. New pieces use baseline combat stats. [Authoring, rendered review and verification status](rig/reviews/2026-12-19-porcelain/README.md). Geometry and offline timing checks pass; browser and Practice acceptance remain blocked, so this batch is not approved for merge.
 - Every special opens with a 190 ms silhouette accent or, for Black Hole, ends with the collapse accent. Reduced effects retain colour. Enemy health bars hide during the vortex pull.
 - Lances, mauls and axes alternate attack sequences. Unprofiled weapons rotate blade exchanges. The goblin bow is reserved for enemies and excluded from the hero picker and random outfits.
