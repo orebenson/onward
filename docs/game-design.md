@@ -257,6 +257,8 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
    - **Built 2026-12-19:** from 1,440 m (the route's second pass, so the first loop is unchanged), four biomes carry a modifier, read from the world rig's route by distance (`BIOME_MOD`). Frostpeak, CHILL: walk 0.8x, swings 1.2x slower. Mire Hollow, MIRE: regen and leech halved. Cinder Wastes, BURN: lose 1% of max HP per second while fighting (guard does not help, invulnerability does). The Hollow Sun, ECLIPSE: crit bonus damage 0.6x. Entering shows a toast naming the biome and effect, and a small tag (CHILL, MIRE, BURN, ECLIPSE) stays under the distance readout while it lasts, since a 100 m milestone toast often replaces the first. Practice is unaffected. Bot (25 game-minutes): fast tapper 1 death; slow tapper 39 deaths (28 to 35 before).
 8. **Beyond 7 km.** The route loops every 1,440 m and bosses restart at 7,000 m. Open whether the loop adds a tier (all enemy HP and damage x1.5, new affix slot) so a stacked hero still meets new pressure.
 
+   - **Built 2026-12-19:** from 7,000 m (where the boss rotation restarts) every 6,500 m is a route tier (`TIER_*`): enemy HP x1.5, damage x1.25 and XP x1.2 per tier, on top of the depth curves. Crossing into a tier shows "ROUTE TIER 2: foes grow stronger" and the distance tag shows T2 (with any biome modifier, e.g. T2 · BURN). A fourth elite affix per tier was tried and dropped: elites took 60 to 106 s. Bot, level 110 balanced hero, tap 0.35 s, 6 game-minutes from 6.6 km: 0 deaths, tier bosses 13 to 14 s, elites 10 to 24 s, trash 2 to 18 s (a natural run reaches 7 km at a higher level, so this hero is under-built).
+
 **Measurement (needed before and after each step).** Use the headless bot against five fixed profiles (balanced, glass, tank, luck, maxed), tap rates 0.35 / 0.5 / 0.9 s, and report per enemy class: TTK, damage taken per fight, deaths per 500 m, distance in 20 min. Add a dodging bot once step 4 exists. Pass criteria are the TTK table in step 1. The bot script lives outside the repo for now (new files need owner approval, see root `CLAUDE.md`).
 
 **Known caveats of these findings.** The bot never dodges or fires specials, so the stacked hero's real boss fights are probably a little harder than shown, and a real player is better at both. Damage taken is credited to the nearest living foe, which over-credits archers behind a pile. An early 0.35 s tap run stuck at 47 m; it no longer reproduces after the out-of-reach dash fix (PR 108).
@@ -344,7 +346,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Further gear progression
 - Enemy progression
 - Bosses
-- [ ] **Difficulty.** A plan exists (see Proposed, "Difficulty scaling plan"). Owner still to decide: (a) how far the maxed hero may out-scale content (the plan proposes at most ~3x damage over a good build), (b) whether bosses and elites may scale with hero power (the plan proposes a mild adaptive factor), (c) whether unblockable boss attacks that only DODGE avoids are acceptable, (d) whether biomes carry stat-punishing modifiers, (e) what happens after the 7 km loop.
+- [ ] **Difficulty.** All eight plan steps are built with the plan's proposed answers (owner asked to build them all, 2026-12-19); see Proposed, "Difficulty scaling plan". Still to confirm in hands-on play, so they stay Proposed: (a) how far the maxed hero may out-scale content (the plan proposes at most ~3x damage over a good build), (b) whether bosses and elites may scale with hero power (the plan proposes a mild adaptive factor), (c) whether unblockable boss attacks that only DODGE avoids are acceptable, (d) whether biomes carry stat-punishing modifiers, (e) what happens after the 7 km loop.
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
 - [x] **Interactive combat**: resolved 2026-12-19. The owner chose manual combat: an ATTACK button with tap combos, a DODGE button and tap-to-fire special moves in the STATS list (see Decided and Proposed).
@@ -353,6 +355,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Difficulty step 8 (2026-12-19): route tiers from 7,000 m (HP x1.5, damage x1.25, XP x1.2 per tier), toast and T2 tag.
 - Difficulty step 7 (2026-12-19): biome modifiers from the second route pass (Chill, Mire, Burn, Eclipse) with a toast and a tag under the distance.
 - Difficulty step 6 (2026-12-19): bosses and elites past 1.5 km gain HP (and a little damage) when the hero's measured damage per second would drop them too fast. Fix: ATTACK taps during the respawn walk-in no longer strand the hero off-screen.
 - Difficulty step 5 (2026-12-19): elite affixes (Shielded, Hasted, Vampiric, Warded, Summoner, Unyielding), named over the bar.
