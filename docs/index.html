@@ -143,64 +143,59 @@ const TAU=Math.PI*2;
 /* ============ data ============ */
 // The stat tree. Handcrafted and ordered: a row may only require rows above it, so the tree cannot loop
 // and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
-// fx keys: dmg, hp (flat); dmgP, hpP, spd (attack speed), crit, critX (crit damage), guard, leech,
+// fx keys: dmg, hp (flat); dmgP, hpP, fin (finisher dmg), rhy (dmg per hit in a string), tempo (tap chain window, s), fill (finisher skips move cooldown), crit, critX (crit damage), guard, leech,
 // regen, walk, xp, move (special cooldown reduction) as fractions. Moves store a level only (no fx).
 const STATS=[
   {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
   {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
-  {id:"agi",  kind:"base", name:"Agility",  ic:"💨", cap:20, fx:{spd:.08}},
   {id:"luck", kind:"base", name:"Luck",     ic:"🍀", cap:20, fx:{move:.01,crit:.005}},
   {id:"speed",kind:"base", name:"Speed",    ic:"👟", cap:20, fx:{walk:.03}}, // world scroll, distance and walk pace; Stride and friends add to it
-  {id:"crit",       kind:"stat", name:"Critical",     ic:"💥", cap:10, req:{str:4,agi:4},  fx:{crit:.03}},
+  {id:"crit",       kind:"stat", name:"Critical",     ic:"💥", cap:10, req:{str:4,luck:4},  fx:{crit:.03}},
   {id:"guard",      kind:"stat", name:"Guard",        ic:"🛡️", cap:10, req:{str:4,vit:4},  fx:{guard:.03}},
   {id:"leech",      kind:"stat", name:"Leech",        ic:"🩸", cap:10, req:{vit:6,luck:4}, fx:{leech:.02}},
-  {id:"flurry",     kind:"stat", name:"Flurry",       ic:"🌀", cap:10, req:{agi:4,luck:4}, fx:{spd:.05}},
-  {id:"dodge",      kind:"stat", name:"Dodge",        ic:"🍃", cap:10, req:{vit:4,agi:4},  fx:{guard:.02}},
   {id:"plunder",    kind:"stat", name:"Plunder",      ic:"💰", cap:10, req:{str:4,luck:4}, fx:{xp:.06}},
-  {id:"precision",  kind:"stat", name:"Precision",    ic:"🎯", cap:10, req:{agi:6,luck:6}, fx:{crit:.02,critX:.1}},
-  {id:"stride",     kind:"stat", name:"Stride",       ic:"🥾", cap:10, req:{agi:6,vit:4},  fx:{walk:.04}},
-  {id:"recovery",   kind:"stat", name:"Recovery",     ic:"💚", cap:10, req:{vit:6,agi:4},  fx:{regen:.002}},
-  {id:"fury",       kind:"stat", name:"Fury",         ic:"🔥", cap:10, req:{str:8,agi:8},  fx:{dmgP:.04}},
+  {id:"precision",  kind:"stat", name:"Precision",    ic:"🎯", cap:10, req:{crit:4,luck:6}, fx:{crit:.02,critX:.1}},
+  {id:"stride",     kind:"stat", name:"Stride",       ic:"🥾", cap:10, req:{speed:4,vit:4},  fx:{walk:.04}},
+  {id:"recovery",   kind:"stat", name:"Recovery",     ic:"💚", cap:10, req:{vit:6,guard:4},  fx:{regen:.002}},
+  {id:"fury",       kind:"stat", name:"Fury",         ic:"🔥", cap:10, req:{str:8,crit:4},  fx:{dmgP:.04}},
+  {id:"finisher",   kind:"stat", name:"Finisher",     ic:"🔨", cap:10, req:{str:6,crit:4},  fx:{fin:.08}},
+  {id:"rhythm",     kind:"stat", name:"Rhythm",       ic:"🥁", cap:10, req:{finisher:4,luck:4}, fx:{rhy:.03}},
+  {id:"tempo",      kind:"stat", name:"Tempo",        ic:"⏱️", cap:10, req:{finisher:4,vit:4}, fx:{tempo:.06}},
+  {id:"overdrive",  kind:"stat", name:"Overdrive",    ic:"⚡", cap:10, req:{rhythm:4,tempo:4}, fx:{fill:.04}},
   {id:"execute",    kind:"stat", name:"Execute",      ic:"🪓", cap:10, req:{crit:4,str:8}, fx:{dmg:1,crit:.01}},
-  {id:"bleed",      kind:"stat", name:"Bleed",        ic:"🗡️", cap:10, req:{crit:4,agi:8}, fx:{dmg:1,spd:.03}},
-  {id:"thorns",     kind:"stat", name:"Thorns",       ic:"🌵", cap:10, req:{guard:4,vit:8}, fx:{guard:.02,hp:5}},
   {id:"bulwark",    kind:"stat", name:"Bulwark",      ic:"🧱", cap:10, req:{guard:4,str:8}, fx:{hpP:.05}},
   {id:"secondwind", kind:"stat", name:"Second Wind",  ic:"🌬️", cap:10, req:{leech:4,vit:8}, fx:{regen:.003}},
   {id:"bloodlust",  kind:"stat", name:"Bloodlust",    ic:"😤", cap:10, req:{leech:4,crit:4}, fx:{dmgP:.03,leech:.01}},
-  {id:"phantom",    kind:"stat", name:"Phantom Step", ic:"👣", cap:10, req:{dodge:4,flurry:4}, fx:{walk:.04,guard:.01}},
   {id:"fortune",    kind:"stat", name:"Fortune",      ic:"🎲", cap:10, req:{plunder:4,luck:8}, fx:{move:.02}},
-  {id:"momentum",   kind:"stat", name:"Momentum",     ic:"⏩", cap:10, req:{fury:4,flurry:4}, fx:{spd:.06}},
   {id:"brutality",  kind:"stat", name:"Brutality",    ic:"🔨", cap:10, req:{str:12,fury:4}, fx:{dmg:3}},
-  {id:"executioner",kind:"stat", name:"Executioner",  ic:"☠️", cap:10, req:{execute:6,bleed:4}, fx:{crit:.01,critX:.15}},
-  {id:"ironwill",   kind:"stat", name:"Iron Will",    ic:"🗿", cap:10, req:{thorns:4,secondwind:4}, fx:{hpP:.06,guard:.01}},
+  {id:"executioner",kind:"stat", name:"Executioner",  ic:"☠️", cap:10, req:{execute:6,crit:6}, fx:{crit:.01,critX:.15}},
+  {id:"ironwill",   kind:"stat", name:"Iron Will",    ic:"🗿", cap:10, req:{guard:6,secondwind:4}, fx:{hpP:.06,guard:.01}},
   {id:"bounty",     kind:"stat", name:"Bounty",       ic:"👑", cap:10, req:{fortune:4,plunder:6}, fx:{xp:.08,move:.01}},
   {id:"sunder",     kind:"stat", name:"Sunder",       ic:"⛏️", cap:10, req:{str:10,execute:4}, fx:{dmgP:.05}},
-  {id:"frenzy",     kind:"stat", name:"Frenzy",       ic:"⚡", cap:10, req:{momentum:4,bloodlust:4}, fx:{spd:.05,dmgP:.02}},
-  {id:"aegis",      kind:"stat", name:"Aegis",        ic:"🔰", cap:10, req:{bulwark:6,thorns:6}, fx:{guard:.03}},
   {id:"lifebloom",  kind:"stat", name:"Lifebloom",    ic:"🌿", cap:10, req:{secondwind:6,leech:6}, fx:{regen:.003,leech:.01}},
   {id:"deadeye",    kind:"stat", name:"Deadeye",      ic:"👁️", cap:10, req:{precision:6,executioner:4}, fx:{crit:.03,critX:.1}},
-  {id:"windwalker", kind:"stat", name:"Windwalker",   ic:"🪶", cap:10, req:{phantom:6,stride:6}, fx:{walk:.05,spd:.03}},
+  {id:"windwalker", kind:"stat", name:"Windwalker",   ic:"🪶", cap:10, req:{stride:6,luck:6}, fx:{walk:.05,dmgP:.02}},
   {id:"jackpot",    kind:"stat", name:"Jackpot",      ic:"🎰", cap:10, req:{bounty:6,fortune:6}, fx:{move:.03,xp:.05}},
   {id:"titan",      kind:"stat", name:"Titan",        ic:"🏔️", cap:10, req:{ironwill:6,vit:16,str:12}, fx:{hpP:.08,dmg:2}},
   {id:"vampirism",  kind:"stat", name:"Vampirism",    ic:"🦇", cap:10, req:{lifebloom:4,bloodlust:6}, fx:{leech:.03}},
   {id:"reaper",     kind:"stat", name:"Reaper",       ic:"⚰️", cap:10, req:{deadeye:4,sunder:4}, fx:{dmgP:.06}},
-  {id:"whirlwind",  kind:"move", name:"Whirlwind",       ic:"🌪️", cap:5, req:{crit:6,flurry:6,fury:4}, d:"Spin hitting every nearby enemy"},
+  {id:"whirlwind",  kind:"move", name:"Whirlwind",       ic:"🌪️", cap:5, req:{crit:6,rhythm:4,fury:4}, d:"Spin hitting every nearby enemy"},
   {id:"shockwave",  kind:"move", name:"Shockwave",       ic:"💢", cap:5, req:{str:10,guard:6,bulwark:4}, d:"Ground slam knocking back the pack"},
-  {id:"barrage",    kind:"move", name:"Phantom Barrage", ic:"👻", cap:5, req:{agi:10,dodge:6,phantom:4}, d:"Burst of fast slashes with afterimages"},
+  {id:"barrage",    kind:"move", name:"Phantom Barrage", ic:"👻", cap:5, req:{luck:10,rhythm:6,tempo:4}, d:"Burst of fast slashes with afterimages"},
   {id:"bloodrite",  kind:"move", name:"Blood Rite",      ic:"🩸", cap:5, req:{leech:6,bloodlust:4,vit:8}, d:"Heavy strike that heals for the damage dealt"},
-  {id:"shieldcharge",kind:"move",name:"Shield Charge",   ic:"🛡️", cap:5, req:{guard:6,bulwark:4,dodge:4}, d:"Shield dash bowling through enemies"},
+  {id:"shieldcharge",kind:"move",name:"Shield Charge",   ic:"🛡️", cap:5, req:{guard:6,bulwark:4,finisher:4}, d:"Shield dash bowling through enemies"},
   {id:"guillotine", kind:"move", name:"Guillotine",      ic:"⚔️", cap:5, req:{crit:8,execute:6,str:12}, d:"One huge critical strike"},
   {id:"meteor",     kind:"move", name:"Meteor Strike",   ic:"☄️", cap:5, req:{str:12,luck:8,fortune:4}, d:"Impact from above, area damage"},
-  {id:"chain",      kind:"move", name:"Chain Lightning", ic:"🌩️", cap:5, req:{agi:8,luck:8,flurry:6}, d:"Lightning arcs between enemies"},
+  {id:"chain",      kind:"move", name:"Chain Lightning", ic:"🌩️", cap:5, req:{luck:8,tempo:6,rhythm:4}, d:"Lightning arcs between enemies"},
   {id:"laststand",  kind:"move", name:"Last Stand",      ic:"🔥", cap:5, req:{vit:12,secondwind:4,ironwill:4}, d:"Surge that restores health and briefly increases damage"},
-  {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{dodge:8,luck:8,phantom:6}, d:"Brief slow-mo while slipping through enemies"},
+  {id:"timeslip",   kind:"move", name:"Time Slip",       ic:"⏳", cap:5, req:{luck:8,stride:6,tempo:4}, d:"Brief slow-mo while slipping through enemies"},
   {id:"tempest",    kind:"move", name:"Tempest",         ic:"🌊", cap:5, req:{whirlwind:4,barrage:4}, d:"Moves chain into each other"},
   {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
   {id:"blackhole",kind:"move",name:"Black Hole",ic:"🌑",cap:5,req:{str:4,luck:4},d:"Pull in a pack and consume ordinary enemies"},
   {id:"storm",      kind:"move", name:"Storm",           ic:"⛈️", cap:5, req:{tempest:3,cataclysm:3}, d:"Full-screen cinematic finisher"},
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
-const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",spd:"+#% attack speed",crit:"+#% crit chance",critX:"+#% crit damage",
+const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",
   guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
 for(const s of STATS)if(s.fx)s.d=Object.entries(s.fx).map(([k,v])=>FXT[k].replace("#",FXT[k].includes("%")?+(v*100).toFixed(1):v)).join(", ");
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
@@ -223,7 +218,7 @@ let resetting=false; // stops the 5 s timer and pagehide from rewriting the save
 function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
 if(practice){
-  S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
+  S.lvl=15;Object.assign(S.stats,{str:5,vit:9,luck:3});
   $("#studio").hidden=true;
   $("#refresh").textContent="Back to Character Preview";
 }
@@ -248,7 +243,8 @@ function calc(){
   return{
     dmg:Math.round((5+g("dmg"))*(1+g("dmgP"))*lv*Math.pow(1.06,S.stats.str)),
     maxHp:Math.round((40+g("hp"))*(1+g("hpP"))*lv*Math.pow(1.05,S.stats.vit)),
-    atkInt:0.9/(1+g("spd")),
+    fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:g("fill"),
+    atkInt:0.9, // swing speed is fixed: taps set the pace, so there is no attack-speed stat
     crit:Math.min(0.75,g("crit")),
     critX:2+g("critX"),
     guard:clamp(g("guard"),0,0.6),
@@ -807,9 +803,9 @@ function die(){
   G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
   let n=free();
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
-    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","agi"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
+    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
     stats=calc();G.hp=stats.maxHp;renderStats();save();
-    toast("You fell! Unspent points went to Strength, Vitality and Agility (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
+    toast("You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
   }else
   toast(n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -100m","#ff8a7a");
   if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
@@ -951,13 +947,13 @@ function attackTap(){
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1);
   if(G.chainT>0&&G.combo<2)G.combo++;
   else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
-  G.chainT=.7;G.lastTap=G.t;
+  G.chainT=.7+stats.tempo;G.lastTap=G.t;
   G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false;sfx("swing");
 }
 function heroHit(tgt,i){
   const fin=i===2;
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
-  let dmg=Math.round(stats.dmg*TAP_DMG*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
   const cx=tgt.x+tgt.ko-18*tgt.size,cy=GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
@@ -975,6 +971,7 @@ function heroHit(tgt,i){
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech);
+  for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
