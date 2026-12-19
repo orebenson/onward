@@ -125,7 +125,7 @@ def build_view():
    return '\n'.join(game[i:j+1])
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
-  # Keep the offline move player on the campaign's casting and impact code.
+  # Keep the move player on the campaign's casting and impact code (the studio re-cuts these spans live; see view.html).
   moves='\n'.join([span('const heroReach=',lambda l:l.startswith('const meleeRange=')),
    span('const DASH=',lambda l:l.startswith('// A finisher checks')),
    span('function slash(',lambda l:l=='}'),
@@ -136,7 +136,9 @@ def build_view():
    span('function slowmo(',lambda l:l.startswith('function zoomPunch(')),span('function impact(',lambda l:l=='}'),span('function drawFx(',lambda l:l=='}')])
   weapons=(root.parent/'weapon-moves.js').read_text()
   fallback='if(typeof weaponExchange==="undefined"){Object.assign(globalThis,(()=>{'+weapons+';return {WEAPON_COMBAT,ARMOUR_COMBAT,BLADE_EXCHANGES,weaponExchange,weaponStrokePose}})())}'
-  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*STATS*/',stats).replace('/*MOVES*/',moves).replace('/*WEAPON_FALLBACK*/',fallback)
+  # The studio splices the live game code in at load; this embedded copy is only its offline fallback.
+  copy=json.dumps({'stats':stats,'moves':moves}).replace('</','<\\/')
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*WEAPON_FALLBACK*/',fallback).replace('<!--STUDIO_FALLBACK-->','<script type=application/json id=studio-fallback>'+copy+'</script>',1)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()

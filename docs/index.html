@@ -492,13 +492,28 @@ function burst(x,y,col,n){n=Math.min(n,160-G.parts.length); // particle cap prot
 /* ============ sound (synthesised with Web Audio, no files) ============ */
 // Browsers only allow audio after a gesture, so the context is created on the first tap.
 let AC=null,NOISE=null,muted=false;try{muted=localStorage.getItem("onward_mute")==="1"}catch(e){}
+// iPhone (Safari and above all a home-screen app): Web Audio starts in the "ambient" session, which the silent switch
+// mutes, and it may only start or resume inside a touchend/click (pointerdown and touchstart do not count). It is also
+// "interrupted" after the app goes to the background. So: ask for the "playback" session, keep a silent looping
+// <audio> element playing (older iOS uses that to pick the playback session), and resume on every such gesture.
+let silentEl=null;
+function silentWav(){const n=800,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((ch,i)=>b.setUint8(o+i,ch.charCodeAt(0)));
+  w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
 function audioOn(){
-  if(AC){if(AC.state==="suspended")AC.resume();return}
+  try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
+  if(!muted){if(!silentEl){silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.setAttribute("playsinline","")}
+    if(silentEl.paused)silentEl.play().catch(()=>{})}
+  if(AC){if(AC.state!=="running")AC.resume().catch(()=>{});return}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   AC=new A();NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
   const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const u=AC.createBufferSource();u.buffer=AC.createBuffer(1,1,22050);u.connect(AC.destination);u.start(0); // unlock on old iOS
+  if(AC.state!=="running")AC.resume().catch(()=>{});
 }
-for(const ev of["pointerdown","touchstart","keydown"])window.addEventListener(ev,audioOn,{passive:true});
+for(const ev of["pointerdown","touchstart","touchend","pointerup","click","keydown"])window.addEventListener(ev,audioOn,{passive:true,capture:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)silentEl?.pause()}); // never keep the session busy in the background
 function tone(f0,f1,dur,type,vol,at=0){
   const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
   o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
@@ -527,7 +542,7 @@ function sfx(name){
 }
 const muteBtn=$("#mute");
 function muteShow(){muteBtn.textContent=muted?"\u{1F507} SOUND OFF":"\u{1F50A} SOUND ON"}
-muteBtn.onclick=()=>{muted=!muted;try{localStorage.setItem("onward_mute",muted?"1":"0")}catch(e){}muteShow()}; // own key: never touches the campaign save
+muteBtn.onclick=()=>{muted=!muted;if(muted)silentEl?.pause();else audioOn();try{localStorage.setItem("onward_mute",muted?"1":"0")}catch(e){}muteShow()}; // own key: never touches the campaign save
 muteShow();
 const effectsBtn=$("#effects");
 let reducedEffects=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1079,6 +1094,23 @@ async function getLatest(btn){
   location.replace(location.pathname+"?r="+Date.now());
 }
 $("#refresh").onclick=()=>{if(practice)location.href="rig/?enemy="+encodeURIComponent(practice);else getLatest($("#refresh"))};
+// Opening the game, or coming back to it, checks whether GitHub Pages has a newer deploy than the copy running here
+// (compares the page's Last-Modified header) and, if so, runs GET LATEST by itself. Pages stamps every file with the
+// deploy time. The session guard stops a reload loop if the two clocks ever disagree.
+let updateChecked=0;
+async function checkForUpdate(){
+  if(practice||Date.now()-updateChecked<60000)return;updateChecked=Date.now();
+  try{if(Date.now()-(+sessionStorage.getItem("onward_autoupdate")||0)<120000)return}catch(e){}
+  try{
+    const r=await fetch(location.pathname,{cache:"no-cache"});if(!r.ok)return;
+    const live=Date.parse(r.headers.get("last-modified")),mine=Date.parse(document.lastModified);
+    if(!(live>mine+2000))return;
+    try{sessionStorage.setItem("onward_autoupdate",Date.now())}catch(e){}
+    toast("Updating to the latest version…","#ffe2a0");save();getLatest($("#refresh"));
+  }catch(e){}
+}
+checkForUpdate();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkForUpdate()});
 const rigJson=u=>rigUrl(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);return r.json()});
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
