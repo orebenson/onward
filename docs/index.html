@@ -358,7 +358,7 @@ function meleeRange(e){
 }
 const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
 const PILE_WAIT=45; // melee foes wait this far behind their spot and step in to swing
-const HOP_T=.4,HOP_V=300,HOP_REST=2.6; // shooter retreat hop: duration, speed, rest
+const HOP_T=.4,HOP_V=300,HOP_REST=2.6,HOP_MAX=2; // shooter retreat hop: duration, speed, rest, and hops per shooter (unlimited hops made a chase take 10 to 20 s in bot runs)
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
@@ -462,7 +462,7 @@ function updateEnemy(e,dt,scroll,front){
   // the next hop, so walking at them still catches them and the hero can always hit back.
   e.hopCd=(e.hopCd||0)-dt;
   if(e.hop>0){e.hop=Math.max(0,e.hop-dt);e.x+=HOP_V*dt;return}
-  if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&e.x-G.hx<stop*.62){e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
+  if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&(e.hops||0)<HOP_MAX&&e.x-G.hx<stop*.62){e.hops=(e.hops||0)+1;e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
   if(e.atk>0){
     e.atk+=dt;
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
