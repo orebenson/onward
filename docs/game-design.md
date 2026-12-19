@@ -317,6 +317,7 @@ Reactions are animation and timing only; they do not change damage taken. Cost i
 Build order if confirmed: weapon classes, then packs, then reactions.
 
 ### Combat effects plan (proposed)
+- Defeats release one to four staggered rings of shards. Bosses add two larger waves to the sequence. At most three sequences play simultaneously. Reduced effects skips them.
 - Distance or hero level, whichever is ahead, grows the spark fan and adds up to five colored lightning forks and orbiting crescents. The fifth arrives at 4.17 km or level 51. These effects deal no damage.
 - Full effects fan gold and ember sparks along the strike angle. Reduced effects keeps the original contact ring.
 
