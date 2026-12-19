@@ -68,6 +68,7 @@ Name: **Onward**.
 - Studio Player stats panel (owner request, 2026-12-18): set level, every stat and move (optional unlock enforcement) and read the derived numbers. The table and `calc()` are copied from the game by `rig/tools/assemble.py`, so they cannot drift.
 - Menu panel is wood-brown with sharp corners (no purple, no rounded corners).
 - Top HUD is minimal: health bar (with the number) and current distance side by side, with a thin XP bar and level number under the health bar (owner, 2026-12-18; replaces the earlier "no XP bar" rule). No best distance.
+- Reset game (owner request, 2026-12-19): the ⋯ dropdown ends with RESET GAME. It asks for confirmation, then clears the campaign save (`onward_v1`) and reloads; sound and speed settings are kept. Hidden in Practice.
 - Menu has two tabs: Stats and Gear (owner, 2026-12-18: the placeholder Combat tab was removed; combat stays automatic and is shown on the canvas).
 - The Gear tab is the customisation picker (formerly the Look tab; code names stay `look`). The old stat-gear (random item drops with stats) is removed.
 - Gear tab pickers (weapon, shield, helmet, armour) show only the part each card changes. The Body card shows the whole character including its head: head and body are one pick (owner, 2026-12-18), no mixing.

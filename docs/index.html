@@ -103,7 +103,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button></div></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="menu"><button id="spd">SPEED x1</button><button id="pause">&#10074;&#10074; PAUSE</button><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -204,7 +204,8 @@ function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
   return Object.assign(fresh(),j)}}catch(e){}return fresh()}
-function save(){if(practice)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared
+function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
 if(practice){
   S.lvl=15;Object.assign(S.stats,{str:5,vit:9,agi:3});
@@ -1478,6 +1479,11 @@ try{speed=clamp(+localStorage.getItem("onward_speed")||1,1,3)|0||1}catch(e){} //
 $("#spd").textContent="SPEED x"+speed;
 $("#spd").onclick=()=>{speed=speed%3+1;$("#spd").textContent="SPEED x"+speed;try{localStorage.setItem("onward_speed",speed)}catch(e){}};
 $("#pause").onclick=()=>{paused=!paused;$("#pause").innerHTML=paused?"&#9654; RESUME":"&#10074;&#10074; PAUSE";menuShow(false)};
+$("#reset").onclick=()=>{
+  if(!confirm("Reset the game? Your level, stats, gear and distance will be erased."))return;
+  resetting=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload();
+};
+if(practice)$("#reset").hidden=true; // Practice has no campaign save to reset
 // speed and sound stay open so taps can repeat; a tap outside or on the button closes the menu
 function menuShow(on){$("#menu").classList.toggle("on",on);$("#menuBtn").classList.toggle("on",on);$("#menuBtn").setAttribute("aria-expanded",on)}
 $("#menuBtn").onclick=e=>{e.stopPropagation();menuShow(!$("#menu").classList.contains("on"))};
