@@ -364,6 +364,12 @@ const ranged=e=>e.style==="arrow"||e.style==="spell";
 // grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
 const EASE_LO=.45,EASE_END=900;
 const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(Math.max(0,d-500)/3000,1.3);
+// Counter-archetypes (difficulty plan step 3): stats alone should not answer every foe. Armour takes a flat bite out of every
+// hit, so a few big hits (finisher, crit, specials) beat many small ones; bruisers hit for a share of max HP, so stacking
+// Vitality stops being a free answer. Flat amounts follow the foe's own HP, so they scale with depth, not with the hero.
+const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",bone_colossus:"armour",amber_stag:"armour",prism_scorpion:"armour",
+  orc_warrior:"bruiser",ash_reaver:"bruiser",ogre_brute:"bruiser",orc_warchief:"bruiser",reef_tyrant:"bruiser",iron_boar:"bruiser",mire_king:"bruiser"};
+const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=p.scale;
@@ -377,10 +383,14 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh))}; // XP follows only the square root of the depth HP, so levels do not run away
   if(e.style==="block")e.cd=1.1;
+  e.arch=ARCH[rig];
+  if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
+  if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   e.hp=e.maxHp;return e;
 }
-function hitHero(amount){
+function hitHero(amount,src){
   if(G.dead>0)return;
+  if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp); // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
   G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
@@ -429,7 +439,7 @@ function enemyContact(e,touched){
   }
   sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
-  if(touched||e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1));
+  if(touched||e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -554,6 +564,7 @@ function drawEnemy(c,e,t,noBar,ink){
     c.fillStyle=e.atk?(Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  if(e.armor){c.strokeStyle="#c9d3dc";c.lineWidth=1.5;rr(ex-bw/2-1.5,by-1.5,bw+3,8,3);c.stroke()} // steel rim marks armour
   c.globalAlpha=1;
   if(e.elite){c.fillStyle="#d9b8ff";c.font="11px 'Russo One',system-ui";c.textAlign="center";c.fillText("ELITE",ex,by-4)}
 }
@@ -1104,6 +1115,8 @@ function heroHit(tgt,i){
   const hp=rigPt(tgt.rig,"hit"),k=foeScale(tgt),cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*.8:18*tgt.size),cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0):GY-(fin?46:56)*Math.min(tgt.size,1.6); // spark on the body's leading edge
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
+  let armoured=false;
+  if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
   tgt.hp-=dmg;
   if(tgt.guarding){
@@ -1113,7 +1126,7 @@ function heroHit(tgt,i){
     tgt.hurt=fin||crit?.2:.14;tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
     impact(cx,cy,pw);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
-  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":"#fff",crit);
+  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
