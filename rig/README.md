@@ -2,6 +2,12 @@
 
 See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent idle pose at 4×. The 896 × 832 canvas grows to fit large wings and weapons.
 
+## Checking opponent size
+
+Open [Moves with the Wraith Knight](index.html?enemy=wraith_knight#moves) and compare the two fighters on the same ground line. The knight stands four hero heights tall. Switching to the Dusk Wyrm should show five. The preview widens to fit the actors, so compare their relative heights within each scene.
+
+The studio uses the campaign’s `enemyScale` and `bossScale` functions and the measured points in the generated manifest. Rebuild after changing the source rigs or scale logic so the embedded offline copy also stays current. Check the weapon arc and labels at 390 × 844.
+
 ## Contents and provenance
 
 - references/originals/<id>/native holds the supplied PNGs, sheet and sheet crop coordinates unchanged. The crop coordinates describe the exploded sheet only.

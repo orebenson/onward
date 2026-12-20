@@ -26,6 +26,6 @@ Older plans in `docs/superpowers/` refer to the previous layout. The markup from
 
 ## Browser tests
 
-Run `node tests/bot.mjs` for all encounters or `node tests/bot.mjs knight dragon` to target two bosses. See the [bot guide](tests/README.md) for setup, seeds, screenshots and new scenarios.
+Run `node tests/bot.mjs` for all 15 scenarios, `node tests/bot.mjs opening sizing smoke` for the opening lineup and preview scales, or `node tests/bot.mjs knight dragon` to target two bosses. See the [bot guide](tests/README.md) for setup, seeds, screenshots and new scenarios.
 
 Rules and a fuller repo map for agents: [`CLAUDE.md`](CLAUDE.md).

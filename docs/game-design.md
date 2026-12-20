@@ -27,6 +27,8 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 ### Enemy direction
 
+- All opponents built on the hero skeleton fight at hero scale, including goblins, orcs, elites and summons. Gear can change their visible height. Humanoid giants need distinct anatomy and movement that remain recognisable at equal height.
+
 - Broad fantasy across cultures, history and mythology. Use species-specific anatomy with the same outlines and shading as the heroes. Large enemies need distinct silhouettes, moving parts and signature attacks at equal scale. Scaling a regular unit is insufficient.
 - Unlock families through distance. Reuse compatible gear, controlled appearance variations and behaviour profiles. Future elites get visible equipment changes and an ability. Unique bosses change tactics between phases.
 
@@ -128,7 +130,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** occur every 500 m, rotating through 27 bosses in unlock order and restarting with Ogre Brute at 14,000 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Stamina tuning.** Six segments hold 120 points. Accepted attacks spend 20, including misses and lunges. After 0.4 s without a swing, 44 points return per second. Respawning or starting a practice round refills the bar.
-- **Height and lighting.** The first three field enemies use 71%, 143% and 100% of their rig scale. After that, short and tall bands alternate. Daylight holds through 180 m. The sky then darkens with absolute distance, even when the biome repeats. Zooming out in a boss fight accelerates the eclipse.
+- **Height and lighting.** New campaigns introduce Burrhog, Bandit Raider and Briar Warden individually, then draw from the unlocked pool. Field enemies use their authored scale. Only custom creatures shrink in swarms. Daylight holds through 180 m. The sky then darkens with absolute distance, even when the biome repeats. Zooming out in a boss fight accelerates the eclipse.
 - **Rig detail.** [Secondary layers](../rig/detail.js) attach moving plates, plumes, eyes, horns and pendants to the parent joints of oversized foes. The Wyrm and Knight use their own articulated parts. Motion varies by joint so wings, chains and cloth follow the body through a swing. Rig Studio widens the move preview for long weapons. The camera accounts for overhang and the hero strikes the lower silhouette, so a wing or sword above the player does not set melee distance.
 - **Giant encounters.** The Wyrm, Knight, Gaze and Seraph alternate dodge sequences and interruptible casts. Dodge each closing ring separately. Before the first beat of an interruptible cast, land a third-hit finisher or use a ready special to stagger the boss for 1.5 seconds. Below half health expect one more beat. From 3.5 km, every third attack of the other bosses uses a sequence, retaining their signature effects where available. Practice uses the same attacks.
 - **Repeatable checks.** Run `node tests/bot.mjs` from the repository root. Scenarios also cover the stat tree, level up, death, gear drops and saves. See [bot instructions](../tests/README.md) for individual scenarios and seeds.
@@ -210,7 +212,9 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 
 | First eligible distance | Opponent | Readable behaviour |
 |---|---|---|
+| Start | Burrhog | Short meadow creature with leaf quills and a dash |
 | Start | Bandit Raider | Quick single cut |
+| Start | Briar Warden | Tall, branching woodland guardian with a heavy stone fist |
 | 90 m | Ghoul | Shorter wind-up and recovery below half health |
 | 160 m | Goblin Scout | Brief backward lean, then dash |
 | 230 m | Orc Warrior | Deliberate overhead chop |
@@ -232,6 +236,9 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 | 1,200 m | Moon Duelist | Fast paired sabre strikes |
 | 1,280 m | Salt Imp | Coral cudgel chop after a measured wind-up |
 | 1,500 m | Wraith Knight | Four hero heights. Guillotine double cut and a three-beat Tempest |
+| 1,750 m | Hollow Strider | Lanky field enemy with a long sweeping claw strike |
+
+Hero-built enemies keep the hero’s joint spacing in every encounter. Hats and weapons can change the outline. For height variety, the [Burrhog](../rig/characters/burrhog/rig.json) stands about 0.68× the bare Samurai’s height and the [Briar Warden](../rig/characters/briar_warden/rig.json) stands 1.74×. Its branching canopy and stone fists move separately. The [Hollow Strider](../rig/characters/hollow_strider/rig.json) reaches 1.95× with a narrow ribcage and long arms. Compare its sweeping reach with the Ogre Brute’s planted fists and the Wraith Knight’s armored sword stance.
 
 ### Large enemy rotation after the Wraith Knight
 
@@ -305,7 +312,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
    - Evasive and ranged (Archer, Shaman, Frost Seer, Wisp, Manta): cost time and chip damage, answered by walk speed (Speed, Stride), a gap-closer move or burst, not by damage. Fix the "21 s to catch a shaman" feel at the same time (shorter hop rest at depth, never hop twice in a row).
    - **Built 2026-12-19 (ranged chase):** each shooter hops back at most twice (`HOP_MAX`), then stands and fights. Bot, slow tapper: Goblin Shaman 13.7 s → 8.7 s, Goblin Archer 10.5 s → 8.3 s (counted from spawn, so time spent behind a melee pile is included), deaths 27 → 23. Walk speed still shortens the chase.
    - Swarm (new weak small foes, many at once): answered by area moves (Whirlwind, Shockwave, Chain Lightning), punishes single-target builds.
-   - **Built 2026-12-19 (swarm):** from 1.5 km, 15% of waves are a SWARM (toast): eight copies of one quick foe (Goblin Scout, Ghoul, Dire Wolf or Fire Wisp, whichever distance allows) at 30% HP, 45% damage and 30% XP, drawn at 85% size, up to eight alive at once. No new rig art. Bot: slow tapper deaths unchanged (26), more kills (399 vs 336); fast tapper unchanged.
+   - **Built 2026-12-19 (swarm):** from 1.5 km, 15% of waves are a SWARM (toast): eight copies of one quick foe (Goblin Scout, Ghoul, Dire Wolf or Fire Wisp, whichever distance allows) at 30% HP, 45% damage and 30% XP, with only wolves and wisps drawn at 85% size, up to eight alive at once. No new rig art. Bot: slow tapper deaths unchanged (26), more kills (399 vs 336); fast tapper unchanged.
    - Bruiser (Ogre, Warchief, Tyrant): hits for a percentage of max HP, so Vitality stops being a free answer. Answered by guard and dodging.
 4. **Skill checks that ignore stats.** Add one telegraphed, unblockable attack to each boss and elite: a distinct red flash and long windup, damage as a percentage of max HP (about 25 to 40%) that Guard and the invulnerability window do not reduce, avoided only by DODGE (already built). The stacked hero still wins, but must play. Starts at 1.5 km so the opening stays forgiving.
    - **Built 2026-12-19:** every third attack of a boss or elite past 1.5 km is a heavy (`HEAVY_*` in `src/game/enemies.js`): a magenta "!" pops, the windup lasts 1.6x and the attack bar flashes magenta and white with a "!" over it. A heavy is a single blow (no flurry follow-up) that deals 30% of max HP from a boss, 20% from an elite, ignoring guard, armour pieces and other invulnerability; only DODGE avoids it. Arrows, spells and ground waves fired as a heavy carry it too. Practice is unaffected. Bot check, level 60 balanced hero at 3 km, 3 minutes: without dodging all 6 heavies landed, 3 deaths and Reef Tyrant survived; dodging the last 0.22 s of each heavy windup avoided 9 of 13, 1 death, Reef Tyrant down in 10.9 s. In 25-minute runs deaths stay in the earlier range (22 without dodging, 19 with). Fast tappers still kill most bosses before the third attack: step 6 handles that.

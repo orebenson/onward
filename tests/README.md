@@ -13,8 +13,9 @@ The runner uses `CHROMIUM`, then `/usr/bin/chromium` if installed, then Playwrig
 
 Read one JSON line per scenario on stdout. Each includes the name, seed, pass flag, metrics and errors. Any assertion, console error or page exception fails the command. Replay with the same name, seed (default 17), browser and checkout. Set `SHOTS` to save a final phone screenshot per case including failures. The runner controls game frames at 30 Hz and seeds Math.random. Weapon contact frames and the sky check render at full rate. Travel and timed boss rituals sample at 5 Hz to save CPU. Use `FULL_RENDER=1` to draw every frame. Browser layout, timers, image loading and CSS transitions still run in real time.
 
-- `smoke` equips Sol, Iona and two relic pieces, reloads the campaign, checks Practice save isolation, then opens Rig Studio and World Studio.
-- `opening` attacks in range from a new campaign and measures the first three spawns.
+- `smoke` equips Sol, Iona and two relic pieces, reloads the campaign, checks Practice save isolation, compares every enemy’s campaign scale with Rig Studio, then opens World Studio.
+- `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
+- `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
