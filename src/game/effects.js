@@ -239,6 +239,7 @@ function drawBossBar(c){
   c.fillStyle="#000b";c.fillRect(x-1.5,y-1.5,w+3,h+3);
   c.fillStyle="#fff4cc";c.fillRect(x,y,w*clamp(e.ghost/e.maxHp,0,1),h); // ghost: the chunk just lost
   c.fillStyle=p2?"#e0603a":"#e0b04a";c.fillRect(x,y,w*clamp(f,0,1),h);
+  if(e.plateMax){c.fillStyle="#e4ecf2";c.fillRect(x,y+h-3,w*clamp(e.plate/e.plateMax,0,1),3)} // steel strip along the bar's lower edge: the plate, until it breaks
   c.fillStyle="#0006";for(let i=1;i<10;i++)c.fillRect(x+w*i/10-.5,y,1,h); // ten segments
   c.fillStyle=p2?"#fff":"#ff8a5a";c.fillRect(x+w/2-1.5,y-3,3,h+6); // phase notch
   c.restore();

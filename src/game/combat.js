@@ -108,6 +108,7 @@ function heroHit(tgt,i){
   let armoured=false;
   if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
+  if(tgt.plate>0)dmg=plateHit(tgt,dmg);
   tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
   if(tgt.guarding){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
@@ -131,6 +132,16 @@ function heroHit(tgt,i){
   }
 }
 const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
+function plateHit(e,d){
+  e.plate-=d;
+  if(e.plate<=0){
+    e.plate=0;const y=GY-60*Math.min(e.size,1.6);
+    floatText(e.x,y-40,"PLATE BROKEN!","#c9d3dc",true);burst(e.x,y,"#c9d3dc",40);sfx("heavy");hitstop(.12);
+    if(!reducedEffects)G.shake=Math.max(G.shake,8);
+    if(e.atk)breakCast(e);else e.cd=Math.max(e.cd,1);
+  }
+  return Math.max(1,Math.round(d*PLATE_TAKEN));
+}
 function summon(e){
   const ids=SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
   if(!ids.length)return;
@@ -144,7 +155,7 @@ function followThrough(tgt,weapon,stroke){
   for(const e of behind){
     const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
     const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
-    e.hp-=d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
     if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
     else impact(x,GY-12,.65);
     floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
@@ -196,7 +207,7 @@ function fireMove(id,L,landing=false){
   const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
-    e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
     const iy=GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
       if(id==="meteor")hitstop(.09);
