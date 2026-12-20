@@ -6,9 +6,10 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
+  if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
   return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared

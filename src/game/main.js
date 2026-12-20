@@ -2,7 +2,7 @@
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));gearBadge();
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));gearBadge();if(t.dataset.p==="beast")renderBeast();
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===t.dataset.p));
 });
 

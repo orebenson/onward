@@ -209,3 +209,31 @@ window.addEventListener("pointerup",()=>{
   if(Math.abs(v)>.05)fly=requestAnimationFrame(glide);
 });
 $("#look").addEventListener("click",e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);
+
+// Bestiary (plan step 6): one card per boss in unlock order. Defeating one in the campaign records it in S.beast (kill count);
+// unseen bosses show as black silhouettes with the distance they appear at. Practice never writes it.
+const beastIcons={};
+function beastBosses(){const m=RIG.manifest;return[...m.enemies.big].filter(id=>RIG.chars[id]&&m.combat[id]).sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock)}
+function beastIcon(img){
+  const id=img.dataset.id;if(beastIcons[id]){img.src=beastIcons[id];return}
+  rigLoad(id).then(()=>{
+    const L=enemyLoadout({rig:id}),e=rigExtent(L,{});if(!e)return;
+    const cvs=document.createElement("canvas");cvs.width=132;cvs.height=96;
+    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(124/w,90/h),g=RIG.master.ground;
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(96-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0,detailed:true});
+    img.src=beastIcons[id]=cvs.toDataURL();
+  }).catch(()=>{});
+}
+function renderBeast(){
+  const el=$("#beast");if(!RIG.manifest||!el)return;
+  const ids=beastBosses(),got=ids.filter(id=>S.beast[id]).length;
+  el.innerHTML=`<div class="bh">BOSSES DEFEATED  ${got} / ${ids.length}</div><div class="bg">`+ids.map(id=>{
+    const n=S.beast[id]|0,m=(RIG.manifest.combat[id].unlock/1000).toFixed(1).replace(/\.0$/,"");
+    return`<div class="bc ${n?"":"lk"}"><img data-id="${id}" alt=""><b>${n?enemyName(id):"???"}</b><i>${n?"Defeated ×"+n:"Appears at "+m+" km"}</i></div>`}).join("")+"</div>";
+  el.querySelectorAll("img").forEach(beastIcon);
+}
+function beastLog(e){
+  const first=!S.beast[e.rig];S.beast[e.rig]=(S.beast[e.rig]|0)+1;save();
+  if(first){toast("BESTIARY: "+enemyName(e.rig),"#ffd95a");G.toastT=3}
+  renderBeast();
+}
