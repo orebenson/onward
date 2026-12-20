@@ -115,7 +115,7 @@ function render(){
   drawShots(c);drawFx(c);
   // particles & floats
   for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
-  c.globalAlpha=1;
+  c.globalAlpha=1;drawLoot(c);
   for(const f of G.floats){
     const pop=1+(f.big?.7:.5)*Math.max(0,1-f.t/.14); // numbers pop in large and settle
     c.save();c.translate(f.x,f.y);c.scale(pop,pop);
