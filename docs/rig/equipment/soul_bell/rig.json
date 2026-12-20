@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        127,
+        72
+      ],
+      "anchor": [
+        20,
+        36
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "soul_bell"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "sand_scarab",
+  "parts": {
+    "helmet": {
+      "size": [
+        164,
+        130
+      ],
+      "anchor": [
+        96,
+        130
+      ],
+      "bone": "neck",
+      "rotation": 0
+    },
+    "armour": {
+      "bone": "body",
+      "size": [
+        71,
+        54
+      ],
+      "anchor": [
+        37,
+        33
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        37,
+        34
+      ],
+      "anchor": [
+        29,
+        17
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        25,
+        34
+      ],
+      "anchor": [
+        6,
+        17
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -9
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -9
+      ],
+      "rotation": 0
+    }
+  }
+}

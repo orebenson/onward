@@ -177,6 +177,33 @@ Dawn Buckler, Jade Kite and Storm Tower are cosmetic shield drops. They use the 
 
 The Gear tab (once dropped) and studio offer Dawn Guard, Jade Ranger and Ember Oni helmets and armour. Each can pair with Sunblade, Jade Sabre, Oni Club, Tide Axe, Storm Maul or Thorn Lance. Gear shows each supported weapon and armour profile’s combat effects.
 
+Sol (copper curls and gold beads) and Iona (ice-blue hair and a star pin) are selectable in Gear → Body. They share the Samurai sockets. Both start without built-in equipment in the studio, so the armed, unarmed and unequipped exports match until you select gear. In the game, switching bodies keeps the equipped items.
+
+The [Twenty Relics catalogue](rig/equipment/relics.png) shows the suggested pairings. Choose the same name in Helmet and Armour to complete a set. Armour includes both shoulder guards and both greaves. Every weapon works with every set.
+
+| Set | Weapon |
+| --- | --- |
+| Frost Hart | Rime Fork |
+| Vulcan | Smiths Tongs |
+| Lotus Oracle | Bloom Wand |
+| Reef Diver | Anchorfall |
+| Night Moth | Dream Eater |
+| Wax Knight | Hive Splitter |
+| Raven Post | Quill Knife |
+| Sand Scarab | Sun Disc |
+| Wild Boar | Tusk Cleaver |
+| Thunder Rook | Arc Saw |
+| Rose Duelist | Briar Foil |
+| Relic Moon Hare | Moon Pestle |
+| Pine Watch | Woodsmans Hook |
+| Relic Ghost Lantern | Soul Bell |
+| Coral Court | Lobster Claw |
+| Copper Owl | Clock Key |
+| Glass Viper | Fang Twins |
+| Star Pilot | Comet Tail |
+| Ash Drake | Dragon Jaw |
+| Pearl Swan | Feather Edge |
+
 ### Enemy encounters in the prototype
 
 The yellow bar fills during attack preparation. A hit or projectile release occurs at full extension. Projectiles travel before damage. Death cancels pending swings. The hero walks toward a distant shooter even while it fires. Practice uses a temporary allocation and does not write the campaign save.

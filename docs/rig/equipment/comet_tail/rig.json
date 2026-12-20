@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        138,
+        74
+      ],
+      "anchor": [
+        20,
+        40
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "comet_tail"
+}

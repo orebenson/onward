@@ -1,0 +1,270 @@
+{
+  "id": "iona",
+  "variant": "warrior",
+  "bones": {
+    "root": [
+      104,
+      190
+    ],
+    "body": [
+      104,
+      163
+    ],
+    "leg_left": [
+      93,
+      162
+    ],
+    "leg_right": [
+      116,
+      162
+    ],
+    "neck": [
+      104,
+      137
+    ],
+    "arm_left": [
+      88,
+      139
+    ],
+    "arm_right": [
+      122,
+      137
+    ],
+    "wrist_left": [
+      78,
+      160
+    ],
+    "wrist_right": [
+      132,
+      156
+    ],
+    "guard": [
+      77,
+      162
+    ],
+    "grip": [
+      133,
+      161
+    ]
+  },
+  "parts": {
+    "head": {
+      "bone": "neck",
+      "size": [
+        115,
+        108
+      ],
+      "anchor": [
+        61,
+        101
+      ],
+      "rotation": 0
+    },
+    "face_wide_eye_left": {
+      "bone": "neck",
+      "size": [
+        35,
+        42
+      ],
+      "anchor": [
+        14,
+        47
+      ],
+      "rotation": 0
+    },
+    "face_wide_eye_right": {
+      "bone": "neck",
+      "size": [
+        23,
+        37
+      ],
+      "anchor": [
+        -24,
+        44
+      ],
+      "rotation": 0
+    },
+    "face_open_eye_left": {
+      "bone": "neck",
+      "size": [
+        35,
+        32
+      ],
+      "anchor": [
+        14,
+        42
+      ],
+      "rotation": 0
+    },
+    "face_open_eye_right": {
+      "bone": "neck",
+      "size": [
+        25,
+        26
+      ],
+      "anchor": [
+        -23,
+        39
+      ],
+      "rotation": 0
+    },
+    "face_closed_lid_left": {
+      "bone": "neck",
+      "size": [
+        28,
+        10
+      ],
+      "anchor": [
+        11,
+        27
+      ],
+      "rotation": 0
+    },
+    "face_closed_lid_right": {
+      "bone": "neck",
+      "size": [
+        20,
+        9
+      ],
+      "anchor": [
+        -25,
+        26
+      ],
+      "rotation": 0
+    },
+    "sleeve_left": {
+      "bone": "arm_left",
+      "size": [
+        25,
+        26
+      ],
+      "anchor": [
+        15,
+        4
+      ],
+      "rotation": 13
+    },
+    "sleeve_right": {
+      "bone": "arm_right",
+      "size": [
+        24,
+        26
+      ],
+      "anchor": [
+        8,
+        2
+      ],
+      "rotation": -12
+    },
+    "torso": {
+      "bone": "body",
+      "size": [
+        51,
+        52
+      ],
+      "anchor": [
+        25,
+        36
+      ],
+      "rotation": 0
+    },
+    "hand_left": {
+      "bone": "wrist_left",
+      "size": [
+        28,
+        26
+      ],
+      "anchor": [
+        14,
+        8
+      ],
+      "rotation": 0
+    },
+    "hand_right": {
+      "bone": "wrist_right",
+      "size": [
+        28,
+        26
+      ],
+      "anchor": [
+        14,
+        8
+      ],
+      "rotation": 0
+    },
+    "boot_left": {
+      "bone": "leg_left",
+      "size": [
+        21,
+        30
+      ],
+      "anchor": [
+        10,
+        2
+      ],
+      "rotation": 0
+    },
+    "boot_right": {
+      "bone": "leg_right",
+      "size": [
+        19,
+        32
+      ],
+      "anchor": [
+        9,
+        4
+      ],
+      "rotation": 0
+    },
+    "hand_grip": {
+      "bone": "grip",
+      "size": [
+        28,
+        26
+      ],
+      "anchor": [
+        14,
+        13
+      ],
+      "rotation": 0
+    }
+  },
+  "face_landmarks": {
+    "near": [
+      107,
+      111
+    ],
+    "far": [
+      139,
+      111
+    ]
+  },
+  "head_box": [
+    43,
+    36,
+    115,
+    108
+  ],
+  "head_fraction": 0.7013,
+  "face_uv": {
+    "near": [
+      0.5565,
+      0.6944
+    ],
+    "far": [
+      0.8348,
+      0.6944
+    ]
+  },
+  "template": "crescent_samurai",
+  "ear_sample": [
+    149,
+    335
+  ],
+  "skin_sample": [
+    230,
+    355
+  ],
+  "hand_template": "blue_hair",
+  "scale_template": "samurai"
+}

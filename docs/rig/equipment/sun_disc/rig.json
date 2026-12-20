@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        140,
+        82
+      ],
+      "anchor": [
+        20,
+        41
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "sun_disc"
+}

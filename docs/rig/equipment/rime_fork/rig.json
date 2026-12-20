@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        148,
+        54
+      ],
+      "anchor": [
+        20,
+        27
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "rime_fork"
+}

@@ -731,6 +731,18 @@
    156.5,
    25.9
   ],
+  "anchorfall": [
+   127.5,
+   40.0
+  ],
+  "arc_saw": [
+   146.5,
+   30.0
+  ],
+  "bloom_wand": [
+   134.2,
+   40.0
+  ],
   "bolt_cleaver": [
    146.5,
    8.9
@@ -738,6 +750,18 @@
   "branch_fork": [
    152.5,
    28.9
+  ],
+  "briar_foil": [
+   148.5,
+   21.0
+  ],
+  "clock_key": [
+   127.8,
+   20.5
+  ],
+  "comet_tail": [
+   137.5,
+   28.0
   ],
   "crow_pick": [
    135.5,
@@ -747,9 +771,25 @@
    148.5,
    33.9
   ],
+  "dragon_jaw": [
+   145.5,
+   6.0
+  ],
+  "dream_eater": [
+   133.5,
+   36.0
+  ],
   "dune_khopesh": [
    139.5,
    18.9
+  ],
+  "fang_twins": [
+   144.5,
+   30.0
+  ],
+  "feather_edge": [
+   145.5,
+   2.2
   ],
   "fin_falchion": [
    136.5,
@@ -767,9 +807,17 @@
    155.5,
    19.9
   ],
+  "hive_splitter": [
+   129.5,
+   38.0
+  ],
   "jade_sabre": [
    137.5,
    1.9
+  ],
+  "lobster_claw": [
+   144.5,
+   28.1
   ],
   "lunar_sickle": [
    150.5,
@@ -779,9 +827,17 @@
    125.5,
    27.9
   ],
+  "moon_pestle": [
+   111.8,
+   35.0
+  ],
   "oni_club": [
    124.5,
    18.9
+  ],
+  "quill_knife": [
+   145.5,
+   2.0
   ],
   "ratchet_axe": [
    140.5,
@@ -790,6 +846,10 @@
   "rift_splitter": [
    202.8,
    18.0
+  ],
+  "rime_fork": [
+   147.5,
+   27.0
   ],
   "riptide_trident": [
    158.5,
@@ -803,9 +863,17 @@
    154.8,
    15.0
   ],
+  "smiths_tongs": [
+   142.5,
+   35.0
+  ],
   "soul_beacon": [
    151.5,
    24.9
+  ],
+  "soul_bell": [
+   126.8,
+   36.0
   ],
   "spore_mallet": [
    140.8,
@@ -818,6 +886,10 @@
   "storm_maul": [
    124.5,
    32.9
+  ],
+  "sun_disc": [
+   139.5,
+   41.0
   ],
   "sun_sceptre": [
    150.5,
@@ -839,9 +911,17 @@
    130.5,
    59.9
   ],
+  "tusk_cleaver": [
+   139.8,
+   2.5
+  ],
   "wind_shear": [
    150.5,
    15.9
+  ],
+  "woodsmans_hook": [
+   128.5,
+   2.0
   ]
  },
  "trails": {
@@ -868,34 +948,54 @@
   "thorn_sentinel": "#d3bbba",
   "vesper_cartographer": "#c0deeb",
   "abyss_harpoon": "#85b0c5",
+  "anchorfall": "#54c2c1",
+  "arc_saw": "#6f8eff",
+  "bloom_wand": "#ffaedb",
   "bolt_cleaver": "#947dbc",
   "branch_fork": "#afcfca",
+  "briar_foil": "#e24168",
+  "clock_key": "#df9e63",
+  "comet_tail": "#9c78d0",
   "crow_pick": "#878797",
   "dawn_chakram": "#66a3ab",
+  "dragon_jaw": "#b04454",
+  "dream_eater": "#9577d3",
   "dune_khopesh": "#919490",
+  "fang_twins": "#80c467",
+  "feather_edge": "#f5ffff",
   "fin_falchion": "#ff9a75",
   "foxfire_blade": "#fd6c4d",
   "frost_splitter": "#aaebff",
   "hive_pike": "#ffc963",
+  "hive_splitter": "#ffb243",
   "jade_sabre": "#aeffe9",
+  "lobster_claw": "#fc646c",
   "lunar_sickle": "#a5a5ef",
   "magma_fist": "#98696e",
+  "moon_pestle": "#bcbef1",
   "oni_club": "#745277",
+  "quill_knife": "#9ba3d8",
   "ratchet_axe": "#a8a087",
   "rift_splitter": "#ff8e59",
+  "rime_fork": "#9eccfc",
   "riptide_trident": "#55b2cb",
   "rose_rapier": "#fe91af",
   "seam_ripper": "#8a9cad",
+  "smiths_tongs": "#ee6747",
   "soul_beacon": "#5b9a96",
+  "soul_bell": "#57b3cf",
   "spore_mallet": "#ff7e70",
   "starfall_glaive": "#8ff7f5",
   "storm_maul": "#b6b9c6",
+  "sun_disc": "#52ddbd",
   "sun_sceptre": "#869680",
   "sunblade": "#bdceeb",
   "talon_hook": "#9681a4",
   "thorn_lance": "#c6b0b6",
   "tide_axe": "#71a59e",
-  "wind_shear": "#81cef8"
+  "tusk_cleaver": "#c3826b",
+  "wind_shear": "#81cef8",
+  "woodsmans_hook": "#7fbe63"
  },
  "points": {
   "samurai": {
@@ -1546,6 +1646,31 @@
     173.8
    ]
   },
+  "iona": {
+   "body": [
+    44.2,
+    38.2,
+    153.8,
+    190.0
+   ],
+   "bar": [
+    99.0,
+    38.2
+   ],
+   "hit": [
+    153.8,
+    114.1
+   ],
+   "core": [
+    99.0,
+    114.1
+   ],
+   "feet": [
+    83.5,
+    125.8,
+    190.0
+   ]
+  },
   "iron_boar": {
    "body": [
     14.2,
@@ -2007,6 +2132,31 @@
     151.0
    ]
   },
+  "sol": {
+   "body": [
+    45.0,
+    36.2,
+    156.0,
+    190.0
+   ],
+   "bar": [
+    100.5,
+    36.2
+   ],
+   "hit": [
+    156.0,
+    113.1
+   ],
+   "core": [
+    100.5,
+    113.1
+   ],
+   "feet": [
+    83.5,
+    125.8,
+    190.0
+   ]
+  },
   "solara": {
    "body": [
     13.2,
@@ -2287,57 +2437,91 @@
  "equipment": [
   "abyss_harpoon",
   "aether_seraph",
+  "anchorfall",
+  "arc_saw",
+  "ash_drake",
   "astral_oracle",
+  "bloom_wand",
   "bolt_cleaver",
   "branch_fork",
+  "briar_foil",
   "briar_queen",
   "caldera_regent",
   "cinder_fox",
+  "clock_key",
   "clockwork_sentry",
+  "comet_tail",
+  "copper_owl",
+  "coral_court",
   "crow_pick",
   "dawn_buckler",
   "dawn_chakram",
   "dawn_guard",
+  "dragon_jaw",
+  "dream_eater",
   "dune_khopesh",
   "ember_oni",
+  "fang_twins",
+  "feather_edge",
   "fin_falchion",
   "foxfire_blade",
+  "frost_hart",
   "frost_splitter",
   "ghost_lantern",
   "glacier_warden",
+  "glass_viper",
   "glassmariner",
   "hive_pike",
+  "hive_splitter",
   "honey_knight",
   "ivory_ascendant",
   "jade_kite",
   "jade_ranger",
   "jade_sabre",
   "koi_captain",
+  "lobster_claw",
   "lotus_monk",
+  "lotus_oracle",
   "lunar_sickle",
   "magma_fist",
   "moon_hare",
+  "moon_pestle",
   "mushroom_sage",
+  "night_moth",
   "night_owl",
   "obsidian_revenant",
   "oni_club",
   "pearl_diver",
+  "pearl_swan",
+  "pine_watch",
   "porcelain_vanguard",
+  "quill_knife",
   "ratchet_axe",
   "raven_plague",
+  "raven_post",
   "reef_caller",
+  "reef_diver",
+  "relic_ghost_lantern",
+  "relic_moon_hare",
   "rift_splitter",
+  "rime_fork",
   "riptide_trident",
+  "rose_duelist",
   "rose_rapier",
   "sand_jackal",
+  "sand_scarab",
   "scarab_lord",
   "seam_ripper",
   "sky_courier",
+  "smiths_tongs",
   "soul_beacon",
+  "soul_bell",
   "spore_mallet",
+  "star_pilot",
   "starfall_glaive",
   "storm_maul",
   "storm_tower",
+  "sun_disc",
   "sun_sceptre",
   "sunblade",
   "sunfire_archon",
@@ -2345,74 +2529,106 @@
   "tessera_guard",
   "thorn_lance",
   "thunder_ram",
+  "thunder_rook",
   "tide_axe",
   "tide_empress",
+  "tusk_cleaver",
   "volcano_smith",
+  "vulcan",
+  "wax_knight",
   "waypoint_pin",
+  "wild_boar",
   "wind_shear",
-  "winter_stag"
+  "winter_stag",
+  "woodsmans_hook"
  ],
  "characters": [
   "crescent_samurai",
+  "iona",
   "neris",
   "roman_legionnaire",
   "samurai",
+  "sol",
   "solara",
   "vesper_cartographer"
  ],
  "slots": {
   "body": [
    "crescent_samurai",
+   "iona",
    "neris",
    "roman_legionnaire",
    "samurai",
+   "sol",
    "solara",
    "vesper_cartographer"
   ],
   "head": [
    "crescent_samurai",
+   "iona",
    "neris",
    "roman_legionnaire",
    "samurai",
+   "sol",
    "solara",
    "vesper_cartographer"
   ],
   "weapon": [
    "abyss_harpoon",
+   "anchorfall",
+   "arc_saw",
+   "bloom_wand",
    "bolt_cleaver",
    "branch_fork",
+   "briar_foil",
+   "clock_key",
+   "comet_tail",
    "crescent_samurai",
    "crow_pick",
    "dawn_chakram",
+   "dragon_jaw",
+   "dream_eater",
    "dune_khopesh",
+   "fang_twins",
+   "feather_edge",
    "fin_falchion",
    "foxfire_blade",
    "frost_splitter",
    "hive_pike",
+   "hive_splitter",
    "jade_sabre",
+   "lobster_claw",
    "lunar_sickle",
    "magma_fist",
+   "moon_pestle",
    "neris",
    "oni_club",
+   "quill_knife",
    "ratchet_axe",
    "rift_splitter",
+   "rime_fork",
    "riptide_trident",
    "roman_legionnaire",
    "rose_rapier",
    "samurai",
    "seam_ripper",
+   "smiths_tongs",
    "solara",
    "soul_beacon",
+   "soul_bell",
    "spore_mallet",
    "starfall_glaive",
    "storm_maul",
+   "sun_disc",
    "sun_sceptre",
    "sunblade",
    "talon_hook",
    "thorn_lance",
    "tide_axe",
+   "tusk_cleaver",
    "vesper_cartographer",
-   "wind_shear"
+   "wind_shear",
+   "woodsmans_hook"
   ],
   "shield": [
    "dawn_buckler",
@@ -2422,75 +2638,115 @@
    "tessera_guard"
   ],
   "helmet": [
+   "ash_drake",
    "astral_oracle",
    "briar_queen",
    "cinder_fox",
    "clockwork_sentry",
+   "copper_owl",
+   "coral_court",
    "crescent_samurai",
    "dawn_guard",
    "ember_oni",
+   "frost_hart",
    "ghost_lantern",
    "glacier_warden",
+   "glass_viper",
    "glassmariner",
    "honey_knight",
    "ivory_ascendant",
    "jade_ranger",
    "koi_captain",
    "lotus_monk",
+   "lotus_oracle",
    "moon_hare",
    "mushroom_sage",
    "neris",
+   "night_moth",
    "night_owl",
    "obsidian_revenant",
    "pearl_diver",
+   "pearl_swan",
+   "pine_watch",
    "raven_plague",
+   "raven_post",
    "reef_caller",
+   "reef_diver",
+   "relic_ghost_lantern",
+   "relic_moon_hare",
    "roman_legionnaire",
+   "rose_duelist",
    "sand_jackal",
+   "sand_scarab",
    "scarab_lord",
    "sky_courier",
    "solara",
+   "star_pilot",
    "sunfire_archon",
    "thunder_ram",
+   "thunder_rook",
    "tide_empress",
    "volcano_smith",
+   "vulcan",
+   "wax_knight",
+   "wild_boar",
    "winter_stag"
   ],
   "armour": [
    "aether_seraph",
+   "ash_drake",
    "astral_oracle",
    "briar_queen",
    "caldera_regent",
    "cinder_fox",
    "clockwork_sentry",
+   "copper_owl",
+   "coral_court",
    "crescent_samurai",
    "dawn_guard",
    "ember_oni",
+   "frost_hart",
    "ghost_lantern",
    "glacier_warden",
+   "glass_viper",
    "honey_knight",
    "ivory_ascendant",
    "jade_ranger",
    "koi_captain",
    "lotus_monk",
+   "lotus_oracle",
    "moon_hare",
    "mushroom_sage",
    "neris",
+   "night_moth",
    "night_owl",
    "obsidian_revenant",
    "pearl_diver",
+   "pearl_swan",
+   "pine_watch",
    "porcelain_vanguard",
    "raven_plague",
+   "raven_post",
    "reef_caller",
+   "reef_diver",
+   "relic_ghost_lantern",
+   "relic_moon_hare",
    "roman_legionnaire",
+   "rose_duelist",
    "sand_jackal",
+   "sand_scarab",
    "scarab_lord",
    "sky_courier",
    "solara",
+   "star_pilot",
    "sunfire_archon",
    "thunder_ram",
+   "thunder_rook",
    "tide_empress",
    "volcano_smith",
+   "vulcan",
+   "wax_knight",
+   "wild_boar",
    "winter_stag"
   ],
   "accessory": [

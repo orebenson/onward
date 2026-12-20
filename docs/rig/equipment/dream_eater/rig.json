@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        134,
+        72
+      ],
+      "anchor": [
+        20,
+        36
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "dream_eater"
+}

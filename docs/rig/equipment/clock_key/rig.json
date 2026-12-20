@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        128,
+        53
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "clock_key"
+}

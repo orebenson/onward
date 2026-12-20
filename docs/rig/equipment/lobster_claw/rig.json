@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        145,
+        62
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "lobster_claw"
+}

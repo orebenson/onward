@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        129,
+        74
+      ],
+      "anchor": [
+        20,
+        38
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "woodsmans_hook"
+}

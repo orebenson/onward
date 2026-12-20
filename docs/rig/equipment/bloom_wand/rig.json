@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        135,
+        81
+      ],
+      "anchor": [
+        20,
+        40
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "bloom_wand"
+}

@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        112,
+        70
+      ],
+      "anchor": [
+        20,
+        35
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "moon_pestle"
+}

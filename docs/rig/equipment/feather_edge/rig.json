@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        146,
+        58
+      ],
+      "anchor": [
+        20,
+        37
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "feather_edge"
+}

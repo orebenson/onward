@@ -1,0 +1,17 @@
+{
+  "parts": {
+    "weapon": {
+      "size": [
+        149,
+        42
+      ],
+      "anchor": [
+        20,
+        21
+      ],
+      "bone": "grip",
+      "rotation": -49
+    }
+  },
+  "id": "briar_foil"
+}

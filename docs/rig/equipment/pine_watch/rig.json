@@ -1,0 +1,77 @@
+{
+  "id": "pine_watch",
+  "parts": {
+    "helmet": {
+      "size": [
+        164,
+        130
+      ],
+      "anchor": [
+        96,
+        130
+      ],
+      "bone": "neck",
+      "rotation": 0
+    },
+    "armour": {
+      "bone": "body",
+      "size": [
+        67,
+        55
+      ],
+      "anchor": [
+        35,
+        35
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        35,
+        27
+      ],
+      "anchor": [
+        24,
+        10
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        23,
+        27
+      ],
+      "anchor": [
+        7,
+        10
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -9
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        20,
+        18
+      ],
+      "anchor": [
+        10,
+        -9
+      ],
+      "rotation": 0
+    }
+  }
+}
