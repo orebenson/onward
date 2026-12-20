@@ -422,6 +422,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 4c. Audio upgrade (2026-12-20, synthesised, not heard by the builder, so tune by ear): boss roar on the intro (replaces the slam and the "BOSS!" pop), a rising warning stinger when a heavy attack winds up, a low boss pulse with a slow bass walk while a boss lives (faster with a hiss in phase 2), and a lub-dub heartbeat when the hero is below 25% HP or a boss is in its final stand. All respect the mute button. `musicTick`, new `sfx` cases in `audio.js`. Step 4 is complete.
 - [x] 5a. Boss minions (2026-12-20): from 1,500 m a boss calls three swarm foes once, as it enters phase 2 (reuses the elite Summoner's `summon`; not in Practice). Bot boss scenarios unchanged.
 - [x] 6a. Bestiary (2026-12-20): a third tab, BESTIARY, with one card per boss in unlock order. Defeating a boss in the campaign saves a kill count in `S.beast` (old saves get an empty one; Practice never writes it) and shows a "BESTIARY: name" toast on the first kill. Unseen bosses are black silhouettes labelled with the distance they appear at; header shows "BOSSES DEFEATED n / 27". `renderBeast`, `beastLog` in `gear.js`.
+- [x] Dodge refund (owner, 2026-12-20): a successful dodge returns 20 stamina (one swing), never past full; `dodgeRefund` in `enemy-combat.js`.
 - [ ] 5b. Breakable parts and weak points (design choice pending). [ ] 6b. Blood Moon (trigger pending).
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
@@ -456,6 +457,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Dodge stamina refund (2026-12-20, owner request): a dodge that avoids a hit returns one swing of stamina (20 of 120, capped at the bar), with a "+STAMINA" pop. Applies to normal and heavy dodges.
 - Bestiary tab (2026-12-20, step 6a): boss cards with silhouettes, kill counts and a first-kill toast; `beast` added to the save.
 - Ground drops (2026-12-20): item art drawn frameless, larger, with a rarity glow (owner: no little circles).
 - Boss minions (2026-12-20, step 5a): bosses past 1,500 m summon three swarm foes at phase 2.
