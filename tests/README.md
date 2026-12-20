@@ -18,6 +18,11 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
+- `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
+- `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.
+- `death` checks the 100 m penalty, boss reset, auto-spend of unspent points and the floor at 0 m.
+- `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
+- `saves` checks save round trip, old save migration and corrupt save fallback.
 - `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
 
 These are targeted feature checks. They read internal state and dispatch synthetic input through DOM handlers. They do not measure human reaction time, progression balance, touch target placement or visual quality.
