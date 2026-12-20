@@ -40,7 +40,9 @@ function install(seed) {
     if (target.dataset.mv) target.click();
     else target.dispatchEvent(new PointerEvent("pointerdown", {pointerType:"touch", bubbles:true, cancelable:true}));
   }
-  window.bot = {check, step, until, tap};
+  // The game stores a count for every stat; an empty object would make a bought point NaN.
+  const zero = () => Object.fromEntries(STATS.map(s=>[s.id,0]));
+  window.bot = {check, step, until, tap, zero};
 }
 
 // Each scenario runs inside the game page. Return JSON metrics for CI / agents.
@@ -164,6 +166,114 @@ function escort() {
   return {distance, front:guard.rig, rear:archer.rig};
 }
 
+function statTree() {
+  const {check, zero} = bot, press = (id, d) => $(`#stats [data-s=${id}][data-d="${d}"]`).click();
+  S.lvl = 1; S.xp = 0; S.stats = zero(); S.order = [];
+  renderStats();
+  check(free() === 3, "New hero should hold 3 points");
+  const dmg0 = calc().dmg;
+  for (let i=0; i<4; i++) press("str", 1);
+  check(S.stats.str === 3 && free() === 0, "Spent more points than earned " + JSON.stringify(S.stats) + free());
+  check($("#stats [data-s=str][data-d='1']").disabled, "Plus still enabled with no points");
+  check(calc().dmg > dmg0, "Strength added no damage");
+  S.lvl = 30;
+  Object.assign(S.stats, {str:4, luck:4});
+  renderStats();
+  check(S.order.includes("crit") && unlocked(STAT.crit), "Critical did not unlock");
+  press("crit", 1);
+  check(S.stats.crit === 1, "Could not buy an unlocked stat");
+  press("luck", -1);
+  check(S.stats.crit === 0 && !S.order.includes("crit"), "Relock kept points in Critical");
+  press("luck", 1);
+  check(S.order.includes("crit"), "Critical did not unlock again");
+  press("str", 1); // reach a capped stat through the multiplier button
+  $("#mult").click(); $("#mult").click();
+  check(mult === "max", "Multiplier did not reach MAX");
+  press("vit", 1);
+  check(S.stats.vit === Math.min(STAT.vit.cap, earned()-spent()+S.stats.vit), "MAX bought the wrong amount");
+  $("#mult").click();
+  const before = JSON.stringify(S.stats);
+  $("#respec").click();
+  check(spent() === 0, "Respec kept points");
+  $("#respec").click();
+  check(JSON.stringify(S.stats) === before, "Undo did not restore stats");
+  S.stats = zero(); renderStats();
+  return {earned:earned()};
+}
+
+function levelup() {
+  const {check} = bot;
+  const need = xpNeed(1), pts = free();
+  addXp(need - 1);
+  check(S.lvl === 1 && S.xp === need - 1, "Levelled early");
+  G.hp = 1;
+  addXp(1);
+  check(S.lvl === 2 && S.xp === 0, "Level 2 not reached");
+  check(free() === pts + 1 && G.hp === stats.maxHp, "Level up gave no point or heal");
+  addXp(5000);
+  check(S.lvl > 3 && S.xp < xpNeed(S.lvl), "Large XP did not chain levels " + S.lvl);
+  return {lvl:S.lvl};
+}
+
+function death() {
+  const {check, zero} = bot;
+  G.nextSpawn = 400;
+  G.dist = 650; G.dead = 0;
+  S.stats = zero(); S.lvl = 1; renderStats();
+  die();
+  check(G.dead > 0 && G.dist === 550 && G.nextBoss === 1000, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
+  check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
+  G.dist = 20; G.dead = 0;
+  die();
+  check(G.dist === 0, "Distance went below zero");
+  return {fails:G.fails};
+}
+
+function gear() {
+  const {check} = bot;
+  const slots = RIG.manifest.slots;
+  const piece = ["weapon","helmet","armour","shield"].map(s=>[s,slots[s].find(id=>locked(s,id))]).find(p=>p[1]);
+  check(piece, "No locked gear in the manifest");
+  const [slot, id] = piece;
+  S.look = {...RIG_DEFAULT, [slot]:id};
+  check(lookSanitize(S.look)[slot] !== id, "Locked " + id + " was wearable");
+  check(lookSanitize({body:"nobody", weapon:42}).body === RIG_DEFAULT.body, "Unknown body not replaced");
+  check(lookSanitize(null).head === lookSanitize(null).body, "Head did not follow body");
+  awardGear(slot, id);
+  check(S.own[slot+"|"+id] && S.fresh[slot+"|"+id] && !locked(slot,id), "Award did not unlock");
+  check(lookSanitize(S.look)[slot] === id, "Owned gear not wearable");
+  const rare = Object.keys(RARES).find(r=>Object.values(slots).some(a=>a.includes(r)));
+  check(rare, "No rare piece in the manifest");
+  S.best = 5000; S.own = {};
+  dropGear(true);
+  const got = Object.keys(S.own).map(k=>k.split("|")[1]);
+  check(got.length === 1 && Object.hasOwn(RARES, got[0]), "Boss drop was not a rare " + got);
+  S.own = {}; dropGear(false);
+  const common = Object.keys(S.own).map(k=>k.split("|")[1]);
+  check(common.length === 1 && !Object.hasOwn(RARES, common[0]), "Normal drop was a rare " + common);
+  const st = gearStats(slot, id);
+  check(st && Object.keys(st.fx).length >= 1, "Gear has no stats");
+  return {piece:id, boss:got[0], common:common[0]};
+}
+
+function saves() {
+  const {check} = bot;
+  S.lvl = 7; S.stats = {str:3};
+  save();
+  const stored = JSON.parse(localStorage.getItem(KEY));
+  check(stored.lvl === 7 && stored.stats.str === 3, "Save did not round trip");
+  localStorage.setItem(KEY, JSON.stringify({lvl:4, stats:{}, look:{weapon:"samurai"}}));
+  const old = load();
+  check(old.lvl === 4 && old.own["weapon|samurai"] && old.fresh && typeof old.fresh === "object", "Old save not migrated");
+  localStorage.setItem(KEY, "{broken");
+  check(load().lvl === 1, "Corrupt save did not fall back to a new hero");
+  localStorage.setItem(KEY, JSON.stringify({lvl:9, stats:{}, look:"x"}));
+  check(load().look.weapon === RIG_DEFAULT.weapon, "Bad look not replaced");
+  localStorage.removeItem(KEY);
+  return {ok:true};
+}
+
 async function boss({name, distance, rig, expectedHeight}) {
   const {check, step, until, tap} = bot;
   Object.assign(S.stats, {str:10, vit:12, guard:6, bulwark:4, shockwave:1});
@@ -276,7 +386,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {opening, sizing, stamina, darkness, escort, smoke};
+const cases = {opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
