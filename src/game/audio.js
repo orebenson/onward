@@ -50,7 +50,27 @@ function sfx(name){
     case"hurt":tone(190,95,.14,"square",.08);noise(.06,.3,"bandpass",1200);break;
     case"record":tone(784,784,.09,"triangle",.15);tone(1047,1047,.09,"triangle",.15,.09);tone(1319,1319,.14,"triangle",.15,.18);break;
     case"slam":tone(90,28,.5,"sine",.6);noise(.45,.55,"lowpass",420);break;
+    case"roar":tone(110,38,1,"sawtooth",.16);tone(165,50,.9,"square",.05,.05);noise(.9,.35,"lowpass",700);tone(90,30,.6,"sine",.5);break; // boss intro
+    case"warn":tone(300,900,.28,"sawtooth",.05);tone(450,1350,.28,"triangle",.04,.04);break; // heavy telegraph stinger
+    case"beat":tone(72,40,.16,"sine",.5);tone(62,36,.2,"sine",.4,.17);break; // low-HP heartbeat, lub-dub
   }
+}
+// Boss music (plan step 4c): a low pulse with a slow bass walk while a boss lives; it speeds up in phase 2. Scheduled from the
+// game clock (hit-stop pauses it, slow-mo drags it), so it follows the fight. The heartbeat plays when the hero is below 25%
+// HP or a boss is in its final stand (the same 0.785 s period as the arena pulse).
+let musAcc=0,musStep=0,beatN=-1;
+function musicTick(dt){
+  if(!AC||muted||AC.state!=="running")return;
+  const boss=G.enemies.find(e=>e.boss&&e.dead<=0);
+  const low=G.dead<=0&&(G.hp<=stats.maxHp*.25||(boss&&boss.hp<=boss.maxHp*.2));
+  const bt=Math.floor(G.t/.785);if(low&&bt!==beatN)sfx("beat");beatN=bt;
+  if(!boss||G.dead>0){musAcc=musStep=0;return}
+  const fast=boss.p2||boss.phase===2,step=fast?.3:.42;
+  musAcc+=dt;if(musAcc<step)return;musAcc-=step;musStep++;
+  const root=[55,55,65.4,49][(musStep>>3)%4];
+  tone(root,root*.98,step*1.6,"triangle",.07);
+  if(musStep%4===2)tone(root*3,root*2.99,step*.9,"sine",.02);
+  if(fast&&musStep%2)noise(.05,.05,"highpass",5000);
 }
 const muteBtn=$("#mute");
 function muteShow(){muteBtn.textContent=muted?"\u{1F507} SOUND OFF":"\u{1F50A} SOUND ON"}

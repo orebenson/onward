@@ -209,7 +209,7 @@ function drawScene(c,scene=G.scene){
 const BOSS_INTRO=1.5;
 function bossIntro(boss){
   G.bossCard={t:0,name:enemyName(boss.rig)};
-  sfx("slam");floatText(boss.x,GY-90,"BOSS!","#ffb04a",true);
+  sfx("roar");
   if(!reducedEffects)G.shake=Math.max(G.shake,9);
 }
 function drawBossIntro(c){
