@@ -418,7 +418,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 2. Phase-2 look and low-HP enrage (2026-12-20): every boss at 50% gets a red tint, a pulsing ember-orange glow and rising embers (reduced effects drops the embers). At 20% HP a boss makes a "FINAL STAND!" pop, attacks 15% faster (not in Practice) and the arena vignette turns red and pulses like a heartbeat.
 - [x] 3. Ground drops (2026-12-20): a dropped piece pops out of the foe with an arc, lands with a rarity-coloured glow ring and light column (rarer = taller), then magnets to the hero after about 0.9 s and is awarded on pickup with a floating name pop. Drop rules, pity and saves are unchanged; the award is delayed about a second. A piece on the ground is excluded from the pool (no duplicates). Pending pieces are awarded at once on death or page close, so nothing is lost. `lootSpawn`, `lootUpdate`, `drawLoot` in `gear.js`; `tests/bot.mjs` gear scenario calls `lootFlush()` after `dropGear`.
 - [x] 4a. Boss kill-cam (2026-12-20): slow-mo now 1.2 s at 0.22x (was 0.6 s at 0.3x), deeper zoom, a white flash that fades into the scene, 100 shards in the boss's hue and gold, and a VICTORY! pop. Reduced effects keeps a short slow-mo and the text only. `killCam`, `drawKillFlash` in `effects.js`.
-- [ ] 4b. Weapon trails and ambient particles. [ ] 4c. Audio upgrade. [ ] Steps 5 and 6.
+- [x] 4b. Ambient particles (2026-12-20): each of the 12 biomes drifts its own motes (fireflies, petals, embers, dust, sea spray, snow, wisps, bubbles, grotto motes, falling stars, ash, sun motes); stateless, drawn behind the fight, off in reduced effects. `AMBIENT`, `drawAmbient` in `effects.js`. The weapon trail already existed (`drawWeaponTrail`); dodge afterimages are not built.
+- [ ] 4c. Audio upgrade. [ ] Steps 5 and 6.
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -452,6 +453,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Ambient particles per biome (2026-12-20, step 4b).
 - Boss kill-cam (2026-12-20, step 4a): longer slow-mo, flash, shard shower and VICTORY! pop.
 - Ground drops (2026-12-20, step 3 of the boss spectacle plan): gear pops out of foes, glows by rarity and magnets to the hero.
 - Phase-2 look and low-HP enrage (2026-12-20, step 2 of the boss spectacle plan).

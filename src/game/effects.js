@@ -278,6 +278,24 @@ function drawKillFlash(c){
   const f=G.killFlash||0;if(f<=.01)return;
   c.save();c.globalAlpha=Math.min(.85,f);c.fillStyle="#fff";c.fillRect(0,0,W,H);c.restore();
 }
+// Ambient particles (plan step 4b): a few drifting motes per biome (fireflies, petals, snow, bubbles, ash...). Pure functions
+// of time like the arena embers, so no state; off in reduced effects. [colour, drift x px/s, drift y px/s (+down), count, radius, glow]
+const AMBIENT={"Emerald Meadows":["#e8ff7a",4,-6,12,1.6,1],"Blossom Vale":["#ffb3cf",-25,22,14,2.4,0],"Ember Woods":["#ff8a3a",6,-40,16,1.6,1],
+  "Amber Reach":["#e8c88a",-35,2,14,1.4,0],"Stormbreak Coast":["#cfe8ff",-90,30,12,1.2,0],"Frostpeak":["#ffffff",-12,28,20,1.8,0],
+  "Mire Hollow":["#8cff9a",3,-8,10,2,1],"The Sunken Crown":["#aef0ff",2,-30,12,2.2,0],"Twilight Grotto":["#c7a0ff",0,-10,12,1.8,1],
+  "Starfall Expanse":["#fff6b0",-60,50,8,1.4,1],"Cinder Wastes":["#bdb5b0",-18,14,16,1.5,0],"The Hollow Sun":["#ffe08a",0,-14,12,1.8,1]};
+function drawAmbient(c){
+  if(reducedEffects||typeof worldRig==="undefined")return;
+  const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length],cfg=AMBIENT[b?.name];if(!cfg)return;
+  const [col,vx,vy,n,r,glow]=cfg,w=VIEW_W,h=H*VIEW_W/W,x0=-VIEW_MARGIN;
+  c.save();const k=1+G.pullback;c.translate(W/2+G.pan,GY);c.scale(k,k);c.translate(-W/2,-GY); // undo frameLane: fill the screen
+  c.fillStyle=col;if(glow)c.globalCompositeOperation="lighter";
+  for(let i=0;i<n;i++){
+    const px=x0+(((i*83.7+G.t*vx)%w)+w)%w+Math.sin(G.t*.9+i*1.7)*8,py=((((i*47.3+G.t*vy)%h)+h)%h);
+    c.globalAlpha=(glow?.35+.4*Math.sin(G.t*2+i*2.1)**2:.7);c.beginPath();c.arc(px,py,r*(.7+(i%3)*.25),0,TAU);c.fill();
+  }
+  c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
