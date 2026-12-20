@@ -102,10 +102,10 @@ function drawLoot(c){
       g.addColorStop(0,l.col);g.addColorStop(1,"#0000");c.globalAlpha=(.35+.1*l.r)*on*(.8+.2*Math.sin(G.t*6));c.fillStyle=g;c.fillRect(-9-l.r*2,-h,18+l.r*4,h+8);
       c.globalAlpha=.5*on;c.beginPath();c.ellipse(0,8,16,5,0,0,TAU);c.fill();c.globalCompositeOperation="source-over";
     }
-    const bob=l.t>=.5&&!magnet?Math.sin(G.t*5+l.x)*2.5-10:0,sz=30*(magnet?Math.max(.4,1-(l.t-.9)*.8):1);
-    c.globalAlpha=1;c.strokeStyle=l.col;c.lineWidth=3;c.fillStyle="#1b1424d9";if(!reducedEffects){c.shadowColor=l.col;c.shadowBlur=12} // glow in the rarity colour
-    c.beginPath();c.arc(0,bob,sz*.62,0,TAU);c.fill();c.stroke();
-    if(l.img.complete&&l.img.naturalWidth)c.drawImage(l.img,-sz/2,bob-sz/2,sz,sz*156/132);
+    const bob=l.t>=.5&&!magnet?Math.sin(G.t*5+l.x)*2.5-10:0,sz=44*(magnet?Math.max(.4,1-(l.t-.9)*.8):1);
+    // The piece itself, no frame: a rarity-coloured glow follows the art's outline.
+    c.globalAlpha=1;if(!reducedEffects){c.shadowColor=l.col;c.shadowBlur=14}
+    if(l.img.complete&&l.img.naturalWidth){const w=sz*1.1,h=w*156/132;c.drawImage(l.img,-w/2,bob-h/2,w,h)}
     c.restore();
   }
 }
