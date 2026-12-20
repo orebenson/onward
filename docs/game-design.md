@@ -412,7 +412,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Build progress** (updated as each slice merges):
 - [x] 1a. Boss intro card (2026-12-20): letterbox bars, "A BOSS HAS AWOKEN" name card that slams in, slam sound and shake for 1.5 s. Overlay only, fight timing unchanged; reduced effects drops the shake. `bossIntro`, `drawBossIntro` in `effects.js`.
-- [ ] 1b. Big segmented boss HP bar. [ ] 1c. Boss text pops. [ ] 1d. Arena dressing. [ ] Steps 2 to 6.
+- [x] 1b. Big boss HP bar (2026-12-20): wide named bar under the HUD, ten segments, a notch at 50% (turns orange with a PHASE 2 tag below it), pale ghost trailing real damage. The small bar over the boss stays for the attack wind-up. `drawBossBar` in `effects.js`.
+- [ ] 1c. Boss text pops. [ ] 1d. Arena dressing. [ ] Steps 2 to 6.
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -446,6 +447,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Boss HP bar (2026-12-20, step 1b of the boss spectacle plan): wide named bar with ten segments, a phase notch and a trailing damage ghost.
 - Boss intro card (2026-12-20, step 1a of the boss spectacle plan): letterbox, name card, slam and shake for 1.5 s on every boss spawn; replaces the boss warning toast.
 - Design only, no code (2026-12-20): Boss spectacle and drops plan added under Proposed from an owner Q&A (intro card, boss HP bar, phase looks, enrage, minions, ground drops with auto-pickup, kill-cam, audio, bestiary, Blood Moon).
 - Moved the browser entry point and both studios to the repository root. The game loads CSS from `styles/game.css` and ordered classic scripts from `src/game/` without a build step. Earlier log entries retain their original paths.

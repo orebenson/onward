@@ -124,7 +124,7 @@ function render(){
     c.restore();
   }
   c.globalAlpha=1;c.restore();
-  hud(c);drawBossIntro(c);
+  hud(c);drawBossBar(c);drawBossIntro(c);
   // Screen-space text stays legible as the camera widens.
   for(const e of G.enemies){
     if(!e.ritual||!e.atk||e.dead||e.hit>=e.hits.length)continue;

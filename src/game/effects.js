@@ -224,6 +224,25 @@ function drawBossIntro(c){
   c.font="400 30px 'Russo One',sans-serif";c.strokeText(b.name.toUpperCase(),0,6);c.fillStyle="#fff4cc";c.fillText(b.name.toUpperCase(),0,6);
   c.restore();
 }
+// Boss HP bar (plan step 1b): a wide named bar under the HUD with a notch at the phase-2 threshold and a pale ghost that
+// trails behind real damage, so big hits read. The small bar over the boss stays: it carries the attack wind-up.
+function drawBossBar(c){
+  const e=G.enemies.find(x=>x.boss&&x.dead<=0);if(!e||G.scene?.targets?.includes(e))return;
+  const dt=Math.min(.1,Math.max(0,G.t-(e.ghostT??G.t)));e.ghostT=G.t;
+  const hp=Math.max(0,e.hp),f=hp/e.maxHp;
+  e.ghost=e.ghost==null||hp>=e.ghost?hp:Math.max(hp,e.ghost-e.maxHp*.3*dt);
+  const x=8,y=58,w=W-16,h=9,p2=f<=.5;
+  c.save();c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
+  c.font="400 11px 'Russo One',sans-serif";c.lineWidth=4;c.strokeStyle="#180d27";
+  const label=enemyName(e.rig).toUpperCase()+(p2?"  ·  PHASE 2":"");
+  c.strokeText(label,W/2,y-7);c.fillStyle=p2?"#ff8a5a":"#ffe2a0";c.fillText(label,W/2,y-7);
+  c.fillStyle="#000b";c.fillRect(x-1.5,y-1.5,w+3,h+3);
+  c.fillStyle="#fff4cc";c.fillRect(x,y,w*clamp(e.ghost/e.maxHp,0,1),h); // ghost: the chunk just lost
+  c.fillStyle=p2?"#e0603a":"#e0b04a";c.fillRect(x,y,w*clamp(f,0,1),h);
+  c.fillStyle="#0006";for(let i=1;i<10;i++)c.fillRect(x+w*i/10-.5,y,1,h); // ten segments
+  c.fillStyle=p2?"#fff":"#ff8a5a";c.fillRect(x+w/2-1.5,y-3,3,h+6); // phase notch
+  c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
