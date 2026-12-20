@@ -63,7 +63,7 @@ function beginAttack(e){
   // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
   e.signature=e.cycle%3===0&&e.p.signature;
   e.heavy=!!e.signature||((e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0);
-  if(e.heavy){e.wind*=HEAVY_WIND;floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
+  if(e.heavy){e.wind*=HEAVY_WIND;sfx("warn");floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
   e.hits=e.move==="flurry"&&!e.heavy?[e.wind,e.wind+.22]:[e.wind]; // a heavy is one blow
   if(e.signature){
     // The full sequence fits inside one well-timed dodge. Split the existing heavy damage budget.
