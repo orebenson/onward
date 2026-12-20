@@ -2,8 +2,10 @@
 
 // A dodge that actually avoids a hit hands back one swing of stamina (owner, 2026-12-20): a reward for good timing, never a refill.
 function dodgeRefund(){
+  G.counterT=COUNTER_WINDOW;
   const before=G.stamina;G.stamina=Math.min(STAMINA_MAX,G.stamina+ATTACK_COST);
   if(G.stamina>before)floatText(G.hx+26,GY-heroLift()-100,"+STAMINA","#7dffda");
+  floatText(G.hx+26,GY-heroLift()-118,"COUNTER READY","#9fdcff");
 }
 function hitHero(amount,src){
   if(G.dead>0)return;

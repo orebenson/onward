@@ -35,7 +35,7 @@ function render(){
   World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t,{pullback:G.pullback});
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
-  c.globalAlpha=1;drawAmbient(c);drawArena(c,G.enemies.find(e=>e.boss&&e.dead<=0));
+  c.globalAlpha=1;drawAmbient(c);drawMoon(c);drawArena(c,G.enemies.find(e=>e.boss&&e.dead<=0));
   // Keep the boss clock independent of the hero's special, including time stops.
   for(const e of G.enemies){
     if(!e.signature||!e.atk||e.dead)continue;

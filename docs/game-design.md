@@ -423,7 +423,9 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 5a. Boss minions (2026-12-20): from 1,500 m a boss calls three swarm foes once, as it enters phase 2 (reuses the elite Summoner's `summon`; not in Practice). Bot boss scenarios unchanged.
 - [x] 6a. Bestiary (2026-12-20): a third tab, BESTIARY, with one card per boss in unlock order. Defeating a boss in the campaign saves a kill count in `S.beast` (old saves get an empty one; Practice never writes it) and shows a "BESTIARY: name" toast on the first kill. Unseen bosses are black silhouettes labelled with the distance they appear at; header shows "BOSSES DEFEATED n / 27". `renderBeast`, `beastLog` in `gear.js`.
 - [x] Dodge refund (owner, 2026-12-20): a successful dodge returns 20 stamina (one swing), never past full; `dodgeRefund` in `enemy-combat.js`.
-- [ ] 5b. Breakable parts and weak points (design choice pending). [ ] 6b. Blood Moon (trigger pending).
+- [x] 6b. Blood Moon (2026-12-20, owner: trigger on a combo of distance and a timer; numbers are placeholders): from 1,000 m a game-seconds timer runs (first moon 90 s after crossing, then 150 to 210 s after each one sets); it waits while a boss is alive. A moon lasts 60 s: red wash and crimson moon, foes +30% HP, +20% damage, +50% XP, gear drop chance doubled. Not in Practice, not saved. `moonUpdate` in `campaign.js`, `drawMoon` in `effects.js`, `MOON_*` in `enemies.js`.
+- [x] Counter strike (owner, 2026-12-20): after a successful dodge the next landed basic hit deals x1.5 damage (COUNTER! pop; "COUNTER READY" shows on the dodge; unused it fades after 6 s). Specials are not boosted. `COUNTER_*` in `combat.js`.
+- [ ] 5b. Breakable parts only (owner, 2026-12-20: the weak-point window is dropped from the plan; design choice for how parts break pending).
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -457,6 +459,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Blood Moon (2026-12-20, step 6b) and the counter strike after a dodge. The weak-point window is removed from the boss plan; breakable parts stay.
 - Dodge stamina refund (2026-12-20, owner request): a dodge that avoids a hit returns one swing of stamina (20 of 120, capped at the bar), with a "+STAMINA" pop. Applies to normal and heavy dodges.
 - Bestiary tab (2026-12-20, step 6a): boss cards with silhouettes, kill counts and a first-kill toast; `beast` added to the save.
 - Ground drops (2026-12-20): item art drawn frameless, larger, with a rarity glow (owner: no little circles).

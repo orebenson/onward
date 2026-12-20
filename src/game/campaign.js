@@ -23,6 +23,20 @@ function die(){
 const MAX_LIVE=6; // was 4: room for a full pile plus shooters
 // Swarms (difficulty plan step 3): from 1.5 km some waves are eight weak copies of one quick foe. Each hit can only kill
 // one, so single-target builds feel slow here and area specials shine; a stacked hero still mows them down.
+// Blood Moon: past MOON_FROM metres a timer counts down in game seconds (first one MOON_FIRST s after crossing the line,
+// then a random MOON_GAP after each moon sets). It waits while a boss is alive, never runs in Practice and is not saved.
+function moonUpdate(dt){
+  G.moonA=(G.moonA||0)+((G.moon?1:0)-(G.moonA||0))*Math.min(1,dt*1.5);
+  if(practice||G.dead>0)return;
+  if(G.moon){
+    if((G.moon-=dt)<=0){G.moon=0;G.moonIn=rnd(...MOON_GAP);toast("The blood moon sets","#ffb3b3");G.toastT=2.5}
+    return;
+  }
+  if(G.dist<MOON_FROM)return;
+  if(G.moonIn==null)G.moonIn=MOON_FIRST;
+  if(G.enemies.some(e=>e.boss))return;
+  if((G.moonIn-=dt)<=0){G.moon=MOON_LEN;sfx("roar");toast("BLOOD MOON RISES! Drops x2","#ff5a5a");G.toastT=3.5;if(!reducedEffects)G.shake=Math.max(G.shake,6)}
+}
 const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
 // Introduce each silhouette alone before random packs start forming.
 const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
