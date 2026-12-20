@@ -425,7 +425,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] Dodge refund (owner, 2026-12-20): a successful dodge returns 20 stamina (one swing), never past full; `dodgeRefund` in `enemy-combat.js`.
 - [x] 6b. Blood Moon (2026-12-20, owner: trigger on a combo of distance and a timer; numbers are placeholders): from 1,000 m a game-seconds timer runs (first moon 90 s after crossing, then 150 to 210 s after each one sets); it waits while a boss is alive. A moon lasts 60 s: red wash and crimson moon, foes +30% HP, +20% damage, +50% XP, gear drop chance doubled. Not in Practice, not saved. `moonUpdate` in `campaign.js`, `drawMoon` in `effects.js`, `MOON_*` in `enemies.js`.
 - [x] Counter strike (owner, 2026-12-20): after a successful dodge the next landed basic hit deals x1.5 damage (COUNTER! pop; "COUNTER READY" shows on the dodge; unused it fades after 6 s). Specials are not boosted. `COUNTER_*` in `combat.js`.
-- [ ] 5b. Breakable parts only (owner, 2026-12-20: the weak-point window is dropped from the plan; design choice for how parts break pending).
+- [x] 5b. Boss armour plate (2026-12-20, owner delegated the design; numbers are placeholders): from 1,000 m (and in Practice) every boss wears a plate worth 25% of its max HP. While it holds, hits do half damage to the boss but wear the plate down in full; breaking it shows PLATE BROKEN!, a steel shard burst, hit-stop and shake, and interrupts a cast or delays the next attack. A steel strip along the lower edge of the big boss bar shows it. One generic rule for all 27 bosses, so no per-boss art; per-boss parts (a shell, a hand) stay a possible later pass. `plateHit` in `combat.js`, `PLATE_*` in `enemies.js`. This completes the boss spectacle plan.
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -459,6 +459,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Boss armour plate (2026-12-20, step 5b): half damage until a plate worth 25% of max HP breaks, then a stagger. Boss spectacle plan complete.
 - Bestiary moved from the tab row into the three-dot menu (owner request, 2026-12-20).
 - Blood Moon (2026-12-20, step 6b) and the counter strike after a dodge. The weak-point window is removed from the boss plan; breakable parts stay.
 - Dodge stamina refund (2026-12-20, owner request): a dodge that avoids a hit returns one swing of stamina (20 of 120, capped at the bar), with a "+STAMINA" pop. Applies to normal and heavy dodges.

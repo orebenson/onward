@@ -107,6 +107,7 @@ function biomeMod(){
 }
 // Blood Moon (owner, 2026-12-20: trigger on a combo of distance and a timer): see moonUpdate in campaign.js.
 const MOON_FROM=1000,MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
+const PLATE_FROM=1000,PLATE_HP=.25,PLATE_TAKEN=.5;
 const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
@@ -148,5 +149,9 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
     if(fast<target){const m=Math.min(boss?ADAPT_BOSS_CAP:ADAPT_ELITE_CAP,Math.pow(target/fast,.7));e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
   }
   if(el&&!practice)addAffixes(e);
+  // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): from PLATE_FROM a boss wears a plate worth
+  // PLATE_HP of its max HP. While it holds, hits do only PLATE_TAKEN of their damage to the boss but wear the plate down in full;
+  // breaking it staggers the boss. One generic rule for all 27 bosses, so no per-boss art is needed.
+  if(boss&&(practice||G.dist>=PLATE_FROM))e.plate=e.plateMax=Math.round(e.maxHp*PLATE_HP);
   e.hp=e.maxHp;return e;
 }
