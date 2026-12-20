@@ -416,7 +416,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 1c. Boss text pops (2026-12-20): STAGGER and ENRAGED already existed; added PHASE 2! over any boss at 50% (shake and slam), PERFECT DODGE (gold, with a chime) when a dodge avoids a heavy, and a combo counter ("x3 HIT" from the third landed hit, blue, gold from x6, orange from x10; resets after 2.5 s or when the hero is hurt). All stack up the screen like damage numbers.
 - [x] 1d. Arena dressing (2026-12-20): while a boss lives the screen takes an edge vignette in the boss's own hue and embers drift up (eases in and out; reduced effects keeps the tint only). `drawArena` in `effects.js`. Step 1 is complete.
 - [x] 2. Phase-2 look and low-HP enrage (2026-12-20): every boss at 50% gets a red tint, a pulsing ember-orange glow and rising embers (reduced effects drops the embers). At 20% HP a boss makes a "FINAL STAND!" pop, attacks 15% faster (not in Practice) and the arena vignette turns red and pulses like a heartbeat.
-- [ ] Steps 3 to 6.
+- [x] 3. Ground drops (2026-12-20): a dropped piece pops out of the foe with an arc, lands with a rarity-coloured glow ring and light column (rarer = taller), then magnets to the hero after about 0.9 s and is awarded on pickup with a floating name pop. Drop rules, pity and saves are unchanged; the award is delayed about a second. A piece on the ground is excluded from the pool (no duplicates). Pending pieces are awarded at once on death or page close, so nothing is lost. `lootSpawn`, `lootUpdate`, `drawLoot` in `gear.js`; `tests/bot.mjs` gear scenario calls `lootFlush()` after `dropGear`.
+- [ ] Steps 4 to 6.
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -450,6 +451,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Ground drops (2026-12-20, step 3 of the boss spectacle plan): gear pops out of foes, glows by rarity and magnets to the hero.
 - Phase-2 look and low-HP enrage (2026-12-20, step 2 of the boss spectacle plan).
 - Arena dressing (2026-12-20, step 1d): boss-hue vignette and drifting embers during boss fights. Step 1 of the boss spectacle plan is done.
 - Boss text pops (2026-12-20, step 1c): PHASE 2!, PERFECT DODGE and a hit combo counter.

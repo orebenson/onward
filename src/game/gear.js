@@ -56,14 +56,58 @@ function openingReward(e){
   else save();
   return true;
 }
-function dropGear(boss){
+function dropGear(boss,x=HX+120){
   const best=Math.max(S.best||0,G.dist),pool=[];
-  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&gate(s,id)<=best)pool.push([s,id]);
+  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&gate(s,id)<=best&&!G.loot.some(l=>l.s===s&&l.id===id))pool.push([s,id]);
   // rare pieces only come from bosses, and a boss prefers one
   const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
   const p=pick.length?pick:boss?pool:[];if(!p.length)return;
   const[s,id]=p[Math.floor(Math.random()*p.length)];
-  awardGear(s,id);
+  lootSpawn(s,id,x,boss);
+}
+// Ground drops (plan step 3, owner: Borderlands style): the piece pops out of the foe, lands with a rarity light column, then
+// magnets to the hero and is awarded on pickup. Nothing changes in the drop rules or the save; the award is just delayed
+// by about a second. Pending pieces are awarded at once on death or page close, so a drop is never lost.
+function lootSpawn(s,id,x,boss){
+  const img=new Image();img.dataset.slot=s;img.dataset.id=id;lookDrawIcon(img);
+  const r=gearStats(s,id)?.r??0;
+  G.pity=0; // the roll is spent; the piece is excluded from the pool while it lies on the ground
+  G.loot.push({s,id,img,x,y:GY-40,vx:rnd(-30,50),t:0,col:RARITY[r].c,r,big:!!boss});
+}
+function lootUpdate(dt){
+  const sp=G.walk?WALK*stats.walk:0;
+  for(const l of G.loot){
+    l.t+=dt;l.x-=sp*dt;
+    if(l.t<.5){const q=l.t/.5;l.x+=l.vx*dt;l.y=GY-8-70*Math.sin(Math.PI*q)*(l.big?1.3:1)}
+    else if(l.t<.9)l.y=GY-8;
+    else{ // magnet: accelerates toward the hero's chest
+      const k=Math.min(1,dt*(5+(l.t-.9)*14)),tx=G.hx+10,ty=GY-heroLift()-45;
+      l.x+=(tx-l.x)*k;l.y+=(ty-l.y)*k;
+      if(Math.hypot(tx-l.x,ty-l.y)<14){l.done=true;lootGet(l)}
+    }
+  }
+  G.loot=G.loot.filter(l=>!l.done);
+}
+function lootGet(l){
+  awardGear(l.s,l.id);floatText(G.hx,GY-heroLift()-110,l.id.replaceAll("_"," ").toUpperCase(),l.col,true);burst(G.hx+10,GY-heroLift()-45,l.col,14);
+}
+function lootFlush(){const a=G.loot;G.loot=[];for(const l of a)awardGear(l.s,l.id)}
+addEventListener("pagehide",lootFlush);
+function drawLoot(c){
+  for(const l of G.loot){
+    const on=l.t>=.5?Math.min(1,(l.t-.5)*4):0,magnet=l.t>=.9;
+    c.save();c.translate(l.x,l.y);
+    if(!reducedEffects&&on>0&&!magnet){ // light column rising from the ground, brighter for rarer pieces
+      c.globalCompositeOperation="lighter";const h=60+l.r*25,g=c.createLinearGradient(0,0,0,-h);
+      g.addColorStop(0,l.col);g.addColorStop(1,"#0000");c.globalAlpha=(.35+.1*l.r)*on*(.8+.2*Math.sin(G.t*6));c.fillStyle=g;c.fillRect(-9-l.r*2,-h,18+l.r*4,h+8);
+      c.globalAlpha=.5*on;c.beginPath();c.ellipse(0,8,16,5,0,0,TAU);c.fill();c.globalCompositeOperation="source-over";
+    }
+    const bob=l.t>=.5&&!magnet?Math.sin(G.t*5+l.x)*2.5-10:0,sz=30*(magnet?Math.max(.4,1-(l.t-.9)*.8):1);
+    c.globalAlpha=1;c.strokeStyle=l.col;c.lineWidth=3;c.fillStyle="#1b1424d9";if(!reducedEffects){c.shadowColor=l.col;c.shadowBlur=12} // glow in the rarity colour
+    c.beginPath();c.arc(0,bob,sz*.62,0,TAU);c.fill();c.stroke();
+    if(l.img.complete&&l.img.naturalWidth)c.drawImage(l.img,-sz/2,bob-sz/2,sz,sz*156/132);
+    c.restore();
+  }
 }
 function awardGear(s,id){
   S.own[s+"|"+id]=1;S.fresh[s+"|"+id]=1;G.pity=0;save();renderLook();

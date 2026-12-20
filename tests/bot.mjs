@@ -246,10 +246,10 @@ function gear() {
   const rare = Object.keys(RARES).find(r=>Object.values(slots).some(a=>a.includes(r)));
   check(rare, "No rare piece in the manifest");
   S.best = 5000; S.own = {};
-  dropGear(true);
+  dropGear(true); lootFlush(); // drops lie on the ground until picked up; flush awards them
   const got = Object.keys(S.own).map(k=>k.split("|")[1]);
   check(got.length === 1 && Object.hasOwn(RARES, got[0]), "Boss drop was not a rare " + got);
-  S.own = {}; dropGear(false);
+  S.own = {}; dropGear(false); lootFlush();
   const common = Object.keys(S.own).map(k=>k.split("|")[1]);
   check(common.length === 1 && !Object.hasOwn(RARES, common[0]), "Normal drop was a rare " + common);
   const st = gearStats(slot, id);
