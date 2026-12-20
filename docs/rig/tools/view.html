@@ -114,6 +114,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <script src="../weapon-moves.js"></script>
 <script>/*WEAPON_FALLBACK*/</script>
 <script>/*WORLD*/</script>
+<script>/*DETAIL*/</script>
 <script type=text/plain id=studio-src>
 const [m,chars,assets,ids]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
 if(document.fonts)document.fonts.load('12px "Russo One"') // canvas text only uses the font once it is loaded
@@ -159,7 +160,8 @@ function collect(id,sel,clipName,amp,ms,only){ // only: draw just these slot gro
  if(c.motion){
   const [x,y]=c.bones[k],angle=c.motion[k][['idle','walk','strike'].indexOf(clipName)]||0
   const preparing=clipName==='strike'&&amp<0&&c.prepare?.[k]!=null
-  ctx.translate(x,y);ctx.rotate((preparing?-amp*c.prepare[k]:amp*angle)*Math.PI/180);return
+  const pose=RigDetail.motion(k,clipName,ms/1000,amp)
+  ctx.translate(x,y);ctx.rotate((preparing?-amp*c.prepare[k]:pose*angle)*Math.PI/180);return
  }
  let b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0]
  if(p)bone(p);ctx.translate(x-q[0],y-q[1]);const strength=clipName==='strike'?({arrow:.08,spell:.42}[c.combat?.style]??1):1
@@ -189,7 +191,10 @@ function collect(id,sel,clipName,amp,ms,only){ // only: draw just these slot gro
   const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2)
   v={...v,size:[w,h],anchor:[v.anchor[0]-(v.size[0]-w)/2,v.anchor[1]-(v.size[1]-h)/2]}
  }
- layers.push([im,v,ctx.getTransform()]);ctx.restore()
+ const base=ctx.getTransform()
+ layers.push([im,v,base])
+ if(c.combat&&sel===foeSel)RigDetail.attach(layers,c,k,base,clipName,ms/1000,amp)
+ ctx.restore()
  }}
  return {layers,ready,bone}
 }

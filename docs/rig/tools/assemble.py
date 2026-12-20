@@ -88,6 +88,13 @@ def body_points(id):
  band=a.crop((l,b-3*S,r,b)).getbbox()
  cx,my=round((box[0]+box[2])/2,1),round((box[1]+box[3])/2,1)
  pts={'body':box,'bar':[cx,box[1]],'hit':[box[2],my],'core':[cx,my],'feet':[L(l+band[0],ox),L(l+band[2],ox),box[3]]}
+ if chars[id].get('enemy')=='big':
+  # A melee swing reaches the legs of a giant, well below its head or wings.
+  # Hovering creatures lift their wings above the hero's strike plane.
+  y=b-(b-t)//(7 if chars[id]['combat'].get('airborne') else 5)
+  x=l+a.crop((l,y,r,b)).getbbox()[2]-1
+  column=a.crop((x,y,x+1,b)).getbbox()
+  pts['low']=[L(x,ox),L(y+(column[1]+column[3])//2,oy)]
  return {**pts,**chars[id].get('points',{})}
 def weapon_trail(id):
  # Swing trail colour: the mean colour of the outer (tip) half of the blade, so new weapons get a matching trail.
@@ -164,7 +171,7 @@ def build_view():
   fallback='if(typeof weaponExchange==="undefined"){Object.assign(globalThis,(()=>{'+weapons+';return {WEAPON_COMBAT,ARMOUR_COMBAT,BLADE_EXCHANGES,weaponExchange,weaponStrokePose}})())}'
   # The studio splices the live game code in at load; this embedded copy is only its offline fallback.
   copy=json.dumps({'stats':stats,'moves':moves}).replace('</','<\\/')
-  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*WEAPON_FALLBACK*/',fallback).replace('<!--STUDIO_FALLBACK-->','<script type=application/json id=studio-fallback>'+copy+'</script>',1)
+  viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*DETAIL*/',(root/'detail.js').read_text()).replace('/*WEAPON_FALLBACK*/',fallback).replace('<!--STUDIO_FALLBACK-->','<script type=application/json id=studio-fallback>'+copy+'</script>',1)
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()

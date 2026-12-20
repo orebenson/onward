@@ -37,8 +37,9 @@
   #dodge b{font-weight:400}
   #dodge:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
   #atk{position:relative;overflow:hidden;flex:1;margin:0;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
-  #atk small{display:block;font-size:10px;letter-spacing:0;color:#ffd9a8;margin-top:2px}
-  #atk b{position:relative;font-weight:400}#atk small{position:relative}
+  #atk b{display:block;font-weight:400;line-height:22px}
+  #stamina{display:block;background:linear-gradient(90deg,transparent calc(100% - 2px),#271108 0) 1px 0/var(--segment) 100%,linear-gradient(#a6fba3,#39c77a) 0 0/var(--fill) 100% no-repeat,#281912;height:8px;border:1px solid #271108}
+  #atk.tired{background:#633526;color:#ffcca6}
   #atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
   #atk.no{animation:nope .25s}
   @keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -128,7 +129,7 @@
 <body>
 <canvas id="fs"></canvas>
 <div id="app">
-  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="quick"><button id="pause" aria-label="Pause">&#10074;&#10074;</button><button id="spd" aria-label="Speed">x1</button><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b></button></div><div id="menu"><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
+  <div id="stage"><canvas id="cv"></canvas><div id="toast"></div><button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button><div id="quick"><button id="pause" aria-label="Pause">&#10074;&#10074;</button><button id="spd" aria-label="Speed">x1</button><button id="dodge"><b>DODGE</b></button><button id="atk"><b>ATTACK</b><span id="stamina" aria-hidden="true"></span></button></div><div id="menu"><button id="mute"></button><button id="effects"></button><a id="studio" href="rig/">CHARACTER PREVIEW</a><button id="refresh">&#8635; GET LATEST</button><button id="reset">RESET GAME</button></div></div>
   <div id="panel">
     <div id="tabs"><button class="tab on" data-p="stats">STATS<span id="badge"></span></button><button class="tab" data-p="look" id="gearTab">GEAR</button></div>
     <div id="stats" class="page on"></div>
@@ -138,6 +139,7 @@
 <script src="world/rig/manifest.js"></script>
 <script src="world/world.js"></script>
 <script src="weapon-moves.js"></script>
+<script src="rig/detail.js"></script>
 <script>
 "use strict";
 for(const g of["gesturestart","gesturechange"])document.addEventListener(g,e=>e.preventDefault()); // iOS pinch zoom
@@ -347,7 +349,13 @@ function bodyFront(L){
   return GEO[key]=x[2]-RIG.master.ground[0];
 }
 const foeScale=e=>RIG_K*e.size;
-const foeFront=e=>{const b=bodyFront(enemyLoadout(e));return b==null?30*e.size:b*foeScale(e)}; // hurtbox: px ahead of e.x toward the hero
+// A towering enemy's wings can project far beyond its legs. Meet the sword
+// at the lower silhouette while keeping the whole creature in the camera.
+function foeFront(e){
+  const low=e.boss&&rigPt(e.rig,"low");
+  const b=low?low[0]-RIG.master.ground[0]:bodyFront(enemyLoadout(e));
+  return b==null?30*e.size:b*foeScale(e);
+}
 // Creature profiles measure the forward projection at their authored scale.
 const extraReach=e=>(e.p.frontExtent||0)*e.size/e.p.scale;
 function heroReach(e,weapon=S.look.weapon){
@@ -403,13 +411,27 @@ function biomeMod(){
 }
 const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
+// Heights are measured against the bare Samurai, independent of gear and transparent margins.
+const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
+function bossScale(id,p){
+  const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
+  const ratio=({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
+    Math.min(6,1.7+p.unlock/1500+(p.unlock>=3500?.65:0));
+  return Math.max(p.scale,ratio*height("samurai")/height(id));
+}
+// Alternate height bands so even the first single-rig stretch has distinct silhouettes.
+function fieldScale(p){
+  if(practice)return p.scale;
+  const i=G.foeCount++;
+  return p.scale*([.71,1.43,1][i]??(i%2?rnd(1.12,1.44):rnd(.68,.96)));
+}
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
-  const p=RIG.manifest.combat[rig],size=boss?Math.max(p.scale,1.18+p.unlock/8500):p.scale;
+  const p=RIG.manifest.combat[rig],size=boss?bossScale(rig,p):fieldScale(p);
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
   const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
   const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
-  const e={boss,elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
+  const e={boss,horror:HORRORS[rig],elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((16+lvl*9)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
@@ -417,6 +439,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
     xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier)}; // XP follows only the square root of the depth HP, so levels do not run away
   if(e.style==="block")e.cd=1.1;
   e.arch=ARCH[rig];
+  if(boss)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop
@@ -447,9 +470,37 @@ function hitHero(amount,src){
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
+// Alternate a compulsory dodge sequence with an interruptible cast. Each interval
+// exceeds the full dodge + rest, even when the second phase adds a final beat.
+const HORROR_CASTS={
+  knight:[["guillotine",1.2,.86],["tempest",1.68,1.12,.88]],
+  dragon:[["meteor",1.05],["cataclysm",1.65,.96]],
+  eye:[["barrage",.95,1.22],["blackhole",1.55,.84]],
+  angel:[["guillotine",.88,.82,1.24],["storm",1.5,1.16,.83]]
+};
+function horrorCast(e){
+  const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  e.breakable=e.cycle%2===0;
+  e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
+  e.wind=wind;e.hits=[wind];
+  if(e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
+  for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
+  e.pulses=e.hits.length;
+  e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
+  e.hit=0;e.atk=.0001;e.guarding=false;
+}
+function castProgress(e){
+  const start=e.hits[e.hit-1]||0;
+  return e.hit>=e.hits.length?0:(e.atk-start)/(e.hits[e.hit]-start);
+}
+function breakCast(e){
+  e.atk=0;e.signature=null;e.breakable=false;e.staggers=(e.staggers||0)+1;
+  e.cd=e.cdMax=1.5;
+  floatText(HX,GY-160,"STAGGER","#7dffda",true);sfx("block");
+}
 function beginAttack(e){
   const enraged=e.hp<=e.maxHp*.5;
-  if((e.style==="command"||e.p.secondMove)&&enraged&&e.phase===1){
+  if((e.horror||e.style==="command"||e.p.secondMove)&&enraged&&e.phase===1){
     e.phase=2;
     if(e.p.secondMove)e.style=e.p.secondMove;
     floatText(e.x,GY-120,"ENRAGED","#ffb84d",true);
@@ -457,6 +508,8 @@ function beginAttack(e){
   e.move=e.style==="command"?(e.phase===2&&e.cycle%2?"flurry":"slam"):e.style;
   e.cycle++;
   e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
+  e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
+  if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
   // Every third attack of a boss or elite past HEAVY_FROM is a heavy: a longer, magenta windup that guard and armour do
   // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
@@ -479,8 +532,13 @@ function beginAttack(e){
 function attackPose(e){
   if(!e.atk)return 0;
   const t=e.atk;
-  if(t<e.wind){
-    const q=t/e.wind;
+  const next=e.ritual?e.hits[e.hit]:e.wind;
+  if(t<next){
+    let q=e.ritual?castProgress(e):t/e.wind;
+    if(e.ritual&&e.hit){
+      if(q<.3)return 1-q/.3;
+      q=(q-.3)/.7;
+    }
     return q<.7?-.45*q/.7:-.45+1.45*(q-.7)/.3;
   }
   if(e.signature&&t<=e.hits.at(-1))return 1;
@@ -493,13 +551,14 @@ const SIGNATURE_BEATS={
 };
 function enemyContact(e,touched){
   if(e.signature){
+    if(e.ritual)e.breakable=false;
     if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
     burst(HX,GY-55,SPECIAL_INK[e.signature],12);
     const hp=G.hp;
     hitHero(e.dmg,e);
     if(e.signature==="bloodrite"&&G.hp<hp){
-      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05);
-      floatText(e.x,GY-120,"+5%","#7dff8a");
+      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05/e.pulses);
+      floatText(e.x,GY-120,"+"+Math.round(5/e.pulses)+"%","#7dff8a");
     }
     return;
   }
@@ -511,7 +570,7 @@ function enemyContact(e,touched){
     return;
   }
   if(e.style==="slam"){
-    const x=e.x-59*e.size;
+    const x=e.x-Math.min(59*e.size,foeFront(e));
     burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
     G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
     return;
@@ -547,7 +606,7 @@ function updateEnemy(e,dt,scroll,front){
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
       // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
       // contact, then whiffs (a dodge pulls the hero out of it). No fresh tip (unarmed creature, headless) keeps the old timing.
-      const tip=!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
+      const tip=!e.ritual&&!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
       if(tip&&tip.x>front&&e.atk<e.hits[e.hit]+.2)break;
       e.hit++;if(!tip||tip.x<=front)enemyContact(e,!!tip);
       if(e.dead||G.dead)return;
@@ -624,37 +683,49 @@ function drawEnemy(c,e,t,noBar,ink){
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
     if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
-    if(e.hurt){c.translate(-e.hurt*44,0);c.scale(1+e.hurt*.5,1-e.hurt*.5)}
+    if(e.hurt){
+      // Keep recoil from throwing an entire wing out of frame on a critical hit.
+      const recoil=e.hurt/Math.max(1,s/2);
+      c.translate(-recoil*44,0);c.scale(1+recoil*.5,1-recoil*.5);
+    }
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
+    const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=dx,bw=34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=dx,bw=e.boss?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  c.save();
+  if(e.boss){
+    const k=1+G.pullback;
+    c.translate(ex,by);c.scale(k,k);c.translate(-ex,-by);
+  }
   if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
   // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
-  const wq=e.atk?(e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
+  const wq=e.atk?(e.ritual?castProgress(e):e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
   if(wq>0){
     c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
     c.fillStyle=e.atk?(e.heavy?(Math.sin(G.t*40)>0?"#ff4df5":"#fff"):Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
-    if(e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
+    if(!e.ritual&&e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
   if(e.armor){c.strokeStyle="#c9d3dc";c.lineWidth=1.5;rr(ex-bw/2-1.5,by-1.5,bw+3,8,3);c.stroke()} // steel rim marks armour
   c.globalAlpha=1;
   if(e.elite){c.fillStyle="#d9b8ff";c.font="11px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.affix?.length?e.affix.map(a=>AFFIX_NAME[a]).join(" · "):"ELITE",ex,by-4)} // the label names the abilities
+  c.restore();
 }
 
 /* ============ game state ============ */
 const HX=95; // hero screen x
 const WALK=110; // base walk speed in world units/s (was 70: felt like a stroll)
-const G={cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+const STAMINA_MAX=120,ATTACK_COST=20,STAMINA_DELAY=.4,STAMINA_RATE=44;
+const G={stamina:STAMINA_MAX,cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
   shots:[],floats:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
-  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,pullback:0,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
+  hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,foeCount:0,pullback:0,pan:0,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats=calc();G.hp=stats.maxHp;
 function lvlHere(){return 1+Math.floor(G.dist/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
@@ -1077,6 +1148,15 @@ function spawnEncounter(dt){
   }
 
   const live=G.enemies.filter(e=>!e.dead);
+  // The dragon's vanguard replaces one ordinary wave. Let the preceding wave clear first.
+  if(!G.vanguard&&G.dist>=900&&G.dist<980&&!G.waveLeft&&!live.length&&
+      RIG.chars.rime_guard&&RIG.chars.rime_archer){
+    const guard=makeEnemy(lvlHere(),false,"rime_guard"),archer=makeEnemy(lvlHere(),false,"rime_archer");
+    archer.x=guard.x+80;
+    G.enemies.push(guard,archer);
+    G.vanguard=true;G.nextSpawn=G.dist+20;
+    return;
+  }
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
     const roll=Math.random();
@@ -1107,8 +1187,11 @@ function update(dt){
   G.t+=dt;
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
-  if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.hs="enter";G.hx=-50}
+  if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
+  // Count only the part of this frame after the recovery delay.
+  const recovering=clamp(G.t-G.lastTap-STAMINA_DELAY,0,dt);
+  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering);
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
@@ -1141,7 +1224,7 @@ function update(dt){
     if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
       const foe=makeEnemy(boss?3:6,boss,practice);
-      G.hp=stats.maxHp;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
+      G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
     }else toast("Enemy unavailable","#ffb04a");
   }
   if(!practice&&RIG.ready)spawnEncounter(dt);
@@ -1218,7 +1301,7 @@ function heroCombat(tgt,dt){
     if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
   }
 }
-// ATTACK row: no cooldown. Every tap swings at once, wherever the enemy is; nothing queues. A tap is taken once the
+// Each accepted ATTACK spends one segment, even on a miss. Nothing queues. A tap is taken once the
 // previous swing's blow has landed (and 0.12 s after the last tap, so nobody out-taps the animation). Taps within 0.7 s
 // of each other chain into a 3-swing string, the third being the heavy finisher; a longer pause starts a fresh string.
 // Agility sets how fast each swing plays, so it also sets how fast taps are taken.
@@ -1235,6 +1318,10 @@ function dodgeTap(){
 function attackTap(){
   if(G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
+  if(G.stamina!=null){ // Rig Studio rehearses a single exchange without a stamina pool.
+    if(G.stamina<ATTACK_COST)return;
+    G.stamina-=ATTACK_COST;
+  }
   const tgt=heroTarget();
   const w=S.look.weapon;
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1)*(G.mod==="chill"?1.2:1);
@@ -1259,9 +1346,12 @@ function whiff(){
 }
 function heroHit(tgt,i){
   const fin=i===2;
+  if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
-  const hp=rigPt(tgt.rig,"hit"),k=foeScale(tgt),cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*.8:18*tgt.size),cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0):GY-(fin?46:56)*Math.min(tgt.size,1.6); // spark on the body's leading edge
+  const low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
+  const cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
+  const cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
   if(tgt.warded&&!crit&&!fin)dmg=Math.max(1,Math.round(dmg*.5)); // warded: only crits and finishers land in full
@@ -1319,6 +1409,7 @@ const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIN
 const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
 function useMove(id){
   if(!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
+  for(const e of G.enemies)if(e.breakable&&!e.dead)breakCast(e);
   G.cd[id]=moveCd(id);fireMove(id,stats.moves[id]);
 }
 const METEOR_WINDUP=.24;
@@ -1375,8 +1466,20 @@ function updateFx(dt){
   G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
   for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
   const boss=G.enemies.find(e=>e.boss);
-  const target=boss?Math.max(0,boss.size-1.4)*.34:0;
-  G.pullback+=(target-G.pullback)*(1-Math.exp(-dt*4));
+  // Reserve space for overhead tells, moving wings and a dodge behind the hero.
+  let target=0,pan=0;
+  if(boss){
+    const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
+    const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);
+    const gap=Math.min(meleeRange(boss),heroReach(boss)-2)-foeFront(boss);
+    const wide=((right-left)*k+gap+75)/(.71*VIEW_W);
+    target=Math.max(0,tall-1,wide-1);
+    const overhang=(right-RIG.master.ground[0])*k-foeFront(boss);
+    pan=Math.max(0,target*VIEW_W*.34-overhang*.65);
+  }
+  const ease=1-Math.exp(-dt*4);
+  G.pullback+=(target-G.pullback)*ease;
+  G.pan+=(pan-G.pan)*ease;
   G.zoom*=Math.exp(-dt*9);
 }
 
@@ -1446,7 +1549,8 @@ function rigLayers(L,o){
     if(c.motion){
       const [x,y]=c.bones[k],angle=c.motion[k][["idle","walk","strike"].indexOf(o.clip)]||0;
       const preparing=o.clip==="strike"&&amp<0&&c.prepare?.[k]!=null;
-      M.translateSelf(x,y).rotateSelf(preparing ? c.prepare[k]*(-amp/.45) : amp*angle);return;
+      const pose=o.detailed?RigDetail.motion(k,o.clip,o.t,amp):amp;
+      M.translateSelf(x,y).rotateSelf(preparing ? c.prepare[k]*(-amp/.45) : pose*angle);return;
     }
     const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];
     if(p)bone(p,M);
@@ -1458,7 +1562,7 @@ function rigLayers(L,o){
   for(let slot of c.draw_order||m.draw_order){
     if(hidden.includes(slot)||RIG.chars[L.helmet]?.full_face&&["head","face","accessory"].includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
-    const src=/^(pauldron_|greave_|mantle$)/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
+    const src=c.motion?L.body:/^(pauldron_|greave_|mantle$)/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
     if(!src)continue;
     if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron_|greave_|mantle$)/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
     if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
@@ -1472,6 +1576,7 @@ function rigLayers(L,o){
         M.translateSelf((v.size[0]-w)/2,(v.size[1]-h)/2);
         out.push([RIG.imgs[src+"/"+k],{...v,size:[w,h]},M]);
       }else out.push([RIG.imgs[src+"/"+k],v,M]);
+      if(o.detailed)RigDetail.attach(out,c,k,M,o.clip,o.t,amp);
     }
   }
   return out;
@@ -1522,7 +1627,7 @@ function drawWeaponTrail(c){
 // Widen the world around the lane without moving the baseline or scaling the HUD.
 function frameLane(c){
   const k=1/(1+G.pullback);
-  c.translate(W/2,GY);c.scale(k,k);c.translate(-W/2,-GY);
+  c.translate(W/2,GY);c.scale(k,k);c.translate(-W/2-G.pan,-GY);
 }
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
@@ -1536,8 +1641,8 @@ function render(){
   const shake=reducedEffects?G.shake*.25:G.shake;
   if(shake>0)c.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);
   const wide=VIEW_W*(1+G.pullback);
-  c.save();c.translate((W-wide)/2,-GY*G.pullback);
-  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t);
+  c.save();c.translate((W-wide)/2+G.pan,-GY*G.pullback);
+  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t,{pullback:G.pullback});
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;
@@ -1545,15 +1650,20 @@ function render(){
   for(const e of G.enemies){
     if(!e.signature||!e.atk||e.dead)continue;
     const id=e.signature,elapsed=e.atk-e.wind;
-    if(elapsed<0){
-      const q=e.atk/e.wind,r=40+145*(1-q);
+    const until=e.ritual?e.hits[e.hit]-e.atk:-elapsed;
+    if(until>0){
+      const q=e.ritual?castProgress(e):e.atk/e.wind,r=40+145*(1-q);
       c.save();c.translate(HX,GY-54);
       c.strokeStyle=SPECIAL_INK[id];c.lineWidth=5;
       c.beginPath();c.arc(0,0,r,-Math.PI/2,TAU*q-Math.PI/2);c.stroke();
       c.strokeStyle="#ff4df5";c.lineWidth=3;
       c.beginPath();c.ellipse(0,51,r,.19*r,0,0,TAU);c.stroke();
       c.restore();
-    }else{
+    }
+    if(e.ritual&&e.hit){
+      // A brief impact leaves time to see the next ring close.
+      drawScene(c,{id,x:HX,y:GY-55,time:(e.atk-e.hits[e.hit-1])*(id==="blackhole"?4:3)});
+    }else if(elapsed>=0){
       const duration=id==="blackhole"?1.23:.84;
       drawScene(c,{id,x:HX,y:GY-55,time:duration*elapsed/(e.end-e.wind)});
     }
@@ -1624,9 +1734,21 @@ function render(){
     c.restore();
   }
   c.globalAlpha=1;c.restore();
-  hud(c,accent);
+  hud(c);
+  // Screen-space text stays legible as the camera widens.
+  for(const e of G.enemies){
+    if(!e.ritual||!e.atk||e.dead||e.hit>=e.hits.length)continue;
+    const left=e.hits[e.hit]-e.atk,now=left<=.25;
+    const cue=now?"DODGE NOW":e.breakable?"FINISHER OR SPECIAL":"DODGE";
+    c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";
+    c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";
+    c.fillStyle=now?"#ffda54":e.breakable?"#7dffda":"#fff";
+    const label=(MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
+    c.strokeText(label,10,76);c.fillText(label,10,76);
+    c.restore();
+  }
 }
-function hud(c,accent){
+function hud(c){
   // minimal: hp bar (with number) and distance side by side
   const y=10,h=18,dw=62,bw=W-16-dw-MENU_W-16; // menu button sits at the right end of this row
   c.fillStyle="#000a";c.fillRect(8,y,bw,h);
@@ -1640,7 +1762,9 @@ function hud(c,accent){
   c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
   if(G.mod||G.tier){const t=[G.tier?"T"+(G.tier+1):"",G.mod?G.mod.toUpperCase():""].filter(Boolean).join(" · ");c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10;c.fillStyle="#000a";c.fillRect(dx+dw-tw,y+h+2,tw,13);c.fillStyle="#9fdcff";c.fillText(t,dx+dw-tw/2,y+h+9)} // active biome modifier stays readable after its toast
   if(practice){
-    c.fillStyle=accent&&!reducedEffects?"#fff4cc":"#24162c";c.fillText(enemyName(practice)+"  ·  NOT SAVED",W/2,43);
+    const label=enemyName(practice)+"  ·  NOT SAVED";
+    c.save();c.strokeStyle="#24162c";c.lineWidth=3;c.lineJoin="round";c.strokeText(label,W/2,43);
+    c.fillStyle="#fff4cc";c.fillText(label,W/2,43);c.restore();
   }
   c.textBaseline="alphabetic";
 }
@@ -1928,7 +2052,16 @@ function fullscreenFx(){
     c.restore();
   }
 }
+const staminaBar=$("#stamina"),attackButton=$("#atk");
+staminaBar.style.setProperty("--segment",100*ATTACK_COST/STAMINA_MAX+"%");
 function moveUi(){
+  const points=Math.floor(G.stamina);
+  if(staminaBar.dataset.points!==String(points)){
+    staminaBar.dataset.points=points;
+    staminaBar.style.setProperty("--fill",100*points/STAMINA_MAX+"%");
+    attackButton.classList.toggle("tired",points<ATTACK_COST);
+    attackButton.setAttribute("aria-label","Attack, stamina "+points+" of "+STAMINA_MAX+", costs "+ATTACK_COST);
+  }
  // shadow sweeps off a move row as it recharges; only touches rows that are on screen
   for(const r of document.querySelectorAll("#stats [data-mv]")){
     const id=r.dataset.mv,left=G.cd[id]||0,f=left>0?left/moveCd(id):0,k=f.toFixed(2),c=r.firstChild,t=c.nextSibling;

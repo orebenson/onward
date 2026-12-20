@@ -105,7 +105,7 @@
   "combat": {
     "family": "dune_serpent",
     "style": "dash",
-    "unlock": 2500,
+    "unlock": 4500,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

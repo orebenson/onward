@@ -166,7 +166,7 @@
   "combat": {
     "family": "standard_bearer",
     "style": "command",
-    "unlock": 1000,
+    "unlock": 3500,
     "scale": 1.18,
     "health": 1.12,
     "speed": 1,

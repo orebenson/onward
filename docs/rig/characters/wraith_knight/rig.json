@@ -1,0 +1,352 @@
+{
+  "id": "wraith_knight",
+  "enemy": "big",
+  "bones": {
+    "cloak": [
+      86,
+      101
+    ],
+    "plume": [
+      94,
+      50
+    ],
+    "far_greave": [
+      127,
+      147
+    ],
+    "greave": [
+      77,
+      147
+    ],
+    "far_arm": [
+      137,
+      95
+    ],
+    "runeblade": [
+      155,
+      126
+    ],
+    "gauntlet": [
+      155,
+      126
+    ],
+    "tassets": [
+      101,
+      127
+    ],
+    "cuirass": [
+      100,
+      110
+    ],
+    "vambrace": [
+      65,
+      105
+    ],
+    "spaulder": [
+      69,
+      90
+    ],
+    "helm": [
+      106,
+      73
+    ],
+    "crown": [
+      106,
+      73
+    ],
+    "chain": [
+      100,
+      110
+    ]
+  },
+  "parts": {
+    "cloak": {
+      "bone": "cloak",
+      "size": [
+        133,
+        97
+      ],
+      "anchor": [
+        80,
+        19
+      ],
+      "rotation": 0
+    },
+    "plume": {
+      "bone": "plume",
+      "size": [
+        91,
+        50
+      ],
+      "anchor": [
+        74,
+        31
+      ],
+      "rotation": 0
+    },
+    "far_greave": {
+      "bone": "far_greave",
+      "size": [
+        54,
+        57
+      ],
+      "anchor": [
+        20,
+        14
+      ],
+      "rotation": 0
+    },
+    "greave": {
+      "bone": "greave",
+      "size": [
+        54,
+        57
+      ],
+      "anchor": [
+        20,
+        14
+      ],
+      "rotation": 0
+    },
+    "far_arm": {
+      "bone": "far_arm",
+      "size": [
+        55,
+        75
+      ],
+      "anchor": [
+        28,
+        33
+      ],
+      "rotation": 0
+    },
+    "runeblade": {
+      "bone": "runeblade",
+      "size": [
+        174,
+        128
+      ],
+      "anchor": [
+        22,
+        111
+      ],
+      "rotation": 0
+    },
+    "gauntlet": {
+      "bone": "gauntlet",
+      "size": [
+        32,
+        33
+      ],
+      "anchor": [
+        16,
+        18
+      ],
+      "rotation": 0
+    },
+    "tassets": {
+      "bone": "tassets",
+      "size": [
+        90,
+        55
+      ],
+      "anchor": [
+        46,
+        11
+      ],
+      "rotation": 0
+    },
+    "cuirass": {
+      "bone": "cuirass",
+      "size": [
+        87,
+        72
+      ],
+      "anchor": [
+        39,
+        40
+      ],
+      "rotation": 0
+    },
+    "vambrace": {
+      "bone": "vambrace",
+      "size": [
+        45,
+        71
+      ],
+      "anchor": [
+        27,
+        15
+      ],
+      "rotation": 0
+    },
+    "spaulder": {
+      "bone": "spaulder",
+      "size": [
+        72,
+        66
+      ],
+      "anchor": [
+        43,
+        40
+      ],
+      "rotation": 0
+    },
+    "helm": {
+      "bone": "helm",
+      "size": [
+        86,
+        75
+      ],
+      "anchor": [
+        44,
+        52
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        93,
+        65
+      ],
+      "anchor": [
+        42,
+        65
+      ],
+      "rotation": 0
+    },
+    "chain": {
+      "bone": "chain",
+      "size": [
+        77,
+        38
+      ],
+      "anchor": [
+        37,
+        17
+      ],
+      "rotation": 0
+    }
+  },
+  "prepare": {
+    "cloak": -10,
+    "plume": -12,
+    "far_greave": 0,
+    "greave": 0,
+    "far_arm": -9,
+    "runeblade": -20,
+    "gauntlet": -20,
+    "tassets": 7,
+    "cuirass": -6,
+    "vambrace": 24,
+    "spaulder": 12,
+    "helm": -8,
+    "crown": -8,
+    "chain": -5
+  },
+  "motion": {
+    "cloak": [
+      2,
+      4,
+      14
+    ],
+    "plume": [
+      3,
+      7,
+      14
+    ],
+    "far_greave": [
+      0,
+      8,
+      0
+    ],
+    "greave": [
+      0,
+      -9,
+      0
+    ],
+    "far_arm": [
+      -2,
+      -5,
+      10
+    ],
+    "runeblade": [
+      1,
+      3,
+      56
+    ],
+    "gauntlet": [
+      1,
+      3,
+      56
+    ],
+    "tassets": [
+      1,
+      5,
+      -6
+    ],
+    "cuirass": [
+      1,
+      3,
+      6
+    ],
+    "vambrace": [
+      2,
+      7,
+      -22
+    ],
+    "spaulder": [
+      -2,
+      -4,
+      -14
+    ],
+    "helm": [
+      1,
+      4,
+      9
+    ],
+    "crown": [
+      1,
+      4,
+      9
+    ],
+    "chain": [
+      1,
+      4,
+      6
+    ]
+  },
+  "draw_order": [
+    "cloak",
+    "plume",
+    "far_greave",
+    "greave",
+    "far_arm",
+    "runeblade",
+    "gauntlet",
+    "tassets",
+    "cuirass",
+    "vambrace",
+    "spaulder",
+    "helm",
+    "crown",
+    "chain"
+  ],
+  "combat": {
+    "family": "wraith_knight",
+    "unlock": 1500,
+    "scale": 1.25,
+    "health": 1.12,
+    "speed": 0.94,
+    "windup": 1.04,
+    "recovery": 0.83,
+    "cooldown": 1.36,
+    "power": 1.38,
+    "frontExtent": 223,
+    "style": "chop",
+    "secondMove": "flurry",
+    "signature": "guillotine",
+    "airborne": false
+  }
+}

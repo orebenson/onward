@@ -220,7 +220,7 @@
   ],
   "combat": {
     "family": "eclipse_devourer",
-    "unlock": 11500,
+    "unlock": 13500,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,

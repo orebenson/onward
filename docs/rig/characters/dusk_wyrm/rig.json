@@ -1,0 +1,283 @@
+{
+  "id": "dusk_wyrm",
+  "enemy": "big",
+  "bones": {
+    "tail": [
+      83,
+      143
+    ],
+    "wing_far": [
+      89,
+      89
+    ],
+    "hind_far": [
+      130,
+      144
+    ],
+    "neck": [
+      110,
+      100
+    ],
+    "wing": [
+      96,
+      104
+    ],
+    "hind": [
+      70,
+      141
+    ],
+    "talon_far": [
+      130,
+      114
+    ],
+    "talon": [
+      112,
+      111
+    ],
+    "halo": [
+      139,
+      62
+    ],
+    "jaw": [
+      143,
+      69
+    ],
+    "skull": [
+      143,
+      69
+    ]
+  },
+  "parts": {
+    "tail": {
+      "bone": "tail",
+      "size": [
+        109,
+        75
+      ],
+      "anchor": [
+        80,
+        55
+      ],
+      "rotation": 0
+    },
+    "wing_far": {
+      "bone": "wing_far",
+      "size": [
+        95,
+        130
+      ],
+      "anchor": [
+        20,
+        121
+      ],
+      "rotation": 0
+    },
+    "hind_far": {
+      "bone": "hind_far",
+      "size": [
+        59,
+        66
+      ],
+      "anchor": [
+        15,
+        20
+      ],
+      "rotation": 0
+    },
+    "neck": {
+      "bone": "neck",
+      "size": [
+        102,
+        136
+      ],
+      "anchor": [
+        57,
+        61
+      ],
+      "rotation": 0
+    },
+    "wing": {
+      "bone": "wing",
+      "size": [
+        156,
+        126
+      ],
+      "anchor": [
+        144,
+        103
+      ],
+      "rotation": 0
+    },
+    "hind": {
+      "bone": "hind",
+      "size": [
+        69,
+        80
+      ],
+      "anchor": [
+        33,
+        31
+      ],
+      "rotation": 0
+    },
+    "talon_far": {
+      "bone": "talon_far",
+      "size": [
+        102,
+        62
+      ],
+      "anchor": [
+        12,
+        24
+      ],
+      "rotation": 0
+    },
+    "talon": {
+      "bone": "talon",
+      "size": [
+        104,
+        60
+      ],
+      "anchor": [
+        28,
+        23
+      ],
+      "rotation": 0
+    },
+    "halo": {
+      "bone": "halo",
+      "size": [
+        117,
+        93
+      ],
+      "anchor": [
+        56,
+        58
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        98,
+        47
+      ],
+      "anchor": [
+        29,
+        7
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        137,
+        94
+      ],
+      "anchor": [
+        58,
+        71
+      ],
+      "rotation": 0
+    }
+  },
+  "prepare": {
+    "tail": -5,
+    "wing_far": -17,
+    "hind_far": 0,
+    "neck": -4,
+    "wing": 10,
+    "hind": 0,
+    "talon_far": -10,
+    "talon": 14,
+    "halo": -12,
+    "jaw": 8,
+    "skull": -9
+  },
+  "motion": {
+    "tail": [
+      2,
+      5,
+      6
+    ],
+    "wing_far": [
+      -5,
+      -10,
+      16
+    ],
+    "hind_far": [
+      0,
+      7,
+      0
+    ],
+    "neck": [
+      1.5,
+      3,
+      6
+    ],
+    "wing": [
+      3,
+      7,
+      -10
+    ],
+    "hind": [
+      0,
+      -8,
+      0
+    ],
+    "talon_far": [
+      -3,
+      -6,
+      -3
+    ],
+    "talon": [
+      3,
+      8,
+      -22
+    ],
+    "halo": [
+      -4,
+      5,
+      12
+    ],
+    "jaw": [
+      3,
+      5,
+      -7
+    ],
+    "skull": [
+      1,
+      4,
+      9
+    ]
+  },
+  "draw_order": [
+    "tail",
+    "wing_far",
+    "hind_far",
+    "neck",
+    "wing",
+    "hind",
+    "talon_far",
+    "talon",
+    "halo",
+    "jaw",
+    "skull"
+  ],
+  "combat": {
+    "family": "dusk_wyrm",
+    "unlock": 1000,
+    "scale": 1.25,
+    "health": 1.12,
+    "speed": 0.94,
+    "windup": 0.95,
+    "recovery": 0.66,
+    "cooldown": 1.36,
+    "power": 1.38,
+    "frontExtent": 112,
+    "style": "pounce",
+    "secondMove": "frenzy",
+    "signature": "meteor",
+    "airborne": false
+  }
+}

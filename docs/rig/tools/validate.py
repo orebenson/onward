@@ -20,6 +20,10 @@ assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
 anatomy={
+ 'dusk_wyrm':{'tail','wing_far','wing','neck','hind_far','hind','talon_far','talon','jaw','skull','halo'},
+ 'wraith_knight':{'cloak','plume','cuirass','helm','runeblade','gauntlet','greave','far_greave','chain','vambrace','tassets','spaulder','crown','far_arm'},
+ 'hollow_gaze':set(['diadem', 'siphon', 'tendril', 'coil', 'shell', 'iris', 'fang', 'hook']),
+ 'veiled_seraph':set(['pinion_far', 'quills_far', 'quills', 'pinion', 'robe', 'halo', 'veil', 'pauldron', 'glaive']),
  'quadruped':{'skull','body','tail','hind','fore','hind_far','fore_far'},
  'flying':{'core','flame','spark'},
  'siege_tortoise':set(['stride', 'brace', 'beak', 'shell']),
@@ -81,7 +85,9 @@ for id,c in chars.items():
    if "secondMove" in profile:check(profile["secondMove"] in {"slam","flurry","chop","frenzy","pounce"} and profile["secondMove"]!=profile["style"],"invalid second phase")
    check(bool(c.get('prepare')) and profile['scale']<=1.3,'bosses need a distinct wind-up and HUD clearance')
   check((root/'characters'/id/'assembled.png').exists(),'missing creature assembly')
-  check(render(id).getbbox()[3]<=master['ground'][1]*S,'creature below ground')
+  # Wings above the master canvas expand the image and shift its ground line.
+  image,_,origin_y=render(id,offset=True)
+  check(image.getbbox()[3]-origin_y<=master['ground'][1]*S,'creature below ground')
   continue
  for side in ('left','right'):
   joint='arm_'+side
@@ -215,6 +221,8 @@ for id,c in chars.items():
      im=Image.open(root/'characters'/id/'parts'/(key+'.png'))
      check(im.getpixel((a*S,b*S))[3]>=128,key+' pivot outside art')
  check((root/'characters' /id/'assembled.png').exists(),'missing assembly')
+# The roster is immutable during validation. Measure its art once for every helmet.
+measured=manifest()
 for id,g in gear.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
@@ -229,7 +237,7 @@ for id,g in gear.items():
    check(im.getpixel((x*S,y*S))[3]>=128,k+' detached pivot')
    if k=='weapon':check(x>=14+master['held_pose']['minimum_exposed_handle_px'],'short handle')
  if 'helmet' in g['parts']:
-  for hero in manifest()['characters']:
+  for hero in measured['characters']:
    image,x,y=render(hero,swaps={'helmet':id},only='helmet',offset=True)
    helmet=image.crop((x,y,x+master['canvas'][0]*S,y+master['canvas'][1]*S)).getchannel('A')
    for expr in master['expressions']:
@@ -241,7 +249,7 @@ for id,g in gear.items():
        check(ImageChops.subtract(eye,helmet).getextrema()[1]<128,hero+' incomplete visor '+k)
       else:check(ImageChops.darker(eye,helmet).getextrema()[1]<128,hero+' helmet intersects '+k)
 mp=root/'rig/manifest.json'
-if not mp.exists() or load(mp)!=manifest():issues.append('manifest stale (run tools/assemble.py)')
+if not mp.exists() or load(mp)!=measured:issues.append('manifest stale (run tools/assemble.py)')
 else:
  for id in load(mp)['characters']:
   if not (root/'characters'/id/'rig.json').exists():issues.append(id+' manifest lists missing rig.json')
@@ -249,4 +257,4 @@ else:
    for key in load(root/'characters'/id/'rig.json')['parts']:
     if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
 if issues:raise SystemExit('\n'.join(issues))
-print(len(chars),'rigs checked including',len(manifest()['combat']),'enemies and',len(gear),'equipment packs')
+print(len(chars),'rigs checked including',len(measured['combat']),'enemies and',len(gear),'equipment packs')

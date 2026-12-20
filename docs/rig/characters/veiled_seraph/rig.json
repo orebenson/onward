@@ -1,0 +1,237 @@
+{
+  "id": "veiled_seraph",
+  "enemy": "big",
+  "bones": {
+    "pinion_far": [
+      126,
+      104
+    ],
+    "quills_far": [
+      124,
+      105
+    ],
+    "quills": [
+      97,
+      105
+    ],
+    "pinion": [
+      99,
+      104
+    ],
+    "robe": [
+      112,
+      100
+    ],
+    "halo": [
+      111,
+      51
+    ],
+    "veil": [
+      112,
+      72
+    ],
+    "pauldron": [
+      96,
+      109
+    ],
+    "glaive": [
+      130,
+      113
+    ]
+  },
+  "parts": {
+    "pinion_far": {
+      "bone": "pinion_far",
+      "size": [
+        97,
+        101
+      ],
+      "anchor": [
+        10,
+        92
+      ],
+      "rotation": 0
+    },
+    "quills_far": {
+      "bone": "quills_far",
+      "size": [
+        112,
+        53
+      ],
+      "anchor": [
+        14,
+        10
+      ],
+      "rotation": 0
+    },
+    "quills": {
+      "bone": "quills",
+      "size": [
+        110,
+        57
+      ],
+      "anchor": [
+        95,
+        7
+      ],
+      "rotation": 0
+    },
+    "pinion": {
+      "bone": "pinion",
+      "size": [
+        97,
+        101
+      ],
+      "anchor": [
+        90,
+        92
+      ],
+      "rotation": 0
+    },
+    "robe": {
+      "bone": "robe",
+      "size": [
+        86,
+        117
+      ],
+      "anchor": [
+        45,
+        29
+      ],
+      "rotation": 0
+    },
+    "halo": {
+      "bone": "halo",
+      "size": [
+        100,
+        104
+      ],
+      "anchor": [
+        50,
+        49
+      ],
+      "rotation": 0
+    },
+    "veil": {
+      "bone": "veil",
+      "size": [
+        100,
+        76
+      ],
+      "anchor": [
+        51,
+        46
+      ],
+      "rotation": 0
+    },
+    "pauldron": {
+      "bone": "pauldron",
+      "size": [
+        82,
+        57
+      ],
+      "anchor": [
+        65,
+        37
+      ],
+      "rotation": 0
+    },
+    "glaive": {
+      "bone": "glaive",
+      "size": [
+        79,
+        90
+      ],
+      "anchor": [
+        16,
+        66
+      ],
+      "rotation": 0
+    }
+  },
+  "prepare": {
+    "pinion_far": -5,
+    "quills_far": -15,
+    "quills": 15,
+    "pinion": 7,
+    "robe": -7,
+    "halo": -21,
+    "veil": -12,
+    "pauldron": -20,
+    "glaive": -26
+  },
+  "motion": {
+    "pinion_far": [
+      -3,
+      7,
+      18
+    ],
+    "quills_far": [
+      -5,
+      8,
+      10
+    ],
+    "quills": [
+      4,
+      6,
+      -12
+    ],
+    "pinion": [
+      3,
+      -7,
+      -16
+    ],
+    "robe": [
+      3,
+      6,
+      10
+    ],
+    "halo": [
+      3,
+      6,
+      29
+    ],
+    "veil": [
+      2,
+      4,
+      14
+    ],
+    "pauldron": [
+      -3,
+      6,
+      22
+    ],
+    "glaive": [
+      3,
+      6,
+      58
+    ]
+  },
+  "draw_order": [
+    "pinion_far",
+    "quills_far",
+    "quills",
+    "pinion",
+    "robe",
+    "halo",
+    "veil",
+    "pauldron",
+    "glaive"
+  ],
+  "combat": {
+    "family": "veiled_seraph",
+    "unlock": 3000,
+    "scale": 1.25,
+    "health": 1.12,
+    "speed": 0.94,
+    "windup": 0.95,
+    "recovery": 0.66,
+    "cooldown": 1.36,
+    "power": 1.38,
+    "frontExtent": 119,
+    "style": "chop",
+    "secondMove": "pounce",
+    "signature": "storm",
+    "airborne": true
+  }
+}

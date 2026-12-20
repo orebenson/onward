@@ -166,7 +166,7 @@
   "combat": {
     "family": "ember_drake",
     "style": "pounce",
-    "unlock": 4000,
+    "unlock": 6000,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

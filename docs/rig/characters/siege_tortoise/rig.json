@@ -106,7 +106,7 @@
   "combat": {
     "family": "siege_tortoise",
     "style": "dash",
-    "unlock": 1500,
+    "unlock": 2500,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

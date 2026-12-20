@@ -6,6 +6,9 @@ Name: **Onward**.
 
 ## Decided
 Bosses grow with distance. The camera pulls back to keep large encounters in view. Later bosses can use attacks on the scale of hero specials.
+- Stamina limits repeated attacks. Players can still dodge and use learned specials when exhausted.
+- Enemies vary in height from the opening fights. Dragons, eyes and angels reach four to six hero heights. Enemies taller than the hero have more intricate parts and movement. A bright, approachable world gradually gives way to eldritch horror.
+- Giant battles reward reading attack timing, dodging successive blows and saving finishers or specials to interrupt casts.
 
 ### Concept
 - Endless side-scrolling auto-battler RPG.
@@ -16,7 +19,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 - Progression is **permanent**. **No offline progression.**
 
 ### Art direction
-- Combat shows 440 world units across, centered on the original 400. Keep the HUD at its original size and preserve existing impact punches. No distance-based zoom.
+- Combat shows 520 world units across, centered on the original 400. Keep the HUD at its original size and preserve existing impact punches. Boss framing follows the size of the active creature.
 - Stylised 2D cartoon fantasy, **not pixel art**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
 - **Strictly rig characters (owner, 2026-12-18):** the hero and all enemies come only from characters in the rig (`docs/rig/`). No code-drawn characters.
@@ -95,7 +98,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 - Auto update (owner request, 2026-12-19): the game and the preview check on opening, and whenever they come back to the foreground, whether GitHub Pages has a newer deploy than the running copy (Last-Modified of the page, revalidated, at most once a minute). If so they run GET LATEST by themselves, with a toast in the game. A two-minute session guard prevents a reload loop.
 - Sound on iPhone home-screen app (owner report, 2026-12-19): Web Audio was silent there. Now the game asks for the "playback" audio session (so the silent switch no longer mutes it), keeps a silent looping `<audio>` element playing while sound is on (older iOS uses that to pick the playback session), unlocks with a one-sample buffer, and resumes the audio context on touchend, click and pointerup, which iOS accepts as gestures (pointerdown and touchstart do not), and after it was interrupted by going to the background. Not verifiable here on a real iPhone: needs a check on the device.
 - Stat tree rewrite for tap combat (owner request, 2026-12-19, proposed): Agility and all attack-speed stats are removed (swing speed is fixed; taps set the pace). Removed with them: Flurry, Dodge, Bleed, Thorns, Phantom Step, Momentum, Frenzy, Aegis. Base stats are now Strength, Vitality, Luck and Speed (walk). New combo stats after Fury: Finisher (+8% damage on the 3rd hit per level; needs Strength 6, Crit 4), Rhythm (+3% damage per hit already in the string per level; Finisher 4, Luck 4), Tempo (+0.06 s tap chain window per level; Finisher 4, Vitality 4) and Overdrive (a finisher also skips 4% of each move's cooldown per level; Rhythm 4, Tempo 4). Every landed hit takes 0.15 s off all special-move cooldowns and a finisher takes 0.5 s, so active fighting readies moves sooner. Requirements of Crit, Precision, Stride, Recovery, Fury, Executioner, Iron Will, Windwalker (now +2% damage instead of attack speed), Whirlwind, Phantom Barrage, Shield Charge, Chain Lightning and Time Slip were re-pointed at surviving stats. Old saves keep known stats only: points on removed stats or on rows whose requirements now fail are refunded. Death auto-spend now goes to Strength, Vitality and Luck. Bot (tapping every N s, balanced / no-points): 0.17 s 1.7 km, 0 deaths / 1.3 km, 2; 0.5 s 1.1 km, 1 / 0.9 km, 2; 1.0 s 0.8 km, 1 to 2 / 0.5 to 0.65 km, 2 to 3. The Character Preview studio still carries its own copy of the old stat list and needs a matching update (kept out of this change to avoid clashing with the rig work).
-- No attack cooldown (owner request, 2026-12-19, proposed): the ATTACK row has no cooldown or shadow. A tap swings at once once the previous swing's blow has landed and 0.12 s have passed since the last tap; taps within 0.7 s chain 1-2-3 with the heavy finisher on the third. Per-hit damage is scaled by `TAP_DMG` 0.5 so unpaced tapping does not run away. Agility (and every `spd` stat) now sets how fast each swing plays, so it also sets how fast taps are accepted. Bot, tapping every N s (balanced / no-points build, 300 game-seconds): 0.17 s 1.7 km, 0 deaths / 1.3 km, 1 to 2; 0.35 s 1.4 km, 0 to 1 / 1.0 km, 2; 0.7 s 0.9 to 1.0 km, 1 to 2 / 0.8 km, 2; 1.2 s 0.7 km, 2 / 0.5 km, 3. Slow tappers hit the 500 m boss hard; fast tappers outrun the curve, so tune `TAP_DMG` after hands-on play. The other stats still assume the old automatic model: see the open stat rewrite discussion.
+- Historical tap balance before stamina (owner request, 2026-12-19, proposed): the ATTACK row has no cooldown or shadow. A tap swings at once once the previous swing's blow has landed and 0.12 s have passed since the last tap; taps within 0.7 s chain 1-2-3 with the heavy finisher on the third. Per-hit damage is scaled by `TAP_DMG` 0.5 so unpaced tapping does not run away. Agility (and every `spd` stat) now sets how fast each swing plays, so it also sets how fast taps are accepted. Bot, tapping every N s (balanced / no-points build, 300 game-seconds): 0.17 s 1.7 km, 0 deaths / 1.3 km, 1 to 2; 0.35 s 1.4 km, 0 to 1 / 1.0 km, 2; 0.7 s 0.9 to 1.0 km, 1 to 2 / 0.8 km, 2; 1.2 s 0.7 km, 2 / 0.5 km, 3. Slow tappers hit the 500 m boss hard; fast tappers outrun the curve, so tune `TAP_DMG` after hands-on play. The other stats still assume the old automatic model: see the open stat rewrite discussion.
 - Punchier attacks (owner request, 2026-12-19, proposed): the swing lands at 36% of the animation (was 45%) so a tap is felt sooner; every swing steps into the target (finisher further); stronger squash and stretch; hit-stop on every landed hit (0.045 s, finisher 0.09 s with a small zoom punch); more knockback, screen shake and impact sound; the ATTACK button brightens and presses in. Damage numbers and attack intervals are unchanged (bot runs match the previous balance).
 - Get Latest (owner request, 2026-12-19): a Safari home-screen app keeps serving cached pages, so the button in the game and in the Character Preview now force-refetches the page under every URL a bookmark may use (directory and index.html, game and preview) plus the scripts, clears any Cache Storage, then reopens with a fresh `?r=`. In that mode the rig data and part images are also force-refetched under their normal URLs, so the next plain launch of the bookmark finds fresh copies. GitHub Pages takes about a minute to deploy a merge, so tap it after that.
 - Full-screen specials (owner request, 2026-12-19, proposed): the biggest moves (Black Hole, Storm, Meteor Strike, Cataclysm, Tempest, Guillotine) and the rank 1+ impact frames take over the entire phone screen, including the Stats panel, the ⋯ dropdown and the area under the game canvas. A fixed full-viewport overlay canvas (`#fs`, above everything, ignores taps) repeats the scene drawing outside the game canvas with the same transform, so it joins the in-canvas effect seamlessly; the fighters stay visible on the game canvas. Reduced effects still dims it. Hidden the rest of the time.
@@ -123,23 +126,29 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
-- **Boss encounters** occur every 500 m, rotating through 23 bosses in unlock order and restarting with Ogre Brute at 12,000 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
-- **Giant encounters.** Every third attack has a named warning and a closing ring. Dodge just before it closes. Multi-hit casts split the usual 30% heavy damage across their pulses and fit within one dodge. Below half health the boss switches its regular attack and speeds up. Practice includes the signature.
+- **Boss encounters** occur every 500 m, rotating through 27 bosses in unlock order and restarting with Ogre Brute at 14,000 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Stamina tuning.** Six segments hold 120 points. Accepted attacks spend 20, including misses and lunges. After 0.4 s without a swing, 44 points return per second. Respawning or starting a practice round refills the bar.
+- **Height and lighting.** The first three field enemies use 71%, 143% and 100% of their rig scale. After that, short and tall bands alternate. Daylight holds through 180 m. The sky then darkens with absolute distance, even when the biome repeats. Zooming out in a boss fight accelerates the eclipse.
+- **Rig detail.** [Secondary layers](rig/detail.js) attach moving plates, plumes, eyes, horns and pendants to the parent joints of oversized foes. The Wyrm and Knight use their own articulated parts. Motion varies by joint so wings, chains and cloth follow the body through a swing. The camera accounts for overhang and the hero strikes the lower silhouette, so a wing or sword above the player does not set melee distance.
+- **Giant encounters.** The Wyrm, Knight, Gaze and Seraph alternate dodge sequences and interruptible casts. Dodge each closing ring separately. Before the first beat of an interruptible cast, land a third-hit finisher or use a ready special to stagger the boss for 1.5 seconds. Below half health expect one more beat. From 3.5 km, every third attack of the other bosses uses a sequence, retaining their signature effects where available. Practice uses the same attacks.
+- **Repeatable checks.** Run `node tests/bot.mjs` from the repository root. See [bot instructions](../tests/README.md) for individual scenarios and seeds.
 
   | Distance | Boss | Signature | Anatomy and action |
   | --- | --- | --- | --- |
-  | 7 km | Gale Chimera | Whirlwind | A roc wing sweeps over a tusked boar’s back. |
-  | 7.5 km | Cinder Basilisk | Meteor Strike | A hinged shell protects the coiling neck during a slam. |
-  | 8 km | Thunder Revenant | Storm | Stone fists conduct three bolts around a skeletal core. |
-  | 8.5 km | Rift Manticore | Phantom Barrage | A scorpion tail curls over snapping dragon jaws. |
-  | 9 km | Sunbreaker | Last Stand | A cyclops braces behind a shield and swings an axe. |
-  | 9.5 km | Abyss Leviathan | Black Hole | A coiled serpent sweeps its claw under a raised fin. |
-  | 10 km | Frost Harrow | Guillotine | Beetle legs support a raptor and its shearing pincer. |
-  | 10.5 km | Blood Harbinger | Blood Rite | A winged skull dives and heals 5% on a successful cast. |
-  | 11 km | Tempest Hydra | Tempest | Two separate necks open their jaws in a double strike. |
-  | 11.5 km | Eclipse Devourer | Cataclysm | A crowned amphibian braces on stone feet and slams its claws. |
+  | 9 km | Gale Chimera | Whirlwind | A roc wing sweeps over a tusked boar’s back. |
+  | 9.5 km | Cinder Basilisk | Meteor Strike | A hinged shell protects the coiling neck during a slam. |
+  | 10 km | Thunder Revenant | Storm | Stone fists conduct three bolts around a skeletal core. |
+  | 10.5 km | Rift Manticore | Phantom Barrage | A scorpion tail curls over snapping dragon jaws. |
+  | 11 km | Sunbreaker | Last Stand | A cyclops braces behind a shield and swings an axe. |
+  | 11.5 km | Abyss Leviathan | Black Hole | A coiled serpent sweeps its claw under a raised fin. |
+  | 12 km | Frost Harrow | Guillotine | Beetle legs support a raptor and its shearing pincer. |
+  | 12.5 km | Blood Harbinger | Blood Rite | A winged skull dives and heals 5% on a successful cast. |
+  | 13 km | Tempest Hydra | Tempest | Two separate necks open their jaws in a double strike. |
+  | 13.5 km | Eclipse Devourer | Cataclysm | A crowned amphibian braces on stone feet and slams its claws. |
 
-  Anatomy references are the [active creature rigs](rig/characters/) and [joint poses](rig/boss-poses.png). The hybrids retain the donors’ load-bearing pivots and outline masks. The Hydra needs separate jaw hinges and the Basilisk’s face must sit above the moving shell. Encounter scale grows from the authored minimum to 2.53× while the camera widens around the baseline. Difficulty tiers remain independent of roster length.
+  Dusk Wyrm has 11 articulated parts including two torn wings, a hinged jaw, a spectral halo and separate talons. Wraith Knight has 14 parts including a trailing cloak, chain, crown and a runeblade about 90% of its height. Hollow Gaze frames a moving iris with opposing scorpion claws and curling tentacles. Veiled Seraph fans four wings around a halo and a hinged glaive. Each uses original, independently animated parts in the shared creature rig.
+
+  Anatomy references are the [active creature rigs](rig/characters/) and [joint poses](rig/boss-poses.png). The hybrids retain the donors’ load-bearing pivots and outline masks. The Hydra needs separate jaw hinges and the Basilisk’s face must sit above the moving shell. Encounter scale grows up to six times the bare Samurai height while the camera widens around the baseline. Difficulty tiers remain independent of roster length.
 - **Combat feel (spectacle Phase 1, built; superseded in part by manual combat):** each tap is one swing from where the hero stands; the third swing of a quick string is the heavier finisher with a lunge, more knockback and hit-stop. Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
 - **Death:** respawn at full HP, lose 100 m of progress. The hero's soul rises as a pale translucent ghost that sways and fades over 2 s (no falling over).
 - **Save:** browser `localStorage`.
@@ -187,29 +196,36 @@ The yellow bar fills during attack preparation. A hit or projectile release occu
 | 675 m | Ash Reaver | Speeds up club swings below half health |
 | 720 m | Goblin Shaman | Longer cast followed by a slow orb |
 | 830 m | Fire Wisp | Hovers, pulses and detonates once |
+| 850 m | Rime Guard | Guards the spectral dragon's approach |
+| 900 m | Vanguard | A skeleton guard and archer take the first clear lane before 980 m |
 | 910 m | Frost Seer | Casts a slow orb from range |
-| 1,000 m | Orc Warchief | Upright banner carrier with a shielded shoulder. Below half health, alternates axe swings and quick double cuts |
+| 940 m | Rime Archer | Joins the normal pool after the vanguard |
+| 1,000 m | Dusk Wyrm | Five hero heights. Meteor Strike then Cataclysm |
 | 1,080 m | Sun Knight | Guards behind a shield between sword attacks |
 | 1,200 m | Moon Duelist | Fast paired sabre strikes |
 | 1,280 m | Salt Imp | Coral cudgel chop after a measured wind-up |
+| 1,500 m | Wraith Knight | Four hero heights. Guillotine double cut and a three-beat Tempest |
 
-### Large enemy rotation after the Warchief
+### Large enemy rotation after the Wraith Knight
 
-Each boss below switches attacks on its next attack at or below half health. The second phase shortens preparation, recovery and cooldown by 25%.
+Each regular boss below switches attacks on its next attack at or below half health. The second phase shortens preparation, recovery and cooldown by 25%.
 
 | Distance | Boss | Opening attack | Second phase |
 |---|---|---|---|
-| 1,500 m | Siege Tortoise | Rolling shell charge | Ground wave |
-| 2,000 m | Sky Manta | Wing dive | Paired passes |
-| 2,500 m | Dune Serpent | Lunging bite | Two bites |
-| 3,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
-| 3,500 m | Bone Colossus | Gauntlet slam and ground wave | Two quick punches |
-| 4,000 m | Ember Drake | Pounce | Rapid bites |
-| 4,500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
-| 5,000 m | Amber Stag | Armoured beetle charge | Paired mandible strikes |
-| 5,500 m | Mire King | Leap | Ground wave |
-| 6,000 m | Storm Roc | Double peck | Diving strike |
-| 6,500 m | Prism Scorpion | Armoured pincer and stinger chop | Paired pincer strikes |
+| 2,000 m | Hollow Gaze | Phantom Barrage and Black Hole | Third beat |
+| 2,500 m | Siege Tortoise | Rolling shell charge | Ground wave |
+| 3,000 m | Veiled Seraph | Guillotine and Storm | Fourth beat |
+| 3,500 m | Orc Warchief | Axe swing | Quick double cuts |
+| 4,000 m | Sky Manta | Wing dive | Paired passes |
+| 4,500 m | Dune Serpent | Lunging bite | Two bites |
+| 5,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
+| 5,500 m | Bone Colossus | Gauntlet slam and ground wave | Two quick punches |
+| 6,000 m | Ember Drake | Pounce | Rapid bites |
+| 6,500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
+| 7,000 m | Amber Stag | Armoured beetle charge | Paired mandible strikes |
+| 7,500 m | Mire King | Leap | Ground wave |
+| 8,000 m | Storm Roc | Double peck | Diving strike |
+| 8,500 m | Prism Scorpion | Armoured pincer and stinger chop | Paired pincer strikes |
 
 [Boss poses](rig/boss-poses.png) · [Earlier boss lineup](rig/bosses.png) · [Earlier encounter roster](rig/enemies.png) · [Current complete lineup](rig/lineup.png)
 
@@ -272,7 +288,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
    - **Built 2026-12-19:** the game tracks the hero's damage per second while fighting (decaying sums, about a one-minute window; overkill does not count). From 1.5 km, a boss or elite whose HP the hero would burn in under 20 s (elites 10 s) gets `min(cap, (target/predicted)^0.7)` times the HP (cap 3x, elites 2x) and one sixth of that extra as damage. The targets sit above the 15 s / 8 s goals because damage per second measured on trash undershoots a continuous boss fight. Trash never scales; Practice is unaffected; nothing is shown. Bot (25 game-minutes): fast tapper bosses past 1.5 km 6 to 12 s (were 2 to 5 s), elites 4 to 11 s, trash still about 2 s, 2 deaths; slow tapper bosses 10 to 20 s, deaths in the same range (28). Found and fixed on the way: an ATTACK tap during the respawn walk-in started a swing at x = -50, stranding the hero off-screen while every later tap lunged the world forward (a fast tapper got stuck for minutes after any death); taps are now ignored until the walk-in ends.
 7. **Biome modifiers (open question, see below).** A per-biome condition (Frostpeak: chill slows tap and walk; Cinder Wastes: burn damage over time; Mire Hollow: regen and leech halved; Hollow Sun: crit damage reduced) so some places punish one stacking style and reward another. Changes where a build is weak, not how hard the game is overall.
    - **Built 2026-12-19:** from 1,440 m (the route's second pass, so the first loop is unchanged), four biomes carry a modifier, read from the world rig's route by distance (`BIOME_MOD`). Frostpeak, CHILL: walk 0.8x, swings 1.2x slower. Mire Hollow, MIRE: regen and leech halved. Cinder Wastes, BURN: lose 1% of max HP per second while fighting (guard does not help, invulnerability does). The Hollow Sun, ECLIPSE: crit bonus damage 0.6x. Entering shows a toast naming the biome and effect, and a small tag (CHILL, MIRE, BURN, ECLIPSE) stays under the distance readout while it lasts, since a 100 m milestone toast often replaces the first. Practice is unaffected. Bot (25 game-minutes): fast tapper 1 death; slow tapper 39 deaths (28 to 35 before).
-8. **Beyond 7 km.** The route loops every 1,440 m and bosses restart at 12,000 m. Open whether the loop adds a tier (all enemy HP and damage x1.5, new affix slot) so a stacked hero still meets new pressure.
+8. **Beyond 7 km.** The route loops every 1,440 m and bosses restart at 14,000 m. Open whether the loop adds a tier (all enemy HP and damage x1.5, new affix slot) so a stacked hero still meets new pressure.
 
    - **Built 2026-12-19:** from 7,000 m every 6,500 m is a route tier (`TIER_*`): enemy HP x1.5, damage x1.25 and XP x1.2 per tier, on top of the depth curves. Crossing into a tier shows "ROUTE TIER 2: foes grow stronger" and the distance tag shows T2 (with any biome modifier, e.g. T2 · BURN). A fourth elite affix per tier was tried and dropped: elites took 60 to 106 s. Bot, level 110 balanced hero, tap 0.35 s, 6 game-minutes from 6.6 km: 0 deaths, tier bosses 13 to 14 s, elites 10 to 24 s, trash 2 to 18 s (a natural run reaches 7 km at a higher level, so this hero is under-built).
 

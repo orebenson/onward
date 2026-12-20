@@ -11,4 +11,8 @@ Endless side-scrolling auto-battler RPG. Mobile-first, portrait, single-page bro
 - `docs/rig/`: character rig kit and viewer (served at `/rig/`)
 - `docs/game-design.md`: design source of truth
 
+## Browser tests
+
+Run `node tests/bot.mjs` for all encounters or `node tests/bot.mjs knight dragon` to target two bosses. See the [bot guide](tests/README.md) for setup, seeds, screenshots and new scenarios.
+
 Rules and a fuller repo map for agents: [`CLAUDE.md`](CLAUDE.md).

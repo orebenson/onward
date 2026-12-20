@@ -198,7 +198,7 @@
   "combat": {
     "family": "amber_stag",
     "style": "dash",
-    "unlock": 5000,
+    "unlock": 7000,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

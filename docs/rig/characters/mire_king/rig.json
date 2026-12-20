@@ -144,7 +144,7 @@
   "combat": {
     "family": "mire_king",
     "style": "pounce",
-    "unlock": 5500,
+    "unlock": 7500,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

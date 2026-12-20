@@ -23,11 +23,17 @@ const World=(()=>{
       return 'rgb('+channel(16)+','+channel(8)+','+channel(0)+')';
     });
   }
+  // Use absolute distance so the first meadow stays bright but later visits never reset to daylight.
+  function dread(m,pullback=0){
+    const depth=1-Math.exp(-Math.max(0,m-180)/1850);
+    return depth+(1-depth)*.72*Math.min(1,pullback);
+  }
   function draw(c,w,h,ground,m,time,opt={}){
     const d=m*6,seed=opt.seed??worldRig.seed,hidden=opt.hidden||{};
     const [from,next,mix]=transition(m);
     const [sky,haze,far,ridge,bank,,,,cap,lip,stone,deep]=palette(from,next,mix);
-    const eclipse=(from.eclipse??0)*(1-mix)+(next.eclipse??0)*mix;
+    const night=dread(m,opt.pullback);
+    const eclipse=Math.max((from.eclipse??0)*(1-mix)+(next.eclipse??0)*mix,night);
     function path(color,s){
       if(!paths.has(s))paths.set(s,new Path2D(s));
       c.fillStyle=color;c.fill(paths.get(s));
@@ -82,21 +88,37 @@ const World=(()=>{
     const g=c.createLinearGradient(0,0,0,ground*.8);
     g.addColorStop(0,sky);g.addColorStop(1,haze);
     rect(g,0,0,w,h);
+    if(night){
+      const veil=c.createLinearGradient(0,0,0,ground*.78);
+      veil.addColorStop(0,'#06051a');veil.addColorStop(.54,'#351435');veil.addColorStop(1,'#e44d55');
+      c.save();c.globalAlpha=night*.96;rect(veil,0,0,w,ground);c.restore();
+    }
     const sunX=w*.74,sunY=ground*.28;
-    const glow=c.createRadialGradient(sunX,sunY,22,sunX,sunY,112);
+    const radius=(28+22*eclipse)*(1+(opt.pullback||0));
+    const glow=c.createRadialGradient(sunX,sunY,radius*.7,sunX,sunY,radius*2.6);
     glow.addColorStop(0,haze);
     glow.addColorStop(1,'#ffae5800');
     c.save();
     c.globalAlpha=.18+eclipse*.4;
     rect(glow,0,0,w,ground);
     c.restore();
-    const radius=28+22*eclipse;
     oval('#fff1bb',sunX,sunY,radius);
     if(eclipse>0){
       c.save();
       c.globalAlpha=eclipse;
       oval('#ffad67',sunX,sunY,radius);
       oval('#261022',sunX-1,sunY-3,radius-3);
+      // As the eclipse grows, its corona hooks inward like a closing iris.
+      c.translate(sunX,sunY);c.scale(radius/50,radius/50);
+      c.globalAlpha=night*night;
+      for(let i=0;i<16;i++){
+        c.rotate(Math.PI/8);
+        path('#ff845d',i%2?'M-5 -48 Q-11 -62 3 -69 Q-4 -62 1 -49':'M-5 -49 Q-18 -74 9 -92 Q-7 -74 2 -49');
+      }
+      oval('#10081e',0,0,47);
+      path('#ff764b','M-31 0 Q0 -21 31 0 Q0 21 -31 0');
+      oval('#ffcf83',0,0,10);
+      oval('#160a1c',-2,0,3,11);
       c.restore();
     }
     function clouds(part,r,p){
@@ -140,8 +162,9 @@ const World=(()=>{
     const ordinaryClouds=rig=>rig.slots.clouds.parts.every(id=>id==='cloud');
     const sameClouds=ordinaryClouds(from)&&ordinaryClouds(next)&&
       from.slots.clouds.scale===next.slots.clouds.scale&&from.slots.clouds.density===next.slots.clouds.density;
-    layer('clouds',clouds,0,from,sameClouds?1:1-mix);
-    if(mix&&!sameClouds)layer('clouds',clouds,0,next,mix);
+    const light=1-night*.76;
+    layer('clouds',clouds,0,from,light*(sameClouds?1:1-mix));
+    if(mix&&!sameClouds)layer('clouds',clouds,0,next,light*mix);
     layer('skyline',(part,r,p)=>{
       const shadow='#'+p[3]+'ba',rim='#'+p[1]+'81';
       if(part==='terrace'){
@@ -281,6 +304,12 @@ const World=(()=>{
       }
     });
     hills(.63,ground-9,6,bank);
+    if(night){
+      // Leave the walking surface, weather and combat silhouettes clear.
+      const dusk=c.createLinearGradient(0,0,0,ground);
+      dusk.addColorStop(0,'#0a061b88');dusk.addColorStop(.62,'#210d30b0');dusk.addColorStop(1,'#090718ce');
+      c.save();c.globalAlpha=night;rect(dusk,0,0,w,ground);c.restore();
+    }
     layer('weather',(part,r,p,step,i,scale)=>{
       const fall=part==='flakes',size=.9+1.7*r;
       const drift={embers:-29,flakes:27,rain:174,petals:16,leaves:26}[part]??8;
@@ -366,5 +395,5 @@ const World=(()=>{
       });
     }
   }
-  return {draw};
+  return {draw,dread};
 })();
