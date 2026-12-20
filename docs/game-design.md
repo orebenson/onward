@@ -401,6 +401,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Not wanted:** arena hazards, loot bag reveal, summon items.
 
+**Follow-up answers (2026-12-20, proposed):** ground drops pop up, land, then magnet to the hero when near, so none are missed; each shows the real gear art with a rarity glow and light column; the boss intro runs about 1.5 s every time; the phase-2 look is a generic tint, glow and ember aura on all 27 bosses (part swaps and per-boss transformations deferred).
+
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
 ## Proposed next steps (one system at a time, not confirmed)
