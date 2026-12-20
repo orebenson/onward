@@ -53,6 +53,8 @@ canvas{display:block;width:100%}
 .row.lk{background:var(--grain),#4a2a18;filter:grayscale(.85) brightness(.8)}
 .row.lk .ic{background:#24120a;box-shadow:inset 0 2px #200d06}
 .row.lk .ic b{font-weight:400;filter:brightness(0);opacity:.55} /* silhouette like locked gear: the goal shows, the design does not */
+.row.lk.sp{border-color:#e9b453aa}
+.row.lk.sp .nm:after{content:"SPECIAL MOVE";display:block;color:#ffc95e;font-size:9px;letter-spacing:1px;margin-top:2px}
 .row.lk .lock{font-size:18px;opacity:.7;padding:0 8px}
 .row.lk .met{color:#9fd88a}
 .row.new{animation:glow 1s ease-in-out 4}

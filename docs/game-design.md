@@ -467,6 +467,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Ground drops (2026-12-20): item art drawn frameless, larger, with a rarity glow (owner: no little circles).
 - Boss minions (2026-12-20, step 5a): bosses past 1,500 m summon three swarm foes at phase 2.
 - Audio upgrade (2026-12-20, step 4c): boss roar, heavy warning stinger, boss music pulse, low-HP heartbeat. Step 4 of the boss spectacle plan is done.
+- Locked specials always listed (2026-12-20): every special move not yet unlocked shows in the STATS list greyed with a SPECIAL MOVE tag and its requirement progress (name still ???), so players can target them. Other locked rows keep the frontier-only rule. (Decided, owner request.)
 - Ambient particles per biome (2026-12-20, step 4b).
 - Boss kill-cam (2026-12-20, step 4a): longer slow-mo, flash, shard shower and VICTORY! pop.
 - Ground drops (2026-12-20, step 3 of the boss spectacle plan): gear pops out of foes, glows by rarity and magnets to the hero.
