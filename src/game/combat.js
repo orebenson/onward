@@ -208,6 +208,7 @@ function killEnemy(e){
   if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
+  if(G.bossCard&&(G.bossCard.t+=dt)>=BOSS_INTRO)G.bossCard=null;
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt}G.parts=G.parts.filter(p=>p.t<p.l);
   for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)));

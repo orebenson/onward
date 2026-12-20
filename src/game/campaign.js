@@ -33,7 +33,7 @@ function spawnEncounter(dt){
     if(G.enemies.length||G.shots.length)return;
     const boss=makeEnemy(lvlHere()+1,true);
     if(!boss)return;
-    G.enemies.push(boss);toast("⚠ "+enemyName(boss.rig),"#ffb04a");
+    G.enemies.push(boss);bossIntro(boss);
     G.nextBoss+=500;G.nextSpawn=G.dist+20;
     return;
   }
