@@ -114,6 +114,8 @@ function heroHit(tgt,i){
     tgt.hurt=fin||crit?.2:.14;if(!tgt.unyielding)tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
     impact(cx,cy,pw,G.exchange?.[i]?.arc??[-.5,.6,0][i]);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
   }
+  G.streak=(G.streakT>0?G.streak:0)+1;G.streakT=2.5; // combo counter: a pop per landed hit from the third, growing in size and colour
+  if(G.streak>=3)floatText(G.hx+34,GY-150,"x"+G.streak+" HIT",G.streak>=10?"#ff8a5a":G.streak>=6?"#ffd95a":"#9fdcff",G.streak>=6);
   floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
@@ -208,6 +210,8 @@ function killEnemy(e){
   if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
+  G.streakT=Math.max(0,(G.streakT||0)-dt);
+  for(const e of G.enemies)if(e.boss&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   if(G.bossCard&&(G.bossCard.t+=dt)>=BOSS_INTRO)G.bossCard=null;
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
   for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt}G.parts=G.parts.filter(p=>p.t<p.l);

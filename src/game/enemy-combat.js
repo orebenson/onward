@@ -3,9 +3,9 @@
 function hitHero(amount,src){
   if(G.dead>0)return;
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
-    if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
+    if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"PERFECT DODGE","#ffd95a",true);sfx("crit")}return}
     const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
-    G.hp=Math.max(0,G.hp-dmg);G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
+    G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
     if(!G.hp)die();return;
   }
@@ -13,7 +13,7 @@ function hitHero(amount,src){
   if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
-  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
+  G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
