@@ -243,6 +243,27 @@ function drawBossBar(c){
   c.fillStyle=p2?"#fff":"#ff8a5a";c.fillRect(x+w/2-1.5,y-3,3,h+6); // phase notch
   c.restore();
 }
+// Arena dressing (plan step 1d): while a boss is alive the lane takes a vignette in the boss's own hue and embers drift up.
+// Embers are a pure function of time (no particle state), so they cost nothing to keep; reduced effects keeps only the tint.
+function drawArena(c,boss){
+  const a=G.arena||0;if(a<.01)return;
+  const x0=-VIEW_MARGIN-20,w=VIEW_W+40,h=H*VIEW_W/W+20; // margin covers screen shake
+  const hue=boss?(G.arenaHue=boss.hue):G.arenaHue||0;
+  c.save();
+  const k=1+G.pullback;c.translate(W/2+G.pan,GY);c.scale(k,k);c.translate(-W/2,-GY); // undo frameLane so the tint always fills the screen
+  const g=c.createRadialGradient(x0+w/2,h*.62,h*.18,x0+w/2,h*.62,h*.85);
+  g.addColorStop(0,`hsla(${hue} 70% 35% / 0)`);g.addColorStop(1,`hsla(${hue} 75% 22% / ${.5*a})`);
+  c.fillStyle=g;c.fillRect(x0,0,w,h);
+  if(!reducedEffects){
+    c.globalCompositeOperation="lighter";c.fillStyle="#ff9a3a";
+    for(let i=0;i<22;i++){
+      const sp=.05+(i*37%11)/90,q=(G.t*sp+i*.137)%1; // each mote rises once per cycle and fades at both ends
+      const px=x0+((i*83.7)%w)+Math.sin(G.t*.8+i)*12,py=h*.95-q*h*.8;
+      c.globalAlpha=a*.7*Math.sin(q*Math.PI);c.beginPath();c.arc(px,py,1+(i%3)*.7,0,TAU);c.fill();
+    }
+  }
+  c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
