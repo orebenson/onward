@@ -1,0 +1,267 @@
+"use strict";
+
+function hitHero(amount,src){
+  if(G.dead>0)return;
+  if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
+    if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
+    const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
+    G.hp=Math.max(0,G.hp-dmg);G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
+    burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
+    if(!G.hp)die();return;
+  }
+  if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
+  if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
+  if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true)}return}
+  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
+  G.hp=Math.max(0,G.hp-dmg);G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
+  burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
+  if(!G.hp)die();
+}
+// Alternate a compulsory dodge sequence with an interruptible cast. Each interval
+// exceeds the full dodge + rest, even when the second phase adds a final beat.
+const HORROR_CASTS={
+  knight:[["guillotine",1.2,.86],["tempest",1.68,1.12,.88]],
+  dragon:[["meteor",1.05],["cataclysm",1.65,.96]],
+  eye:[["barrage",.95,1.22],["blackhole",1.55,.84]],
+  angel:[["guillotine",.88,.82,1.24],["storm",1.5,1.16,.83]]
+};
+function horrorCast(e){
+  const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  e.breakable=e.cycle%2===0;
+  e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
+  e.wind=wind;e.hits=[wind];
+  if(e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
+  for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
+  e.pulses=e.hits.length;
+  e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
+  e.hit=0;e.atk=.0001;e.guarding=false;
+}
+function castProgress(e){
+  const start=e.hits[e.hit-1]||0;
+  return e.hit>=e.hits.length?0:(e.atk-start)/(e.hits[e.hit]-start);
+}
+function breakCast(e){
+  e.atk=0;e.signature=null;e.breakable=false;e.staggers=(e.staggers||0)+1;
+  e.cd=e.cdMax=1.5;
+  floatText(HX,GY-160,"STAGGER","#7dffda",true);sfx("block");
+}
+function beginAttack(e){
+  const enraged=e.hp<=e.maxHp*.5;
+  if((e.horror||e.style==="command"||e.p.secondMove)&&enraged&&e.phase===1){
+    e.phase=2;
+    if(e.p.secondMove)e.style=e.p.secondMove;
+    floatText(e.x,GY-120,"ENRAGED","#ffb84d",true);
+  }
+  e.move=e.style==="command"?(e.phase===2&&e.cycle%2?"flurry":"slam"):e.style;
+  e.cycle++;
+  e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
+  e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
+  if(e.ritual)return horrorCast(e);
+  e.wind=e.p.windup*e.tempo;
+  // Every third attack of a boss or elite past HEAVY_FROM is a heavy: a longer, magenta windup that guard and armour do
+  // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
+  e.signature=e.cycle%3===0&&e.p.signature;
+  e.heavy=!!e.signature||((e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0);
+  if(e.heavy){e.wind*=HEAVY_WIND;floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
+  e.hits=e.move==="flurry"&&!e.heavy?[e.wind,e.wind+.22]:[e.wind]; // a heavy is one blow
+  if(e.signature){
+    // The full sequence fits inside one well-timed dodge. Split the existing heavy damage budget.
+    const beats=SIGNATURE_BEATS[e.signature]||[0];
+    e.wind=Math.max(1.1,e.wind);
+    e.hits=beats.map(t=>e.wind+t);
+    e.pulses=beats.length;
+  }
+  if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
+  e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
+  e.hit=0;e.atk=.0001;e.guarding=false;
+}
+// Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
+function attackPose(e){
+  if(!e.atk)return 0;
+  const t=e.atk;
+  const next=e.ritual?e.hits[e.hit]:e.wind;
+  if(t<next){
+    let q=e.ritual?castProgress(e):t/e.wind;
+    if(e.ritual&&e.hit){
+      if(q<.3)return 1-q/.3;
+      q=(q-.3)/.7;
+    }
+    return q<.7?-.45*q/.7:-.45+1.45*(q-.7)/.3;
+  }
+  if(e.signature&&t<=e.hits.at(-1))return 1;
+  if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/.22);
+  return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
+}
+const SIGNATURE_BEATS={
+  whirlwind:[0,.16],storm:[0,.09,.18],barrage:[0,.06,.12,.18],
+  tempest:[0,.17],cataclysm:[0,.12,.2]
+};
+function enemyContact(e,touched){
+  if(e.signature){
+    if(e.ritual)e.breakable=false;
+    if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
+    burst(HX,GY-55,SPECIAL_INK[e.signature],12);
+    const hp=G.hp;
+    hitHero(e.dmg,e);
+    if(e.signature==="bloodrite"&&G.hp<hp){
+      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05/e.pulses);
+      floatText(e.x,GY-120,"+"+Math.round(5/e.pulses)+"%","#7dff8a");
+    }
+    return;
+  }
+  if(ranged(e)){
+    if(e.style==="arrow")sfx("swing");
+    const dist=e.x-HX;
+    const muzzle=e.tip&&G.t-e.tip.t<.1?e.tip:{x:e.x-foeFront(e),y:GY-34*e.size}; // arrows and spells leave the drawn bow or staff tip
+    G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
+    return;
+  }
+  if(e.style==="slam"){
+    const x=e.x-Math.min(59*e.size,foeFront(e));
+    burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
+    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
+    return;
+  }
+  sfx("swing");
+  if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
+  if(touched||e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
+}
+function updateEnemy(e,dt,scroll,front){
+  e.hurt=Math.max(0,e.hurt-dt);
+  if(!ranged(e)){const want=e.rank>0&&!(e.atk>0&&e.atk<e.end)?PILE_WAIT:0;e.step=(e.step??want)+(want-(e.step??want))*Math.min(1,dt*14)} // drawn only: the foes behind the front one wait a step back and come in for the swing; the front one stays hittable
+  e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
+  if(e.dead>0){e.dead+=dt;return}
+  const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
+  const close=Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
+  const stop=ranged(e)&&!changing?(e.p.standoff??(e.style==="spell"?260:280)):close;
+  // Hold the file on the hero's right even when a faster follower reaches the front.
+  // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
+  // px apart only so they don't read as one sprite. Seeing every body does not matter; drawEnemy steps the attacker in.
+  const pack=front&&!ranged(e)&&!ranged(front);
+  e.rank=pack?Math.min(3,(front.rank||0)+1):0;
+  const gap=pack?2+e.seed%5:28+12*(Math.min(1.6,e.size)+Math.min(1.6,front?.size||0));
+  const lane=front?front.x+gap:-Infinity;
+  const floor=pack?Math.max(G.hx+20,lane):Math.max(HX+close,G.hx+20,lane); // a piled foe takes the front foe's spot, whatever its own reach
+  e.x=Math.max(floor,e.x-scroll*dt);
+  // Shooters keep their distance (owner, 2026-12-19): when the hero closes in they hop back, then need a rest before
+  // the next hop, so walking at them still catches them and the hero can always hit back.
+  e.hopCd=(e.hopCd||0)-dt;
+  if(e.hop>0){e.hop=Math.max(0,e.hop-dt);e.x+=HOP_V*dt;return}
+  if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&(e.hops||0)<HOP_MAX&&e.x-G.hx<stop*.62){e.hops=(e.hops||0)+1;e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
+  if(e.atk>0){
+    e.atk+=dt;
+    while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
+      // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
+      // contact, then whiffs (a dodge pulls the hero out of it). No fresh tip (unarmed creature, headless) keeps the old timing.
+      const tip=!e.ritual&&!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
+      if(tip&&tip.x>front&&e.atk<e.hits[e.hit]+.2)break;
+      e.hit++;if(!tip||tip.x<=front)enemyContact(e,!!tip);
+      if(e.dead||G.dead)return;
+    }
+    if(e.atk>=e.end){
+      e.atk=0;e.signature=null;e.pulses=1;e.cd=e.cdMax=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
+    }
+    return;
+  }
+  const position=pack?floor:Math.max(HX+stop,floor),inRange=e.x<=HX+stop+.5||(!ranged(e)&&e.x<=position+.5&&e.x-G.hx<=stop+RANK*Math.max(1,e.rank||0)); // a second-rank melee foe reaches past the front one
+  e.moving=e.x>position+.5;e.ready=false;
+  if(e.moving){
+    const speed=e.waveFollower?Math.max(96,e.spd):e.spd;
+    e.x=Math.max(position,e.x-speed*dt);e.guarding=false;
+  }else if(inRange){
+    e.ready=true;if(!(e.cdMax>=e.cd))e.cdMax=e.cd;
+    e.cd-=dt;e.guarding=e.style==="block"&&e.cd>.28;
+    if(e.cd<=0)beginAttack(e); // enemies no longer take turns: several can swing at once
+  }else e.guarding=false;
+}
+// Dive toward the hit frame (45% of a swing), then climb back to the hover.
+function aerialDive(){
+  return G.hs==="combo"?G.lift*Math.sin(Math.PI*G.atkAnim):0;
+}
+function heroLift(){
+  return G.dead>0?0:G.lift*(46+4*Math.sin(G.t*9))-18*aerialDive();
+}
+function updateShots(dt){
+  for(let i=G.shots.length-1;i>=0;i--){
+    const shot=G.shots[i],dx=(shot.style==="arrow"?290:190)*dt;
+    if(shot.style==="quake")shot.y=GY-3;
+    else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
+    shot.x-=dx;
+    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg,shot.src);if(G.dead)return}
+  }
+}
+function drawShots(c){
+  c.save();
+  for(const shot of G.shots){
+    const {x,y}=shot;
+    c.strokeStyle="#1e192b";c.lineWidth=2;
+    if(shot.style==="quake"){
+      c.fillStyle="#ffb832";c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-22);
+      c.lineTo(x+6,y-6);c.lineTo(x+16,y-13);c.lineTo(x+20,y);c.closePath();
+    }else if(shot.style==="arrow"){
+      c.strokeStyle="#6b4424";c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+30,y);c.stroke(); // shaft, fletching, head: readable in flight
+      c.fillStyle="#e8412c";c.fillRect(x+24,y-4,7,3);c.fillRect(x+24,y+1,7,3);c.strokeStyle="#1e192b";c.lineWidth=2;
+      c.fillStyle="#f9efce";c.beginPath();c.moveTo(x-6,y);c.lineTo(x+5,y-5);c.lineTo(x+5,y+5);c.closePath();
+    }else{
+      c.fillStyle="#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU);
+    }
+    c.fill();c.stroke();
+  }
+  c.restore();
+}
+function drawEnemy(c,e,t,noBar,ink){
+  if(e.consumed)return;
+  const toW=ink?null:c.getTransform().inverse(); // world space, to record the weapon tip: muzzle for shooters, contact for melee
+  const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
+  const dx=e.x+e.ko+(e.step||0);
+  c.save();pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
+  const s=e.size;c.scale(-s,s); // face left
+  if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
+    const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
+    c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
+  }
+  const rs=s;
+  c.save();
+  // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
+  if(RIG.master&&e.rig&&RIG.chars[e.rig]){
+    const pose=attackPose(e),flight=e.p.airborne||e.p.family==="flying";
+    if(flight)c.translate(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
+    if(e.move==="pounce"||e.move==="dash")c.translate(14*pose,-Math.max(0,pose)*10);
+    if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
+    if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
+    if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
+    if(e.hurt){
+      // Keep recoil from throwing an entire wing out of frame on a critical hit.
+      const recoil=e.hurt/Math.max(1,s/2);
+      c.translate(-recoil*44,0);c.scale(1+recoil*.5,1-recoil*.5);
+    }
+    const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
+    const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
+      weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
+      filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
+  }
+  c.restore();
+  c.filter="none";c.restore();
+  if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
+  const ex=dx,bw=e.boss?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  c.save();
+  if(e.boss){
+    const k=1+G.pullback;
+    c.translate(ex,by);c.scale(k,k);c.translate(-ex,-by);
+  }
+  if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
+  c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
+  // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
+  const wq=e.atk?(e.ritual?castProgress(e):e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
+  if(wq>0){
+    c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
+    c.fillStyle=e.atk?(e.heavy?(Math.sin(G.t*40)>0?"#ff4df5":"#fff"):Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
+    if(!e.ritual&&e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
+  }
+  c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
+  if(e.armor){c.strokeStyle="#c9d3dc";c.lineWidth=1.5;rr(ex-bw/2-1.5,by-1.5,bw+3,8,3);c.stroke()} // steel rim marks armour
+  c.globalAlpha=1;
+  if(e.elite){c.fillStyle="#d9b8ff";c.font="11px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.affix?.length?e.affix.map(a=>AFFIX_NAME[a]).join(" · "):"ELITE",ex,by-4)} // the label names the abilities
+  c.restore();
+}

@@ -1,0 +1,143 @@
+"use strict";
+
+function addXp(n){
+  if(practice)return;
+  S.xp+=n;
+  while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;G.xpShow=0;G.lvlFlash=.6;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
+}
+function die(){
+  G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
+  if(practice){toast("Try again","#ffb04a");return}
+  const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
+  G.dist=Math.max(0,G.dist-100);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
+  let n=free();
+  if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
+    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
+    stats=calc();G.hp=stats.maxHp;renderStats();save();
+    toast("You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
+  }else
+  toast(n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -100m","#ff8a7a");
+  if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
+}
+
+const MAX_LIVE=6; // was 4: room for a full pile plus shooters
+// Swarms (difficulty plan step 3): from 1.5 km some waves are eight weak copies of one quick foe. Each hit can only kill
+// one, so single-target builds feel slow here and area specials shine; a stacked hero still mows them down.
+const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
+function spawnEncounter(dt){
+  if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
+  if(G.dist>=G.nextBoss){
+    G.waveLeft=0;
+    if(G.enemies.length||G.shots.length)return;
+    const boss=makeEnemy(lvlHere()+1,true);
+    if(!boss)return;
+    G.enemies.push(boss);toast("⚠ "+enemyName(boss.rig),"#ffb04a");
+    G.nextBoss+=500;G.nextSpawn=G.dist+20;
+    return;
+  }
+
+  const live=G.enemies.filter(e=>!e.dead);
+  // The dragon's vanguard replaces one ordinary wave. Let the preceding wave clear first.
+  if(!G.vanguard&&G.dist>=900&&G.dist<980&&!G.waveLeft&&!live.length&&
+      RIG.chars.rime_guard&&RIG.chars.rime_archer){
+    const guard=makeEnemy(lvlHere(),false,"rime_guard"),archer=makeEnemy(lvlHere(),false,"rime_archer");
+    archer.x=guard.x+80;
+    G.enemies.push(guard,archer);
+    G.vanguard=true;G.nextSpawn=G.dist+20;
+    return;
+  }
+  if(!G.waveLeft){
+    if(G.dist<G.nextSpawn||live.length)return;
+    const roll=Math.random();
+    G.swarm=null;
+    const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
+    if(sw?.length){G.swarm=pick(sw);G.waveLeft=SWARM_N;G.waveDelay=0;toast("SWARM","#ffcf7a")}
+    else G.waveLeft=G.dist>=800&&roll<.12?6:G.dist>=450&&roll<.22?5:G.dist>=300&&roll<.4?4:G.dist>=150&&roll<.6?3:G.dist>=40&&roll<.85?2:1;
+    G.waveDelay=0;
+  }
+  G.waveDelay-=dt;
+  if(G.waveDelay>0||live.length>=(G.swarm?SWARM_N:MAX_LIVE))return;
+  const previous=live.at(-1);
+  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
+  if(!foe)return;
+  if(G.swarm)swarmify(foe);
+  if(previous){
+    foe.x=Math.max(W+VIEW_MARGIN+10,previous.x+45);
+    foe.waveFollower=true;
+  }else foe.x=W+VIEW_MARGIN+15;
+  G.enemies.push(foe);
+  if(foe.elite&&G.toastT<=0)toast((foe.affix?.map(x=>AFFIX_NAME[x]).join(" ")||"ELITE")+" "+enemyName(foe.rig),"#d9b8ff");
+  G.waveLeft--;
+  G.waveDelay=0; // a wave arrives together as one group (owner, 2026-12-19), so a full pile forms; the gap comes between waves
+  G.nextSpawn=G.dist+rnd(4,9);
+}
+
+function update(dt){
+  G.t+=dt;
+  for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
+  if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
+  if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.hs="enter";G.hx=-50}
+    G.walk=false;updateFx(dt);return}
+  // Count only the part of this frame after the recovery delay.
+  const recovering=clamp(G.t-G.lastTap-STAMINA_DELAY,0,dt);
+  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering);
+  // target = nearest alive enemy
+  let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
+  const reach=tgt?heroReach(tgt):0;
+  const inRange=tgt&&tgt.x-HX<=reach;
+  const busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter")); // fighting, out-of-reach dashes included
+  {const f=Math.pow(.985,dt);G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f}
+  if(G.mod==="burn"&&busy&&G.inv<=0){G.hp-=stats.maxHp*.01*dt;if(G.hp<=0){G.hp=0;die();return}} // 1% of max HP per second, guard does not help
+  G.walk=!inRange&&(G.hs==="home"||G.hs==="enter");
+  const altitude=RIG.chars[S.look.armour]?.flight?1:0;
+  G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
+  const mod=biomeMod();
+  if((mod?.key||null)!==(G.mod||null)){G.mod=mod?.key||null;if(mod){toast(mod.text,"#9fdcff");G.toastT=3}}
+  const sp=WALK*stats.walk*(1+.3*G.lift)*(G.mod==="chill"?.8:1);
+  if(G.walk){G.dustT-=dt;G.lineT-=dt; // dust stays planted as the world scrolls past; streaks sell the speed
+    if(G.lift<.05&&G.dustT<=0){G.dustT=.16/stats.walk;const ft=rigPt(S.look.body,"feet");G.parts.push({x:(ft?G.hx+(rnd(0,1)<.5?ft[0]:ft[1])*RIG_K-RIG.master.ground[0]*RIG_K:G.hx-6)+rnd(-4,4),y:GY-3,vx:rnd(-75,-55),vy:rnd(-30,-10),g:0,t:0,l:.4,col:"#d9c9a5",r:rnd(2,3.5)})}
+    if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
+  if(!practice){ // compare with the best at load: the loop raises S.best every frame
+    let rec=false;
+    const tier=routeTier();if(tier>(G.tier||0)){if(G.tier!==undefined){toast("ROUTE TIER "+(tier+1)+": foes grow stronger","#ff9f6a");G.toastT=3.5}}G.tier=tier;
+    if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
+    if(G.dist>=G.nextMile){const m=G.nextMile;G.nextMile=(Math.floor(G.dist/100)+1)*100;
+      if(!rec&&m%500){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
+  }
+  if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
+    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1))}}
+  G.lunge=Math.max(0,(G.lunge||0)-dt);
+  const lunging=G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
+  if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
+  if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
+    if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
+      const boss=RIG.manifest.enemies.big.includes(practice);
+      const foe=makeEnemy(boss?3:6,boss,practice);
+      G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
+    }else toast("Enemy unavailable","#ffb04a");
+  }
+  if(!practice&&RIG.ready)spawnEncounter(dt);
+  // A shooter queues behind the hindmost melee foe even when it arrived first, so the hero's walk never shoves it into the pile.
+  // Only melee foes already ahead of it count: one arriving later walks past instead of teleporting the shooter back.
+  const lastMelee=r=>G.enemies.reduce((m,e)=>e!==r&&e.dead<=0&&!ranged(e)&&e.x<r.x&&(!m||e.x>m.x)?e:m,null);
+  let front=null,meleeFront=null; // melee only queues behind melee, so a shooter never blocks the pack's way to the hero
+  for(const e of G.enemies){
+    updateEnemy(e,dt,scroll,ranged(e)?lastMelee(e)||front:meleeFront);
+    if(G.dead)break;
+    if(!e.dead){front=e;if(!ranged(e))meleeFront=e}
+  }
+  if(!G.dead)updateShots(dt);
+  if(G.dead<=0){
+    if(G.meteorCast){
+      G.meteorCast.t+=dt;
+      if(G.meteorCast.t>=METEOR_WINDUP){
+        const {level}=G.meteorCast;G.meteorCast=null;fireMove("meteor",level,true);
+      }
+    }
+    heroCombat(G.pileTop=heroTarget(),dt); // the walk still follows the nearest foe; blows go to the one on top of the pile
+  }
+  G.enemies=G.enemies.filter(e=>e.dead<.6);
+  G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
+  updateFx(dt);
+  S.dist=G.dist;
+}

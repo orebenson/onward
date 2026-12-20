@@ -1,0 +1,232 @@
+"use strict";
+
+// Hold ground between exchanges while a target is in range. Return to HX for travel.
+// One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
+const DASH=640,BACK=420;
+// The choreography changes the picture. Every exchange still attempts two hits and a finisher.
+function chooseExchange(tgt){
+  const style=WEAPON_COMBAT[S.look.weapon]?.style;
+  if(style&&style!=="blade"){
+    G.exchangeVariant=1-(G.exchangeVariant??1);
+    return weaponExchange(style,G.exchangeVariant);
+  }
+  const last=G.lastBladeExchange??-1;
+  // An incoming enemy near the edge of reach gets a thrust-led opening.
+  const atReach=!!tgt&&tgt.x-HX>heroReach(tgt)-10; // no target at all (a swing at thin air) is not at reach
+  const next=atReach&&!G.bladeAtReach&&last!==1?1:(last+1)%BLADE_EXCHANGES.length;
+  G.lastBladeExchange=next;G.bladeAtReach=atReach;
+  return weaponExchange(style,next);
+}
+const standOff=e=>meleeRange(e)+4+(WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon]?.reach??0); // stop just outside the enemy weapon range so heads never touch; still inside heroReach
+// Pile draw order: far before near, attackers over waiters, the newest windup on top. heroTarget hits that top foe.
+const pileOrder=(a,b)=>(a.atk>0)-(b.atk>0)||(a.atk>0?b.atk-a.atk:b.x-a.x);
+function heroTarget(){
+  let near=null,top=null;
+  for(const e of G.enemies){if(e.dead>0)continue;if(!near||e.x<near.x)near=e;if(e.atk>0&&!ranged(e)&&e.x-HX<=heroReach(e)&&(!top||e.atk<top.atk))top=e}
+  return top||near;
+}
+function heroCombat(tgt,dt){
+  G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
+  if(G.meteorCast)return;
+  const live=tgt&&tgt.dead<=0;
+  G.dodgeT-=dt;
+  if(G.hs==="dodge"){const p=Math.min(1,1-G.dodgeT/DODGE_T);G.hx=G.dodgeX-DODGE_BACK*Math.sin(Math.PI*p);if(p>=1){G.hx=G.dodgeX;G.hs="home"}return}
+  if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
+  if(G.hs==="home"&&G.hx!==HX)G.hx+=clamp(HX-G.hx,-BACK*dt,BACK*dt);
+  if(G.hs==="combo"){
+    const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
+    const fin=G.combo===2,d=sd*(fin?1.3:1);
+    G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
+    if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?12:6)*Math.sin(Math.PI*G.atkAnim))-G.hx)*Math.min(1,dt*18); // every swing steps into the target, the finisher further
+    // the swing lands about a third in, so a tap is felt at once; with nothing in reach it simply whiffs
+    // Damage lands when the drawn weapon tip touches the target's body; a swing that passes without touching whiffs.
+    // Headless (no frame drawn, so no fresh tip) falls back to the reach check a third of the way in.
+    if(!G.hitDone&&G.swT>=d*.15){
+      const fresh=G.tip&&G.t-G.tip.t<.07,front=live?tgt.x+tgt.ko+(tgt.step||0)-foeFront(tgt):Infinity;
+      if(fresh?G.tip.x>=front:G.swT>=d*.36){G.hitDone=true;if(live&&(fresh||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
+      else if(fresh&&G.swT>=d*.75){G.hitDone=true;whiff()}
+    }
+    if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
+  }
+}
+// Each accepted ATTACK spends one segment, even on a miss. Nothing queues. A tap is taken once the
+// previous swing's blow has landed (and 0.12 s after the last tap, so nobody out-taps the animation). Taps within 0.7 s
+// of each other chain into a 3-swing string, the third being the heavy finisher; a longer pause starts a fresh string.
+// Agility sets how fast each swing plays, so it also sets how fast taps are taken.
+const LUNGE_T=.15,LUNGE_V=380; // out-of-reach tap: a 57 px dash, so tapping closes on a foe (a kiting archer can't stall)
+const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are no longer paced by a cooldown
+// DODGE: a quick hop back and forward again. Hits are ignored for most of it, and it cancels a swing.
+// It can be used again shortly after landing, so it cannot be chained into permanent safety.
+const DODGE_T=.4,DODGE_SAFE=.3,DODGE_REST=.2,DODGE_BACK=52;
+function dodgeTap(){
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
+  G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_SAFE);G.dodged=false;
+  G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
+}
+function attackTap(){
+  if(G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
+  if(G.stamina!=null){ // Rig Studio rehearses a single exchange without a stamina pool.
+    if(G.stamina<ATTACK_COST)return;
+    G.stamina-=ATTACK_COST;
+  }
+  const tgt=heroTarget();
+  const w=S.look.weapon;
+  const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1)*(G.mod==="chill"?1.2:1);
+  const chained=G.hs==="combo";G.blendPose=chained?G.lastPose??null:null;G.blendRot=chained?G.lastRot??null:null;
+  if(G.chainT>0&&G.combo<2)G.combo++;
+  else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
+  if(!tgt||tgt.x-G.hx>heroReach(tgt,w))G.lunge=LUNGE_T; // nothing in reach: the tap also dashes the hero a step forward
+  G.chainT=.7+stats.tempo;G.lastTap=G.t;
+  G.hs="combo";G.plant=G.hx;G.swT=0;G.atkAnim=.01;G.hitDone=false;sfx("swing");
+}
+// Miss feedback (owner, 2026-12-19): a softer whoosh, a pale fading streak along the swing and a grey MISS.
+const BLEND_T=.09;
+function heroPose(stroke,bq,ink){
+  let p=weaponStrokePose(stroke,G.atkAnim);
+  if(G.blendPose!=null&&bq<1)p=G.blendPose+(p-G.blendPose)*bq;
+  if(!ink)G.lastPose=p;return p;
+}
+function whiff(){
+  sfx("whiff");
+  const tp=weaponTrail.at(-1)||{x:G.hx+60,y:GY-70};floatText(tp.x,tp.y-10,"MISS","#d8d8d8");
+  for(const p of weaponTrail)G.parts.push({x:p.x,y:p.y,vx:rnd(-10,10),vy:rnd(-12,-4),g:0,t:0,l:.35,col:"#ffffffaa",r:2});
+}
+function heroHit(tgt,i){
+  const fin=i===2;
+  if(fin&&tgt.breakable)breakCast(tgt);
+  const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
+  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  const low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
+  const cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
+  const cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
+  if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
+  else sfx(crit?"crit":fin?"heavy":"hit");
+  if(tgt.warded&&!crit&&!fin)dmg=Math.max(1,Math.round(dmg*.5)); // warded: only crits and finishers land in full
+  let armoured=false;
+  if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
+  const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
+  tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
+  if(tgt.guarding){
+    G.fx.push({k:"block",x:cx,y:cy,t:0});
+    tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
+  }else{
+    tgt.hurt=fin||crit?.2:.14;if(!tgt.unyielding)tgt.ko=Math.min(56,tgt.ko+(fin?40:20)*pw/tgt.size);
+    impact(cx,cy,pw,G.exchange?.[i]?.arc??[-.5,.6,0][i]);slash(cx,cy,pw,crit,i,G.exchange?.[i]);
+  }
+  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
+  if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
+  if(tgt.guarding)hitstop(.035);
+  else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
+  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1));
+  for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
+  if(tgt.summoner&&tgt.hp>0&&tgt.hp<tgt.maxHp*.5){tgt.summoner=false;summon(tgt)} // once, at half health
+  if(tgt.hp<=0)killEnemy(tgt);
+  if(fin){
+    if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
+  }
+}
+function summon(e){
+  const ids=SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
+  if(!ids.length)return;
+  floatText(e.x,GY-110,"SUMMON","#d9b8ff",true);burst(e.x,GY-40,"#c58cff",18);
+  for(let i=0;i<3;i++){const m=makeEnemy(lvlHere(),false,pick(ids));if(!m)continue;swarmify(m);m.x=e.x+40+i*30;m.waveFollower=true;G.enemies.push(m)}
+}
+function followThrough(tgt,weapon,stroke){
+  const {range,count,damage}=weapon.follow;
+  const behind=G.enemies.filter(e=>!e.dead&&e.x>tgt.x&&e.x-tgt.x<=range)
+    .sort((a,b)=>a.x-b.x).slice(0,count);
+  for(const e of behind){
+    const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
+    const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
+    e.hp-=d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
+    else impact(x,GY-12,.65);
+    floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
+    if(e.hp<=0)killEnemy(e);
+  }
+}
+// A finisher checks the battlefield for eligible learned specials on a shared cooldown.
+// m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
+const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
+  bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
+  meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
+  timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
+// Moves are tapped in the STATS list. Each has its own cooldown (stronger moves wait longer, shortened by the same
+// cooldown stats as before); G.cd holds seconds left per move and is not saved.
+const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
+function useMove(id){
+  if(!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
+  for(const e of G.enemies)if(e.breakable&&!e.dead)breakCast(e);
+  G.cd[id]=moveCd(id);fireMove(id,stats.moves[id]);
+}
+const METEOR_WINDUP=.24;
+function fireMove(id,L,landing=false){
+  if(id==="tempest")startScene(id,G.enemies.find(e=>!e.dead)||{x:W*.6,size:1});
+  if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]&&k!=="blackhole");for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
+  const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M)return;
+  const aim=alive[0]||{x:W*.6,size:1}; // no enemy: the move still plays, it just hits nothing
+  if(id==="blackhole"){
+    startScene(id,aim);
+    const scene=G.scene;
+    scene.x=W*.64;scene.y=GY*.54;
+    scene.damage=Math.round(stats.dmg*M.m*(1+.3*(L-1)));
+    scene.targets=alive;
+    sfx("swing");toast(M.t,"#dba5ff");
+    return;
+  }
+  if(id==="meteor"&&!landing){
+    if(!G.meteorCast){
+      if(G.impactFrame?.style.rank===0&&!G.impactFrame.shown){G.impactFrame=null;G.nextImpactFrame=0}
+      G.meteorCast={t:0,level:L};sfx("swing");
+    }
+    return;
+  }
+  startScene(id,aim);
+  const base=stats.dmg*M.m*(1+.3*(L-1));
+  floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
+  if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
+  if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
+  if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
+  const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
+  for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
+    let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
+    e.hp-=d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    const iy=GY-45*Math.min(e.size,1.6);
+    if(i===0&&(id==="meteor"||id==="storm")){
+      if(id==="meteor")hitstop(.09);
+      impactFrame(id,e.x,iy);
+    }
+    impact(e.x,iy,1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
+    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
+    if(e.hp<=0)killEnemy(e)},i*90);
+}
+function killEnemy(e){
+  e.dead=.001;hitstop(.12);sfx("death");
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
+  if(e.boss){G.fails=0;sfx("slam");slowmo(.6,.3);zoomPunch(e.x,GY-60,.16);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}
+  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
+}
+function updateFx(dt){
+  for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
+  for(const p of G.parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g??380)*dt}G.parts=G.parts.filter(p=>p.t<p.l);
+  for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)));
+  G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
+  for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
+  const boss=G.enemies.find(e=>e.boss);
+  // Reserve space for overhead tells, moving wings and a dodge behind the hero.
+  let target=0,pan=0;
+  if(boss){
+    const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
+    const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);
+    const gap=Math.min(meleeRange(boss),heroReach(boss)-2)-foeFront(boss);
+    const wide=((right-left)*k+gap+75)/(.71*VIEW_W);
+    target=Math.max(0,tall-1,wide-1);
+    const overhang=(right-RIG.master.ground[0])*k-foeFront(boss);
+    pan=Math.max(0,target*VIEW_W*.34-overhang*.65);
+  }
+  const ease=1-Math.exp(-dt*4);
+  G.pullback+=(target-G.pullback)*ease;
+  G.pan+=(pan-G.pan)*ease;
+  G.zoom*=Math.exp(-dt*9);
+}

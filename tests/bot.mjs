@@ -1,18 +1,19 @@
 // Run with Node 22+, Playwright and Chromium. See tests/README.md.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile, existsSync } from "node:fs";
+import { readFile, existsSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
-const root = fileURLToPath(new URL("../docs/", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
 const seed = Number(process.env.SEED ?? 17);
 const output = process.env.SHOTS;
 
 // Runs before game scripts in an isolated browser context. Keep the real frame
 // function and renderer so that hit detection still uses the drawn weapon tip.
 function install(seed) {
-  localStorage.clear();
+  if (!["/onward/", "/onward/index.html"].includes(location.pathname)) return;
+  if (!sessionStorage.botStarted) { localStorage.clear(); sessionStorage.botStarted = "1"; }
   localStorage.setItem("onward_mute", "1");
   Math.random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2**32);
   let now = 0, pending;
@@ -186,48 +187,100 @@ async function boss({name, distance, rig, expectedHeight}) {
   return {rig:e.rig, ratio, size:e.size, zoom:G.pullback, dodges, enragedDodges, staggers:e.staggers, damage:specialDamage+beforeCombo-e.hp};
 }
 
+// Drive the same relative URLs used by a GitHub Pages project deployment.
+async function smoke(page, base) {
+  const ready = ()=>page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000});
+  const gear = [["body","sol"],["body","iona"],["helmet","relic_moon_hare"],["armour","relic_ghost_lantern"]];
+  await page.evaluate(async pieces=>{
+    for (const [slot,id] of pieces) S.own[slot+"|"+id] = 1;
+    await Promise.all(pieces.map(([,id])=>rigLoad(id)));
+    renderLook();
+    $("#gearTab").click();
+    for (const [slot,id] of pieces) {
+      $(`#look button[data-slot="${slot}"][data-id="${id}"]`).click();
+      bot.check(S.look[slot] === id, "Could not equip " + id);
+      bot.step();
+    }
+    save();
+  }, gear);
+  await page.reload();
+  await ready();
+  const saved = await page.evaluate(()=>{
+    bot.check(S.look.body === "iona" && S.look.helmet === "relic_moon_hare" &&
+      S.look.armour === "relic_ghost_lantern", "Lost gear on reload");
+    return localStorage.getItem(KEY);
+  });
+  await page.goto(base+"?practice=dusk_wyrm");
+  await ready();
+  await page.evaluate(saved=>{
+    bot.until(()=>G.enemies[0]?.rig === "dusk_wyrm");
+    bot.tap("#atk");
+    bot.step();
+    save();
+    bot.check(saved && localStorage.getItem(KEY) === saved, "Practice changed the save");
+  }, saved);
+  await page.goto(base+"rig/");
+  await page.waitForSelector("#look .card[data-id=iona]", {state:"attached"});
+  await page.goto(base+"world/");
+  await page.waitForFunction(()=>document.querySelector("#biome")?.options.length && document.querySelector("#location").textContent);
+  return {gear:gear.map(([,id])=>id), reload:true, practice:true, studios:["rig","world"]};
+}
+
 const bosses = {
   dragon: {distance:1000, rig:"dusk_wyrm", expectedHeight:5},
   knight: {distance:1500, rig:"wraith_knight", expectedHeight:4},
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {opening, stamina, darkness, escort};
+const cases = {opening, stamina, darkness, escort, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
 if (!Number.isSafeInteger(seed)) throw Error("SEED must be an integer");
 const executablePath = process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
 const browser = await chromium.launch({executablePath, args:["--disable-accelerated-2d-canvas","--disable-audio-output"]});
-const types = {".html":"text/html; charset=utf-8", ".js":"text/javascript", ".png":"image/png", ".json":"application/json"};
+const types = {".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".png":"image/png", ".json":"application/json"};
+const publicFiles = [
+  /^(?:index\.html|apple-touch-icon\.png|styles\/game\.css|src\/game\/[\w-]+\.js)$/,
+  /^world\/(?:index\.html|world\.js|rig\/manifest\.js)$/,
+  /^rig\/(?:index\.html|detail\.js|rig\/(?:manifest|master)\.json)$/,
+  /^rig\/(?:characters|equipment)\/[\w-]+\/(?:rig\.json|armed\.png|parts\/[\w-]+\.png)$/
+];
 const server = createServer((req,res)=>{
-  const path = resolve(root, "." + new URL(req.url, "http://localhost").pathname);
-  if (path === root+"favicon.ico") return res.writeHead(204).end();
-  const type = types[extname(path)];
-  if (!path.startsWith(root) || !type) return res.writeHead(404).end();
-  readFile(path,(error,data)=>{
+  let path = new URL(req.url, "http://localhost").pathname;
+  if (path === "/favicon.ico") return res.writeHead(204).end();
+  if (!path.startsWith("/onward/")) return res.writeHead(404).end();
+  path = path.slice("/onward/".length);
+  if (!path || path.endsWith("/")) path += "index.html";
+  if (!publicFiles.some(pattern=>pattern.test(path))) return res.writeHead(404).end();
+  const file = resolve(root,path);
+  if (!existsSync(file) || realpathSync(file) !== file) return res.writeHead(404).end();
+  readFile(file,(error,data)=>{
     if (error) return res.writeHead(404).end();
-    res.writeHead(200, {"Content-Type":type, "Cache-Control":"max-age=600"}).end(data);
+    res.writeHead(200, {"Content-Type":types[extname(path)], "Cache-Control":"max-age=600"}).end(data);
   });
 });
 await new Promise(done=>server.listen(0,"127.0.0.1",done));
 try {
+  const base = `http://127.0.0.1:${server.address().port}/onward/`;
   const context = await browser.newContext({viewport:{width:390,height:844}, hasTouch:true});
   for (const name of selected) {
     const errors = [];
     const page = await context.newPage();
     page.on("pageerror", e=>errors.push(e.message));
-    page.on("console", msg=>{if(msg.type()==="error") errors.push(msg.text())});
+    page.on("console", msg=>{
+      if (msg.type()==="error" || msg.text().includes("using the game code embedded")) errors.push(msg.text());
+    });
     let metrics;
     try {
       await page.addInitScript(install, seed);
-      await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, {waitUntil:"domcontentloaded", timeout:60000});
+      await page.goto(base, {waitUntil:"domcontentloaded", timeout:60000});
       await page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000, polling:100});
       const failed = await page.evaluate(()=>Object.keys(RIG.failed));
       if (failed.length) throw Error("Rig load failed: " + failed);
       // Draw all contact frames. Travel and timer-driven rituals can sample at
       // 5 fps while simulation still runs at 30 fps. The sky check reads pixels.
-      if (!process.env.FULL_RENDER && name !== "darkness") await page.evaluate(()=>{
+      if (!process.env.FULL_RENDER && name !== "darkness" && name !== "smoke") await page.evaluate(()=>{
         const draw = render;
         let count = 0;
         render = ()=>{
@@ -235,8 +288,11 @@ try {
         };
         bot.draw = draw;
       });
-      metrics = await page.evaluate(cases[name], {name,...bosses[name]});
-      if (output) await page.evaluate(()=>bot.draw?.());
+      if (name === "smoke") metrics = await smoke(page,base);
+      else {
+        metrics = await page.evaluate(cases[name], {name,...bosses[name]});
+        if (output) await page.evaluate(()=>bot.draw?.());
+      }
     } catch(e) {
       errors.push(e.message);
     }

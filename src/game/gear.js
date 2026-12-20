@@ -1,0 +1,167 @@
+"use strict";
+
+/* ============ UI: look ============ */
+const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750};
+const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
+const LOOK_OPT=["weapon","shield","helmet","armour"];
+// Gear drops from kills. Bodies and their own default kits are free; everything else is earned. Distance only decides when a piece
+// can enter the drop pool: RARES keep their distance (boss drops), the rest open in manifest order, 40 m apart (placeholder pacing).
+const GEAR_DROP=.12,GEAR_PITY=10,GEAR_STEP=40;
+const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
+const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
+let GATE=null;
+function gate(s,id){
+  if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
+  return GATE[s+"|"+id]??0;
+}
+// Gear stats (owner, 2026-12-19): weapon, armour, helmet and shield pieces each have a rarity and 1 to 3 stats from the
+// stat tree's own effects. Rarity follows how deep a piece unlocks (boss rares are Legendary); which stats a piece has
+// is fixed per piece (picked from its slot's pool by a hash of its id), so a piece always means the same thing.
+const RARITY=[{n:"Common",c:"#c9b79a",m:1,k:1},{n:"Rare",c:"#5aaeff",m:1.6,k:2},{n:"Epic",c:"#c07bff",m:2.3,k:2},{n:"Legendary",c:"#ffb43a",m:3.2,k:3}];
+const GEAR_POOL={weapon:[["dmgP",.06],["crit",.03],["critX",.15],["fin",.08],["leech",.02]],armour:[["hpP",.08],["guard",.04],["regen",.002]],
+  helmet:[["crit",.02],["guard",.03],["xp",.06],["move",.04]],shield:[["guard",.05],["hpP",.06],["regen",.002]]};
+const GEAR_CHIP={dmgP:"DMG",crit:"CRIT",critX:"CRIT DMG",fin:"FINISHER",leech:"LEECH",hpP:"HP",guard:"GUARD",regen:"REGEN",xp:"XP",move:"COOLDOWN"};
+const gearCache={};
+let gearOn=false;
+function gearStats(slot,id){
+  const key=slot+"|"+id;if(gearCache[key])return gearCache[key];
+  const pool=GEAR_POOL[slot];if(!pool||!id||!RIG.manifest)return null;
+  const own=RIG.manifest.gear_stats?.[id]; // authored in equipment/<id>/rig.json "stats": {rarity, fx}; else picked below
+  if(own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
+  const g=gate(slot,id),r=Object.hasOwn(RARES,id)?3:g<=200?0:g<=600?1:2,R=RARITY[r];
+  let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
+  const left=[...pool],fx={};
+  for(let i=0;i<Math.min(R.k,left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
+  return gearCache[key]={r,fx};
+}
+function gearFx(){
+  const t={};if(!gearOn||!S.look)return t;
+  for(const slot in GEAR_POOL){const st=gearStats(slot,S.look[slot]);if(st)for(const k in st.fx)t[k]=(t[k]||0)+st.fx[k]}
+  return t;
+}
+// Card compare against what is worn: how many stats go up and down if this piece is put on.
+function cmpLabel(gs,worn){
+  const a=gs.fx,b=worn?worn.fx:{};let up=0,dn=0;
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const d=(a[k]||0)-(b[k]||0);if(d>1e-9)up++;else if(d<-1e-9)dn++}
+  return up||dn?`<small class="cmp">${up?`<i class="up">▲${up}</i>`:""}${dn?`<i class="dn">▼${dn}</i>`:""}</small>`:"";
+}
+const chipText=(k,v)=>"+"+(k==="regen"?+(v*100).toFixed(1):Math.round(v*100))+"% "+GEAR_CHIP[k];
+const OPENING_WEAPON="thorn_lance";
+function openingReward(e){
+  if(e.boss||e.elite||Math.max(S.best||0,G.dist)>=250||S.openingKills>=2||!locked("weapon",OPENING_WEAPON))return false;
+  if(!RIG.manifest.slots.weapon.includes(OPENING_WEAPON)||RIG.failed[OPENING_WEAPON])return false;
+  S.openingKills=(S.openingKills||0)+1;
+  impactFrame("blade",e.x,GY-50*Math.min(e.size,1.6));
+  if(S.openingKills===2)awardGear("weapon",OPENING_WEAPON);
+  else save();
+  return true;
+}
+function dropGear(boss){
+  const best=Math.max(S.best||0,G.dist),pool=[];
+  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&gate(s,id)<=best)pool.push([s,id]);
+  // rare pieces only come from bosses, and a boss prefers one
+  const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
+  const p=pick.length?pick:boss?pool:[];if(!p.length)return;
+  const[s,id]=p[Math.floor(Math.random()*p.length)];
+  awardGear(s,id);
+}
+function awardGear(s,id){
+  S.own[s+"|"+id]=1;S.fresh[s+"|"+id]=1;G.pity=0;save();renderLook();
+  toast("New "+s+" • "+id.replaceAll("_"," "),Object.hasOwn(RARES,id)?"#ffdc92":"#fff");sfx("crit");
+}
+// Unknown or failed ids fall back to the default (or none) so a stale save never leaves the player with a missing look.
+function lookSanitize(L){
+  const man=RIG.manifest.slots,o={};
+  for(const s in RIG_DEFAULT){
+    if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(s,id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
+    const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
+    o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
+  }
+  o.head=o.body; // head and body are one pick (the character); no mixing
+  return o;
+}
+function lookFix(){
+  if(!RIG.manifest)return;
+  const a=JSON.stringify(S.look);S.look=lookSanitize(S.look);
+  if(JSON.stringify(S.look)!==a){save();renderLook()}
+}
+const lookIcons={};let lookIO=null;
+// Thumbnail loadout: each card shows only the part it changes (body = whole character with head but no weapon/shield, weapon, shield, helmet, armour);
+// non-body parts sit on the current body so they get its bones, so they are cached per body.
+function lookIconL(slot,id){
+  const b=slot==="body"?id:S.look.body,only=slot==="body"?["body","head"]:[slot];
+  return{k:[slot,id,slot==="body"?"":b].join("|"),only,L:{body:b,head:slot==="body"?b:null,weapon:null,shield:null,helmet:null,armour:null,accessory:null,
+    ...(slot==="accessory"&&RIG.manifest.slots.helmet.includes(id)?{helmet:id}:{}),...(slot==="body"?{}:{[slot]:id})}};
+}
+function lookDrawIcon(img){
+  const{k,L,only}=lookIconL(img.dataset.slot,img.dataset.id);
+  if(lookIcons[k]){img.src=lookIcons[k];return}
+  Promise.all([...new Set(Object.values(L).filter(Boolean))].map(rigLoad)).then(()=>{
+    const o={only:img.dataset.slot==="accessory"&&L.helmet?["helmet","accessory"]:only},e=rigExtent(L,o);if(!e)return;
+    const cvs=document.createElement("canvas");cvs.width=132;cvs.height=156;
+    const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(116/w,140/h),g=RIG.master.ground;
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(156-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0,...o});
+    img.src=lookIcons[k]=cvs.toDataURL();
+  }).catch(()=>{});
+}
+function gearBadge(){
+  const n=Object.keys(S.fresh).length,t=$("#gearTab");
+  t.classList.toggle("nw",n>0&&!t.classList.contains("on"));
+  t.innerHTML="GEAR"+(t.classList.contains("nw")?`<span>${n}</span>`:"");
+}
+function renderLook(){
+  stats=calc();G.hp=Math.min(G.hp,stats.maxHp); // gear changed or became known: its stats count at once
+  gearBadge();
+  const pg=$("#look");if(!RIG.manifest){return}
+  const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
+  let h="";
+  for(const[slot,name]of LOOK_SLOTS){
+    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
+    const cur=S.look[slot],profiles=slot==="weapon"?WEAPON_COMBAT:slot==="armour"?ARMOUR_COMBAT:null;
+    const note=profiles?.[cur]?.note;
+    const worn=gearStats(slot,cur),wr=worn?RARITY[worn.r]:null;
+    h+=`<div class="grow"><h4>${name}<span>${wr?`<em style="color:${wr.c}">${wr.n}</em> `:""}${cur?cur.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase()):"None"}</span></h4>${worn?`<p class="gear-stats">${Object.entries(worn.fx).map(([k,v])=>`<b style="border-color:${wr.c}">${chipText(k,v)}</b>`).join("")}</p>`:""}${note?`<p class="gear-note">${note}</p>`:""}<div class="strip" data-slot="${slot}">`;
+    if(LOOK_OPT.includes(slot))h+=`<button class="card none ${cur?"":"on"}" data-slot="${slot}" data-id="">✕</button>`;
+    ids.sort((a,b)=>locked(slot,a)-locked(slot,b)||gate(slot,a)-gate(slot,b)); // owned first, then locked by distance
+    const best=S.best||0;
+    for(const id of ids){
+      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
+      // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
+      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
+    }
+    h+=`</div></div>`;
+  }
+  pg.innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll(".strip").forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0);
+  if(lookIO)lookIO.disconnect();
+  lookIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){lookIO.unobserve(en.target);lookDrawIcon(en.target)}}),{rootMargin:"0px 100px"});
+  pg.querySelectorAll(".card img").forEach(i=>lookIO.observe(i));
+}
+$("#look").addEventListener("click",e=>{
+  const b=e.target.closest(".card");if(!b||b.disabled)return;
+  delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
+  S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
+});
+
+// Touch rows already fling natively; this gives a mouse drag the same release momentum (and stops a drag from picking a card).
+let rowDrag=null,fly=0,dragMoved=false;
+$("#look").addEventListener("pointerdown",e=>{
+  const s=e.target.closest(".strip");if(!s||e.pointerType!=="mouse"||e.button)return;
+  cancelAnimationFrame(fly);rowDrag={s,x0:e.clientX,left:s.scrollLeft,lastX:e.clientX,lastT:performance.now(),v:0};dragMoved=false;
+});
+window.addEventListener("pointermove",e=>{
+  if(!rowDrag)return;const now=performance.now(),dt=Math.max(1,now-rowDrag.lastT);
+  if(Math.abs(e.clientX-rowDrag.x0)>5)dragMoved=true;
+  if(!dragMoved)return;
+  rowDrag.s.scrollLeft=rowDrag.left-(e.clientX-rowDrag.x0);
+  rowDrag.v=.7*rowDrag.v+.3*(rowDrag.lastX-e.clientX)/dt; // px per ms, smoothed
+  rowDrag.lastX=e.clientX;rowDrag.lastT=now;
+});
+window.addEventListener("pointerup",()=>{
+  if(!rowDrag)return;const{s}=rowDrag;let v=performance.now()-rowDrag.lastT>80?0:rowDrag.v;rowDrag=null;
+  let prev=performance.now();
+  const glide=t=>{const dt=Math.min(32,t-prev);prev=t;s.scrollLeft+=v*dt;v*=Math.exp(-dt/320);
+    if(Math.abs(v)>.02&&s.isConnected&&s.scrollLeft>0&&s.scrollLeft<s.scrollWidth-s.clientWidth)fly=requestAnimationFrame(glide)};
+  if(Math.abs(v)>.05)fly=requestAnimationFrame(glide);
+});
+$("#look").addEventListener("click",e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);

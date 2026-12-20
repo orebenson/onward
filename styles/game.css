@@ -1,0 +1,116 @@
+/* Russo One (SIL OFL), Latin subset, embedded so it works offline */
+@font-face{font-family:"Russo One";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+/* manipulation = scroll and tap only: stops iOS double-tap zoom (iOS Safari ignores user-scalable=no) */
+html,body,button{touch-action:manipulation}
+html,body{margin:0;height:100%;background:#12172c;color:#f4ecd8;font-family:"Russo One","Segoe UI",system-ui,sans-serif;overflow:hidden}
+#app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
+#fs{position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:50;pointer-events:none;display:none}
+#stage{flex:0 0 auto;position:relative;line-height:0}
+canvas{display:block;width:100%}
+#panel{
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Cpath fill='%23200700' opacity='.22' d='M0 6Q64 11 100 6T200 5L300 6V8Q210 5 124 8T0 6M10 20Q85 9 132 20T250 16Q190 33 120 20T10 20M0 37Q50 40 91 31T211 36Q130 28 90 34T0 37M130 47Q180 50 208 39T300 35V38Q247 30 211 42T130 47M35 51Q66 44 124 51T270 51Q190 62 110 52T35 51M229 45q20-12 48 0q-24 12-48 0m6 0q18 7 36 0q-20-8-36 0'/%3E%3Cpath fill='%23ffcc75' opacity='.14' d='M0 26Q90 17 133 26T300 24V26Q188 39 120 27T0 26M49 43Q91 28 169 41Q100 34 49 43'/%3E%3C/svg%3E");
+  --edge:inset 0 2px #ffdf994f,inset 0 -3px #35150966,0 3px #1e0d07;
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  background:linear-gradient(90deg,#16070388,transparent 12% 88%,#16070388),var(--grain),
+    repeating-linear-gradient(#91502b 0 2px,#67351f 3px,#422012 56px,#241009 57px 60px);
+  border-top:3px solid #ffdb86;box-shadow:0 -3px #512811,inset 0 3px #ab6227
+}
+#tabs{display:flex;gap:8px;padding:11px 10px 0}
+.tab,.row,.btn,#pts b{border:2px solid #271108;box-shadow:var(--edge)}
+.tab{position:relative;flex:1;padding:8px 0;background:var(--grain),linear-gradient(#764124,#492413);color:#f2d19c;font:inherit;letter-spacing:1.5px}
+.tab:before,.tab:after{content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;background:#c78a40;box-shadow:inset 1px 1px #ffe095,1px 1px #562909;transform:rotate(45deg)}
+.tab:before{left:12px}.tab:after{right:12px}
+#tabs .tab{letter-spacing:1px;padding-left:0;padding-right:0}#tabs .tab:before{left:7px}#tabs .tab:after{right:7px} /* three tabs: keep the dots clear of the lettering */
+.tab.on,#pts b{background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008}
+#dodge{flex:1;position:relative;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#4a8fc0,#24506f);color:#e6f6ff;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #0d2333;box-shadow:0 3px 0 #0d2333;touch-action:manipulation;user-select:none}
+#dodge b{font-weight:400}
+#dodge:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
+#atk{position:relative;overflow:hidden;flex:1;margin:0;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
+#atk b{display:block;font-weight:400;line-height:22px}
+#stamina{display:block;background:linear-gradient(90deg,transparent calc(100% - 2px),#271108 0) 1px 0/var(--segment) 100%,linear-gradient(#a6fba3,#39c77a) 0 0/var(--fill) 100% no-repeat,#281912;height:8px;border:1px solid #271108}
+#atk.tired{background:#633526;color:#ffcca6}
+#atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
+#atk.no{animation:nope .25s}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.page{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:none;scrollbar-color:#ce8941 #321509}
+.page.on{display:block}
+#pts,.grow h4{display:flex;align-items:center;gap:10px;margin:0 2px 8px;color:#ffe2a0;text-shadow:0 2px #241009}
+#pts:after,.grow h4:after{content:"";flex:1;height:2px;background:#281106;box-shadow:0 1px #b57539}
+#pts b,.grow h4 span{order:1}
+#pts b{padding:2px 13px;text-shadow:none;font-weight:400}
+.row{display:flex;align-items:center;gap:8px;background:linear-gradient(#ffbb5914,#48160440),var(--grain),#854622;padding:7px 8px;margin-bottom:9px;text-shadow:0 2px #351707}
+.row:nth-child(odd){background-position:105px 0}
+.row.move{background:linear-gradient(#ffd77a26,#2a060366),var(--grain),#6b2416;border-color:#e9b453}
+.row[data-mv]{position:relative;overflow:hidden;cursor:pointer;user-select:none}
+.row[data-mv]>*:not(.cd):not(.cs){position:relative}
+.row .cd{position:absolute;inset:0;background:#000a;transform-origin:left;transform:scaleX(var(--f,0));pointer-events:none}
+.row .cs{position:absolute;left:8px;width:34px;text-align:center;top:50%;transform:translateY(-50%);font-size:18px;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000}
+.row[data-mv].rdy{box-shadow:inset 0 0 0 2px #ffd95a}
+.row[data-mv]:active{filter:brightness(1.2)}
+.row.move .ic{background:radial-gradient(#7a2a12,#2a0c06);box-shadow:inset 0 0 0 2px #e9b453,0 1px #d08b49}
+.row.move .nm:after{content:"SPECIAL MOVE";display:block;color:#ffc95e;font-size:9px;letter-spacing:1px;margin-top:2px}
+.row.lk{background:var(--grain),#4a2a18;filter:grayscale(.85) brightness(.8)}
+.row.lk .ic{background:#24120a;box-shadow:inset 0 2px #200d06}
+.row.lk .ic b{font-weight:400;filter:brightness(0);opacity:.55} /* silhouette like locked gear: the goal shows, the design does not */
+.row.lk .lock{font-size:18px;opacity:.7;padding:0 8px}
+.row.lk .met{color:#9fd88a}
+.row.new{animation:glow 1s ease-in-out 4}
+@keyframes glow{50%{box-shadow:var(--edge),0 0 0 3px #ffe48a,0 0 18px 5px #ffc93c}}
+.row .ic{width:34px;height:34px;display:grid;place-items:center;font-size:20px;background:#32180e;box-shadow:inset 0 2px #200d06,0 1px #d08b49}
+.row .nm{flex:1;line-height:1.15}
+.row .nm small{display:block;color:#ffdcac;font-size:11px;margin-top:2px}
+.row .v{min-width:34px;text-align:center;font-size:18px;color:#ffe59f;line-height:1}
+.row .v i{display:block;font-style:normal;font-size:10px;color:#e0b98a;margin-top:2px}
+.row .v.max{font-size:13px;color:#ffd447;text-shadow:0 0 6px #ffb20088,0 2px #351707}
+#respec{order:2;padding:3px 8px;border:2px solid #271108;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:inherit;font-size:11px;letter-spacing:1px;box-shadow:var(--edge)}
+#respec:active{transform:translateY(2px);box-shadow:none}
+.btn{width:36px;height:36px;padding:0;font:inherit;font-size:23px;color:white;text-shadow:0 2px #0005;background:linear-gradient(#83d85b,#38934b)}
+.btn.m{background:linear-gradient(#fc8750,#bc3926)}
+.btn:disabled{background:#522d1a;color:#b18763;box-shadow:inset 0 2px #311708}
+.tab:active,.btn:enabled:active{transform:translateY(2px);box-shadow:none}
+.grow{margin-bottom:10px}
+.grow h4{margin-bottom:4px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.grow h4 span{color:#ffdcac;text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+.strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;overscroll-behavior-x:contain} /* no scroll-snap: snapping cuts a flick short */
+.strip::-webkit-scrollbar{height:4px}.strip::-webkit-scrollbar-thumb{background:#a0713d;border-radius:0}
+.card{flex:0 0 66px;height:78px;border-radius:0;background:radial-gradient(#bd8046,#67341c);border:3px solid #2c1309;position:relative;padding:0;overflow:hidden;box-shadow:0 3px 0 #2a1a0b}
+.card.rare{background:radial-gradient(#b16a27,#37180e);border-color:#f3b756}
+.rare img{height:80%}
+.card.nw:before{content:"NEW";position:absolute;top:0;right:0;z-index:1;font:bold 9px/12px system-ui;padding:0 4px;background:#e8412c;color:#fff}
+.tab.nw span{margin-left:6px;padding:1px 5px;background:#e8412c;color:#fff;font-size:10px;letter-spacing:0;vertical-align:middle}
+.card small{position:absolute;bottom:0;left:0;width:100%;font:bold 11px/16px system-ui;background:#341806;color:#ffdc92}
+.card.lk img{height:80%;filter:brightness(0);opacity:.5} /* silhouette: the goal is visible, the design is not */
+.card:active{transform:translateY(2px);box-shadow:none}
+.card img{-webkit-user-drag:none;width:100%;height:100%;object-fit:contain;display:block}
+.card.on{background:radial-gradient(#ffe591,#c67522);border-color:#ffe68f;box-shadow:0 0 0 2px #d98a2a,0 5px 0 2px #321709}
+.card.none{display:grid;place-items:center;color:#fff2ce;font-size:22px}
+.card.none.on{color:#512608}
+/* TEMPORARY: reload with a cache bust to pick up the latest deploy (remove once caching is sorted) */
+/* one icon-only menu keeps the combat view free of button rows: speed, pause, sound and the alpha links live inside */
+/* sits in the HUD row beside the distance box; resize() sizes it from the canvas scale so it lines up with the health bar */
+#menuBtn{position:absolute;padding:0;border:2px solid #2e1d0e;border-radius:0;box-sizing:border-box;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 14px/1 "Russo One",system-ui,sans-serif;letter-spacing:1px}
+#menuBtn.on{background:#ffe598}
+#menu{display:none;position:absolute;right:8px;top:42px;z-index:5;flex-direction:column;gap:4px;padding:5px;background:#3a1d0e;border:2px solid #271108;box-shadow:0 3px 0 #1e0d07;line-height:1}
+#menu.on{display:flex}
+/* Pause and speed sit on the ground, bottom left of the combat view (owner, 2026-12-19), not in the menu */
+#quick{position:absolute;left:8px;right:8px;bottom:6px;z-index:4;display:flex;align-items:flex-end;gap:6px;line-height:1} /* DODGE and ATTACK share this ground row (owner, 2026-12-19) */
+#quick>#pause,#quick>#spd{flex:none;width:38px;height:40px;padding:0;border:2px solid #2e1d0e;background:#d9a65a;color:#2e1a08;box-shadow:0 2px 0 #8a5f2a;font:400 13px/1 "Russo One",system-ui,sans-serif}
+#quick>#pause:active,#quick>#spd:active{transform:translateY(2px);box-shadow:none}
+#menu>*{display:block;min-width:150px;padding:8px 10px;border:2px solid #271108;border-radius:0;background:linear-gradient(#a8643a,#6d3a1d);color:#ffe2a0;font:400 12px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-align:left;text-decoration:none;box-shadow:var(--edge)}
+#menu>[hidden]{display:none}
+#menu>:active,#menuBtn:active{transform:translateY(2px);box-shadow:none}
+/* unspent-points badge on the STATS tab: pulses so spending points is never forgotten */
+#badge{display:none;position:absolute;right:-6px;top:-9px;min-width:22px;padding:2px 6px;background:#ff5a3c;border:2px solid #271108;color:#fff;font-size:12px;line-height:14px;box-shadow:0 2px #1e0d07;animation:pulse 1s ease-in-out infinite}
+#badge.on{display:block}
+.tab.hint{animation:glow 1s ease-in-out 6}
+@keyframes pulse{50%{transform:scale(1.18)}}
+#mult{order:2;padding:3px 8px;border:2px solid #271108;background:linear-gradient(#ffe598,#ffbf52 50%,#efa133 51%,#d57b21);color:#412008;font:inherit;font-size:11px;letter-spacing:1px;box-shadow:var(--edge)}
+#mult:active,#respec:active{transform:translateY(2px);box-shadow:none}
+.empty{color:#ffddab;font-size:12px;padding:20px 4px}
+.card.st{border-color:var(--rc)}
+.card small.cmp i{font-style:normal;margin:0 3px}.card small .up{color:#7dff8a}.card small .dn{color:#ff7a6a}
+.gear-stats{margin:0 0 5px;color:#fff2ce;font:bold 11px/1.3 system-ui}
+.gear-stats b{display:inline-block;margin:0 4px 3px 0;padding:1px 6px;border:1px solid;border-radius:9px;background:#2c1309}
+.gear-note{margin:0 0 5px;color:#ffddab;font-size:11px;line-height:1.3}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:14px;font-weight:400;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;line-height:1.2;white-space:nowrap}

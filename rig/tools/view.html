@@ -11,7 +11,7 @@ input{user-select:text}
 #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;background:#1b2340}
 #stage{flex:0 0 auto;position:relative;line-height:0;overflow:clip}
 canvas{display:block;width:100%;background:center/cover no-repeat}
-/* game panel, copied from ../index.html so both pages feel the same */
+/* game panel, copied from ../styles/game.css so both pages feel the same */
 #panel{flex:1;min-height:0;display:flex;flex-direction:column;
   background:linear-gradient(90deg,#16070388,transparent 12% 88%,#16070388),var(--grain),repeating-linear-gradient(#91502b 0 2px,#67351f 3px,#422012 56px,#241009 57px 60px);
   border-top:3px solid #ffdb86;box-shadow:0 -3px #512811,inset 0 3px #ab6227}
@@ -111,7 +111,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <div id=stats class=page></div>
 <div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label></div><div id=rows></div></div>
 </div></div>
-<script src="../weapon-moves.js"></script>
+<script src="../src/game/weapon-moves.js"></script>
 <script>/*WEAPON_FALLBACK*/</script>
 <script>/*WORLD*/</script>
 <script>/*DETAIL*/</script>
@@ -574,7 +574,7 @@ get('rand').onclick=()=>{
 async function getLatest(){
  const btn=get('refresh');btn.disabled=true;btn.textContent='Updating…'
  const root=location.pathname.replace(/rig\/(index\.html)?$/,'').replace(/[^/]*$/,'')
- const urls=new Set([location.pathname,root,root+'index.html',root+'rig/',root+'rig/index.html',root+'weapon-moves.js',...[...document.scripts].map(x=>x.src).filter(Boolean)])
+ const urls=new Set([location.pathname,root,root+'index.html',root+'rig/',root+'rig/index.html',root+'styles/game.css',...studioGamePaths.map(path=>root+path),...[...document.scripts].map(x=>x.src).filter(Boolean)])
  await Promise.allSettled([...urls].map(u=>fetch(u,{cache:'reload'})))
  try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
  const q=new URLSearchParams(location.search);q.set('r',Date.now());location.replace(location.pathname+'?'+q)
@@ -617,15 +617,22 @@ requestAnimationFrame(draw)
 </script>
 <!--STUDIO_FALLBACK-->
 <script>
-// One source with the game: the studio code above is inert text. Here it fetches the game page itself (revalidated, so
-// never stale), cuts out the same spans tools/assemble.py lists (stats table, calc(), attack, moves and effects), splices
-// them in and runs the result. Offline, or if the game page has changed shape, the copy embedded at build time is used.
+// Read the same ordered classic scripts as tools/assemble.py. If any source is unavailable,
+// use the whole embedded snapshot so that stats, moves and effects always agree.
+let studioGamePaths=[]
 ;(async()=>{
  const src=document.getElementById('studio-src').textContent,fallback=JSON.parse(document.getElementById('studio-fallback').textContent)
  let code=fallback
  try{
-  const r=await fetch('../index.html',{cache:'no-cache'});if(!r.ok)throw new Error(r.status)
-  const game=(await r.text()).split('\n')
+  const source=async path=>{
+   const r=await fetch('../'+path,{cache:'no-cache'})
+   if(!r.ok)throw new Error(path+' '+r.status)
+   return r.text()
+  }
+  const page=await source('index.html')
+  studioGamePaths=Array.from(page.matchAll(/<script\b[^>]*\bsrc=["'](src\/game\/[\w-]+\.js)["']/g),m=>m[1])
+  const scripts=await Promise.all(studioGamePaths.filter(path=>path!=='src/game/weapon-moves.js').map(source))
+  const game=scripts.join('\n').split(/\r?\n/)
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),

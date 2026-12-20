@@ -1,6 +1,6 @@
 # Tiny  /  Character kit
 
-See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent 896 × 832 idle pose at 4×.
+See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent idle pose at 4×. The 896 × 832 canvas grows to fit large wings and weapons.
 
 ## Contents and provenance
 
@@ -12,7 +12,7 @@ See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open *
 
 ## Editing
 
-Use Python 3.10+ with Pillow installed. Run these from the unpacked folder.
+Use Python 3.10+ with Pillow installed. Run these from `rig/` in the repository.
 
     python tools/assemble.py samurai wide armour=crescent_samurai
     python tools/assemble.py crescent_samurai open head=samurai
@@ -21,6 +21,12 @@ Use Python 3.10+ with Pillow installed. Run these from the unpacked folder.
     python tools/validate.py
 
 The first two commands write pose.png. The third creates a new folder from a donor. Supply replacement PNGs under matching names. Omitted parts inherit the donor. The last two rebuild the lineup, all assembled images and offline viewer, then check the rigs. Edit tools/view.html for viewer changes. The standalone index embeds the PNGs and JSON so it also works without a server.
+
+## Game integration
+
+The Moves preview reads the classic scripts under `src/game/` in the order listed in the repository's root `index.html`. It loads `src/game/weapon-moves.js` separately. Keep the stats and combat section delimiters in `tools/assemble.py` and `tools/view.html` aligned when editing these scripts.
+
+The standalone viewer embeds the same sections along with the theme from `styles/game.css`, the world renderer and rig details. After changes to these sources or the viewer template, refresh just the offline viewer from `rig/` with `PYTHONPATH=tools python3 -c 'from assemble import build_view; build_view()'`. Character changes still require the full assembly and validation above.
 
 ## Equipment
 

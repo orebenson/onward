@@ -1,0 +1,151 @@
+"use strict";
+
+/* ---- enemies ---- */
+function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
+// Ranged stop distances are independent of hero reach. Only the physical silhouette adds reach.
+// Distance gates apply to the rig, not the level roll. Alternate ordinary and command bosses.
+const enemyName=id=>id.replaceAll("_"," ").toUpperCase();
+function enemyRig(boss){
+  const m=RIG.manifest;
+  if(!m)return null;
+  const pool=m.enemies[boss?"big":"small"].filter(id=>RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  if(!pool.length)return null;
+  if(boss)pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
+  return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);
+}
+function enemyLoadout(e){
+  const id=e.rig,p=RIG.chars[id].parts;
+  return {body:id,head:id,weapon:p.weapon?id:null,helmet:p.helmet?id:null,armour:p.armour?id:null,shield:p.shield?id:null};
+}
+// Reach comes from the rig art (owner, 2026-12-19: hits land on visual contact, so bigger weapons reach further).
+// A fighter's strike reach is the farthest its weapon tip (manifest.tips, measured by assemble.py) gets over the strike
+// clip, or for an unarmed creature the farthest any part gets; the target's hurtbox front is its body's leading edge.
+// Distances are game px from the fighter's ground point; CONTACT lets the tip sink in a little so swings connect.
+const GEO={},CONTACT=6;
+function tipLocal(L,v){const t=RIG.manifest?.tips?.[L.weapon];return t?[t[0]-v.anchor[0],t[1]-v.anchor[1]]:[v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0],0]}
+function strikeFront(L,style){
+  const key="s"+style+JSON.stringify(L);if(key in GEO)return GEO[key];
+  if(!RIG.master)return null;
+  const wim=L.weapon&&RIG.imgs[L.weapon+"/weapon"];let r=-1e9;
+  for(let a=-1;a<=1.001;a+=.125){
+    const ly=rigLayers(L,{clip:"strike",pose:a,style});if(!ly)return null;
+    for(const[im,v,M]of ly){
+      if(wim){if(im!==wim)continue;const[tx,ty]=tipLocal(L,v);r=Math.max(r,M.transformPoint(new DOMPoint(tx,ty)).x)}
+      else for(const i of[0,v.size[0]])for(const j of[0,v.size[1]])r=Math.max(r,M.transformPoint(new DOMPoint(i-v.anchor[0],j-v.anchor[1])).x);
+    }
+  }
+  return GEO[key]=r>-1e9?r-RIG.master.ground[0]:null;
+}
+// Rig points (manifest.points, measured by assemble.py, overridable per rig.json): body box, bar, hit, core, feet.
+const rigPt=(id,k)=>RIG.manifest?.points?.[id]?.[k];
+function bodyFront(L){
+  const key="b"+JSON.stringify(L);if(key in GEO)return GEO[key];
+  const h=rigPt(L.body,"hit");if(h&&!L.armour&&RIG.master)return GEO[key]=h[0]-RIG.master.ground[0]; // armour can stick out past the bare body
+  const x=RIG.master&&rigExtent(L,{only:["body","head","armour","helmet"]});if(!x)return null;
+  return GEO[key]=x[2]-RIG.master.ground[0];
+}
+const foeScale=e=>RIG_K*e.size;
+// A towering enemy's wings can project far beyond its legs. Meet the sword
+// at the lower silhouette while keeping the whole creature in the camera.
+function foeFront(e){
+  const low=e.boss&&rigPt(e.rig,"low");
+  const b=low?low[0]-RIG.master.ground[0]:bodyFront(enemyLoadout(e));
+  return b==null?30*e.size:b*foeScale(e);
+}
+// Creature profiles measure the forward projection at their authored scale.
+const extraReach=e=>(e.p.frontExtent||0)*e.size/e.p.scale;
+function heroReach(e,weapon=S.look.weapon){
+  const tip=strikeFront({...S.look,weapon},WEAPON_COMBAT[weapon]?.style);
+  return tip==null?96+e.size*14+extraReach(e)+(WEAPON_COMBAT[weapon]?.reach??0):tip*RIG_K+foeFront(e)-CONTACT;
+}
+function meleeRange(e){
+  const tip=strikeFront(enemyLoadout(e),e.style),hb=bodyFront(S.look);
+  return tip==null||hb==null?84+e.size*14+extraReach(e):tip*foeScale(e)+hb*RIG_K-CONTACT;
+}
+const RANK=48; // extra reach for a melee foe standing behind another, so a pack attacks together
+const PILE_WAIT=45; // melee foes wait this far behind their spot and step in to swing
+const HOP_T=.4,HOP_V=300,HOP_REST=2.6,HOP_MAX=2; // shooter retreat hop: duration, speed, rest, and hops per shooter (unlimited hops made a chase take 10 to 20 s in bot runs)
+const ranged=e=>e.style==="arrow"||e.style==="spell";
+// Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
+// grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
+const EASE_LO=.45,EASE_END=900;
+const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(Math.max(0,d-500)/3000,1.3);
+// Counter-archetypes (difficulty plan step 3): stats alone should not answer every foe. Armour takes a flat bite out of every
+// hit, so a few big hits (finisher, crit, specials) beat many small ones; bruisers hit for a share of max HP, so stacking
+// Vitality stops being a free answer. Flat amounts follow the foe's own HP, so they scale with depth, not with the hero.
+const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",bone_colossus:"armour",amber_stag:"armour",prism_scorpion:"armour",
+  orc_warrior:"bruiser",ash_reaver:"bruiser",ogre_brute:"bruiser",orc_warchief:"bruiser",reef_tyrant:"bruiser",iron_boar:"bruiser",mire_king:"bruiser"};
+// Elite affixes (difficulty plan step 5): each elite gets one ability with a visible label, two from 3 km, three from 6 km,
+// so certain foes stay hard for any build and each asks for a different answer.
+const AFFIXES=["shielded","hasted","vampiric","warded","summoner","unyielding"];
+const AFFIX_NAME={shielded:"SHIELDED",hasted:"HASTED",vampiric:"VAMPIRIC",warded:"WARDED",summoner:"SUMMONER",unyielding:"UNYIELDING"};
+function addAffixes(e){
+  const n=G.dist>=6000?3:G.dist>=3000?2:1, // a fourth affix per route tier made elites take 60 to 100 s (bot), so tiers add HP only
+    pool=AFFIXES.slice();e.affix=[];
+  while(e.affix.length<n){const a=pool.splice(rint(0,pool.length-1),1)[0];e.affix.push(a);e[a]=true}
+  if(e.shielded)e.armor=(e.armor||0)+Math.round(e.maxHp/(ARMOUR_K*2.2)); // as much again as an armoured foe
+  if(e.hasted){e.spd*=1.4;e.haste=.7}
+  if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
+}
+function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);foe.size*=.85}
+const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_BOSS_CAP=3,ADAPT_ELITE_CAP=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
+// Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
+const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
+// Biome modifiers (difficulty plan step 7): from the route's second pass, four biomes punish one way of stacking, so where a
+// build is weak changes with the scenery. The biome follows the world rig's route (120 m each, looping).
+const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
+  "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
+const BIOME_MOD_FROM=1440;
+// Route tiers (difficulty plan step 8): difficulty still steps up at 7,000 m and every 6,500 m thereafter. Each step is a tier that makes
+// every foe tougher and elites stranger, so a hero who has stacked everything still meets new pressure.
+const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
+const routeTier=()=>practice||G.dist<TIER_FIRST?0:1+Math.floor((G.dist-TIER_FIRST)/TIER_LEN);
+function biomeMod(){
+  if(practice||G.dist<BIOME_MOD_FROM||typeof worldRig==="undefined")return null;
+  const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length];
+  return BIOME_MOD[b?.name]?{key:BIOME_MOD[b.name][0],text:b.name.toUpperCase()+" · "+BIOME_MOD[b.name][1]}:null;
+}
+const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
+const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
+// Heights are measured against the bare Samurai, independent of gear and transparent margins.
+const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
+function bossScale(id,p){
+  const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
+  const ratio=({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
+    Math.min(6,1.7+p.unlock/1500+(p.unlock>=3500?.65:0));
+  return Math.max(p.scale,ratio*height("samurai")/height(id));
+}
+// Alternate height bands so even the first single-rig stretch has distinct silhouettes.
+function fieldScale(p){
+  if(practice)return p.scale;
+  const i=G.foeCount++;
+  return p.scale*([.71,1.43,1][i]??(i%2?rnd(1.12,1.44):rnd(.68,.96)));
+}
+function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
+  if(!rig)return null;
+  const p=RIG.manifest.combat[rig],size=boss?bossScale(rig,p):fieldScale(p);
+  const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
+  const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
+  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
+  const e={boss,horror:HORRORS[rig],elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
+    maxHp:Math.round((16+lvl*9)*hpM),
+    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
+    spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
+    atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
+    xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier)}; // XP follows only the square root of the depth HP, so levels do not run away
+  if(e.style==="block")e.cd=1.1;
+  e.arch=ARCH[rig];
+  if(boss)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);
+  if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
+  if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
+  // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop
+  // faster than the target gets more HP (and a little more damage), capped, so stacking still shows but never trivialises
+  // it. Driven by real damage dealt, because tap rate, not stats, made 6 km bosses fall in 2 s in bot runs. Trash never scales.
+  const dps=heroDps();
+  if((boss||el)&&!practice&&G.dist>=ADAPT_FROM&&dps>0){
+    const target=boss?ADAPT_BOSS_TTK:ADAPT_ELITE_TTK,fast=e.maxHp/dps;
+    if(fast<target){const m=Math.min(boss?ADAPT_BOSS_CAP:ADAPT_ELITE_CAP,Math.pow(target/fast,.7));e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
+  }
+  if(el&&!practice)addAffixes(e);
+  e.hp=e.maxHp;return e;
+}

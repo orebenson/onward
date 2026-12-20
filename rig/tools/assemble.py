@@ -1,5 +1,5 @@
 from PIL import Image
-import json,sys,math,base64
+import json,sys,math,base64,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads(p.read_text())
@@ -149,9 +149,13 @@ def build_view():
  if (root/'tools/view.html').exists():
   assets={id:{k:base64.b64encode((parts_dir(id)/(k+'.png')).read_bytes()).decode() for k in c['parts']} for id,c in sources.items()}
   # Embed the game theme and scenery to keep the studio usable offline.
-  game=(root.parent/'index.html').read_text().splitlines()
-  font=next(line for line in game if line.strip().startswith('@font-face'))
-  wood='\n'.join(line for line in game if line.strip().startswith(('--grain:', '--edge:')))
+  # Follow page order for classic game scripts, just like the live loader in view.html.
+  page=(root.parent/'index.html').read_text()
+  paths=re.findall(r'''<script\b[^>]*\bsrc=["'](src/game/[\w-]+\.js)["']''',page)
+  game='\n'.join((root.parent/path).read_text() for path in paths if path!='src/game/weapon-moves.js').splitlines()
+  css=(root.parent/'styles/game.css').read_text().splitlines()
+  font=next(line for line in css if line.strip().startswith('@font-face'))
+  wood='\n'.join(line for line in css if line.strip().startswith(('--grain:', '--edge:')))
   world='\n'.join((root.parent/'world'/f).read_text() for f in ['rig/manifest.js','world.js'])
   def span(start,stop):
    i=next(n for n,l in enumerate(game) if l.startswith(start));j=next(n for n in range(i,len(game)) if stop(game[n]))
@@ -167,7 +171,7 @@ def build_view():
    span('const IMPACT_FRAMES=',lambda l:l.startswith('function hitstop(')),
    span('function burst(',lambda l:l.endswith('})}')),
    span('function slowmo(',lambda l:l.startswith('function zoomPunch(')),span('function impact(',lambda l:l=='}'),span('function drawFx(',lambda l:l=='}')])
-  weapons=(root.parent/'weapon-moves.js').read_text()
+  weapons=(root.parent/'src/game/weapon-moves.js').read_text()
   fallback='if(typeof weaponExchange==="undefined"){Object.assign(globalThis,(()=>{'+weapons+';return {WEAPON_COMBAT,ARMOUR_COMBAT,BLADE_EXCHANGES,weaponExchange,weaponStrokePose}})())}'
   # The studio splices the live game code in at load; this embedded copy is only its offline fallback.
   copy=json.dumps({'stats':stats,'moves':moves}).replace('</','<\\/')

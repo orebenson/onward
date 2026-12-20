@@ -1,6 +1,7 @@
 # Onward world rig
 
-Serve the docs directory over HTTP. Open /world/ for the studio and / for the game.
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1`.
+Open [World Studio](http://127.0.0.1:8000/world/) or [the game](http://127.0.0.1:8000/).
 Both use the same canvas renderer and packed manifest.
 
 ## Author a biome

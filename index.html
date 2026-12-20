@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2340">
+  <title>Onward</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+<canvas id="fs"></canvas>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="toast"></div>
+    <button id="menuBtn" aria-label="Menu" aria-expanded="false">&#8943;</button>
+    <div id="quick">
+      <button id="pause" aria-label="Pause">&#10074;&#10074;</button>
+      <button id="spd" aria-label="Speed">x1</button>
+      <button id="dodge"><b>DODGE</b></button>
+      <button id="atk"><b>ATTACK</b><span id="stamina" aria-hidden="true"></span></button>
+    </div>
+    <div id="menu">
+      <button id="mute"></button>
+      <button id="effects"></button>
+      <a id="studio" href="rig/">CHARACTER PREVIEW</a>
+      <button id="refresh">&#8635; GET LATEST</button>
+      <button id="reset">RESET GAME</button>
+    </div>
+  </div>
+  <div id="panel">
+    <div id="tabs">
+      <button class="tab on" data-p="stats">STATS<span id="badge"></span></button>
+      <button class="tab" data-p="look" id="gearTab">GEAR</button>
+    </div>
+    <div id="stats" class="page on"></div>
+    <div id="look" class="page"></div>
+  </div>
+</div>
+
+<!-- Deferred classic scripts share the game scope. Load main last. -->
+<script src="world/rig/manifest.js" defer></script>
+<script src="world/world.js" defer></script>
+<script src="src/game/weapon-moves.js" defer></script>
+<script src="rig/detail.js" defer></script>
+<script src="src/game/core.js" defer></script>
+<script src="src/game/stats.js" defer></script>
+<script src="src/game/save.js" defer></script>
+<script src="src/game/canvas.js" defer></script>
+<script src="src/game/enemies.js" defer></script>
+<script src="src/game/enemy-combat.js" defer></script>
+<script src="src/game/state.js" defer></script>
+<script src="src/game/audio.js" defer></script>
+<script src="src/game/effects.js" defer></script>
+<script src="src/game/campaign.js" defer></script>
+<script src="src/game/combat.js" defer></script>
+<script src="src/game/updates.js" defer></script>
+<script src="src/game/rig.js" defer></script>
+<script src="src/game/render.js" defer></script>
+<script src="src/game/stats-ui.js" defer></script>
+<script src="src/game/gear.js" defer></script>
+<script src="src/game/main.js" defer></script>
+</body>
+</html>

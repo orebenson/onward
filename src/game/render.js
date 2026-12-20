@@ -1,0 +1,160 @@
+"use strict";
+
+/* ============ render ============ */
+const weaponTrail=[];
+let trailBeat=null;
+function drawWeaponTrail(c){
+  while(weaponTrail.length&&G.t-weaponTrail[0].t>.12)weaponTrail.shift();
+  c.save();c.lineCap="round";c.strokeStyle=RIG.manifest?.trails?.[G.exchangeWeapon??S.look.weapon]||"#fff0bd"; // trail tinted by the blade (manifest.trails)
+  for(let i=1;i<weaponTrail.length;i++){
+    const a=weaponTrail[i-1],b=weaponTrail[i];
+    const age=clamp(1-(G.t-a.t)/.12,0,1);
+    c.globalAlpha=age*.75;c.lineWidth=1+3*age;
+    c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+  }
+  c.restore();
+}
+// Widen the world around the lane without moving the baseline or scaling the HUD.
+function frameLane(c){
+  const k=1/(1+G.pullback);
+  c.translate(W/2,GY);c.scale(k,k);c.translate(-W/2-G.pan,-GY);
+}
+function render(){
+  const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  const accent=G.impactFrame&&performance.now()<G.impactFrame.until?G.impactFrame:null;
+  const ink=(accent&&!reducedEffects)||sceneSilhouette()?"brightness(0) invert(1)":null;
+  c.save();
+  c.scale(W/VIEW_W,W/VIEW_W);
+  // Center the original combat coordinates inside the wider view. HUD draws after restore.
+  c.translate(VIEW_MARGIN,0);frameLane(c);
+  if(G.zoom>.002){c.translate(G.zx,G.zy);c.scale(1+G.zoom,1+G.zoom);c.translate(-G.zx,-G.zy)}
+  const shake=reducedEffects?G.shake*.25:G.shake;
+  if(shake>0)c.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);
+  const wide=VIEW_W*(1+G.pullback);
+  c.save();c.translate((W-wide)/2+G.pan,-GY*G.pullback);
+  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t,{pullback:G.pullback});
+  c.restore();
+  for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
+  c.globalAlpha=1;
+  // Keep the boss clock independent of the hero's special, including time stops.
+  for(const e of G.enemies){
+    if(!e.signature||!e.atk||e.dead)continue;
+    const id=e.signature,elapsed=e.atk-e.wind;
+    const until=e.ritual?e.hits[e.hit]-e.atk:-elapsed;
+    if(until>0){
+      const q=e.ritual?castProgress(e):e.atk/e.wind,r=40+145*(1-q);
+      c.save();c.translate(HX,GY-54);
+      c.strokeStyle=SPECIAL_INK[id];c.lineWidth=5;
+      c.beginPath();c.arc(0,0,r,-Math.PI/2,TAU*q-Math.PI/2);c.stroke();
+      c.strokeStyle="#ff4df5";c.lineWidth=3;
+      c.beginPath();c.ellipse(0,51,r,.19*r,0,0,TAU);c.stroke();
+      c.restore();
+    }
+    if(e.ritual&&e.hit){
+      // A brief impact leaves time to see the next ring close.
+      drawScene(c,{id,x:HX,y:GY-55,time:(e.atk-e.hits[e.hit-1])*(id==="blackhole"?4:3)});
+    }else if(elapsed>=0){
+      const duration=id==="blackhole"?1.23:.84;
+      drawScene(c,{id,x:HX,y:GY-55,time:duration*elapsed/(e.end-e.wind)});
+    }
+  }
+  drawScene(c);
+  if(accent){accent.shown=true;drawImpactFrame(c,accent)}
+  for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
+  // hero
+  const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
+  const toWorld=ink?null:c.getTransform().inverse(); // also records the weapon tip each frame for contact hits
+  c.save();
+  const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
+  const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
+  const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
+  const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
+  const lift=heroLift()+jump*74,hy=GY-lift;
+  if(lift>0){
+    c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
+  }
+  if(G.dead>0){ // soul leaves the body: pale translucent copy drifts up, sways and fades (no falling over)
+    const q=clamp((2-G.dead)/2,0,1);
+    c.translate(Math.sin(q*11)*8*q,-110*q*(2-q));
+    c.globalAlpha=clamp(1-q*q*1.1,0,1)*.8;
+    c.filter="grayscale(1) brightness(1.7) sepia(.3) hue-rotate(150deg)";
+  }
+  const moving=G.hs==="dash"||G.hs==="back"||G.hs==="dodge";
+  const heavy=G.hs==="home"&&!G.walk&&!G.hurt&&!G.meteorCast&&G.dead<=0&&G.enemies.find(e=>!e.dead&&(e.boss||e.move==="slam"||e.move==="charge")&&e.atk>0&&e.atk<e.wind&&e.wind-e.atk<.22&&e.x-hx<=meleeRange(e)+24);
+  const brace=heavy?clamp(1-(heavy.wind-heavy.atk)/.22,0,1):0;
+  if(brace){
+    c.translate(hx,hy);c.rotate(-.13*brace);c.scale(1+.04*brace,1-.08*brace);c.translate(-hx,-hy);
+  }
+  if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)}
+  if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-.22*Math.sin(Math.PI*Math.min(1,1-G.dodgeT/DODGE_T)));c.translate(-hx,-hy);c.globalAlpha=.75} // lean into the dash, back on the retreat
+  // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
+  // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
+  const bq=G.hs==="combo"&&G.blendPose!=null?clamp(G.swT/BLEND_T,0,1):1;
+  if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
+    const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
+    if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
+    let rot=r+.14*aerialDive()+swing*(stroke?.arc??0)*.15;
+    if(G.blendRot!=null&&bq<1)rot=G.blendRot+(rot-G.blendRot)*bq;
+    if(!ink)G.lastRot=rot;
+    c.translate(hx,hy);c.rotate(rot);c.scale(sx,sy);c.translate(-hx,-hy)}
+  if(ink)c.filter=ink;
+  else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
+  const hw=(G.walk||moving)&&G.dead<=0;
+  // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
+    weaponTip:toWorld?tip=>{
+      const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
+      const beat=G.t-G.swT;
+      if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}
+      const p=toWorld.transformPoint(tip),last=weaponTrail.at(-1);
+      if(!last||Math.hypot(p.x-last.x,p.y-last.y)>2)weaponTrail.push({x:p.x,y:p.y,t:G.t});
+      if(weaponTrail.length>8)weaponTrail.shift();
+    }:null});
+  c.filter="none";c.restore();
+  if(!ink)drawWeaponTrail(c);
+  drawShots(c);drawFx(c);
+  // particles & floats
+  for(const p of G.parts){c.globalAlpha=clamp(1-p.t/p.l,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill()}
+  c.globalAlpha=1;
+  for(const f of G.floats){
+    const pop=1+(f.big?.7:.5)*Math.max(0,1-f.t/.14); // numbers pop in large and settle
+    c.save();c.translate(f.x,f.y);c.scale(pop,pop);
+    c.globalAlpha=clamp(1.4-f.t*1.2,0,1);c.font=`400 ${f.big?24:16}px "Russo One",sans-serif`;c.textAlign="center";
+    c.lineWidth=4;c.strokeStyle="#2a1a2e";c.strokeText(f.txt,0,0);c.fillStyle=f.big&&f.t<.08?"#fff":f.col;c.fillText(f.txt,0,0);
+    c.restore();
+  }
+  c.globalAlpha=1;c.restore();
+  hud(c);
+  // Screen-space text stays legible as the camera widens.
+  for(const e of G.enemies){
+    if(!e.ritual||!e.atk||e.dead||e.hit>=e.hits.length)continue;
+    const left=e.hits[e.hit]-e.atk,now=left<=.25;
+    const cue=now?"DODGE NOW":e.breakable?"FINISHER OR SPECIAL":"DODGE";
+    c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";
+    c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";
+    c.fillStyle=now?"#ffda54":e.breakable?"#7dffda":"#fff";
+    const label=(MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
+    c.strokeText(label,10,76);c.fillText(label,10,76);
+    c.restore();
+  }
+}
+function hud(c){
+  // minimal: hp bar (with number) and distance side by side
+  const y=10,h=18,dw=62,bw=W-16-dw-MENU_W-16; // menu button sits at the right end of this row
+  c.fillStyle="#000a";c.fillRect(8,y,bw,h);
+  c.fillStyle="#e0554d";c.fillRect(8,y,bw*clamp(G.hp/stats.maxHp,0,1),h);
+  c.fillStyle="#fff";c.font="400 11px 'Russo One',sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillText(Math.ceil(G.hp)+" / "+stats.maxHp,8+bw/2,y+h/2+.5);
+  if(!practice){const xw=bw-28;c.fillStyle="#000a";c.fillRect(36,31,xw,6);c.fillStyle=G.lvlFlash>0?"#ffd95a":"#6fd3ff";c.fillRect(36,31,xw*clamp(G.xpShow,0,1),6);
+    c.fillStyle="#fff";c.font="400 10px 'Russo One',sans-serif";c.fillText("L"+S.lvl,21,34.5)}
+  const dx=W-8-MENU_W-8-dw;
+  c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
+  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
+  if(G.mod||G.tier){const t=[G.tier?"T"+(G.tier+1):"",G.mod?G.mod.toUpperCase():""].filter(Boolean).join(" · ");c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10;c.fillStyle="#000a";c.fillRect(dx+dw-tw,y+h+2,tw,13);c.fillStyle="#9fdcff";c.fillText(t,dx+dw-tw/2,y+h+9)} // active biome modifier stays readable after its toast
+  if(practice){
+    const label=enemyName(practice)+"  ·  NOT SAVED";
+    c.save();c.strokeStyle="#24162c";c.lineWidth=3;c.lineJoin="round";c.strokeText(label,W/2,43);
+    c.fillStyle="#fff4cc";c.fillText(label,W/2,43);c.restore();
+  }
+  c.textBaseline="alphabetic";
+}

@@ -1,0 +1,68 @@
+"use strict";
+
+/* ============ UI: stats ============ */
+const GLOW=4000,glowAt={}; // ms an unlocked row glows; not saved
+const names=a=>a.slice(0,2).map(s=>s.name).join(", ")+(a.length>2?" +"+(a.length-2):"");
+function renderStats(){
+  const{found,lost}=enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
+  const now=Date.now();
+  if(found.length){
+    for(const s of found)glowAt[s.id]=now;
+    const mv=found.filter(s=>s.kind==="move");
+    toast(mv.length?"⚡ New move: "+names(mv):"✨ New stat: "+names(found),"#ffd95a");
+  }else if(lost.length)toast("Relocked: "+names(lost)+" (points back)","#ffb04a");
+  const f=free();
+  const bd=$("#badge");bd.textContent=f;bd.classList.toggle("on",f>0);
+  let h=`<div id="pts"><span>Points to spend</span><b>${f}</b><button id="mult" data-s="#">${mult==="max"?"MAX":"x"+mult}</button><button id="respec" data-s="*">${undoSnap?"UNDO":"RESPEC"}</button></div>`;
+  const row=s=>{
+    const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
+    // the negative delay keeps the glow's phase when the list re-renders mid-animation
+    return `<div class="row ${s.kind}${age<GLOW?" new":""}"${s.kind==="move"&&v>0?` data-mv="${s.id}"`:""}${age<GLOW?` style="animation-delay:-${age}ms"`:""}>${s.kind==="move"&&v>0?'<div class="cd"></div><div class="cs"></div>':""}<div class="ic">${s.ic}</div>
+      <div class="nm">${s.name}<small>${s.fx?fxText(s,v):s.d}${s.kind==="move"&&v>0?` · Tap to use · ${Math.round(moveCd(s.id))}s`:""}</small></div>
+      <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
+  };
+  // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
+  // Special moves stay pinned on top (owner, 2026-12-19) so new unlocks never push them out of thumb reach: usable ones
+  // first, then the rest of the moves, then the other stats newest first.
+  const order=[...S.order].reverse().filter(id=>STAT[id].kind!=="base"),mvs=order.filter(id=>STAT[id].kind==="move");
+  for(const id of[...mvs.filter(id=>S.stats[id]>0),...mvs.filter(id=>!(S.stats[id]>0)),...order.filter(id=>STAT[id].kind!=="move")])h+=row(STAT[id]);
+  for(const s of STATS)if(s.kind==="base")h+=row(s);
+  // Locked rows show only the frontier (every prerequisite stat already open) so the list hints at more without listing the whole tree.
+  const lockRow=s=>`<div class="row lk"><div class="ic"><b>${s.ic}</b></div><div class="nm">???<small>${Object.entries(s.req).map(([k,n])=>{const c=Math.min(S.stats[k]||0,n);return`<span class="${c>=n?"met":""}">${STAT[k].name} ${c}/${n}</span>`}).join(" · ")}</small></div><div class="lock">🔒</div></div>`;
+  const next=STATS.filter(s=>!unlocked(s)&&Object.keys(s.req).every(k=>S.order.includes(k)));
+  for(const s of next)h+=lockRow(s);
+  const hid=STATS.length-S.order.length-next.length;
+  if(hid>0)h+=`<div class="empty">+${hid} more to discover</div>`;
+  h+=`<div class="empty">Stats are free to reallocate any time. Stuck on a boss? Rebuild.</div>`;
+  const pg=$("#stats");pg.innerHTML=h;if(found.length)pg.scrollTop=0;save();
+}
+// x1 / x5 / MAX buys or refunds several points per tap; holding a +/- button repeats it (the list is long).
+// RESPEC keeps one undo snapshot until the next manual change, so a mis-tap costs nothing.
+let mult=1,undoSnap=null,held=false,holdT=0,holdI=0;
+function step(id,d){
+  const s=STAT[id],v=S.stats[id];let n=mult==="max"?99:mult;
+  n=d>0?Math.min(n,free(),s.cap-v):Math.min(n,v);
+  if(n<=0)return false;
+  S.stats[id]+=d*n;undoSnap=null;renderStats();return true;
+}
+const holdStop=()=>{clearTimeout(holdT);clearInterval(holdI)};
+$("#stats").addEventListener("pointerdown",e=>{
+  const b=e.target.closest("button[data-d]");held=false;holdStop();if(!b)return;
+  const id=b.dataset.s,d=+b.dataset.d;
+  holdT=setTimeout(()=>{holdI=setInterval(()=>{held=true;if(!step(id,d))holdStop()},110)},400);
+});
+for(const ev of["pointerup","pointercancel"])window.addEventListener(ev,holdStop);
+$("#stats").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-s]");
+  if(!b){const r=e.target.closest("[data-mv]");if(r)useMove(r.dataset.mv);return}
+  if(held){held=false;return} // the hold already applied this press
+  const id=b.dataset.s,d=+b.dataset.d;
+  if(id==="#"){mult=mult===1?5:mult===5?"max":1;renderStats();return}
+  if(id==="*"){
+    if(undoSnap){S.stats=undoSnap.stats;S.order=undoSnap.order;undoSnap=null;renderStats();return}
+    if(!spent())return;
+    undoSnap={stats:{...S.stats},order:[...S.order]};
+    for(const k in S.stats)S.stats[k]=0;renderStats();toast("Respec done. Tap UNDO to restore","#ffe2a0");return;
+  }
+  step(id,d);
+});
