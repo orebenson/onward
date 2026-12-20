@@ -248,11 +248,12 @@ function drawBossBar(c){
 function drawArena(c,boss){
   const a=G.arena||0;if(a<.01)return;
   const x0=-VIEW_MARGIN-20,w=VIEW_W+40,h=H*VIEW_W/W+20; // margin covers screen shake
-  const hue=boss?(G.arenaHue=boss.hue):G.arenaHue||0;
+  const low=boss&&boss.hp<=boss.maxHp*.2,beat=low?Math.pow(Math.max(0,Math.sin(G.t*8)),6):0; // low-HP heartbeat: a double-thump red pulse
+  const hue=low?0:boss?(G.arenaHue=boss.hue):G.arenaHue||0;
   c.save();
   const k=1+G.pullback;c.translate(W/2+G.pan,GY);c.scale(k,k);c.translate(-W/2,-GY); // undo frameLane so the tint always fills the screen
   const g=c.createRadialGradient(x0+w/2,h*.62,h*.18,x0+w/2,h*.62,h*.85);
-  g.addColorStop(0,`hsla(${hue} 70% 35% / 0)`);g.addColorStop(1,`hsla(${hue} 75% 22% / ${.5*a})`);
+  g.addColorStop(0,`hsla(${hue} 70% 35% / 0)`);g.addColorStop(1,`hsla(${hue} 75% 22% / ${Math.min(1,(.5+.5*beat)*a)})`);
   c.fillStyle=g;c.fillRect(x0,0,w,h);
   if(!reducedEffects){
     c.globalCompositeOperation="lighter";c.fillStyle="#ff9a3a";
