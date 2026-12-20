@@ -467,6 +467,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Ground drops (2026-12-20): item art drawn frameless, larger, with a rarity glow (owner: no little circles).
 - Boss minions (2026-12-20, step 5a): bosses past 1,500 m summon three swarm foes at phase 2.
 - Audio upgrade (2026-12-20, step 4c): boss roar, heavy warning stinger, boss music pulse, low-HP heartbeat. Step 4 of the boss spectacle plan is done.
+- Locked specials always listed (2026-12-20): every special move not yet unlocked shows in the STATS list greyed with a SPECIAL MOVE tag and its requirement progress (name still ???), so players can target them. Other locked rows keep the frontier-only rule. (Decided, owner request.)
+- Balance pass 2 (2026-12-20, proposed, from 3 bot playtests: all died around 400-500 m, skilled play only reached 1.35 km vs 1.2 km for mashing): death costs 50 m (was 100), early enemy damage `3+0.7·lvl` (was 0.9), Whirlwind needs Crit 4 / Rhythm 3 / Fury 3 (was 6/4/4). Open: dodges still add little over mashing; retest with a bot that buys a special.
 - Ambient particles per biome (2026-12-20, step 4b).
 - Boss kill-cam (2026-12-20, step 4a): longer slow-mo, flash, shard shower and VICTORY! pop.
 - Ground drops (2026-12-20, step 3 of the boss spectacle plan): gear pops out of foes, glows by rarity and magnets to the hero.
