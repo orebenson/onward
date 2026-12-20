@@ -92,11 +92,13 @@ function whiff(){
   const tp=weaponTrail.at(-1)||{x:G.hx+60,y:GY-70};floatText(tp.x,tp.y-10,"MISS","#d8d8d8");
   for(const p of weaponTrail)G.parts.push({x:p.x,y:p.y,vx:rnd(-10,10),vy:rnd(-12,-4),g:0,t:0,l:.35,col:"#ffffffaa",r:2});
 }
+const COUNTER_MULT=1.5,COUNTER_WINDOW=6; // owner, 2026-12-20: the attack after a successful dodge hits harder; unused, it fades after COUNTER_WINDOW s
 function heroHit(tgt,i){
   const fin=i===2;
   if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
-  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg=Math.round(dmg);
+  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;
+  const counter=G.counterT>0;if(counter){dmg*=COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
   const low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
   const cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
   const cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
@@ -208,11 +210,11 @@ function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){if(!practice)beastLog(e);G.fails=0;sfx("slam");killCam(e);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}
-  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss,e.x)}
+  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.x)}
 }
 function updateFx(dt){
   G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);
-  lootUpdate(dt);musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
+  G.counterT=Math.max(0,(G.counterT||0)-dt);moonUpdate(dt);lootUpdate(dt);musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
   G.streakT=Math.max(0,(G.streakT||0)-dt);
   for(const e of G.enemies)if(e.boss&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&G.dist>=BOSS_ADDS_FROM)summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   for(const e of G.enemies)if(e.boss&&e.p2&&e.dead<=0&&!reducedEffects&&(e.ember=(e.ember||0)-dt)<=0){e.ember=.07;burst(e.x+rnd(-30,30)*e.size,GY-rnd(10,90)*Math.min(e.size,1.6),"#ff7a2a",1)} // ember aura

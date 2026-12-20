@@ -105,6 +105,8 @@ function biomeMod(){
   const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length];
   return BIOME_MOD[b?.name]?{key:BIOME_MOD[b.name][0],text:b.name.toUpperCase()+" · "+BIOME_MOD[b.name][1]}:null;
 }
+// Blood Moon (owner, 2026-12-20: trigger on a combo of distance and a timer): see moonUpdate in campaign.js.
+const MOON_FROM=1000,MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
 const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
@@ -125,13 +127,13 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
   const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
-  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
+  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier*(G.moon?MOON_HP:1),dmM=(G.moon?MOON_DMG:1)*ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
   const e={boss,horror:HORRORS[rig],elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((16+lvl*9)*hpM),
     dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
-    xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier)}; // XP follows only the square root of the depth HP, so levels do not run away
+    xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier*(G.moon?MOON_XP:1))}; // XP follows only the square root of the depth HP, so levels do not run away
   if(e.style==="block")e.cd=1.1;
   e.arch=ARCH[rig];
   if(boss)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);

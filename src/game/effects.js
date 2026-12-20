@@ -296,6 +296,20 @@ function drawAmbient(c){
   }
   c.restore();
 }
+// Blood Moon look: a red wash with a dark edge and a crimson moon high in the sky, eased in and out by G.moonA.
+function drawMoon(c){
+  const a=G.moonA||0;if(a<.01)return;
+  const w=VIEW_W,h=H*VIEW_W/W,x0=-VIEW_MARGIN;
+  c.save();const k=1+G.pullback;c.translate(W/2+G.pan,GY);c.scale(k,k);c.translate(-W/2,-GY);
+  const g=c.createRadialGradient(x0+w/2,h*.6,h*.2,x0+w/2,h*.6,h*.9);
+  g.addColorStop(0,`rgba(140,0,20,${.14*a})`);g.addColorStop(1,`rgba(60,0,10,${.5*a})`);
+  c.fillStyle=g;c.fillRect(x0-20,0,w+40,h+20);
+  const mx=x0+w*.78,my=h*.17,pulse=1+.03*Math.sin(G.t*2);
+  c.globalAlpha=a;const gl=c.createRadialGradient(mx,my,10,mx,my,70*pulse);gl.addColorStop(0,"rgba(255,60,60,.55)");gl.addColorStop(1,"rgba(255,60,60,0)");
+  c.fillStyle=gl;c.fillRect(mx-80,my-80,160,160);
+  c.fillStyle="#c4121f";c.beginPath();c.arc(mx,my,24*pulse,0,TAU);c.fill();c.fillStyle="#8e0b16";c.beginPath();c.arc(mx-7,my-4,6,0,TAU);c.arc(mx+8,my+8,4,0,TAU);c.fill();
+  c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
