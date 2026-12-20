@@ -55,6 +55,7 @@ function beginAttack(e){
   e.move=e.style==="command"?(e.phase===2&&e.cycle%2?"flurry":"slam"):e.style;
   e.cycle++;
   e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
+  if(e.boss&&!practice&&e.hp<=e.maxHp*.2){e.tempo*=.85;if(!e.last){e.last=true;floatText(e.x,GY-140*Math.min(e.size,1.6),"FINAL STAND!","#ff4a3a",true)}} // low-HP enrage (plan step 2): a little faster
   e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
   if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
@@ -239,7 +240,7 @@ function drawEnemy(c,e,t,noBar,ink){
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
     rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
-      filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
+      filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();
