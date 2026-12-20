@@ -2,7 +2,7 @@
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));gearBadge();if(t.dataset.p==="beast")renderBeast();
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));gearBadge();
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===t.dataset.p));
 });
 
@@ -21,6 +21,9 @@ if(practice)$("#reset").hidden=true; // Practice has no campaign save to reset
 function menuShow(on){$("#menu").classList.toggle("on",on);$("#menuBtn").classList.toggle("on",on);$("#menuBtn").setAttribute("aria-expanded",on)}
 $("#menuBtn").onclick=e=>{e.stopPropagation();menuShow(!$("#menu").classList.contains("on"))};
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#menuBtn"))menuShow(false)});
+// The bestiary lives in the menu, not the tab row: it shows in the panel with both tabs unlit; a tab click returns.
+$("#beastBtn").onclick=()=>{menuShow(false);document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="beast"));renderBeast()};
 $("#atk").addEventListener("pointerdown",e=>{e.preventDefault();attackTap()});
 $("#dodge").addEventListener("pointerdown",e=>{e.preventDefault();dodgeTap()});
 // The biggest special moves take over the whole phone screen, menu included. The game canvas keeps drawing the scene
