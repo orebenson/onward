@@ -388,6 +388,21 @@ Build order if confirmed: weapon classes, then packs, then reactions.
 
 - Gear stat numbers (placeholder): rarity by unlock distance (up to 200 m Common, 1 stat; up to 600 m Rare, 2 stats; beyond that Epic, 2 stats; boss rares Legendary, 3 stats), multipliers 1 / 1.6 / 2.3 / 3.2. Base values per slot: weapon dmg% 6, crit 3, crit dmg 15, finisher 8, leech 2; armour HP% 8, guard 4, regen 0.2; helmet crit 2, guard 3, XP 6, special cooldown 4; shield guard 5, HP% 6, regen 0.2. Which stats a piece has is fixed per piece (a hash of its id). Default kits count too, as Common. Bot check: balanced, tap every 0.5 s, 200 s gave 995 m and 0 deaths, close to before.
 
+### Boss spectacle and drops plan (2026-12-20, proposed, plan only, nothing built)
+
+Why: owner asked for Terraria-style boss battles and a cooler, more immersive look. Picked through a yes/no Q&A on a longer list of ideas. Build one system at a time, checked at 390x844, in this order (order not confirmed).
+
+**Wanted**
+1. **Boss presentation:** intro name card ("Boss has awoken!") with camera pull-back, letterbox and roar; large named HP bar with a phase notch and a trailing damage ghost; arena dressing (boss-coloured sky tint, drifting embers, dust or fog, reusing the eclipse); boss text pops (PHASE 2!, ENRAGED!, STAGGERED!, PERFECT DODGE!, combo counter) that stack up the screen like the existing floating text.
+2. **Fight changes:** visible phase-2 look (tint, glow, aura, possibly part swaps through `rig/detail.js`); low-HP enrage with a heartbeat vignette; minions summoned by bosses; breakable parts and exposed weak points.
+3. **Ground drops:** items visibly fall to the ground when enemies die and the hero picks them up automatically by walking through them (Borderlands style). Replaces the loot bag idea. Boss drops could burst out with a rarity-coloured beam.
+4. **Spectacle and audio:** finisher kill-cam (longer slow-mo, shatter, loot burst), weapon trails and ambient particles, audio upgrade (boss music swap, roars, telegraph stingers, low-HP heartbeat).
+5. **Progression:** boss bestiary; Blood Moon style events.
+
+**Not wanted:** arena hazards, loot bag reveal, summon items.
+
+**Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -418,6 +433,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Design only, no code (2026-12-20): Boss spectacle and drops plan added under Proposed from an owner Q&A (intro card, boss HP bar, phase looks, enrage, minions, ground drops with auto-pickup, kill-cam, audio, bestiary, Blood Moon).
 - Moved the browser entry point and both studios to the repository root. The game loads CSS from `styles/game.css` and ordered classic scripts from `src/game/` without a build step. Earlier log entries retain their original paths.
 - Difficulty step 8 (2026-12-19): route tiers from 7,000 m (HP x1.5, damage x1.25, XP x1.2 per tier), toast and T2 tag.
 - Difficulty step 7 (2026-12-19): biome modifiers from the second route pass (Chill, Mire, Burn, Eclipse) with a toast and a tag under the distance.
