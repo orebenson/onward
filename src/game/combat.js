@@ -210,6 +210,7 @@ function killEnemy(e){
   if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP)dropGear(e.boss)}
 }
 function updateFx(dt){
+  G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);
   G.streakT=Math.max(0,(G.streakT||0)-dt);
   for(const e of G.enemies)if(e.boss&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   if(G.bossCard&&(G.bossCard.t+=dt)>=BOSS_INTRO)G.bossCard=null;

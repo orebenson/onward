@@ -414,7 +414,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 1a. Boss intro card (2026-12-20): letterbox bars, "A BOSS HAS AWOKEN" name card that slams in, slam sound and shake for 1.5 s. Overlay only, fight timing unchanged; reduced effects drops the shake. `bossIntro`, `drawBossIntro` in `effects.js`.
 - [x] 1b. Big boss HP bar (2026-12-20): wide named bar under the HUD, ten segments, a notch at 50% (turns orange with a PHASE 2 tag below it), pale ghost trailing real damage. The small bar over the boss stays for the attack wind-up. `drawBossBar` in `effects.js`.
 - [x] 1c. Boss text pops (2026-12-20): STAGGER and ENRAGED already existed; added PHASE 2! over any boss at 50% (shake and slam), PERFECT DODGE (gold, with a chime) when a dodge avoids a heavy, and a combo counter ("x3 HIT" from the third landed hit, blue, gold from x6, orange from x10; resets after 2.5 s or when the hero is hurt). All stack up the screen like damage numbers.
-- [ ] 1d. Arena dressing. [ ] Steps 2 to 6.
+- [x] 1d. Arena dressing (2026-12-20): while a boss lives the screen takes an edge vignette in the boss's own hue and embers drift up (eases in and out; reduced effects keeps the tint only). `drawArena` in `effects.js`. Step 1 is complete.
+- [ ] Steps 2 to 6.
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -448,6 +449,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Arena dressing (2026-12-20, step 1d): boss-hue vignette and drifting embers during boss fights. Step 1 of the boss spectacle plan is done.
 - Boss text pops (2026-12-20, step 1c): PHASE 2!, PERFECT DODGE and a hit combo counter.
 - Boss HP bar (2026-12-20, step 1b of the boss spectacle plan): wide named bar with ten segments, a phase notch and a trailing damage ghost.
 - Boss intro card (2026-12-20, step 1a of the boss spectacle plan): letterbox, name card, slam and shake for 1.5 s on every boss spawn; replaces the boss warning toast.
