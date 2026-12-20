@@ -87,7 +87,7 @@ function addAffixes(e){
   if(e.hasted){e.spd*=1.4;e.haste=.7}
   if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
 }
-function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);foe.size*=.85}
+function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);if(RIG.chars[foe.rig].motion)foe.size*=.85}
 const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_BOSS_CAP=3,ADAPT_ELITE_CAP=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
@@ -115,15 +115,14 @@ function bossScale(id,p){
     Math.min(6,1.7+p.unlock/1500+(p.unlock>=3500?.65:0));
   return Math.max(p.scale,ratio*height("samurai")/height(id));
 }
-// Alternate height bands so even the first single-rig stretch has distinct silhouettes.
-function fieldScale(p){
-  if(practice)return p.scale;
-  const i=G.foeCount++;
-  return p.scale*([.71,1.43,1][i]??(i%2?rnd(1.12,1.44):rnd(.68,.96)));
+// Family describes behaviour. Only rigs with custom anatomy have a motion map.
+function enemyScale(id,p,boss){
+  if(!RIG.chars[id].motion)return 1;
+  return boss?bossScale(id,p):p.scale;
 }
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
-  const p=RIG.manifest.combat[rig],size=boss?bossScale(rig,p):fieldScale(p);
+  const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
   const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
   const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier,dmM=ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;

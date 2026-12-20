@@ -1,0 +1,280 @@
+{
+  "id": "briar_warden",
+  "enemy": "small",
+  "bones": {
+    "antler_far": [
+      134,
+      57
+    ],
+    "antler": [
+      80,
+      55
+    ],
+    "foot_far": [
+      127,
+      145
+    ],
+    "foot_near": [
+      81,
+      145
+    ],
+    "hammer_arm": [
+      133,
+      101
+    ],
+    "trunk": [
+      101,
+      116
+    ],
+    "mask": [
+      111,
+      85
+    ],
+    "canopy": [
+      111,
+      60
+    ],
+    "robin": [
+      113,
+      25
+    ],
+    "knuckle_arm": [
+      67,
+      103
+    ],
+    "moss": [
+      65,
+      99
+    ]
+  },
+  "parts": {
+    "antler_far": {
+      "bone": "antler_far",
+      "size": [
+        80,
+        63
+      ],
+      "anchor": [
+        4,
+        49
+      ],
+      "rotation": 0
+    },
+    "antler": {
+      "bone": "antler",
+      "size": [
+        83,
+        66
+      ],
+      "anchor": [
+        74,
+        50
+      ],
+      "rotation": 0
+    },
+    "foot_far": {
+      "bone": "foot_far",
+      "size": [
+        67,
+        62
+      ],
+      "anchor": [
+        35,
+        17
+      ],
+      "rotation": 0
+    },
+    "foot_near": {
+      "bone": "foot_near",
+      "size": [
+        67,
+        62
+      ],
+      "anchor": [
+        36,
+        17
+      ],
+      "rotation": 0
+    },
+    "hammer_arm": {
+      "bone": "hammer_arm",
+      "size": [
+        88,
+        59
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "rotation": 0
+    },
+    "trunk": {
+      "bone": "trunk",
+      "size": [
+        91,
+        83
+      ],
+      "anchor": [
+        43,
+        36
+      ],
+      "rotation": 0
+    },
+    "mask": {
+      "bone": "mask",
+      "size": [
+        92,
+        87
+      ],
+      "anchor": [
+        46,
+        51
+      ],
+      "rotation": 0
+    },
+    "canopy": {
+      "bone": "canopy",
+      "size": [
+        113,
+        64
+      ],
+      "anchor": [
+        60,
+        53
+      ],
+      "rotation": 0
+    },
+    "robin": {
+      "bone": "robin",
+      "size": [
+        41,
+        24
+      ],
+      "anchor": [
+        21,
+        24
+      ],
+      "rotation": 0
+    },
+    "knuckle_arm": {
+      "bone": "knuckle_arm",
+      "size": [
+        69,
+        88
+      ],
+      "anchor": [
+        51,
+        17
+      ],
+      "rotation": 0
+    },
+    "moss": {
+      "bone": "moss",
+      "size": [
+        71,
+        47
+      ],
+      "anchor": [
+        41,
+        29
+      ],
+      "rotation": 0
+    }
+  },
+  "prepare": {
+    "antler_far": -10,
+    "antler": -4,
+    "foot_far": 0,
+    "foot_near": 0,
+    "hammer_arm": -56,
+    "trunk": -6,
+    "mask": -8,
+    "canopy": -7,
+    "robin": -13,
+    "knuckle_arm": 26,
+    "moss": 14
+  },
+  "motion": {
+    "antler_far": [
+      -2,
+      -5,
+      7
+    ],
+    "antler": [
+      2,
+      5,
+      9
+    ],
+    "foot_far": [
+      0,
+      11,
+      0
+    ],
+    "foot_near": [
+      0,
+      -11,
+      0
+    ],
+    "hammer_arm": [
+      -3,
+      -9,
+      17
+    ],
+    "trunk": [
+      1,
+      3,
+      5
+    ],
+    "mask": [
+      2,
+      -4,
+      9
+    ],
+    "canopy": [
+      1,
+      3,
+      8
+    ],
+    "robin": [
+      6,
+      9,
+      12
+    ],
+    "knuckle_arm": [
+      3,
+      12,
+      -57
+    ],
+    "moss": [
+      2,
+      5,
+      -18
+    ]
+  },
+  "draw_order": [
+    "antler_far",
+    "antler",
+    "foot_far",
+    "foot_near",
+    "hammer_arm",
+    "trunk",
+    "mask",
+    "canopy",
+    "robin",
+    "knuckle_arm",
+    "moss"
+  ],
+  "combat": {
+    "family": "briar_warden",
+    "unlock": 0,
+    "style": "chop",
+    "scale": 1.42,
+    "health": 1.16,
+    "speed": 0.85,
+    "power": 0.98,
+    "windup": 0.94,
+    "recovery": 0.54,
+    "cooldown": 1.25,
+    "frontExtent": 113
+  }
+}

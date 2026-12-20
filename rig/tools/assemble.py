@@ -162,6 +162,7 @@ def build_view():
    return '\n'.join(game[i:j+1])
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
   stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
+  scales=span('const HORRORS=',lambda l:l=='}')+'\n'+span('function enemyScale(',lambda l:l=='}')
   # Keep the move player on the campaign's casting and impact code (the studio re-cuts these spans live; see view.html).
   moves='\n'.join([span('const foeScale=',lambda l:l.startswith('const RANK=')),
    span('const DASH=',lambda l:l.startswith('// A finisher checks')),
@@ -174,9 +175,9 @@ def build_view():
   weapons=(root.parent/'src/game/weapon-moves.js').read_text()
   fallback='if(typeof weaponExchange==="undefined"){Object.assign(globalThis,(()=>{'+weapons+';return {WEAPON_COMBAT,ARMOUR_COMBAT,BLADE_EXCHANGES,weaponExchange,weaponStrokePose}})())}'
   # The studio splices the live game code in at load; this embedded copy is only its offline fallback.
-  copy=json.dumps({'stats':stats,'moves':moves}).replace('</','<\\/')
+  copy=json.dumps({'stats':stats,'scales':scales,'moves':moves}).replace('</','<\\/')
   viewer=(root/'tools/view.html').read_text().replace('/*FONT*/',font).replace('/*WOOD*/',wood).replace('/*WORLD*/',world).replace('/*DETAIL*/',(root/'detail.js').read_text()).replace('/*WEAPON_FALLBACK*/',fallback).replace('<!--STUDIO_FALLBACK-->','<script type=application/json id=studio-fallback>'+copy+'</script>',1)
-  (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars)])))
+  (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars),load(root/'rig/manifest.json')['points']])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()
  else:render(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else 'open',{k:v for k,v in (a.split('=',1) for a in sys.argv[3:]) if k!='state'},state=dict(a.split('=',1) for a in sys.argv[3:]).get('state','armed')).save('pose.png')

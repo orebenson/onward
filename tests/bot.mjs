@@ -53,15 +53,47 @@ function opening() {
     if (!e) continue;
     if (!seen.has(e)) {
       seen.add(e);
-      heights.push({rig:e.rig, scale:e.size, distance:Math.floor(G.dist)});
-      if (heights.length === 3) break;
+      const height = (RIG.master.ground[1]-rigPt(e.rig,"bar")[1])*foeScale(e);
+      check(Number.isFinite(height) && height > 0, "Invalid height for " + e.rig);
+      if (!RIG.chars[e.rig].motion) check(e.size === 1, "Rescaled humanoid " + e.rig);
+      heights.push({rig:e.rig, height, scale:e.size, distance:Math.floor(G.dist)});
+      if (heights.length === 3) {
+        bot.until(()=>e.x-G.hx <= heroReach(e)+1);
+        break;
+      }
     }
     if (e.x-G.hx <= heroReach(e) && G.t-G.lastTap > .25) tap("#atk");
   }
   check(heights.length === 3 && !G.dead, "Failed to reach three foes");
-  check(Math.max(...heights.map(e=>e.scale)) > 1.3*Math.min(...heights.map(e=>e.scale)),
-    "Opening silhouettes too similar " + JSON.stringify(heights));
+  const [short,hero,tall]=heights;
+  check(short.rig==="burrhog" && hero.rig==="bandit_raider" && tall.rig==="briar_warden",
+    "Unexpected opening lineup "+JSON.stringify(heights));
+  check(short.height<hero.height*.8 && tall.height>hero.height*1.4,"Opening silhouettes too similar");
   return {heights};
+}
+
+function sizing() {
+  const {check} = bot;
+  const ids = Object.values(RIG.manifest.enemies).flat().filter(id=>!RIG.chars[id].motion);
+  check(ids.length > 0, "No hero-skeleton enemies found");
+  for (const id of ids) {
+    G.dist = Math.max(SWARM_FROM, RIG.manifest.combat[id].unlock);
+    for (const mode of ["normal","elite","swarm"]) {
+      const foe = makeEnemy(lvlHere(), false, id, mode === "elite");
+      if (mode === "swarm") swarmify(foe);
+      check(foe.size === 1 && foeScale(foe) === RIG_K, id + " " + mode + " scale " + foe.size);
+    }
+  }
+  G.dist = 1750;
+  G.nextSpawn = G.nextBoss = Infinity;
+  bot.until(()=>G.hs === "home");
+  const strider = makeEnemy(lvlHere(), false, "hollow_strider");
+  G.enemies.push(strider);
+  bot.until(()=>strider.atk);
+  const heightRatio = (RIG.master.ground[1]-rigPt(strider.rig,"bar")[1])*strider.size /
+                      (RIG.master.ground[1]-rigPt("samurai","bar")[1]);
+  check(heightRatio>1.8 && heightRatio<2.1, "Strider height " + heightRatio);
+  return {rigs:ids, checks:ids.length*3, heightRatio};
 }
 
 function stamina() {
@@ -219,11 +251,23 @@ async function smoke(page, base) {
     save();
     bot.check(saved && localStorage.getItem(KEY) === saved, "Practice changed the save");
   }, saved);
+  // Compare the studio's selected actor with actual campaign spawn sizes.
+  const scales = await page.evaluate(()=>Object.fromEntries(
+    Object.entries(RIG.manifest.enemies).flatMap(([pool,ids])=>
+      ids.map(id=>[id, makeEnemy(1,pool==="big",id).size]))));
   await page.goto(base+"rig/");
   await page.waitForSelector("#look .card[data-id=iona]", {state:"attached"});
+  await page.evaluate(expected=>{
+    for (const [id,scale] of Object.entries(expected)) {
+      foe.value=id;
+      battleReset();
+      if (B.id !== id || Math.abs(B.sc-scale)>1e-6 || !Number.isFinite(B.sc))
+        throw Error(id+" preview scale "+B.sc+" vs campaign "+scale);
+    }
+  },scales);
   await page.goto(base+"world/");
   await page.waitForFunction(()=>document.querySelector("#biome")?.options.length && document.querySelector("#location").textContent);
-  return {gear:gear.map(([,id])=>id), reload:true, practice:true, studios:["rig","world"]};
+  return {gear:gear.map(([,id])=>id), reload:true, practice:true, previewSizes:Object.keys(scales).length, studios:["rig","world"]};
 }
 
 const bosses = {
@@ -232,7 +276,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {opening, stamina, darkness, escort, smoke};
+const cases = {opening, sizing, stamina, darkness, escort, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

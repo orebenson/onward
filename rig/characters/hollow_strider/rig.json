@@ -1,0 +1,234 @@
+{
+  "id": "hollow_strider",
+  "enemy": "small",
+  "bones": {
+    "shroud": [
+      102,
+      56
+    ],
+    "leg_far": [
+      110,
+      109
+    ],
+    "arm_far": [
+      123,
+      63
+    ],
+    "spine": [
+      102,
+      86
+    ],
+    "leg_near": [
+      90,
+      111
+    ],
+    "ribcage": [
+      104,
+      66
+    ],
+    "arm_near": [
+      87,
+      62
+    ],
+    "mandible": [
+      129,
+      58
+    ],
+    "mask": [
+      126,
+      47
+    ]
+  },
+  "parts": {
+    "shroud": {
+      "bone": "shroud",
+      "size": [
+        80,
+        61
+      ],
+      "anchor": [
+        65,
+        13
+      ],
+      "rotation": 0
+    },
+    "leg_far": {
+      "bone": "leg_far",
+      "size": [
+        50,
+        93
+      ],
+      "anchor": [
+        13,
+        12
+      ],
+      "rotation": 0
+    },
+    "arm_far": {
+      "bone": "arm_far",
+      "size": [
+        69,
+        121
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "rotation": 0
+    },
+    "spine": {
+      "bone": "spine",
+      "size": [
+        77,
+        104
+      ],
+      "anchor": [
+        33,
+        66
+      ],
+      "rotation": 0
+    },
+    "leg_near": {
+      "bone": "leg_near",
+      "size": [
+        52,
+        92
+      ],
+      "anchor": [
+        35,
+        13
+      ],
+      "rotation": 0
+    },
+    "ribcage": {
+      "bone": "ribcage",
+      "size": [
+        61,
+        57
+      ],
+      "anchor": [
+        28,
+        28
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        61,
+        149
+      ],
+      "anchor": [
+        43,
+        27
+      ],
+      "rotation": 0
+    },
+    "mandible": {
+      "bone": "mandible",
+      "size": [
+        50,
+        38
+      ],
+      "anchor": [
+        15,
+        9
+      ],
+      "rotation": 0
+    },
+    "mask": {
+      "bone": "mask",
+      "size": [
+        75,
+        75
+      ],
+      "anchor": [
+        22,
+        42
+      ],
+      "rotation": 0
+    }
+  },
+  "prepare": {
+    "shroud": 23,
+    "leg_far": 0,
+    "arm_far": 19,
+    "spine": -4,
+    "leg_near": 0,
+    "ribcage": -6,
+    "arm_near": 24,
+    "mandible": 20,
+    "mask": -10
+  },
+  "motion": {
+    "shroud": [
+      5,
+      -11,
+      -26
+    ],
+    "leg_far": [
+      0,
+      11,
+      0
+    ],
+    "arm_far": [
+      3,
+      -9,
+      -17
+    ],
+    "spine": [
+      1,
+      3,
+      5
+    ],
+    "leg_near": [
+      0,
+      -11,
+      0
+    ],
+    "ribcage": [
+      1,
+      2,
+      7
+    ],
+    "arm_near": [
+      -3,
+      10,
+      -57
+    ],
+    "mandible": [
+      4,
+      6,
+      -9
+    ],
+    "mask": [
+      2,
+      4,
+      12
+    ]
+  },
+  "draw_order": [
+    "shroud",
+    "leg_far",
+    "arm_far",
+    "spine",
+    "leg_near",
+    "ribcage",
+    "arm_near",
+    "mandible",
+    "mask"
+  ],
+  "combat": {
+    "family": "hollow_strider",
+    "unlock": 1750,
+    "scale": 1.626,
+    "health": 1.45,
+    "speed": 1.09,
+    "windup": 0.83,
+    "recovery": 0.47,
+    "cooldown": 1.12,
+    "power": 1.22,
+    "frontExtent": 124,
+    "style": "chop"
+  }
+}

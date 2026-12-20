@@ -24,6 +24,8 @@ const MAX_LIVE=6; // was 4: room for a full pile plus shooters
 // Swarms (difficulty plan step 3): from 1.5 km some waves are eight weak copies of one quick foe. Each hit can only kill
 // one, so single-target builds feel slow here and area specials shine; a stacked hero still mows them down.
 const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
+// Introduce each silhouette alone before random packs start forming.
+const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
@@ -48,6 +50,13 @@ function spawnEncounter(dt){
   }
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
+    const opening=G.intro!==null&&G.dist<120&&OPENING_FOES[G.intro];
+    if(opening&&RIG.chars[opening]){
+      G.enemies.push(makeEnemy(lvlHere(),false,opening));
+      G.intro++;
+      G.nextSpawn=G.dist+8;
+      return;
+    }
     const roll=Math.random();
     G.swarm=null;
     const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);

@@ -116,10 +116,12 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <script>/*WORLD*/</script>
 <script>/*DETAIL*/</script>
 <script type=text/plain id=studio-src>
-const [m,chars,assets,ids]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
+const [m,chars,assets,ids,points]=/*DATA*/,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),get=id=>document.getElementById(id),pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,l=>l.toUpperCase())
 if(document.fonts)document.fonts.load('12px "Russo One"') // canvas text only uses the font once it is loaded
 // Player stats and the move/attack code are spliced in at load from the live game page (see the loader at the end), so both pages share one source.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),S={lvl:15,stats:{}}
+const RIG={master:m,chars},rigPt=(id,key)=>points[id]?.[key]
+/*SCALES*/
 /*STATS*/
 // Scenery is the page background of the canvas so exports stay transparent.
 const backdrop=document.createElement('canvas')
@@ -244,11 +246,12 @@ get('play').onclick=()=>playMove()
 move.onchange=rank.onchange=()=>playMove()
 foe.onchange=()=>{renderGear();syncControls();playMove()}
 function showcase(weaponCombo){
- // Studio has no campaign geometry cache. Use the shared reach functions’ unloaded-art paths.
- const strikeFront=()=>null,bodyFront=()=>null,enemyLoadout=()=>null,rigPt=()=>null,RIG_K=K
+ // Use the measured lower silhouette for boss contact, not the overhang of a wing or weapon.
+ const CONTACT=6,RIG_K=K,bodyFront=()=>B.front,enemyLoadout=()=>null
+ const strikeFront=()=>B.framed?(96+CONTACT)/K:null
  const S={lvl:clamp(+get("lvl").value||1,1,99),look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
- const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f}
+ const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f,boss:B.big,rig:B.id}
  const G={t:0,lastTap:-9,chainT:0,taps:0,enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
  const TAU=2*Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),rint=(a,b)=>Math.floor(rnd(a,b+1))
  const pending=[],setTimeout=(fn,ms)=>pending.push({fn,at:elapsed+ms/1000})
@@ -260,7 +263,7 @@ function showcase(weaponCombo){
   if(typeof txt!=='number'){if(move.value==='tempest')chain.push(txt);return}
   total+=txt;hits++
   B.text.length=0
-  float(x/K,Math.max(168,GY/K-155*B.sc),hits===1?txt:total+' · '+hits+' hits',col)
+  float(x/K,B.framed?B.labelY:Math.max(168,GY/K-155*B.sc),hits===1?txt:total+' · '+hits+' hits',col)
  }
  /*MOVES*/
  // Tempest samples learned moves. The studio offers every move regardless of stat unlocks.
@@ -281,7 +284,8 @@ function showcase(weaponCombo){
   },
   tick(raw,width,ground,reach){
    W=VIEW_W=width*K;H=ground*K/GYR;GY=ground*K
-   B.hx=Math.min(width*.31,width-(B.big?155:85)*B.sc-reach)
+   B.hx=B.framed?B.home:Math.min(width*.31,width-85*B.sc-reach)
+   if(HX!==undefined&&G.hx!=null)G.hx+=B.hx*K-HX
    HX=B.hx*K;enemy.x=HX+reach*K
    if(weaponCombo)enemy.x=HX+heroReach(enemy)-12
    B.fx=enemy.x/K
@@ -342,11 +346,14 @@ function showcase(weaponCombo){
    for(const p of G.parts)if(p.t<p.l){c.globalAlpha=1-p.t/p.l;c.fillStyle=p.col;c.fillRect(p.x,p.y,p.r,p.r)}
    c.restore()
    if(document.body.classList.contains('clean'))return
+   const ui=B.AW/600
+   c.save();c.scale(ui,ui)
    c.font='22px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#241009'
    function label(txt,x,y,color){c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)}
-   label(weaponCombo?pretty(S.look.weapon):STAT[move.value].name,B.AW/2,80,'#ffdb80')
-   if(chain.length){c.font='15px "Russo One",sans-serif';label(chain.join(' + '),B.AW/2,105,'#fff');c.font='22px "Russo One",sans-serif'}
-   for(const t of B.text)label(t.txt,t.x,t.y-45*t.t,t.col)
+   label(weaponCombo?pretty(S.look.weapon):STAT[move.value].name,300,60,'#ffdb80')
+   if(chain.length){c.font='15px "Russo One",sans-serif';label(chain.join(' + '),300,85,'#fff');c.font='22px "Russo One",sans-serif'}
+   for(const t of B.text)label(t.txt,t.x/ui,t.y/ui-45*t.t,t.col)
+   c.restore()
   }
  }
 }
@@ -365,7 +372,9 @@ function battleReset(){
  cv.style.transform=''
  preview=null
  const f=chars[foe.value].combat,big=chars[foe.value].enemy==='big'
- Object.assign(B,{id:foe.value,f,big,sc:Math.min(1.6,f.scale||1),ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
+ const sc=enemyScale(foe.value,f,big),framed=big||sc>1
+ const pt=points[foe.value],front=(big?pt.low:pt.hit)[0]-m.ground[0]
+ Object.assign(B,{id:foe.value,f,big,sc,framed,front,ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
   hx:null,fx:null,lift:0,ly:0,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
   H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
  // enemy numbers use the game's formulas (makeEnemy): HP 16+9*level, damage 3+0.9*level, bosses 3.5x HP and 1.3x damage
@@ -387,16 +396,27 @@ function battle(ms){
  if(preview&&preview.time>2.5&&preview.complete()&&repeat.value!=='once')playMove(repeat.value==='all'?1:0)
  let dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
- const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(84+sc*14+(f.frontExtent||0))/K
- // Reserve room behind the hero even when a long blade pushes the preview fighters apart.
- const AW=B.big?Math.max(670,Math.ceil(120+155*sc+heroReach)):535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3
- if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
- if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
+ const [gx,gy]=m.ground,[l,top,r]=points[B.id].body
+ const heroReach=B.framed?96/K+B.front*sc:(96+sc*14+(f.frontExtent||0))/K
+ // Mirror around the ground pivot and frame both actors at contact. Allow
+ // room for a back-swing on the left, recoil on the right and labels above.
+ const left=Math.min(-100,heroReach-(r-gx)*sc),right=heroReach+(gx-l)*sc+76
+ const AW=B.framed?Math.ceil(Math.max(600,(right-left)/.8,((gy-top+20)*sc+26)*w/(h*(GYR-.2)))):535
+ const AH=Math.round(AW*h/w),GY=AH*GYR
+ // A wider logical arena should not create a multi-megapixel surface on a phone.
+ const S=Math.min(3,1600/AW,1800/AH),pw=Math.round(AW*S),ph=Math.round(AH*S)
+ if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+ if(B.hx===null||B.AW!==AW){
+  B.AW=AW;B.home=B.hx=B.framed?(AW-left-right)/2:AW*.2
+  B.fx=B.framed?B.hx+heroReach+48:AW-(B.ranged?90:100*sc)
+ }
+ const fl=f.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
+ B.labelY=GY-(gy-top)*sc+fl-24*AW/535
  if(preview){dt=preview.tick(dt,AW,GY,heroReach);ms=preview.time*1000}
  const dead=B.fHp<=0||B.hHp<=0,live=B.run&&!dead
  if(dead)B.over+=dt // the result stays up until Simulate runs it again
  // movement: melee foes walk in until the hero can reach them; ranged foes hold at the right edge and the hero advances
- const gap=B.fx-B.hx,fStop=B.ranged?AW-90:Math.min(B.hx+foeRange,AW-(B.big?190:100)*sc) // keep wide bosses on screen
+ const gap=B.fx-B.hx,fStop=B.ranged?AW-90:B.hx+heroReach-12/K
  const fMoving=live&&B.F.ph==='idle'&&B.fx>fStop&&gap>heroReach
  const hMoving=live&&!fMoving&&gap>heroReach // the hero advances only once the foe has stopped
  // flight armour (mantle with wings) lifts the hero like the game: +30% travel speed, dips toward the foe on each swing
@@ -406,7 +426,7 @@ function battle(ms){
  if(fMoving)B.fx=Math.max(B.hx+heroReach,B.fx-60*(f.speed||1)*dt)
  const near=B.fx-B.hx<=heroReach+4,fHits=B.ranged||B.fx-B.hx<=heroReach+4
  const hAmp=preview?preview.amp:cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
- if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,GY-150*sc,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
+ if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,B.labelY-12*AW/535,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
   const d=Math.max(1,Math.round(Math.round((3+B.lvl*.9)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
   if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+d,'#ff6a5a')}
@@ -430,7 +450,7 @@ function battle(ms){
  const frame=preview?.accent(),ink=(frame&&!reducedEffects)||preview?.sceneSilhouette()?'brightness(0) invert(1)':null
  if(preview){ctx.setTransform(S,0,0,S,0,0);preview.drawScene(ctx);ctx.resetTransform()}
  if(frame){ctx.setTransform(S,0,0,S,0,0);preview.drawAccent(ctx,frame);ctx.resetTransform()}
- const g=m.ground,fl=chars[B.id].combat.airborne||f.family==='flying'||f.family==='sky_manta'?-18:0
+ const g=m.ground
  const place=(x,y,dir,s)=>new DOMMatrix().scale(S).translate(x,y).scale(dir*s,s).translate(-g[0],-g[1])
  const hDead=B.hHp<=0,fDead=B.fHp<=0
  B.ly=lift
@@ -443,8 +463,9 @@ function battle(ms){
  if(show.checked&&!preview){ctx.setTransform(place(B.hx,GY-lift,1,1));ctx.lineWidth=.6;ctx.strokeStyle='#000';for(const k of Object.keys(chars[id].bones)){ctx.save();hc.bone(k);ctx.beginPath();ctx.arc(0,0,2,0,7);ctx.fillStyle='#ffbd61';ctx.fill();ctx.stroke();ctx.restore()}}
  ctx.setTransform(S,0,0,S,0,0)
  if(preview){preview.draw(ctx);return}
- const bar=(x,y,v,col)=>{ctx.fillStyle='#000a';ctx.fillRect(x-31,y-1,62,7);ctx.fillStyle=col;ctx.fillRect(x-30,y,60*Math.max(0,v),5)}
- bar(B.hx,GY-190-lift,B.hHp/B.hMax,'#6fe08a');bar(B.fx,GY-Math.min(300,150*sc+60)+fl,B.fHp/B.fMax,'#ff6a5a')
+ const ui=AW/535
+ const bar=(x,y,v,col)=>{ctx.save();ctx.translate(x,y);ctx.scale(ui,ui);ctx.fillStyle='#000a';ctx.fillRect(-31,-1,62,7);ctx.fillStyle=col;ctx.fillRect(-30,0,60*Math.max(0,v),5);ctx.restore()}
+ bar(B.hx,GY-170-20*ui-lift,B.hHp/B.hMax,'#6fe08a');bar(B.fx,B.labelY,B.fHp/B.fMax,'#ff6a5a')
  for(const s of B.shots){ctx.fillStyle=s.spell?'#b58cff':'#ffe08a';ctx.beginPath();ctx.arc(s.x,GY-70,s.spell?7:4,0,7);ctx.fill()}
  ctx.font="400 16px 'Russo One',sans-serif";ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#241009'
  for(const t of B.text){ctx.globalAlpha=1-t.t/.8;ctx.strokeText(t.txt,t.x,t.y-t.t*40);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y-t.t*40)}
@@ -636,13 +657,14 @@ let studioGamePaths=[]
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
+   scales:span('const HORRORS=',l=>l==='}')+'\n'+span('function enemyScale(',l=>l==='}'),
    moves:[span('const foeScale=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
     span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}
  }catch(e){console.warn('Character Preview: using the game code embedded at build time',e)}
  const run=document.createElement('script')
- run.text=src.replace('/*STATS*/',()=>code.stats).replace('/*MOVES*/',()=>code.moves)
+ run.text=src.replace('/*SCALES*/',()=>code.scales).replace('/*STATS*/',()=>code.stats).replace('/*MOVES*/',()=>code.moves)
  document.body.appendChild(run)
 })()
 </script>

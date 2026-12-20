@@ -103,6 +103,31 @@
    "secondMove": "flurry",
    "airborne": false
   },
+  "briar_warden": {
+   "family": "briar_warden",
+   "unlock": 0,
+   "style": "chop",
+   "scale": 1.42,
+   "health": 1.16,
+   "speed": 0.85,
+   "power": 0.98,
+   "windup": 0.94,
+   "recovery": 0.54,
+   "cooldown": 1.25,
+   "frontExtent": 113
+  },
+  "burrhog": {
+   "family": "burrhog",
+   "style": "dash",
+   "scale": 0.9,
+   "unlock": 0,
+   "health": 0.65,
+   "speed": 1,
+   "windup": 0.72,
+   "recovery": 0.46,
+   "cooldown": 1.18,
+   "power": 0.65
+  },
   "cinder_basilisk": {
    "family": "cinder_basilisk",
    "unlock": 9500,
@@ -313,6 +338,19 @@
    "secondMove": "flurry",
    "signature": "blackhole",
    "airborne": true
+  },
+  "hollow_strider": {
+   "family": "hollow_strider",
+   "unlock": 1750,
+   "scale": 1.626,
+   "health": 1.45,
+   "speed": 1.09,
+   "windup": 0.83,
+   "recovery": 0.47,
+   "cooldown": 1.12,
+   "power": 1.22,
+   "frontExtent": 124,
+   "style": "chop"
   },
   "iron_boar": {
    "family": "iron_boar",
@@ -1214,6 +1252,56 @@
     164.0
    ]
   },
+  "briar_warden": {
+   "body": [
+    6.0,
+    1.8,
+    209.2,
+    189.8
+   ],
+   "bar": [
+    107.6,
+    1.8
+   ],
+   "hit": [
+    209.2,
+    95.8
+   ],
+   "core": [
+    107.6,
+    95.8
+   ],
+   "feet": [
+    45.2,
+    156.2,
+    189.8
+   ]
+  },
+  "burrhog": {
+   "body": [
+    25.0,
+    73.0,
+    182.2,
+    190.0
+   ],
+   "bar": [
+    103.6,
+    73.0
+   ],
+   "hit": [
+    182.2,
+    131.5
+   ],
+   "core": [
+    103.6,
+    131.5
+   ],
+   "feet": [
+    51.0,
+    153.2,
+    190.0
+   ]
+  },
   "cinder_basilisk": {
    "body": [
     1.2,
@@ -1644,6 +1732,31 @@
    "low": [
     176.2,
     173.8
+   ]
+  },
+  "hollow_strider": {
+   "body": [
+    37.2,
+    5.5,
+    179.8,
+    189.8
+   ],
+   "bar": [
+    108.5,
+    5.5
+   ],
+   "hit": [
+    179.8,
+    97.7
+   ],
+   "core": [
+    108.5,
+    97.7
+   ],
+   "feet": [
+    61.5,
+    146.2,
+    189.8
    ]
   },
   "iona": {
@@ -2759,6 +2872,8 @@
    "ash_reaver",
    "bandit_assassin",
    "bandit_raider",
+   "briar_warden",
+   "burrhog",
    "dire_wolf",
    "fire_wisp",
    "frost_seer",
@@ -2766,6 +2881,7 @@
    "goblin_archer",
    "goblin_scout",
    "goblin_shaman",
+   "hollow_strider",
    "moon_duelist",
    "orc_warrior",
    "rime_archer",

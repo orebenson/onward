@@ -1,0 +1,229 @@
+{
+  "id": "burrhog",
+  "enemy": "small",
+  "combat": {
+    "family": "burrhog",
+    "style": "dash",
+    "scale": 0.9,
+    "unlock": 0,
+    "health": 0.65,
+    "speed": 1,
+    "windup": 0.72,
+    "recovery": 0.46,
+    "cooldown": 1.18,
+    "power": 0.65
+  },
+  "parts": {
+    "hind_far": {
+      "bone": "hind_far",
+      "size": [
+        24,
+        27
+      ],
+      "anchor": [
+        11,
+        8
+      ],
+      "rotation": 0
+    },
+    "fore_far": {
+      "bone": "fore_far",
+      "size": [
+        24,
+        27
+      ],
+      "anchor": [
+        11,
+        8
+      ],
+      "rotation": 0
+    },
+    "belly": {
+      "bone": "belly",
+      "size": [
+        110,
+        66
+      ],
+      "anchor": [
+        56,
+        35
+      ],
+      "rotation": 0
+    },
+    "quills": {
+      "bone": "quills",
+      "size": [
+        116,
+        89
+      ],
+      "anchor": [
+        60,
+        55
+      ],
+      "rotation": 0
+    },
+    "hind": {
+      "bone": "hind",
+      "size": [
+        24,
+        27
+      ],
+      "anchor": [
+        11,
+        8
+      ],
+      "rotation": 0
+    },
+    "fore": {
+      "bone": "fore",
+      "size": [
+        24,
+        27
+      ],
+      "anchor": [
+        11,
+        8
+      ],
+      "rotation": 0
+    },
+    "snout": {
+      "bone": "snout",
+      "size": [
+        102,
+        81
+      ],
+      "anchor": [
+        43,
+        48
+      ],
+      "rotation": 0
+    },
+    "ear": {
+      "bone": "ear",
+      "size": [
+        34,
+        39
+      ],
+      "anchor": [
+        24,
+        31
+      ],
+      "rotation": 0
+    },
+    "sprig": {
+      "bone": "sprig",
+      "size": [
+        53,
+        39
+      ],
+      "anchor": [
+        36,
+        33
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "hind_far": [
+      82,
+      171
+    ],
+    "fore_far": [
+      141,
+      171
+    ],
+    "belly": [
+      99,
+      151
+    ],
+    "quills": [
+      85,
+      141
+    ],
+    "hind": [
+      61,
+      171
+    ],
+    "fore": [
+      117,
+      171
+    ],
+    "snout": [
+      124,
+      146
+    ],
+    "ear": [
+      105,
+      132
+    ],
+    "sprig": [
+      103,
+      106
+    ]
+  },
+  "motion": {
+    "hind_far": [
+      0,
+      24,
+      0
+    ],
+    "fore_far": [
+      0,
+      -24,
+      0
+    ],
+    "belly": [
+      2,
+      3,
+      4
+    ],
+    "quills": [
+      2,
+      -5,
+      10
+    ],
+    "hind": [
+      0,
+      -24,
+      0
+    ],
+    "fore": [
+      0,
+      24,
+      0
+    ],
+    "snout": [
+      3,
+      5,
+      8
+    ],
+    "ear": [
+      -4,
+      8,
+      -15
+    ],
+    "sprig": [
+      5,
+      11,
+      -18
+    ]
+  },
+  "prepare": {
+    "belly": -3,
+    "quills": -12,
+    "snout": -9,
+    "ear": 16,
+    "sprig": 20
+  },
+  "draw_order": [
+    "hind_far",
+    "fore_far",
+    "belly",
+    "quills",
+    "hind",
+    "fore",
+    "snout",
+    "ear",
+    "sprig"
+  ]
+}
