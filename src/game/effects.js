@@ -204,6 +204,26 @@ function drawScene(c,scene=G.scene){
   }
   c.restore();
 }
+// Boss intro (owner plan, 2026-12-20): name card, letterbox bars, roar and shake for BOSS_INTRO seconds. Overlay only, so
+// the fight timing and balance are untouched; reduced effects keeps the card but drops the shake.
+const BOSS_INTRO=1.5;
+function bossIntro(boss){
+  G.bossCard={t:0,name:enemyName(boss.rig)};
+  sfx("slam");floatText(boss.x,GY-90,"BOSS!","#ffb04a",true);
+  if(!reducedEffects)G.shake=Math.max(G.shake,9);
+}
+function drawBossIntro(c){
+  const b=G.bossCard;if(!b)return;
+  const q=b.t/BOSS_INTRO,env=Math.min(1,q*8,(1-q)*5); // bars and card ease in and out
+  const bar=34*env;
+  c.save();c.fillStyle="#000";c.fillRect(0,0,W,bar);c.fillRect(0,H-bar,W,bar);
+  const pop=1+.6*Math.max(0,1-q/.12); // the name slams in large and settles
+  c.translate(W/2,H*.3);c.scale(pop,pop);c.globalAlpha=clamp(env*1.5,0,1);
+  c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";c.lineWidth=6;c.strokeStyle="#2a1208";
+  c.font="400 13px 'Russo One',sans-serif";c.strokeText("A BOSS HAS AWOKEN",0,-22);c.fillStyle="#ffb04a";c.fillText("A BOSS HAS AWOKEN",0,-22);
+  c.font="400 30px 'Russo One',sans-serif";c.strokeText(b.name.toUpperCase(),0,6);c.fillStyle="#fff4cc";c.fillText(b.name.toUpperCase(),0,6);
+  c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
