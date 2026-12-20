@@ -131,7 +131,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier*(G.moon?MOON_HP:1),dmM=(G.moon?MOON_DMG:1)*ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
   const e={boss,horror:HORRORS[rig],elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
     maxHp:Math.round((16+lvl*9)*hpM),
-    dmg:Math.max(1,Math.round((3+lvl*.9)*dmM)),
+    dmg:Math.max(1,Math.round((3+lvl*.7)*dmM)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier*(G.moon?MOON_XP:1))}; // XP follows only the square root of the depth HP, so levels do not run away

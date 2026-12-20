@@ -39,7 +39,7 @@ const STATS=[
   {id:"titan",      kind:"stat", name:"Titan",        ic:"🏔️", cap:10, req:{ironwill:6,vit:16,str:12}, fx:{hpP:.08,dmg:2}},
   {id:"vampirism",  kind:"stat", name:"Vampirism",    ic:"🦇", cap:10, req:{lifebloom:4,bloodlust:6}, fx:{leech:.03}},
   {id:"reaper",     kind:"stat", name:"Reaper",       ic:"⚰️", cap:10, req:{deadeye:4,sunder:4}, fx:{dmgP:.06}},
-  {id:"whirlwind",  kind:"move", name:"Whirlwind",       ic:"🌪️", cap:5, req:{crit:6,rhythm:4,fury:4}, d:"Spin hitting every nearby enemy"},
+  {id:"whirlwind",  kind:"move", name:"Whirlwind",       ic:"🌪️", cap:5, req:{crit:4,rhythm:3,fury:3}, d:"Spin hitting every nearby enemy"},
   {id:"shockwave",  kind:"move", name:"Shockwave",       ic:"💢", cap:5, req:{str:10,guard:6,bulwark:4}, d:"Ground slam knocking back the pack"},
   {id:"barrage",    kind:"move", name:"Phantom Barrage", ic:"👻", cap:5, req:{luck:10,rhythm:6,tempo:4}, d:"Burst of fast slashes with afterimages"},
   {id:"bloodrite",  kind:"move", name:"Blood Rite",      ic:"🩸", cap:5, req:{leech:6,bloodlust:4,vit:8}, d:"Heavy strike that heals for the damage dealt"},
