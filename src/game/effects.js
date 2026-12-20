@@ -265,6 +265,19 @@ function drawArena(c,boss){
   }
   c.restore();
 }
+// Boss kill-cam (plan step 4): a longer slow-mo, a deeper zoom, a white flash that fades to the scene and a big shower of
+// shards in the boss's hue and gold. Reduced effects keeps a short slow-mo and the text, with no flash or heavy burst.
+function killCam(e){
+  const y=GY-60*Math.min(e.size,1.6);
+  slowmo(reducedEffects?.6:1.2,reducedEffects?.3:.22);zoomPunch(e.x,y,reducedEffects?.16:.22);
+  floatText(W/2,GY-160,"VICTORY!","#ffd95a",true);
+  if(reducedEffects)return;
+  G.killFlash=.9;burst(e.x,y,ecol(e),50);burst(e.x,y,"#ffd95a",50);
+}
+function drawKillFlash(c){
+  const f=G.killFlash||0;if(f<=.01)return;
+  c.save();c.globalAlpha=Math.min(.85,f);c.fillStyle="#fff";c.fillRect(0,0,W,H);c.restore();
+}
 function hitstop(t){G.stop=Math.max(G.stop,t)}
 function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT,t)}
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
