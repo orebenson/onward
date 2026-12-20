@@ -421,7 +421,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 4b. Ambient particles (2026-12-20): each of the 12 biomes drifts its own motes (fireflies, petals, embers, dust, sea spray, snow, wisps, bubbles, grotto motes, falling stars, ash, sun motes); stateless, drawn behind the fight, off in reduced effects. `AMBIENT`, `drawAmbient` in `effects.js`. The weapon trail already existed (`drawWeaponTrail`); dodge afterimages are not built.
 - [x] 4c. Audio upgrade (2026-12-20, synthesised, not heard by the builder, so tune by ear): boss roar on the intro (replaces the slam and the "BOSS!" pop), a rising warning stinger when a heavy attack winds up, a low boss pulse with a slow bass walk while a boss lives (faster with a hiss in phase 2), and a lub-dub heartbeat when the hero is below 25% HP or a boss is in its final stand. All respect the mute button. `musicTick`, new `sfx` cases in `audio.js`. Step 4 is complete.
 - [x] 5a. Boss minions (2026-12-20): from 1,500 m a boss calls three swarm foes once, as it enters phase 2 (reuses the elite Summoner's `summon`; not in Practice). Bot boss scenarios unchanged.
-- [ ] 5b. Breakable parts and weak points. [ ] Step 6 (bestiary, Blood Moon).
+- [x] 6a. Bestiary (2026-12-20): a third tab, BESTIARY, with one card per boss in unlock order. Defeating a boss in the campaign saves a kill count in `S.beast` (old saves get an empty one; Practice never writes it) and shows a "BESTIARY: name" toast on the first kill. Unseen bosses are black silhouettes labelled with the distance they appear at; header shows "BOSSES DEFEATED n / 27". `renderBeast`, `beastLog` in `gear.js`.
+- [ ] 5b. Breakable parts and weak points (design choice pending). [ ] 6b. Blood Moon (trigger pending).
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
@@ -455,6 +456,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Bestiary tab (2026-12-20, step 6a): boss cards with silhouettes, kill counts and a first-kill toast; `beast` added to the save.
 - Ground drops (2026-12-20): item art drawn frameless, larger, with a rarity glow (owner: no little circles).
 - Boss minions (2026-12-20, step 5a): bosses past 1,500 m summon three swarm foes at phase 2.
 - Audio upgrade (2026-12-20, step 4c): boss roar, heavy warning stinger, boss music pulse, low-HP heartbeat. Step 4 of the boss spectacle plan is done.
