@@ -2063,11 +2063,12 @@ function battle(ms){
  if(!B.id)battleReset()
  if(preview&&preview.time>2.5&&preview.complete()&&repeat.value!=='once')playMove(repeat.value==='all'?1:0)
  let dt=Math.min(.05,B.last?(ms-B.last)/1000:0);B.last=ms
- const AW=B.big?670:535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3 // 535 units across = the game's 400-unit view, zoomed out like it; bosses get a wider arena so they fit
- if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
- if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  const f=B.f,sc=B.sc,id=hero.value,hs=uiSel()
  const heroReach=(96+sc*14+(f.frontExtent||0))/K,foeRange=(84+sc*14+(f.frontExtent||0))/K
+ // Reserve room behind the hero even when a long blade pushes the preview fighters apart.
+ const AW=B.big?Math.max(670,Math.ceil(120+155*sc+heroReach)):535,AH=Math.round(AW*h/w),GY=AH*GYR,S=3
+ if(cv.width!==AW*S||cv.height!==AH*S){cv.width=AW*S;cv.height=AH*S}
+ if(B.hx===null||B.AW!==AW){B.AW=AW;B.hx=AW*.2;B.fx=B.ranged?AW-90:AW-(B.big?190:100)*B.sc} // both wait in view until Simulate is pressed
  if(preview){dt=preview.tick(dt,AW,GY,heroReach);ms=preview.time*1000}
  const dead=B.fHp<=0||B.hHp<=0,live=B.run&&!dead
  if(dead)B.over+=dt // the result stays up until Simulate runs it again
