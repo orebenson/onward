@@ -65,6 +65,7 @@ function drawImpactFrame(c,frame){
 const SPECIAL_INK={
   icemantle:"#9fefff",
   rootchoir:"#8fe36a",
+  threadcutter:"#ffe0f4",
   serpentwake:"#5bffba",
   giantpalm:"#7dffda",
   quarryblow:"#ffbe4e",
@@ -195,6 +196,13 @@ function drawScene(c,scene=G.scene){
       }
       break;
     }
+    case "threadcutter":
+      // Two arcs sweep the lane from opposite corners and cross over the foes.
+      c.translate(HX-x+40,GY-y-60);
+      for(const s of [-1,1]){
+        c.beginPath();c.moveTo(-60,s*-110*spread);c.quadraticCurveTo(140,0,(W-HX)*spread,s*90*spread);trace(5);
+      }
+      break;
     case "rootchoir":
       // Roots rise in a ring around the hero.
       c.translate((G.hx??HX)-x,GY-y);

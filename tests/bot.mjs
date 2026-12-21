@@ -1758,7 +1758,36 @@ async function rootChoir(){
   return {cd,heals};
 }
 
-const cases = {rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function threadCutter(){
+  const {check}=bot;
+  S.lvl=80;S.chapter.cleared=8;
+  Object.assign(S.stats,{str:10,luck:10,crit:4,finisher:4,rhythm:3,fury:3,whirlwind:3});
+  renderStats();check(!unlocked(STAT.threadcutter),"Premature cutter");
+  S.chapter.cleared=9;S.stats.whirlwind=2;renderStats();
+  check(!unlocked(STAT.threadcutter),"Missing prerequisite");
+  S.stats.whirlwind=3;renderStats();
+  $("button[data-s=threadcutter][data-d='1']").click();
+  check(stats.moves.threadcutter===1,"Cannot learn");
+  // Two crossing arcs hit each living foe twice; a breakable cast is credited once.
+  const boss=makeEnemy(10,true,"abyssal_spider");startColossal(boss,RIG.chars.abyssal_spider.colossal);
+  const foe=makeEnemy(10,false,"ghoul");
+  for(const e of [boss,foe]){e.hp=e.maxHp=1e6;e.plate=0}
+  G.enemies=[boss,foe];G.nextSpawn=Infinity;
+  beginAttack(boss);if(!boss.breakable)beginAttack(boss);
+  const real=setTimeout;let queued=[];window.setTimeout=(f,ms)=>queued.push(f);
+  useMove("threadcutter");window.setTimeout=real;
+  check(queued.length===4,"Arc count "+queued.length);
+  for(const f of queued)f();
+  check(boss.staggers===1&&!boss.atk,"Interrupt credit "+boss.staggers);
+  check(boss.hp<1e6&&foe.hp<1e6,"Arc missed");
+  G.cd.threadcutter=0;stats.moves.threadcutter=5;queued=[];window.setTimeout=(f,ms)=>queued.push(f);
+  useMove("threadcutter");window.setTimeout=real;check(queued.length===4,"Ranks added arcs");
+  G.enemies=[];G.cd.threadcutter=0;useMove("threadcutter");check(G.cd.threadcutter>0,"Empty cast");
+  $("#respec").click();check(!stats.moves.threadcutter,"Respec");
+  return {staggers:boss.staggers};
+}
+
+const cases = {threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

@@ -234,6 +234,7 @@ function followThrough(tgt,weapon,stroke){
 const MOVES={
   icemantle:{m:0,t:"ICE MANTLE"},
   rootchoir:{m:1.5,t:"ROOT CHOIR"},
+  threadcutter:{m:1.2,a:1,arcs:2,t:"THREAD CUTTER"},
   serpentwake:{m:1.8,a:1,returnTime:.42,t:"SERPENT WAKE"},
   giantpalm:{m:2.85,a:1,t:"GIANT'S PALM",s:1},
   quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
@@ -313,7 +314,7 @@ function fireMove(id,L,landing=false){
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1)*healGain());
-  const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
+  const targets=M.a?alive:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?L>>1:0); // arcs: a fixed count that ranks never extend
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));

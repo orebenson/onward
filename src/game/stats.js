@@ -70,6 +70,7 @@ const STATS=[
   {id:"quarryblow", kind:"move", name:"Quarry Blow", ic:"⛏️", cap:5, after:1, req:{sunder:3}, d:"One heavy hit with triple plate wear"},
   {id:"giantpalm", kind:"move", name:"Giant's Palm", ic:"✋", cap:5, after:4, req:{shockwave:3}, d:"Slam every foe in the lane once"},
   {id:"serpentwake", kind:"move", name:"Serpent Wake", ic:"🐍", cap:5, after:8, req:{shockwave:4}, d:"Strike the lane twice on the same foes"},
+  {id:"threadcutter", kind:"move", name:"Thread Cutter", ic:"🧵", cap:5, after:9, req:{whirlwind:3}, d:"Two crossing arcs cut every foe in the lane"},
   {id:"rootchoir", kind:"move", name:"Root Choir", ic:"🌿", cap:5, after:12, req:{recovery:4}, d:"Heal in three pulses, never above max HP"},
   {id:"icemantle", kind:"move", name:"Ice Mantle", ic:"❄️", cap:5, after:5, req:{bulwark:4}, d:"Stop one normal hit for 2–4s. Dodge heavies."},
 ];
