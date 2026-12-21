@@ -658,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- G1 Added three field rigs at 5.36–5.74 hero heights with a raised pick, twin chimes and a breath cone. Excluded from ordinary rolls pending R0. Verified rig assembly and validation, portrait tells and contacts, Studio Moves, greater, smoke, contacts, colossal and schedule.
 - A1 Added Titan through Primordial Giant as separate sets, including two automatic flight options. Campaign availability waits for R0 and R1. Verified rig assembly, validation, Studio Moves, portrait renders, titanSets, forms, purchases, chapterRewards, rarities, gear and smoke.
 - K1 Complete behind release gates. Quarry Blade, Pillar Lance and Fault Axe use modular grip assets. Verified longer lance reach, misses, plate-only axe cleave, three-hit profiles, shield clearance, Studio and phone previews. Assembly and validation passed.
 - E11 Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker.

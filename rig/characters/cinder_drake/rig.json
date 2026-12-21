@@ -1,0 +1,202 @@
+{
+  "id": "cinder_drake",
+  "combat": {
+    "family": "ember_drake",
+    "scale": 4.6,
+    "windup": 1.44,
+    "greater": 1,
+    "style": "chop",
+    "unlock": 12000,
+    "health": 1.5,
+    "speed": 1.4,
+    "recovery": 0.88,
+    "cooldown": 1.12,
+    "power": 1.35
+  },
+  "enemy": "small",
+  "parts": {
+    "tail": {
+      "bone": "tail",
+      "size": [
+        93,
+        94
+      ],
+      "anchor": [
+        66,
+        69
+      ],
+      "rotation": 0
+    },
+    "stride": {
+      "bone": "stride",
+      "size": [
+        57,
+        61
+      ],
+      "anchor": [
+        22,
+        21
+      ],
+      "rotation": 0
+    },
+    "brace": {
+      "bone": "brace",
+      "size": [
+        57,
+        61
+      ],
+      "anchor": [
+        22,
+        21
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        111,
+        98
+      ],
+      "anchor": [
+        59,
+        64
+      ],
+      "rotation": 0
+    },
+    "sail": {
+      "bone": "sail",
+      "size": [
+        108,
+        124
+      ],
+      "anchor": [
+        83,
+        115
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        90,
+        44
+      ],
+      "anchor": [
+        20,
+        4
+      ],
+      "rotation": 0
+    },
+    "snout": {
+      "bone": "snout",
+      "size": [
+        157,
+        121
+      ],
+      "anchor": [
+        72,
+        84
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "tail": [
+      76,
+      145
+    ],
+    "stride": [
+      72,
+      149
+    ],
+    "brace": [
+      133,
+      149
+    ],
+    "breast": [
+      110,
+      135
+    ],
+    "sail": [
+      93,
+      124
+    ],
+    "jaw": [
+      135,
+      97
+    ],
+    "snout": [
+      125,
+      95
+    ]
+  },
+  "draw_order": [
+    "tail",
+    "stride",
+    "brace",
+    "breast",
+    "sail",
+    "jaw",
+    "snout"
+  ],
+  "motion": {
+    "tail": [
+      4,
+      8,
+      -17
+    ],
+    "stride": [
+      0,
+      12,
+      4
+    ],
+    "brace": [
+      0,
+      -12,
+      -4
+    ],
+    "breast": [
+      2,
+      4,
+      5
+    ],
+    "sail": [
+      5,
+      9,
+      11
+    ],
+    "jaw": [
+      2,
+      5,
+      22
+    ],
+    "snout": [
+      2,
+      5,
+      18
+    ]
+  },
+  "prepare": {
+    "tail": 14,
+    "stride": -8,
+    "brace": 8,
+    "breast": -6,
+    "sail": -22,
+    "jaw": 23,
+    "snout": -13
+  },
+  "points": {
+    "hit": [
+      167,
+      179
+    ],
+    "strike": [
+      192,
+      190
+    ],
+    "mouth": [
+      189,
+      126
+    ]
+  }
+}
