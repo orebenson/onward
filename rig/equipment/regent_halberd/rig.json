@@ -1,0 +1,17 @@
+{
+  "id": "regent_halberd",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        230,
+        120
+      ],
+      "anchor": [
+        21,
+        75
+      ],
+      "rotation": -49
+    }
+  }
+}

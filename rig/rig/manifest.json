@@ -1075,6 +1075,10 @@
    135.5,
    1.9
   ],
+  "crown_splitter": [
+   184.8,
+   43.0
+  ],
   "dawn_chakram": [
    148.5,
    33.9
@@ -1118,6 +1122,10 @@
   "frost_splitter": [
    142.5,
    20.9
+  ],
+  "guard_sword": [
+   174.8,
+   40.0
   ],
   "hive_pike": [
    155.5,
@@ -1166,6 +1174,10 @@
   "ratchet_axe": [
    140.5,
    34.9
+  ],
+  "regent_halberd": [
+   222.0,
+   74.8
   ],
   "rift_splitter": [
    202.8,
@@ -1295,6 +1307,7 @@
   "coil_saber": "#7fd19b",
   "comet_tail": "#9c78d0",
   "crow_pick": "#878797",
+  "crown_splitter": "#c3cae3",
   "dawn_chakram": "#66a3ab",
   "dragon_jaw": "#b04454",
   "dream_eater": "#9577d3",
@@ -1306,6 +1319,7 @@
   "fin_falchion": "#ff9a75",
   "foxfire_blade": "#fd6c4d",
   "frost_splitter": "#aaebff",
+  "guard_sword": "#a8b1c8",
   "hive_pike": "#ffc963",
   "hive_splitter": "#ffb243",
   "jade_sabre": "#aeffe9",
@@ -1318,6 +1332,7 @@
   "quarry_blade": "#9c9eac",
   "quill_knife": "#9ba3d8",
   "ratchet_axe": "#a8a087",
+  "regent_halberd": "#9e8d93",
   "rift_splitter": "#ff8e59",
   "rime_fork": "#9eccfc",
   "riptide_trident": "#55b2cb",
@@ -3511,6 +3526,7 @@
   "coral_court",
   "crow_pick",
   "crown_guard",
+  "crown_splitter",
   "dawn_buckler",
   "dawn_chakram",
   "dawn_guard",
@@ -3534,6 +3550,7 @@
   "glacier_warden",
   "glass_viper",
   "glassmariner",
+  "guard_sword",
   "hive_pike",
   "hive_splitter",
   "honey_knight",
@@ -3571,6 +3588,7 @@
   "raven_post",
   "reef_caller",
   "reef_diver",
+  "regent_halberd",
   "relic_ghost_lantern",
   "relic_moon_hare",
   "rift_splitter",
@@ -3670,6 +3688,7 @@
    "comet_tail",
    "crescent_samurai",
    "crow_pick",
+   "crown_splitter",
    "dawn_chakram",
    "dragon_jaw",
    "dream_eater",
@@ -3681,6 +3700,7 @@
    "fin_falchion",
    "foxfire_blade",
    "frost_splitter",
+   "guard_sword",
    "hive_pike",
    "hive_splitter",
    "jade_sabre",
@@ -3694,6 +3714,7 @@
    "quarry_blade",
    "quill_knife",
    "ratchet_axe",
+   "regent_halberd",
    "rift_splitter",
    "rime_fork",
    "riptide_trident",

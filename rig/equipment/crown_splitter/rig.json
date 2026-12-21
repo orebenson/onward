@@ -1,0 +1,17 @@
+{
+  "id": "crown_splitter",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        190,
+        96
+      ],
+      "anchor": [
+        21,
+        48
+      ],
+      "rotation": -49
+    }
+  }
+}

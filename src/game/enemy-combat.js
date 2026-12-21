@@ -49,6 +49,8 @@ function hitHero(amount,src){
     G.counterT=COUNTER_WINDOW;
     floatText(G.hx,GY-heroLift()-110,"BLOCK · COUNTER","#9fdcff");
   }
+  const parry=WEAPON_COMBAT[S.look.weapon]?.parry;
+  if(parry){amount*=parry;G.counterT=COUNTER_WINDOW;floatText(G.hx,GY-heroLift()-110,"PARRY · COUNTER","#9fdcff")}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(src?.boss?1-stats.bossGuard:1)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
   G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
