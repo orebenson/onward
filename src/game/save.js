@@ -18,7 +18,7 @@ S=practice?fresh():load();
 if(practice){
   S.lvl=15;Object.assign(S.stats,{str:5,vit:9,luck:3});
   $("#studio").hidden=true;
-  $("#refresh").textContent="Back to Character Preview";
+  $("#refresh").textContent="Back to Sandbox";
 }
 // Old saves: keep known stats only, clamped to caps; enforceUnlocks below refunds any whose prerequisites now fail.
 S.stats=Object.fromEntries(STATS.map(s=>[s.id,clamp(Math.floor(+S.stats[s.id]||0),0,s.cap)]));
