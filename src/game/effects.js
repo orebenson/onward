@@ -332,6 +332,18 @@ function impact(x,y,power,angle=0,defeat=0){
 function slash(x,y,power,crit,i,stroke){
   G.fx.push({k:"slash",x,y,t:0,p:power,crit,a:stroke?.arc??[-.5,.6,0][i]??0,thrust:stroke?.thrust});
 }
+// Draw the equipped rig behind its owner. No weaponTip callback on the projection.
+function drawForm(c,x,y){
+  const form=G.form;
+  if(!form||!RIG.ready)return;
+  const strike=G.hs==="combo"&&G.combo===2;
+  c.save();
+  c.globalAlpha=Math.min(1,form.left*4)*(reducedEffects?.18:.38);
+  const pose=strike&&!reducedEffects?Math.sin(Math.PI*G.atkAnim):0;
+  rigDraw(c,x-30,y,RIG_K*(reducedEffects?1.15:1.55),S.look,
+    {clip:strike?"strike":"idle",pose,t:G.t,filter:"brightness(1.6) saturate(.6)"});
+  c.restore();
+}
 function drawFx(c){
   c.save();c.lineCap="round";
   for(const f of G.fx){

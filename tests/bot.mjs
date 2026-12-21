@@ -663,7 +663,39 @@ async function rarities(){
   return RARITY.map(t=>t.n);
 }
 
-const cases = {rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function forms(){
+  const {check}=bot;
+  const id="caldera_regent",key="armour|"+id;
+  await rigLoad(id);
+  CHAPTER_GEAR[key]={world:1,ordinal:6,tier:8,released:true};
+  S.own[key]=1;S.look.armour=id;
+  const e=makeEnemy(30,true,"ogre_brute");
+  G.enemies=[e];G.hp=10;G.hs="home";G.hx=HX;
+  stats.moves={laststand:1,barrage:1};stats.crit=0;
+  useMove("storm");check(!G.form,"Unlearned form");
+  useMove("laststand");check(G.hp>10&&G.form.left===4,"Heal lost");
+  const first=G.form;
+  updateForm(1);useMove("laststand");
+  check(G.form===first&&first.left===3,"Rejected cast refreshed");
+  useMove("barrage");check(G.form!==first&&G.form.left===4,"Refresh");
+  paused=true;bot.step(2);paused=false;
+  check(G.form.left===4,"Pause");
+  await new Promise(resolve=>setTimeout(resolve,450));
+  check(G.form.charged&&G.form.left===4,"Multi-hit triggered echo");
+  save();check(!load().form,"Form persisted");
+  e.plate=1;e.hp=1000;G.buff=0;stats.dmg=20;
+  heroHit(e,2);
+  check(!G.form.charged&&!e.plate&&e.hp<994,"Finisher echo");
+  updateForm(4.1);check(!G.form,"Expiry");
+  startForm();S.look.armour=null;updateForm(0);
+  check(!G.form,"Swap carried form");
+  S.look.armour=id;startForm();e.hp=1;heroHit(e,2);
+  check(!G.form&&S.beast[e.rig]===1,"Lethal echo");
+  startForm();check(!G.form,"Empty encounter");
+  return {cooldown:G.cd.barrage};
+}
+
+const cases = {forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

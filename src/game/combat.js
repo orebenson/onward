@@ -129,6 +129,7 @@ function heroHit(tgt,i){
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1));
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
   if(tgt.summoner&&tgt.hp>0&&tgt.hp<tgt.maxHp*.5){tgt.summoner=false;summon(tgt)} // once, at half health
+  if(G.form)formStrike(tgt,fin,dmg);
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
@@ -174,10 +175,37 @@ const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIN
 // Moves are tapped in the STATS list. Each has its own cooldown (stronger moves wait longer, shortened by the same
 // cooldown stats as before); G.cd holds seconds left per move and is not saved.
 const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
+// Forms are encounter-local. Only an accepted player cast can start one.
+// Keep the current encounter references out of the campaign save.
+function startForm(){
+  const armour=S.look.armour,piece=chapterPiece("armour",armour);
+  if(!piece?.released||piece.ordinal!==6||locked("armour",armour))return;
+  const foes=G.enemies.filter(e=>!e.dead);
+  if(!foes.length)return;
+  G.form={armour,world:piece.world,foes,left:4,charged:true};
+}
+function updateForm(dt){
+  const form=G.form;
+  if(!form)return;
+  form.left-=dt;
+  if(form.armour!==S.look.armour||G.dead||form.left<=0||
+      !form.foes.some(e=>!e.dead&&G.enemies.includes(e)))G.form=null;
+}
+function formStrike(e,fin,damage){
+  const form=G.form;
+  if(!fin||!form.charged||!form.foes.includes(e))return;
+  form.charged=false;
+  if(e.hp<=0)return;
+  // A single post-contact echo, with its own plate check. Never re-enter heroHit.
+  const echo=Math.max(1,Math.round(Math.min(stats.dmg,damage*.5)));
+  e.hp-=e.plate>0?plateHit(e,echo):echo;
+  const p=partImpact(e);
+  impact(p?.x??e.x,p?.y??GY-45,1);
+}
 function useMove(id){
   if(G.reveal||!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
   for(const e of G.enemies)if(e.breakable&&!e.dead)breakCast(e);
-  G.cd[id]=moveCd(id);fireMove(id,stats.moves[id]);
+  G.cd[id]=moveCd(id);startForm();fireMove(id,stats.moves[id]);
 }
 const METEOR_WINDUP=.24;
 function fireMove(id,L,landing=false){
@@ -222,7 +250,7 @@ function fireMove(id,L,landing=false){
 }
 function killEnemy(e){
   if(e.chapterAt&&!finishChapterSlot(e.chapterAt))return;
-  e.dead=.001;hitstop(.12);sfx("death");
+  e.dead=.001;updateForm(0);hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){
     if(!practice)beastLog(e);
