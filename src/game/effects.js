@@ -601,7 +601,31 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="CLUB SLAM"||move==="ELBOW"||move==="BACKSWING"){
+  if(e.p.chapter==="W3"){
+    const shade=(x,s)=>{c.fillStyle="rgba(16,6,24,.62)";c.beginPath();c.ellipse(x,GY-6,s*(20+70*q),s*(6+12*q),0,0,TAU);c.fill()};
+    const slab=(x,y,s)=>{
+      c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=5;c.strokeStyle="#201c2d";
+      c.fillStyle="#66738f";c.beginPath();c.moveTo(-60,-10);c.lineTo(-20,-52);c.lineTo(56,-40);c.lineTo(64,22);c.lineTo(-50,30);c.closePath();c.fill();c.stroke();
+      c.fillStyle="#3b4560";c.beginPath();c.moveTo(18,-46);c.lineTo(56,-40);c.lineTo(64,22);c.lineTo(14,26);c.closePath();c.fill();
+      c.restore();
+    };
+    if(move==="FALLING SLAB"){shade(HX,1.2);slab(HX,GY-40-560*(1-drop),1.3)}
+    else if(move==="ROCK"){
+      // Two separate shadows: the current rock and the one that follows it.
+      const second=e.hit===1;
+      shade(HX+(second?0:-38),1);shade(HX+(second?46:0),.55);
+      slab(HX+(second?0:-38),GY-30-540*(1-drop),.9);
+    }else{
+      const erupt=move==="ERUPTION";
+      c.strokeStyle="#ff9a3a";c.lineWidth=3+10*q;
+      c.beginPath();c.moveTo(HX-40-80*q,GY-4);c.lineTo(HX-10,GY-10);c.lineTo(HX+20,GY-2);c.lineTo(HX+40+80*q,GY-8);c.stroke();
+      if(erupt)for(let i=-2;i<=2;i++){
+        c.fillStyle=i%2?"#66738f":"#aab6cc";
+        const h=160*drop+8+(reducedEffects?0:12*Math.sin(i+q*9)**2);
+        c.beginPath();c.moveTo(HX+i*20-10,GY);c.lineTo(HX+i*24,GY-h);c.lineTo(HX+i*20+10,GY);c.fill();
+      }
+    }
+  }else if(move==="CLUB SLAM"||move==="ELBOW"||move==="BACKSWING"){
     // The slam falls from above, the elbow drives in from the right, the backswing returns from the left.
     const part=move==="ELBOW"?"arm_near":"arm_far",v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
     c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,30+80*q,8+12*q,0,0,TAU);c.fill();

@@ -1,0 +1,201 @@
+{
+  "id": "living_mountain",
+  "combat": {
+    "family": "living_mountain",
+    "chapter": "W3",
+    "height": 90,
+    "unlock": 20000,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.6,
+    "power": 1.7,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 128
+  },
+  "enemy": "big",
+  "parts": {
+    "ridge": {
+      "bone": "ridge",
+      "size": [
+        132,
+        171
+      ],
+      "anchor": [
+        70,
+        104
+      ],
+      "rotation": 0
+    },
+    "cliff": {
+      "bone": "cliff",
+      "size": [
+        154,
+        172
+      ],
+      "anchor": [
+        72,
+        109
+      ],
+      "rotation": 0
+    },
+    "eyes": {
+      "bone": "eyes",
+      "size": [
+        72,
+        29
+      ],
+      "anchor": [
+        31,
+        16
+      ],
+      "rotation": 0
+    },
+    "fault": {
+      "bone": "fault",
+      "size": [
+        29,
+        58
+      ],
+      "anchor": [
+        14,
+        27
+      ],
+      "rotation": 0
+    },
+    "chin": {
+      "bone": "chin",
+      "size": [
+        66,
+        43
+      ],
+      "anchor": [
+        34,
+        19
+      ],
+      "rotation": 0
+    },
+    "thumb": {
+      "bone": "thumb",
+      "size": [
+        41,
+        48
+      ],
+      "anchor": [
+        18,
+        31
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "ridge": [
+      70,
+      120
+    ],
+    "cliff": [
+      128,
+      124
+    ],
+    "eyes": [
+      162,
+      84
+    ],
+    "fault": [
+      168,
+      116
+    ],
+    "chin": [
+      182,
+      156
+    ],
+    "thumb": [
+      200,
+      170
+    ]
+  },
+  "draw_order": [
+    "ridge",
+    "cliff",
+    "eyes",
+    "fault",
+    "chin",
+    "thumb"
+  ],
+  "motion": {
+    "ridge": [
+      0,
+      2,
+      1
+    ],
+    "cliff": [
+      1,
+      2,
+      4
+    ],
+    "eyes": [
+      1,
+      3,
+      6
+    ],
+    "fault": [
+      1,
+      2,
+      4
+    ],
+    "chin": [
+      2,
+      3,
+      8
+    ],
+    "thumb": [
+      2,
+      4,
+      12
+    ]
+  },
+  "prepare": {
+    "ridge": 0,
+    "cliff": -3,
+    "eyes": -4,
+    "fault": -3,
+    "chin": -6,
+    "thumb": -14
+  },
+  "points": {
+    "thumb": [
+      214,
+      168
+    ],
+    "fault": [
+      178,
+      130
+    ],
+    "chin": [
+      210,
+      160
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "thumb",
+      "pattern": "slab",
+      "label": "STONE THUMB"
+    },
+    {
+      "at": 0.65,
+      "point": "fault",
+      "pattern": "fissure",
+      "label": "FAULT LINE"
+    },
+    {
+      "at": 0.3,
+      "point": "chin",
+      "pattern": "collapse",
+      "label": "CRACKED CHIN"
+    }
+  ]
+}

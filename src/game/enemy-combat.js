@@ -57,6 +57,9 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  slab:[["meteor",1.42],["meteor",1.82]],
+  fissure:[["cataclysm",1.36],["cataclysm",1.86]],
+  collapse:[["guillotine",1.4,1.1],["guillotine",1.84,1.16]],
   club:[["meteor",1.38],["meteor",1.8]],
   backswing:[["guillotine",1.22,1.08],["guillotine",1.78,1.12]],
   needle:[["guillotine",1.4],["guillotine",1.78]],
@@ -86,6 +89,12 @@ function horrorCast(e){
   if(e.p.chapter==="W2"){
     e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
     e.rattles=0;
+  }
+  if(e.p.chapter==="W3"){
+    e.warnings=e.phase===1?["FALLING SLAB"]:e.phase===2?[e.cycle%2?"ERUPTION":"FISSURE"]:["ROCK","ROCK"];
+    e.pebbles=0;sfx("choir");
+    // The ridge wakes: wind stops and birds scatter once per encounter.
+    if(e.cycle===1&&!reducedEffects)for(const x of [W*.55,W*.75,W*.9])burst(x,GY-260,"#2a2236",5);
   }
   if(e.p.chapter==="L6")e.warnings=e.phase===1?["CLUB SLAM"]:["ELBOW","BACKSWING"];
   if(e.p.chapter==="L5")e.warnings=e.phase===1?["NEEDLE LEG"]:["BITE","BITE"];
@@ -301,6 +310,10 @@ function updateEnemy(e,dt,scroll,front){
     e.atk+=dt;
     if(e.p.chapter==="W2"&&e.rattles<3&&e.atk>=e.wind*(.15+.19*e.rattles)){
       sfx("rattle");e.rattles++;
+    }
+    // Loose pebbles are decoration only: particles never reach hitHero.
+    if(e.p.chapter==="W3"&&e.warnings?.[e.hit]==="FALLING SLAB"&&e.pebbles<3&&e.atk>=e.wind*(.2+.2*e.pebbles)){
+      e.pebbles++;burst(HX+rnd(-20,20),GY-330,"#aab6cc",reducedEffects?2:6);
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
