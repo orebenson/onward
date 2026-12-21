@@ -1,0 +1,237 @@
+{
+  "id": "stone_giant",
+  "combat": {
+    "family": "stone_giant",
+    "chapter": "L2",
+    "height": 28,
+    "unlock": 15500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.36,
+    "power": 1.67,
+    "speed": 1,
+    "windup": 1.4,
+    "recovery": 0.81,
+    "cooldown": 1.14,
+    "frontExtent": 86
+  },
+  "enemy": "big",
+  "parts": {
+    "shoulder": {
+      "bone": "shoulder",
+      "size": [
+        96,
+        81
+      ],
+      "anchor": [
+        35,
+        33
+      ],
+      "rotation": 0
+    },
+    "boulder": {
+      "bone": "boulder",
+      "size": [
+        93,
+        80
+      ],
+      "anchor": [
+        43,
+        47
+      ],
+      "rotation": 0
+    },
+    "boot_far": {
+      "bone": "boot_far",
+      "size": [
+        72,
+        70
+      ],
+      "anchor": [
+        31,
+        18
+      ],
+      "rotation": 0
+    },
+    "boot_near": {
+      "bone": "boot_near",
+      "size": [
+        72,
+        70
+      ],
+      "anchor": [
+        31,
+        19
+      ],
+      "rotation": 0
+    },
+    "torso_stone": {
+      "bone": "torso_stone",
+      "size": [
+        131,
+        118
+      ],
+      "anchor": [
+        67,
+        72
+      ],
+      "rotation": 0
+    },
+    "face_stone": {
+      "bone": "face_stone",
+      "size": [
+        103,
+        105
+      ],
+      "anchor": [
+        47,
+        74
+      ],
+      "rotation": 0
+    },
+    "fingers": {
+      "bone": "fingers",
+      "size": [
+        90,
+        116
+      ],
+      "anchor": [
+        52,
+        35
+      ],
+      "rotation": 0
+    },
+    "wrist": {
+      "bone": "wrist",
+      "size": [
+        68,
+        62
+      ],
+      "anchor": [
+        17,
+        31
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "shoulder": [
+      144,
+      74
+    ],
+    "boulder": [
+      169,
+      49
+    ],
+    "boot_far": [
+      78,
+      138
+    ],
+    "boot_near": [
+      138,
+      139
+    ],
+    "torso_stone": [
+      104,
+      112
+    ],
+    "face_stone": [
+      108,
+      79
+    ],
+    "fingers": [
+      63,
+      86
+    ],
+    "wrist": [
+      167,
+      99
+    ]
+  },
+  "draw_order": [
+    "shoulder",
+    "boulder",
+    "boot_far",
+    "boot_near",
+    "torso_stone",
+    "face_stone",
+    "fingers",
+    "wrist"
+  ],
+  "motion": {
+    "shoulder": [
+      2,
+      6,
+      -17
+    ],
+    "boulder": [
+      2,
+      7,
+      10
+    ],
+    "boot_far": [
+      0,
+      10,
+      0
+    ],
+    "boot_near": [
+      0,
+      -10,
+      0
+    ],
+    "torso_stone": [
+      1,
+      4,
+      4
+    ],
+    "face_stone": [
+      2,
+      4,
+      8
+    ],
+    "fingers": [
+      -2,
+      -6,
+      -11
+    ],
+    "wrist": [
+      1,
+      4,
+      9
+    ]
+  },
+  "prepare": {
+    "shoulder": 13,
+    "boulder": -16,
+    "boot_far": 0,
+    "boot_near": 0,
+    "torso_stone": -5,
+    "face_stone": -9,
+    "fingers": 12,
+    "wrist": -10
+  },
+  "points": {
+    "ankle": [
+      175,
+      181
+    ],
+    "wrist": [
+      215,
+      104
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "ankle",
+      "pattern": "boulder",
+      "label": "BOULDER TOSS"
+    },
+    {
+      "at": 0.5,
+      "point": "wrist",
+      "pattern": "fingers",
+      "label": "FINGER SWEEP"
+    }
+  ]
+}
