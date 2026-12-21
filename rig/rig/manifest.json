@@ -76,6 +76,19 @@
    "cooldown": 1.18,
    "power": 1.25
   },
+  "astral_ram": {
+   "family": "astral_ram",
+   "scale": 5.6,
+   "windup": 1.43,
+   "greater": 4,
+   "style": "pounce",
+   "unlock": 22500,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
+  },
   "bandit_assassin": {
    "family": "humanoid",
    "style": "flurry",
@@ -535,6 +548,19 @@
    "secondMove": "frenzy",
    "airborne": false
   },
+  "lantern_eel": {
+   "family": "lantern_eel",
+   "scale": 5.3,
+   "windup": 1.25,
+   "greater": 4,
+   "style": "chop",
+   "unlock": 22500,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
+  },
   "living_mountain": {
    "family": "living_mountain",
    "chapter": "W3",
@@ -685,6 +711,19 @@
    "frontExtent": 60,
    "secondMove": "chop",
    "airborne": false
+  },
+  "reef_widow": {
+   "family": "reef_widow",
+   "scale": 5.3,
+   "windup": 1.78,
+   "greater": 4,
+   "style": "chop",
+   "unlock": 22500,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
   },
   "rift_manticore": {
    "family": "rift_manticore",
@@ -1564,6 +1603,43 @@
     83.5,
     125.8,
     190.0
+   ]
+  },
+  "astral_ram": {
+   "body": [
+    7.2,
+    8.2,
+    211.8,
+    189.8
+   ],
+   "bar": [
+    109.5,
+    8.2
+   ],
+   "hit": [
+    159,
+    177
+   ],
+   "core": [
+    109.5,
+    99.0
+   ],
+   "feet": [
+    33.0,
+    157.0,
+    189.8
+   ],
+   "strike": [
+    191,
+    181
+   ],
+   "paw": [
+    140,
+    185
+   ],
+   "horns": [
+    150,
+    84
    ]
   },
   "bandit_assassin": {
@@ -2581,6 +2657,39 @@
     158.8
    ]
   },
+  "lantern_eel": {
+   "body": [
+    4.2,
+    -5.0,
+    216.0,
+    188.8
+   ],
+   "bar": [
+    110.1,
+    -5.0
+   ],
+   "hit": [
+    155,
+    178
+   ],
+   "core": [
+    110.1,
+    91.9
+   ],
+   "feet": [
+    47.5,
+    155.0,
+    188.8
+   ],
+   "strike": [
+    190,
+    184
+   ],
+   "lure": [
+    145,
+    30
+   ]
+  },
   "living_mountain": {
    "body": [
     1.0,
@@ -2935,6 +3044,35 @@
    "low": [
     180.5,
     185.0
+   ]
+  },
+  "reef_widow": {
+   "body": [
+    10.0,
+    12.2,
+    196.2,
+    188.8
+   ],
+   "bar": [
+    103.1,
+    12.2
+   ],
+   "hit": [
+    151,
+    177
+   ],
+   "core": [
+    103.1,
+    100.5
+   ],
+   "feet": [
+    47.5,
+    155.0,
+    188.8
+   ],
+   "strike": [
+    190,
+    181
    ]
   },
   "rift_manticore": {
@@ -4090,6 +4228,7 @@
  "enemies": {
   "small": [
    "ash_reaver",
+   "astral_ram",
    "bandit_assassin",
    "bandit_raider",
    "bell_knight",
@@ -4107,10 +4246,12 @@
    "goblin_scout",
    "goblin_shaman",
    "hollow_strider",
+   "lantern_eel",
    "moon_duelist",
    "orc_warrior",
    "quarry_guard",
    "reed_hydra",
+   "reef_widow",
    "rime_archer",
    "rime_guard",
    "root_ox",

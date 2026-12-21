@@ -486,6 +486,19 @@ function drawFx(c){
       c.beginPath();c.arc(f.x,f.y,f.r+(reducedEffects?0:16*q),0,TAU);c.stroke();
       c.globalAlpha=reducedEffects?.5:1-q;c.strokeStyle="#ff7fb8";c.lineWidth=3;
       c.beginPath();c.arc(f.x,f.y,f.r*.7+(reducedEffects?0:30*q),0,TAU);c.stroke();
+    }else if(f.k==="coil"){
+      const q=f.t/.3;
+      c.globalAlpha=clamp(1-q,0,1);c.strokeStyle="#ff9ec4";c.lineWidth=6;
+      for(const k of [1,.6])c.beginPath(),c.arc(f.x,f.y,f.r*k*(1+(reducedEffects?0:.6*(1-q))),0,TAU),c.stroke();
+    }else if(f.k==="flash"){
+      const q=f.t/.24;
+      c.globalAlpha=(reducedEffects?.5:1)*(1-q);c.fillStyle="#fff7c0";
+      c.beginPath();c.arc(f.x,f.y,40+(reducedEffects?0:90*q),0,TAU);c.fill();
+    }else if(f.k==="pulse"){
+      const q=f.t/.24;
+      c.globalAlpha=.85*(1-q);c.strokeStyle="#8ff0ff";c.lineWidth=10;
+      c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.end.x,f.end.y);c.stroke();
+      c.beginPath();c.arc(f.end.x,f.end.y,30+(reducedEffects?0:60*q),0,TAU);c.stroke();
     }else if(f.k==="feint"){
       c.globalAlpha=.6*(1-f.t/.24);c.strokeStyle="#d8d8d8";c.lineWidth=6;c.setLineDash([10,10]);
       c.beginPath();c.arc(f.x+40,f.y-60,70,Math.PI*.6,Math.PI*1.2);c.stroke();c.setLineDash([]);

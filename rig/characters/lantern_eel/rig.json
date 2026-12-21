@@ -1,0 +1,133 @@
+{
+  "id": "lantern_eel",
+  "combat": {
+    "family": "lantern_eel",
+    "scale": 5.3,
+    "windup": 1.25,
+    "greater": 4,
+    "style": "chop",
+    "unlock": 22500,
+    "health": 1.5,
+    "speed": 1.4,
+    "recovery": 0.88,
+    "cooldown": 1.12,
+    "power": 1.35
+  },
+  "enemy": "small",
+  "parts": {
+    "reed_far": {
+      "bone": "reed_far",
+      "size": [
+        132,
+        136
+      ],
+      "anchor": [
+        11,
+        136
+      ],
+      "rotation": 0
+    },
+    "roots": {
+      "bone": "roots",
+      "size": [
+        165,
+        77
+      ],
+      "anchor": [
+        83,
+        47
+      ],
+      "rotation": 0
+    },
+    "reed_near": {
+      "bone": "reed_near",
+      "size": [
+        156,
+        139
+      ],
+      "anchor": [
+        46,
+        113
+      ],
+      "rotation": 0
+    },
+    "reeds": {
+      "bone": "reeds",
+      "size": [
+        125,
+        86
+      ],
+      "anchor": [
+        71,
+        62
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "reed_far": [
+      96,
+      131
+    ],
+    "roots": [
+      93,
+      159
+    ],
+    "reed_near": [
+      82,
+      130
+    ],
+    "reeds": [
+      75,
+      163
+    ]
+  },
+  "draw_order": [
+    "reed_far",
+    "roots",
+    "reed_near",
+    "reeds"
+  ],
+  "motion": {
+    "reed_far": [
+      3,
+      -5,
+      48
+    ],
+    "roots": [
+      1,
+      3,
+      3
+    ],
+    "reed_near": [
+      -3,
+      6,
+      44
+    ],
+    "reeds": [
+      2,
+      4,
+      -7
+    ]
+  },
+  "prepare": {
+    "reed_far": -13,
+    "roots": -2,
+    "reed_near": -15,
+    "reeds": 4
+  },
+  "points": {
+    "hit": [
+      155,
+      178
+    ],
+    "strike": [
+      190,
+      184
+    ],
+    "lure": [
+      145,
+      30
+    ]
+  }
+}

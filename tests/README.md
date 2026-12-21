@@ -47,6 +47,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `golemArcs` dodges every Thunder Golem beat with sound muted and checks each label and strike drawing still appears.
 - `trollRecovery` frame-steps a dodge before every Mountain Troll beat in both phases and checks the dodge is ready again after each recovery.
 - `spiderWeb` checks the Abyssal Spider needle web, stamina pause, unblocked dodge, the double bite and web cleanup on defeat and death.
+- `abyssFoes` checks the coil, flash and lowered-horn tells with hit, dodge, miss, step-back and recovery, plus the finisher interrupt on the widow's coils.
 - `mountainFoes` checks the bud, feint and raised shield tells with hit, dodge, miss and recovery, a finisher interrupt and shield blocking.
 - `abyssWeapons` stages the three Abyssal weapons and checks miss cost, prong strikes, undertow against normal and heavy hits, interrupt and reach.
 - `kingWeapons` stages the three Eternal King weapons and checks miss cost, parry counter, halberd sweep, lone-foe burst, interrupt and reach.

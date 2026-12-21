@@ -1,0 +1,152 @@
+{
+  "id": "reef_widow",
+  "combat": {
+    "family": "reef_widow",
+    "scale": 5.3,
+    "windup": 1.78,
+    "greater": 4,
+    "style": "chop",
+    "unlock": 22500,
+    "health": 1.5,
+    "speed": 1.4,
+    "recovery": 0.88,
+    "cooldown": 1.12,
+    "power": 1.35
+  },
+  "enemy": "small",
+  "parts": {
+    "coils": {
+      "bone": "coils",
+      "size": [
+        165,
+        77
+      ],
+      "anchor": [
+        83,
+        48
+      ],
+      "rotation": 0
+    },
+    "torso": {
+      "bone": "torso",
+      "size": [
+        91,
+        81
+      ],
+      "anchor": [
+        47,
+        76
+      ],
+      "rotation": 0
+    },
+    "hood": {
+      "bone": "hood",
+      "size": [
+        127,
+        98
+      ],
+      "anchor": [
+        68,
+        78
+      ],
+      "rotation": 0
+    },
+    "bow": {
+      "bone": "bow",
+      "size": [
+        105,
+        153
+      ],
+      "anchor": [
+        58,
+        78
+      ],
+      "rotation": 0
+    },
+    "draw": {
+      "bone": "draw",
+      "size": [
+        90,
+        38
+      ],
+      "anchor": [
+        22,
+        15
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "coils": [
+      93,
+      160
+    ],
+    "torso": [
+      97,
+      141
+    ],
+    "hood": [
+      102,
+      90
+    ],
+    "bow": [
+      170,
+      113
+    ],
+    "draw": [
+      74,
+      110
+    ]
+  },
+  "draw_order": [
+    "coils",
+    "torso",
+    "hood",
+    "bow",
+    "draw"
+  ],
+  "motion": {
+    "coils": [
+      1,
+      2,
+      3
+    ],
+    "torso": [
+      2,
+      -4,
+      6
+    ],
+    "hood": [
+      -3,
+      5,
+      10
+    ],
+    "bow": [
+      3,
+      5,
+      9
+    ],
+    "draw": [
+      2,
+      -8,
+      14
+    ]
+  },
+  "prepare": {
+    "coils": -2,
+    "torso": -8,
+    "hood": -8,
+    "bow": -12,
+    "draw": -24
+  },
+  "points": {
+    "hit": [
+      151,
+      177
+    ],
+    "strike": [
+      190,
+      181
+    ]
+  }
+}

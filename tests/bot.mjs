@@ -1925,6 +1925,53 @@ async function mountainSets(){
   return {fault,cloud,splash,warded,full,shock};
 }
 
+async function abyssFoes(){
+  const {check}=bot;
+  const sizes={},seen={};
+  G.dist=22500;
+  const ids=["reef_widow","lantern_eel","astral_ram"];
+  for(const id of ids){
+    check(RIG.manifest.combat[id].greater===4&&!Array.from({length:200},()=>enemyRig(false)).includes(id),"Ordinary roll "+id);
+    for(const mode of ["hit","dodge","miss","back"]){
+      Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[],dodged:false});
+      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      e.dmg=5;
+      sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
+      check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
+      e.x=HX+heroReach(e)-2+(mode==="miss"?300:0);
+      G.enemies=mode==="hit"||mode==="back"?[e]:[e,other];
+      beginAttack(e);
+      const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
+      while(e.atk<e.wind*.35)advance(.02);
+      if(id==="reef_widow")check(e.breakable&&e.coils===1&&G.fx.some(f=>f.k==="coil"),"No coil");
+      if(id==="astral_ram")check(e.lowered,"Horns not lowered");
+      while(e.atk<e.wind*.65)advance(.02);
+      if(id==="reef_widow")check(e.coils===2,"Second coil");
+      if(id==="lantern_eel")check(e.flashed&&G.fx.some(f=>f.k==="flash"),"No flash");
+      while(e.atk<e.wind-.08)advance(.02);
+      check(G.hp===stats.maxHp,"Early contact");
+      // Stepping back a hero length clears an ordinary blow but not the ram's rush.
+      if(mode==="back")G.hx=HX-130;
+      if(mode==="dodge")dodgeTap();
+      updateFx(1);(bot.draw||render)();advance(.1);(bot.draw||render)();
+      const hit=G.hp<stats.maxHp;
+      check(e.hit===1&&hit===(mode==="hit"||mode==="back"&&id==="astral_ram"),id+" "+mode);
+      seen[id+" "+mode]=hit;
+      check(!e.breakable,"Coils open after contact");
+      if(id==="lantern_eel"&&mode!=="miss")check(G.fx.some(f=>f.k==="pulse"),"No pulse");
+      if(mode==="dodge")check(G.dodged,"No counter");
+      advance(e.end-e.atk+.01);
+      check(!e.atk&&e.cd>0,"Recovery");
+    }
+  }
+  // Counter: a finisher during the coils staggers the widow, an ordinary hit does not.
+  Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",hx:HX,fx:[],counterT:0});
+  const widow=makeEnemy(1,false,"reef_widow");widow.x=HX+heroReach(widow)-2;widow.hp=widow.maxHp=1e5;G.enemies=[widow];
+  beginAttack(widow);heroHit(widow,0);check(widow.atk>0,"Opener interrupted");
+  heroHit(widow,2);check(!widow.atk&&widow.staggers===1,"Finisher missed the coils");
+  return {sizes,seen};
+}
+
 async function mountainFoes(){
   const {check}=bot;
   const sizes={};
@@ -2249,7 +2296,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
