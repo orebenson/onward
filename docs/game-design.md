@@ -466,7 +466,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Two-agent ticket board
 
-**Planning status** · A tick marks a completed ticket. Each row with a ticket ID is one independently mergeable PR after its listed dependencies. The P and V headings below are design briefs, not extra PRs. Use the board IDs in branch names, test reports and the change log. The 20 remaining original expansion tickets above stay separate. No new chapter content is required to complete either workstream.
+**Planning status** · Track completion in each ticket row. Each row with a ticket ID is one independently mergeable PR after its listed dependencies. The P and V headings below are design briefs, not extra PRs. Use the board IDs in branch names, test reports and the change log. The 20 remaining original expansion tickets above stay separate. No new chapter content is required to complete either workstream.
 
 **Agent A · Creature design** starts ART-00 immediately. Own the appearance and animation of the 27 shipped creatures, rig source, Studio, visual effects and presentation. Read [the mandatory large enemy standard](../rig/OUTLINE.md#large-enemy-design-standard). The authoring agent checks generated stills without effects, repairs failures and repeats the checks independently. No owner review or approval step. Do the concept, final rig and verification in that creature's PR. Do not alter hit timing, difficulty, rewards, controls, save fields or unlocks.
 
@@ -480,8 +480,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| ART-00 | R5 | Establish the 27-creature baseline and reference comparisons in the existing design notes. Capture current phone crops, poses and reveals in the PR. Identify each creature's strongest shape, weak detail and proposed reconstruction. No runtime change. |
-| ART-00b | ART-00 | Add deterministic still generation and structural preflight to the existing rig tools. Render actual phase crops, silhouette, greyscale, donor comparison and reveal from source. Check empty crops, missing landmarks, upscaling, duplicate silhouettes and absent evidence. Emit region-specific diagnostics. Test a recolour, extra inert bones, magnified flat art and a valid detailed fixture. Run in report mode on unchanged legacy assets. |
+| ART-00 | R5 | **Complete.** See [measurements and 27 observations](#art-00-baseline-at-r5). Establish the 27-creature baseline and reference comparisons in the existing design notes. Capture current phone crops, poses and reveals in the PR. Identify each creature's strongest shape, weak detail and proposed reconstruction. No runtime change. |
+| ART-00b | ART-00 | **Complete.** See [draft inspection](../rig/README.md#inspect-large-creature-drafts). Add deterministic still generation and structural preflight to the existing rig tools. Render actual phase crops, silhouette, greyscale, donor comparison and reveal from source. Check empty crops, missing landmarks, upscaling, duplicate silhouettes and absent evidence. Emit region-specific diagnostics. Test a recolour, extra inert bones, magnified flat art and a valid detailed fixture. Run in report mode on unchanged legacy assets. |
 | ART-00c | ART-00b | Enforce the [six visual tests](../rig/OUTLINE.md#required-pass-conditions) for new and changed large rigs during generation. The generating agent inspects actual images and redraws failures without user input. Bind per-view results to source and render hashes. Block release validation on missing, stale or failed checks. Allow draft rendering for retries. Prove a changed crop invalidates an earlier pass and that adding noise or splitting layers cannot rescue a rejected design. Deterministic checks catch mechanical defects. Semantic design judgments require agent image inspection. |
 | ART-01 | ART-00 | Add optional parented creature joints and deterministic pose sampling in the shared rig and Studio. Reject cycles and disconnected pivots. Compare unchanged legacy poses and measured strike points with a nested-joint fixture. |
 | ART-02 | ART-01 | Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
@@ -494,7 +494,7 @@ After ART-06 each of the **24 rows in the creature table** is a separate ticket 
 
 ###### Intricacy checks in the generation pipeline
 
-**Planned code, not yet implemented.** Use [Dusk Wyrm](../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
+**Draft diagnostics available. Publication enforcement follows in ART-00c.** Use [Dusk Wyrm](../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
 
 - **ART-00** freezes reference stills and measured ranges. Compare [R5 Frost Wyrm](../rig/characters/frost_wyrm/assembled.png) and [R5 Eternal King](../rig/characters/eternal_king/assembled.png) as known under-detailed controls. Pin all four to baseline commit `2e3ff20` so redesigning them cannot silently move the benchmark. Include organic, armoured and unusual silhouettes in calibration. Keep reference versions explicit and reproducible offline.
 - **ART-00b** adds a shared preflight to the existing creature rig pipeline. `rig/tools/author.py` only maps humanoid donors. Creature source cutouts enter through `render()` and `build()` in `rig/tools/assemble.py`. Expose draft diagnostics there and reuse the same checks from `rig/tools/validate.py`. Score neutral composites at equal occupied height, at phone scale and in each actual phase crop. Mask background and outer outline. Measure internal boundaries that survive downsampling, distinct nested shapes and how widely detail is distributed across occupied regions. Compare greyscale and silhouette similarity against earlier rigs to catch recolours. Test noisy textures, outline inflation, tiny decorations and identical art divided into more parts. Never award points for bone count, animation, particles or file size.
@@ -502,11 +502,56 @@ After ART-06 each of the **24 rows in the creature table** is a separate ticket 
 - **Failure path** · Stage outputs before writing the manifest, assembled images or Studio. Exit nonzero on failed checks, identify the region and comparison image, preserve the last passing build and let the generating agent redraw the source and rerun. The present assembler combines supplied artwork and cannot invent a better illustration. The agent also assesses the six semantic criteria against the images because pixel statistics alone cannot certify intentional design. No owner approval, automatic threshold relaxation or manual pass flag. Test stale evidence, partial failures, a corrected redraw and identical results on rerun.
 
 
+###### ART-00 baseline at R5
+
+Measured from the [R5 source tree](https://github.com/orebenson/onward/tree/2e3ff20/rig/characters). Freeze the four assembled images below by commit and SHA-256 prefix. Use the same files from that checkout offline. The two sparse controls must stay pinned as their live replacements change.
+
+| R5 still | SHA-256 prefix | Interior contrast at 192 px / 96 px | Observation |
+|---|---|---|---|
+| [Dusk Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/dusk_wyrm/assembled.png) | 494cc8467971 | 66.8% / 89.6% | Readable struts, individually fitted teeth and gaps between ribs even at small scale. |
+| [Wraith Knight](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/wraith_knight/assembled.png) | 6f67c499e416 | 57.2% / 79.7% | Bevels, chain crossings and segmented greaves distribute detail beyond the visor. |
+| [Frost Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/frost_wyrm/assembled.png) | b40500aa82c3 | 26.4% / 43.7% | Long flat stretches of neck between the head and coil. |
+| [Eternal King](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/eternal_king/assembled.png) | 48aba5ffb6dc | 17.9% / 29.5% | Unbroken panels occupy most of the throne and robe. |
+
+For the contrast probe, crop the RGBA composite to its alpha bounds. Resize to the given height with Lanczos, rounding proportional width. Keep pixels with alpha above 246 throughout a centred 7×7 window. Report the percentage whose 3×3 greyscale range is at least 56 on a 0–255 scale. This measures surviving boundaries. Noise or a thick internal outline can also score highly, so never accept a rig on contrast alone.
+
+[**Portrait baseline**](../rig/reviews/art-00.jpg) · Rows run left to right in alphabetical rig ID order, with each reveal after its phase crops. Chromium at 390×844, 12 greater preparations, 36 chapter phase preparations and 15 full reveals. Use a stationary starter at 15 km with an empty lane in an isolated fixture, force one actor, use hero reach minus two for greater spacing, and start each chapter phase at its declared HP threshold. Capture 62% of the first windup and 36 updates of 1/30 s after defeat. Keep combat zoom and HUD. This checks framing only. Use these observations with the matching [reconstruction briefs](#full-enemy-and-boss-art-rework).
+
+| Rig | Preserve | Rebuild first |
+|---|---|---|
+| Quarry Guard | Bent pick profile | Grip merges into pick. Separate collar, strap and hand. |
+| Bell Knight | Flared helm | Blank bell wall. Hollow the skirt and expose clapper. |
+| Cinder Drake | Serrated wing | Solid sail. Separate membrane panels and ribs. |
+| Reed Hydra | Paired jaws | Neck overlap hides the far throat. Separate both roots. |
+| Coil Archer | Wide bow arc | String bypasses hand. Connect nock and fingers. |
+| Root Ox | Horn sweep | Plain brow. Interlock root bands through the horn base. |
+| Thorn Elder | Raised bud | Guard chassis dominates. Replace boots with spreading buttress roots. |
+| Crown Sentinel | Visor slit | Bell outline dominates. Build an asymmetric layered crest. |
+| Bronze Herald | Round shield | Bell armour repeats. Expose the bracing arm behind a curved shield. |
+| Reef Widow | Hook tip | Archer torso dominates. Replace coils with a jointed reef carapace. |
+| Lantern Eel | Blue spines | Hydra-like paired heads. Build one flowing spine and suspended lure. |
+| Astral Ram | Yellow horn arc | Ox chest repeats. Separate fleece from the curling horn base. |
+| Iron Behemoth | Burning joint hub | Knee fills with rings. Expose piston and hoses behind the hub. |
+| Stone Giant | Boulder grip | Wrist crop reads as a gem. Carve knuckle recesses around it. |
+| Frost Wyrm | Curved ice spine | Tail crop becomes a stripe and jaw a dot. Give both interlocking scutes. |
+| Infernal Titan | Crown flame | Fist crop is a hot seam. Wrap it over articulated knuckles. |
+| Abyssal Spider | Tall leg arch | Needle and fang share white wedges. Distinguish sockets and barbs. |
+| Mountain Troll | Long reach | Elbow and club are rectangles. Add tendons and separate lashings. |
+| Thunder Golem | Coil crown | Chest becomes concentric circles. Build insulating rings around a recessed capacitor. |
+| Drowned Idol | Seated statue | Anchor and chain are thick curves. Expose link joins and rusted flukes. |
+| Solar Sphinx | Gold fan | Paw and chin become bands. Add recessed claws and split jaw plates. |
+| Hollow Moon | Broken crescent | Lens loses its position in a plain field. Nest shutters around the exposed pupil. |
+| The Colossus | Crowned lean | Ankles and knuckles lose anatomy. Carry the heart seal through articulated armour. |
+| World Serpent | Wide loops | Fang crop is flat gold. Build enamel ribs around a venom channel. |
+| Living Mountain | Ridge silhouette | Fault crop becomes a stripe. Expose tilted strata and buried roots. |
+| Eternal King | Seat and crown | Signet consumes the hand. Show fingers bearing the ring and an inset stone. |
+| Abyssal One | Central eye | Disc suckers and pupil lose scale. Add pleated lids and recessed rims. |
+
 ##### Agent B queue
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| GAME-00 ✓ | R5 | P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
+| GAME-00 | R5 | Complete.  P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
 | GAME-01a | GAME-00 | P1 dodge protection. Align the visible window and protection, give success feedback once, preserve rest and later beats. Demonstrate boundary tests on original art. |
 | GAME-01b | GAME-01a | P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
 | GAME-02 | GAME-00 | P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
@@ -872,6 +917,8 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Change log
 - GAME-00 Measured five independent seed-17 campaign runs at 30 Hz through first death. Fully painted runBasic matched the paint-skipping replay exactly. Recorded hits, avoided beats, low stamina taps, equipment changes, area composition and boss timing. No gameplay changes.
+- ART-00b added deterministic neutral stills, silhouette overlap, surviving contrast by region and staged camera crops. Inspected 54 large rigs and 36 chapter views. Three near-identical pairs were flagged at 94% overlap. These are diagnostic warnings.
+- ART-00 captured 63 portrait states across 27 opponents and measured four pinned comparison rigs. No runtime change.
 - Planning only. Split the R5 follow-up into two [independently mergeable queues](#two-agent-ticket-board). Added the [large enemy generation standard](../rig/OUTLINE.md#large-enemy-design-standard). Automated validation remains planned.
 - Planning after PR #200. Reconciled R5 progress, linked the [playtest response](#playtest-response) and scoped the [full enemy and boss art rework](#full-enemy-and-boss-art-rework). No game changes.
 - R5 After the sixteenth win, open Deepwatch, Voidwalker, Leviathan and Reef Hook, the abyss foes (Reef Widow, Lantern Eel, Astral Ram) as the field pool, and the crossings at 22.5–24 km: Solar Sphinx, one legacy boss, Hollow Moon and the Abyssal One. Dawn Shield becomes learnable after the seventeenth win and Deep Current after the twentieth. Added fifthBlock (entry gates, every field foe reachable, no spoilers, death retry at the sphinx, four victories, guaranteed regular, mark purchase, saved successor, move gates, fallback at 24.5 km), moved the fallback check out of fourthBlock and verified the 22.5 km handoff there and in a 390×844 capture. Staged checks in the block-5 tests now assert registration and locked gates.

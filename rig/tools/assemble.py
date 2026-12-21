@@ -12,7 +12,7 @@ sources={**chars,**gear}
 def parts_dir(id):
  return root/('equipment' if id in gear else 'characters')/id/'parts'
 S=master['texture_scale']
-def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None):
+def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None,omit=()):
  swaps=dict(swaps or {})
  if 'armour' in swaps:
   for part in master['slots']:
@@ -34,7 +34,7 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
   group=sources[src]['parts']
   for key,v in group.items():
    if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
-   if only is not None and key!=only:continue
+   if key in omit or (only is not None and key!=only):continue
    im=Image.open(parts_dir(src)/(key+'.png')).convert('RGBA')
    if key in ('hand_left','hand_right','hand_grip'):
     # Keep the centre fixed when the grip switches to the wrist anchor.
@@ -60,6 +60,116 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
  out=Image.new('RGBA',(right-left,bottom-top))
  for im,(x,y) in layers:out.alpha_composite(im,(x-left,y-top))
  return (out,-left,-top) if offset else out
+# Neutral art only. Measure the same assembled image regardless of how many
+# bones, files, effects or animation keys the author used to produce it.
+def large_creature(c):
+ p=c.get('combat',{})
+ return bool(c.get('enemy')=='big' or c.get('colossal') or p.get('chapter') or p.get('greater') or p.get('height') or p.get('scale',1)>=3)
+
+def at_height(im,h):
+ im=im.crop(im.getbbox())
+ return im.resize((max(1,round(h*im.width/im.height)),h),Image.Resampling.LANCZOS)
+
+def silhouette(im):
+ return im.getchannel('A').point(lambda p:255 if p>=128 else 0)
+
+def design_metrics(im):
+ from PIL import ImageChops,ImageFilter
+ # Ignore edges where transparency meets the background, including holes.
+ mask=im.getchannel('A').filter(ImageFilter.MinFilter(7)).point(lambda p:255 if p>246 else 0)
+ grey=im.convert('L')
+ edge=ImageChops.subtract(grey.filter(ImageFilter.MaxFilter(3)),grey.filter(ImageFilter.MinFilter(3)))
+ def measure(m,e):
+  n=m.histogram()[255]
+  return n,round(100*sum(e.histogram(m)[56:])/max(1,n),1)
+ n,contrast=measure(mask,edge)
+ cells={}
+ if n:
+  l,t,r,b=mask.getbbox()
+  for j in range(3):
+   for i in range(3):
+    rect=(l+(r-l)*i//3,t+(b-t)*j//3,l+(r-l)*(i+1)//3,t+(b-t)*(j+1)//3)
+    area,value=measure(mask.crop(rect),edge.crop(rect))
+    if area>=max(20,n*.035):cells['ABC'[j]+str(i+1)]=value
+ return dict(interior=n,contrast=contrast,cells=cells)
+
+def nearest_silhouette(id,mask,pool):
+ from PIL import ImageChops
+ def overlap(other):
+  # Equal height, proportional widths, both centres aligned.
+  w=max(mask.width,other.width)
+  def centre(m):
+   out=Image.new('L',(w,mask.height));out.paste(m,((w-m.width)//2,0));return out
+  a,b=centre(mask),centre(other)
+  return ImageChops.darker(a,b).histogram()[255]/max(1,ImageChops.lighter(a,b).histogram()[255])
+ return max(((round(overlap(m),4),key) for key,m in pool.items() if key!=id),default=(0,None))
+
+def phase_crop(id,phase,index,points,hero_height):
+ # Equilibrium 390x844 portrait, starter blade at full reach. Match the
+ # world-to-canvas matrix in frameLane and focusColossal, without HUD or FX.
+ c=chars[id];p=c['combat'];chapter=p['chapter'];ground=master['ground'][1]
+ size=max(p['scale'],p['height']*hero_height/(ground-points['bar'][1]))
+ pull=(1.7 if index==0 else 2.25) if chapter=='W1' else 1.5 if chapter in ('W2','W3','W4','W5') else .65
+ camera=390/520/(1+pull)
+ zoom=camera*.75*size/S
+ x,y=points[phase['point']]
+ im,ox,oy=render(id,omit=phase.get('omit',[]),offset=True)
+ # Gameplay clips below ground. The world is mirrored around the actor.
+ px=195+(189.59154-200)*camera;py=422*.88-60*camera
+ matrix=(-1/zoom,0,x*S+ox+px/zoom,0,1/zoom,y*S+oy-py/zoom)
+ crop=im.transform((390,round(422*.88)),Image.Transform.AFFINE,matrix,Image.Resampling.BICUBIC)
+ return crop,round(zoom,3)
+
+def inspect_design(id,im,pool,hero_height,out=None):
+ c=chars[id];issues=[];views={};report={'id':id,'issues':issues,'views':views}
+ def save(name,frame):
+  if out:frame.save(out/(name+'.png'))
+ if out:out.mkdir(parents=True,exist_ok=True)
+ if not im.getbbox():issues.append('full: empty composition');return report
+ still=at_height(im,192)
+ similarity,donor=nearest_silhouette(id,silhouette(still),pool)
+ report.update(nearest=donor,overlap=similarity)
+ if similarity>=.94:issues.append('full: near-duplicate silhouette of '+donor)
+ save('silhouette',silhouette(still))
+ grey=still.convert('LA');save('greyscale',grey)
+ if donor and out:save('donor-'+donor,at_height(render(donor),192))
+ for name,frame in [('full',still),('phone',at_height(im,96))]:
+  views[name]=design_metrics(frame);save(name,frame)
+  if not views[name]['interior']:issues.append(name+': no measurable interior')
+ if not c.get('colossal'):return report
+ points=body_points(id)
+ for i,phase in enumerate(c['colossal']):
+  key=phase.get('point');name='phase-'+str(i+1)
+  contact=points.get(key)
+  if not (isinstance(contact,list) and len(contact)==2 and all(isinstance(x,(int,float)) and math.isfinite(x) for x in contact)):
+   issues.append(name+': missing landmark '+str(key));continue
+  crop,zoom=phase_crop(id,phase,i,points,hero_height)
+  save(name,crop)
+  if not crop.getbbox():issues.append(name+': empty crop at '+key)
+  elif not crop.crop((173,315,207,368)).getbbox():issues.append(name+': no art near '+key)
+  if zoom>1:issues.append(name+': '+key+' enlarged '+str(zoom)+'x')
+  views[name]=dict(design_metrics(crop),point=key,zoom=zoom)
+ return report
+
+def inspect_large(selected,out):
+ if selected!='all' and (selected not in chars or not large_creature(chars[selected])):raise SystemExit('Expected large creature ID or all')
+ pool={};images={}
+ for id,c in chars.items():
+  if not large_creature(c):continue
+  im=render(id)
+  if selected in (id,"all"):images[id]=im
+  if im.getbbox():pool[id]=silhouette(at_height(im,192))
+ h=master['ground'][1]-body_points('samurai')['bar'][1]
+ for id,im in images.items():
+  dest=out/id
+  report=inspect_design(id,im,pool,h,dest)
+  required=['full','phone','greyscale','silhouette']+['phase-'+str(i+1) for i in range(len(chars[id].get('colossal',[])))]
+  if report.get('nearest'):required.append('donor-'+report['nearest'])
+  for view in required:
+   if not (dest/(view+'.png')).is_file():report['issues'].append(view+': missing evidence')
+  (dest/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+  print(id,', '.join(report['issues']) or 'diagnostics clear')
+
 def cells(frames):
  x=max(f[1] for f in frames);y=max(f[2] for f in frames)
  w=x+max(p.width-l for p,l,t in frames);h=y+max(p.height-t for p,l,t in frames)
@@ -180,4 +290,7 @@ def build_view():
   (root/'index.html').write_text(viewer.replace('/*DATA*/',json.dumps([master,sources,assets,list(chars),load(root/'rig/manifest.json')['points']])))
 if __name__=='__main__':
  if len(sys.argv)==1:build()
+ elif sys.argv[1]=='--inspect-large':
+  if len(sys.argv)!=4:raise SystemExit('Usage: assemble.py --inspect-large <id|all> <output folder>')
+  inspect_large(sys.argv[2],Path(sys.argv[3]))
  else:render(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else 'open',{k:v for k,v in (a.split('=',1) for a in sys.argv[3:]) if k!='state'},state=dict(a.split('=',1) for a in sys.argv[3:]).get('state','armed')).save('pose.png')
