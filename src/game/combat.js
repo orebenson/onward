@@ -33,10 +33,11 @@ function heroCombat(tgt,dt){
   if(G.dawn&&(G.dawn.t-=dt)<=0)G.dawn=null; // unspent guard fades with the dawn
   if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
   if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
-  if(G.meteorCast)return;
-  const live=tgt&&tgt.dead<=0;
+  // The dodge runs before the meteor wait: a cast mid-dodge must not freeze a pose whose protection has run out.
   G.dodgeT-=dt;
   if(G.hs==="dodge"){const p=Math.min(1,1-G.dodgeT/DODGE_T);G.hx=G.dodgeX-DODGE_BACK*Math.sin(Math.PI*p);if(p>=1){G.hx=G.dodgeX;G.hs="home"}return}
+  if(G.meteorCast)return;
+  const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"&&G.hx!==HX)G.hx+=clamp(HX-G.hx,-BACK*dt,BACK*dt);
   if(G.hs==="combo"){
@@ -61,12 +62,12 @@ function heroCombat(tgt,dt){
 // Agility sets how fast each swing plays, so it also sets how fast taps are taken.
 const LUNGE_T=.15,LUNGE_V=380; // out-of-reach tap: a 57 px dash, so tapping closes on a foe (a kiting archer can't stall)
 const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are no longer paced by a cooldown
-// DODGE: a quick hop back and forward again. Hits are ignored for most of it, and it cancels a swing.
+// DODGE: a quick hop back and forward again. Every hit is ignored for as long as the hop shows, and it cancels a swing.
 // It can be used again shortly after landing, so it cannot be chained into permanent safety.
-const DODGE_T=.4,DODGE_SAFE=.3,DODGE_REST=.2,DODGE_BACK=52;
+const DODGE_T=.4,DODGE_REST=.2,DODGE_BACK=52,DODGE_FLASH=.35; // DODGE_FLASH: how long the success tell stays
 function dodgeTap(){
   if(G.reveal||G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
-  G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_SAFE);G.dodged=false;
+  G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_T);G.dodged=false;
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
 function attackCost(){
