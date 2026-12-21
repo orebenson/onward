@@ -795,6 +795,11 @@ async function quarryWeapons(){
   e.plate=100;
   const damage=plateHit(e,10,WEAPON_COMBAT.fault_axe.plate);
   check(e.plate===86&&damage===5,"Cleave amplified HP damage");
+  const lead=makeEnemy(1,false,"ghoul");
+  lead.x=e.x-25;G.enemies=[lead,e];
+  const hp=e.hp,wear=Math.max(1,Math.round(stats.dmg*.45));
+  followThrough(lead,WEAPON_COMBAT.pillar_lance);
+  check(e.plate===86-wear&&e.hp===hp-Math.max(1,Math.round(wear*.5)),"Piercing plate contact");
   return lengths;
 }
 
