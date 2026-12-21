@@ -434,6 +434,16 @@ function drawFx(c){
       const q=f.t/.24;
       c.globalAlpha=1-q;c.strokeStyle="#fff6af";c.lineWidth=7;
       c.beginPath();c.arc(f.x,f.y,68+(reducedEffects?0:105*q),0,TAU);c.stroke();
+    }else if(f.k==="bud"){
+      if(!f.foe.breakable||!f.foe.atk||f.foe.dead){f.t=f.life;continue}
+      const q=(f.t*3)%1;
+      c.globalAlpha=.9;c.strokeStyle="#7dffda";c.lineWidth=5;
+      c.beginPath();c.arc(f.x,f.y,f.r+(reducedEffects?0:16*q),0,TAU);c.stroke();
+      c.globalAlpha=reducedEffects?.5:1-q;c.strokeStyle="#ff7fb8";c.lineWidth=3;
+      c.beginPath();c.arc(f.x,f.y,f.r*.7+(reducedEffects?0:30*q),0,TAU);c.stroke();
+    }else if(f.k==="feint"){
+      c.globalAlpha=.6*(1-f.t/.24);c.strokeStyle="#d8d8d8";c.lineWidth=6;c.setLineDash([10,10]);
+      c.beginPath();c.arc(f.x+40,f.y-60,70,Math.PI*.6,Math.PI*1.2);c.stroke();c.setLineDash([]);
     }else if(f.k==="reedArrow"){
       c.globalAlpha=1-f.t/.24;
       c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.end.x,f.end.y);

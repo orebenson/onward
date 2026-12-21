@@ -185,12 +185,17 @@ function beginAttack(e){
   if(e.rig==="root_ox")e.paws=0;
   if(e.rig==="reed_hydra")e.restNeck=e.cycle%2?"reed_far":"reed_near";
   if(e.rig==="bell_knight")e.chimes=0;
+  // G3 tells. The bud is open for the whole windup, the feint deals nothing, the shield drops before the bash.
+  if(e.rig==="thorn_elder"){e.breakable=true;e.bloomed=false}
+  if(e.rig==="crown_sentinel")e.feinted=false;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 // Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
 function attackPose(e){
   if(!e.atk)return 0;
   const t=e.atk;
+  // The sentinel's feint: a full false swing in mid windup with no damage frame.
+  if(e.rig==="crown_sentinel"&&t<e.wind){const f=(t/e.wind-.35)/.2;if(f>0&&f<1)return .8*Math.sin(Math.PI*f)}
   const next=e.ritual?e.hits[e.hit]:e.wind;
   if(t<next){
     let q=e.ritual?castProgress(e):t/e.wind;
@@ -216,6 +221,7 @@ function fieldPoint(e,key){
 }
 function enemyContact(e,touched){
   if(e.p.greater){
+    e.breakable=false;
     const end=fieldPoint(e,"strike"),mouth=rigPt(e.rig,"mouth");
     if(e.rig==="coil_archer"){
       G.fx.push({k:"reedArrow",...fieldPoint(e,"nock"),end,t:0});
@@ -225,7 +231,7 @@ function enemyContact(e,touched){
       sfx("roar");
     }else{
       impact(end.x,end.y,2);
-      sfx(e.rig==="quarry_guard"?"slam":"swing");
+      sfx(e.rig==="quarry_guard"||e.rig==="bronze_herald"?"slam":"swing");
     }
     if(end.x-(mouth?114:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
     return;
@@ -291,6 +297,19 @@ function updateEnemy(e,dt,scroll,front){
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
       burst(foot.x,foot.y,"#b68656",9);sfx("beat");e.paws++;
+    }
+    if(e.rig==="thorn_elder"&&e.breakable&&!e.bloomed&&e.atk>=e.wind*.15){
+      e.bloomed=true;const b=fieldPoint(e,"bud");
+      G.fx.push({k:"bud",...b,r:Math.max(24,9*foeScale(e)),t:0,life:e.wind*.85,foe:e});floatText(b.x,b.y-24,"BUD","#ff7fb8");sfx("bell");
+    }
+    if(e.rig==="crown_sentinel"&&!e.feinted&&e.atk>=e.wind*.45){
+      e.feinted=true;const s=fieldPoint(e,"strike");
+      G.fx.push({k:"feint",...s,t:0});sfx("whiff");floatText(s.x,s.y-90,"FEINT","#d8d8d8");
+    }
+    if(e.rig==="bronze_herald"){
+      const up=e.atk<e.wind*.55;
+      if(e.guarding&&!up){sfx("block");floatText(e.x,GY-110,"SHIELD DOWN","#ffd9a0")}
+      e.guarding=up&&!e.hit;
     }
     if(e.rig==="bell_knight"&&e.chimes<2&&e.atk>=e.wind*(.15+.38*e.chimes)){
       e.chimes++;sfx("bell");

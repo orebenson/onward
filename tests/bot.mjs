@@ -1583,7 +1583,54 @@ async function mountainSets(){
   return {fault,cloud,splash,warded,full,shock};
 }
 
-const cases = {mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function mountainFoes(){
+  const {check}=bot;
+  const sizes={};
+  G.dist=18000;
+  const ids=["thorn_elder","crown_sentinel","bronze_herald"];
+  for(const id of ids){
+    check(RIG.manifest.combat[id].greater===3&&!Array.from({length:200},()=>enemyRig(false)).includes(id),"Ordinary roll "+id);
+    for(const mode of ["hit","dodge","miss"]){
+      Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[],dodged:false});
+      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      e.dmg=5;
+      sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
+      check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
+      e.x=HX+heroReach(e)-2+(mode==="miss"?300:0);
+      G.enemies=mode==="hit"?[e]:[e,other];
+      beginAttack(e);
+      const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
+      while(e.atk<e.wind*.3)advance(.02);
+      if(id==="thorn_elder")check(e.breakable&&G.fx.some(f=>f.k==="bud"),"Bud closed");
+      if(id==="bronze_herald")check(e.guarding,"Shield not raised");
+      while(e.atk<e.wind*.5)advance(.02);
+      if(id==="crown_sentinel")check(e.feinted&&attackPose(e)>0&&G.hp===stats.maxHp,"Feint");
+      while(e.atk<e.wind-.08)advance(.02);
+      check(G.hp===stats.maxHp,"Early contact");
+      if(id==="bronze_herald")check(!e.guarding,"Shield held into the bash");
+      if(mode==="dodge")dodgeTap();
+      updateFx(1);render();advance(.1);render();
+      check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);
+      check(!e.breakable,"Bud open after contact");
+      if(mode==="dodge")check(G.dodged,"No counter");
+      advance(e.end-e.atk+.01);
+      check(!e.atk&&e.cd>0,"Recovery");
+    }
+  }
+  // Counters: a finisher shuts the bud, an ordinary hit does not; the raised shield blocks.
+  Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",hx:HX,fx:[],counterT:0});
+  const elder=makeEnemy(1,false,"thorn_elder");elder.x=HX+heroReach(elder)-2;elder.hp=elder.maxHp=1e5;G.enemies=[elder];
+  beginAttack(elder);heroHit(elder,0);check(elder.atk>0,"Opener interrupted");
+  heroHit(elder,2);check(!elder.atk&&elder.staggers===1,"Finisher missed the bud");
+  const herald=makeEnemy(1,false,"bronze_herald");herald.hp=herald.maxHp=1e5;herald.plate=0;G.enemies=[herald];
+  Math.random=()=>.5;stats.crit=0;stats.dmg=1000;
+  beginAttack(herald);updateEnemy(herald,.05,0,null);heroHit(herald,0);const blocked=1e5-herald.hp;
+  herald.atk=0;herald.guarding=false;herald.hp=1e5;heroHit(herald,0);const open=1e5-herald.hp;
+  check(blocked<open*.5,"Shield did not block");
+  return {sizes,blocked,open};
+}
+
+const cases = {mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
