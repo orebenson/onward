@@ -176,6 +176,19 @@
    "cooldown": 1.12,
    "power": 1.35
   },
+  "coil_archer": {
+   "family": "coil_archer",
+   "scale": 5,
+   "windup": 1.78,
+   "greater": 2,
+   "style": "chop",
+   "unlock": 16000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
+  },
   "dire_wolf": {
    "family": "quadruped",
    "style": "pounce",
@@ -507,6 +520,19 @@
    "cooldown": 1.12,
    "power": 1.35
   },
+  "reed_hydra": {
+   "family": "reed_hydra",
+   "scale": 5,
+   "windup": 1.25,
+   "greater": 2,
+   "style": "chop",
+   "unlock": 16000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
+  },
   "reef_tyrant": {
    "family": "reef_tyrant",
    "style": "flurry",
@@ -561,6 +587,19 @@
    "recovery": 0.38,
    "cooldown": 0.85,
    "power": 0.98
+  },
+  "root_ox": {
+   "family": "root_ox",
+   "scale": 5.3,
+   "windup": 1.43,
+   "greater": 2,
+   "style": "pounce",
+   "unlock": 16000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
   },
   "salt_imp": {
    "family": "humanoid",
@@ -1517,6 +1556,39 @@
     126
    ]
   },
+  "coil_archer": {
+   "body": [
+    10.0,
+    12.2,
+    216.8,
+    188.8
+   ],
+   "bar": [
+    113.4,
+    12.2
+   ],
+   "hit": [
+    151,
+    177
+   ],
+   "core": [
+    113.4,
+    100.5
+   ],
+   "feet": [
+    47.5,
+    176.5,
+    188.8
+   ],
+   "strike": [
+    190,
+    181
+   ],
+   "nock": [
+    208,
+    167
+   ]
+  },
   "crescent_samurai": {
    "body": [
     35.2,
@@ -2256,6 +2328,35 @@
     182
    ]
   },
+  "reed_hydra": {
+   "body": [
+    4.2,
+    -4.5,
+    216.0,
+    188.8
+   ],
+   "bar": [
+    110.1,
+    -4.5
+   ],
+   "hit": [
+    155,
+    178
+   ],
+   "core": [
+    110.1,
+    92.2
+   ],
+   "feet": [
+    47.5,
+    155.0,
+    188.8
+   ],
+   "strike": [
+    190,
+    184
+   ]
+  },
   "reef_tyrant": {
    "body": [
     10.2,
@@ -2387,6 +2488,39 @@
     63.2,
     125.8,
     190.0
+   ]
+  },
+  "root_ox": {
+   "body": [
+    7.2,
+    8.2,
+    211.8,
+    189.8
+   ],
+   "bar": [
+    109.5,
+    8.2
+   ],
+   "hit": [
+    159,
+    177
+   ],
+   "core": [
+    109.5,
+    99.0
+   ],
+   "feet": [
+    33.0,
+    157.0,
+    189.8
+   ],
+   "strike": [
+    191,
+    181
+   ],
+   "paw": [
+    140,
+    185
    ]
   },
   "salt_imp": {
@@ -3246,6 +3380,7 @@
    "briar_warden",
    "burrhog",
    "cinder_drake",
+   "coil_archer",
    "dire_wolf",
    "fire_wisp",
    "frost_seer",
@@ -3257,8 +3392,10 @@
    "moon_duelist",
    "orc_warrior",
    "quarry_guard",
+   "reed_hydra",
    "rime_archer",
    "rime_guard",
+   "root_ox",
    "salt_imp",
    "skeleton_guard",
    "sun_knight",

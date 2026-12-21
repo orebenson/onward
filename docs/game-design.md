@@ -675,6 +675,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- G2 Staged three greater encounters for R2. Alternating necks, a long bow draw and two hoof beats give separate dodge cues. Passed reedFoes and greater with close, dodge, miss and recovery cases, rig validation and portrait checks.
 - S4 Bulwark 4 and L3 open a two to four second shield. Dodges preserve it, heavy attacks bypass it and recasts refresh a single charge. Passed iceMantle, serpentWake, forms, validation and both phone previews.
 - S3 W2 plus Shockwave 4 opens a two-pass special. Return damage follows the original targets on their combat clocks. Passed serpentWake, giantPalm, rig validation and game and Studio phone previews.
 - A2 Six independent sets staged for R2. Verified costs, protection, counters, one venom strike after a dodge, rig validation, phone portraits, Studio, Titan sets and the first live block.

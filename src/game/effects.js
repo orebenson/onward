@@ -424,6 +424,11 @@ function drawFx(c){
       const q=f.t/.24;
       c.globalAlpha=1-q;c.strokeStyle="#fff6af";c.lineWidth=7;
       c.beginPath();c.arc(f.x,f.y,68+(reducedEffects?0:105*q),0,TAU);c.stroke();
+    }else if(f.k==="reedArrow"){
+      c.globalAlpha=1-f.t/.24;
+      c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.end.x,f.end.y);
+      c.strokeStyle="#5affd5";c.lineWidth=10;c.stroke();
+      c.strokeStyle="#fff";c.lineWidth=3;c.stroke();
     }else if(f.k==="breath"){
       c.globalAlpha=.86*(1-f.t/.24);
       for(const [width,col] of [[114,"#e34a20"],[72,"#ff9630"],[32,"#fff3ae"]]){

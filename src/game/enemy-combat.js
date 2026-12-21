@@ -152,6 +152,8 @@ function beginAttack(e){
   }
   if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
+  if(e.rig==="root_ox")e.paws=0;
+  if(e.rig==="reed_hydra")e.restNeck=e.cycle%2?"reed_far":"reed_near";
   if(e.rig==="bell_knight")e.chimes=0;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
@@ -185,14 +187,17 @@ function fieldPoint(e,key){
 function enemyContact(e,touched){
   if(e.p.greater){
     const end=fieldPoint(e,"strike"),mouth=rigPt(e.rig,"mouth");
-    if(mouth){
+    if(e.rig==="coil_archer"){
+      G.fx.push({k:"reedArrow",...fieldPoint(e,"nock"),end,t:0});
+      sfx("swing");
+    }else if(mouth){
       G.fx.push({k:"breath",...fieldPoint(e,"mouth"),end,t:0});
       sfx("roar");
     }else{
       impact(end.x,end.y,2);
       sfx(e.rig==="quarry_guard"?"slam":"swing");
     }
-    if(end.x-(mouth?114:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg,e);
+    if(end.x-(mouth?114:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
     return;
   }
   if(e.signature){
@@ -250,6 +255,10 @@ function updateEnemy(e,dt,scroll,front){
   if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&(e.hops||0)<HOP_MAX&&e.x-G.hx<stop*.62){e.hops=(e.hops||0)+1;e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
   if(e.atk>0){
     e.atk+=dt;
+    if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
+      const foot=fieldPoint(e,"paw");
+      burst(foot.x,foot.y,"#b68656",9);sfx("beat");e.paws++;
+    }
     if(e.rig==="bell_knight"&&e.chimes<2&&e.atk>=e.wind*(.15+.38*e.chimes)){
       e.chimes++;sfx("bell");
       G.fx.push({k:"chime",...fieldPoint(e,"bell"),t:0});
@@ -347,7 +356,7 @@ function drawEnemy(c,e,t,noBar,ink){
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
     const pose=attackPose(e),flight=e.p.airborne||e.p.family==="flying";
     if(flight)c.translate(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
-    if(e.move==="pounce"||e.move==="dash")c.translate(14*pose,-Math.max(0,pose)*10);
+    if(e.move==="pounce"||e.move==="dash")c.translate(14*pose,e.rig==="root_ox"?0:-Math.max(0,pose)*10);
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
     if(!focused&&e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
@@ -358,7 +367,7 @@ function drawEnemy(c,e,t,noBar,ink){
     }
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
