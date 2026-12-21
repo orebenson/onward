@@ -10,6 +10,16 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 - Enemies vary in height from the opening fights. Dragons, eyes and angels reach four to six hero heights. Enemies taller than the hero have more intricate parts and movement. A bright, approachable world gradually gives way to eldritch horror.
 - Giant battles reward reading attack timing, dodging successive blows and saving finishers or specials to interrupt casts.
 
+### Endgame expansion — approved direction
+
+Planned, awaiting implementation. See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only.
+
+- Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Add 15 greater enemies, 10 recurring Lesser Colossals, eight named World Colossals and one ultimate boss. Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
+- Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
+- Keep the ground and stage steady. Flight means hover, thrust, dips, aerial dodge and brief special flourishes. Grounded sets get equally strong effects. No sky travel sequences. Escalate from mountain through continental and planetary to cosmic scale. For Colossals the camera may crop the body during combat and pull back as far as needed for the death reveal. Preserve readable timing cues and fixed UI.
+- Add 48 independent armour sets (20 flying, 20 grounded, eight additional boss signatures), 24 weapons and 12 specials. Successors can echo earlier designs with more wings, halos, plates or guardians. Never consume, evolve, require or overwrite a previous set. Rare transformations triggered by a successful special activation carry real temporary combat effects and preserve the chosen move.
+- Keep existing rarities, then add Mythical, Ascended, Divine, Primordial and Transcendent with distinctive inventory frames and drop celebrations. Mix random drops, guaranteed milestones and earned purchases in Gear. Signature sets come only from their own World Colossal. No boss-specific purchase or replay shortcut.
+
 ### Concept
 - Endless side-scrolling auto-battler RPG.
 - Mobile-first, **portrait only**, single-player.
@@ -430,6 +440,182 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Proposed build order:** (1) presentation, (2) phase-2 look and enrage, (3) ground drops, (4) kill-cam, trails, particles, audio, (5) minions, parts and weak points, (6) bestiary and Blood Moon. Keep a reduced-effects path for every effect.
 
+### Endgame delivery plan
+
+**Proposed execution details.** All tickets below are unstarted. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
+
+#### How to take one piece
+
+1. Pick one ready ID on direction. Each numbered entry or ID row is a separate one-agent PR. Where an entry defines a series, take one explicitly numbered instance. Start from latest main, list prerequisites and the single observable outcome. No implementing downstream tickets to make the demo work.
+2. Keep incomplete content unreachable in ordinary play. Use a deterministic local fixture or existing Studio preview to demonstrate a single change. Never ship test selection UI. Share fixtures and exact setup in the PR. No new build step. Follow root AGENTS.md, CLAUDE.md and docs/CLAUDE.md.
+3. Own only the named behaviour, assets, generated outputs and corresponding status here. Record evidence against that ID and update the change log when it lands. Preserve Decided vs Proposed. Coordinate shared registries, assemble tools and generated manifests serially. Rebase and regenerate after any intervening rig merge. Other agents can review or prepare independent content against merged contracts.
+4. For each implementation PR serve the root via HTTP, check console and inspect 390×844 captures. Verify normal and reduced effects, old and fresh campaign, pause/resume and unchanged Practice saves. For combat include input timing, damage and before/after captures on foot and airborne. For data include deterministic positive, negative and reload cases. Show rollback by withholding the registration without erasing ownership. Do not mark done on a mock alone.
+5. Character work requires active donors or creature rigs, source parts, pivots, layers, motions, assembly and validation from rig/, Studio and game review. Use world/ sources, assembly and World Studio for scenery. Extend shared combat/effects and weapon moves, rebuild Moves preview when extracted code changes. No flattened actors, hand-edited manifests or separate preview renderer.
+
+#### Foundation and first playable encounter
+
+**E01 — Baseline and boundaries** · Ready first. Trace campaign distance, next boss, death/reset, save, drop and Practice paths in current main. Record a reproducible before/after table here for 13,499 / 13,500 / 14,000 m, the 27th boss and Ogre Brute rollover. Capture one grounded run and Aether Seraph, Ivory Ascendant and Obsidian Revenant at equal stats. Record travel, reach, stamina, vulnerability, combo, special and dodge timings. Verify the actual route against this draft before locking gates. Documentation and test evidence only.
+
+**E02 — Chapter state** · After E01. Extend the existing campaign save minimally with chapter progress, pending encounter, completed milestones and cycle. Derive unlocks from legitimate campaign progress. A returning veteran beyond the threshold starts at the first unearned slot on the next eligible crossing, never a backlog of spawns or retroactive loot. Test omitted fields, repeated load, reset, defeat, respawn, same-frame crossing and Practice isolation. No chapter spawns yet.
+
+**E03 — Schedule** · After E02. In the existing enemy rotation reserve slots only for released content. Trial route follows the first 27 bosses and preserves Ogre Brute at 14 km. Start foreshadowing at 12 km. Begin chapter at 14.5 km. Each of eight 2 km blocks uses four consecutive 500 m slots for a Lesser, legacy rotation, Lesser, then the next World. Carry a ten-entry Lesser cursor across blocks. After W8 use the next boss slot for W9. Continue ordinary travel between encounters. Preserve the legacy cursor when substituting, defer Blood Moon overlap and prevent a simultaneous boss or pack. Verify a printed two-cycle sequence, large distance step, reload and death. A failed required encounter stays pending for the next valid progression slot. Players never choose the occupant.
+
+**E04 — Reachable body parts** · After E01. Extend enemy rig contact with one active authored socket per phase. Resolve it through rig extents, weapon tips and existing reach math. Keep hero left, retreat space clear, boss HP singular and plate damage counted once. Use the existing break/stagger model. A hand replacing an ankle inherits remaining HP. Check short blade, lance, ranged effect, area effect and multi-hit across a threshold. No doubled hit or unreachable frame during live combat.
+
+**E05 — Colossal phase director** · After E04. Build one stationary test fight using an active rig. Sequence intro → live exchange → safe pose change → next exchange → death → loot → restore. Apply crossed thresholds once in order, skip obsolete attacks on burst kills, cancel queued strikes, hazards and summons on death. Replace overlapping generic enrage, minions and kill zoom for authored encounters. Keep interrupt rings, finisher and special counters. Hold ground line and HUD steady, frame only hero and target in play. Telegraph offscreen attacks with shape, audio and closing ring before impact. Pull out for the full silhouette only after danger ends. Reduced effects uses a stable wide cut, no shake or flash. Test lethal overkill, death mid-cast, pause, speed settings and return to ordinary camera.
+
+**E06 — Armour presentation** · After E01. Extend existing armour selection and rig motion. Flight follows armour alone, including mixed helmets, shields and bodies. Hover with shadow, thrust on accepted swings, dip at contact, fan wings on dodge, settle on recovery. Grounded equivalents brace, dash and crack the ground. Keep current flight travel bonus and combat vulnerability. No free immunity or speedup of combat. Test swapping mid-hover, sealed helmet removal, unowned preview, stamina miss and clipping of tall wings against bars. Restore all old sets unchanged.
+
+**E07 — Rarity and item identity** · After E01. Define stable per-piece ownership and sources through existing gear data and S.own. Count one armour selection per set. Matching cosmetics never gate the effect. Extend gearStats and calc with bounded budgets, preserving legacy values and the 12 endgame stats. Give each new tier a readable label, distinct border geometry and drop beam, with static reduced variants. Test all nine tiers, duplicate suppression, old equipped items, narrow rows and stat comparisons. No generic distance roll may grant an exclusive.
+
+**E08 — Special-triggered transformations** · After E06 and E07. Hook once after a learned move is accepted. Preserve cost, cooldown, target and base effect. Layer one rig manifestation and a bounded bonus for a trial four game seconds. Refresh without stacking, exclude triggered hits from retriggering, clear on swap, death, reset or encounter end. Pause freezes time. Test heal, barrage, rejected tap, repeated tap, simultaneous lethal hit and save/reload. Confirm bonus expires numerically and effects never cover the next warning.
+
+**E09 — Rewards** · After E02 and E07. Reuse automatic ground pickup, ownership checks, drop pity and Bestiary kills. Each first World kill guarantees one unowned regular item from its family, favouring armour. Every World kill also rolls its own signature independently (trial 10%, guaranteed on fifth eligible win). Later variants improve the roll by five percentage points per cycle up to 30%. No reset of misses on death. Store award and kill together before presenting the reveal, retry only the animation on reload. On exhausted pools grant earned credit. Test forced misses, fifth kill, ownership before kill, simultaneous drops, reset and Practice. Verify Blood Moon, generic pity and legacy legendary pools cannot grant signatures.
+
+**E10 — Gear purchases** · After E09. Trial one earned mark per Lesser and three per World plus one for exhausted pools. In the existing Gear row show source, cost and balance on released regular pieces 1–3 and first weapon after their chapter block opens. Trial prices 4/6/8 marks and 6 for the weapon. Spend once on deliberate purchase, never on preview. No real money, stat-point spending or new combat control. Recheck eligibility and balance on commit. Test insufficient funds, double tap, simultaneous drop, save and full collection. Remaining regular items come from family victories. Record time to affordable choice.
+
+**E11 — Bestiary and discovery** · After E09. Reuse silhouettes, unlock distance, kill counts and first-kill toast. Hide full art until victory. Afterwards show defeated pose, family drops, owned status, guarantee progress and automatic return rule. No interactive boss destinations. Check spoiler prevention in player-facing previews, zero-kill migration, exhausted family and scrolling back to Stats/Gear.
+
+#### Field encounters
+
+Each G row is one group ticket after E01. Author three greater foes in the 5–15 hero-height range. Give each a readable tell, one counter and a recovery, no chapter spawn until integration. Test each alone and in normal rotation with a second attacker. Keep any large silhouette out of cramped swarms. Demonstrate a distinct hit and miss at actual contact.
+
+| ID | First foe | Second foe | Third foe |
+|---|---|---|---|
+| G1 | Quarry Guard lifts pick before slam | Bell Knight rings twice before thrust | Cinder Drake inhales before cone |
+| G2 | Reed Hydra alternates neck bites | Coil Archer draws a delayed arrow | Root Ox paws before charge |
+| G3 | Thorn Elder exposes interruptible bud | Crown Sentinel feints then chops | Bronze Herald raises shield then bashes |
+| G4 | Reef Widow coils before hook | Lantern Eel flashes before pulse | Astral Ram lowers horns before rush |
+| G5 | Ash Wyvern lifts wing before sweep | Eclipse Monk channels a breakable orb | Star Hound crouches before two pounces |
+
+Each L row is one Lesser ticket after E05. Use a partial 20–50× silhouette, plate, one target handoff at half health, then a brief reveal. Test both phases, interrupted and uninterrupted sequences, offscreen cues, reduced effects and a repeat appearance with increased reward. Bring every target down to the same reach plane.
+
+| ID | Encounter | Opening → second phase | Proof |
+|---|---|---|---|
+| L1 | Iron Behemoth | Piston stomp → jammed knee, twin hammer | Two distinct rings |
+| L2 | Stone Giant | Boulder toss → lowered wrist, finger sweep | Shadow predicts landing |
+| L3 | Frost Wyrm | Tail rake → jaw, interruptible frost breath | Frost clears on stagger |
+| L4 | Infernal Titan | Heel sparks → fist, delayed lava burst | No lingering hit after death |
+| L5 | Abyssal Spider | Needle leg → fang, double bite | Web never locks dodge |
+| L6 | Mountain Troll | Club slam → elbow, backswing | Recovery fits next dodge |
+| L7 | Thunder Golem | Rod discharge → chest, chained arcs | Visible muted timing |
+| L8 | Drowned Idol | Anchor drop → chain, tide pulse | Ground line remains fixed |
+| L9 | Solar Sphinx | Paw feint → chin, charged beam | Feint has no damage ring |
+| L10 | Hollow Moon | Falling shard → lens, eclipse cast | No whiteout over HUD |
+
+#### World encounters and finale
+
+Each unchecked W story depends only on E05. One agent owns one encounter's rig, poses, exposed contact points, attack sequence, sound motif, local scenery cues and defeat framing. Keep it out of live rotation, Practice selection and reward tables until integration. Use internal test fixtures. Rebuild shared outputs against the latest merged sources. W9 uses its own rig with echoes of earlier cues, so it can land independently.
+
+For each story, test a grounded short weapon and a flying long weapon at 390×844. Capture the opening crop, each target handoff and the reveal. The nearest exposed part always comes into ordinary reach. Show one closing ring per damaging beat with enough recovery to dodge again. Interruptible casts accept the existing third hit or a ready special and remain dodgeable if neither is available. Verify a no-special clear, a missed interrupt, muted reduced effects, a lethal hit across a phase boundary and a clean return to the same ground line. Keep the full silhouette hidden until lethal damage. All thresholds below use remaining HP and are tuning proposals.
+
+##### W1 · The Colossus
+
+- [ ] **Build the mountain-sized warrior.** Start with dust shedding from two greaves and a bass drum like a distant quarry. Above 75%, target the ankle plates. A lifting heel casts a widening shadow. Dodge the stomp, then the separately marked shockwave. Rain of grit warns of a fist from above.
+- At 75%, the broken leg folds. Widen once around the knee and bring the knuckles down. Fingers uncurl before a sweep, then brace for a combo. At 50%, the arms buckle and the face fills the backdrop. Target the lowered jaw. Eyes narrow to a line before a beam, then palms frame an interruptible crush.
+- At 20%, the breastplate splits. Transfer contact to its low hanging heart. Alternate a pulsing core blast and a delayed fist. On death, cut the drums, let the warrior tip backwards and pull wide until the hero is a speck beside the entire body. Let dust settle before restoring framing.
+- **Proof.** Break each target during a combo. No lost follow-up, duplicate HP pool, extra generic phase attack or lingering beam after death. Keep the boss ID separate from the Colossus stat.
+
+##### W2 · The World Serpent
+
+- [ ] **Teach delayed beats.** Scales slide past a fixed foreground rock to a rattling rhythm. Attack a planted coil. A raised ridge warns of a tail slap, then a second ridge travels back before the return strike. Below 60%, a fang pins the coil and becomes the contact point. Interrupt the swelling venom sac or dodge at droplet impact. Below 25%, alternate a single slow slap and a paired snap.
+- **Reveal and proof.** Unwind the creature across several valleys as the rattle slows. Confirm that moving background coils cannot take extra area damage and no venom survives the fang's withdrawal.
+
+##### W3 · The Living Mountain
+
+- [ ] **Turn scenery into an enemy.** Wind stops, birds scatter and the ridge opens its eyes. Target a root-covered stone thumb. Loose pebbles mark a falling slab. Below 65%, the cliff tilts down, exposing a fault line. Interrupt its widening fissure or dodge the eruption. Below 30%, a cracked chin rests on the road. Follow two separate rock shadows through a staggered collapse.
+- **Reveal and proof.** Pull out to show the whole range was its spine. Silence the low stone choir as the ridge settles. Restore the original biome after victory, death or interruption. Verify decorative falling rocks never register as attacks.
+
+##### W4 · The Eternal King
+
+- [ ] **Alternate offence and restraint.** Open on a boot, throne steps and a sword point. A bell and rising crossguard predict a downward cut. Strike the planted blade between cuts. At 70%, the king leans forward. His signet glows before an interruptible decree. At 35%, the crown drops to road level as the king bows. Dodge a gauntlet slam, wait through a false lift without a ring, then dodge the marked backswing.
+- **Reveal and proof.** Show the entire throne towering over a continent as the crown splits. Check that the feint spends no dodge automatically, causes no damage and never plays the real warning cue.
+
+##### W5 · The Abyssal One
+
+- [ ] **Alternate exposed limbs.** A deep sonar note accompanies ripples beneath the unchanged stage. A tentacle anchors at the front. Suckers closing in sequence predict a lash. At 60%, the second limb plants before the first retracts. Dodge their offset impacts. At 25%, strike the surfaced eye and interrupt the contracting whirlpool or evade its final pulse.
+- **Reveal and proof.** Water drains away to expose a body spanning the ocean floor. Verify a projectile in transit resolves once through a limb swap and the whirlpool never requires lateral movement.
+
+##### W6 · The Celestial Watcher
+
+- [ ] **Read a sky-sized eye.** A thin choral note rises as the pupil focuses. Strike the grounded lens that reflects the eye. Dodge when the narrowing beam meets its ring. At 55%, two reflected pupils close in order. At 20%, a halo segment lands and replaces the lens. Break its cast or dodge the eclipse pulse.
+- **Reveal and proof.** The iris closes and the view widens to a planet cradled by the Watcher. Check the pupil's shape and rings remain legible without glow, sound or colour. The background eye never attracts melee lunges.
+
+##### W7 · The First Dragon
+
+- [ ] **Distinguish breath from claw.** Wingbeats blot out the sun. Pin the near talon in reach. A flexing claw precedes a rake. At 70%, the snout lowers. Interrupt the expanding throat or dodge two distinct fire fronts. At 30%, the broken horn digs into the road. Alternate a delayed jaw snap with one wing shockwave.
+- **Reveal and proof.** The wings fold away from the sun to expose the dragon spanning the horizon. Confirm flames become harmless after the marked beats and hovering grants no automatic immunity.
+
+##### W8 · The Devourer of Worlds
+
+- [ ] **Make the sky close in.** A low descending chord follows fragments rising into a jaw above the frame. Strike a tooth embedded in the road. Dodge when its shadow snaps shut. Below 60%, target a fallen fragment of the jaw and evade two orbiting debris impacts. Below 25%, a star core descends. Interrupt its inward spiral or dodge the final collapse.
+- **Reveal and proof.** Pull out past a chain of planets to show the entire mouth and body dissolving into stars. Gravity affects scenery alone. Verify constant hero footing and stable UI even at the widest framing.
+
+##### W9 · The First Being
+
+- [ ] **Close the story.** Eight seals in a creator's palm echo the World Colossals. A single chord gains a voice for each lit seal. Strike the grounded fingertips through a familiar stomp rhythm. At 65%, a broken seal presents a lens and repeats the Watcher's focus followed by the Serpent's delayed return. At 30%, the palm unfolds around a seed. Alternate interruptible creation pulses with the King's delayed backswing. Never overlap independent dodge windows.
+- **Reveal and proof.** The eight seals go dark, the full figure releases the world and dawn returns to the same road. Emit one finale victory outcome for progression to consume. Verify the cinematic cannot deal damage or grant a second victory on resume. A later encounter must work without the first-clear story beat.
+
+#### Armour delivery — A1 to A8
+
+Each row is one independently mergeable collection. Each depends on **E06 + E08**. Use the W number as the reward family key, so the collection can be verified in Studio and a local test encounter before its boss ships. Keep unreleased entries out of live rolls. Each row supplies five regular sets in the listed order (Mythical, Ascended, Divine, Divine, Primordial) plus one Transcendent signature exclusive to that World Colossal. **F** means automatic flight, **G** means grounded. The regular pool splits 20 F / 20 G, the signatures 4 F / 4 G. Total 48. Each entry names a silhouette and a proposed combat benefit. Tune magnitudes against same-tier alternatives.
+
+| Ticket / source | Regular sets 1–3 | Regular sets 4–5 | Signature and temporary transformation on a successful special | Collection acceptance check |
+|---|---|---|---|---|
+| A1 / W1 Colossus | **G Titan** riveted shoulders, more HP · **G Ancient Titan** gold pillars, stronger blocks · **F Runic Ascendant** floating slabs, quicker stamina recovery | **F Stonewing** basalt fans, stronger first strike after dodge · **G Worldbreaker** cracked earth, more plate damage | **G Primordial Giant** orbiting stones become a spectral giant. Its fist echoes the next finisher against the same target. | Break a plate with the initial finisher. The echo resolves once against the surviving target and never spills into the next encounter. |
+| A2 / W2 World Serpent | **F Feathercoil** green pinions, reduced opening attack cost · **G Scaleguard** overlapping scales, less projectile damage · **F Gale Viper** ribbon wings, cheaper lunges | **G Coil Knight** spiral shield mantle, counter after a block · **F Sky Leviathan** twin fin sails, stronger opening hit | **F Ouroboros** a tail ring closes around the hero. The next successful dodge restores stamina and primes a venom strike. | Evade one beat of a sequence. Grant one charge, leave the later beats dangerous and consume the charge on contact only. |
+| A3 / W3 Living Mountain | **G Rootbound** bark cuirass, stronger regeneration · **F Mosswing** leaf canopy, bonus healing received · **G Fault Knight** split granite gauntlets, heavier finishers | **F Cloudpeak** drifting snow crest, stronger hits against elites · **G Earthshaker** seismic boots, splash on finishers | **G Living Fortress** shield fragments lock into a stone bastion. Absorb part of the next heavy hit and send one shockwave back. | A dodge leaves the ward intact. An actual heavy hit spends it once, even in a pack. |
+| A4 / W4 Eternal King | **G Crown Guard** fluted gorget, better defence · **F Bannerlord** pennant wings, stronger combos · **G Thousand Blades** sword halo, extra finisher strike | **G Undying King** ghost crown, more healing at low HP · **F Royal Ascendant** gilded cape wings, stronger critical hits | **G Last Dynasty** a spectral court rises. The next three connected basic attacks each call one soldier to strike. | Misses spend no soldiers. A three-hit combo spends exactly three, with no recursive strikes. |
+| A5 / W5 Abyssal One | **G Deepwatch** diving helm motif, reduced heavy damage · **F Voidwalker** trailing shadows, stamina on dodge · **G Leviathan** sea-serpent pauldrons, stronger boss hits | **F Abyssal** tendril wings, capped life steal · **G Trench Warden** anchor chains, shield after a finisher | **F Void Sovereign** a dark disc swallows the mantle. Basic hits store a capped share of damage, released in a single pulse on expiry. | Hit several enemies, then test an empty battlefield. Cap the combined pulse and discard it if the encounter ended. |
+| A6 / W6 Celestial Watcher | **F Archangel** gold wings, stronger healing · **G Sun Guard** radiant crest, damage reduction at full HP · **F Seraphim** four wings, bonus special damage | **G Solar Knight** sunburst plate, area burst after a block · **F Divine Seraphim** six wings, ward on encounter entry | **F Heaven’s Sovereign** six luminous wings unfold behind rotating halos. The next finisher calls pillars of light across the active enemies. | One pillar per living foe. Count a multipart boss once. Verify the outer wings never hide a warning. |
+| A7 / W7 First Dragon | **G Dragonscale** horned scales, less damage from repeated hits · **F Dragonlord** leather wings, burn on finisher · **G Ember Guard** glowing ribs, counter on heavy hit | **F Ancient Dragon** plated wings, stronger boss finishers · **F First Flame** living fire wings, bonus damage at low HP | **F Dragon God** spectral wings frame a dragon head. Its breath adds a short burn to enemies hit by basic attacks during the form. | Repeated hits refresh a single burn per foe. Ticks cannot trigger more burns or award a second kill. |
+| A8 / W8 Devourer of Worlds | **F Nebula** galaxy veil, bonus critical chance · **G Starforged** meteor shoulders, stronger plate breaks · **F Eternity** clockwork rings, faster stamina refill | **F Fallen God** six broken wings, counter after dodge · **G Event Horizon** orbiting stars, stronger last combo hit | **G Armour of Oblivion** the silhouette fills with stars. A spectral eclipse marks the current foe and amplifies the next direct strike against it. | A phase change retains the mark on the same foe. A kill clears it without transferring it to adds. |
+
+**Handoff for every A ticket.** Use the existing armour slot as the source of flight, silhouette, passive and form. Matching helmets remain independently earned and interchangeable. Show the full look with the matching helmet and with a mixed kit. Keep defining features on the armour itself. Follow Caldera Regent and Sunfire Archon into the stone and solar families, Tide Empress into the serpent family, Obsidian Revenant into the void family, Aether Seraph and Ivory Ascendant into the angelic family, and Astral Oracle into the cosmic family. Preserve earlier IDs, stats and ownership. A successor can be the first item owned in its family.
+
+For each collection, prove all six armour IDs can be granted separately, equipped, saved, restored and removed. Compare idle, attack, dodge and special at phone size and with reduced effects. Show a grounded and airborne clear with the same weapon. Measure damage, survival and clear time against a same-tier reference. Record the row-specific check above. Preserve the equipped special's original resolution even for healing or multi-hit moves. A rejected tap never starts a form. Trigger at most once per cast, refresh without stacking, and clear temporary state on death, gear change, encounter exit or reload. Do not let a secondary effect dispatch another special.
+
+#### Weapons and learned moves
+
+Each K row after E07 delivers three separately owned weapons for the corresponding W family. First is purchasable or dropped, second and third are boss drops. Trial Mythical, Divine and Primordial budgets respectively. Use existing weapon profiles where possible. Author tips, three-hit string, reach response, trails, stats and a trade-off. For every weapon test miss, stamina cost, finisher, interrupt, shield overlap, Studio preview and a short target next to a Colossal. Keep triggered effects out of combo counting.
+
+| ID | First | Second | Third |
+|---|---|---|---|
+| K1 | Quarry Blade, quick cut | Pillar Lance, long thrust | Fault Axe, plate cleave |
+| K2 | Scale Knife, cheap opener | Fang Pike, delayed sting | Coil Saber, return cut |
+| K3 | Bark Maul, stagger | Thorn Spear, piercing line | Summit Edge, heavy finisher |
+| K4 | Guard Sword, block counter | Regent Halberd, wide sweep | Crown Splitter, single-target burst |
+| K5 | Reef Hook, close slash | Trench Fork, three prongs | Undertow Axe, retreat arc |
+| K6 | Prism Sword, bright thrust | Lens Lance, focused tip | Orbit Blade, circling echo |
+| K7 | Ember Fang, fast flurry | Wing Cleaver, broad chop | Sunspike, burning thrust |
+| K8 | Night Shard, low cost | Horizon Pike, distant strike | Starfall Reaper, slow sweep |
+
+Each S row is one move ticket after E08. Add a learned special in STATS after the listed first clear and an existing class-appropriate prerequisite. Use existing points, caps, manual activation and cooldown feedback. Never reserve a new input. Test locked and learned rows, respec, rejected tap, cooldown, no target, one signature proc per accepted cast and the specific invariant. Audit the prerequisite graph for cycles. Leave existing unlocks untouched.
+
+| ID | Gate | Special and action | Invariant |
+|---|---|---|---|
+| S1 | L1 | Quarry Blow fractures plate | No extra HP hit on break |
+| S2 | W1 | Giant's Palm slams a line | One contact per enemy |
+| S3 | W2 | Serpent Wake returns along the lane | No hit on next wave |
+| S4 | L3 | Ice Mantle absorbs one impact | Expires without stacking |
+| S5 | W3 | Root Choir heals in pulses | Clamp to max HP |
+| S6 | W4 | Royal Guard counters the next strike | No recursion on echo |
+| S7 | L5 | Thread Cutter sends crossing arcs | Single interrupt credit |
+| S8 | W5 | Deep Current bursts under the front foe | Works on airborne foe |
+| S9 | W6 | Prism Rain marks then fires three rays | Stops on encounter exit |
+| S10 | L9 | Dawn Shield converts damage to guard | No healing loop |
+| S11 | W7 | Dragon Choir breathes through a pack | No obscured rings |
+| S12 | W8 | Last Star detonates a delayed nova | Cancel on death |
+
+#### Integration and completion
+
+- **R0 — Foreshadowing.** After E03, E09, E10, G1, A1 and K1. Introduce G1 in late ordinary slots, distant footprints and the first Mythical family drops. At 12 km open only A1 regular 1–3 and K1 first for eligible drops and purchases. Verify no earlier change, no spoiler silhouette and a reachable grounded option.
+- **R1 — First complete block.** After R0, E11, L1–2, W1 and S1–2. Enable four slots and gate rewards on campaign kills. Capture 14.5 / 15 / 15.5 / 16 km, the first reveal, the guaranteed item, a mark purchase and equipped successor. Until the next block ships, fall back to legacy encounters beyond released slots and retain the next unearned block.
+- **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9. R7 adds G5 and S11. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
+- **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
+- **R10 — Endless cycles.** After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
+- **R11 — Release audit.** After R10. Count unique reachable IDs against the approved totals. Simulate fresh, max-stat, returning and exhausted-pool saves. Compare matched grounded and flying runs at first, middle and final Worlds. Investigate clear-time gaps over 15%, unavoidable damage or permanently suppressed warnings. Capture the smallest viewport, 390×844, fast speed and reduced effects. Profile peak particles and repeated reveal cleanup against E01. Verify no Practice rewards or targeted rematch paths. Record results, remaining tuning and any regressions here before closing.
+
 ## Proposed next steps (one system at a time, not confirmed)
 
 1. Combat feel: weapon trail, enemy telegraphs, packs and the rest of spectacle Phases 2 and 3 (Phase 1 impact and sound is built; see Proposed).
@@ -444,6 +630,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 Features are being discussed in a separate planning chat; nothing here is added to Decided until confirmed.
 
 ## Open
+
+- Endgame tuning after playtests — confirm chapter gates, power budgets, purchase prices, signature guarantee interval and endless difficulty curve against E01 and R11. Scope and controls are decided.
 
 - [ ] **Improve visual combat and impact.** Develop clearer visual feedback for hits and attacks, including brief impact frames, hit pauses, strong hit flashes or effects, and readable anticipation and follow-through. Special moves should feel distinct and dynamic, with the hero leaping into the air before a dramatic strike and landing impact. Keep effects readable on a portrait phone screen and consistent with the rigged character art.
 - [ ] **Research the opening hook and return loop.** Compare the first minute of three mobile auto-battlers. Note when players make their first choice and see it pay off. Watch new players try Onward and identify the first exciting moment and where attention drops. Propose two experiments, such as an early upgrade with a visible impact on the next fight or a preview of the next boss. Measure how many players continue to the next fight and return the next day.
@@ -460,6 +648,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Endgame expansion approved and split into agent-sized delivery tickets. Planning only. No implementation started.
 - Boss armour plate (2026-12-20, step 5b): half damage until a plate worth 25% of max HP breaks, then a stagger. Boss spectacle plan complete.
 - Bestiary moved from the tab row into the three-dot menu (owner request, 2026-12-20).
 - Blood Moon (2026-12-20, step 6b) and the counter strike after a dodge. The weak-point window is removed from the boss plan; breakable parts stay.
