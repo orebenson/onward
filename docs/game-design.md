@@ -14,7 +14,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 Five blocks are playable through 24 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](#agent-handoff-after-r5), [playtest response](#playtest-response) and [enemy art rework](#full-enemy-and-boss-art-rework). See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only.
 
-- Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Add 15 greater enemies, 10 recurring Lesser Colossals, eight named World Colossals and one ultimate boss. Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
+- Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Keep 13 greater enemies, 10 recurring Lesser Colossals, eight named World encounters and one ultimate boss in the completed chapter. Follow the [approved creature budget](#approved-creature-budget). Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
 - Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
 - Keep the ground and stage steady. Flight means hover, thrust, dips, aerial dodge and brief special flourishes. Grounded sets get equally strong effects. No sky travel sequences. Escalate from mountain through continental and planetary to cosmic scale. For Colossals the camera may crop the body during combat and pull back as far as needed for the death reveal. Preserve readable timing cues and fixed UI.
 - Add 48 independent armour sets (20 flying, 20 grounded, eight additional boss signatures), 24 weapons and 12 specials. Successors can echo earlier designs with more wings, halos, plates or guardians. Never consume, evolve, require or overwrite a previous set. Rare transformations triggered by a successful special activation carry real temporary combat effects and preserve the chosen move.
@@ -450,27 +450,42 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Agent handoff after R5
 
-**Baseline** · Main at `2e3ff20`, PR #200. Five of eight World blocks are live. The twentieth victory is the Abyssal One at 24 km on an uninterrupted run. The game falls back to legacy bosses at 24.5 km. Keep the next chapter slot unearned until R6. The original rollout shipped E01–E11, R0–R5, A1–A5, K1–K5, G1–G4, L1–L10, W1–W5, S1–S8 and S10. That includes 30 armour sets, 15 weapons, nine specials and 27 new opponents. A shipped encounter still needs its visual rework below.
+**Baseline** · Main at `2e3ff20`, PR #200. Five of eight World blocks are live. The twentieth victory is the Abyssal One at 24 km on an uninterrupted run. The game falls back to legacy bosses at 24.5 km. Keep the next chapter slot unearned until R6. The original rollout shipped E01–E11, R0–R5, A1–A5, K1–K5, G1–G4, L1–L10, W1–W5, S1–S8 and S10. That includes 30 armour sets, 15 weapons, nine specials and 27 new opponents. Preserve all 27 opponents. Only the selected 13 receive redesigns.
 
 **Remaining original scope** · 20 tickets. These are separate from the playtest and art work. Preserve their IDs and dependencies.
 
 | Release | Prerequisites still to build | First uninterrupted finish |
 |---|---|---|
-| R6 | A6, K6, W6 Celestial Watcher, S9 | 26 km |
-| R7 | A7, K7, G5, W7 First Dragon, S11 | 28 km |
+| R6 | A6, K6, W6 Celestial Watcher (reuse Hollow Gaze), S9 | 26 km |
+| R7 | A7, K7, G5 Ash Wyvern only, W7 First Dragon, S11 | 28 km |
 | R8 | A8, K8, W8 Devourer of Worlds, S12 | 30 km |
 | R9 | W9 First Being and story resolution | 30.5 km |
 | R10, R11 | Automatic endless cycles, then release audit | After finale |
 
-**Decided** · Preserve manual Attack, Dodge and tapped specials. No jump, aiming, flight input or boss selector. Flight remains optional. Armour sets stay independent. Keep the stage steady and withhold the full World silhouette until defeat. Rework **every** new field foe, Lesser and World boss. Apply the same standard to future encounters on first delivery. Keep the [original playtest notes](playtest-notes-2026-12-21.md) intact. Their Decided section supersedes conflicting older design targets. Older descriptions of the current implementation remain useful baselines.
+**Decided** · Preserve manual Attack, Dodge and tapped specials. No jump, aiming, flight input or boss selector. Flight remains optional. Armour sets stay independent. Keep the stage steady and withhold the full World silhouette until defeat. Rework only the [selected opponents](#approved-creature-budget). Apply the same standard to future encounters on first delivery. Keep the [original playtest notes](playtest-notes-2026-12-21.md) intact. Their Decided section supersedes conflicting older design targets. Older descriptions of the current implementation remain useful baselines.
+
+#### Approved creature budget
+
+**Decided · 17 character builds instead of 34.** Prioritise distinctive, intricate designs. This selection supersedes the earlier full-roster redraw. Keep all shipped creatures playable. Preserve every gameplay ticket, all eight World encounters, the finale, the equipment and move schedules, and the [large enemy design standard](../rig/OUTLINE.md#large-enemy-design-standard).
+
+| Category | Existing designs to rebuild | New designs | Builds |
+|---|---|---|---:|
+| Greater enemies | Cinder Drake, Reed Hydra, Root Ox, Thorn Elder, Reef Widow | Ash Wyvern | 6 |
+| Lesser Colossals | Iron Behemoth, Frost Wyrm, Abyssal Spider, Solar Sphinx | None | 4 |
+| World Colossals | The Colossus, World Serpent, Eternal King, Abyssal One | The First Dragon, The Devourer of Worlds | 6 |
+| Finale | None | The First Being | 1 |
+
+The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing artwork. Count it once for progression and zero times for new character art. Defer the Eclipse Monk and Star Hound entirely. Do not replace deferred designs with recolours or silently add them back through biome work.
+
+**Ticket accounting** · 20 active-scope ART tickets, 18 GAME tickets and 20 original expansion tickets. Three were merged at this revision (ART-00, ART-00b, GAME-00), leaving 55. The 14 deferred redraws each remove a PR. G5 still delivers Ash Wyvern and W6 still delivers an encounter, so those two tickets shrink in scope. The 50% reduction applies to character builds only.
 
 #### Two-agent ticket board
 
 **Planning status** · Track completion in each ticket row. Each row with a ticket ID is one independently mergeable PR after its listed dependencies. The P and V headings below are design briefs, not extra PRs. Use the board IDs in branch names, test reports and the change log. The 20 remaining original expansion tickets above stay separate. No new chapter content is required to complete either workstream.
 
-**Agent A · Creature design** starts ART-00 immediately. Own the appearance and animation of the 27 shipped creatures, rig source, Studio, visual effects and presentation. Read [the mandatory large enemy standard](../rig/OUTLINE.md#large-enemy-design-standard). The authoring agent checks generated stills without effects, repairs failures and repeats the checks independently. No owner review or approval step. Do the concept, final rig and verification in that creature's PR. Do not alter hit timing, difficulty, rewards, controls, save fields or unlocks.
+**Agent A · Creature design** resumes at ART-00c. Own the appearance and animation of the 13 selected shipped creatures, rig source, Studio, visual effects and presentation. Read [the mandatory large enemy standard](../rig/OUTLINE.md#large-enemy-design-standard). The authoring agent checks generated stills without effects, repairs failures and repeats the checks independently. No owner review or approval step. Do the concept, final rig and verification in that creature's PR. Do not alter hit timing, difficulty, rewards, controls, save fields or unlocks.
 
-**Agent B · Gameplay** starts GAME-00 immediately. Own combat simulation, progression, inventory, saves, stats UI, encounters and balance. Read [the playtest response](#playtest-response) and [the owner's notes](playtest-notes-2026-12-21.md). Use existing enemies and rigs, including for area experiments. Record any missing art as follow-up work for A. Gameplay must work with the original R5 assets throughout.
+**Agent B · Gameplay** resumes at GAME-01a. Own combat simulation, progression, inventory, saves, stats UI, encounters and balance. Read [the playtest response](#playtest-response) and [the owner's notes](playtest-notes-2026-12-21.md). Use existing enemies and rigs, including for area experiments. Record any missing art as follow-up work for A. Gameplay must work with the original R5 assets throughout.
 
 **Shared boundary** · Work in separate branches or worktrees based on merged main. B owns attack timing and collision logic in `enemy-combat.js`. A owns its drawing functions and the visual layers in `effects.js`. B publishes the game-time beat, windup, contact interval and damage result. A consumes those values and supplies deterministic rig geometry in the same coordinate system as the existing sockets. Until both changes land, retain the existing timing interface and contact fallback for unmigrated rigs. Keep a single authoritative damage event per beat. No renderer-side hit decisions or new gameplay dependency on Studio. GAME-01b owns the integration test for that contract and can use an existing fixture. ART-03 is its first consumer on a rebuilt boss.
 
@@ -490,7 +505,11 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 | ART-05 | ART-00c, ART-02, GAME-01b | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | ART-03, ART-04, ART-05 | Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 
-After ART-06 each of the **24 rows in the creature table** is a separate ticket with ART-06 as its sole prerequisite. Start with the G3 and G4 replacements. Each includes the still design, final anatomy, motion, contact parity, rollback and evidence specified below. The final **ART-31** ticket depends on all 24. Audit the 27 shipped IDs, remove only obsolete migrated rendering paths, run the full visual and contact matrix and log remaining performance risks. The seven future creatures are checked as they ship under their original G5 and W6–W9 tickets.
+After ART-06 each of the ten active rows in the [creature table](#full-enemy-and-boss-art-rework) is a separate PR with ART-06 as its only prerequisite. Start with Thorn Elder and Reef Widow. Keep the other ticket numbers stable.
+
+| ID | Requires | Mergeable outcome and proof |
+|---|---|---|
+| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30 | Audit the 13 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the 14 unchanged opponents for regressions. Retain shared render paths they use. Deferred tickets and future expansion content never block ART-31 or GAME-09. |
 
 ###### Intricacy checks in the generation pipeline
 
@@ -609,45 +628,55 @@ The fully painted runBasic result matched the paint-skipping run exactly. Keep e
 
 **Direction** · Use Terraria as a reference for intricate silhouettes, moving anatomy, material detail, phase transformations and memorable attack rhythms. Keep Onward's own designs and readable outlines. Each crop should show what is alive, where the weight rests and what is about to strike. A player should be able to recognise a boss from a close-up of the attacking limb. Keep the ground fixed and the hero, target and warning clear.
 
-**Diagnosis at R5** · The 27 assembled rigs have 4–10 parts each. Several limbs and entire heads are single cutouts. In `enemy-combat.js` the focused pose is forced to zero. `drawChapterTell` and `drawWorldStrike` in `effects.js` independently enlarge and translate images of parts. The G3 and G4 change logs also record that six opponents were recoloured from G1 and G2. Give those six new silhouettes and anatomical motion first after the pilots. Compare each against its donor as a black silhouette at gameplay size. Extra texture alone would leave the underlying problems visible. Solve motion, contact, framing and surface detail together.
+**Diagnosis at R5** · The 27 assembled rigs have 4–10 parts each. Several limbs and entire heads are single cutouts. In `enemy-combat.js` the focused pose is forced to zero. `drawChapterTell` and `drawWorldStrike` in `effects.js` independently enlarge and translate images of parts. The G3 and G4 change logs also record that six opponents were recoloured from G1 and G2. Of those six, prioritise Thorn Elder and Reef Widow after the pilots. Compare both against their donors as black silhouettes at gameplay size. Extra texture alone would leave the underlying problems visible. Solve motion, contact, framing and surface detail together.
 
 1. **V0 · Shared rig and generation checks.** Capture the current 27 at phone size and mark the planted joint, active socket, damaging frame and reveal. Extend the creature rig, assembler, validator and Studio to support parented pivots, chained segments, bounded idle motion, per-phase layer swaps and separate close-detail layers anchored to the same bones. Choose detail resolution from actual pixels occupied by the crop. Load high-detail parts for the current encounter on demand and release them after exit. Preserve old rigs until migrated. Measure startup bytes, peak memory and frame times on the same phone before and after. Include a missing-detail fallback to the ordinary rig and a deterministic pose scrubber in Studio.
 2. **V1 · Colossus pilot, counts as W1 art.** Replace the frozen pose with a sequence driven by GAME-01b's shared combat clock. An ankle flexes under weight, overlapping greaves shear apart, tendons draw articulated fingers into a fist, the planted wrist buckles, the jaw drops and the chest opens around a suspended beating heart. Build oversized rivets, chipped bevels and moving dust seams that stay sharp in the crop. Keep damage visible through later phases and the collapsing full-body reveal. The wrist must remain connected as the fist travels. Use the same transforms for the rendered fist, contact, warning and hit spark. Keep one HP pool through all four phases.
 3. **V2a · Reed Hydra pilot, counts as G2a art.** Give each neck a different chain of vertebrae, jaw hinge and throat sac. The inactive head tracks the hero and the striking neck compresses, extends and recoils. Change overlap order as the necks cross. A clipped fang or a decorative rear head cannot deal a second hit.
 4. **V2b · Frost Wyrm pilot, counts as L3 art.** Connect the planted coil to overlapping ice scutes, a flexing tail fan, hinged jaw and illuminated throat. Show frost climbing the throat before the breath, a contracting chest at release and ice shedding on stagger. Keep the tail-to-jaw handoff at grounded reach. Verify cancellation midway through the charge.
 
-**Per-creature delivery** · Each named entry below is one further art ticket. The original IDs in parentheses identify shipped encounters. Each design must pass all six static tests in the rig guide before motion work. Combined with the three pilots this covers all 27 existing introductions. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
+**Per-creature delivery** · Each named entry below is one further art ticket. The original IDs in parentheses identify shipped encounters. Each design must pass all six static tests in the rig guide before motion work. These ten tickets plus the three pilots cover 13 existing opponents. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
 
 | Art ID | Creature | Defining reconstruction and movement |
 |---|---|---|
-| ART-07 (G1a) | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
-| ART-08 (G1b) | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
 | ART-09 (G1c) | Cinder Drake | Folding sail ribs, expanding chest and split jaw. Ember light runs from the ribs to the muzzle before the cone. |
-| ART-10 (G2b) | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
 | ART-11 (G2c) | Root Ox | Braided root horns and independently loaded shoulders. Two planted hoof scrapes lead into a low, heavy charge. |
 | ART-12 (G3a) | Thorn Elder | Twisting bark fingers part around a pulsing bud. Petals fold shut on interruption. |
-| ART-13 (G3b) | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
-| ART-14 (G3c) | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
 | ART-15 (G4a) | Reef Widow | Coral sockets, alternating jointed legs and serrated hook. Show tension passing along the hook limb before release. |
-| ART-16 (G4b) | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
-| ART-17 (G4c) | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
 | ART-18 (L1) | Iron Behemoth | Sliding piston sleeves, hoses and pressure valves. A seized knee vents before paired hammers recoil independently. |
-| ART-19 (L2) | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
-| ART-20 (L4) | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
 | ART-21 (L5) | Abyssal Spider | Eight alternating leg chains, layered abdomen and folding fangs. Web tension and two distinct jaw closures cue bites. |
-| ART-22 (L6) | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
-| ART-23 (L7) | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
-| ART-24 (L8) | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
 | ART-25 (L9) | Solar Sphinx | Flexing paw pads, retracting claws and articulated sun discs. A harmless feint precedes the real lens alignment and beam. |
-| ART-26 (L10) | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
 | ART-27 (W2) | World Serpent | A continuous spine drives overlapping scales behind the foreground coil. The return ripple reverses, fang embeds and venom sac empties. Unwind across distant valleys. |
-| ART-28 (W3) | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
 | ART-29 (W4) | Eternal King | Articulate the sword grip, signet hand and crown segments. Cloth and chain lag behind the leaning throne. The decree draws breath and the crown fractures on defeat. |
 | ART-30 (W5) | Abyssal One | Tapered tentacle chains compress individual suckers. Transfer weight between anchored limbs. Open layered eyelids and drain water to reveal the complete seabed creature. |
 
-**Future designs** · Build G5's Ash Wyvern with folding wing spars, Eclipse Monk with separated floating stone seals and Star Hound with a coiling double-pounce spine. Give W6 concentric articulated lenses, W7 a chest-to-throat ignition chain, W8 a layered consuming maw and W9 eight individually moving seals. Follow the existing W stories below for encounter mechanics. Use the new rig path from the first prototype.
+<details>
+<summary>Deferred redesigns · 14 existing creatures remain playable with their current art</summary>
 
-**Acceptance for every art ticket** · Review side-by-side gameplay clips at 390×844 of idle, anticipation, impact, recovery, interrupted attack, transition and defeat where applicable. Include one comparison with the camera locked and particles hidden. Movement must remain legible in silhouette. Reject visible gaps, detached limbs, stretched or blurry edges, static crops behind moving overlays, sliding feet, warning occlusion and decorative hits. Verify a short grounded weapon and long flying weapon, normal and reduced effects, muted cues, pause, stagger, defeat mid-cast and reload. Record contact frame versus damage frame, peak memory and frame-time change. Rebuild and validate from `rig/`, inspect boss poses and Studio Moves, and run relevant bot scenarios before merging. Final audit checks all 27 IDs plus all seven future creatures, with no second hitbox from detail layers.
+These are archived briefs only. Exclude them from assignments, merge prerequisites and completion counts. Retain the original IDs if the owner reopens them.
+
+| Archived ID | Creature | Design brief |
+|---|---|---|
+| Deferred ART-07 (G1a) | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
+| Deferred ART-08 (G1b) | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
+| Deferred ART-10 (G2b) | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
+| Deferred ART-13 (G3b) | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
+| Deferred ART-14 (G3c) | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
+| Deferred ART-16 (G4b) | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
+| Deferred ART-17 (G4c) | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
+| Deferred ART-19 (L2) | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
+| Deferred ART-20 (L4) | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
+| Deferred ART-22 (L6) | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
+| Deferred ART-23 (L7) | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
+| Deferred ART-24 (L8) | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
+| Deferred ART-26 (L10) | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
+| Deferred ART-28 (W3) | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
+
+</details>
+
+**Future designs** · Four new creatures ship under G5, W7, W8 and W9. Build Ash Wyvern with folding wing spars, The First Dragon with a chest-to-throat ignition chain, The Devourer of Worlds with a layered consuming maw and The First Being with eight individually moving seals. Apply the complete generation checks to all four. W6 uses the shared Hollow Gaze rig.
+
+**Acceptance for every art ticket** · Review side-by-side gameplay clips at 390×844 of idle, anticipation, impact, recovery, interrupted attack, transition and defeat where applicable. Include one comparison with the camera locked and particles hidden. Movement must remain legible in silhouette. Reject visible gaps, detached limbs, stretched or blurry edges, static crops behind moving overlays, sliding feet, warning occlusion and decorative hits. Verify a short grounded weapon and long flying weapon, normal and reduced effects, muted cues, pause, stagger, defeat mid-cast and reload. Record contact frame versus damage frame, peak memory and frame-time change. Rebuild and validate from `rig/`, inspect boss poses and Studio Moves, and run relevant bot scenarios before merging. Check for extra hitboxes from detail layers at ART-31 and again as each new creature ships.
 
 #### How to take one piece
 
@@ -742,7 +771,7 @@ Original scope. Trace campaign distance, next boss, death/reset, save, drop and 
 
 #### Field encounters
 
-Each G row is one group ticket after E01. Author three greater foes in the 5–15 hero-height range. Give each a readable tell, one counter and a recovery, no chapter spawn until integration. Test each alone and in normal rotation with a second attacker. Keep any large silhouette out of cramped swarms. Demonstrate a distinct hit and miss at actual contact.
+Each G row is one group ticket after E01. G1–G4 each contain three greater foes. G5 adds only Ash Wyvern. Keep the 5–15 hero-height range. Give each a readable tell, one counter and a recovery, no chapter spawn until integration. Test each alone and in normal rotation with a second attacker. Keep any large silhouette out of cramped swarms. Demonstrate a distinct hit and miss at actual contact.
 
 | ID | First foe | Second foe | Third foe |
 |---|---|---|---|
@@ -750,7 +779,7 @@ Each G row is one group ticket after E01. Author three greater foes in the 5–1
 | G2 | Reed Hydra alternates neck bites | Coil Archer draws a delayed arrow | Root Ox paws before charge |
 | G3 | Thorn Elder exposes interruptible bud | Crown Sentinel feints then chops | Bronze Herald raises shield then bashes |
 | G4 | Reef Widow coils before hook | Lantern Eel flashes before pulse | Astral Ram lowers horns before rush |
-| G5 | Ash Wyvern lifts wing before sweep | Eclipse Monk channels a breakable orb | Star Hound crouches before two pounces |
+| G5 | Ash Wyvern lifts wing before sweep | — | — |
 
 Each L row is one Lesser ticket after E05. Use a partial 20–50× silhouette, plate, one target handoff at half health, then a brief reveal. Test both phases, interrupted and uninterrupted sequences, offscreen cues, reduced effects and a repeat appearance with increased reward. Bring every target down to the same reach plane.
 
@@ -769,7 +798,7 @@ Each L row is one Lesser ticket after E05. Use a partial 20–50× silhouette, p
 
 #### World encounters and finale
 
-Each unchecked W story depends only on E05. One agent owns one encounter's rig, poses, exposed contact points, attack sequence, sound motif, local scenery cues and defeat framing. Keep it out of live rotation, Practice selection and reward tables until integration. Use internal test fixtures. Rebuild shared outputs against the latest merged sources. W9 uses its own rig with echoes of earlier cues, so it can land independently.
+Each unchecked W story depends on E05. Use the shared Hollow Gaze rig for W6. Apply the new design standard to W7–W9. One agent owns one encounter's rig, poses, exposed contact points, attack sequence, sound motif, local scenery cues and defeat framing. Keep it out of live rotation, Practice selection and reward tables until integration. Use internal test fixtures. Rebuild shared outputs against the latest merged sources. W9 uses its own rig with echoes of earlier cues, so it can land independently.
 
 For each story, test a grounded short weapon and a flying long weapon at 390×844. Capture the opening crop, each target handoff and the reveal. The nearest exposed part always comes into ordinary reach. Show one closing ring per damaging beat with enough recovery to dodge again. Interruptible casts accept the existing third hit or a ready special and remain dodgeable if neither is available. Verify a no-special clear, a missed interrupt, muted reduced effects, a lethal hit across a phase boundary and a clean return to the same ground line. Keep the full silhouette hidden until lethal damage. All thresholds below use remaining HP and are tuning proposals.
 
@@ -801,6 +830,8 @@ For each story, test a grounded short weapon and a flying long weapon at 390×84
 - **Reveal and proof.** Water drains away to expose a body spanning the ocean floor. Verify a projectile in transit resolves once through a limb swap and the whirlpool never requires lateral movement.
 
 ##### W6 · The Celestial Watcher
+
+**Encounter only** · Reference the existing `hollow_gaze` parts and bones. Use encounter-specific phase data, poses, reflected beams, rings and sound. No duplicate creature asset, recolour or replacement rig. Treat W6 as a separate encounter key for saves, Bestiary, rewards, retry and slot selection. Separate chapter identity from the visual rig in scheduling and discovery filters. Registering the shared rig as a reserved boss ID would remove the original from rotation. Test both in one save. Legacy kills cannot unlock W6, advance its guarantee or spoil its reveal. W6 cannot change the legacy boss or become selectable through Practice.
 
 - [ ] **Read a sky-sized eye.** A thin choral note rises as the pupil focuses. Strike the grounded lens that reflects the eye. Dodge when the narrowing beam meets its ring. At 55%, two reflected pupils close in order. At 20%, a halo segment lands and replaces the lens. Break its cast or dodge the eclipse pulse.
 - **Reveal and proof.** The iris closes and the view widens to a planet cradled by the Watcher. Check the pupil's shape and rings remain legible without glow, sound or colour. The background eye never attracts melee lunges.
@@ -879,10 +910,10 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 - **R5 — Fifth complete block.** Integrated K5, A5, G4, S8, S10, L9, L10 and W5. Reproduce with `node tests/bot.mjs fifthBlock fourthBlock worldFive sphinxFeint moonEclipse abyssFoes abyssSets abyssWeapons deepCurrent dawnShield`.
 - **R4 — Fourth complete block.** Integrated K4, A4, S6, L7, L8 and W4. Reproduce with `node tests/bot.mjs fourthBlock thirdBlock worldFour golemArcs idolTide kingSets kingWeapons royalGuard`.
 - **R3 — Third complete block.** Integrated K3, A3, G3, S5, S7, L5, L6 and W3. Reproduce with `node tests/bot.mjs thirdBlock secondBlock worldThree spiderWeb trollRecovery mountainFoes mountainSets summitWeapons rootChoir threadCutter`.
-- **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9. R7 adds G5 and S11. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
+- **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9 and verifies both Hollow Gaze and W6 remain reachable independently. R7 adds G5 (Ash Wyvern only) and S11. Rotate the Wyvern alongside existing eligible foes and test that no deferred ID can spawn. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
 - **R10 — Endless cycles.** After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
-- **R11 — Release audit.** After R10. Count unique reachable IDs against the approved totals. Simulate fresh, max-stat, returning and exhausted-pool saves. Compare matched grounded and flying runs at first, middle and final Worlds. Investigate clear-time gaps over 15%, unavoidable damage or permanently suppressed warnings. Capture the smallest viewport, 390×844, fast speed and reduced effects. Profile peak particles and repeated reveal cleanup against E01. Verify no Practice rewards or targeted rematch paths. Record results, remaining tuning and any regressions here before closing.
+- **R11 — Release audit.** After R10. Verify 13 greater foes, 10 Lesser Colossals, eight World encounters and one finale. Count encounter keys separately from artwork. Confirm the [17-build budget](#approved-creature-budget), shared W6 rig and unchanged access to every shipped opponent. Simulate fresh, max-stat, returning and exhausted-pool saves. Compare matched grounded and flying runs at first, middle and final Worlds. Investigate clear-time gaps over 15%, unavoidable damage or permanently suppressed warnings. Capture the smallest viewport, 390×844, fast speed and reduced effects. Profile peak particles and repeated reveal cleanup against E01. Verify no Practice rewards or targeted rematch paths. Record results, remaining tuning and any regressions here before closing.
 
 ## Proposed next steps (one system at a time, not confirmed)
 
@@ -916,6 +947,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Approved the [17-build creature budget](#approved-creature-budget). Deferred 14 redraws and two future field foes. W6 reuses Hollow Gaze. Kept the generation checks, gameplay queue, progression and existing roster intact.
 - GAME-00 Measured five independent seed-17 campaign runs at 30 Hz through first death. Fully painted runBasic matched the paint-skipping replay exactly. Recorded hits, avoided beats, low stamina taps, equipment changes, area composition and boss timing. No gameplay changes.
 - ART-00b added deterministic neutral stills, silhouette overlap, surviving contrast by region and staged camera crops. Inspected 54 large rigs and 36 chapter views. Three near-identical pairs were flagged at 94% overlap. These are diagnostic warnings.
 - ART-00 captured 63 portrait states across 27 opponents and measured four pinned comparison rigs. No runtime change.
