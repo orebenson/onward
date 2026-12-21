@@ -26,6 +26,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
 - `rarities` checks nine tiers, bounded stats, ownership and source isolation.
 - `forms` checks the four-second special-triggered form and isolated echo.
+- `chapterRewards` checks World exclusivity, mark fallback and persisted pickups.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.

@@ -695,7 +695,37 @@ async function forms(){
   return {cooldown:G.cd.barrage};
 }
 
-const cases = {forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function chapterRewards(){
+  const {check}=bot;
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,7);
+  for(const [i,id] of ids.entries()){
+    const key="armour|"+id;
+    CHAPTER_GEAR[key]={world:i===6?2:1,ordinal:i>=5?6:i+1,tier:i>=5?8:4,released:true};
+    delete gearCache[key];
+  }
+  const e={chapterKey:"W1",rig:"ogre_brute"},sig="armour|"+ids[5];
+  Math.random=()=>.99;
+  for(let n=1;n<=5;n++){
+    beastLog(e);
+    const saved=load();
+    check(saved.beast[e.rig]===n&&saved.chapter.marks===3*n,"Kill and marks");
+    check(!!saved.own[sig]===(n===5)&&!saved.own["armour|"+ids[6]],"Wrong signature");
+    check(G.loot.length===(n===5?2:1),"Drop count");
+    G.loot=[];S=saved;showChapterLoot();
+    check(G.loot.length===saved.chapter.pickups.length,"Lost visual");
+    for(const l of G.loot)lootGet(l);
+    G.loot=[];check(!load().chapter.pickups.length,"Pickup persisted");
+  }
+  beastLog(e);
+  check(S.chapter.marks===19&&!G.loot.length,"Exhausted family");
+  chapterReward({chapterKey:"L1"},1);
+  check(S.chapter.marks===20,"Lesser mark");
+  Math.random=()=>0;chapterReward({chapterKey:"W2"},1);
+  check(S.own["armour|"+ids[6]],"Winning roll");
+  return {wins:S.beast[e.rig]};
+}
+
+const cases = {chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

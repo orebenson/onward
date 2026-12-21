@@ -100,9 +100,13 @@ function lootUpdate(dt){
   G.loot=G.loot.filter(l=>!l.done);
 }
 function lootGet(l){
-  awardGear(l.s,l.id);floatText(G.hx,GY-heroLift()-110,l.id.replaceAll("_"," ").toUpperCase(),l.col,true);burst(G.hx+10,GY-heroLift()-45,l.col,14);
+  if(l.receipt){
+    S.chapter.pickups=S.chapter.pickups.filter(k=>k!==l.receipt);
+    save();
+  }else awardGear(l.s,l.id);
+  floatText(G.hx,GY-heroLift()-110,l.id.replaceAll("_"," ").toUpperCase(),l.col,true);burst(G.hx+10,GY-heroLift()-45,l.col,14);
 }
-function lootFlush(){const a=G.loot;G.loot=[];for(const l of a)awardGear(l.s,l.id)}
+function lootFlush(){const a=G.loot;G.loot=[];for(const l of a)if(!l.receipt)awardGear(l.s,l.id)}
 addEventListener("pagehide",lootFlush);
 function drawLoot(c){
   for(const l of G.loot){
@@ -257,8 +261,49 @@ function renderBeast(){
     return`<div class="bc ${n?"":"lk"}"><img data-id="${id}" alt=""><b>${n?enemyName(id):"???"}</b><i>${n?"Defeated ×"+n:"Appears at "+m+" km"}</i></div>`}).join("")+"</div>";
   el.querySelectorAll("img").forEach(beastIcon);
 }
+function chapterAvailable(key){
+  const [slot,id]=key.split("|");
+  return CHAPTER_GEAR[key]?.released&&RIG.manifest.slots[slot]?.includes(id)&&!RIG.failed[id]
+    &&locked(slot,id)&&!G.loot.some(l=>l.s===slot&&l.id===id);
+}
+function chapterReward(e,wins){
+  if(practice||!e.chapterKey||e.chapterKey==="legacy")return;
+  const c=S.chapter;
+  if(e.chapterKey.startsWith("L")){c.marks++;return}
+  const world=Number(e.chapterKey.slice(1));
+  c.marks+=3;
+  const family=Object.keys(CHAPTER_GEAR).filter(k=>(world===9||CHAPTER_GEAR[k].world===world)&&chapterAvailable(k));
+  const regular=family.filter(k=>CHAPTER_GEAR[k].ordinal!==6);
+  const armour=regular.filter(k=>k.startsWith("armour|"));
+  const signature=world!==9&&family.find(k=>CHAPTER_GEAR[k].ordinal===6);
+  const awards=[];
+  if(regular.length)awards.push(pick(wins===1&&armour.length?armour:regular));
+  else c.marks++;
+  const chance=Math.min(.3,.1+.05*chapterProgress().cycle);
+  if(signature&&(wins>=5||Math.random()<chance))awards.push(signature);
+  // Commit ownership with Bestiary credit. Pickup is only a presentation retry.
+  c.pickups=[];
+  for(const key of awards){
+    S.own[key]=S.fresh[key]=1;
+    c.pickups.push(key);
+  }
+}
+function showChapterLoot(){
+  if(practice||!S.chapter.pickups.length)return;
+  for(const [i,key] of S.chapter.pickups.entries()){
+    const [slot,id]=key.split("|");
+    if(G.loot.some(l=>l.receipt===key))continue;
+    if(!S.own[key]||!chapterPiece(slot,id)?.released||!RIG.manifest.slots[slot]?.includes(id))continue;
+    lootSpawn(slot,id,W*.55+70*i,true);
+    G.loot.at(-1).receipt=key;
+  }
+  renderLook();
+}
 function beastLog(e){
-  const first=!S.beast[e.rig];S.beast[e.rig]=(S.beast[e.rig]|0)+1;save();
+  const first=!S.beast[e.rig];S.beast[e.rig]=(S.beast[e.rig]|0)+1;
+  chapterReward(e,S.beast[e.rig]);
+  save();
+  if(e.chapterKey?.startsWith("W"))showChapterLoot();
   if(first){toast("BESTIARY: "+enemyName(e.rig),"#ffd95a");G.toastT=3}
   renderBeast();
 }
