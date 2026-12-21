@@ -37,6 +37,12 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
+- `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key and that the campaign save is untouched.
+- `musicLogic` checks the 12 biome palettes, biome looping, stable boss themes and the intensity states.
+- `musicBars` checks the layers, note events and tempo for every intensity and biome.
+- `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line changes, suspended or muted contexts and odd boss ids.
+- `musicFixes` checks that music tempo ignores game speed, that a one-frame boss corpse still gets the victory bar, and that audio exceptions never reach the game loop.
+- `musicRender` renders each intensity offline and fails on silence, NaN or clipping.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
