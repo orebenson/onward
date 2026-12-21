@@ -475,7 +475,6 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 | Work | Backup branch | State at last update |
 |---|---|---|
 | GAME-01b | `backup/game-01b` | Partial |
-| Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
 
 **Known issues.** The design gate does not yet read ART-02 close-up layers (`phase_crop`, `art_source`), so no chapter creature redraw can pass until that is wired. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
@@ -486,7 +485,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 1. GAME-01b, and wiring close-up layers into the design gate. These unblock the pilots.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
-4. Giant swords.
+4. Giant swords: done (not counted as a ticket). Their very long reach is Proposed, awaiting the owner.
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
 6. ART-31, then GAME-09.
 7. Unlimited endgame (decided, no ticket yet).
