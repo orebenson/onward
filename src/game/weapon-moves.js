@@ -1,4 +1,7 @@
 const WEAPON_COMBAT={
+  scale_knife:{style:"blade",openerCost:12,damage:.91,note:"Short blade · 12 stamina opener · −9% damage"},
+  fang_pike:{style:"lance",damage:.89,afterHit:{delay:.28,ratio:.2},note:"Long reach · delayed sting · −11% direct damage"},
+  coil_saber:{style:"blade",interval:1.12,afterHit:{delay:.16,ratio:.48,finisher:true},note:"Return cut after finishers · 12% slower"},
   quarry_blade:{style:"blade",interval:.88,damage:.92,note:"Quarry Blade · quick cuts · −8% strike damage"},
   pillar_lance:{style:"lance",reach:22,damage:.9,follow:{range:80,count:1,damage:.45},note:"Pillar Lance · piercing thrust · −10% strike damage"},
   fault_axe:{style:"axe",interval:1.12,plate:1.4,note:"Fault Axe · +40% plate wear · 12% longer interval"},

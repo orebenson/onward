@@ -883,6 +883,10 @@
    127.8,
    20.5
   ],
+  "coil_saber": [
+   158.0,
+   19.9
+  ],
   "comet_tail": [
    137.5,
    28.0
@@ -906,6 +910,10 @@
   "dune_khopesh": [
    139.5,
    18.9
+  ],
+  "fang_pike": [
+   195.5,
+   34.9
   ],
   "fang_twins": [
    144.5,
@@ -994,6 +1002,10 @@
   "rose_rapier": [
    145.5,
    15.9
+  ],
+  "scale_knife": [
+   120.5,
+   5.9
   ],
   "seam_ripper": [
    154.8,
@@ -1091,12 +1103,14 @@
   "branch_fork": "#afcfca",
   "briar_foil": "#e24168",
   "clock_key": "#df9e63",
+  "coil_saber": "#7fd19b",
   "comet_tail": "#9c78d0",
   "crow_pick": "#878797",
   "dawn_chakram": "#66a3ab",
   "dragon_jaw": "#b04454",
   "dream_eater": "#9577d3",
   "dune_khopesh": "#919490",
+  "fang_pike": "#7b716e",
   "fang_twins": "#80c467",
   "fault_axe": "#8d979a",
   "feather_edge": "#f5ffff",
@@ -1119,6 +1133,7 @@
   "rime_fork": "#9eccfc",
   "riptide_trident": "#55b2cb",
   "rose_rapier": "#fe91af",
+  "scale_knife": "#7bb18b",
   "seam_ripper": "#8a9cad",
   "smiths_tongs": "#ee6747",
   "soul_beacon": "#5b9a96",
@@ -2879,6 +2894,7 @@
   "cinder_fox",
   "clock_key",
   "clockwork_sentry",
+  "coil_saber",
   "comet_tail",
   "copper_owl",
   "coral_court",
@@ -2890,6 +2906,7 @@
   "dream_eater",
   "dune_khopesh",
   "ember_oni",
+  "fang_pike",
   "fang_twins",
   "fault_axe",
   "feather_edge",
@@ -2944,6 +2961,7 @@
   "runic_ascendant",
   "sand_jackal",
   "sand_scarab",
+  "scale_knife",
   "scarab_lord",
   "seam_ripper",
   "sky_courier",
@@ -3019,6 +3037,7 @@
    "branch_fork",
    "briar_foil",
    "clock_key",
+   "coil_saber",
    "comet_tail",
    "crescent_samurai",
    "crow_pick",
@@ -3026,6 +3045,7 @@
    "dragon_jaw",
    "dream_eater",
    "dune_khopesh",
+   "fang_pike",
    "fang_twins",
    "fault_axe",
    "feather_edge",
@@ -3051,6 +3071,7 @@
    "roman_legionnaire",
    "rose_rapier",
    "samurai",
+   "scale_knife",
    "seam_ripper",
    "smiths_tongs",
    "solara",

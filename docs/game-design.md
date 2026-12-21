@@ -675,6 +675,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- K2 Scale Knife opens for 12 stamina, Fang Pike stings the original target and Coil Saber returns on a finisher. Held for R2. Verified assembly, validation, portrait shield and weapon renders, Studio Moves, serpentWeapons, quarryWeapons, stamina, firstBlock and smoke.
 - S1fix A plated second target behind a smaller foe exposed a missing special move variable in lance follow-through. Reproduced the exception in quarryWeapons, restored normal piercing wear and verified quarryWeapons, quarryBlow and firstBlock at 390×844.
 - R1 Registered Iron Behemoth, Dusk Wyrm, Stone Giant and The Colossus from 14.5 to 16 km. Verified 41 Chromium scenarios across runs, including reruns of two corrected gear fixtures. Reviewed all four portrait encounters, defeat reveal, Worldbreaker drop, Titan purchase and equipped successor. See firstBlock for simulated crossings with real attack contact and accelerated victories. Later slots remain pending.
 - W1 The 64× warrior uses an ankle, knuckles, jaw and heart with distinct warnings and a rear-heel fall. Long forearms and heavy knuckles draw on [gorilla anatomy](https://nationalzoo.si.edu/animals/western-lowland-gorilla). Verified rig assembly, validation, poses, Studio, all portrait phases and fall, worldOne with ground and flight, behemoth, colossal, contacts, musicLogic and smoke. Held for R1.
