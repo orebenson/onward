@@ -1139,6 +1139,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Kept the Reed Hydra drawing script and shape helpers for reuse (owner). ART-06 should move the shared helpers into `rig/tools/`.
 - Planning only. Audited all 75 enemies against the art detail standard. 27 already had tickets, 5 fit and 43 do not. Added ART-32 to ART-71 at the back of the active queue.
 - ART-04 rebuilt the [Reed Hydra](../rig/characters/reed_hydra/rig.json) from 21 jointed parts and passed the design gate. A tall reed-crowned neck and a stout shovel-jawed neck now take turns to coil, whip, bite and recoil, and the far neck crosses in front as it strikes. The resting head tracks the hero. It flinches when hit, relaxes from an interrupted bite and collapses when defeated. Each bite lands once, on the same beat as before. Attack timing, damage, spacing and saves are unchanged. Other rigs can use the same optional keyed poses.
 - Planning only. Owner approved the pilot creature art and made it the standard for all enemy art.
