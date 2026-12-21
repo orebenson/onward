@@ -1342,6 +1342,43 @@ async function serpentWake(){
   return {hit,cd};
 }
 
+async function dawnShield(){
+  const {check}=bot;
+  S.lvl=90;S.chapter.cleared=16;
+  Object.assign(S.stats,{str:10,vit:4,guard:8});
+  renderStats();check(!unlocked(STAT.dawnshield),"Premature shield");
+  S.chapter.cleared=17;S.stats.guard=7;renderStats();check(!unlocked(STAT.dawnshield),"Missing prerequisite");
+  S.stats.guard=8;renderStats();
+  $("button[data-s=dawnshield][data-d='1']").click();
+  check(stats.moves.dawnshield===1,"Cannot learn");
+  stats.leech=0;
+  const e=makeEnemy(1,false,"ghoul");e.hp=e.maxHp=1e7;e.plate=0;G.enemies=[e];
+  Object.assign(G,{hp:Math.round(stats.maxHp/2),inv:0,hs:"home",counterT:0,cd:{},dead:0});
+  useMove("dawnshield");const dawn=G.dawn;
+  check(dawn&&dawn.guard===0&&dawn.cap>0&&G.cd.dawnshield>0,"Cast");
+  // Hits build guard up to the cap; HP never moves.
+  const hp=G.hp;let hits=0;
+  while(G.dawn.guard<G.dawn.cap&&hits<400){heroHit(e,hits%3);hits++}
+  check(G.dawn.guard===G.dawn.cap&&G.hp===hp,"Build "+G.dawn.guard+"/"+G.dawn.cap+" hp "+G.hp);
+  heroHit(e,0);check(G.dawn.guard===G.dawn.cap,"Over cap");
+  // A hit smaller than the guard is soaked whole and builds nothing back.
+  const g0=G.dawn.guard;hitHero(3,e);
+  const soaked=g0-G.dawn.guard;
+  check(G.hp===hp&&soaked>0&&soaked<g0,"Soak "+soaked);
+  // A larger hit spends the rest and only the remainder reaches HP.
+  const rest=G.dawn.guard;hitHero(rest+40,e);
+  check(G.dawn.guard<1&&G.hp<hp&&hp-G.hp<rest+40,"Overflow");
+  // No healing loop: a long shield with no hits leaves HP where it was.
+  const low=G.hp;heroCombat(null,1);check(G.hp===low,"Healed");
+  // Recast keeps the built guard, refreshes the time and keeps the cap.
+  heroHit(e,0);const built=G.dawn.guard;G.dawn.t=.5;fireMove("dawnshield",1);
+  check(G.dawn.guard===built&&G.dawn.t===4,"Refresh");
+  heroCombat(null,4.1);check(!G.dawn,"Expiry");
+  fireMove("dawnshield",1);die();check(!G.dawn,"Death");
+  $("#respec").click();check(!stats.moves.dawnshield,"Respec");
+  return {cap:dawn.cap,hits,soaked};
+}
+
 async function deepCurrent(){
   const {check}=bot;
   S.lvl=90;S.chapter.cleared=19;
@@ -2498,7 +2535,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
