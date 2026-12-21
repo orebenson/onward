@@ -1,0 +1,161 @@
+{
+ "source": "597f9ce8c38aa36afcfcbd86ad9cfd2f77f8adb4b4e843eb49099f70dd0bb674",
+ "framing": {
+  "scale": 5,
+  "height": null,
+  "chapter": null,
+  "points": {
+   "body": [
+    4.2,
+    -4.5,
+    216.0,
+    188.8
+   ],
+   "bar": [
+    110.1,
+    -4.5
+   ],
+   "hit": [
+    155,
+    178
+   ],
+   "strike": [
+    190,
+    184
+   ],
+   "look": [
+    160,
+    66
+   ],
+   "core": [
+    110.1,
+    92.2
+   ]
+  },
+  "phases": []
+ },
+ "views": {
+  "silhouette": {
+   "render": "7b1045fb3046b6548159a747308adb84a322f78e858169365db28bc273b4e8ae",
+   "result": "pass",
+   "notes": "Two separate heads read at once: tall hooked neck with split crown above a long low shovel jaw, open gap between them."
+  },
+  "greyscale": {
+   "render": "1ea954b0e020c5bedbc221ab4161dcf6d1442f52c22c43b95a24759fe5e9b155",
+   "result": "pass",
+   "notes": "Both skulls, eyes and pouches still separate by value alone; the lower neck and the laid culms are the closest in tone."
+  },
+  "full": {
+   "render": "e05a42b809a79db781615caf634ca1f7c704cd1dd31f93b9078bd21c799a1ebd",
+   "result": "pass",
+   "notes": "Vertebrae, bill, jaw strap, pouches and raft stay distinct flat shapes; the far neck base is the busiest area."
+  },
+  "phone": {
+   "render": "ab27440591d153f46ec5a14bbb8b3aa2dbc42f2aef2b9a3f216c3782d9e91f25",
+   "result": "pass",
+   "notes": "Both heads, eyes, orange pouch and tusk strip are clear; neck stitching and the ear pegs blur into texture."
+  },
+  "before-after": {
+   "render": "c0483c85eca11ad8bafcf734609f6bbdb083b51cd114e319d93f5ae21a6d8946",
+   "result": "pass",
+   "notes": "The old rig was two copies of one plain snake head on a coil; the new one has two unlike animals on a reed bed."
+  }
+ },
+ "tests": {
+  "identity": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "A3",
+     "what": "slim hooked bill of the reed-crowned upper head"
+    },
+    {
+     "view": "full",
+     "cell": "B3",
+     "what": "square cutting tusks on the long shovel jaw"
+    }
+   ]
+  },
+  "construction": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "B1",
+     "what": "hollow culm vertebrae overlap up the far neck"
+    },
+    {
+     "view": "full",
+     "cell": "C2",
+     "what": "root fibres climb from the raft and grip the throat membrane"
+    },
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "bark plates, lapped jowl leaves and a jaw peg on the near skull"
+    }
+   ]
+  },
+  "depth": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "the near skull overlaps the far throat pouch and neck"
+    }
+   ]
+  },
+  "material": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "C3",
+     "what": "cut culm ends show hollow bores beside taut orange membrane"
+    },
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "matt bark brow against the wet amber eye"
+    }
+   ]
+  },
+  "crop": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "B3",
+     "what": "jaw strap, pegs, gums and tusks fill the corner without blank fill"
+    }
+   ]
+  },
+  "readability": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "B3",
+     "what": "the shovel jaw and pale tusks stay clear at phone size"
+    }
+   ]
+  },
+  "gain": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "A2",
+     "what": "a split reed crown replaces the plain copied head"
+    },
+    {
+     "view": "phone",
+     "cell": "C2",
+     "what": "laced membranes and a culm raft replace the flat green coil"
+    }
+   ]
+  }
+ }
+}

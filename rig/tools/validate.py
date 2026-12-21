@@ -176,6 +176,27 @@ def joint_issues(id):
    if not (0<=xy[0]<im.width and 0<=xy[1]<im.height) or im.getpixel(xy)[3]<128:out.append(k+' pivot disconnected from '+part)
  return out
 
+def act_issues(id):
+ # Keyed poses (AGENTS.md): every track matches its times, strikes start and end at rest and name known parts.
+ c=chars[id];acts=c.get('acts');out=[]
+ if not acts:return out
+ known=set(c['bones'])
+ if not {'idle','stagger','defeat'}<=set(acts) or not any('rests' in a for a in acts.values()):return ['acts need idle, stagger, defeat and a strike']
+ for name,a in acts.items():
+  if name=='idle':
+   if not all(set(a.get(k,{'?':0}))<=known for k in ('lag','breath','track')):out.append('idle act')
+   continue
+  at=a['at'];strike='rests' in a
+  if at!=sorted(set(at)) or at[0]!=0 or at[-1]!=(2 if strike else 1) or strike and 1 not in at:out.append(name+' act times')
+  for kind,rest in (('turn',0),('swell',1)):
+   for k,v in a[kind].items():
+    if k not in known or len(v)!=len(at):out.append(f'{name} act {kind} {k}')
+    elif v[0]!=rest or name!='defeat' and v[-1]!=rest:out.append(f'{name} act {kind} {k} leaves rest')
+  if strike and (a['rests'] not in known or not set(a.get('track',{'?':0}))<=known):out.append(name+' act joints')
+  over=a.get('over')
+  if over and (not set(over['slots'])<=known or over['before'] in over['slots'] or over['before'] not in known):out.append(name+' act overlap')
+ return out
+
 def test_joints():
  import cmath
  id='the_colossus';c=chars[id];saved=c.get('parents')
@@ -343,7 +364,7 @@ anatomy={
  'thorn_elder':{'boot_far','boot_near','helm','bud','breast','gauntlet','lance'},
  'crown_sentinel':{'boot_far','boot_near','helm','breast','gauntlet','pick'},
  'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
- 'reed_hydra':{'reed_far','roots','reed_near','reeds'},
+ 'reed_hydra':{'roots','reed_far','far1','far2','far3','far4','skull_far','jaw_far','sac_far','reed_near','near1','near2','skull_near','jaw_near','sac_near'},
  'lantern_eel':{'reed_far','roots','reed_near','reeds'},
  'reef_widow':{'coils','torso','hood','bow','draw'},
  'astral_ram':{'hind','fore','hump','head'},
@@ -389,7 +410,7 @@ for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
  check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
- for error in joint_issues(id):check(False,error)
+ for error in joint_issues(id)+act_issues(id):check(False,error)
  if c.get('enemy'):
   profile=c['combat']
   if not c.get('motion'):check(profile['scale']==1,'player skeleton requires player scale 1')

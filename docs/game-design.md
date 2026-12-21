@@ -468,15 +468,15 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 8 of 52 active tickets (15%).** Art 5 of 34 (ART-00, 00b, 00c, 01, 02). Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 9 of 52 active tickets (17%).** Art 6 of 34 (ART-00, 00b, 00c, 01, 02, 04). Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
 | ART-03 | `backup/art-03` | Started |
-| ART-04 | `backup/art-04` | Started |
 | ART-05 | `backup/art-05` | Started |
+| Art standard audit | `backup/art-audit` | Started; will add tickets from ART-32 |
 
 **Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
@@ -572,7 +572,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 | ART-01 | ART-00 | **Complete.** See [parented joints](../rig/AGENTS.md#parented-creature-joints). Add optional parented creature joints and deterministic pose sampling in the shared rig and Studio. Reject cycles and disconnected pivots. Compare unchanged legacy poses and measured strike points with a nested-joint fixture. |
 | ART-02 | ART-01 | **Complete.** See [close-up layers](../rig/AGENTS.md#close-up-layers-and-phase-swaps). Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
 | ART-03 | ART-00c, ART-02, GAME-01b | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
-| ART-04 | ART-00c, ART-02 | Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
+| ART-04 | ART-00c, ART-02 | **Complete.** See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | ART-00c, ART-02, GAME-01b | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | ART-03, ART-04, ART-05 | Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 
@@ -1032,6 +1032,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- ART-04 rebuilt the [Reed Hydra](../rig/characters/reed_hydra/rig.json) from 21 jointed parts and passed the design gate. A tall reed-crowned neck and a stout shovel-jawed neck now take turns to coil, whip, bite and recoil, and the far neck crosses in front as it strikes. The resting head tracks the hero. It flinches when hit, relaxes from an interrupted bite and collapses when defeated. Each bite lands once, on the same beat as before. Attack timing, damage, spacing and saves are unchanged. Other rigs can use the same optional keyed poses.
 - Planning only. Owner approved the pilot creature art and made it the standard for all enemy art.
 - The design gate now measures close-up layers and phase swaps as the game draws them. Changed close art or swaps make an inspection stale, and the crop reports the coarsest layer from its real pixels, overlays included. Limits, legacy exemptions and runtime are unchanged.
 - ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.

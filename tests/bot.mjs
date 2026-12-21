@@ -1679,6 +1679,28 @@ async function reedFoes(){
       if(id==="reed_hydra"){
         const rest=e.restNeck;beginAttack(e);
         check(rest&&rest!==e.restNeck,"Repeated neck");
+        // Each neck: one hit, on the contact beat, from the drawn head. The other stays back. No joint jumps between frames.
+        const c=RIG.chars[id],tips={reed_near:["skull_far",[174,58]],reed_far:["jaw_near",[205,134]]},mark=c.points?.strike||rigPt(id,"strike"),land=hitHero;
+        let blows=0;hitHero=(...a)=>{blows++;return land(...a)};
+        for(const neck of Object.keys(tips)){
+          const f=makeEnemy(1,false,id);f.dmg=1;f.x=HX+heroReach(f)-2;f.cycle=neck==="reed_near"?1:0;G.enemies=[f];
+          Object.assign(G,{hp:stats.maxHp,inv:0,dodgeT:-1});beginAttack(f);blows=0;
+          if(f.restNeck!==neck){f.cycle++;f.atk=0;beginAttack(f)}
+          check(f.restNeck===neck,"Neck order "+f.restNeck);
+          const at=beat=>Object.fromEntries(Object.entries(tips).map(([rests,[bone,p]])=>[rests,Math.hypot(...RigDetail.point(c,bone,p,{clip:"strike",t:0,beat,restBone:neck}).map((n,i)=>n-mark[i]))]));
+          const hit=at(1),other=Object.keys(tips).find(k=>k!==neck);
+          check(hit[neck]<16&&hit[other]>40,"Contact pose "+neck+JSON.stringify(hit));
+          let last=null,early=0;
+          while(f.atk){
+            updateEnemy(f,1/60,0,null);if(!f.atk)break;
+            if(f.atk<f.wind&&blows)early=1;
+            const beat=actPose(f).beat,turn=Object.keys(c.bones).map(k=>RigDetail.angle(c,k,{clip:"strike",t:0,beat,restBone:neck}));
+            if(last)check(turn.every((n,i)=>Math.abs(n-last[i])<14),"Joint jump at "+beat);
+            last=turn;
+          }
+          check(!early&&blows===1,"Hits per bite "+blows);
+        }
+        hitHero=land;
       }
     }
   }
