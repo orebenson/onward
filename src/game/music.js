@@ -50,3 +50,35 @@ function scaleFreq(root,mode,deg,rot=0){
   const semis=mode[k]-mode[rot%n]+12*o;
   return root*Math.pow(2,semis/12);
 }
+
+/* ============ one bar of music as note events (still pure) ============ */
+// Which layers play at each intensity. "final" strips back to the bass so the heartbeat in audio.js carries the tension;
+// "kill" is silent so the victory stinger can land.
+const LAYERS={explore:["pad","bass"],fight:["pad","bass","drum"],boss:["pad","bass","drum","arp"],
+  phase2:["pad","bass","drum","arp","lead"],final:["bass"],kill:[]};
+const PROGRESSION=[0,3,4,2];   // chord root as a scale degree, one per bar
+const TEMPO={phase2:18,final:-10,kill:0}; // added to the base tempo
+const KICK=60,SNARE=1800,HAT=7000; // drum events carry their pitch/filter band in `freq`
+function musicBpm(st){
+  const p=PALETTES[st.biome]||PALETTES["Emerald Meadows"],t=st.boss?bossTheme(st.boss).bpmOffset:0;
+  const boss=st.intensity==="boss"||st.intensity==="phase2"||st.intensity==="final";
+  return Math.max(40,p.bpm+(boss?t:0)+(TEMPO[st.intensity]||0));
+}
+// at is in beats from the bar start (4/4). The player turns beats into seconds from musicBpm().
+function musicBar(st){
+  const on=LAYERS[st.intensity]||[],p=PALETTES[st.biome]||PALETTES["Emerald Meadows"],out=[];
+  if(!on.length)return out;
+  const th=bossTheme(st.boss||st.biome),rot=st.boss?th.modeShift:0,chord=PROGRESSION[((st.bar%4)+4)%4];
+  const f=(deg,oct=1)=>scaleFreq(p.root*oct,p.mode,deg,rot);
+  const soft=st.intensity==="explore";
+  if(on.includes("pad"))for(const d of[0,2,4])out.push({at:0,layer:"pad",freq:f(chord+d,2),dur:4,vol:.03});
+  if(on.includes("bass"))for(const at of soft?[0,2]:[0,1.5,2,3.5])out.push({at,layer:"bass",freq:f(chord),dur:soft?1.8:.45,vol:soft?.07:.1});
+  if(on.includes("drum")){
+    out.push({at:0,layer:"drum",freq:KICK,dur:.25,vol:.16},{at:2,layer:"drum",freq:KICK,dur:.25,vol:.14},
+      {at:1,layer:"drum",freq:SNARE,dur:.15,vol:.1},{at:3,layer:"drum",freq:SNARE,dur:.15,vol:.1});
+    if(st.intensity!=="fight")for(let at=.5;at<4;at+=1)out.push({at,layer:"drum",freq:HAT,dur:.06,vol:.04});
+  }
+  if(on.includes("arp"))th.motif.forEach((d,i)=>out.push({at:i*.5,layer:"arp",freq:f(chord+d,4),dur:.4,vol:.03}));
+  if(on.includes("lead"))for(let i=0;i<2;i++)out.push({at:i*2,layer:"lead",freq:f(chord+th.motif[i*3],4),dur:1.8,vol:.035});
+  return out;
+}

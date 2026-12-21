@@ -845,7 +845,32 @@ function musicLogic() {
   return {biomes: names.length, bosses: ids.length};
 }
 
-const cases = {musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+function musicBars() {
+  const {check} = bot;
+  const layers = (intensity, boss=null, bar=0) =>
+    [...new Set(musicBar({intensity, biome:"Frostpeak", boss, bar}).map(e=>e.layer))].sort().join();
+  check(layers("explore")==="bass,pad", "explore layers " + layers("explore"));
+  check(layers("fight")==="bass,drum,pad", "fight layers");
+  check(layers("boss","ogre_brute")==="arp,bass,drum,pad", "boss layers");
+  check(layers("phase2","ogre_brute")==="arp,bass,drum,lead,pad", "phase2 layers");
+  check(layers("final","ogre_brute")==="bass", "final layers " + layers("final","ogre_brute"));
+  check(musicBar({intensity:"kill",biome:"Frostpeak",boss:"ogre_brute",bar:0}).length===0, "kill should be empty");
+  for (const i of ["explore","fight","boss","phase2","final"]) for (const biome of Object.keys(PALETTES)) for (const bar of [0,1,2,3,7]) {
+    const ev = musicBar({intensity:i, biome, boss:i==="explore"||i==="fight"?null:"ogre_brute", bar});
+    for (const e of ev) check(e.at>=0 && e.at<4 && e.freq>0 && Number.isFinite(e.freq) && e.dur>0 && e.vol>0 && e.vol<.5, "Bad event " + JSON.stringify(e));
+  }
+  const a = JSON.stringify(musicBar({intensity:"boss",biome:"Frostpeak",boss:"ogre_brute",bar:2}));
+  check(a===JSON.stringify(musicBar({intensity:"boss",biome:"Frostpeak",boss:"ogre_brute",bar:2})), "Not deterministic");
+  const arp = id => musicBar({intensity:"boss",biome:"Frostpeak",boss:id,bar:0}).filter(e=>e.layer==="arp").map(e=>e.freq.toFixed(1)).join();
+  check(arp("ogre_brute")!==arp(RIG.manifest.enemies.big[5]), "Boss arps should differ per boss");
+  const st = {biome:"Frostpeak", boss:"ogre_brute", bar:0};
+  check(musicBpm({...st,intensity:"phase2"})>musicBpm({...st,intensity:"boss"}), "Phase 2 should be faster");
+  check(musicBpm({...st,intensity:"explore",boss:null})===PALETTES.Frostpeak.bpm, "Explore uses the palette tempo");
+  for (const i of ["explore","fight","boss","phase2","final","kill"]) check(musicBpm({...st,intensity:i})>=40, "Tempo floor " + i);
+  return {};
+}
+
+const cases = {musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
