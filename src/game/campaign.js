@@ -149,7 +149,7 @@ function update(dt){
     G.walk=false;updateFx(dt);return}
   // Count only the part of this frame after the recovery delay.
   const recovering=clamp(G.t-G.lastTap-STAMINA_DELAY,0,dt);
-  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering);
+  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering*(S.look.armour==="runic_ascendant"?1.2:1));
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
