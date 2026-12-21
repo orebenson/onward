@@ -44,7 +44,8 @@ const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
 // normal rotation intact, including for saves ahead of the current rollout.
 const CHAPTER_RIGS={L1:"iron_behemoth",L2:"stone_giant",W1:"the_colossus",
   L3:"frost_wyrm",L4:"infernal_titan",W2:"world_serpent",
-  L5:"abyssal_spider",L6:"mountain_troll",W3:"living_mountain"};
+  L5:"abyssal_spider",L6:"mountain_troll",W3:"living_mountain",
+  L7:"thunder_golem",L8:"drowned_idol",W4:"eternal_king"};
 function chapterEncounter({cycle,slot}){
   if(slot===32)return "W9";
   const block=Math.floor(slot/4);
