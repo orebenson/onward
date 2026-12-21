@@ -431,7 +431,7 @@ function updateFx(dt){
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
   if(boss?.colossal&&boss.p.chapter&&!G.reveal)
-    target=boss.p.chapter==="W1"?(boss.phase===1?1.7:2.25):boss.p.chapter==="W2"||boss.p.chapter==="W3"||boss.p.chapter==="W4"?1.5:.65;
+    target=boss.p.chapter==="W1"?(boss.phase===1?1.7:2.25):boss.p.chapter==="W2"||boss.p.chapter==="W3"||boss.p.chapter==="W4"||boss.p.chapter==="W5"?1.5:.65;
   if(boss&&(!boss.colossal||G.reveal)){
     const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
     const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);

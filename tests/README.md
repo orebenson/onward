@@ -41,6 +41,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
 - `threadCutter` checks the L5 and Whirlwind gates, two arcs per foe at rank 1 and 5, a single stagger credit, an empty cast and respec.
 - `rootChoir` checks the W3 and Recovery gates, three healing pulses, the max HP clamp, recast refresh, death and respec.
+- `worldFive` walks the Abyssal One's three phases, checks ink in flight resolves once through the limb swap and the whirlpool never moves the hero.
 - `worldFour` plays the Eternal King's three phases in normal and reduced effects and checks the false lift deals no damage, spends no dodge and never shows the live cue.
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
 - `idolTide` dodges every Drowned Idol beat and checks the ground line, hero footing and stage focus never move.

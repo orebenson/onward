@@ -62,6 +62,9 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  lash:[["meteor",1.4],["storm",1.84]],
+  limbs:[["meteor",1.3,1],["meteor",1.8,1.06]],
+  whirl:[["shockwave",1.3],["blackhole",1.86]],
   cut:[["guillotine",1.4],["guillotine",1.8]],
   decree:[["storm",1.4],["storm",1.86]],
   bow:[["meteor",1.3,1.72],["meteor",1.84,1.78]],
@@ -109,6 +112,10 @@ function horrorCast(e){
   if(e.p.chapter==="W4"){
     e.warnings=e.phase===1?["DOWNWARD CUT"]:e.phase===2?["DECREE"]:["GAUNTLET","BACKSWING"];
     if(e.phase===1)sfx("bell");
+  }
+  if(e.p.chapter==="W5"){
+    e.warnings=e.phase===1?[e.cycle%2?"LASH":"INK JET"]:e.phase===2?["FIRST LIMB","SECOND LIMB"]:[e.cycle%2?"SURGE":"WHIRLPOOL"];
+    e.inked=false;sfx("sonar");
   }
   if(e.p.chapter==="W3"){
     e.warnings=e.phase===1?["FALLING SLAB"]:e.phase===2?[e.cycle%2?"ERUPTION":"FISSURE"]:["ROCK","ROCK"];
@@ -197,7 +204,7 @@ function updateColossal(e){
     e.breakable=e.guarding=false;
     e.signature=null;
     e.cd=e.cdMax=.9;
-    G.shots.length=0;
+    if(e.p.chapter!=="W5")G.shots.length=0; // the Abyssal One's ink in flight resolves once through a limb swap
     sfx("slam");
   }
   // A weapon swap must not strand the newly exposed point out of reach.
@@ -304,6 +311,7 @@ function enemyContact(e,touched){
   }
   if(e.signature){
     if(e.ritual)e.breakable=false;
+    if(e.warnings?.[e.hit-1]==="INK JET")return; // the launched ink carries this beat's damage
     if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
     burst(HX,GY-55,SPECIAL_INK[e.signature],12);
     const hp=G.hp;
@@ -365,6 +373,11 @@ function updateEnemy(e,dt,scroll,front){
     // Loose pebbles are decoration only: particles never reach hitHero.
     if(e.p.chapter==="W3"&&e.warnings?.[e.hit]==="FALLING SLAB"&&e.pebbles<3&&e.atk>=e.wind*(.2+.2*e.pebbles)){
       e.pebbles++;burst(HX+rnd(-20,20),GY-330,"#aab6cc",reducedEffects?2:6);
+    }
+    // The ink leaves early and is timed to reach the hero on the beat, so the ring and the impact agree.
+    if(e.p.chapter==="W5"&&!e.inked&&e.warnings?.[e.hit]==="INK JET"&&castProgress(e)>=.6){
+      e.inked=true;const left=e.hits[e.hit]-e.atk;
+      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true}});
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
@@ -441,7 +454,8 @@ function updateShots(dt){
     if(shot.style==="quake")shot.y=GY-3;
     else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
     shot.x-=dx;
-    if(shot.x<=G.hx){G.shots.splice(i,1);hitHero(shot.dmg*(S.look.armour==="scaleguard"&&shot.style!=="quake"?.8:1),shot.src);if(G.dead)return}
+    // Ink is timed to the beat's ring, so it resolves where the dodge began rather than chasing the backstep.
+    if(shot.x<=(shot.style==="ink"&&G.hs==="dodge"?G.dodgeX:G.hx)){G.shots.splice(i,1);hitHero(shot.dmg*(S.look.armour==="scaleguard"&&shot.style!=="quake"?.8:1),shot.src);if(G.dead)return}
   }
 }
 function drawShots(c){
@@ -456,6 +470,8 @@ function drawShots(c){
       c.strokeStyle="#6b4424";c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+30,y);c.stroke(); // shaft, fletching, head: readable in flight
       c.fillStyle="#e8412c";c.fillRect(x+24,y-4,7,3);c.fillRect(x+24,y+1,7,3);c.strokeStyle="#1e192b";c.lineWidth=2;
       c.fillStyle="#f9efce";c.beginPath();c.moveTo(x-6,y);c.lineTo(x+5,y-5);c.lineTo(x+5,y+5);c.closePath();
+    }else if(shot.style==="ink"){
+      c.fillStyle="#2a1a4e";c.strokeStyle="#7ff0e0";c.beginPath();c.arc(x,y,13,0,TAU);
     }else{
       c.fillStyle="#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU);
     }

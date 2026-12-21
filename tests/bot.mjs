@@ -2236,6 +2236,85 @@ async function trollRecovery(){
   return {gaps};
 }
 
+async function worldFive(){
+  const {check}=bot;
+  await rigLoad("runic_ascendant");
+  const id="abyssal_one",phases=RIG.chars[id].colossal;
+  check(!CHAPTER_RIGS.W5&&!beastBosses().includes(id),"Released before R5");
+  const views=[],cues=[["LASH","INK JET"],["FIRST LIMB,SECOND LIMB","FIRST LIMB,SECOND LIMB"],["SURGE","WHIRLPOOL"]];
+  const step=(e,dt=1/30)=>{updateEnemy(e,dt,0,null);updateShots(dt);heroCombat(null,dt)};
+  for(const reduced of [false,true]){
+    reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
+    Object.assign(G,{hx:HX,hs:"home",dist:24000,nextSpawn:Infinity,nextBoss:24500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[],dodgeT:-9,shots:[]});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const plane=partImpact(e).x;
+    for(const [i,phase] of phases.entries()){
+      e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
+      check(e.phase===i+1&&!e.atk&&G.enemies.length===1,"Phase "+i);
+      check(Math.abs(partImpact(e).x-plane)<.01&&Math.abs(partImpact(e).y-GY+60)<.01,"Shifted contact");
+      for(let j=0;j<2;j++){
+        e.cycle=j;beginAttack(e);
+        check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
+        check(e.warnings.join()===cues[i][j],"Cue "+e.warnings);
+        if(i===1)check(e.hits[1]-e.hits[0]>=.99,"Limbs not offset");
+        for(const [n,at] of e.hits.entries()){
+          e.atk=Math.max(e.atk,at-.06);render();
+          if(j&&e.breakable){heroHit(e,2);check(!e.atk,"Interrupt");break}
+          G.hs="dodge";G.inv=.2;G.dodged=false;
+          updateEnemy(e,.07,0,null);check(G.dodged||e.warnings[n]==="INK JET","Missed dodge "+e.warnings[n]);
+          G.hs="home";G.inv=0;
+        }
+        if(e.atk)while(e.atk)updateEnemy(e,.05,0,null);
+        G.shots.length=0;
+      }
+    }
+    beginAttack(e);e.atk=e.hits[0]-.05;e.hp=-1;killEnemy(e);const hp=G.hp;
+    let drained=0;const drain=drawDrain;drawDrain=(c,f)=>{drained++;return drain(c,f)};
+    try{updateEnemy(e,1,0,null);updateFx(1);(bot.draw||render)()}finally{drawDrain=drain}
+    check(G.hp===hp&&!e.atk&&G.pullback>10&&drained,"Unsafe reveal "+[G.hp,hp,e.atk,G.pullback,drained,!!G.reveal]);
+    views.push(G.pullback);
+    while(G.reveal)update(.03);
+  }
+  reducedEffects=false;S.look.armour=null;
+  // Ink launched before the limb swap reaches the hero once: hit when idle, dodged once when timed.
+  const resolved={};
+  for(const dodge of [false,true]){
+    Object.assign(G,{hx:HX,hs:"home",hp:stats.maxHp,inv:0,lift:0,dodgeT:-9,shots:[],dodged:false});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    e.cycle=1;beginAttack(e);check(e.warnings[0]==="INK JET","No ink jet");
+    while(!G.shots.length)step(e);
+    e.hp=e.maxHp*.6;updateColossal(e);
+    check(e.phase===2&&G.shots.length===1&&!e.atk,"Ink lost in the swap");
+    let hits=0,dodges=0,dbg=null;const take=hitHero;
+    hitHero=(a,src)=>{const hp=G.hp,d=G.dodged;take(a,src);if(G.hp<hp)hits++;if(G.dodged&&!d)dodges++};
+    try{
+      for(let k=0;k<90&&G.shots.length;k++){
+        if(dodge&&G.shots[0].x-G.hx<190*.15&&G.hs!=="dodge"&&!G.dodged){dodgeTap();dbg=[G.hs,G.inv,G.dodgeT,G.shots[0].x-G.hx,!!G.reveal,!!G.scene,G.meteorCast]}
+        step(e);
+      }
+      for(let k=0;k<30;k++)step(e);
+    }finally{hitHero=take}
+    check(!G.shots.length&&hits+dodges===1&&(dodge?dodges:hits)===1,"Ink resolved "+hits+"/"+dodges+" "+dbg);
+    resolved[dodge?"dodged":"hit"]=hits+dodges;
+  }
+  // The whirlpool closes on the hero's own spot: no pull, a standing dodge clears the pulse.
+  const pulls=[];
+  for(const dodge of [false,true]){
+    Object.assign(G,{hx:HX,hs:"home",hp:stats.maxHp,inv:0,lift:0,dodgeT:-9,shots:[],dodged:false});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    e.hp=e.maxHp*.25;updateColossal(e);
+    e.cycle=1;beginAttack(e);check(e.warnings[0]==="WHIRLPOOL"&&e.breakable,"No whirlpool");
+    let moved=0;
+    while(e.atk<e.hits[0]-.12){step(e);moved=Math.max(moved,Math.abs(G.hx-HX))}
+    if(dodge)dodgeTap();
+    while(!e.hit){step(e);if(G.hs!=="dodge")moved=Math.max(moved,Math.abs(G.hx-HX))}
+    pulls.push(moved);
+    check(moved<1,"Whirlpool moved the hero");
+    check((G.hp<stats.maxHp)===!dodge,"Whirlpool pulse "+(dodge?"through a dodge":"missed"));
+  }
+  return {views,resolved,pulls};
+}
+
 async function worldFour(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
@@ -2389,7 +2468,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
