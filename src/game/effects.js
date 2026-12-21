@@ -569,7 +569,22 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="TAIL RAKE"){
+  if(move==="LAVA BURST"||move==="HEEL SPARKS"){
+    const lava=move==="LAVA BURST";
+    c.strokeStyle="#ff6222";c.lineWidth=4+12*q;
+    c.beginPath();c.ellipse(HX,GY-10,25+q*72,10,0,0,TAU);c.stroke();
+    for(let i=-3;i<=3;i++){
+      const x=HX+i*18;
+      c.fillStyle=i%2?"#ff9a33":"#ffe783";
+      const h=(lava?220:90)*drop+12+(reducedEffects?0:21*Math.sin(i+q*8)**2);
+      c.beginPath();c.moveTo(x-9,GY);c.lineTo(x+i*7,GY-h);c.lineTo(x+9,GY);c.fill();
+    }
+    if(!lava){
+      const v=RIG.chars[e.rig].parts.heel_far;
+      c.translate(HX,GY-540*(1-drop));c.scale(-6,6);
+      c.drawImage(RIG.imgs[e.rig+"/heel_far"],-v.size[0]/2,-v.size[1],...v.size);
+    }
+  }else if(move==="TAIL RAKE"){
     const v=RIG.chars[e.rig].parts.tail;
     c.translate(HX+420*(1-drop),GY-55);
     c.scale(-6,6);
