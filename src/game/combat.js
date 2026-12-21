@@ -110,6 +110,7 @@ function heroHit(tgt,i){
   if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
+  if(fin&&weapon?.finisher)dmg*=weapon.finisher;
   if(!i&&S.look.armour==="sky_leviathan")dmg*=1.2;
   if(G.form?.venom&&G.form.foes.includes(tgt)){
     G.form.venom=false;dmg*=1.35;
@@ -153,6 +154,10 @@ function heroHit(tgt,i){
   }
   if(tgt.hp<=0)killEnemy(tgt);
   if(fin){
+    if(weapon?.stagger&&tgt.hp>0&&tgt.atk&&!tgt.heavy&&!tgt.boss&&!tgt.ritual&&!tgt.guarding){
+      tgt.atk=0;tgt.cd=tgt.cdMax=weapon.stagger;
+      floatText(tgt.x,GY-85,"STAGGER","#bcf462");
+    }
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
   }
 }

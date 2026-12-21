@@ -1,0 +1,17 @@
+{
+  "id": "summit_edge",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        178,
+        82
+      ],
+      "anchor": [
+        21,
+        41
+      ],
+      "rotation": -49
+    }
+  }
+}

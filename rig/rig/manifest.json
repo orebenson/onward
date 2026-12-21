@@ -951,6 +951,10 @@
    146.5,
    30.0
   ],
+  "bark_maul": [
+   154.5,
+   62.9
+  ],
   "bloom_wand": [
    134.2,
    40.0
@@ -1123,6 +1127,10 @@
    124.5,
    32.9
   ],
+  "summit_edge": [
+   173.5,
+   11.9
+  ],
   "sun_disc": [
    139.5,
    41.0
@@ -1142,6 +1150,10 @@
   "thorn_lance": [
    148.5,
    15.9
+  ],
+  "thorn_spear": [
+   202.5,
+   32.9
   ],
   "tide_axe": [
    130.5,
@@ -1186,6 +1198,7 @@
   "abyss_harpoon": "#85b0c5",
   "anchorfall": "#54c2c1",
   "arc_saw": "#6f8eff",
+  "bark_maul": "#8d704a",
   "bloom_wand": "#ffaedb",
   "bolt_cleaver": "#947dbc",
   "branch_fork": "#afcfca",
@@ -1229,11 +1242,13 @@
   "spore_mallet": "#ff7e70",
   "starfall_glaive": "#8ff7f5",
   "storm_maul": "#b6b9c6",
+  "summit_edge": "#a2aabe",
   "sun_disc": "#52ddbd",
   "sun_sceptre": "#869680",
   "sunblade": "#bdceeb",
   "talon_hook": "#9681a4",
   "thorn_lance": "#c6b0b6",
+  "thorn_spear": "#879b59",
   "tide_axe": "#71a59e",
   "tusk_cleaver": "#c3826b",
   "wind_shear": "#81cef8",
@@ -3183,6 +3198,7 @@
   "arc_saw",
   "ash_drake",
   "astral_oracle",
+  "bark_maul",
   "bloom_wand",
   "bolt_cleaver",
   "branch_fork",
@@ -3278,6 +3294,7 @@
   "stonewing",
   "storm_maul",
   "storm_tower",
+  "summit_edge",
   "sun_disc",
   "sun_sceptre",
   "sunblade",
@@ -3285,6 +3302,7 @@
   "talon_hook",
   "tessera_guard",
   "thorn_lance",
+  "thorn_spear",
   "thunder_ram",
   "thunder_rook",
   "tide_axe",
@@ -3336,6 +3354,7 @@
    "abyss_harpoon",
    "anchorfall",
    "arc_saw",
+   "bark_maul",
    "bloom_wand",
    "bolt_cleaver",
    "branch_fork",
@@ -3384,11 +3403,13 @@
    "spore_mallet",
    "starfall_glaive",
    "storm_maul",
+   "summit_edge",
    "sun_disc",
    "sun_sceptre",
    "sunblade",
    "talon_hook",
    "thorn_lance",
+   "thorn_spear",
    "tide_axe",
    "tusk_cleaver",
    "vesper_cartographer",

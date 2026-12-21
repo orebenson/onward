@@ -1,0 +1,17 @@
+{
+  "id": "thorn_spear",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        206,
+        66
+      ],
+      "anchor": [
+        21,
+        33
+      ],
+      "rotation": -49
+    }
+  }
+}
