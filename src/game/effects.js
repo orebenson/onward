@@ -362,6 +362,16 @@ function drawForm(c,x,y){
   c.save();
   c.globalAlpha=Math.min(1,form.left*4)*(reducedEffects?.18:.38);
   const pose=strike&&!reducedEffects?Math.sin(Math.PI*G.atkAnim):0;
+  if(form.armour==="ouroboros"){
+    const im=RIG.imgs["ouroboros/mantle"];
+    if(im){
+      const q=reducedEffects?0:Math.min(1,form.left/4);
+      c.translate(x,y-55);c.rotate(q*TAU);
+      c.globalAlpha*=form.venom?2:1.5;
+      c.drawImage(im,-92,-100,186,216);
+    }
+    c.restore();return;
+  }
   const giant=form.armour==="primordial_giant";
   const actor=giant?{...S.look,weapon:null,shield:null}:S.look;
   rigDraw(c,x-30+(giant?pose*42:0),y,RIG_K*(reducedEffects?1.15:1.55),actor,

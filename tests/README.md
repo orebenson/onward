@@ -39,6 +39,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
 - `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
+- `serpentSets` checks four flying and two grounded sets, opener costs, projectile protection, shield counter and one venom charge.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.

@@ -12,6 +12,12 @@ const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
 const CHAPTER_GEAR={
+  "armour|feathercoil":{world:2,ordinal:1,tier:4,released:false},
+  "armour|scaleguard":{world:2,ordinal:2,tier:5,released:false},
+  "armour|gale_viper":{world:2,ordinal:3,tier:6,released:false},
+  "armour|coil_knight":{world:2,ordinal:4,tier:6,released:false},
+  "armour|sky_leviathan":{world:2,ordinal:5,tier:7,released:false},
+  "armour|ouroboros":{world:2,ordinal:6,tier:8,released:false},
   "weapon|scale_knife":{world:2,ordinal:1,tier:4,released:false},
   "weapon|fang_pike":{world:2,ordinal:2,tier:6,released:false},
   "weapon|coil_saber":{world:2,ordinal:3,tier:7,released:false},

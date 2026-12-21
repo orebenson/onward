@@ -675,6 +675,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- A2 Six independent sets staged for R2. Verified costs, protection, counters, one venom strike after a dodge, rig validation, phone portraits, Studio, Titan sets and the first live block.
 - K2 Scale Knife opens for 12 stamina, Fang Pike stings the original target and Coil Saber returns on a finisher. Held for R2. Verified assembly, validation, portrait shield and weapon renders, Studio Moves, serpentWeapons, quarryWeapons, stamina, firstBlock and smoke.
 - S1fix A plated second target behind a smaller foe exposed a missing special move variable in lance follow-through. Reproduced the exception in quarryWeapons, restored normal piercing wear and verified quarryWeapons, quarryBlow and firstBlock at 390×844.
 - R1 Registered Iron Behemoth, Dusk Wyrm, Stone Giant and The Colossus from 14.5 to 16 km. Verified 41 Chromium scenarios across runs, including reruns of two corrected gear fixtures. Reviewed all four portrait encounters, defeat reveal, Worldbreaker drop, Titan purchase and equipped successor. See firstBlock for simulated crossings with real attack contact and accelerated victories. Later slots remain pending.
