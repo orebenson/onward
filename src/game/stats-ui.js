@@ -13,7 +13,8 @@ function renderStats(){
   }else if(lost.length)toast("Relocked: "+names(lost)+" (points back)","#ffb04a");
   const f=free();
   const bd=$("#badge");bd.textContent=f;bd.classList.toggle("on",f>0);
-  let h=`<div id="pts"><span>Points to spend</span><b>${f}</b><button id="mult" data-s="#">${mult==="max"?"MAX":"x"+mult}</button><button id="respec" data-s="*">${undoSnap?"UNDO":"RESPEC"}</button></div>`;
+  let h=`<div id="pts"><span>Points to spend</span><b>${f}</b><button id="mult" data-s="#">${mult==="max"?"MAX":"x"+mult}</button></div>`;
+  $("#respec").textContent=undoSnap?"UNDO":"RESPEC";
   const row=s=>{
     const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
     // the negative delay keeps the glow's phase when the list re-renders mid-animation
@@ -63,11 +64,13 @@ $("#stats").addEventListener("click",e=>{
   if(held){held=false;return} // the hold already applied this press
   const id=b.dataset.s,d=+b.dataset.d;
   if(id==="#"){mult=mult===1?5:mult===5?"max":1;renderStats();return}
-  if(id==="*"){
-    if(undoSnap){S.stats=undoSnap.stats;S.order=undoSnap.order;undoSnap=null;renderStats();return}
-    if(!spent())return;
-    undoSnap={stats:{...S.stats},order:[...S.order]};
-    for(const k in S.stats)S.stats[k]=0;renderStats();toast("Respec done. Tap UNDO to restore","#ffe2a0");return;
-  }
   step(id,d);
 });
+// RESPEC lives in the 3-dot menu (owner, 2026-12-21), so the stats header keeps only the points and the multiplier.
+$("#respec").onclick=()=>{
+  menuShow(false);
+  if(undoSnap){S.stats=undoSnap.stats;S.order=undoSnap.order;undoSnap=null;renderStats();return}
+  if(!spent())return;
+  undoSnap={stats:{...S.stats},order:[...S.order]};
+  for(const k in S.stats)S.stats[k]=0;renderStats();toast("Respec done. Open the menu and tap UNDO to restore","#ffe2a0");
+};
