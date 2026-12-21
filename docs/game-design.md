@@ -456,7 +456,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 5 of 52 active tickets (10%).** Art 3 of 34 (ART-00, 00b, 01). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 6 of 52 active tickets (12%).** Art 4 of 34 (ART-00, 00b, 01, 02). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -464,16 +464,15 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 |---|---|---|
 | GAME-01b | `backup/game-01b` | Partial |
 | ART-00c | `backup/art-00c` | Committed, awaiting final report and merge checks |
-| ART-02 | `backup/art-02` | Partial, may hold conflict markers in `tests/bot.mjs` |
 | Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
 
-**Known issues.** `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** Auto mode can block `git push -f` to backup branches, so some backups lag behind local work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
-1. GAME-01b, ART-00c, ART-02. These unblock the pilots.
+1. GAME-01b, ART-00c. These unblock the pilots.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords.
