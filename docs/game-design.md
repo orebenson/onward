@@ -465,7 +465,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 | GAME-01b | `backup/game-01b` | Partial |
 | Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
 
-**Known issues.** The design gate does not yet read ART-02 close-up layers (`phase_crop`, `art_source`), so no chapter creature redraw can pass until that is wired. `backup/art-00c` is stale. Auto mode can block `git push -f` to backup branches, so some backups lag behind local work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** The design gate does not yet read ART-02 close-up layers (`phase_crop`, `art_source`), so no chapter creature redraw can pass until that is wired. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
