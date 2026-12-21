@@ -33,6 +33,12 @@ function wingBeat(time,dive,dodge,cast,reduced){
   return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
 }
 const ARMOUR_COMBAT={
+  crown_guard:{taken:.9,note:"Fluted gorget · −10% damage taken"},
+  bannerlord:{note:"Flight · +15% damage from the third connected hit on"},
+  thousand_blades:{note:"Sword halo · finishers call one extra blade for 30%"},
+  undying_king:{note:"Ghost crown · +50% healing received below 35% HP"},
+  royal_ascendant:{note:"Flight · +20% critical damage"},
+  last_dynasty:{note:"Special · the next three connected basic attacks each call one soldier"},
   rootbound:{note:"Bark · +0.3% HP regen"},
   mosswing:{note:"Flight · +25% healing received"},
   fault_knight:{note:"Split granite · +20% finisher damage"},

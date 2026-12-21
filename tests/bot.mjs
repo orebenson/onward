@@ -1582,6 +1582,61 @@ async function summitWeapons(){
   return reach;
 }
 
+async function kingSets(){
+  const {check}=bot;
+  const ids=["crown_guard","bannerlord","thousand_blades","undying_king","royal_ascendant","last_dynasty"];
+  await Promise.all(ids.map(rigLoad));
+  Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0,streak:0,streakT:0});
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("armour",id);
+    check(piece.world===4&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    S.own["armour|"+id]=1;S.look.armour=id;save();
+    check(lookSanitize(load().look).armour===id,"Restore "+id);
+    check(!!RIG.chars[id].flight===[1,4].includes(i),"Flight "+id);
+    stats=calc();render();
+  }
+  S.own["armour|titan"]=1;
+  // Crown Guard: ordinary hits land 10% lighter.
+  const taken=armour=>{S.look.armour=armour;stats=calc();stats.guard=0;stats.maxHp=1e4;Object.assign(G,{hp:stats.maxHp,inv:0,form:null,iceT:0,dead:0});hitHero(100,null);return stats.maxHp-G.hp};
+  check(Math.abs(taken("crown_guard")/taken("titan")-.9)<.02,"Crown Guard defence");
+  Math.random=()=>.5;
+  const hit=(armour,i,{streak=0,crit=0,make=()=>makeEnemy(10,false,"ghoul")}={})=>{
+    S.look.armour=armour;stats=calc();stats.crit=crit;stats.leech=0;stats.dmg=1000;
+    Object.assign(G,{counterT:0,form:null,streak,streakT:streak?2:0});
+    const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
+    heroHit(e,i);return 1e6-e.hp;
+  };
+  const combo=hit("bannerlord",1,{streak:2})/hit("titan",1,{streak:2}),early=hit("bannerlord",1,{streak:1})/hit("titan",1,{streak:1});
+  check(Math.abs(combo-1.15)<.03&&Math.abs(early-1)<.03,"Bannerlord combo "+combo);
+  const blades=hit("thousand_blades",2)/hit("titan",2),bladeOpen=hit("thousand_blades",0)/hit("titan",0);
+  check(Math.abs(blades-1.3)<.03&&Math.abs(bladeOpen-1)<.03,"Thousand Blades "+blades);
+  const crit=hit("royal_ascendant",0,{crit:1})/hit("titan",0,{crit:1}),plain=hit("royal_ascendant",0)/hit("titan",0);
+  check(Math.abs(crit-1.2)<.03&&Math.abs(plain-1)<.03,"Royal Ascendant crits "+crit);
+  S.look.armour="undying_king";stats=calc();G.hp=stats.maxHp;check(healGain()===1,"Undying at full");
+  G.hp=stats.maxHp*.3;check(healGain()===1.5,"Undying low");
+  S.look.armour="titan";check(healGain()===1,"Heal leak");
+  // Last Dynasty: misses spend nothing, three connected hits spend exactly three soldiers.
+  S.look.armour="last_dynasty";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
+  const piece=chapterPiece("armour","last_dynasty");
+  const boss=makeEnemy(10,true,"ogre_brute");Object.assign(boss,{plate:0,armor:0,hp:1e6,maxHp:1e6,x:HX+600});
+  G.enemies=[boss];G.form=null;startForm();check(!G.form,"Unreleased form");
+  piece.released=true;startForm();check(G.form?.soldiers===3,"Court missing");
+  Object.assign(G,{stamina:120,hs:"home",chainT:0,lastTap:-9,atkAnim:0});
+  attackTap();for(let j=0;j<30;j++){update(1/30);render()}
+  check(boss.hp===1e6&&G.form.soldiers===3,"Miss spent a soldier");
+  const gains=[];
+  for(let i=0;i<4;i++){
+    G.counterT=0;const solo=G.form.soldiers;const before=boss.hp;heroHit(boss,i%3);gains.push([solo-G.form.soldiers,before-boss.hp]);
+  }
+  check(gains.map(g=>g[0]).join()==="1,1,1,0"&&G.form.soldiers===0,"Soldier count "+JSON.stringify(gains));
+  G.form.left=4;G.form.soldiers=1;const weak=makeEnemy(10,false,"ghoul");weak.hp=1;G.form.foes.push(weak);G.enemies.push(weak);
+  heroHit(weak,0);check(G.form?.soldiers===1||!G.form,"Soldier spent on a kill");
+  G.enemies=[boss];startForm();check(G.form.soldiers===3,"Refresh stacked");
+  render();die();check(!G.form,"Form survived death");
+  piece.released=false;
+  return {combo,blades,crit,gains};
+}
+
 async function mountainSets(){
   const {check}=bot;
   const ids=["rootbound","mosswing","fault_knight","cloudpeak","earthshaker","living_fortress"];
@@ -1843,7 +1898,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

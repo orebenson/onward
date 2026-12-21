@@ -116,6 +116,8 @@ function heroHit(tgt,i){
   if(!i&&S.look.armour==="sky_leviathan")dmg*=1.2;
   if(fin&&S.look.armour==="fault_knight")dmg*=1.2;
   if(tgt.elite&&!tgt.boss&&S.look.armour==="cloudpeak")dmg*=1.25;
+  if(G.streakT>0&&G.streak>=2&&S.look.armour==="bannerlord")dmg*=1.15;
+  if(crit&&S.look.armour==="royal_ascendant")dmg*=1.2;
   if(G.form?.venom&&G.form.foes.includes(tgt)){
     G.form.venom=false;dmg*=1.35;
     floatText(G.hx,GY-105,"VENOM","#74ff97");
@@ -164,7 +166,18 @@ function heroHit(tgt,i){
     }
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
     if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
+    if(S.look.armour==="thousand_blades")bladeStrike(tgt,dmg,.3,"#dfe7f7");
   }
+}
+// A follow-up blade or spectral soldier: one direct strike on the same foe. Never re-enters heroHit,
+// so it adds no combo, charge, life steal or further strikes.
+function bladeStrike(tgt,dmg,ratio,col,kill=true){
+  if(tgt.dead||tgt.hp<=0||!G.enemies.includes(tgt))return;
+  const d=Math.max(1,Math.round(dmg*ratio));
+  tgt.hp-=tgt.plate>0?plateHit(tgt,d):d;tgt.hurt=.12;
+  const p=partImpact(tgt);
+  impact(p?.x??tgt.x,p?.y??GY-45,.6);floatText((p?.x??tgt.x)+14,(p?.y??GY-60*Math.min(tgt.size,1.6))-22,d,col);
+  if(kill&&tgt.hp<=0)killEnemy(tgt);
 }
 // Seismic boots: a finisher shakes nearby foes once. Never re-enters heroHit, so no combo, charge or life steal.
 function quakeSplash(tgt,dmg){
@@ -182,7 +195,7 @@ function choirPulse(){
   floatText(G.hx,GY-heroLift()-90-12*(3-choir.left),"+"+gain,"#8fe36a");burst(G.hx,GY-heroLift()-30,"#8fe36a",8);
   choir.t=.6;if(--choir.left<=0)G.choir=null;
 }
-const healGain=()=>S.look.armour==="mosswing"?1.25:1;
+const healGain=()=>S.look.armour==="mosswing"?1.25:S.look.armour==="undying_king"&&G.hp<stats.maxHp*.35?1.5:1;
 const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
 function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
@@ -252,7 +265,7 @@ function startForm(){
   if(!piece?.released||piece.ordinal!==6||locked("armour",armour))return;
   const foes=G.enemies.filter(e=>!e.dead);
   if(!foes.length)return;
-  G.form={armour,world:piece.world,foes,left:4,charged:true};
+  G.form={armour,world:piece.world,foes,left:4,charged:true,soldiers:piece.world===4?3:0};
 }
 function updateForm(dt){
   const form=G.form;
@@ -263,6 +276,14 @@ function updateForm(dt){
 }
 function formStrike(e,fin,damage){
   const form=G.form;
+  if(form.world===4){
+    // One soldier per connected basic attack; misses never reach heroHit, so they spend none.
+    if(form.soldiers<=0||e.hp<=0||!form.foes.includes(e))return;
+    form.soldiers--;form.charged=form.soldiers>0;
+    bladeStrike(e,damage,.5,"#c9b6ff",false); // heroHit settles the kill
+    floatText(G.hx-20,GY-heroLift()-120,"SOLDIER "+(3-form.soldiers)+"/3","#c9b6ff");
+    return;
+  }
   if(form.world!==1||!fin||!form.charged||!form.foes.includes(e))return;
   form.charged=false;
   if(e.hp<=0)return;
