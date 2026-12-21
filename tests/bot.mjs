@@ -1716,6 +1716,68 @@ async function summitWeapons(){
   return reach;
 }
 
+async function abyssSets(){
+  const {check}=bot;
+  const ids=["deepwatch","voidwalker","leviathan","abyssal","trench_warden","void_sovereign"];
+  await Promise.all(ids.map(rigLoad));
+  Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0,streak:0,streakT:0});
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("armour",id);
+    check(piece.world===5&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    S.own["armour|"+id]=1;S.look.armour=id;save();
+    check(lookSanitize(load().look).armour===id,"Restore "+id);
+    check(!!RIG.chars[id].flight===[1,3,5].includes(i),"Flight "+id);
+    stats=calc();render();
+  }
+  S.own["armour|titan"]=1;
+  const big=armour=>{S.look.armour=armour;stats=calc();stats.maxHp=1e4;Object.assign(G,{hp:1e4,inv:0,hs:"home",form:null,iceT:0,dead:0,trenchT:0,royal:null});};
+  const heavy=armour=>{big(armour);const b=makeEnemy(10,true,"ogre_brute");b.heavy=true;hitHero(5,b);return 1e4-G.hp};
+  check(Math.abs(heavy("deepwatch")/heavy("titan")-.85)<.01,"Deepwatch heavy");
+  const refund=armour=>{big(armour);G.stamina=0;G.inv=.2;G.hs="dodge";G.dodged=false;hitHero(5,makeEnemy(10,false,"ghoul"));return G.stamina};
+  check(refund("voidwalker")-refund("titan")===10,"Voidwalker stamina");
+  Math.random=()=>.5;
+  const hit=(armour,i,make)=>{
+    S.look.armour=armour;stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
+    Object.assign(G,{counterT:0,form:null,streak:0,streakT:0,trenchT:0});
+    const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
+    heroHit(e,i);return 1e6-e.hp;
+  };
+  const boss=()=>makeEnemy(10,true,"ogre_brute"),plain=()=>makeEnemy(10,false,"ghoul");
+  const lev=hit("leviathan",0,boss)/hit("titan",0,boss),levPlain=hit("leviathan",0,plain)/hit("titan",0,plain);
+  check(Math.abs(lev-1.15)<.03&&Math.abs(levPlain-1)<.03,"Leviathan bosses "+lev);
+  // Abyssal: the steal is capped at 2% of max HP per hit.
+  S.look.armour="abyssal";stats=calc();stats.maxHp=1e4;stats.leech=0;stats.crit=0;G.hp=5000;stats.dmg=10;
+  let e=plain();e.hp=1e6;e.plate=0;G.enemies=[e];heroHit(e,0);const small=G.hp-5000,dealt=1e6-e.hp;
+  check(Math.abs(small-dealt*.05)<1,"Abyssal share "+small);
+  G.hp=5000;stats.dmg=1e5;heroHit(e,0);check(G.hp-5000===200,"Abyssal cap "+(G.hp-5000));
+  // Trench Warden: one finisher anchors the next normal hit only.
+  big("trench_warden");stats.dmg=10;e=plain();e.hp=1e6;G.enemies=[e];heroHit(e,0);check(!G.trenchT,"Anchored on an opener");
+  heroHit(e,2);check(G.trenchT===3,"Missing anchor");
+  hitHero(100,e);const half=1e4-G.hp;G.hp=1e4;hitHero(100,e);const full=1e4-G.hp;
+  check(half*2===full&&!G.trenchT,"Anchor "+half+"/"+full);
+  heroHit(e,2);heroCombat(null,3.1);check(!G.trenchT,"Anchor expiry");
+  // Void Sovereign: basic hits on several foes fill one capped store, released once on expiry.
+  S.look.armour="void_sovereign";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
+  const piece=chapterPiece("armour","void_sovereign");
+  const pack=[0,1,2].map(()=>{const f=makeEnemy(10,false,"ghoul");Object.assign(f,{plate:0,armor:0,hp:1e7,maxHp:1e7});return f});
+  G.enemies=[...pack];G.form=null;startForm();check(!G.form,"Unreleased form");
+  piece.released=true;startForm();const form=G.form;check(form&&form.store===0,"Disc missing");
+  for(let k=0;k<20;k++)heroHit(pack[k%3],k%3);
+  check(form.store===form.cap,"Store not capped "+form.store+"/"+form.cap);
+  const before=pack.map(f=>f.hp);updateForm(form.left+.01);
+  const pulse=pack.reduce((n,f,k)=>n+before[k]-f.hp,0);
+  check(!G.form&&pulse>form.cap*.99&&pulse<=form.cap,"Pulse "+pulse+"/"+form.cap);
+  updateForm(1);check(pack.every((f,k)=>before[k]-f.hp===pulse/3||Math.abs(before[k]-f.hp-pulse/3)<2),"Second pulse");
+  // An empty battlefield discards the store.
+  G.enemies=[...pack];startForm();heroHit(pack[0],0);const stored=G.form.store;
+  for(const f of pack){f.hp=0;f.dead=.001}
+  const left=pack.map(f=>f.hp);updateForm(.01);
+  check(stored>0&&!G.form&&pack.every((f,k)=>f.hp===left[k]),"Pulse on an empty field");
+  G.enemies=[makeEnemy(10,false,"ghoul")];startForm();die();check(!G.form,"Form survived death");
+  piece.released=false;
+  return {lev,half,full,cap:form.cap,pulse};
+}
+
 async function kingSets(){
   const {check}=bot;
   const ids=["crown_guard","bannerlord","thousand_blades","undying_king","royal_ascendant","last_dynasty"];
@@ -2151,7 +2213,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

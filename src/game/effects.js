@@ -425,6 +425,15 @@ function drawForm(c,x,y){
     }
     c.restore();return;
   }
+  if(form.armour==="void_sovereign"){
+    const im=RIG.imgs["void_sovereign/mantle"];
+    if(im){
+      // The disc swells as the store fills.
+      const s=(reducedEffects?1:1.2)*(1+.4*form.store/form.cap);
+      c.globalAlpha*=1.6;c.drawImage(im,x-75*s,y-140*s,110*s,108*s);
+    }
+    c.restore();return;
+  }
   if(form.armour==="last_dynasty"){
     const im=RIG.imgs["last_dynasty/mantle"];
     if(im){

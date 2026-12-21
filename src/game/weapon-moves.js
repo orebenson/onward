@@ -36,6 +36,12 @@ function wingBeat(time,dive,dodge,cast,reduced){
   return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
 }
 const ARMOUR_COMBAT={
+  deepwatch:{note:"Diving bell · −15% heavy-hit damage"},
+  voidwalker:{note:"Flight · a successful dodge restores 10 more stamina"},
+  leviathan:{note:"Sea-serpent pauldrons · +15% damage to bosses"},
+  abyssal:{note:"Flight · heal 5% of hit damage, at most 2% max HP per hit"},
+  trench_warden:{note:"Anchor chains · a finisher halves the next normal hit within 3 s"},
+  void_sovereign:{note:"Special · basic hits store 25% of their damage, released in one capped pulse"},
   crown_guard:{taken:.9,note:"Fluted gorget · −10% damage taken"},
   bannerlord:{note:"Flight · +15% damage from the third connected hit on"},
   thousand_blades:{note:"Sword halo · finishers call one extra blade for 30%"},
