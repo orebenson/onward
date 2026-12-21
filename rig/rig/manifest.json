@@ -1255,6 +1255,14 @@
    142.5,
    20.9
   ],
+  "gatebreaker": [
+   323.0,
+   59.8
+  ],
+  "glacier_tomb": [
+   323.0,
+   59.9
+  ],
   "guard_sword": [
    174.8,
    40.0
@@ -1286,6 +1294,10 @@
   "moon_pestle": [
    111.8,
    35.0
+  ],
+  "noonfall": [
+   323.0,
+   59.9
   ],
   "oni_club": [
    124.5,
@@ -1463,6 +1475,8 @@
   "fin_falchion": "#ff9a75",
   "foxfire_blade": "#fd6c4d",
   "frost_splitter": "#aaebff",
+  "gatebreaker": "#b99580",
+  "glacier_tomb": "#90e2ff",
   "guard_sword": "#a8b1c8",
   "hive_pike": "#ffc963",
   "hive_splitter": "#ffb243",
@@ -1471,6 +1485,7 @@
   "lunar_sickle": "#a5a5ef",
   "magma_fist": "#98696e",
   "moon_pestle": "#bcbef1",
+  "noonfall": "#9895bf",
   "oni_club": "#745277",
   "pillar_lance": "#78756d",
   "quarry_blade": "#9c9eac",
@@ -4024,7 +4039,9 @@
   "frost_hart",
   "frost_splitter",
   "gale_viper",
+  "gatebreaker",
   "ghost_lantern",
+  "glacier_tomb",
   "glacier_warden",
   "glass_viper",
   "glassmariner",
@@ -4051,6 +4068,7 @@
   "mushroom_sage",
   "night_moth",
   "night_owl",
+  "noonfall",
   "obsidian_revenant",
   "oni_club",
   "ouroboros",
@@ -4185,6 +4203,8 @@
    "fin_falchion",
    "foxfire_blade",
    "frost_splitter",
+   "gatebreaker",
+   "glacier_tomb",
    "guard_sword",
    "hive_pike",
    "hive_splitter",
@@ -4194,6 +4214,7 @@
    "magma_fist",
    "moon_pestle",
    "neris",
+   "noonfall",
    "oni_club",
    "pillar_lance",
    "quarry_blade",

@@ -1,0 +1,17 @@
+{
+  "id": "gatebreaker",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        325,
+        120
+      ],
+      "anchor": [
+        28,
+        60
+      ],
+      "rotation": -49
+    }
+  }
+}
