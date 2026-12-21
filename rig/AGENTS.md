@@ -4,7 +4,7 @@ Read rig/master.json, rig/variants.json and the selected active donor rig.json. 
 
 ## Art detail standard (owner, mandatory)
 
-All new or changed enemy and boss art, large or small, matches the detail of the rebuilt Frost Wyrm, Reed Hydra and Colossus (ART-03 to 05), approved by the owner on 2026-12-21:
+Existing human-sized enemies are fine as they are (owner, 2026-12-21); rebuild only bosses and mini bosses. All new or changed enemy and boss art matches the detail of the rebuilt Frost Wyrm, Reed Hydra and Colossus (ART-03 to 05), approved by the owner on 2026-12-21:
 
 - Layered forms that show how the creature is built: jointed pieces, overlaps, recesses and fittings.
 - Material detail (scales, ice, reeds, stone, metal) that reads at phone size.
