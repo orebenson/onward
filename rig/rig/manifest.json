@@ -412,6 +412,21 @@
    "frontExtent": 124,
    "style": "chop"
   },
+  "infernal_titan": {
+   "family": "infernal_titan",
+   "chapter": "L4",
+   "height": 39,
+   "unlock": 17500,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.32,
+   "power": 1.6,
+   "speed": 1,
+   "windup": 1.3,
+   "recovery": 0.75,
+   "cooldown": 1.25,
+   "frontExtent": 103
+  },
   "iron_behemoth": {
    "family": "iron_behemoth",
    "chapter": "L1",
@@ -2069,6 +2084,43 @@
     189.8
    ]
   },
+  "infernal_titan": {
+   "body": [
+    13.2,
+    1.2,
+    208.8,
+    189.8
+   ],
+   "bar": [
+    111.0,
+    1.2
+   ],
+   "hit": [
+    208.8,
+    95.5
+   ],
+   "core": [
+    111.0,
+    95.5
+   ],
+   "feet": [
+    37.2,
+    182.8,
+    189.8
+   ],
+   "low": [
+    182.5,
+    187.8
+   ],
+   "heel": [
+    180,
+    182
+   ],
+   "fist": [
+    205,
+    108
+   ]
+  },
   "iona": {
    "body": [
     44.2,
@@ -3467,6 +3519,7 @@
    "frost_wyrm",
    "gale_chimera",
    "hollow_gaze",
+   "infernal_titan",
    "iron_behemoth",
    "iron_boar",
    "mire_king",

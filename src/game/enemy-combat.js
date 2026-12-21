@@ -40,6 +40,8 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  emberheel:[["meteor",1.52],["meteor",1.8]],
+  magma:[["cataclysm",1.22,1.46],["cataclysm",1.85,1.55]],
   rake:[["guillotine",1.25],["guillotine",1.76]],
   frost:[["storm",1.31,.98],["storm",1.95,1.1]],
   quake:[["meteor",1.4,1.06],["guillotine",1.66]],
@@ -57,6 +59,7 @@ const HORROR_CASTS={
 };
 function horrorCast(e){
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  if(e.p.chapter==="L4")e.warnings=e.phase===1?["HEEL SPARKS"]:["FIST","LAVA BURST"];
   if(e.p.chapter==="L3")e.warnings=e.phase===1?["TAIL RAKE"]:["FROST BREATH","FROST SURGE"];
   if(e.p.chapter==="W1"){
     const names={quake:[["STOMP","QUAKE"],["FIST"]],sweep:[["SWEEP"],["COMBO","COMBO","COMBO"]],

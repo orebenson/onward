@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -1108,7 +1108,10 @@ async function behemoth(){
         e.atk=e.wind*.76;render();heroHit(e,2);render();
         check(!e.atk&&!e.signature,"Still active");
       }
-      killEnemy(e);check(G.reveal===e,"No reveal");updateFx(1);render();
+      beginAttack(e);e.hit=1;e.atk=e.hits[0]+.1;
+      killEnemy(e);const remaining=G.hp;
+      updateEnemy(e,2,0,null);check(G.hp===remaining,"Damage after death");
+      check(G.reveal===e,"No reveal");updateFx(1);render();
       G.reveal=null;G.enemies=[];
     }
     rewards[id]=xp;

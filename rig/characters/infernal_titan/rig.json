@@ -1,0 +1,191 @@
+{
+  "id": "infernal_titan",
+  "combat": {
+    "family": "infernal_titan",
+    "chapter": "L4",
+    "height": 39,
+    "unlock": 17500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.32,
+    "power": 1.6,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 103
+  },
+  "enemy": "big",
+  "parts": {
+    "heel_far": {
+      "bone": "heel_far",
+      "size": [
+        77,
+        85
+      ],
+      "anchor": [
+        33,
+        28
+      ],
+      "rotation": 0
+    },
+    "heel_near": {
+      "bone": "heel_near",
+      "size": [
+        77,
+        85
+      ],
+      "anchor": [
+        33,
+        20
+      ],
+      "rotation": 0
+    },
+    "fist_far": {
+      "bone": "fist_far",
+      "size": [
+        70,
+        97
+      ],
+      "anchor": [
+        35,
+        20
+      ],
+      "rotation": 0
+    },
+    "chest": {
+      "bone": "chest",
+      "size": [
+        136,
+        101
+      ],
+      "anchor": [
+        70,
+        72
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        107,
+        79
+      ],
+      "anchor": [
+        51,
+        62
+      ],
+      "rotation": 0
+    },
+    "fist_near": {
+      "bone": "fist_near",
+      "size": [
+        72,
+        117
+      ],
+      "anchor": [
+        37,
+        41
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "heel_far": [
+      70,
+      133
+    ],
+    "heel_near": [
+      139,
+      125
+    ],
+    "fist_far": [
+      174,
+      61
+    ],
+    "chest": [
+      110,
+      107
+    ],
+    "skull": [
+      116,
+      63
+    ],
+    "fist_near": [
+      50,
+      62
+    ]
+  },
+  "draw_order": [
+    "heel_far",
+    "heel_near",
+    "fist_far",
+    "chest",
+    "skull",
+    "fist_near"
+  ],
+  "motion": {
+    "heel_far": [
+      0,
+      7,
+      0
+    ],
+    "heel_near": [
+      0,
+      -7,
+      0
+    ],
+    "fist_far": [
+      2,
+      6,
+      7
+    ],
+    "chest": [
+      1,
+      4,
+      4
+    ],
+    "skull": [
+      2,
+      4,
+      8
+    ],
+    "fist_near": [
+      2,
+      -6,
+      -18
+    ]
+  },
+  "prepare": {
+    "heel_far": 0,
+    "heel_near": 0,
+    "fist_far": -16,
+    "chest": -2,
+    "skull": -7,
+    "fist_near": 15
+  },
+  "points": {
+    "heel": [
+      180,
+      182
+    ],
+    "fist": [
+      205,
+      108
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "heel",
+      "pattern": "emberheel",
+      "label": "HEEL SPARKS"
+    },
+    {
+      "at": 0.5,
+      "point": "fist",
+      "pattern": "magma",
+      "label": "LAVA BURST"
+    }
+  ]
+}

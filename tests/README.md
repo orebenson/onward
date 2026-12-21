@@ -33,7 +33,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.
 - `foreshadow` checks the 12 km threshold, field rotation, gear visibility and independent grounded drops.
-- `behemoth` checks Iron Behemoth, Stone Giant and Frost Wyrm joints, the two hammer impacts, interrupt and repeat XP.
+- `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm and Infernal Titan joints, the two hammer impacts, interrupt and repeat XP.
 - `quarryBlow` checks the L1 milestone, Sunder prerequisite, single hit on plate break, cooldown, no target and respec.
 - `giantPalm` verifies W1, Shockwave, one hit per living enemy, one form activation, empty casts and respec.
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
