@@ -1,0 +1,17 @@
+{
+  "id": "fault_axe",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        158,
+        104
+      ],
+      "anchor": [
+        21,
+        52
+      ],
+      "rotation": -49
+    }
+  }
+}

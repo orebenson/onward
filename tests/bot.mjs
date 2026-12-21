@@ -766,7 +766,34 @@ async function discovery(){
   return {owned:true};
 }
 
-const cases = {discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function quarryWeapons(){
+  const {check}=bot;
+  const ids=["quarry_blade","pillar_lance","fault_axe"];
+  const e=makeEnemy(40,true,"ogre_brute");
+  await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
+  S.look.shield="dawn_buckler";G.hs="home";G.hx=HX;
+  const lengths=[];
+  for(const id of ids){
+    check(locked("weapon",id)&&gate("weapon",id)===Infinity,"Released weapon");
+    S.look.weapon=id;
+    const profile=WEAPON_COMBAT[id];
+    check(RIG.manifest.tips[id]&&weaponExchange(profile.style).length===3,"Missing profile");
+    lengths.push(heroReach(e));
+    G.stamina=120;G.hs="home";G.lastTap=-9;G.chainT=0;
+    attackTap();render();
+    check(G.stamina===100&&G.lunge>0,"Miss charge");
+    e.plate=1000;e.breakable=true;
+    heroHit(e,2);
+    check(!e.breakable&&e.plate<1000,"Contact");
+  }
+  check(lengths[1]>lengths[0],"Short lance");
+  e.plate=100;
+  const damage=plateHit(e,10,WEAPON_COMBAT.fault_axe.plate);
+  check(e.plate===86&&damage===5,"Cleave amplified HP damage");
+  return lengths;
+}
+
+const cases = {quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

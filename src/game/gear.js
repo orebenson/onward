@@ -11,7 +11,11 @@ const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
 const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
-const CHAPTER_GEAR={};
+const CHAPTER_GEAR={
+  "weapon|quarry_blade":{world:1,ordinal:1,tier:4,released:false},
+  "weapon|pillar_lance":{world:1,ordinal:2,tier:6,released:false},
+  "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:false}
+};
 const chapterPiece=(slot,id)=>CHAPTER_GEAR[slot+"|"+id];
 let GATE=null;
 function gate(s,id){

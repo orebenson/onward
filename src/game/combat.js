@@ -108,7 +108,7 @@ function heroHit(tgt,i){
   let armoured=false;
   if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
-  if(tgt.plate>0)dmg=plateHit(tgt,dmg);
+  if(tgt.plate>0)dmg=plateHit(tgt,dmg,weapon?.plate);
   tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
   if(tgt.guarding){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
@@ -136,8 +136,8 @@ function heroHit(tgt,i){
   }
 }
 const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
-function plateHit(e,d){
-  e.plate-=d;
+function plateHit(e,d,wear=1){
+  e.plate-=Math.round(d*wear);
   if(e.plate<=0){
     e.plate=0;const y=GY-60*Math.min(e.size,1.6);
     floatText(e.x,y-40,"PLATE BROKEN!","#c9d3dc",true);burst(e.x,y,"#c9d3dc",40);sfx("heavy");hitstop(.12);

@@ -658,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- K1 Complete behind release gates. Quarry Blade, Pillar Lance and Fault Axe use modular grip assets. Verified longer lance reach, misses, plate-only axe cleave, three-hit profiles, shield clearance, Studio and phone previews. Assembly and validation passed.
 - E11 Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker.
 - E10 Added mark prices, source and balance, deliberate purchase review and duplicate checks. First affordable four-mark choice follows two Lessers and W1 at 16 km on the trial route. Verified purchases, chapterRewards, gear, smoke and portrait offers.
 - E09 Added guaranteed family rewards, independent fifth-win signature protection, marks and visual-only pickup replay. Tested chapterRewards, schedule, rarities, chapterSave and smoke. No live sources enabled yet.
