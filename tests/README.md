@@ -39,6 +39,8 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
 - `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
+- `threadCutter` checks the L5 and Whirlwind gates, two arcs per foe at rank 1 and 5, a single stagger credit, an empty cast and respec.
+- `rootChoir` checks the W3 and Recovery gates, three healing pulses, the max HP clamp, recast refresh, death and respec.
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
 - `trollRecovery` frame-steps a dodge before every Mountain Troll beat in both phases and checks the dodge is ready again after each recovery.
 - `spiderWeb` checks the Abyssal Spider needle web, stamina pause, unblocked dodge, the double bite and web cleanup on defeat and death.
