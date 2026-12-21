@@ -1,315 +1,926 @@
 {
-  "id": "the_colossus",
-  "combat": {
-    "family": "the_colossus",
-    "chapter": "W1",
-    "height": 64,
-    "unlock": 16000,
-    "scale": 1,
-    "style": "slam",
-    "health": 2,
-    "power": 1.9,
-    "speed": 1,
-    "windup": 1.4,
-    "recovery": 0.81,
-    "cooldown": 1.2,
-    "frontExtent": 90
+ "id": "the_colossus",
+ "combat": {
+  "family": "the_colossus",
+  "chapter": "W1",
+  "height": 64,
+  "unlock": 16000,
+  "scale": 1,
+  "style": "slam",
+  "health": 2,
+  "power": 1.9,
+  "speed": 1,
+  "windup": 1.4,
+  "recovery": 0.81,
+  "cooldown": 1.2,
+  "frontExtent": 90
+ },
+ "enemy": "big",
+ "parts": {
+  "thigh_far": {
+   "bone": "thigh_far",
+   "size": [
+    50,
+    47
+   ],
+   "anchor": [
+    33,
+    12
+   ],
+   "rotation": 0
   },
-  "enemy": "big",
-  "parts": {
-    "arm_far": {
-      "bone": "arm_far",
-      "size": [
-        89,
-        80
-      ],
-      "anchor": [
-        25,
-        35
-      ],
-      "rotation": 0
-    },
-    "boot_far": {
-      "bone": "boot_far",
-      "size": [
-        70,
-        76
-      ],
-      "anchor": [
-        25,
-        16
-      ],
-      "rotation": 0
-    },
-    "boot_near": {
-      "bone": "boot_near",
-      "size": [
-        70,
-        76
-      ],
-      "anchor": [
-        25,
-        16
-      ],
-      "rotation": 0
-    },
-    "cuirass": {
-      "bone": "cuirass",
-      "size": [
-        151,
-        111
-      ],
-      "anchor": [
-        75,
-        63
-      ],
-      "rotation": 0
-    },
-    "fist_far": {
-      "bone": "fist_far",
-      "size": [
-        66,
-        71
-      ],
-      "anchor": [
-        33,
-        27
-      ],
-      "rotation": 0
-    },
-    "crown": {
-      "bone": "crown",
-      "size": [
-        124,
-        94
-      ],
-      "anchor": [
-        63,
-        73
-      ],
-      "rotation": 0
-    },
-    "jaw": {
-      "bone": "jaw",
-      "size": [
-        74,
-        41
-      ],
-      "anchor": [
-        32,
-        12
-      ],
-      "rotation": 0
-    },
-    "heart": {
-      "bone": "heart",
-      "size": [
-        44,
-        44
-      ],
-      "anchor": [
-        22,
-        22
-      ],
-      "rotation": 0
-    },
-    "arm_near": {
-      "bone": "arm_near",
-      "size": [
-        93,
-        98
-      ],
-      "anchor": [
-        46,
-        45
-      ],
-      "rotation": 0
-    },
-    "fist_near": {
-      "bone": "fist_near",
-      "size": [
-        66,
-        71
-      ],
-      "anchor": [
-        32,
-        26
-      ],
-      "rotation": 0
-    }
+  "shin_far": {
+   "bone": "shin_far",
+   "size": [
+    35,
+    40
+   ],
+   "anchor": [
+    9,
+    13
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "arm_far": [
-      149,
-      78
-    ],
-    "boot_far": [
-      75,
-      130
-    ],
-    "boot_near": [
-      133,
-      130
-    ],
-    "cuirass": [
-      108,
-      104
-    ],
-    "fist_far": [
-      189,
-      102
-    ],
-    "crown": [
-      119,
-      64
-    ],
-    "jaw": [
-      128,
-      68
-    ],
-    "heart": [
-      135,
-      107
-    ],
-    "arm_near": [
-      53,
-      72
-    ],
-    "fist_near": [
-      46,
-      114
-    ]
+  "boot_far": {
+   "bone": "boot_far",
+   "size": [
+    45,
+    24
+   ],
+   "anchor": [
+    22,
+    6
+   ],
+   "rotation": 0
   },
-  "draw_order": [
+  "arm_far": {
+   "bone": "arm_far",
+   "size": [
+    52,
+    88
+   ],
+   "anchor": [
+    12,
+    39
+   ],
+   "rotation": 0
+  },
+  "pelvis": {
+   "bone": "pelvis",
+   "size": [
+    63,
+    53
+   ],
+   "anchor": [
+    32,
+    20
+   ],
+   "rotation": 0
+  },
+  "thigh_near": {
+   "bone": "thigh_near",
+   "size": [
+    51,
+    42
+   ],
+   "anchor": [
+    14,
+    14
+   ],
+   "rotation": 0
+  },
+  "shin_near": {
+   "bone": "shin_near",
+   "size": [
+    35,
+    40
+   ],
+   "anchor": [
+    10,
+    11
+   ],
+   "rotation": 0
+  },
+  "boot_near": {
+   "bone": "boot_near",
+   "size": [
+    45,
+    24
+   ],
+   "anchor": [
+    22,
+    6
+   ],
+   "rotation": 0
+  },
+  "cuirass": {
+   "bone": "cuirass",
+   "size": [
+    113,
+    84
+   ],
+   "anchor": [
+    44,
+    64
+   ],
+   "rotation": 0
+  },
+  "heart": {
+   "bone": "heart",
+   "size": [
+    28,
+    43
+   ],
+   "anchor": [
+    14,
+    2
+   ],
+   "rotation": 0
+  },
+  "core": {
+   "bone": "core",
+   "size": [
+    18,
+    17
+   ],
+   "anchor": [
+    9,
+    8
+   ],
+   "rotation": 0
+  },
+  "cage": {
+   "bone": "cage",
+   "size": [
+    26,
+    20
+   ],
+   "anchor": [
+    13,
+    2
+   ],
+   "rotation": 0
+  },
+  "door": {
+   "bone": "door",
+   "size": [
+    50,
+    58
+   ],
+   "anchor": [
+    5,
+    32
+   ],
+   "rotation": 0
+  },
+  "crown": {
+   "bone": "crown",
+   "size": [
+    62,
+    38
+   ],
+   "anchor": [
+    30,
+    30
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    46,
+    37
+   ],
+   "anchor": [
+    9,
+    7
+   ],
+   "rotation": 0
+  },
+  "skull": {
+   "bone": "skull",
+   "size": [
+    57,
+    43
+   ],
+   "anchor": [
+    8,
+    32
+   ],
+   "rotation": 0
+  },
+  "brow": {
+   "bone": "brow",
+   "size": [
+    38,
+    20
+   ],
+   "anchor": [
+    4,
+    13
+   ],
+   "rotation": 0
+  },
+  "arm_near": {
+   "bone": "arm_near",
+   "size": [
+    80,
+    104
+   ],
+   "anchor": [
+    40,
+    54
+   ],
+   "rotation": 0
+  },
+  "digit_a": {
+   "bone": "digit_a",
+   "size": [
+    11,
+    23
+   ],
+   "anchor": [
+    6,
+    5
+   ],
+   "rotation": 0
+  },
+  "digit_b": {
+   "bone": "digit_b",
+   "size": [
+    11,
+    23
+   ],
+   "anchor": [
+    6,
+    5
+   ],
+   "rotation": 0
+  },
+  "digit_c": {
+   "bone": "digit_c",
+   "size": [
+    11,
+    23
+   ],
+   "anchor": [
+    6,
+    5
+   ],
+   "rotation": 0
+  },
+  "digit_d": {
+   "bone": "digit_d",
+   "size": [
+    12,
+    23
+   ],
+   "anchor": [
+    6,
+    5
+   ],
+   "rotation": 0
+  },
+  "fist_far": {
+   "bone": "fist_far",
+   "size": [
+    36,
+    21
+   ],
+   "anchor": [
+    17,
+    3
+   ],
+   "rotation": 0
+  },
+  "ulna_far": {
+   "bone": "ulna_far",
+   "size": [
+    38,
+    58
+   ],
+   "anchor": [
+    11,
+    9
+   ],
+   "rotation": 0
+  },
+  "thumb": {
+   "bone": "thumb",
+   "size": [
+    13,
+    20
+   ],
+   "anchor": [
+    8,
+    5
+   ],
+   "rotation": 0
+  },
+  "fingers_near": {
+   "bone": "fingers_near",
+   "size": [
+    35,
+    23
+   ],
+   "anchor": [
+    18,
+    2
+   ],
+   "rotation": 0
+  },
+  "fist_near": {
+   "bone": "fist_near",
+   "size": [
+    37,
+    25
+   ],
+   "anchor": [
+    19,
+    4
+   ],
+   "rotation": 0
+  },
+  "ulna_near": {
+   "bone": "ulna_near",
+   "size": [
+    43,
+    55
+   ],
+   "anchor": [
+    19,
+    12
+   ],
+   "rotation": 0
+  },
+  "boot_worn": {
+   "bone": "boot_near",
+   "size": [
+    45,
+    24
+   ],
+   "anchor": [
+    22,
+    6
+   ],
+   "rotation": 0
+  },
+  "shin_worn": {
+   "bone": "shin_near",
+   "size": [
+    35,
+    40
+   ],
+   "anchor": [
+    10,
+    11
+   ],
+   "rotation": 0
+  },
+  "fist_worn": {
+   "bone": "fist_far",
+   "size": [
+    36,
+    21
+   ],
+   "anchor": [
+    17,
+    3
+   ],
+   "rotation": 0
+  },
+  "digit_stub": {
+   "bone": "digit_d",
+   "size": [
+    12,
+    23
+   ],
+   "anchor": [
+    6,
+    5
+   ],
+   "rotation": 0
+  },
+  "ulna_worn": {
+   "bone": "ulna_far",
+   "size": [
+    38,
+    58
+   ],
+   "anchor": [
+    11,
+    9
+   ],
+   "rotation": 0
+  },
+  "jaw_worn": {
+   "bone": "jaw",
+   "size": [
+    46,
+    37
+   ],
+   "anchor": [
+    9,
+    7
+   ],
+   "rotation": 0
+  },
+  "door_torn": {
+   "bone": "door",
+   "size": [
+    44,
+    59
+   ],
+   "anchor": [
+    5,
+    33
+   ],
+   "rotation": 0
+  }
+ },
+ "bones": {
+  "thigh_far": [
+   86,
+   124
+  ],
+  "shin_far": [
+   66,
+   146
+  ],
+  "boot_far": [
+   76,
+   172
+  ],
+  "arm_far": [
+   160,
+   72
+  ],
+  "pelvis": [
+   104,
+   120
+  ],
+  "thigh_near": [
+   112,
+   126
+  ],
+  "shin_near": [
+   137,
+   144
+  ],
+  "boot_near": [
+   146,
+   172
+  ],
+  "cuirass": [
+   104,
+   112
+  ],
+  "heart": [
+   150,
+   80
+  ],
+  "core": [
+   150,
+   102
+  ],
+  "cage": [
+   150,
+   94
+  ],
+  "door": [
+   126,
+   96
+  ],
+  "crown": [
+   146,
+   32
+  ],
+  "jaw": [
+   138,
+   62
+  ],
+  "skull": [
+   128,
+   60
+  ],
+  "brow": [
+   142,
+   42
+  ],
+  "arm_near": [
+   54,
+   72
+  ],
+  "digit_a": [
+   189,
+   172
+  ],
+  "digit_b": [
+   197,
+   172
+  ],
+  "digit_c": [
+   205,
+   172
+  ],
+  "digit_d": [
+   213,
+   172
+  ],
+  "fist_far": [
+   200,
+   158
+  ],
+  "ulna_far": [
+   191,
+   112
+  ],
+  "thumb": [
+   186,
+   166
+  ],
+  "fingers_near": [
+   40,
+   165
+  ],
+  "fist_near": [
+   40,
+   149
+  ],
+  "ulna_near": [
+   33,
+   112
+  ]
+ },
+ "parents": {
+  "thigh_far": "pelvis",
+  "shin_far": "thigh_far",
+  "boot_far": "shin_far",
+  "arm_far": "cuirass",
+  "thigh_near": "pelvis",
+  "shin_near": "thigh_near",
+  "boot_near": "shin_near",
+  "cuirass": "pelvis",
+  "heart": "cuirass",
+  "core": "heart",
+  "cage": "heart",
+  "door": "cuirass",
+  "crown": "skull",
+  "jaw": "skull",
+  "skull": "cuirass",
+  "brow": "skull",
+  "arm_near": "cuirass",
+  "digit_a": "fist_far",
+  "digit_b": "fist_far",
+  "digit_c": "fist_far",
+  "digit_d": "fist_far",
+  "fist_far": "ulna_far",
+  "ulna_far": "arm_far",
+  "thumb": "fist_far",
+  "fingers_near": "fist_near",
+  "fist_near": "ulna_near",
+  "ulna_near": "arm_near"
+ },
+ "draw_order": [
+  "thigh_far",
+  "shin_far",
+  "boot_far",
+  "arm_far",
+  "pelvis",
+  "thigh_near",
+  "shin_near",
+  "boot_near",
+  "cuirass",
+  "heart",
+  "core",
+  "cage",
+  "door",
+  "crown",
+  "jaw",
+  "skull",
+  "brow",
+  "arm_near",
+  "digit_a",
+  "digit_b",
+  "digit_c",
+  "digit_d",
+  "fist_far",
+  "ulna_far",
+  "thumb",
+  "fingers_near",
+  "fist_near",
+  "ulna_near"
+ ],
+ "close": {
+  "shin_far": {
+   "scale": 20
+  },
+  "boot_far": {
+   "scale": 24
+  },
+  "thigh_near": {
+   "scale": 12
+  },
+  "shin_near": {
+   "scale": 24
+  },
+  "boot_near": {
+   "scale": 24
+  },
+  "cuirass": {
+   "scale": 20
+  },
+  "heart": {
+   "scale": 24
+  },
+  "core": {
+   "scale": 24
+  },
+  "cage": {
+   "scale": 24
+  },
+  "crown": {
+   "scale": 16
+  },
+  "jaw": {
+   "scale": 24
+  },
+  "skull": {
+   "scale": 24
+  },
+  "brow": {
+   "scale": 24
+  },
+  "digit_a": {
+   "scale": 24
+  },
+  "digit_b": {
+   "scale": 24
+  },
+  "digit_c": {
+   "scale": 24
+  },
+  "digit_d": {
+   "scale": 24
+  },
+  "fist_far": {
+   "scale": 24
+  },
+  "ulna_far": {
+   "scale": 24
+  },
+  "thumb": {
+   "scale": 24
+  },
+  "fingers_near": {
+   "scale": 24
+  },
+  "fist_near": {
+   "scale": 24
+  },
+  "ulna_near": {
+   "scale": 16
+  },
+  "fist_worn": {
+   "scale": 24
+  },
+  "digit_stub": {
+   "scale": 24
+  },
+  "ulna_worn": {
+   "scale": 24
+  },
+  "door_torn": {
+   "scale": 24
+  }
+ },
+ "motion": {
+  "thigh_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_far": [
+   0,
+   0,
+   0
+  ],
+  "boot_far": [
+   0,
+   0,
+   0
+  ],
+  "arm_far": [
+   0,
+   0,
+   0
+  ],
+  "pelvis": [
+   0,
+   0,
+   0
+  ],
+  "thigh_near": [
+   0,
+   0,
+   0
+  ],
+  "shin_near": [
+   0,
+   0,
+   0
+  ],
+  "boot_near": [
+   0,
+   0,
+   0
+  ],
+  "cuirass": [
+   1,
+   2,
+   3
+  ],
+  "heart": [
+   0,
+   0,
+   0
+  ],
+  "core": [
+   0,
+   0,
+   0
+  ],
+  "cage": [
+   0,
+   0,
+   0
+  ],
+  "door": [
+   0,
+   0,
+   0
+  ],
+  "crown": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "skull": [
+   0,
+   0,
+   0
+  ],
+  "brow": [
+   0,
+   0,
+   0
+  ],
+  "arm_near": [
+   0,
+   0,
+   0
+  ],
+  "digit_a": [
+   0,
+   0,
+   0
+  ],
+  "digit_b": [
+   0,
+   0,
+   0
+  ],
+  "digit_c": [
+   0,
+   0,
+   0
+  ],
+  "digit_d": [
+   0,
+   0,
+   0
+  ],
+  "fist_far": [
+   0,
+   0,
+   0
+  ],
+  "ulna_far": [
+   0,
+   0,
+   0
+  ],
+  "thumb": [
+   0,
+   0,
+   0
+  ],
+  "fingers_near": [
+   0,
+   0,
+   0
+  ],
+  "fist_near": [
+   0,
+   0,
+   0
+  ],
+  "ulna_near": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {
+  "cuirass": -3,
+  "skull": -3
+ },
+ "limbs": {
+  "boot_near": [
+   "thigh_near",
+   "shin_near"
+  ],
+  "boot_far": [
+   "thigh_far",
+   "shin_far"
+  ],
+  "fist_far": [
+   "arm_far",
+   "ulna_far"
+  ],
+  "fist_near": [
+   "arm_near",
+   "ulna_near"
+  ]
+ },
+ "stage": {},
+ "points": {
+  "ankle": [
+   164,
+   187
+  ],
+  "knuckles": [
+   214,
+   187
+  ],
+  "chin": [
+   171,
+   80
+  ],
+  "corePlate": [
+   163,
+   111
+  ]
+ },
+ "colossal": [
+  {
+   "at": 1,
+   "point": "ankle",
+   "pattern": "quake",
+   "label": "HEEL"
+  },
+  {
+   "at": 0.75,
+   "point": "knuckles",
+   "pattern": "sweep",
+   "label": "KNUCKLES"
+  },
+  {
+   "at": 0.5,
+   "point": "chin",
+   "omit": [
     "arm_far",
-    "boot_far",
-    "boot_near",
     "cuirass",
-    "fist_far",
+    "door",
+    "heart",
+    "core",
+    "cage",
+    "arm_near",
+    "pelvis"
+   ],
+   "pattern": "gaze",
+   "label": "GAZE"
+  },
+  {
+   "at": 0.2,
+   "point": "corePlate",
+   "omit": [
+    "arm_far",
     "crown",
     "jaw",
-    "heart",
-    "arm_near",
-    "fist_near"
-  ],
-  "motion": {
-    "arm_far": [
-      2,
-      7,
-      -16
-    ],
-    "boot_far": [
-      0,
-      -9,
-      0
-    ],
-    "boot_near": [
-      0,
-      9,
-      0
-    ],
-    "cuirass": [
-      1,
-      3,
-      3
-    ],
-    "fist_far": [
-      2,
-      6,
-      9
-    ],
-    "crown": [
-      1,
-      3,
-      4
-    ],
-    "jaw": [
-      1,
-      2,
-      6
-    ],
-    "heart": [
-      0,
-      0,
-      0
-    ],
-    "arm_near": [
-      1,
-      -7,
-      -9
-    ],
-    "fist_near": [
-      2,
-      5,
-      15
-    ]
-  },
-  "prepare": {
-    "arm_far": 14,
-    "boot_far": 0,
-    "boot_near": 0,
-    "cuirass": -2,
-    "fist_far": -8,
-    "crown": -3,
-    "jaw": -5,
-    "heart": 0,
-    "arm_near": 9,
-    "fist_near": -18
-  },
-  "points": {
-    "ankle": [
-      175,
-      181
-    ],
-    "knuckles": [
-      220,
-      124
-    ],
-    "chin": [
-      167,
-      78
-    ],
-    "corePlate": [
-      155,
-      107
-    ]
-  },
-  "colossal": [
-    {
-      "at": 1,
-      "point": "ankle",
-      "pattern": "quake",
-      "label": "HEEL"
-    },
-    {
-      "at": 0.75,
-      "point": "knuckles",
-      "pattern": "sweep",
-      "label": "KNUCKLES"
-    },
-    {
-      "at": 0.5,
-      "point": "chin",
-      "omit": [
-        "arm_far",
-        "fist_far",
-        "cuirass"
-      ],
-      "pattern": "gaze",
-      "label": "GAZE"
-    },
-    {
-      "at": 0.2,
-      "point": "corePlate",
-      "omit": [
-        "arm_far",
-        "fist_far",
-        "cuirass",
-        "jaw",
-        "crown"
-      ],
-      "pattern": "pulse",
-      "label": "HEART"
-    }
-  ]
+    "skull",
+    "brow"
+   ],
+   "swap": {
+    "door": "door_torn"
+   },
+   "pattern": "pulse",
+   "label": "HEART"
+  }
+ ]
 }
