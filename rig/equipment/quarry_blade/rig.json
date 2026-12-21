@@ -1,0 +1,17 @@
+{
+  "id": "quarry_blade",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        148,
+        54
+      ],
+      "anchor": [
+        21,
+        27
+      ],
+      "rotation": -49
+    }
+  }
+}

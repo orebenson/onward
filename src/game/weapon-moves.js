@@ -1,4 +1,7 @@
 const WEAPON_COMBAT={
+  quarry_blade:{style:"blade",interval:.88,damage:.92,note:"Quarry Blade · quick cuts · −8% strike damage"},
+  pillar_lance:{style:"lance",reach:22,damage:.9,follow:{range:80,count:1,damage:.45},note:"Pillar Lance · piercing thrust · −10% strike damage"},
+  fault_axe:{style:"axe",interval:1.12,plate:1.4,note:"Fault Axe · +40% plate wear · 12% longer interval"},
   samurai:{style:"blade",note:"Blade · varied cuts and thrusts"},
   jade_sabre:{style:"blade",interval:.88,damage:.92,note:"Quick blade · 12% shorter attack interval · −8% strike damage"},
   thorn_lance:{style:"lance",reach:20,damage:.9,follow:{range:72,count:1,damage:.45},note:"Lance · +20 reach · −10% strike damage · finisher pierces one nearby foe"},

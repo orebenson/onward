@@ -1,0 +1,17 @@
+{
+  "id": "pillar_lance",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        207,
+        46
+      ],
+      "anchor": [
+        21,
+        23
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -29,6 +29,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `chapterRewards` checks World exclusivity, mark fallback and persisted pickups.
 - `purchases` checks offer gates, cancellation, race protection, affordability and double spend.
 - `discovery` checks spoiler hiding, automatic returns, guarantees and read-only collection progress.
+- `quarryWeapons` checks W1 tips, swings, plate wear and campaign exclusion.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
