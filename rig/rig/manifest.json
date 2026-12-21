@@ -612,6 +612,21 @@
    "secondMove": "flurry",
    "airborne": true
   },
+  "stone_giant": {
+   "family": "stone_giant",
+   "chapter": "L2",
+   "height": 28,
+   "unlock": 15500,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.36,
+   "power": 1.67,
+   "speed": 1,
+   "windup": 1.4,
+   "recovery": 0.81,
+   "cooldown": 1.14,
+   "frontExtent": 86
+  },
   "storm_roc": {
    "family": "storm_roc",
    "style": "flurry",
@@ -2498,6 +2513,43 @@
     190.0
    ]
   },
+  "stone_giant": {
+   "body": [
+    11.2,
+    2.2,
+    218.8,
+    189.8
+   ],
+   "bar": [
+    115.0,
+    2.2
+   ],
+   "hit": [
+    218.8,
+    96.0
+   ],
+   "core": [
+    115.0,
+    96.0
+   ],
+   "feet": [
+    50.0,
+    176.0,
+    189.8
+   ],
+   "low": [
+    178.5,
+    174.0
+   ],
+   "ankle": [
+    175,
+    181
+   ],
+   "wrist": [
+    215,
+    104
+   ]
+  },
   "storm_roc": {
    "body": [
     12.2,
@@ -3138,6 +3190,7 @@
    "rift_manticore",
    "siege_tortoise",
    "sky_manta",
+   "stone_giant",
    "storm_roc",
    "sunbreaker",
    "tempest_hydra",

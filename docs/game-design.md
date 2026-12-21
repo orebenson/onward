@@ -662,6 +662,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- L2 Stone Giant uses a 28× silhouette, a growing landing shadow and a wrist handoff. The long arms and curled grasp follow [orangutan anatomy](https://nationalzoo.si.edu/animals/orangutan). Held for R1. Verified assembly, validation, pose sheet, Studio, portrait phases, behemoth with repeat XP, schedule and smoke.
 - L1 Iron Behemoth uses a 24× cropped rig, plated ankle, jammed knee, twin hammer rings and a full defeat reveal. Inspired by the broad shoulders and long forelimbs of [gorillas](https://nationalzoo.si.edu/animals/western-lowland-gorilla). Held for R1. Verified assembly, validation, pose sheet, Studio, portrait phases, repeat XP, behemoth, greater, colossal, schedule, boundaries and smoke.
 - R0 After Frost Harrow, the first eligible ordinary wave in each 100 m band becomes a solitary greater foe. Footprints, Titan, Ancient Titan, Runic Ascendant and Quarry Blade open at 12 km. Verified 11999/12000 m, legacy priority, four unique drops, grounded ownership, gear and rewards, schedule, smoke, portrait gameplay and World Studio, all 12 biome joins and world assembly.
 - G1 Added three field rigs at 5.36–5.74 hero heights with a raised pick, twin chimes and a breath cone. Excluded from ordinary rolls pending R0. Verified rig assembly and validation, portrait tells and contacts, Studio Moves, greater, smoke, contacts, colossal and schedule.

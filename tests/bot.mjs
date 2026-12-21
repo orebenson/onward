@@ -1072,35 +1072,39 @@ async function foreshadow(){
 
 async function behemoth(){
   const {check}=bot;
-  const id="iron_behemoth",phases=RIG.chars[id].colossal;
-  check(!beastBosses().includes(id),"Unreleased Bestiary entry");
-  let xp;
-  for(const reduced of [false,true]){
-    reducedEffects=reduced;
-    Object.assign(G,{dist:reduced?22500:14500,hx:HX,hs:"home",hp:stats.maxHp,inv:0});
-    const e=makeEnemy(10,true,id);
-    G.enemies=[e];startColossal(e,phases);updateFx(1);render();
-    check(e.plate>0&&e.contact===rigPt(id,"ankle"),"Opening");
-    if(reduced)check(e.xp>xp,"Repeat XP");
-    xp=e.xp;
-    for(const i of [0,1]){
-      if(i){e.hp=.5*e.maxHp;updateColossal(e)}
-      check(e.phase===i+1&&Math.abs(partImpact(e).y-GY+60)<.01,"Unreachable joint");
-      beginAttack(e);
-      check(e.hits.length===i+1,"Wrong count");
-      for(const at of e.hits){
-        e.atk=at-.05;render();
-        const hp=G.hp;
-        updateEnemy(e,.06,0,null);
-        check(G.hp<hp,"Missing contact");
+  const rewards={};
+  for(const id of ["iron_behemoth","stone_giant"]){
+    const phases=RIG.chars[id].colossal;
+    check(!beastBosses().includes(id),"Unreleased Bestiary entry");
+    let xp;
+    for(const reduced of [false,true]){
+      reducedEffects=reduced;
+      Object.assign(G,{dist:reduced?22500:14500,hx:HX,hs:"home",hp:stats.maxHp,inv:0});
+      const e=makeEnemy(10,true,id);
+      G.enemies=[e];startColossal(e,phases);updateFx(1);render();
+      check(e.plate>0&&e.contact===rigPt(id,"ankle"),"Opening");
+      if(reduced)check(e.xp>xp,"Repeat XP");
+      xp=e.xp;
+      for(const i of [0,1]){
+        if(i){e.hp=.5*e.maxHp;updateColossal(e)}
+        check(e.phase===i+1&&Math.abs(partImpact(e).y-GY+60)<.01,"Unreachable joint");
+        beginAttack(e);
+        check(e.hits.length===i+1,"Wrong count");
+        for(const at of e.hits){
+          e.atk=at-.05;render();
+          const hp=G.hp;
+          updateEnemy(e,.06,0,null);
+          check(G.hp<hp,"Missing contact");
+        }
+        beginAttack(e);check(e.breakable,"Missing interrupt");heroHit(e,2);
+        check(!e.atk&&!e.signature,"Still active");
       }
-      beginAttack(e);check(e.breakable,"Missing interrupt");heroHit(e,2);
-      check(!e.atk&&!e.signature,"Still active");
+      killEnemy(e);check(G.reveal===e,"No reveal");updateFx(1);render();
+      G.reveal=null;G.enemies=[];
     }
-    killEnemy(e);check(G.reveal===e,"No reveal");updateFx(1);render();
-    G.reveal=null;G.enemies=[];
+    rewards[id]=xp;
   }
-  return {xp};
+  return rewards;
 }
 
 const cases = {behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};

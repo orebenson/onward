@@ -471,6 +471,10 @@ function drawChapterTell(c,e){
   if(e.atk&&e.hit<e.hits.length){
     const q=castProgress(e),r=40+120*(1-q);
     const hammer=phase.pattern==="hammer";
+    if(phase.pattern==="boulder"){
+      c.fillStyle="rgba(16,6,24,.72)";
+      c.beginPath();c.ellipse(HX,GY-8,45+105*q,8+20*q,0,0,TAU);c.fill();
+    }
     c.strokeStyle=e.breakable?"#7dffda":e.hit?"#ffad33":"#ff4df5";
     c.lineWidth=6;
     c.beginPath();c.ellipse(HX,GY-5,r,.2*r,0,0,TAU);c.stroke();
@@ -484,11 +488,19 @@ function drawChapterTell(c,e){
     const retract=elapsed>=0&&elapsed<.24;
     if(!retract&&e.hit>=e.hits.length){c.restore();return}
     const hammer=phase.pattern==="hammer";
-    const part=hammer?((retract?e.hit-1:e.hit)?"ram_near":"ram_far"):"boot_far";
+    const toss=phase.pattern==="boulder",sweep=phase.pattern==="fingers";
+    const part=toss?"boulder":sweep?"fingers":hammer?((retract?e.hit-1:e.hit)?"ram_near":"ram_far"):"boot_far";
     const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
     const drop=retract?1-elapsed/.24:clamp((castProgress(e)-.72)/.28,0,1);
-    c.translate(HX,GY-(reducedEffects?260:460)*(1-drop*drop));
-    c.scale(-13,13);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+    if(sweep){
+      c.translate(HX+540*(1-drop),GY-54);
+      c.rotate(Math.PI/2);c.scale(6,6);
+      c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+    }else{
+      const size=toss?3:13;
+      c.translate(HX,GY-(reducedEffects?260:460)*(1-drop*drop));
+      c.scale(-size,size);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+    }
   }
   c.restore();
 }

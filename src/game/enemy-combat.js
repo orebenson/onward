@@ -27,6 +27,8 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  boulder:[["meteor",1.48],["meteor",1.85]],
+  fingers:[["guillotine",1.08,.97],["guillotine",1.6,1.14]],
   piston:[["meteor",1.28],["meteor",1.65]],
   hammer:[["guillotine",1.16,.92],["guillotine",1.72,1.04]],
   knight:[["guillotine",1.2,.86],["tempest",1.68,1.12,.88]],
