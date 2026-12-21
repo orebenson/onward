@@ -4,10 +4,11 @@ from assemble import *
 def test_inspection():
  id='wraith_knight'
  im=render(id)
- mask=silhouette(at_height(im,192))
- assert nearest_silhouette(id,mask,{id:mask})==(0,None)
+ still=at_height(im,192);frozen=design_baseline()
+ assert nearest_silhouette(id,silhouette(still),{id:still})==(0,None)
  tint=Image.new('RGBA',im.size,'red');tint.putalpha(im.getchannel('A'))
- assert nearest_silhouette('tint',silhouette(at_height(tint,192)),{id:mask})==(1,id)
+ assert nearest_silhouette('tint',silhouette(at_height(tint,192)),{id:still})==(1,id)
+ assert any('near-duplicate' in e for e in inspect_design('frost_wyrm',tint,{id:still},1)['issues'])
  assert not inspect_design(id,im,{},0)['issues']
  c=chars[id]
  try:
@@ -23,7 +24,114 @@ def test_inspection():
   point=phase['point'];phase['point']='absent'
   assert any('missing landmark' in error for error in inspect_design(id,render(id),{},h)['issues'])
  finally:phase['point']=point
+ test_gate(frozen)
  print('Large creature inspection fixtures passed')
+
+def test_gate(frozen):
+ import assemble,copy,random,shutil,tempfile
+ from PIL import ImageChops,ImageEnhance
+ def rejected(im,name='full'):
+  still=at_height(im,192 if name=='full' else 96)
+  return limit_issues(name,{**design_metrics(still),**drawing_metrics(still)},DESIGN_LIMITS[name])
+ def recolour(im,contrast=1):
+  r,g,b,a=im.split();out=ImageEnhance.Contrast(Image.merge('RGB',(b,r,g))).enhance(contrast).convert('RGBA')
+  out.putalpha(a);return out
+ # Calibration images are pinned, so later redraws cannot move the limits.
+ for id in ('dusk_wyrm','wraith_knight'):
+  assert not rejected(frozen[id]['still']) and not rejected(frozen[id]['still'],'phone'),id
+ rng=random.Random(1)
+ for id in ('frost_wyrm','eternal_king'):
+  still=frozen[id]['still'];big=still.resize((still.width*4,768),Image.Resampling.BICUBIC)
+  assert rejected(still) and rejected(still,'phone'),id
+  # Contrast rises on a recolour, but no new boundary appears.
+  for contrast in (1,1.8,3):assert design_gain(recolour(still,contrast),still)['fresh']<DESIGN_GAIN['fresh']
+  # Speckle, blocks and soft blotches from one texel to a sixteenth of the height.
+  for grain in (1,4,8,16,24,32,48):
+   for smooth in (False,True):
+    for strength in (.45,.7):
+     size=(big.width//grain+1,big.height//grain+1)
+     noise=Image.new('L',size);noise.putdata([rng.choice((0,255)) for _ in range(size[0]*size[1])])
+     noise=noise.resize(big.size,Image.Resampling.BICUBIC if smooth else Image.Resampling.NEAREST)
+     im=Image.blend(big.convert('RGB'),noise.convert('RGB'),strength).convert('RGBA');im.putalpha(big.getchannel('A'))
+     assert rejected(im) or rejected(im,'phone'),f'{id} rescued by noise {grain} {smooth} {strength}'
+ # Work on scratch rigs. The live art and build outputs stay untouched.
+ keep=copy.deepcopy(dict(chars));home=assemble.root
+ try:
+  with tempfile.TemporaryDirectory() as tmp:
+   assemble.root=Path(tmp);(assemble.root/'rig').mkdir()
+   for id in ('samurai','dusk_wyrm','eternal_king','frost_wyrm'):
+    shutil.copytree(home/'characters'/id,assemble.root/'characters'/id,ignore=shutil.ignore_patterns('*ed.png','comparison.png'))
+   def only(*ids):
+    chars.clear();chars.update({i:copy.deepcopy(keep[i]) for i in ('samurai',*ids)});sources.update(chars)
+   # Renamed large rigs, and listed rigs moved to another pool, stay covered.
+   only('dusk_wyrm','eternal_king')
+   king=chars['eternal_king'];king['enemy']='small';king.pop('colossal')
+   for key in ('height','chapter'):king['combat'].pop(key)
+   assert gated('eternal_king',frozen)
+   dusk=chars['dusk_wyrm'];dusk['enemy']='small';dusk['combat']['scale']=2.4
+   assert not large_creature(dusk) and gated('dusk_wyrm',{})
+   # Unchanged art passes as legacy. The same drawing cut into quarters does not.
+   only('eternal_king');before=render('eternal_king')
+   assert check_designs()==([],['eternal_king'])
+   king=chars['eternal_king'];folder=assemble.root/'characters/eternal_king/parts'
+   for key in list(king['draw_order']):
+    v=king['parts'].pop(key);im=Image.open(folder/(key+'.png')).convert('RGBA');(folder/(key+'.png')).unlink()
+    w,h=v['size'];at=king['draw_order'].index(key);king['draw_order'].remove(key)
+    for n,(x0,y0,x1,y1) in enumerate([(0,0,w//2,h//2),(w//2,0,w,h//2),(0,h//2,w//2,h),(w//2,h//2,w,h)]):
+     piece=im.crop((x0*S,y0*S,x1*S,y1*S))
+     if not piece.getbbox():continue
+     name=key+'_'+str(n);piece.save(folder/(name+'.png'));king['draw_order'].insert(at,name)
+     king['bones'][name]=king['bones'][key]
+     king['parts'][name]=dict(v,bone=name,size=[x1-x0,y1-y0],anchor=[v['anchor'][0]-x0,v['anchor'][1]-y0])
+   assert ImageChops.difference(before,render('eternal_king')).getbbox() is None
+   failures,legacy=check_designs()
+   assert not legacy and any('full: line' in f for f in failures) and any('detail gain' in f for f in failures)
+   # A rejected build writes nothing.
+   try:build();assert False
+   except SystemExit as e:assert 'eternal_king full: line' in str(e)
+   assert not (assemble.root/'rig/manifest.json').exists() and not (assemble.root/'lineup.png').exists()
+   # A redraw with real structure: reference anatomy staged at both frost_wyrm phases.
+   only('frost_wyrm');wyrm=chars['frost_wyrm'];folder=assemble.root/'characters/frost_wyrm'
+   shutil.rmtree(folder/'parts');shutil.copytree(home/'characters/dusk_wyrm/parts',folder/'parts')
+   wyrm.update({k:copy.deepcopy(keep['dusk_wyrm'][k]) for k in ('parts','bones','draw_order','motion','prepare')})
+   wyrm['combat']['height']=9;wyrm['points']={'tail':[112,150],'jaw':[150,110]}
+   others={k:v for k,v in frozen.items() if k!='dusk_wyrm'};assemble.design_baseline=lambda:others
+   failures,_=check_designs();assert len(failures)==2 and 'no recorded image inspection' in failures[0],failures
+   # The generated template is blank, so copying it unread never passes.
+   out=assemble.root/'draft';inspect_large('frost_wyrm',out)
+   path=folder/'design.json';shutil.copy(out/'frost_wyrm/design.json',path)
+   assert check_designs()[0]
+   record=load(path)
+   for v in record['views'].values():v.update(result='pass',notes='fixture note with enough words')
+   for test,t in record['tests'].items():
+    view={'gain':'phone','identity':'silhouette'}.get(test,'full')
+    cells=[('phase-1','B2'),('phase-2','B2')] if test=='crop' else [(view,c) for c in ('A1','B2','C3')]
+    t.update(result='pass',examples=[dict(view=v,cell=c,what='fixture example with enough words') for v,c in cells])
+   def verdict(r):path.write_text(json.dumps(r));return check_designs()[0]
+   assert verdict(record)==[]==check_designs()[0]
+   for edit,expected in (
+     (lambda r:r['views'].pop('phase-2'),'phase-2: inspection missing'),
+     (lambda r:r['views']['phone'].update(result='fail'),'phone: not passed'),
+     (lambda r:r['tests']['depth'].update(result='fail'),'depth: needs'),
+     (lambda r:r['tests']['crop']['examples'].pop(),'crop: every phase'),
+     (lambda r:r['tests'].pop('gain'),'gain: needs')):
+    bad=copy.deepcopy(record);edit(bad);assert any(expected in f for f in verdict(bad)),expected
+   verdict(record)
+   # Gameplay tuning keeps the pass. A moved crop drops only the affected view.
+   wyrm['combat']['health']=9;wyrm['prepare']['tail']=3;wyrm['parents']={'jaw':'skull'};assert check_designs()[0]==[]
+   wyrm['points']['jaw']=[146,112];failures=check_designs()[0]
+   assert any('framing' in f for f in failures) and any('phase-2: inspection missing or stale' in f for f in failures) and not any('phase-1' in f for f in failures)
+   wyrm['points']['jaw']=[150,110];assert check_designs()[0]==[]
+   # Each crop stands alone: an enlarged phase fails although the full figure still passes.
+   wyrm['combat']['height']=30;failures=check_designs()[0];wyrm['combat']['height']=9
+   assert any('phase-1' in f and 'enlarged' in f for f in failures) and not any(' full:' in f for f in failures)
+   # One edited texture, then a restored and accepted redraw.
+   skull=folder/'parts/skull.png';good=skull.read_bytes()
+   im=Image.open(skull).convert('RGBA');im.paste((90,20,30,255),(im.width//2,im.height//2,im.width//2+24,im.height//2+24));im.save(skull)
+   assert any('source art changed' in f for f in check_designs()[0])
+   skull.write_bytes(good);assert check_designs()[0]==[]
+ finally:
+  assemble.root=home;assemble.design_baseline=design_baseline;chars.clear();chars.update(keep);sources.update(keep)
 
 if sys.argv[1:]==['--test-inspection']:
  test_inspection()
@@ -461,5 +569,8 @@ else:
   else:
    for key in load(root/'characters'/id/'rig.json')['parts']:
     if not (root/'characters'/id/'parts'/(key+'.png')).exists():issues.append(id+' manifest lists missing part '+key)
+failures,legacy=check_designs()
+issues+=failures
 if issues:raise SystemExit('\n'.join(issues))
+if legacy:print('Warning:',len(legacy),'large rigs still use unchanged legacy art, exempt from the design gate until redrawn')
 print(len(chars),'rigs checked including',len(measured['combat']),'enemies and',len(gear),'equipment packs')

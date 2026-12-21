@@ -546,7 +546,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 |---|---|---|
 | ART-00 | R5 | **Complete.** See [measurements and 27 observations](#art-00-baseline-at-r5). Establish the 27-creature baseline and reference comparisons in the existing design notes. Capture current phone crops, poses and reveals in the PR. Identify each creature's strongest shape, weak detail and proposed reconstruction. No runtime change. |
 | ART-00b | ART-00 | **Complete.** See [draft inspection](../rig/README.md#inspect-large-creature-drafts). Add deterministic still generation and structural preflight to the existing rig tools. Render actual phase crops, silhouette, greyscale, donor comparison and reveal from source. Check empty crops, missing landmarks, upscaling, duplicate silhouettes and absent evidence. Emit region-specific diagnostics. Test a recolour, extra inert bones, magnified flat art and a valid detailed fixture. Run in report mode on unchanged legacy assets. |
-| ART-00c | ART-00b | Enforce the [six visual tests](../rig/OUTLINE.md#required-pass-conditions) for new and changed large rigs during generation. The generating agent inspects actual images and redraws failures without user input. Bind per-view results to source and render hashes. Block release validation on missing, stale or failed checks. Allow draft rendering for retries. Prove a changed crop invalidates an earlier pass and that adding noise or splitting layers cannot rescue a rejected design. Deterministic checks catch mechanical defects. Semantic design judgments require agent image inspection. |
+| ART-00c | ART-00b | **Complete.** See [the gate](../rig/README.md#pass-the-design-gate) and [calibration](#art-00c-gate-calibration). Enforce the [six visual tests](../rig/OUTLINE.md#required-pass-conditions) for new and changed large rigs during generation. The generating agent inspects actual images and redraws failures without user input. Bind per-view results to source and render hashes. Block release validation on missing, stale or failed checks. Allow draft rendering for retries. Prove a changed crop invalidates an earlier pass and that adding noise or splitting layers cannot rescue a rejected design. Deterministic checks catch mechanical defects. Semantic design judgments require agent image inspection. |
 | ART-01 | ART-00 | **Complete.** See [parented joints](../rig/AGENTS.md#parented-creature-joints). Add optional parented creature joints and deterministic pose sampling in the shared rig and Studio. Reject cycles and disconnected pivots. Compare unchanged legacy poses and measured strike points with a nested-joint fixture. |
 | ART-02 | ART-01 | **Complete.** See [close-up layers](../rig/AGENTS.md#close-up-layers-and-phase-swaps). Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
 | ART-03 | ART-00c, ART-02, GAME-01b | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
@@ -562,7 +562,7 @@ After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-ar
 
 ###### Intricacy checks in the generation pipeline
 
-**Draft diagnostics available. Publication enforcement follows in ART-00c.** Use [Dusk Wyrm](../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
+**Enforced for new and changed large rigs.** Use [Dusk Wyrm](../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
 
 - **ART-00** freezes reference stills and measured ranges. Compare [R5 Frost Wyrm](../rig/characters/frost_wyrm/assembled.png) and [R5 Eternal King](../rig/characters/eternal_king/assembled.png) as known under-detailed controls. Pin all four to baseline commit `2e3ff20` so redesigning them cannot silently move the benchmark. Include organic, armoured and unusual silhouettes in calibration. Keep reference versions explicit and reproducible offline.
 - **ART-00b** adds a shared preflight to the existing creature rig pipeline. `rig/tools/author.py` only maps humanoid donors. Creature source cutouts enter through `render()` and `build()` in `rig/tools/assemble.py`. Expose draft diagnostics there and reuse the same checks from `rig/tools/validate.py`. Score neutral composites at equal occupied height, at phone scale and in each actual phase crop. Mask background and outer outline. Measure internal boundaries that survive downsampling, distinct nested shapes and how widely detail is distributed across occupied regions. Compare greyscale and silhouette similarity against earlier rigs to catch recolours. Test noisy textures, outline inflation, tiny decorations and identical art divided into more parts. Never award points for bone count, animation, particles or file size.
@@ -614,6 +614,30 @@ For the contrast probe, crop the RGBA composite to its alpha bounds. Resize to t
 | Living Mountain | Ridge silhouette | Fault crop becomes a stripe. Expose tilted strata and buried roots. |
 | Eternal King | Seat and crown | Signet consumes the hand. Show fingers bearing the ring and an inset stone. |
 | Abyssal One | Central eye | Disc suckers and pupil lose scale. Add pleated lids and recessed rims. |
+
+###### ART-00c gate calibration
+
+The line, coverage, weakest and contrast limits sit near the midpoint between the weaker reference and the stronger sparse control. Coherence and gradient reject noise, so they sit just outside the reference range. All must pass. There is no combined score. `Line` is the share of interior showing directional boundaries, `coverage` the share within three pixels of one, `weakest` the lowest coverage in a 3×3 cell, `coherence` the share of edges that keep a direction and `gradient` the share of fill that is not flat.
+
+| View | Measure | Dusk Wyrm | Wraith Knight | Frost Wyrm | Eternal King | Limit |
+|---|---|---:|---:|---:|---:|---:|
+| Full, 192 px | Line | 52.1 | 41.3 | 24.6 | 16.7 | 33 |
+| | Coverage | 96.6 | 93.7 | 71.8 | 51.7 | 83 |
+| | Weakest | 89.8 | 84.8 | 52.3 | 29.1 | 68 |
+| | Coherence | 78.3 | 75.4 | 88.0 | 81.8 | 65 |
+| | Gradient | 63.3 | 59.5 | 15.1 | 17.4 | 65 at most |
+| Phone, 96 px | [Contrast](#art-00-baseline-at-r5) | 89.6 | 79.7 | 43.7 | 29.5 | 62 |
+| | Weakest | 81.7 | 88.0 | 64.1 | 30.5 | 73 |
+| | Coherence | 57.9 | 53.6 | 77.0 | 68.6 | 46 |
+| Phase crop | Line | 28.7 | 25.5 | 19.2 | 11.7 | 22 |
+| | Coverage | 78.8 | 74.5 | 62.0 | 35.4 | 68 |
+| | Coherence | 82.8 | 79.0 | 96.7 | 91.0 | 70 |
+
+Crop figures for the references are the weakest 390×371 window at source resolution. For the controls, line and coverage are the strongest actual phase crop. Any enlargement above source resolution also fails.
+
+**Detail gain** · A redraw must raise phone contrast by 5 points and put new boundaries, where the old art had no tonal change, across 3% of the interior. Hue shifts, channel swaps and stronger contrast on 54 rigs added at most 1.6%. Other finished designs measured against seven rigs due a redraw added at least 4.6%.
+
+**False positives and limits of the measures** · Mire King, Sunbreaker and Veiled Seraph meet the full and phone limits as they stand, and so does The Colossus, though all 36 legacy phase crops fail. Weakest cell is not used on crops because one good Dusk Wyrm window scores 18.7. Nested shape counts were dropped because they did not separate references from controls at 96 px. In 840 noise trials on three sparse rigs, nothing up to 70% opacity passed. One of 210 at 85% opacity did. Neat repeated hatching and an old drawing that is both stretched and recoloured can fool the numbers. The agent must reject those by eye.
 
 ##### Agent B queue
 
@@ -986,6 +1010,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
 - GAME-01a Dodge protection now lasts the whole visible 0.4 s hop. A blow due mid-dodge resolves at once, so it cannot land after the hop back, and a meteor cast no longer freezes the dodge. Success gives one label, refund and afterimage (outline with reduced effects). Added the `dodgeWindow` scenario. A frame-perfect dodge bot now goes further (seed 17 runDodge 430 to 546 m, runBoth died at 1,633 m, now survives 2,200 m); retune under GAME-07a.
 - Planning only. Owner restored all 14 deferred redraws and asked for a few giant swords. New creatures stay paused.
