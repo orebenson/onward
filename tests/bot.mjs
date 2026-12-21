@@ -293,6 +293,53 @@ function gear() {
   return {piece:id, boss:got[0], common:common[0]};
 }
 
+async function colossal() {
+  const {check,step}=bot;
+  await rigLoad("aether_seraph");
+  const phases=[{point:"low",pattern:"knight"},{at:.75,point:"hit",pattern:"eye"},
+    {at:.5,point:"low",pattern:"dragon"},{at:.2,point:"hit",pattern:"angel"}];
+  const views=[];
+  for(const reduced of [false,true]){
+    reducedEffects=reduced;
+    S.look.armour=reduced?"aether_seraph":null;
+    Object.assign(G,{hs:"home",hx:HX,dead:0,hp:stats.maxHp,dist:16000,nextBoss:16500,nextSpawn:Infinity});
+    const e=makeEnemy(12,true,"ogre_brute");
+    e.size=7;
+    G.enemies=[e];
+    startColossal(e,phases);bossIntro(e);
+    update(.03);render();
+    check(!e.atk&&G.pullback===0,"Unsafe intro");
+    for(let i=0;i<70;i++)update(1/30);
+    check(e.ritual&&e.atk&&G.dist===16000,"Missing cue or moving stage");
+    render();
+    e.hp=e.maxHp*.3;
+    update(.03);
+    check(e.phase===3&&!e.atk&&!e.signature&&G.enemies.length===1,"Obsolete phase");
+    update(.03);
+    check(e.phase===3&&e.cd<.9,"Repeated threshold");
+    beginAttack(e);beginAttack(e);
+    check(e.breakable,"Missing interrupt");
+    heroHit(e,2);
+    check(!e.atk&&e.staggers===1,"Finisher did not interrupt");
+    e.hp=e.maxHp*.15;update(.03);
+    check(e.phase===4&&e.contact===rigPt(e.rig,"hit"),"Last socket");
+    beginAttack(e);
+    G.shots.push({});e.hp=-100;killEnemy(e);
+    check(!e.atk&&!G.shots.length&&G.reveal===e,"Unsafe reveal");
+    paused=true;step(3);paused=false;
+    check(e.revealTime===0,"Pause advanced reveal");
+    const hp=G.hp;
+    speed=3;step(10);render();
+    check(G.pullback>1&&G.dist===16000&&G.hp===hp&&G.loot.every(l=>!l.t),"Reveal timing");
+    views.push(G.pullback);
+    speed=1;
+    for(let i=0;i<60&&G.reveal;i++)update(1/30);
+    check(!G.reveal&&!G.enemies.length&&!G.pullback&&!G.pan,"Camera cleanup");
+    lootFlush();
+  }
+  return {views};
+}
+
 async function contacts() {
   const {check}=bot;
   await rigLoad("thorn_lance");
@@ -542,7 +589,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

@@ -24,6 +24,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `boundaries` checks travel and combat at fixed stats across four kits and the 27th boss rollover.
 - `death` checks the 50 m penalty, boss reset, auto-spend of unspent points and the floor at 0 m.
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
+- `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.

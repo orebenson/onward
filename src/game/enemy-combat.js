@@ -37,7 +37,7 @@ function horrorCast(e){
   e.breakable=e.cycle%2===0;
   e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
   e.wind=wind;e.hits=[wind];
-  if(e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
+  if(!e.colossal&&e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
   for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
   e.pulses=e.hits.length;
   e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
@@ -52,7 +52,42 @@ function breakCast(e){
   e.cd=e.cdMax=1.5;
   floatText(HX,GY-160,"STAGGER","#7dffda",true);sfx("block");
 }
+// A phase owns an exposed point and a pair of existing ritual sequences.
+// The boss stays one actor throughout. No vertical movement or new targeting.
+function startColossal(e,phases){
+  e.colossal=phases;
+  e.phase=1;
+  e.style="slam";
+  e.moving=false;
+  e.unyielding=true;
+  exposePart(e,phases[0].point);
+  e.x=HX+heroReach(e)-2;
+  e.cd=e.cdMax=BOSS_INTRO;
+}
+function updateColossal(e){
+  if(e.dead)return;
+  while(e.phase<e.colossal.length&&e.hp<=e.maxHp*e.colossal[e.phase].at){
+    const phase=e.colossal[e.phase++];
+    exposePart(e,phase.point);
+    e.atk=e.hit=e.cycle=0;
+    e.breakable=e.guarding=false;
+    e.signature=null;
+    e.cd=e.cdMax=.9;
+    G.shots.length=0;
+    sfx("slam");
+  }
+  // A weapon swap must not strand the newly exposed point out of reach.
+  e.x=HX+heroReach(e)-2;
+}
 function beginAttack(e){
+  if(e.colossal){
+    e.cycle++;
+    e.tempo=1;
+    e.ritual=true;
+    e.horror=e.colossal[e.phase-1].pattern;
+    sfx("roar");
+    return horrorCast(e);
+  }
   const enraged=e.hp<=e.maxHp*.5;
   if((e.horror||e.style==="command"||e.p.secondMove)&&enraged&&e.phase===1){
     e.phase=2;
@@ -139,8 +174,9 @@ function updateEnemy(e,dt,scroll,front){
   if(!ranged(e)){const want=e.rank>0&&!(e.atk>0&&e.atk<e.end)?PILE_WAIT:0;e.step=(e.step??want)+(want-(e.step??want))*Math.min(1,dt*14)} // drawn only: the foes behind the front one wait a step back and come in for the swing; the front one stays hittable
   e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
-  const changing=e.p.secondMove&&e.hp<=e.maxHp*.5;
-  const close=Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
+  if(e.colossal)updateColossal(e);
+  const changing=!e.colossal&&e.p.secondMove&&e.hp<=e.maxHp*.5;
+  const close=e.colossal?heroReach(e)-2:Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
   const stop=ranged(e)&&!changing?(e.p.standoff??(e.style==="spell"?260:280)):close;
   // Hold the file on the hero's right even when a faster follower reaches the front.
   // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
@@ -224,7 +260,9 @@ function drawEnemy(c,e,t,noBar,ink){
   const dx=e.x+e.ko+(e.step||0);
   c.save();pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
-  if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
+  if(e.revealTime!=null){
+    c.globalAlpha=clamp((1.8-e.revealTime)/.35,0,1);
+  }else if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
     c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
   }
@@ -252,7 +290,7 @@ function drawEnemy(c,e,t,noBar,ink){
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=dx,bw=e.boss?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=e.colossal?W*.7:dx,bw=e.boss?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
   c.save();
   if(e.boss){
     const k=1+G.pullback;
