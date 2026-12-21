@@ -832,6 +832,21 @@
    "secondMove": "flurry",
    "airborne": true
   },
+  "solar_sphinx": {
+   "family": "solar_sphinx",
+   "chapter": "L9",
+   "height": 44,
+   "unlock": 22500,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.45,
+   "power": 1.65,
+   "speed": 1,
+   "windup": 1.3,
+   "recovery": 0.78,
+   "cooldown": 1.25,
+   "frontExtent": 110
+  },
   "stone_giant": {
    "family": "stone_giant",
    "chapter": "L2",
@@ -3345,6 +3360,43 @@
     190.0
    ]
   },
+  "solar_sphinx": {
+   "body": [
+    9.0,
+    0.0,
+    213.5,
+    189.0
+   ],
+   "bar": [
+    111.2,
+    0.0
+   ],
+   "hit": [
+    213.5,
+    94.5
+   ],
+   "core": [
+    111.2,
+    94.5
+   ],
+   "feet": [
+    37.0,
+    213.2,
+    189.0
+   ],
+   "low": [
+    213.2,
+    183.8
+   ],
+   "paw": [
+    200,
+    176
+   ],
+   "chin": [
+    150,
+    126
+   ]
+  },
   "solara": {
    "body": [
     13.2,
@@ -4291,6 +4343,7 @@
    "rift_manticore",
    "siege_tortoise",
    "sky_manta",
+   "solar_sphinx",
    "stone_giant",
    "storm_roc",
    "sunbreaker",

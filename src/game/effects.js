@@ -614,7 +614,7 @@ function drawChapterTell(c,e){
   }
   c.lineWidth=4;c.strokeStyle="#ffe39a";
   c.beginPath();c.arc(p.x,p.y,19,0,TAU);c.stroke();
-  if(e.atk&&e.hit<e.hits.length){
+  if(e.atk&&e.hit<e.hits.length&&!kingFeint(e)){ // a feint never marks the ground
     const q=castProgress(e),r=40+120*(1-q);
     const hammer=phase.pattern==="hammer";
     if(phase.pattern==="boulder"||e.warnings?.[e.hit]==="STOMP"){
@@ -677,6 +677,22 @@ function drawWorldStrike(c,e,move,q){
       const lift=kingFeint(e);
       if(lift>0)piece("hand",HX+40,GY-160-120*lift,2.6);
       else if(castProgress(e)>=.55){const s=clamp((q-.55)/.45,0,1);piece("hand",HX-360*(1-s),GY-40,3);ring("#ffad33")}
+    }
+  }else if(e.p.chapter==="L9"){
+    const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,96-66*q,11,0,0,TAU);c.stroke()};
+    if(move==="PAW SWIPE"){
+      // The feint lifts the paw with no ring; only the real swipe after it marks the ground.
+      const v=RIG.chars[e.rig].parts.foreleg,im=RIG.imgs[e.rig+"/foreleg"],lift=kingFeint(e);
+      const paw=(x,y)=>{if(!im)return;c.save();c.translate(x,y);c.scale(-3,3);c.drawImage(im,-v.size[0]*.8,-v.size[1],...v.size);c.restore()};
+      if(lift>0)paw(HX+120,GY-150-140*lift);
+      else if(castProgress(e)>=.55){const s=clamp((q-.55)/.45,0,1);paw(HX+300*(1-s),GY-260*(1-s*s));ring("#ffb02a")}
+    }else{
+      const beam=move==="BEAM",sy=GY-50;
+      c.globalAlpha=.4+.6*q;c.fillStyle="#fff1a0";
+      for(let i=0;i<6;i++){const a=i*TAU/6+G.t*(reducedEffects?0:2),r=120*(1-q)+20;
+        c.beginPath();c.arc(W*.86+Math.cos(a)*r,GY-300+Math.sin(a)*r,6+6*q,0,TAU);c.fill()}
+      if(beam){c.fillStyle="rgba(255,190,70,"+(.25+.6*q)+")";const h=6+30*q;c.fillRect(HX-40,sy-h/2,W,h)}
+      c.globalAlpha=1;ring(beam?"#ff7a2a":"#ffd24a");
     }
   }else if(move==="ROD DISCHARGE"||move==="ARC"){
     // Muted timing stays readable: the bolt thickens toward the beat and a ring tightens on the hero.
