@@ -2595,6 +2595,55 @@ async function threadCutter(){
 
 // Fresh campaign profiles. Stop before the first respawn can spend points.
 // Drive only player actions, preserving travel, damage, drops and simulation time.
+// Nest the Colossus arms in memory and leave every other rig untouched.
+function nestedJoints(){
+  const {check}=bot,near=(a,b)=>Math.abs(a-b)<1e-6,mat=M=>[M.a,M.b,M.c,M.d,M.e,M.f];
+  const pose=(L,o)=>Object.fromEntries(rigLayers(L,o).map(([im,v,M])=>[v.bone,M]));
+  const rad=d=>d*Math.PI/180,samples=[];
+  for(const clip of ["idle","walk","strike"])for(const amp of [-1,-.45,0,.5,1])samples.push({clip,pose:amp,t:.7});
+  let legacy=0;
+  for(const [id,c] of Object.entries(RIG.chars))if(c.motion&&!c.parents)for(const o of samples)
+    for(const [k,M] of Object.entries(pose(enemyLoadout({rig:id}),o))){
+      const a=o.clip==="strike"&&o.pose<0&&c.prepare?.[k]!=null?c.prepare[k]*(-o.pose/.45):o.pose*(c.motion[k][["idle","walk","strike"].indexOf(o.clip)]||0);
+      const want=[Math.cos(rad(a)),Math.sin(rad(a)),-Math.sin(rad(a)),Math.cos(rad(a)),...c.bones[k]];
+      check(!c.parts[k]||c.parts[k].rotation||mat(M).every((n,i)=>near(n,want[i])),id+" "+k+" moved");
+      legacy++;
+    }
+  const id="the_colossus",c=RIG.chars[id],L=enemyLoadout({rig:id}),strike={clip:"strike",pose:1,t:0};
+  const before=pose(L,strike),front=strikeFront(L,"slam"),tip=[c.bones.fist_near[0]+20,c.bones.fist_near[1]+9];
+  const saved=c.parents,frontKey=Object.keys(GEO).find(k=>k[0]==="s"&&k.includes(id));
+  let after,nestedFront,contact;
+  try{
+    c.parents={arm_near:"cuirass",fist_near:"arm_near",arm_far:"cuirass",fist_far:"arm_far"};
+    delete GEO[frontKey];
+    after=pose(L,strike);nestedFront=strikeFront(L,"slam");
+    // Hand-composed cuirass, arm and fist turns.
+    const turn=([x,y],a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)],add=(p,q)=>[p[0]+q[0],p[1]+q[1]],off=(k,p)=>[c.bones[k][0]-c.bones[p][0],c.bones[k][1]-c.bones[p][1]];
+    const A=k=>rad(c.motion[k][2]);
+    let p=turn([20,9],A("fist_near"));
+    p=turn(add(p,off("fist_near","arm_near")),A("arm_near"));
+    p=add(turn(add(p,off("arm_near","cuirass")),A("cuirass")),c.bones.cuirass);
+    const drawn=after.fist_near.transformPoint(new DOMPoint(20,9));
+    contact=RigDetail.point(c,"fist_near",tip,{clip:"strike",amp:1,wind:.45});
+    check(near(drawn.x,p[0])&&near(drawn.y,p[1]),"Drawn nested strike point");
+    check(near(contact[0],p[0])&&near(contact[1],p[1]),"Sampled nested strike point");
+    check(["boot_near","crown","jaw","heart","cuirass"].every(k=>mat(after[k]).every((n,i)=>n===mat(before[k])[i])),"Unparented joint moved");
+    check(!near(after.fist_near.e,before.fist_near.e)||!near(after.fist_near.f,before.fist_near.f),"Fist ignored its parents");
+    // Order of sampling must not matter.
+    const again=pose(L,strike);pose(L,{clip:"idle",t:9});
+    check(JSON.stringify(pose(L,strike).fist_near)===JSON.stringify(again.fist_near),"Sampling is not repeatable");
+    for(const parents of [{arm_near:"fist_near",fist_near:"arm_near"},{jaw:"absent"}]){
+      let failed=0;try{RigDetail.chain({...c,parents},Object.keys(parents)[0])}catch(e){failed=1}
+      check(failed,"Accepted broken joints "+JSON.stringify(parents));
+    }
+  }finally{
+    if(saved)c.parents=saved;else delete c.parents;
+    delete GEO[frontKey];
+  }
+  check(strikeFront(L,"slam")===front,"Legacy strike reach changed");
+  return {legacy,front,nestedFront,contact};
+}
+
 async function freshRun({name,fast}){
   // Preserve rig transforms and all sampled contacts, skip only pixels in long runs.
   if(fast)for(const fn of ["fillRect","clearRect","strokeRect","drawImage","fill","stroke","fillText","strokeText"])ctx[fn]=()=>{};
@@ -2658,7 +2707,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

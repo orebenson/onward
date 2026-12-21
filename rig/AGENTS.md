@@ -88,6 +88,12 @@ Every enemy needs a combat profile. Store behaviour, family, first eligible dist
 
 For a big encounter, design an original body at normal preview size first. Use a distinct silhouette and attack mechanism, record the extra forward extent in game pixels and define a preparation pose. Check the weapon arc, health bar and HUD in Practice. Add required family joints to the validator. Keep hero anatomy checks intact.
 
+### Parented creature joints
+
+Add an optional `"parents": {"fist_near": "arm_near", "arm_near": "cuirass"}` map to a creature's rig.json to chain joints. Keep `bones` as absolute rest positions. A listed joint inherits its parent's motion and then adds its own angle. An unlisted joint stays independent. Each pivot must sit on opaque art of both its own part and its parent's part at rest. The validator rejects cycles, unknown joints and disconnected pivots.
+
+`RigDetail.point(rig, bone, [x, y], pose)` in detail.js gives the position of a rest-canvas point fixed to a bone, in the same units as `points`. Equal inputs always give equal output. Pass `wind: .45` to match the game's wind-up. In Studio, set **Motion** and drag **Hold pose** to freeze one instant. **Joints** marks both fighters, with parented joints in blue. Run `python tools/validate.py --test-joints` after changing this code.
+
 ### Boss design and review
 
 1. Start from an anatomy reference and a gameplay action. Record the reference link and what you learned in the design notes. Draw original art. Check the outline at player scale before adding encounter scale. Prefer a readable creature with a clear face and weight-bearing structure. Avoid floating props with an eye as the entire design.

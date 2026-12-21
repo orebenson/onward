@@ -12,6 +12,22 @@ sources={**chars,**gear}
 def parts_dir(id):
  return root/('equipment' if id in gear else 'characters')/id/'parts'
 S=master['texture_scale']
+def chain(c,k):
+ # Root-first path to a creature joint through the optional parents map.
+ out=[]
+ while k is not None:
+  if k in out:raise ValueError('joint cycle at '+k)
+  if k not in c['bones']:raise ValueError('unknown joint '+str(k))
+  out.insert(0,k);k=c.get('parents',{}).get(k)
+ return out
+def joint(c,k,angles):
+ # Posed pivot and total turn in degrees. Mirrors RigDetail.chain in detail.js.
+ x=y=turn=px=py=0
+ for b in chain(c,k):
+  bx,by=c['bones'][b];t=math.radians(turn);dx,dy=bx-px,by-py
+  x+=dx*math.cos(t)-dy*math.sin(t);y+=dx*math.sin(t)+dy*math.cos(t)
+  turn+=angles.get(b,0);px,py=bx,by
+ return x,y,turn
 def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None,omit=()):
  swaps=dict(swaps or {})
  if 'armour' in swaps:
@@ -45,12 +61,14 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
    x,y=c['bones'][v['bone']];a,b=v['anchor']
    r=c['parts'].get(key,v)['rotation'] if slot=='weapon' else v['rotation']
    if slot=='hand_grip':r+=c['parts'].get('weapon',sources[weapon]['parts']['weapon'])['rotation']
-   if angles:r+=angles.get(key,0)
+   if angles and v['bone'] in c.get('parents',{}):
+    x,y,turn=joint(c,v['bone'],angles);r+=turn
+   elif angles:r+=angles.get(key,0)
    if r:
     t=math.radians(r);dx=im.width/2-a*S;dy=im.height/2-b*S
     im=im.rotate(-r,Image.Resampling.BICUBIC,expand=True)
     xy=(round(x*S+dx*math.cos(t)-dy*math.sin(t)-im.width/2),round(y*S+dx*math.sin(t)+dy*math.cos(t)-im.height/2))
-   else:xy=((x-a)*S,(y-b)*S)
+   else:xy=(round((x-a)*S),round((y-b)*S))
    layers.append((im,xy))
  rects=[]
  for im,(x,y) in layers:
