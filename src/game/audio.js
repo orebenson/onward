@@ -5,9 +5,9 @@
 let AC=null,NOISE=null;
 // Music and sound effects mute separately. The old single key still counts for both until a new key is saved, so
 // players who had sound off stay silent.
-function readMutes(st){try{const old=st.getItem("onward_mute")==="1",f=k=>{const v=st.getItem(k);return v===null?old:v==="1"};
+function readMutes(getStore){try{const st=getStore(),old=st.getItem("onward_mute")==="1",f=k=>{const v=st.getItem(k);return v===null?old:v==="1"};
   return{sfx:f("onward_mute_sfx"),music:f("onward_mute_music")}}catch(e){return{sfx:false,music:false}}}
-let{sfx:sfxMuted,music:musicMuted}=readMutes(localStorage);
+let{sfx:sfxMuted,music:musicMuted}=readMutes(()=>localStorage);
 const anySound=()=>!sfxMuted||!musicMuted;
 // iPhone (Safari and above all a home-screen app): Web Audio starts in the "ambient" session, which the silent switch
 // mutes, and it may only start or resume inside a touchend/click (pointerdown and touchstart do not count). It is also
@@ -69,7 +69,7 @@ function musicTick(dt){
   const boss=G.enemies.find(e=>e.boss&&e.dead<=0);
   const low=G.dead<=0&&(G.hp<=stats.maxHp*.25||(boss&&boss.hp<=boss.maxHp*.2));
   const bt=Math.floor(G.t/.785);if(low&&bt!==beatN)sfx("beat");beatN=bt;
-  musicUpdate(dt);
+  try{musicUpdate(dt/Math.max(1,speed))}catch(e){} // music must never stop the game loop; speed x2/x3 calls update() more than once a frame
 }
 const sfxBtn=$("#sfxMute"),musicBtn=$("#musicMute");
 function muteShow(){sfxBtn.textContent=sfxMuted?"\u{1F507} SFX OFF":"\u{1F50A} SFX ON";musicBtn.textContent=musicMuted?"\u{1F507} MUSIC OFF":"\u{1F3B5} MUSIC ON"}

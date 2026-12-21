@@ -797,11 +797,13 @@ function mute() {
   const {check} = bot;
   const store = o => ({getItem:k=>k in o?o[k]:null});
   // The bot sets the legacy key, so a legacy mute must silence both.
-  let m = readMutes(store({onward_mute:"1"}));
+  let m = readMutes(()=>store({onward_mute:"1"}));
   check(m.sfx && m.music, "Legacy mute should mute both");
-  m = readMutes(store({}));
+  m = readMutes(()=>store({}));
   check(!m.sfx && !m.music, "Fresh state should be unmuted");
-  m = readMutes(store({onward_mute:"1",onward_mute_music:"0"}));
+  m = readMutes(()=>{ throw new Error("storage blocked"); });
+  check(!m.sfx && !m.music, "Blocked storage must not throw");
+  m = readMutes(()=>store({onward_mute:"1",onward_mute_music:"0"}));
   check(m.sfx && !m.music, "New keys override the legacy key");
   check(sfxMuted && musicMuted, "Page should start muted under the legacy key");
   const save = localStorage.getItem("onward_v1");
@@ -952,7 +954,41 @@ async function musicRender() {
   return out;
 }
 
-const cases = {musicRender, musicPlay, musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+// Fixes from the branch review: game speed, a short-lived boss corpse and exceptions in the audio path.
+function musicFixes() {
+  const {check} = bot;
+  const mk = () => { const n = {connect(x){return x||n}, start(){}, stop(){}, type:"", buffer:null,
+    frequency:{value:0,setValueAtTime(){},exponentialRampToValueAtTime(){}},
+    gain:{value:1,setValueAtTime(){},exponentialRampToValueAtTime(){},linearRampToValueAtTime(){}}}; return n; };
+  const fake = () => { AC = {currentTime:0, state:"running", destination:mk(), createGain:mk, createOscillator:mk, createBiquadFilter:mk, createBufferSource:mk}; NOISE = {}; musicMuted = false; MUS.ac = null; MUS.pos = 0; MUS.next = 0; MUS.pending = []; MUS.log = []; MUS.last = null; MUS.killPending = false; };
+  const foe = (x={}) => ({x:G.hx+100, dead:0, hp:10, maxHp:10, ...x});
+  G.dead = 0; G.dist = 10; G.enemies = [];
+  // Speed x3 runs update() three times a frame; the song must still advance one frame of real time.
+  const at = n => { fake(); const was = speed; speed = n; for (let i=0;i<n;i++) musicTick(1/30); speed = was; return MUS.pos; };
+  check(Math.abs(at(3)-at(1)) < 1e-9, "Music tempo follows game speed");
+  // A boss corpse that lives for a single frame still earns the victory bar and stinger.
+  fake();
+  const boss = foe({boss:true, rig:RIG.manifest.enemies.big[0]});
+  G.enemies = [boss];
+  const run = (seconds) => { for (let i=0;i<seconds*30;i++) { AC.currentTime += 1/30; musicTick(1/30); } };
+  run(6);
+  check(MUS.log[MUS.log.length-1].intensity === "boss", "Boss bar before the kill");
+  boss.dead = .001; AC.currentTime += 1/30; musicTick(1/30);   // one frame of corpse
+  G.enemies = [];
+  run(8);
+  check(MUS.log.some(b => b.intensity === "kill"), "Kill bar missed: " + JSON.stringify(MUS.log.map(b=>b.intensity)));
+  check(MUS.log[MUS.log.length-1].intensity === "explore", "Back to explore after the kill");
+  // An exception in the music path must never reach the game loop.
+  fake();
+  const real = musicUpdate;
+  musicUpdate = () => { throw new Error("audio failure"); };
+  let threw = false; try { musicTick(1/30); } catch (e) { threw = true; }
+  musicUpdate = real;
+  check(!threw, "musicTick let an audio exception out");
+  return {};
+}
+
+const cases = {musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

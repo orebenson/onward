@@ -87,7 +87,7 @@ function musicBar(st){
 const MUSIC_VOL=1.6,LOOKAHEAD=.3; // master level; how far ahead of the audio clock notes are queued (s)
 const WAVE={pluck:"triangle",bell:"sine",heavy:"sawtooth",wet:"sine",glass:"sine",drone:"sawtooth"};
 const LOWPASS={heavy:900,drone:500};
-const MUS={pos:0,next:0,pending:[],log:[],last:null,ac:null,gain:null};
+const MUS={pos:0,next:0,pending:[],log:[],last:null,ac:null,gain:null,killPending:false};
 let musicGain=null;
 function musicOut(){
   if(MUS.ac!==AC){MUS.ac=AC;musicGain=AC.createGain();musicGain.connect(AC.destination);MUS.pending.length=0;MUS.next=Math.ceil(MUS.pos/4)}
@@ -124,20 +124,23 @@ let musicBpmNow=90;
 function musicUpdate(dt){
   if(!AC)return;
   const out=musicOut();out.gain.value=musicMuted?0:MUSIC_VOL;
-  if(musicMuted||AC.state!=="running"){MUS.pending.length=0;MUS.next=Math.ceil(MUS.pos/4);return}
+  if(musicMuted||AC.state!=="running"){MUS.pending.length=0;MUS.next=Math.ceil(MUS.pos/4);MUS.killPending=false;return}
   const intensity=musicIntensity(),bossy=intensity==="boss"||intensity==="phase2"||intensity==="final";
   const bossFoe=bossy&&G.enemies.find(e=>e.boss&&e.dead<=0);
   const st={intensity,biome:biomeAt(G.dist),boss:bossFoe?String(bossFoe.rig):null,bar:0};
+  // A boss corpse lasts well under a bar, so remember the kill until the next bar is generated.
+  if(intensity==="kill"&&MUS.last!=="kill")MUS.killPending=true;
   musicBpmNow=musicBpm(st);
   MUS.pos+=Math.max(0,dt)*musicBpmNow/60;
   const lookBeats=LOOKAHEAD*musicBpmNow/60;
   while(MUS.next*4<=MUS.pos+lookBeats){
     const bar=MUS.next++;st.bar=bar;
+    const heard=MUS.killPending?"kill":intensity;MUS.killPending=false;st.intensity=heard;
     for(const e of musicBar(st))MUS.pending.push({...e,beat:bar*4+e.at});
     // A short rising stinger over the silent bar after a boss falls, once per kill.
-    if(intensity==="kill"&&MUS.last!=="kill")for(let i=0;i<3;i++)MUS.pending.push({layer:"arp",freq:scaleFreq(PALETTES[st.biome].root*4,PALETTES[st.biome].mode,i*2),dur:3,vol:.06,beat:bar*4+i*.4});
-    MUS.last=intensity;
-    MUS.log.push({beat:bar*4,intensity,biome:st.biome});if(MUS.log.length>16)MUS.log.shift();
+    if(heard==="kill"&&MUS.last!=="kill")for(let i=0;i<3;i++)MUS.pending.push({layer:"arp",freq:scaleFreq(PALETTES[st.biome].root*4,PALETTES[st.biome].mode,i*2),dur:3,vol:.06,beat:bar*4+i*.4});
+    MUS.last=heard;
+    MUS.log.push({beat:bar*4,intensity:heard,biome:st.biome});if(MUS.log.length>16)MUS.log.shift();
   }
   const timbre=PALETTES[st.biome].timbre;
   for(let i=MUS.pending.length-1;i>=0;i--){

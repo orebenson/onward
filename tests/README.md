@@ -38,6 +38,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `musicLogic` checks the 12 biome palettes, biome looping, stable boss themes and the intensity states.
 - `musicBars` checks the layers, note events and tempo for every intensity and biome.
 - `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line changes, suspended or muted contexts and odd boss ids.
+- `musicFixes` checks that music tempo ignores game speed, that a one-frame boss corpse still gets the victory bar, and that audio exceptions never reach the game loop.
 - `musicRender` renders each intensity offline and fails on silence, NaN or clipping.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
