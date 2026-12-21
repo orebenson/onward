@@ -466,6 +466,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Approved creature budget
 
+**Decided · new enemies paused (owner, 2026-12-21).** Work on fixing existing creatures first. G5, W6, W7, W8, W9 and the releases that need them (R6–R11) are deferred, not cancelled. The ART queue continues. The 14 deferred redraws stay deferred.
+
 **Decided · 17 character builds instead of 34.** Prioritise distinctive, intricate designs. This selection supersedes the earlier full-roster redraw. Keep all shipped creatures playable. Preserve every gameplay ticket, all eight World encounters, the finale, the equipment and move schedules, and the [large enemy design standard](../rig/OUTLINE.md#large-enemy-design-standard).
 
 | Category | Existing designs to rebuild | New designs | Builds |
@@ -947,6 +949,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Owner paused new enemies: G5, W6–W9 and R6–R11 deferred. Existing creature art continues.
 - Approved the [17-build creature budget](#approved-creature-budget). Deferred 14 redraws and two future field foes. W6 reuses Hollow Gaze. Kept the generation checks, gameplay queue, progression and existing roster intact.
 - GAME-00 Measured five independent seed-17 campaign runs at 30 Hz through first death. Fully painted runBasic matched the paint-skipping replay exactly. Recorded hits, avoided beats, low stamina taps, equipment changes, area composition and boss timing. No gameplay changes.
 - ART-00b added deterministic neutral stills, silhouette overlap, surviving contrast by region and staged camera crops. Inspected 54 large rigs and 36 chapter views. Three near-identical pairs were flagged at 94% overlap. These are diagnostic warnings.
