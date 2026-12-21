@@ -176,12 +176,12 @@
   "crown": {
    "bone": "crown",
    "size": [
-    62,
-    38
+    64,
+    49
    ],
    "anchor": [
-    30,
-    30
+    31,
+    41
    ],
    "rotation": 0
   },
@@ -224,12 +224,12 @@
   "arm_near": {
    "bone": "arm_near",
    "size": [
-    80,
-    104
+    81,
+    98
    ],
    "anchor": [
     40,
-    54
+    47
    ],
    "rotation": 0
   },

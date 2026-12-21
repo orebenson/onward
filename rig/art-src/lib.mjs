@@ -56,6 +56,7 @@ export function seal(x,y,r,lit=1,rot=0,mat=BRONZE){
  const notch=[t(-150,1.05),t(-135,.62),t(-120,1.05)];let s='';
  const disc=ring(x,y,r,28);
  s+=solid(disc,mat,{k:r*.13,ink:N?.45:Math.min(1.4,r*.18)});
+ if(!N){const D=k=>[t(-90,k*1.1),t(0,k),t(90,k*1.1),t(180,k)];return solid(disc,mat,{flat:true,ink:1.2})+fill(D(.72),g.m)+fill([t(-90,.79),t(180,.72),t(90,.79)],g.l)}
  s+=fill(ring(x,y,r*.7,24),INK)+fill(ring(x,y,r*.6,24),N?DARK.s:DARK.d);
  for(const a of [-90,30,150]){s+=fill([t(a-13,.68),t(a-6,.3),t(a+6,.3),t(a+13,.68)],lit?g.s:mat.s);if(N)s+=line([t(a-9,.62),t(a-4,.36)],r*.03,g.l)}
  const dia=k=>[t(-90,k*1.12),t(0,k),t(90,k*1.12),t(180,k)];
@@ -81,7 +82,17 @@ export function chain(a,b,n,r=1.6,mat=BRONZE){let s='';const ang=Math.atan2(b[1]
 }
 // Carved procession figures. x,y = feet, h = height, kinds differ in robe, burden and gait.
 export function figure(x,y,h,kind=0,flip=false,mat=STONE){
- const u=h/10,g=[];const L=(d,w=.5,c=INK)=>g.push(line(d,w,c)),F=(d,c)=>g.push(fill(d,c)),I=N?.55:.9;
+ const u=h/10,g=[];
+ if(!N){ // body scale: one clean robe, a head and the burden
+  const F=(d,c)=>g.push(fill(d,c)),hd=(a,b)=>F(ring(a,b,1.25,12),mat.l);
+  if(kind===5){F([[-4,-6],[2.4,-6],[3.6,-7.4],[5.4,-6],[5,-4.2],[3,-3.2],[3,0],[1.4,0],[1.4,-2.6],[-2,-2.6],[-2,0],[-3.6,0]],mat.m);F([[-4,-6],[2.4,-6],[3.6,-7.4],[4.2,-6.8],[2.8,-5],[-4,-4.8]],mat.l)}
+  else{const k=kind===4?.75:1;F([[-1.5,-6.8*k],[1.5,-6.8*k],[2.6,0],[-2.4,0]],mat.m);F([[-1.5,-6.8*k],[-.1,-6.8*k],[-.4,0],[-2.4,0]],mat.l);hd(0,-8.2*k);
+   if(kind===0)F([[2.6,-10],[3.5,-10],[3.5,0],[2.6,0]],BRONZE.m);
+   if(kind===3){F([[2.6,-10.4],[3.3,-10.4],[3.3,0],[2.6,0]],BRONZE.m);F([[3.3,-10.4],[6.4,-10],[6.4,-6],[3.3,-6]],CLOTH.m)}
+   if(kind===1)F([[-3,-11.2],[3,-11.2],[1.8,-9.6],[-1.8,-9.6]],BRONZE.m);
+   if(kind===2)F(ring(2.6,-4.2,2,16),BRONZE.m)}
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(flip?-u:u)} ${f(u)})">${g.join('')}</g>`}
+const L=(d,w=.5,c=INK)=>g.push(line(d,w,c)),F=(d,c)=>g.push(fill(d,c)),I=N?.55:.9;
  const body=(d)=>{F(d,INK);g.push(solid(d,mat,{k:.55,ink:I*.6}))};
  const head=(hx,hy,hat=0)=>{F(ring(hx,hy,1.55,12),INK);F(ring(hx,hy,1.05,12),mat.l);F([[hx+.8,hy-.35],[hx+1.75,hy+.15],[hx+.8,hy+.5]],mat.l);
   if(hat===1)F([[hx-1.3,hy-.4],[hx-1.7,hy-2.3],[hx+.2,hy-1.7],[hx+1.1,hy-2.5],[hx+1.2,hy-.5]],N?BRONZE.m:mat.m);
@@ -113,12 +124,15 @@ export function figure(x,y,h,kind=0,flip=false,mat=STONE){
 export function frieze(q,kinds,{mat=STONE,flip=false,rail=.12,bg=DARK}={}){
  let s=fill(q,INK)+clip(q,fill(sub(q,.01,.04,.99,.96),bg.s)+fill(sub(q,.01,.04,.99,.3),bg.d));
  const h=Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1]),a=Math.atan2(q[2][1]-q[3][1],q[2][0]-q[3][0])*180/Math.PI;
+ // the rest of the procession recedes in low relief behind the leaders
+ if(!N)for(let i=0;i<kinds.length*3+1;i++){const [x,y]=quadAt(q,(i+.35)/(kinds.length*3+1),1-rail),t=h*(.52+.06*(i%3)),c=i%2?'#525a7c':'#5b6385';s+=fill([[x-t*.13,y-t*.7],[x+t*.13,y-t*.7],[x+t*.25,y],[x-t*.23,y]],c)+fill(ring(x,y-t*.82,t*.12,10),c)+(i%3===1?fill([[x+t*.28,y-t*1.1],[x+t*.36,y-t*1.1],[x+t*.36,y],[x+t*.28,y]],c):i%3===2?fill([[x-t*.3,y-t*1.15],[x+t*.3,y-t*1.15],[x+t*.16,y-t*.98],[x-t*.16,y-t*.98]],c):'')}
  kinds.forEach((k,i)=>{if(k==null)return;const [x,y]=quadAt(q,(i+.5)/kinds.length,1-rail);s+=`<g transform="rotate(${f(a)} ${f(x)} ${f(y)})">${figure(x,y,h*(1-2*rail)*.86,k,flip,mat)}</g>`});
  for(const [v0,v1] of [[0,rail],[1-rail,1]]){s+=solid(sub(q,0,v0,1,v1),BRONZE,{k:h*.025,ink:N?.28:.7});if(N)s+=rivets(quadAt(q,.05,(v0+v1)/2),quadAt(q,.95,(v0+v1)/2),kinds.length+1,h*.025)}
  return clip(q,s);
 }
 // Broken stair climbing from a to b, treads facing the light. gaps = missing steps.
 export function stairs(a,b,n,w,gaps=[],mat=STONE){
+ if(!N){n=Math.max(3,Math.round(n/3));gaps=[]}
  let s='';const dx=(b[0]-a[0])/n,dy=(b[1]-a[1])/n;
  for(let i=0;i<n;i++){const x=a[0]+dx*i,y=a[1]+dy*i,g=gaps.includes(i),h=-dy,ww=w*(g?.42:1-.012*i);
   const rise=[[x,y+dy*.05],[x+ww,y+dy*.05],[x+ww,y+h*1.1],[x,y+h*1.1]];
@@ -129,12 +143,15 @@ export function stairs(a,b,n,w,gaps=[],mat=STONE){
  return s;
 }
 // Coursed masonry in a quad. rows: arrays of relative widths. holes: "r,c" recesses showing the frame behind.
-export function masonry(q,rows,{mat=STONE,alt=STONE2,holes=[],seed=3,ink}={}){
- const r=rng(seed);let s=fill(q,INK),v=0;const H=rows.length;
+export function masonry(q,rows,{mat=STONE,alt=STONE2,holes=[],seed=3,ink,low}={}){
+ const r=rng(seed);
+ // At full-body size only large courses survive, so the ordinary tier sets fewer, bigger blocks.
+ if(!N){rows=low||rows.filter((_,i)=>i%2===0).map((w,i)=>w.length>2?[w[0]+w[1]*(.4+i%2*.5),w[1]*.6+w[2]+(w[3]||0)]:w);holes=[]}
+ let s=fill(q,INK),v=0;const H=rows.length;
  rows.forEach((row,j)=>{const sum=row.reduce((a,b)=>a+b,0);let u=0;row.forEach((w,i)=>{const u1=u+w/sum,b=sub(q,u,j/H,u1,(j+1)/H),hole=holes.includes(j+','+i);
   const m=r()<.33?alt:mat,sz=Math.hypot(b[3][0]-b[0][0],b[3][1]-b[0][1]);
   if(hole){s+=fill(b,DARK.d)+solid(sub(b,.32,-.1,.58,1.1),BRONZE,{k:.35,ink:N?.3:.7})+(N?rivet(...quadAt(b,.45,.25),.38)+rivet(...quadAt(b,.45,.75),.38)+fill(sub(b,.66,.66,.96,1),STONE2.s)+fill(sub(b,.7,.52,.9,.72),STONE2.m):'')}
-  else{s+=solid(chips(b,17+j*31+i*7+seed,sz*.1,.5),m,{k:N?.42:1.1,ink:ink??(N?.3:.85)});
+  else{s+=solid(N?chips(b,17+j*31+i*7+seed,sz*.1,.5):b,m,{k:N?.42:1.8,ink:ink??(N?.3:1.05)});
    if(N){const z=r(),c=quadAt(b,.3+r()*.4,.35+r()*.3);
     if(z<.3)s+=crack([quadAt(b,.2+r()*.5,.02),c,quadAt(b,.3+r()*.5,.8+r()*.2)],.32);
     else if(z<.6)s+=line([quadAt(b,.16,.3),quadAt(b,.42,.27)],.16,m.s)+line([quadAt(b,.5,.7),quadAt(b,.8,.73)],.16,m.s)+line([quadAt(b,.24,.42),quadAt(b,.33,.42)],.14,m.l);
