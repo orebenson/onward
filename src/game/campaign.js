@@ -75,6 +75,8 @@ function spawnEncounter(dt){
     if(rig){
       if(!S.chapter.pending&&!beginChapterSlot(G.nextBoss))return;
       boss.chapterAt=G.nextBoss;
+      const phases=RIG.chars[rig].colossal;
+      if(phases)startColossal(boss,phases);
     }
     G.enemies.push(boss);bossIntro(boss);
     G.nextBoss=rig?Math.max(G.nextBoss+500,(Math.floor(G.dist/500)+1)*500):G.nextBoss+500;G.nextSpawn=G.dist+20;
@@ -126,6 +128,19 @@ function spawnEncounter(dt){
 
 function update(dt){
   G.t+=dt;
+  if(G.reveal){
+    const boss=G.reveal;
+    boss.revealTime+=dt;
+    G.walk=false;
+    updateFx(dt);
+    if(boss.revealTime>=1.8){
+      G.enemies=G.enemies.filter(e=>e!==boss);
+      G.reveal=null;
+      G.pan=G.pullback=0;
+      G.nextSpawn=Math.max(G.nextSpawn,G.dist+20);
+    }
+    return;
+  }
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
   if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.hs="enter";G.hx=-50}
@@ -140,7 +155,7 @@ function update(dt){
   const busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter")); // fighting, out-of-reach dashes included
   {const f=Math.pow(.985,dt);G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f}
   if(G.mod==="burn"&&busy&&G.inv<=0){G.hp-=stats.maxHp*.01*dt;if(G.hp<=0){G.hp=0;die();return}} // 1% of max HP per second, guard does not help
-  G.walk=!inRange&&(G.hs==="home"||G.hs==="enter");
+  G.walk=!tgt?.colossal&&!inRange&&(G.hs==="home"||G.hs==="enter");
   const altitude=RIG.chars[S.look.armour]?.flight?1:0;
   G.lift+=clamp(altitude-G.lift,-dt*6,dt*3);
   const mod=biomeMod();
@@ -159,7 +174,7 @@ function update(dt){
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1))}}
   G.lunge=Math.max(0,(G.lunge||0)-dt);
-  const lunging=G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
+  const lunging=!tgt?.colossal&&G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
   if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
     if(!Object.values(CHAPTER_RIGS).includes(practice)&&Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){

@@ -231,17 +231,19 @@ function drawBossBar(c){
   const dt=Math.min(.1,Math.max(0,G.t-(e.ghostT??G.t)));e.ghostT=G.t;
   const hp=Math.max(0,e.hp),f=hp/e.maxHp;
   e.ghost=e.ghost==null||hp>=e.ghost?hp:Math.max(hp,e.ghost-e.maxHp*.3*dt);
-  const x=8,y=58,w=W-16,h=9,p2=f<=.5;
+  const x=8,y=58,w=W-16,h=9,p2=e.colossal?e.phase>1:f<=.5;
   c.save();c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
   c.font="400 11px 'Russo One',sans-serif";c.lineWidth=4;c.strokeStyle="#180d27";
-  const label=enemyName(e.rig).toUpperCase()+(p2?"  ·  PHASE 2":"");
+  const label=enemyName(e.rig).toUpperCase()+(p2?"  ·  PHASE "+(e.colossal?e.phase:2):"");
   c.strokeText(label,W/2,y-7);c.fillStyle=p2?"#ff8a5a":"#ffe2a0";c.fillText(label,W/2,y-7);
   c.fillStyle="#000b";c.fillRect(x-1.5,y-1.5,w+3,h+3);
   c.fillStyle="#fff4cc";c.fillRect(x,y,w*clamp(e.ghost/e.maxHp,0,1),h); // ghost: the chunk just lost
   c.fillStyle=p2?"#e0603a":"#e0b04a";c.fillRect(x,y,w*clamp(f,0,1),h);
   if(e.plateMax){c.fillStyle="#e4ecf2";c.fillRect(x,y+h-3,w*clamp(e.plate/e.plateMax,0,1),3)} // steel strip along the bar's lower edge: the plate, until it breaks
   c.fillStyle="#0006";for(let i=1;i<10;i++)c.fillRect(x+w*i/10-.5,y,1,h); // ten segments
-  c.fillStyle=p2?"#fff":"#ff8a5a";c.fillRect(x+w/2-1.5,y-3,3,h+6); // phase notch
+  c.fillStyle=p2?"#fff":"#ff8a5a";if(e.colossal){
+    for(const phase of e.colossal.slice(1))c.fillRect(x+w*phase.at-1.5,y-3,3,h+6);
+  }else c.fillRect(x+w/2-1.5,y-3,3,h+6);
   c.restore();
 }
 // Arena dressing (plan step 1d): while a boss is alive the lane takes a vignette in the boss's own hue and embers drift up.

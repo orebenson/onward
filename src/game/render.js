@@ -134,7 +134,8 @@ function render(){
     c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";
     c.fillStyle=now?"#ffda54":e.breakable?"#7dffda":"#fff";
     const label=(MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
-    c.strokeText(label,10,76);c.fillText(label,10,76);
+    const cueY=e.colossal?86:76;
+    c.strokeText(label,10,cueY);c.fillText(label,10,cueY);
     c.restore();
   }
 }

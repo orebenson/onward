@@ -59,12 +59,12 @@ const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are n
 // It can be used again shortly after landing, so it cannot be chained into permanent safety.
 const DODGE_T=.4,DODGE_SAFE=.3,DODGE_REST=.2,DODGE_BACK=52;
 function dodgeTap(){
-  if(G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
+  if(G.reveal||G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
   G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_SAFE);G.dodged=false;
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
 function attackTap(){
-  if(G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
+  if(G.reveal||G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
   if(G.stamina!=null){ // Rig Studio rehearses a single exchange without a stamina pool.
     if(G.stamina<ATTACK_COST)return;
@@ -172,7 +172,7 @@ const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIN
 // cooldown stats as before); G.cd holds seconds left per move and is not saved.
 const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
 function useMove(id){
-  if(!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
+  if(G.reveal||!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
   for(const e of G.enemies)if(e.breakable&&!e.dead)breakCast(e);
   G.cd[id]=moveCd(id);fireMove(id,stats.moves[id]);
 }
@@ -221,14 +221,28 @@ function killEnemy(e){
   if(e.chapterAt&&!finishChapterSlot(e.chapterAt))return;
   e.dead=.001;hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
-  if(e.boss){if(!practice)beastLog(e);G.fails=0;sfx("slam");killCam(e);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}
-  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.x)}
+  if(e.boss){
+    if(!practice)beastLog(e);
+    G.fails=0;sfx("slam");
+    if(e.colossal){
+      G.reveal=e;e.revealTime=0;
+      e.atk=e.hurt=e.ko=0;e.signature=null;e.breakable=false;
+      G.shots.length=0;G.meteorCast=G.scene=G.bossCard=G.impactFrame=null;
+      G.shake=G.zoom=G.lunge=0;
+      G.hs="home";G.hx=HX;G.hitDone=true;G.atkAnim=G.chainT=0;
+    }else{
+      killCam(e);
+      impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));
+    }
+    toast(enemyName(e.rig)+" defeated!","#ffd95a");
+  }
+  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.colossal?W*.65:e.x)}
 }
 function updateFx(dt){
   G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);
-  G.counterT=Math.max(0,(G.counterT||0)-dt);moonUpdate(dt);lootUpdate(dt);musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
+  G.counterT=Math.max(0,(G.counterT||0)-dt);if(!G.reveal){moonUpdate(dt);lootUpdate(dt)}musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
   G.streakT=Math.max(0,(G.streakT||0)-dt);
-  for(const e of G.enemies)if(e.boss&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&G.dist>=BOSS_ADDS_FROM)summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
+  for(const e of G.enemies)if(e.boss&&!e.colossal&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&G.dist>=BOSS_ADDS_FROM)summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   for(const e of G.enemies)if(e.boss&&e.p2&&e.dead<=0&&!reducedEffects&&(e.ember=(e.ember||0)-dt)<=0){e.ember=.07;burst(e.x+rnd(-30,30)*e.size,GY-rnd(10,90)*Math.min(e.size,1.6),"#ff7a2a",1)} // ember aura
   if(G.bossCard&&(G.bossCard.t+=dt)>=BOSS_INTRO)G.bossCard=null;
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);
@@ -239,7 +253,7 @@ function updateFx(dt){
   const boss=G.enemies.find(e=>e.boss);
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
-  if(boss){
+  if(boss&&(!boss.colossal||G.reveal)){
     const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
     const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);
     const gap=Math.min(meleeRange(boss),heroReach(boss)-2)-foeFront(boss);
@@ -247,8 +261,15 @@ function updateFx(dt){
     target=Math.max(0,tall-1,wide-1);
     const overhang=(right-RIG.master.ground[0])*k-foeFront(boss);
     pan=Math.max(0,target*VIEW_W*.34-overhang*.65);
+    if(G.reveal){
+      // Zoom around the shared ground line. Keep both hero and full rig in view.
+      const min=Math.min(HX-70,boss.x-(right-RIG.master.ground[0])*k);
+      const max=boss.x-(left-RIG.master.ground[0])*k;
+      pan=(min+max-W)/2;
+      target=Math.max(target,(max-min)/(.85*VIEW_W)-1);
+    }
   }
-  const ease=1-Math.exp(-dt*4);
+  const ease=G.reveal&&reducedEffects?1:1-Math.exp(-dt*4);
   G.pullback+=(target-G.pullback)*ease;
   G.pan+=(pan-G.pan)*ease;
   G.zoom*=Math.exp(-dt*9);
