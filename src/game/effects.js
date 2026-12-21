@@ -612,6 +612,11 @@ function drawChapterTell(c,e){
     c.moveTo(-84,23);c.lineTo(-43,-43);c.lineTo(31,-68);c.lineTo(86,23);c.closePath();
     c.fill();c.stroke();c.restore();
   }
+  if(e.p.chapter==="W5"&&!reducedEffects){
+    // Ripples run under the unchanged stage; they are scenery and never mark a hit.
+    c.strokeStyle="rgba(127,240,224,.35)";c.lineWidth=2;
+    for(let i=0;i<2;i++){const r=((G.t*.6+i*.5)%1)*160;c.beginPath();c.ellipse(HX+120,GY+6,r,r*.12,0,0,TAU);c.stroke()}
+  }
   c.lineWidth=4;c.strokeStyle="#ffe39a";
   c.beginPath();c.arc(p.x,p.y,19,0,TAU);c.stroke();
   if(e.atk&&e.hit<e.hits.length&&!kingFeint(e)){ // a feint never marks the ground
@@ -655,12 +660,53 @@ function drawChapterTell(c,e){
   c.restore();
 }
 
+// The sea over the Abyssal One drains during the reveal, uncovering the body on the ocean floor.
+function drawDrain(c,e){
+  const q=clamp(e.revealTime/1.2,0,1);
+  if(q>=1)return;
+  // Screen space, so the sea fills the view however far the camera has pulled back.
+  const k=cv.width/W,ground=c.getTransform().transformPoint(new DOMPoint(0,GY)).y/k,top=ground*q;
+  c.save();c.setTransform(k,0,0,k,0,0);
+  c.fillStyle="rgba(30,70,120,.62)";c.fillRect(0,top,W,ground-top);
+  c.strokeStyle="#9fe0f0";c.lineWidth=3;c.beginPath();
+  for(let x=0;x<=W;x+=20)c.lineTo(x,top+(reducedEffects?0:4*Math.sin(x*.08+G.t*6)));
+  c.stroke();c.restore();
+}
 const HUD_CLEAR=96; // screen y below the boss bar and the attack cue at y 86
 function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(e.p.chapter==="W4"){
+  if(e.p.chapter==="W5"){
+    const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
+    const piece=(part,x,y,s)=>{const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];if(!im)return;
+      c.save();c.translate(x,y);c.scale(-s,s);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()};
+    if(move==="LASH"){
+      // Four suckers close in order; the lash falls when the last one shuts.
+      for(let i=0;i<4;i++){const shut=q>.15+.18*i,x=HX+150-38*i,y=GY-250+18*i;
+        c.fillStyle=shut?"#7a3c6a":"#f0b8d8";c.strokeStyle="#21182a";c.lineWidth=4;
+        c.beginPath();c.ellipse(x,y,16,shut?4:12,0,0,TAU);c.fill();c.stroke()}
+      piece("limb_near",HX+20,GY-560*(1-drop),4);ring("#ff4df5");
+    }else if(move==="INK JET"){
+      c.fillStyle="rgba(42,26,78,"+(.3+.6*q)+")";c.beginPath();c.arc(HX+230,GY-150,14+30*q,0,TAU);c.fill();ring("#7ff0e0");
+    }else if(move==="FIRST LIMB"||move==="SECOND LIMB"){
+      // Offset plants: the second limb's shadow is already on the road while the first is still down.
+      const second=move==="SECOND LIMB",x=HX+(second?24:-24);
+      c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(x,GY-6,26+70*q,7+11*q,0,0,TAU);c.fill();
+      piece(second?"limb_far":"limb_near",x,GY-600*(1-drop),4);ring(second?"#ffad33":"#ff4df5");
+    }else if(move==="SURGE"){
+      const x=HX+380*(1-q);
+      c.fillStyle="rgba(60,40,120,.7)";c.strokeStyle="#21182a";c.lineWidth=5;c.beginPath();c.moveTo(x+260,GY);
+      for(let i=0;i<=10;i++)c.lineTo(x+260-i*30,GY-36-30*Math.sin(Math.PI*i/10));
+      c.lineTo(x-40,GY);c.closePath();c.fill();c.stroke();ring("#b48cff");
+    }else if(move==="WHIRLPOOL"){
+      // The whirlpool contracts on the hero's own spot and never drags; only the final pulse is dangerous.
+      for(let i=0;i<3;i++){const r=(150-110*q)*(1-i*.25);
+        c.strokeStyle=i?"#4b2f86":"#7dffda";c.lineWidth=4;c.beginPath();
+        c.ellipse(HX,GY-8,r,r*.2,0,(reducedEffects?0:G.t*3)+i,(reducedEffects?0:G.t*3)+i+TAU*.8);c.stroke()}
+      ring("#7dffda");
+    }
+  }else if(e.p.chapter==="W4"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
     const piece=(part,x,y,s)=>{const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];if(!im)return;
       c.save();c.translate(x,y);c.scale(-s,s);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()};

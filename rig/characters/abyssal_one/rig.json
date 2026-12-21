@@ -1,0 +1,178 @@
+{
+  "id": "abyssal_one",
+  "combat": {
+    "family": "abyssal_one",
+    "chapter": "W5",
+    "height": 100,
+    "unlock": 24000,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.7,
+    "power": 1.8,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 128
+  },
+  "enemy": "big",
+  "parts": {
+    "mantle": {
+      "bone": "mantle",
+      "size": [
+        170,
+        144
+      ],
+      "anchor": [
+        90,
+        80
+      ],
+      "rotation": 0
+    },
+    "skirt": {
+      "bone": "skirt",
+      "size": [
+        134,
+        55
+      ],
+      "anchor": [
+        76,
+        36
+      ],
+      "rotation": 0
+    },
+    "limb_far": {
+      "bone": "limb_far",
+      "size": [
+        59,
+        75
+      ],
+      "anchor": [
+        12,
+        30
+      ],
+      "rotation": 0
+    },
+    "eye": {
+      "bone": "eye",
+      "size": [
+        87,
+        54
+      ],
+      "anchor": [
+        42,
+        30
+      ],
+      "rotation": 0
+    },
+    "limb_near": {
+      "bone": "limb_near",
+      "size": [
+        92,
+        93
+      ],
+      "anchor": [
+        14,
+        40
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "mantle": [
+      100,
+      90
+    ],
+    "skirt": [
+      90,
+      166
+    ],
+    "limb_far": [
+      150,
+      140
+    ],
+    "eye": [
+      118,
+      96
+    ],
+    "limb_near": [
+      144,
+      132
+    ]
+  },
+  "draw_order": [
+    "mantle",
+    "skirt",
+    "limb_far",
+    "eye",
+    "limb_near"
+  ],
+  "motion": {
+    "mantle": [
+      1,
+      2,
+      3
+    ],
+    "skirt": [
+      2,
+      4,
+      4
+    ],
+    "limb_far": [
+      2,
+      5,
+      10
+    ],
+    "eye": [
+      1,
+      2,
+      4
+    ],
+    "limb_near": [
+      2,
+      -6,
+      -14
+    ]
+  },
+  "prepare": {
+    "mantle": -2,
+    "skirt": 0,
+    "limb_far": -10,
+    "eye": -3,
+    "limb_near": 14
+  },
+  "points": {
+    "tentacle": [
+      206,
+      176
+    ],
+    "limb": [
+      176,
+      176
+    ],
+    "eye": [
+      118,
+      100
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "tentacle",
+      "pattern": "lash",
+      "label": "ANCHORED TENTACLE"
+    },
+    {
+      "at": 0.6,
+      "point": "limb",
+      "pattern": "limbs",
+      "label": "SECOND LIMB"
+    },
+    {
+      "at": 0.25,
+      "point": "eye",
+      "pattern": "whirl",
+      "label": "SURFACED EYE"
+    }
+  ]
+}
