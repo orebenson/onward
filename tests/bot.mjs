@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -1807,6 +1807,44 @@ async function spiderWeb(){
   return {web:1.6};
 }
 
+async function golemArcs(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
+  Object.assign(G,{dist:20500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!beastBosses().includes("thunder_golem")&&!Object.values(CHAPTER_RIGS).includes("thunder_golem"),"Released early");
+  // Muted: every beat must still be readable from the label and the strike art alone.
+  sfxMuted=musicMuted=true;
+  const texts=[],strikes=[],fill=CanvasRenderingContext2D.prototype.fillText,draw=drawWorldStrike;
+  CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
+  drawWorldStrike=(c,f,move,q)=>{strikes.push(move);return draw(c,f,move,q)};
+  const gaps=[];
+  try{
+    for(const phase of [1,2])for(const cycle of [0,1]){
+      if(phase===2&&e.phase===1){e.hp=.5*e.maxHp;updateColossal(e)}
+      beginAttack(e);
+      check(e.warnings.join()===(phase===1?"ROD DISCHARGE":"ARC,ARC"),"Warnings "+e.warnings);
+      for(const [n,at] of e.hits.entries()){
+        while(e.atk<at-.12){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        texts.length=strikes.length=0;(bot.draw||render)();
+        const label=e.warnings[n]+"  "+(n+1)+"/"+e.hits.length;
+        check(texts.some(t=>t.startsWith(label)),"Muted label "+label+JSON.stringify(texts.slice(0,30)));check(strikes.includes(e.warnings[n]),"Muted strike "+label+strikes);
+        const ready=G.dodgeT<=-DODGE_REST;dodgeTap();
+        check(ready&&G.hs==="dodge","Dodge not ready before "+label);
+        const hp=G.hp;while(e.hit<=n){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        check(G.hp===hp,"Beat landed through a dodge");
+      }
+      gaps.push(e.end-e.hits.at(-1));
+      while(e.atk){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+      check(G.dodgeT<=-DODGE_REST,"No dodge after recovery");
+    }
+  }finally{CanvasRenderingContext2D.prototype.fillText=fill;drawWorldStrike=draw}
+  // An undodged arc lands.
+  beginAttack(e);while(!e.hit){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+  check(G.hp<stats.maxHp,"Arc missed an idle hero");
+  return {gaps};
+}
+
 async function trollRecovery(){
   const {check}=bot;
   const e=makeEnemy(10,true,"mountain_troll"),phases=RIG.chars.mountain_troll.colossal;
@@ -1936,7 +1974,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

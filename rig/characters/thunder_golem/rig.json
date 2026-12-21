@@ -1,0 +1,191 @@
+{
+  "id": "thunder_golem",
+  "combat": {
+    "family": "thunder_golem",
+    "chapter": "L7",
+    "height": 40,
+    "unlock": 20500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.45,
+    "power": 1.65,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.78,
+    "cooldown": 1.25,
+    "frontExtent": 108
+  },
+  "enemy": "big",
+  "parts": {
+    "leg_far": {
+      "bone": "leg_far",
+      "size": [
+        56,
+        57
+      ],
+      "anchor": [
+        27,
+        9
+      ],
+      "rotation": 0
+    },
+    "arm_far": {
+      "bone": "arm_far",
+      "size": [
+        100,
+        141
+      ],
+      "anchor": [
+        6,
+        40
+      ],
+      "rotation": 0
+    },
+    "leg_near": {
+      "bone": "leg_near",
+      "size": [
+        67,
+        58
+      ],
+      "anchor": [
+        35,
+        14
+      ],
+      "rotation": 0
+    },
+    "torso": {
+      "bone": "torso",
+      "size": [
+        131,
+        101
+      ],
+      "anchor": [
+        67,
+        61
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        69,
+        82
+      ],
+      "anchor": [
+        28,
+        57
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        143,
+        70
+      ],
+      "anchor": [
+        9,
+        8
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "leg_far": [
+      78,
+      140
+    ],
+    "arm_far": [
+      124,
+      82
+    ],
+    "leg_near": [
+      112,
+      144
+    ],
+    "torso": [
+      100,
+      112
+    ],
+    "head": [
+      132,
+      62
+    ],
+    "arm_near": [
+      74,
+      86
+    ]
+  },
+  "draw_order": [
+    "leg_far",
+    "arm_far",
+    "leg_near",
+    "torso",
+    "head",
+    "arm_near"
+  ],
+  "motion": {
+    "leg_far": [
+      0,
+      6,
+      0
+    ],
+    "arm_far": [
+      2,
+      4,
+      8
+    ],
+    "leg_near": [
+      0,
+      -4,
+      0
+    ],
+    "torso": [
+      1,
+      3,
+      4
+    ],
+    "head": [
+      2,
+      4,
+      8
+    ],
+    "arm_near": [
+      2,
+      -6,
+      -14
+    ]
+  },
+  "prepare": {
+    "leg_far": 0,
+    "arm_far": -10,
+    "leg_near": 0,
+    "torso": -4,
+    "head": -6,
+    "arm_near": 14
+  },
+  "points": {
+    "rod": [
+      206,
+      170
+    ],
+    "chest": [
+      116,
+      96
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "rod",
+      "pattern": "discharge",
+      "label": "ROD DISCHARGE"
+    },
+    {
+      "at": 0.5,
+      "point": "chest",
+      "pattern": "arcs",
+      "label": "CHAINED ARCS"
+    }
+  ]
+}

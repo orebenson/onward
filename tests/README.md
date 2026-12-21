@@ -33,7 +33,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.
 - `foreshadow` checks the 12 km threshold, field rotation, gear visibility and independent grounded drops.
-- `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm, Infernal Titan, Abyssal Spider and Mountain Troll joints, the two hammer impacts, interrupt and repeat XP.
+- `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm, Infernal Titan, Abyssal Spider, Mountain Troll and Thunder Golem joints, the two hammer impacts, interrupt and repeat XP.
 - `quarryBlow` checks the L1 milestone, Sunder prerequisite, single hit on plate break, cooldown, no target and respec.
 - `giantPalm` verifies W1, Shockwave, one hit per living enemy, one form activation, empty casts and respec.
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
@@ -42,6 +42,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `threadCutter` checks the L5 and Whirlwind gates, two arcs per foe at rank 1 and 5, a single stagger credit, an empty cast and respec.
 - `rootChoir` checks the W3 and Recovery gates, three healing pulses, the max HP clamp, recast refresh, death and respec.
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
+- `golemArcs` dodges every Thunder Golem beat with sound muted and checks each label and strike drawing still appears.
 - `trollRecovery` frame-steps a dodge before every Mountain Troll beat in both phases and checks the dodge is ready again after each recovery.
 - `spiderWeb` checks the Abyssal Spider needle web, stamina pause, unblocked dodge, the double bite and web cleanup on defeat and death.
 - `mountainFoes` checks the bud, feint and raised shield tells with hit, dodge, miss and recovery, a finisher interrupt and shield blocking.
