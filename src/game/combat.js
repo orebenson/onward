@@ -120,6 +120,9 @@ function heroHit(tgt,i){
   G.streak=(G.streakT>0?G.streak:0)+1;G.streakT=2.5; // combo counter: a pop per landed hit from the third, growing in size and colour
   if(G.streak>=3)floatText(G.hx+34,GY-150,"x"+G.streak+" HIT",G.streak>=10?"#ff8a5a":G.streak>=6?"#ffd95a":"#9fdcff",G.streak>=6);
   floatText(part?.x??tgt.x,part?cy-12:GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
+  if(fin&&!tgt.guarding&&!reducedEffects&&RIG.chars[S.look.armour]?.parts.armour&&!RIG.chars[S.look.armour].flight){
+    G.fx.push({k:"fracture",x:cx,y:GY,t:0,life:.45});
+  }
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);

@@ -222,8 +222,13 @@ function updateEnemy(e,dt,scroll,front){
 function aerialDive(){
   return G.hs==="combo"?G.lift*Math.sin(Math.PI*G.atkAnim):0;
 }
+function dodgeArc(){
+  return G.hs==="dodge"?Math.sin(Math.PI*clamp(G.dodgeT/DODGE_T,0,1)):0;
+}
 function heroLift(){
-  return G.dead>0?0:G.lift*(46+4*Math.sin(G.t*9))-18*aerialDive();
+  if(G.dead>0)return 0;
+  const bob=reducedEffects?0:4*Math.sin(G.t*9)+12*dodgeArc();
+  return G.lift*(46+bob)-18*aerialDive();
 }
 function updateShots(dt){
   for(let i=G.shots.length-1;i>=0;i--){

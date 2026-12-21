@@ -15,6 +15,14 @@ const WEAPON_FAMILIES={
 for(const [base,ids] of Object.entries(WEAPON_FAMILIES)){
   for(const id of ids)WEAPON_COMBAT[id]=WEAPON_COMBAT[base];
 }
+// Mantles pivot behind the body. Animate only that layer so the weapon
+// tip follows the same contact path in the game and the Moves preview.
+function wingBeat(time,dive,dodge,cast,reduced){
+  const idle=Math.sin(time*9);
+  if(reduced)return .25*idle-.45*dive+.5*dodge;
+  const fan=Math.max(dodge,cast);
+  return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
+}
 const ARMOUR_COMBAT={
   jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
   dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"},

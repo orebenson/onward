@@ -388,6 +388,25 @@ function drawFx(c){
         }
         c.restore();
       }
+    }else if(f.k==="fracture"){
+      if(reducedEffects)continue;
+      const q=f.t/f.life,spread=Math.min(1,q*5);
+      c.save();c.translate(f.x,f.y-5);c.scale(spread,spread);
+      c.globalAlpha=1-q*q;c.lineJoin="round";
+      c.beginPath();
+      for(const side of [-1,1]){
+        c.moveTo(0,0);c.lineTo(side*18,4);c.lineTo(side*28,1);c.lineTo(side*55,7);
+        c.moveTo(side*18,4);c.lineTo(side*24,-3);c.lineTo(side*34,-5);
+      }
+      // Keep the broken edge above the phone controls, with chips falling back to the lane.
+      c.lineWidth=4;c.strokeStyle="#412239";c.stroke();
+      c.lineWidth=1.5;c.strokeStyle="#ffcb6b";c.stroke();
+      for(const side of [-1,1])for(let i=0;i<3;i++){
+        const x=side*(9+14*i+q*30),y=-4*q*(1-q)*(i===1?32:18);
+        c.fillStyle=i===1?"#663a35":"#eca351";
+        c.beginPath();c.moveTo(x-4,y);c.lineTo(x+3,y-6);c.lineTo(x+5,y+3);c.fill();
+      }
+      c.restore();
     }else if(f.k==="block"){
       const q=f.t/.24;
       c.save();c.translate(f.x,f.y);c.globalAlpha=1-q;

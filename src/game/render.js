@@ -71,7 +71,7 @@ function render(){
   const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
   const lift=heroLift()+jump*74,hy=GY-lift;
   if(lift>0){
-    c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY,22,4,0,0,TAU);c.fill();
+    c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY-2,25,5,0,0,TAU);c.fill();
   }
   if(G.dead>0){ // soul leaves the body: pale translucent copy drifts up, sways and fades (no falling over)
     const q=clamp((2-G.dead)/2,0,1);
@@ -86,7 +86,7 @@ function render(){
     c.translate(hx,hy);c.rotate(-.13*brace);c.scale(1+.04*brace,1-.08*brace);c.translate(-hx,-hy);
   }
   if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)}
-  if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-.22*Math.sin(Math.PI*Math.min(1,1-G.dodgeT/DODGE_T)));c.translate(-hx,-hy);c.globalAlpha=.75} // lean into the dash, back on the retreat
+  if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-(.22-.14*G.lift)*dodgeArc());c.translate(-hx,-hy);c.globalAlpha=.75+.25*G.lift} // lean into the dash, back on the retreat
   // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
   // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
   const bq=G.hs==="combo"&&G.blendPose!=null?clamp(G.swT/BLEND_T,0,1):1;
@@ -101,7 +101,9 @@ function render(){
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap:G.lift*Math.sin(G.t*9),clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
+  const cast=G.scene?Math.sin(Math.PI*clamp(G.scene.time/.6,0,1)):0;
+  const flap=G.lift*wingBeat(G.t,aerialDive(),dodgeArc(),Math.max(jump,cast),reducedEffects);
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap,clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
     weaponTip:toWorld?tip=>{
       const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
       const beat=G.t-G.swT;
