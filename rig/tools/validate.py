@@ -20,6 +20,7 @@ assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
 anatomy={
+ 'world_serpent':{'tail','neck','crown','coil','fang','skull'},
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'spines','breast','jaw','tail'},
  'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near'},

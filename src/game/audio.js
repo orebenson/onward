@@ -58,6 +58,7 @@ function sfx(name){
     case"slam":tone(90,28,.5,"sine",.6);noise(.45,.55,"lowpass",420);break;
     case"roar":tone(110,38,1,"sawtooth",.16);tone(165,50,.9,"square",.05,.05);noise(.9,.35,"lowpass",700);tone(90,30,.6,"sine",.5);break; // boss intro
     case"warn":tone(300,900,.28,"sawtooth",.05);tone(450,1350,.28,"triangle",.04,.04);break; // heavy telegraph stinger
+    case"rattle":noise(.065,.18,"bandpass",4700);noise(.045,.13,"bandpass",3300,.064);break;
     case"bell":tone(659,659,.4,"sine",.19);tone(1330,1310,.25,"sine",.07);break;
     case"beat":tone(72,40,.16,"sine",.5);tone(62,36,.2,"sine",.4,.17);break; // low-HP heartbeat, lub-dub
   }

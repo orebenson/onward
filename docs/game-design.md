@@ -675,6 +675,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- W2 The planted coil of [Frost Wyrm](../rig/characters/frost_wyrm/rig.json) supports a long neck while the tail unwinds separately. The 82× Serpent uses three stationary targets in sequence. Passed poses, validation, Studio, portrait reveals, worldTwo, worldOne, behemoth and firstBlock.
 - L4 The broad stance of [Stone Giant](../rig/characters/stone_giant/rig.json) keeps both heels planted beneath separate fist pivots. Tested both 39× phases, stagger, delayed hit cancellation, repeat XP, reduced effects, rig validation, pose sheet, Studio and portrait play.
 - L3 The [Reed Hydra](../rig/characters/reed_hydra/rig.json) shows how a coiled base can support a raised neck. Frost Wyrm uses that stance at 32× scale with a tail to jaw handoff. Passed assembly, validation, poses, Studio, portrait phases, behemoth and worldOne including stagger and repeat XP.
 - G2 Staged three greater encounters for R2. Alternating necks, a long bow draw and two hoof beats give separate dodge cues. Passed reedFoes and greater with close, dodge, miss and recovery cases, rig validation and portrait checks.

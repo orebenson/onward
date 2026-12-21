@@ -40,6 +40,9 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  rattle:[["guillotine",1.37,1.16],["guillotine",1.85,1.12]],
+  venom:[["bloodrite",1.6],["bloodrite",2.04]],
+  snap:[["guillotine",1.78],["guillotine",1.44,.91]],
   emberheel:[["meteor",1.52],["meteor",1.8]],
   magma:[["cataclysm",1.22,1.46],["cataclysm",1.85,1.55]],
   rake:[["guillotine",1.25],["guillotine",1.76]],
@@ -59,6 +62,10 @@ const HORROR_CASTS={
 };
 function horrorCast(e){
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  if(e.p.chapter==="W2"){
+    e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
+    e.rattles=0;
+  }
   if(e.p.chapter==="L4")e.warnings=e.phase===1?["HEEL SPARKS"]:["FIST","LAVA BURST"];
   if(e.p.chapter==="L3")e.warnings=e.phase===1?["TAIL RAKE"]:["FROST BREATH","FROST SURGE"];
   if(e.p.chapter==="W1"){
@@ -261,6 +268,9 @@ function updateEnemy(e,dt,scroll,front){
   if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&(e.hops||0)<HOP_MAX&&e.x-G.hx<stop*.62){e.hops=(e.hops||0)+1;e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
   if(e.atk>0){
     e.atk+=dt;
+    if(e.p.chapter==="W2"&&e.rattles<3&&e.atk>=e.wind*(.15+.19*e.rattles)){
+      sfx("rattle");e.rattles++;
+    }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
       burst(foot.x,foot.y,"#b68656",9);sfx("beat");e.paws++;
@@ -373,7 +383,8 @@ function drawEnemy(c,e,t,noBar,ink){
     }
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+    const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,unwind,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }

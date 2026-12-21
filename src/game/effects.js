@@ -522,6 +522,18 @@ function drawFx(c){
 function drawChapterTell(c,e){
   const phase=e.colossal[e.phase-1],p=partImpact(e);
   c.save();
+  if(e.p.chapter==="W2"&&e.phase===1){
+    const travel=reducedEffects?0:(e.atk?castProgress(e):0)*96*(e.hit?-1:1);
+    c.save();c.translate(p.x+162,GY-23);
+    c.fillStyle="#194557";c.strokeStyle="#8df898";c.lineWidth=6;
+    for(let i=0;i<5;i++){
+      const x=i*96+travel;
+      c.beginPath();c.moveTo(x-42,0);c.lineTo(x,-76);c.lineTo(x+50,0);c.fill();c.stroke();
+    }
+    c.fillStyle="#594754";c.strokeStyle="#201c2d";c.beginPath();
+    c.moveTo(-84,23);c.lineTo(-43,-43);c.lineTo(31,-68);c.lineTo(86,23);c.closePath();
+    c.fill();c.stroke();c.restore();
+  }
   c.lineWidth=4;c.strokeStyle="#ffe39a";
   c.beginPath();c.arc(p.x,p.y,19,0,TAU);c.stroke();
   if(e.atk&&e.hit<e.hits.length){
@@ -569,7 +581,24 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="LAVA BURST"||move==="HEEL SPARKS"){
+  if(move==="VENOM"){
+    const x=p.x+(HX-p.x)*drop,y=p.y-125+drop*139;
+    c.strokeStyle="#77d542";c.lineWidth=5;
+    c.fillStyle="#d8ff53";c.beginPath();
+    c.ellipse(x,y,9+q*22,14+q*31,0,0,TAU);c.fill();c.stroke();
+    c.fillStyle="#fff";c.beginPath();c.arc(x-6,y-6,5,0,TAU);c.fill();
+  }else if(e.p.chapter==="W2"){
+    const bite=move==="SNAP",dir=move==="RETURN"?-1:1;
+    const part=bite?"fang":"tail",v=RIG.chars[e.rig].parts[part];
+    if(bite){
+      c.translate(HX,GY-510*(1-drop));c.scale(-5,5);
+      c.drawImage(RIG.imgs[e.rig+"/"+part],-v.size[0]*.36,-v.size[1],...v.size);
+    }else{
+      const x=HX+dir*520*(1-drop);
+      c.translate(x,GY-57);c.scale(dir*4,4);
+      c.drawImage(RIG.imgs[e.rig+"/"+part],0,-v.size[1]*.5,...v.size);
+    }
+  }else if(move==="LAVA BURST"||move==="HEEL SPARKS"){
     const lava=move==="LAVA BURST";
     c.strokeStyle="#ff6222";c.lineWidth=4+12*q;
     c.beginPath();c.ellipse(HX,GY-10,25+q*72,10,0,0,TAU);c.stroke();

@@ -1406,7 +1406,47 @@ async function reedFoes(){
   return sizes;
 }
 
-const cases = {reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function worldTwo(){
+  const {check}=bot;
+  await rigLoad("runic_ascendant");
+  const id="world_serpent",phases=RIG.chars[id].colossal;
+  const views=[];
+  for(const reduced of [false,true]){
+    reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
+    Object.assign(G,{hx:HX,hs:"home",dist:18000,nextSpawn:Infinity,nextBoss:18500,hp:stats.maxHp,inv:0,lift:+reduced});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const plane=partImpact(e).x;
+    for(const [i,phase] of phases.entries()){
+      e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
+      check(e.phase===i+1&&!e.atk&&!e.p2&&G.enemies.length===1,"Phase "+i);
+      check(Math.abs(partImpact(e).x-plane)<.01&&Math.abs(partImpact(e).y-GY+60)<.01,"Shifted contact");
+      for(let j=0;j<2;j++){
+        beginAttack(e);
+        check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
+        for(const at of e.hits){
+          e.atk=at-.06;render();
+          if(j){heroHit(e,2);check(!e.atk,"Interrupt");break}
+          G.hs="dodge";G.inv=.2;G.dodged=false;
+          updateEnemy(e,.07,0,null);check(G.dodged,"Missed dodge");
+          G.hs="home";G.inv=0;
+        }
+      }
+      if(i===1){
+        beginAttack(e);e.atk=e.wind*.8;render();
+        e.hp=e.maxHp*.25;updateColossal(e);
+        check(!e.atk&&!e.signature&&!G.shots.length,"Lingering venom");
+      }
+      heroHit(e,i%3);check(G.enemies.length===1,"Unexpected summon");
+    }
+    beginAttack(e);e.hp=-1;killEnemy(e);updateFx(1);render();
+    check(!e.atk&&!G.shots.length&&G.pullback>10,"Unsafe reveal");
+    views.push(G.pullback);
+    while(G.reveal)update(.03);
+  }
+  return views;
+}
+
+const cases = {worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
