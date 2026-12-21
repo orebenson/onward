@@ -43,3 +43,14 @@ Engineering habits adapted from the Karpathy-derived CLAUDE.md (MIT), tuned for 
 - Never hardcode secrets.
 - Comments explain why, not what.
 - Commit messages: short, bulleted.
+
+## 8. Handoff and backups (owner, 2026-12-21)
+Work can stop at any moment, so a fresh agent must be able to resume from GitHub alone.
+- Start by reading "Current handoff" in `docs/game-design.md`.
+- Each ticket in progress has a backup branch, `backup/<ticket>` (for example `backup/game-01b`). The owner has approved pushing these.
+- Commit and push a checkpoint after each major step: `git push -f origin HEAD:backup/<ticket>`. Say in the message what is left and what is unverified.
+- Backup branches are unverified work, never merge sources on their own. Finish, verify, then merge through one PR per ticket.
+- To resume: `git fetch origin backup/<ticket>`, check it for conflict markers, merge latest `main`, then rerun all of the ticket's checks.
+- After each merge, update "Current handoff" (progress, in progress, next, known issues), give the owner the percentage, and delete the merged backup branch.
+- Progress is completed active tickets on `main` divided by all active tickets.
+- Resolve generated files (`rig/index.html`, manifests) by rebuilding them, never by picking a side.
