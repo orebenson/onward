@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem","drowned_idol","solar_sphinx"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem","drowned_idol","solar_sphinx","hollow_moon"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -2077,6 +2077,50 @@ async function idolTide(){
   return {gaps,ground};
 }
 
+async function moonEclipse(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
+  Object.assign(G,{dist:23500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!CHAPTER_RIGS.L10&&!beastBosses().includes("hollow_moon"),"Released before R5");
+  sfxMuted=musicMuted=true;
+  const texts=[],strikes=[],fill=CanvasRenderingContext2D.prototype.fillText,draw=drawWorldStrike;
+  CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
+  drawWorldStrike=(c,f,move,q)=>{strikes.push(move);return draw(c,f,move,q)};
+  // The HUD rows look the same with and without the eclipse and flare drawn.
+  const hudDiff=()=>{
+    const k=cv.width/W,h=Math.floor(HUD_CLEAR*k),shot=()=>{G.shake=0;(bot.draw||render)();return mainCtx.getImageData(0,0,cv.width,h).data};
+    const lit=shot();drawWorldStrike=()=>{};const plain=shot();drawWorldStrike=(c,f,move,q)=>{strikes.push(move);return draw(c,f,move,q)};
+    let d=0;for(let i=0;i<lit.length;i+=4)d=Math.max(d,Math.abs(lit[i]-plain[i])+Math.abs(lit[i+1]-plain[i+1])+Math.abs(lit[i+2]-plain[i+2]));
+    return d;
+  };
+  const diffs={};
+  try{
+    for(const phase of [1,2])for(const cycle of [0,1]){
+      if(phase===2&&e.phase===1){e.hp=.5*e.maxHp;updateColossal(e)}
+      beginAttack(e);
+      check(e.warnings.join()===(phase===1?"FALLING SHARD":"ECLIPSE,LENS FLARE"),"Warnings "+e.warnings);
+      for(const [n,at] of e.hits.entries()){
+        while(e.atk<at-.12){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        texts.length=strikes.length=0;(bot.draw||render)();
+        const label=e.warnings[n]+"  "+(n+1)+"/"+e.hits.length;
+        check(texts.some(t=>t.startsWith(label)),"Muted label "+label);
+        check(strikes.includes(e.warnings[n]),"Muted strike "+label);
+        if(phase===2){diffs[e.warnings[n]]=hudDiff();check(diffs[e.warnings[n]]<=8,"Whiteout over HUD "+label)}
+        const ready=G.dodgeT<=-DODGE_REST;dodgeTap();
+        check(ready&&G.hs==="dodge","Dodge not ready before "+label);
+        const hp=G.hp;while(e.hit<=n){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        check(G.hp===hp,"Beat landed through a dodge");
+      }
+      while(e.atk){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+      check(G.dodgeT<=-DODGE_REST,"No dodge after recovery");
+    }
+  }finally{CanvasRenderingContext2D.prototype.fillText=fill;drawWorldStrike=draw}
+  beginAttack(e);while(!e.hit){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+  check(G.hp<stats.maxHp,"Eclipse missed an idle hero");
+  return {diffs};
+}
+
 async function sphinxFeint(){
   const {check}=bot;
   const e=makeEnemy(10,true,"solar_sphinx"),phases=RIG.chars.solar_sphinx.colossal;
@@ -2345,7 +2389,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

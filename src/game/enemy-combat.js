@@ -65,6 +65,8 @@ const HORROR_CASTS={
   cut:[["guillotine",1.4],["guillotine",1.8]],
   decree:[["storm",1.4],["storm",1.86]],
   bow:[["meteor",1.3,1.72],["meteor",1.84,1.78]],
+  shard:[["meteor",1.42],["meteor",1.82]],
+  eclipse:[["blackhole",1.3,1.06],["blackhole",1.84,1.1]],
   paw:[["guillotine",1.6],["guillotine",1.9]],
   beam:[["storm",1.3,1.04],["storm",1.84,1.1]],
   discharge:[["storm",1.36],["storm",1.8]],
@@ -114,6 +116,7 @@ function horrorCast(e){
     // The ridge wakes: wind stops and birds scatter once per encounter.
     if(e.cycle===1&&!reducedEffects)for(const x of [W*.55,W*.75,W*.9])burst(x,GY-260,"#2a2236",5);
   }
+  if(e.p.chapter==="L10")e.warnings=e.phase===1?["FALLING SHARD"]:["ECLIPSE","LENS FLARE"];
   if(e.p.chapter==="L9")e.warnings=e.phase===1?["PAW SWIPE"]:["CHARGE","BEAM"];
   if(e.p.chapter==="L8")e.warnings=e.phase===1?["ANCHOR DROP"]:["CHAIN","TIDE PULSE"];
   if(e.p.chapter==="L7")e.warnings=e.phase===1?["ROD DISCHARGE"]:["ARC","ARC"];

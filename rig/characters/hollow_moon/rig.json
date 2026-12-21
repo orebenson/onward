@@ -1,0 +1,191 @@
+{
+  "id": "hollow_moon",
+  "combat": {
+    "family": "hollow_moon",
+    "chapter": "L10",
+    "height": 44,
+    "unlock": 23500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.5,
+    "power": 1.7,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.78,
+    "cooldown": 1.25,
+    "frontExtent": 108
+  },
+  "enemy": "big",
+  "parts": {
+    "plinth": {
+      "bone": "plinth",
+      "size": [
+        144,
+        44
+      ],
+      "anchor": [
+        72,
+        30
+      ],
+      "rotation": 0
+    },
+    "arm_far": {
+      "bone": "arm_far",
+      "size": [
+        39,
+        63
+      ],
+      "anchor": [
+        11,
+        57
+      ],
+      "rotation": 0
+    },
+    "crescent": {
+      "bone": "crescent",
+      "size": [
+        97,
+        132
+      ],
+      "anchor": [
+        66,
+        66
+      ],
+      "rotation": 0
+    },
+    "lens": {
+      "bone": "lens",
+      "size": [
+        68,
+        68
+      ],
+      "anchor": [
+        34,
+        34
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        65,
+        39
+      ],
+      "anchor": [
+        6,
+        5
+      ],
+      "rotation": 0
+    },
+    "shard": {
+      "bone": "shard",
+      "size": [
+        34,
+        74
+      ],
+      "anchor": [
+        16,
+        44
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "plinth": [
+      104,
+      176
+    ],
+    "arm_far": [
+      132,
+      92
+    ],
+    "crescent": [
+      100,
+      100
+    ],
+    "lens": [
+      126,
+      96
+    ],
+    "arm_near": [
+      80,
+      96
+    ],
+    "shard": [
+      192,
+      160
+    ]
+  },
+  "draw_order": [
+    "plinth",
+    "arm_far",
+    "crescent",
+    "lens",
+    "arm_near",
+    "shard"
+  ],
+  "motion": {
+    "plinth": [
+      0,
+      0,
+      0
+    ],
+    "arm_far": [
+      2,
+      4,
+      10
+    ],
+    "crescent": [
+      1,
+      2,
+      3
+    ],
+    "lens": [
+      1,
+      3,
+      5
+    ],
+    "arm_near": [
+      2,
+      -5,
+      -12
+    ],
+    "shard": [
+      0,
+      2,
+      4
+    ]
+  },
+  "prepare": {
+    "plinth": 0,
+    "arm_far": -14,
+    "crescent": -3,
+    "lens": -4,
+    "arm_near": 12,
+    "shard": 0
+  },
+  "points": {
+    "shard": [
+      194,
+      170
+    ],
+    "lens": [
+      126,
+      96
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "shard",
+      "pattern": "shard",
+      "label": "FALLING SHARD"
+    },
+    {
+      "at": 0.5,
+      "point": "lens",
+      "pattern": "eclipse",
+      "label": "ECLIPSE CAST"
+    }
+  ]
+}

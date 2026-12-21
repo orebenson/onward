@@ -23,6 +23,7 @@ anatomy={
  'world_serpent':{'tail','neck','crown','coil','fang','skull'},
  'living_mountain':{'ridge','cliff','eyes','fault','chin','thumb'},
  'eternal_king':{'throne','robe','head','sword','boot','hand'},
+ 'hollow_moon':{'plinth','arm_far','crescent','lens','arm_near','shard'},
  'solar_sphinx':{'sun','tail','haunch','body','foreleg','head'},
  'drowned_idol':{'base','arm_far','body','head','arm_near','chain'},
  'thunder_golem':{'leg_far','arm_far','leg_near','torso','head','arm_near'},

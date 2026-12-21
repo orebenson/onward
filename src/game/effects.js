@@ -655,6 +655,7 @@ function drawChapterTell(c,e){
   c.restore();
 }
 
+const HUD_CLEAR=96; // screen y below the boss bar and the attack cue at y 86
 function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
@@ -677,6 +678,31 @@ function drawWorldStrike(c,e,move,q){
       const lift=kingFeint(e);
       if(lift>0)piece("hand",HX+40,GY-160-120*lift,2.6);
       else if(castProgress(e)>=.55){const s=clamp((q-.55)/.45,0,1);piece("hand",HX-360*(1-s),GY-40,3);ring("#ffad33")}
+    }
+  }else if(e.p.chapter==="L10"){
+    const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,96-66*q,11,0,0,TAU);c.stroke()};
+    if(move==="FALLING SHARD"){
+      const v=RIG.chars[e.rig].parts.shard,im=RIG.imgs[e.rig+"/shard"];
+      c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,26+70*q,7+11*q,0,0,TAU);c.fill();
+      if(im){c.save();c.translate(HX,GY-600*(1-drop));c.scale(-3.4,3.4);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()}
+      ring("#b48cff");
+    }else{
+      // The dark and the flare stay below the HUD rows in screen space, so the cue and bars never wash out.
+      const m=c.getTransform();c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+      c.beginPath();c.rect(0,HUD_CLEAR,W,H);c.clip();
+      const dark=move==="ECLIPSE"?.2+.45*q:.45,g=c.createLinearGradient(0,HUD_CLEAR,0,HUD_CLEAR+80);
+      g.addColorStop(0,"rgba(8,4,24,0)");g.addColorStop(1,"rgba(8,4,24,"+dark+")");
+      c.fillStyle=g;c.fillRect(0,HUD_CLEAR,W,H);c.setTransform(m);
+      if(move==="ECLIPSE"){
+        c.fillStyle="#0a0618";c.strokeStyle="#a8f0ff";c.lineWidth=4;
+        c.beginPath();c.arc(W*.8,GY-280,40,0,TAU);c.stroke();
+        c.beginPath();c.arc(W*.8-50*(1-q),GY-280,40,0,TAU);c.fill();
+      }else{
+        const h=6+40*q;
+        c.fillStyle="rgba(168,240,255,"+(.25+.55*q)+")";c.fillRect(HX-40,GY-50-h/2,W*2,h);
+        c.fillStyle="rgba(255,255,255,"+(.5*q)+")";c.fillRect(HX-40,GY-50-h/6,W*2,h/3);
+      }
+      ring(move==="ECLIPSE"?"#a8f0ff":"#ffffff");
     }
   }else if(e.p.chapter==="L9"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,96-66*q,11,0,0,TAU);c.stroke()};
