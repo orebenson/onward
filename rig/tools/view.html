@@ -155,12 +155,15 @@ let images={}
 
 // Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
 function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just these slot groups (thumbnails)
- const c=chars[id],motion=m.clips[clipName],hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
+ const c=chars[id],motion=m.clips[clipName],F=sel===foeSel&&clip.value!=='strike'&&B.F,hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
+ // Keyed poses follow the attack clock while a battle runs, else the held or looping amplitude.
+ const acted={clip:clipName,t:ms/1000,amp,detailed:true,turn:F?F.n||0:motion?Math.floor(ms/1000/motion.seconds):0,
+  beat:F&&F.ph!=='idle'?{wind:.7*F.t/(B.f.windup||.6),swing:.7+.3*F.t/.16,rec:1+F.t/(B.f.recovery||.4)}[F.ph]:undefined}
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
  function bone(k){
  if(c.motion){
-  for(const [x,y,b] of RigDetail.chain(c,k)){ctx.translate(x,y);ctx.rotate(RigDetail.angle(c,b,{clip:clipName,t:ms/1000,amp,detailed:true})*Math.PI/180)}
+  for(const [x,y,b] of RigDetail.chain(c,k)){ctx.translate(x,y);ctx.rotate(RigDetail.angle(c,b,acted)*Math.PI/180)}
   return
  }
  let b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0]
@@ -172,7 +175,7 @@ function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just th
  const helm=sv('helmet')==='original'?id:sv('helmet')
  const sealed=!hidden.includes('helmet')&&chars[helm]?.full_face
  const at=staged&&c.colossal?.[phase.value-1]
- for(let slot of c.draw_order||m.draw_order){
+ for(let slot of c.motion?RigDetail.order(c,acted):m.draw_order){
  if(at?.omit?.includes(slot))continue
  if(hidden.includes(slot)||sealed&&['head','face','accessory'].includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
@@ -188,6 +191,7 @@ function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just th
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth){ready=false;continue}
  ctx.save();bone(v.bone)
+ if(c.acts){const z=RigDetail.swell(c,v.bone,acted);ctx.scale(z,z)}
  if(k==='mantle'&&chars[src].flight&&motion)ctx.rotate(7*Math.PI/180*(flap??wingBeat(ms/1000,0,0,0,reducedEffects)))
  ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);
  if(k.startsWith('hand_')){
@@ -388,7 +392,7 @@ function cycle(a,dt,wind,swing,rec,cooldown,go){
  if(a.ph==='idle'){if(go&&a.t>=a.cd){a.ph='wind';a.t=0}return 0}
  if(a.ph==='wind'){if(a.t>=wind){a.ph='swing';a.t=0}else return -Math.sin(.5*Math.PI*a.t/wind)}
  if(a.ph==='swing'){if(a.t>=swing){a.ph='rec';a.t=0;a.fire=true}else return -1+2*ease(a.t/swing)}
- if(a.ph==='rec'){if(a.t>=rec){a.ph='idle';a.t=0;a.cd=cooldown}else return Math.cos(.5*Math.PI*a.t/rec)}
+ if(a.ph==='rec'){if(a.t>=rec){a.ph='idle';a.t=0;a.cd=cooldown;a.n=(a.n||0)+1}else return Math.cos(.5*Math.PI*a.t/rec)}
  return 0
 }
 function float(x,y,txt,col){B.text.push({x,y,txt,col,t:0})}

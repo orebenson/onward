@@ -174,11 +174,54 @@ const RigDetail=(()=>{
   // Degrees a creature bone turns about its own pivot. Depends only on the
   // arguments, so equal inputs give equal poses. wind is the amplitude at which
   // the caller's wind-up reaches the full prepare angle.
-  function angle(c,k,{clip,t=0,amp,detailed,wind=1,unwind,restBone}){
+  function angle(c,k,o){
+    if(c.acts)return keyedPose(c,k,o,"turn");
+    const {clip,t=0,amp,detailed,wind=1,unwind,restBone}=o;
     if(unwind&&k==="tail")return -26*unwind;
     if(k===restBone)return 0;
     if(clip==="strike"&&amp<0&&c.prepare?.[k]!=null)return c.prepare[k]*(-amp/wind);
     return (detailed?motion(k,clip,t,amp):amp)*(c.motion[k][["idle","walk","strike"].indexOf(clip)]||0);
+  }
+  // Keyed poses, the optional rig.json "acts" map (see AGENTS.md "Keyed poses"). Tracks pass through their keys
+  // without overshooting them, so an authored contact angle is exact.
+  function keyed(at,v,t){
+    if(!v)return 0;
+    const n=at.length-1,slope=i=>(v[i+1]-v[i])/(at[i+1]-at[i]);
+    if(t<=at[0])return v[0];
+    if(t>=at[n])return v[n];
+    const ease=i=>{if(!i||i===n)return 0;const p=slope(i-1),q=slope(i);return p*q>0?2*p*q/(p+q):0};
+    const i=at.findIndex((x,j)=>j<n&&t<at[j+1]),h=at[i+1]-at[i],q=(t-at[i])/h;
+    return v[i]+(v[i+1]-v[i])*q*q*(3-2*q)+h*q*(1-q)*(ease(i)*(1-q)-ease(i+1)*q);
+  }
+  // The attack in progress: which act, and its time. 0 to 1 is the windup, 1 the contact, 1 to 2 the recovery.
+  // Callers that only know the swing amplitude get the same poses at rest, full windup and contact.
+  function acting(c,o){
+    if(o.clip!=="strike")return null;
+    const list=Object.values(c.acts).filter(a=>a.rests),beat=o.beat??(o.amp<0?.7*Math.min(1,-o.amp/(o.wind||1)):2-o.amp);
+    return {act:list.find(a=>a.rests===o.restBone)||list[(o.turn||0)%list.length],beat,hold:o.hold??1,idle:Math.max(1-(o.hold??1),clamp01(Math.max(1-beat/.3,(beat-1.6)/.4)))};
+  }
+  const clamp01=n=>Math.max(0,Math.min(1,n));
+  function keyedPose(c,k,o,part){
+    const {idle,stagger,defeat}=c.acts,now=acting(c,o),turn=part==="turn",base=turn?0:1;
+    const wave=o.clip==="still"?0:Math.sin((o.t||0)*(o.clip==="walk"?6.8:3.1)-(idle.lag[k]||0));
+    let v=wave*(turn?c.motion[k][o.clip==="walk"?1:0]:idle.breath[k]||0)*(now?now.idle:1);
+    const add=(a,t)=>a[part][k]?keyed(a.at,a[part][k],t)-base:0;
+    if(turn&&o.aim)v+=o.aim*((idle.track[k]||0)*(now?now.idle:1)+(now?.act.track[k]||0)*(1-(now?now.idle:1)));
+    if(now)v+=add(now.act,now.beat)*now.hold;
+    // A blow never bends the neck away from its own contact.
+    if(o.stagger!=null)v+=add(stagger,o.stagger)*(now?.7*clamp01(Math.abs(now.beat-1)*3-.6):.7);
+    if(o.fall!=null)v=v*clamp01(1-o.fall*4)+add(defeat,o.fall);
+    return base+v;
+  }
+  // Size of a part about its own pivot, for breathing membranes. Children keep their size.
+  const swell=(c,k,o)=>c.acts?keyedPose(c,k,o,"swell"):1;
+  // A crossing neck passes in front for part of its act.
+  function order(c,o){
+    const now=c.acts&&acting(c,o),over=now?.act.over;
+    if(!over||now.beat<over.from||now.beat>over.until||o.fall!=null)return c.draw_order;
+    const rest=c.draw_order.filter(k=>!over.slots.includes(k));
+    rest.splice(rest.indexOf(over.before),0,...over.slots);
+    return rest;
   }
   // Where a rest-canvas point fixed to a bone lands in a sampled pose, in the
   // same logical units as manifest.points.
@@ -221,5 +264,5 @@ const RigDetail=(()=>{
       }
     }
   }
-  return {attach,motion,chain,angle,point};
+  return {attach,motion,chain,angle,point,swell,order};
 })();

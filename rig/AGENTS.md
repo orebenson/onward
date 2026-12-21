@@ -105,6 +105,17 @@ Add an optional `"parents": {"fist_near": "arm_near", "arm_near": "cuirass"}` ma
 
 `RigDetail.point(rig, bone, [x, y], pose)` in detail.js gives the position of a rest-canvas point fixed to a bone, in the same units as `points`. Equal inputs always give equal output. Pass `wind: .45` to match the game's wind-up. In Studio, set **Motion** and drag **Hold pose** to freeze one instant. **Joints** marks both fighters, with parented joints in blue. Run `python tools/validate.py --test-joints` after changing this code.
 
+### Keyed poses
+
+A parented creature can replace the wind-up and strike columns with an optional `acts` map. The Reed Hydra is the example. Rigs without it are unchanged, and `motion` still supplies idle and walk.
+
+- **Strikes.** Any key holding `rests` is a strike, chosen when that neck is the resting one. `at` lists times: 0 to 1 is the wind-up, exactly 1 is contact, 1 to 2 the recovery. `turn` gives degrees per joint at each time. `swell` gives the size of a single part, for pouches. Start and end at rest.
+- **Overlap.** `"over": {"slots": [...], "before": "reeds", "from": 0.74, "until": 1.44}` moves a crossing neck forward in the draw order. Swap while the necks are apart.
+- **Reactions.** `stagger` runs from 0 to 1 after a hit and fades out near contact. `defeat` runs from 0 to 1 and replaces the shared tumble. An interrupted attack relaxes to rest by itself.
+- **Idle.** `lag` delays each joint's sway, `breath` pulses a part, and `track` turns joints toward the hero. A strike's own `track` names the joints that keep watching.
+
+Poses only draw. Hits still come from the `strike` point and the attack timing, so pin `points` when new art would move them.
+
 ### Close-up layers and phase swaps
 
 A creature with `colossal` phases can change parts between phases and carry sharper art for its crops. Both are optional.

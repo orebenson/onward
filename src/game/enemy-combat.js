@@ -325,10 +325,27 @@ function actorShift(e,pose,t,focused){
 }
 // Secondary motion bends some joints of detailed foes, so contact must sample the same variant.
 const foeDetailed=e=>e.boss||e.size*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
+// Drawing inputs for rigs with keyed poses: attack time (0 to 1 over the windup, contact at 1, 2 when recovered), the hit
+// reaction, the fall and how far the hero is from where he usually stands, in degrees. Nothing here is read by combat.
+const FLINCH_T=.55,LET_GO=.3;
+function actPose(e,atk=e.atk){
+  if(!RIG.chars[e.rig]?.acts)return null;
+  if(e.hurt>(e.hurtSeen||0)&&!(G.t-e.flinchT<.34))e.flinchT=G.t; // a flurry keeps one recoil going instead of restarting it
+  e.hurtSeen=e.hurt;
+  const flinch=(G.t-e.flinchT)/FLINCH_T,k=foeScale(e),[x,y]=rigPt(e.rig,"look"),[gx,gy]=RIG.master.ground;
+  const eye=GY-(gy-y)*k,sight=(ex,hx,hy)=>Math.atan2(hy-eye,ex-(x-gx)*k-hx)*180/Math.PI;
+  let beat=atk?atk<e.wind?atk/e.wind:1+clamp((atk-e.wind)/(e.end-e.wind),0,1):undefined,hold=1;
+  // An interrupted attack relaxes from where it was cut instead of snapping back to rest.
+  if(!atk){hold=e.lastPose?.beat<1.9?clamp(1-(G.t-e.lastPose.t)/LET_GO,0,1):0;hold*=hold*(3-2*hold);if(hold)beat=e.lastPose.beat}
+  else if(atk===e.atk)e.lastPose={beat,neck:e.restNeck,t:G.t};
+  return {beat,hold,restBone:atk?e.restNeck:e.lastPose?.neck,
+    stagger:flinch<1?flinch:undefined,fall:e.dead>0?Math.min(1,e.dead/.6):undefined,
+    aim:clamp(sight(e.x,G.hx,GY-heroLift()-45)-sight(HX+heroReach(e)-2,HX,GY-45),-16,16)};
+}
 function strikePoint(e,atk=e.atk){
   if(!RIG.master||!RIG.chars[e.rig])return null;
   const L=enemyLoadout(e),t=G.t-(e.atk-atk),focused=!!e.colossal&&!!e.p.chapter,pose=attackPose(e,atk),[gx,gy]=RIG.master.ground;
-  const ly=rigLayers(L,{clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,only:L.weapon?["weapon"]:null});
+  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,only:L.weapon?["weapon"]:null});
   if(!ly)return null;
   const base=new DOMMatrix().translateSelf(e.x+e.ko+(e.step||0),GY+(focused?e.focusY||0:0)).scaleSelf(-e.size,e.size)
     .multiplySelf(actorShift(e,pose,t,focused)).scaleSelf(RIG_K,RIG_K).translateSelf(-gx,-gy);
@@ -607,6 +624,8 @@ function drawEnemy(c,e,t,noBar,ink){
       c.translate(heel,0);c.rotate(-.36*clamp(e.revealTime/.96,0,1)**2);c.translate(-heel,0);
     }
     c.globalAlpha=clamp((1.8-e.revealTime)/.35,0,1);
+  }else if(e.dead>0&&RIG.chars[e.rig]?.acts?.defeat){ // collapses where it stands
+    c.globalAlpha=clamp((1-e.dead/.6)/.3,0,1);
   }else if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
     c.translate(-q*(e.boss?20:44),-Math.sin(q*Math.PI)*(e.boss?4:14));c.rotate(-q*(e.boss?.25:.6));c.scale(1-q*.45,1-q*.45);
@@ -617,10 +636,10 @@ function drawEnemy(c,e,t,noBar,ink){
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
     const pose=attackPose(e),m=actorShift(e,pose,t,focused);
     c.transform(m.a,m.b,m.c,m.d,m.e,m.f);
-    const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
+    const act=actPose(e),clip=act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,unwind,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
