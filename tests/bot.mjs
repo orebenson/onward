@@ -793,7 +793,27 @@ async function quarryWeapons(){
   return lengths;
 }
 
-const cases = {quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+function mute() {
+  const {check} = bot;
+  const store = o => ({getItem:k=>k in o?o[k]:null});
+  // The bot sets the legacy key, so a legacy mute must silence both.
+  let m = readMutes(store({onward_mute:"1"}));
+  check(m.sfx && m.music, "Legacy mute should mute both");
+  m = readMutes(store({}));
+  check(!m.sfx && !m.music, "Fresh state should be unmuted");
+  m = readMutes(store({onward_mute:"1",onward_mute_music:"0"}));
+  check(m.sfx && !m.music, "New keys override the legacy key");
+  check(sfxMuted && musicMuted, "Page should start muted under the legacy key");
+  const save = localStorage.getItem("onward_v1");
+  document.querySelector("#musicMute").click();
+  check(!musicMuted && sfxMuted && localStorage.getItem("onward_mute_music")==="0", "Music toggle should only change music");
+  document.querySelector("#sfxMute").click();
+  check(!sfxMuted && localStorage.getItem("onward_mute_sfx")==="0", "SFX toggle should only change sfx");
+  check(localStorage.getItem("onward_v1")===save, "Mutes must not touch the campaign save");
+  return {sfxMuted, musicMuted};
+}
+
+const cases = {mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
