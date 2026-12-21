@@ -442,7 +442,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 ### Endgame delivery plan
 
-**Proposed execution details.** All tickets below are unstarted. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
+**Proposed execution details.** Completion is recorded per ticket. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
 
 #### How to take one piece
 
@@ -454,7 +454,17 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Foundation and first playable encounter
 
-**E01 — Baseline and boundaries** · Ready first. Trace campaign distance, next boss, death/reset, save, drop and Practice paths in current main. Record a reproducible before/after table here for 13,499 / 13,500 / 14,000 m, the 27th boss and Ogre Brute rollover. Capture one grounded run and Aether Seraph, Ivory Ascendant and Obsidian Revenant at equal stats. Record travel, reach, stamina, vulnerability, combo, special and dodge timings. Verify the actual route against this draft before locking gates. Documentation and test evidence only.
+**E01 — Baseline and boundaries** · Verified on ec57574 with Chromium at 390×844, seed 17. Reproduce with `node tests/bot.mjs boundaries death saves stamina gear smoke`.
+
+| Probe | Before chapter activation | Required after |
+|---|---|---|
+| 13,499 / 13,500 / 14,000 m | No early spawn / Eclipse Devourer / Ogre Brute | Same. Next crossing 14,500 m |
+| Samurai vs Burrhog at fixed stats | Ground 110 world units/s, each of the three flyers 143 at full lift. Reach 149.38, vulnerable throughout travel | Same for existing kits |
+| Attack / Shockwave / Dodge | Cost 20 of 120, chain 0.7 s, cooldown 6.6 s, dodge 0.4 s with 0.3 s safety | Same inputs and timings |
+
+`campaign.js` advances G.dist by speed × dt / 6 or a lunge and copies it to S.dist. `state.js` resumes at the next strictly higher multiple of 500. A save during a boss can therefore skip that crossing. Persist a pending chapter slot before its intro. Death flushes loot and backs up 50 m, then recomputes the crossing. Gear drops reserve unowned pieces until pickup. Reset clears onward_v1 and blocks late writes. Practice starts fresh and cannot save.
+
+Original scope. Trace campaign distance, next boss, death/reset, save, drop and Practice paths in current main. Record a reproducible before/after table here for 13,499 / 13,500 / 14,000 m, the 27th boss and Ogre Brute rollover. Capture one grounded run and Aether Seraph, Ivory Ascendant and Obsidian Revenant at equal stats. Record travel, reach, stamina, vulnerability, combo, special and dodge timings. Verify the actual route against this draft before locking gates. Documentation and test evidence only.
 
 **E02 — Chapter state** · After E01. Extend the existing campaign save minimally with chapter progress, pending encounter, completed milestones and cycle. Derive unlocks from legitimate campaign progress. A returning veteran beyond the threshold starts at the first unearned slot on the next eligible crossing, never a backlog of spawns or retroactive loot. Test omitted fields, repeated load, reset, defeat, respawn, same-frame crossing and Practice isolation. No chapter spawns yet.
 
@@ -648,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- E01 verified campaign boundaries and flight. Corrected stale 100 m death test to the shipped 50 m penalty.
 - Endgame expansion approved and split into agent-sized delivery tickets. Planning only. No implementation started.
 - Boss armour plate (2026-12-20, step 5b): half damage until a plate worth 25% of max HP breaks, then a stagger. Boss spectacle plan complete.
 - Bestiary moved from the tab row into the three-dot menu (owner request, 2026-12-20).
