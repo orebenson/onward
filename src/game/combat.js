@@ -97,7 +97,7 @@ function heroHit(tgt,i){
   const fin=i===2;
   if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
-  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;
+  let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
   const counter=G.counterT>0;if(counter){dmg*=COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
   const low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
   const cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
@@ -140,7 +140,7 @@ function plateHit(e,d){
     if(!reducedEffects)G.shake=Math.max(G.shake,8);
     if(e.atk)breakCast(e);else e.cd=Math.max(e.cd,1);
   }
-  return Math.max(1,Math.round(d*PLATE_TAKEN));
+  return Math.max(1,Math.round(d*Math.min(1,PLATE_TAKEN+stats.pierce)));
 }
 function summon(e){
   const ids=SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
@@ -206,7 +206,7 @@ function fireMove(id,L,landing=false){
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
   const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
-    let d=Math.round(base*rnd(.9,1.1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
+    let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
     const iy=GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
@@ -219,7 +219,7 @@ function fireMove(id,L,landing=false){
 }
 function killEnemy(e){
   e.dead=.001;hitstop(.12);sfx("death");
-  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp);addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){if(!practice)beastLog(e);G.fails=0;sfx("slam");killCam(e);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}
   if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.x)}
 }

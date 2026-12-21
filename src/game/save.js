@@ -20,8 +20,8 @@ if(practice){
   $("#studio").hidden=true;
   $("#refresh").textContent="Back to Character Preview";
 }
-// Old saves: keep known stats only; enforceUnlocks below refunds any whose prerequisites now fail.
-S.stats=Object.fromEntries(STATS.map(s=>[s.id,Math.max(0,Math.floor(+S.stats[s.id]||0))]));
+// Old saves: keep known stats only, clamped to caps; enforceUnlocks below refunds any whose prerequisites now fail.
+S.stats=Object.fromEntries(STATS.map(s=>[s.id,clamp(Math.floor(+S.stats[s.id]||0),0,s.cap)]));
 S.order=Array.isArray(S.order)?S.order.filter(id=>STAT[id]):[];
 const earned=()=>3+(S.lvl-1);
 const spent=()=>STATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
@@ -34,15 +34,16 @@ function calc(){
   for(const s of STATS){
     const v=S.stats[s.id]||0;
     if(s.kind==="move"){if(v)moves[s.id]=v;continue}
-    for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*v;
+    const l=v+(v>=s.cap?1:0); // MAX gives one bonus level
+    for(const k in s.fx)t[k]=(t[k]||0)+s.fx[k]*l;
   }
   if(typeof gearFx==="function")for(const[k,v]of Object.entries(gearFx()))t[k]=(t[k]||0)+v; // equipped gear adds to the same effects
   // Per-level and per-point compounding so every upgrade is felt, with diminishing returns past level 50 and on stacked
   // % bonuses: fast tapping snowballs XP, and without the taper a level-180 hero killed 6 km bosses in under 2 s (bot run).
   const g=k=>t[k]||0,L=S.lvl-1,lv=1+.04*Math.min(L,50)+.015*Math.max(0,L-50),soft=p=>p/(1+p/4);
   return{
-    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*lv*Math.pow(1.06,S.stats.str)),
-    maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*lv*Math.pow(1.05,S.stats.vit)),
+    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,S.stats.str)),
+    maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*Math.pow(1.05,S.stats.vit)),
     fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:g("fill"),
     atkInt:0.9, // swing speed is fixed: taps set the pace, so there is no attack-speed stat
     crit:Math.min(0.75,g("crit")),
@@ -51,7 +52,8 @@ function calc(){
     leech:g("leech"),
     regen:0.01+g("regen"),
     walk:1+g("walk"),
-    xp:1+g("xp"),
+    xp:(1+g("xp"))*(1+g("xpX")),
+    boss:g("boss"),elite:g("elite"),pierce:g("pierce"),bossXp:g("bossXp"),bossGuard:Math.min(.5,g("bossGuard")),moveX:g("moveX"),
     moveCooldown:3*(1-clamp(g("move"),0,.5)),
     moves,
   };

@@ -16,11 +16,11 @@ function renderStats(){
   let h=`<div id="pts"><span>Points to spend</span><b>${f}</b><button id="mult" data-s="#">${mult==="max"?"MAX":"x"+mult}</button></div>`;
   $("#respec").textContent=undoSnap?"UNDO":"RESPEC";
   const row=s=>{
-    const v=S.stats[s.id],age=now-(glowAt[s.id]||-GLOW);
+    const v=S.stats[s.id],max=v>=s.cap,age=now-(glowAt[s.id]||-GLOW);
     // the negative delay keeps the glow's phase when the list re-renders mid-animation
     return `<div class="row ${s.kind}${age<GLOW?" new":""}"${s.kind==="move"&&v>0?` data-mv="${s.id}"`:""}${age<GLOW?` style="animation-delay:-${age}ms"`:""}>${s.kind==="move"&&v>0?'<div class="cd"></div><div class="cs"></div>':""}<div class="ic">${s.ic}</div>
       <div class="nm">${s.name}<small>${s.fx?fxText(s,v):s.d}${s.kind==="move"&&v>0?` · Tap to use · ${Math.round(moveCd(s.id))}s`:""}</small></div>
-      <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v">${v}</div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0?"disabled":""}>+</button></div>`;
+      <button class="btn m" data-s="${s.id}" data-d="-1" ${v<=0?"disabled":""}>−</button><div class="v${max?" max":""}">${max?"MAX":v}<i>/${s.cap}</i></div><button class="btn" data-s="${s.id}" data-d="1" ${f<=0||max?"disabled":""}>+</button></div>`;
   };
   // newest unlock first; the always-open base stats are the oldest, so they close the list in table order
   // Special moves stay pinned on top (owner, 2026-12-19) so new unlocks never push them out of thumb reach: usable ones
@@ -47,7 +47,7 @@ function renderStats(){
 let mult=1,undoSnap=null,held=false,holdT=0,holdI=0;
 function step(id,d){
   const s=STAT[id],v=S.stats[id];let n=mult==="max"?99:mult;
-  n=d>0?Math.min(n,free()):Math.min(n,v);
+  n=d>0?Math.min(n,free(),s.cap-v):Math.min(n,v);
   if(n<=0)return false;
   S.stats[id]+=d*n;undoSnap=null;renderStats();return true;
 }

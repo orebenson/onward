@@ -5,7 +5,6 @@
 // and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
 // fx keys: dmg, hp (flat); dmgP, hpP, fin (finisher dmg), rhy (dmg per hit in a string), tempo (tap chain window, s), fill (finisher skips move cooldown), crit, critX (crit damage), guard, leech,
 // regen, walk, xp, move (special cooldown reduction) as fractions. Moves store a level only (no fx).
-// cap is no longer a game limit (owner, 2026-12-21: levels are unlimited); only the rig studio still uses it as its preview range.
 const STATS=[
   {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
   {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
@@ -54,14 +53,28 @@ const STATS=[
   {id:"cataclysm",  kind:"move", name:"Cataclysm",       ic:"🌋", cap:5, req:{shockwave:4,bloodrite:4}, d:"Slam that heals per enemy hit"},
   {id:"blackhole",kind:"move",name:"Black Hole",ic:"🌑",cap:5,req:{str:4,luck:4},d:"Pull in a pack and consume ordinary enemies"},
   {id:"storm",      kind:"move", name:"Storm",           ic:"⛈️", cap:5, req:{tempest:3,cataclysm:3}, d:"Full-screen cinematic finisher"},
+  // Endgame tier (owner, 2026-12-21): each row needs several maxed early stats or moves, and scales by multiplying rather than adding,
+  // so it still matters once "+2 damage" has stopped mattering. Appended last because a row may only require earlier rows.
+  {id:"colossus",   kind:"stat", name:"Colossus",     ic:"🗻", cap:20, req:{str:20,fury:10}, fx:{dmgX:.04}},
+  {id:"bastion",    kind:"stat", name:"Bastion",      ic:"🏰", cap:20, req:{vit:20,titan:10}, fx:{hpX:.05}},
+  {id:"ascendant",  kind:"stat", name:"Ascendant",    ic:"🌟", cap:20, req:{luck:20,jackpot:10}, fx:{xpX:.05}},
+  {id:"titanslayer",kind:"stat", name:"Titan Slayer", ic:"🐉", cap:20, req:{str:20,reaper:10}, fx:{boss:.05}},
+  {id:"giantsbane", kind:"stat", name:"Giant's Bane", ic:"🪓", cap:20, req:{crit:10,executioner:10}, fx:{elite:.06}},
+  {id:"breaker",    kind:"stat", name:"Plate Breaker",ic:"🔨", cap:20, req:{brutality:10,sunder:10}, fx:{pierce:.03}},
+  {id:"trophy",     kind:"stat", name:"Trophy Hunter",ic:"🏆", cap:20, req:{bounty:10,jackpot:10}, fx:{bossXp:.1}},
+  {id:"dreadward",  kind:"stat", name:"Dread Ward",   ic:"🔰", cap:20, req:{ironwill:10,guard:10}, fx:{bossGuard:.02}},
+  {id:"arcanum",    kind:"stat", name:"Arcanum",      ic:"🔮", cap:20, req:{storm:5,tempest:5}, fx:{moveX:.06}},
+  {id:"eternal",    kind:"stat", name:"Eternal",      ic:"🌌", cap:20, req:{lifebloom:10,vampirism:10}, fx:{leech:.01,regen:.002}},
+  {id:"overlord",   kind:"stat", name:"Overlord",     ic:"👑", cap:20, req:{colossus:10,bastion:10}, fx:{dmgX:.03,hpX:.03}},
+  {id:"apex",       kind:"stat", name:"Apex",         ic:"🔱", cap:20, req:{overlord:10,titanslayer:10,arcanum:10}, fx:{dmgX:.05,boss:.05}},
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",
-  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
-// A row shows what it gives at its current level; at 0 it shows what one level gives.
-const fxText=(s,v=0)=>{const l=v>0?v:1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
+  guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown",dmgX:"+#% total damage",hpX:"+#% total max HP",xpX:"+#% XP (multiplier)",boss:"+#% damage to bosses",elite:"+#% damage to elites",pierce:"+#% damage through boss plates",bossXp:"+#% XP from bosses",bossGuard:"-#% damage from bosses",moveX:"+#% special move damage"};
+// A row shows what it gives at its current level (MAX counts one bonus level); at 0 it shows what one level gives.
+const fxText=(s,v=0)=>{const l=v>0?v+(v>=s.cap?1:0):1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
 for(const s of STATS)if(s.fx)s.d=fxText(s);
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
-  if(!p||STATS.indexOf(p)>=i)console.error("STATS: "+s.id+" needs "+k+", which is not an earlier stat")}});
+  if(!p||STATS.indexOf(p)>=i||s.req[k]>p.cap)console.error("STATS: "+s.id+" needs "+k+" "+s.req[k]+", which is not an earlier stat within its cap")}});
 if(Object.keys(STAT).length!==STATS.length)console.error("STATS: duplicate id");
