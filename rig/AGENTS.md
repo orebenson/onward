@@ -2,6 +2,17 @@
 
 Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
+## Art detail standard (owner, mandatory)
+
+All new or changed enemy and boss art, large or small, matches the detail of the rebuilt Frost Wyrm, Reed Hydra and Colossus (ART-03 to 05), approved by the owner on 2026-12-21:
+
+- Layered forms that show how the creature is built: jointed pieces, overlaps, recesses and fittings.
+- Material detail (scales, ice, reeds, stone, metal) that reads at phone size.
+- A distinct silhouette. Flat fills, a few accent lines or a recolour do not pass.
+- Jointed animation, not sliding cut-outs.
+
+Large creatures must also pass the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) and its gate. The gate does not check small enemies, so inspect their stills by eye at 390x844.
+
 ## Choose a template
 
 Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
