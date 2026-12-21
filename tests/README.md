@@ -44,6 +44,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `worldFour` plays the Eternal King's three phases in normal and reduced effects and checks the false lift deals no damage, spends no dodge and never shows the live cue.
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
 - `idolTide` dodges every Drowned Idol beat and checks the ground line, hero footing and stage focus never move.
+- `moonEclipse` dodges every Hollow Moon beat with sound muted and checks the eclipse and lens flare leave the HUD rows unchanged.
 - `sphinxFeint` checks that the Solar Sphinx's paw feint draws no ring and deals no damage, then dodges the swipe, charge and beam with muted labels and strikes.
 - `golemArcs` dodges every Thunder Golem beat with sound muted and checks each label and strike drawing still appears.
 - `trollRecovery` frame-steps a dodge before every Mountain Troll beat in both phases and checks the dodge is ready again after each recovery.
