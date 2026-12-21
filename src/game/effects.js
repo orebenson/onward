@@ -632,7 +632,17 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(e.p.chapter==="W3"){
+  if(move==="ROD DISCHARGE"||move==="ARC"){
+    // Muted timing stays readable: the bolt thickens toward the beat and a ring tightens on the hero.
+    const sx=HX+(move==="ARC"?140*Math.sin(e.hit*2.1+1):0),sy=GY-420,n=8,jag=reducedEffects?6:18;
+    c.strokeStyle="#ffe85a";c.lineWidth=2+7*q;c.globalAlpha=.35+.65*q;
+    c.beginPath();c.moveTo(sx,sy);
+    for(let i=1;i<=n;i++){const t=i/n;c.lineTo(sx+(HX-sx)*t+(i<n?Math.sin(i*2.3+e.hit)*jag:0),sy+(GY-40-sy)*t+(i<n?Math.cos(i*1.7)*jag:0))}
+    c.stroke();
+    c.globalAlpha=1;c.strokeStyle="#8fe6ff";c.lineWidth=3+5*q;
+    c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
+    if(move==="ROD DISCHARGE"&&drop>0){c.fillStyle="rgba(255,240,140,"+(.5*drop)+")";c.fillRect(HX-26,0,52,GY)}
+  }else if(e.p.chapter==="W3"){
     const shade=(x,s)=>{c.fillStyle="rgba(16,6,24,.62)";c.beginPath();c.ellipse(x,GY-6,s*(20+70*q),s*(6+12*q),0,0,TAU);c.fill()};
     const slab=(x,y,s)=>{
       c.save();c.translate(x,y);c.scale(s,s);c.lineWidth=5;c.strokeStyle="#201c2d";
