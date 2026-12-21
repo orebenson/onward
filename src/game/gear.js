@@ -208,6 +208,7 @@ function renderLook(){
 $("#look").addEventListener("click",e=>{
   const b=e.target.closest(".card");if(!b||b.disabled)return;
   delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
+  if(S.look[b.dataset.slot]!== (b.dataset.id||null))G.form=null;
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 

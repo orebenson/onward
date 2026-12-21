@@ -70,6 +70,7 @@ function render(){
   const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
   const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
   const lift=heroLift()+jump*74,hy=GY-lift;
+  if(G.form&&!ink)drawForm(c,hx,hy);
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY-2,25,5,0,0,TAU);c.fill();
   }
