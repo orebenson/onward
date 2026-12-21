@@ -15,12 +15,12 @@ const CHAPTER_GEAR={
   "armour|titan":{world:1,ordinal:1,tier:4,released:true,foreshadow:true},
   "armour|ancient_titan":{world:1,ordinal:2,tier:5,released:true,foreshadow:true},
   "armour|runic_ascendant":{world:1,ordinal:3,tier:6,released:true,foreshadow:true},
-  "armour|stonewing":{world:1,ordinal:4,tier:6,released:false},
-  "armour|worldbreaker":{world:1,ordinal:5,tier:7,released:false},
-  "armour|primordial_giant":{world:1,ordinal:6,tier:8,released:false},
+  "armour|stonewing":{world:1,ordinal:4,tier:6,released:true},
+  "armour|worldbreaker":{world:1,ordinal:5,tier:7,released:true},
+  "armour|primordial_giant":{world:1,ordinal:6,tier:8,released:true},
   "weapon|quarry_blade":{world:1,ordinal:1,tier:4,released:true,foreshadow:true},
-  "weapon|pillar_lance":{world:1,ordinal:2,tier:6,released:false},
-  "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:false}
+  "weapon|pillar_lance":{world:1,ordinal:2,tier:6,released:true},
+  "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:true}
 };
 const chapterPiece=(slot,id)=>CHAPTER_GEAR[slot+"|"+id];
 let GATE=null;
@@ -83,7 +83,10 @@ const FORESHADOW_FROM=12000;
 function chapterVisible(slot,id){
   const piece=chapterPiece(slot,id);
   if(!piece)return true;
-  return piece.released&&(!locked(slot,id)||!practice&&Math.max(S.best||0,G.dist)>=FORESHADOW_FROM);
+  if(!piece.released||practice)return false;
+  if(!locked(slot,id))return true;
+  if(piece.foreshadow)return Math.max(S.best||0,G.dist)>=FORESHADOW_FROM;
+  return S.chapter.cleared>=piece.world*4;
 }
 function dropGear(boss,x=HX+120){
   const best=Math.max(S.best||0,G.dist),pool=[];
@@ -310,7 +313,7 @@ function chapterRecord(id,n){
   const signature=items.find(([,p])=>p.ordinal===6);
   let line="";
   if(signature)line=S.own[signature[0]]?"Signature owned" :n>=4?"Signature guaranteed next win":`Signature guaranteed in ${Math.max(1,5-n)} wins or fewer`;
-  return `<div class="record"><span>Returns automatically on the route</span>
+  return `<div class="record"><span>Returns automatically in later chapter cycles</span>
     ${line?`<strong>${line}</strong>`:""}
     ${items.map(([k])=>`<span class="${S.own[k]?"owned":""}">${S.own[k]?"✓":"○"} ${k.split("|")[1].replaceAll("_"," ")}</span>`).join("")}</div>`;
 }
