@@ -187,7 +187,7 @@ function fireMove(id,L,landing=false){
     const scene=G.scene;
     scene.x=W*.64;scene.y=GY*.54;
     scene.damage=Math.round(stats.dmg*M.m*(1+.3*(L-1)));
-    scene.targets=alive;
+    scene.targets=alive.filter(e=>!e.boss); // the void cannot kill a boss, so it neither pulls nor hits one
     sfx("swing");toast(M.t,"#dba5ff");
     return;
   }
