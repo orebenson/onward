@@ -160,7 +160,7 @@ function followThrough(tgt,weapon,stroke){
   for(const e of behind){
     const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
     const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
-    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
     if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
     else impact(x,GY-12,.65);
     floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
@@ -169,7 +169,9 @@ function followThrough(tgt,weapon,stroke){
 }
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
-const MOVES={blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
+const MOVES={
+  quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
+  blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},
   meteor:{a:1,m:2.4,ko:30,t:"METEOR STRIKE",s:1},chain:{n:3,m:.9,t:"CHAIN LIGHTNING"},laststand:{m:1.5,buff:4,hp:.2,t:"LAST STAND"},
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
@@ -239,7 +241,7 @@ function fireMove(id,L,landing=false){
   const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
-    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
     const part=partImpact(e),ix=part?.x??e.x,iy=part?.y??GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
       if(id==="meteor")hitstop(.09);
@@ -255,6 +257,7 @@ function killEnemy(e){
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){
     if(!practice)beastLog(e);
+    if(e.chapterAt&&STATS.some(s=>s.after===S.chapter.cleared))renderStats();
     G.fails=0;sfx("slam");
     if(e.colossal){
       G.reveal=e;e.revealTime=0;

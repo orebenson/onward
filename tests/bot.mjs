@@ -1107,7 +1107,31 @@ async function behemoth(){
   return rewards;
 }
 
-const cases = {behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function quarryBlow(){
+  const {check}=bot;
+  S.lvl=80;Object.assign(S.stats,{str:10,luck:4,crit:4,execute:4,sunder:3});renderStats();
+  check(!unlocked(STAT.quarryblow)&&!$("[data-s=quarryblow]"),"Distance bypass");
+  S.chapter.cleared=1;S.stats.sunder=2;renderStats();
+  check(!unlocked(STAT.quarryblow),"Missing prerequisite");
+  S.stats.sunder=3;renderStats();
+  $("button[data-s=quarryblow][data-d='1']").click();
+  check(stats.moves.quarryblow===1,"Unlearned move");
+  const e=makeEnemy(30,true,"iron_behemoth");
+  G.enemies=[e];startColossal(e,RIG.chars[e.rig].colossal);
+  e.plate=stats.dmg*5;e.hp=10000;stats.crit=0;
+  Math.random=()=>.5;
+  useMove("quarryblow");const cd=G.cd.quarryblow;
+  useMove("quarryblow");await new Promise(r=>setTimeout(r,30));
+  const hit=10000-e.hp;
+  check(!e.plate&&hit===Math.round(Math.round(stats.dmg*3.2)*.5),"Duplicate damage "+hit);
+  check(cd>0&&cd===G.cd.quarryblow,"Cooldown");
+  render();G.enemies=[];G.cd.quarryblow=0;useMove("quarryblow");
+  check(G.cd.quarryblow>0,"Empty cast");
+  $("#respec").click();check(!stats.moves.quarryblow,"Respec");
+  return {hit,cd};
+}
+
+const cases = {quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

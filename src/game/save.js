@@ -89,7 +89,8 @@ function calc(){
     moves,
   };
 }
-function unlocked(s){return!s.req||Object.entries(s.req).every(([k,v])=>(S.stats[k]||0)>=v)}
+function milestoneMet(s){return !s.after||S.chapter.cleared>=s.after}
+function unlocked(s){return milestoneMet(s)&&(!s.req||Object.entries(s.req).every(([k,v])=>(S.stats[k]||0)>=v))}
 // One forward pass is enough: rows only depend on earlier rows, so a relock (points refunded) is seen by every dependant after it.
 // S.order lists unlocked ids oldest first; the stats list shows it newest first.
 function enforceUnlocks(){
