@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#1b2340"><title>Onward • Character Preview</title>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name=theme-color content="#1b2340"><title>Onward • Sandbox</title>
 <link rel=icon href="data:,">
 <style>
 /*FONT*/
@@ -662,7 +662,7 @@ let studioGamePaths=[]
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
     span('function slowmo(',l=>l.startsWith('function zoomPunch(')),span('function impact(',l=>l==='}'),span('function drawFx(',l=>l==='}')].join('\n')}
- }catch(e){console.warn('Character Preview: using the game code embedded at build time',e)}
+ }catch(e){console.warn('Sandbox: using the game code embedded at build time',e)}
  const run=document.createElement('script')
  run.text=src.replace('/*SCALES*/',()=>code.scales).replace('/*STATS*/',()=>code.stats).replace('/*MOVES*/',()=>code.moves)
  document.body.appendChild(run)
