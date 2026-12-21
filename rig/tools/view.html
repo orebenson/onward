@@ -154,7 +154,7 @@ const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
 let images={}
 
 // Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
-function collect(id,sel,clipName,amp,ms,only){ // only: draw just these slot groups (thumbnails)
+function collect(id,sel,clipName,amp,ms,only,flap){ // only: draw just these slot groups (thumbnails)
  const c=chars[id],motion=m.clips[clipName],hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
@@ -187,7 +187,7 @@ function collect(id,sel,clipName,amp,ms,only){ // only: draw just these slot gro
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth){ready=false;continue}
  ctx.save();bone(v.bone)
- if(k==='mantle'&&chars[src].flight&&motion)ctx.rotate(.122*Math.sin(ms*.009))
+ if(k==='mantle'&&chars[src].flight&&motion)ctx.rotate(7*Math.PI/180*(flap??wingBeat(ms/1000,0,0,0,reducedEffects)))
  ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);
  if(k.startsWith('hand_')){
   const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2)
@@ -444,7 +444,8 @@ function battle(ms){
  const waiting=!preview&&!B.run&&!dead // before Simulate both stand in the chosen Motion
  const hClip=waiting?clip.value:B.lift>.5&&B.H.ph==='idle'?'idle':pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
  const amps=(clipName,amp)=>waiting||clipName!=='strike'?sine(ms,m.clips[clipName]):amp
- const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
+ const flap=B.lift*wingBeat(ms/1000,dive,0,preview?.jump?Math.min(1,preview.jump/74):0,reducedEffects)
+ const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms,null,flap),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
  if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
  const frame=preview?.accent(),ink=(frame&&!reducedEffects)||preview?.sceneSilhouette()?'brightness(0) invert(1)':null

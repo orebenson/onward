@@ -293,6 +293,55 @@ function gear() {
   return {piece:id, boss:got[0], common:common[0]};
 }
 
+async function armourMotion(){
+  const {check}=bot;
+  const wings=["aether_seraph","ivory_ascendant","obsidian_revenant"];
+  await Promise.all([...wings,"iona","dawn_buckler","caldera_regent"].map(rigLoad));
+  check(!lookSanitize({...S.look,armour:wings[0]}).armour,"Preview granted flight");
+  for(const id of [...wings,"caldera_regent"])S.own["armour|"+id]=1;
+  S.own["helmet|ivory_ascendant"]=S.own["shield|dawn_buckler"]=1;
+  S.look=lookSanitize({...S.look,body:"iona",shield:"dawn_buckler",helmet:"ivory_ascendant"});
+  const hasHead=()=>rigLayers(S.look,{clip:"idle",t:0}).some(([img])=>img===RIG.imgs["iona/head"]);
+  check(!hasHead(),"Sealed helmet exposed head");
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity});
+  const tick=n=>{for(let i=0;i<n;i++)update(1/30)};
+  tick(12);
+  check(!G.lift,"Helmet granted flight");
+  for(const armour of wings){
+    S.look.armour=armour;
+    tick(12);
+    check(G.lift===1&&!G.hurt&&G.inv<=0,"Mixed kit flight");
+    render();
+  }
+  S.look.helmet=null;
+  check(hasHead()&&G.lift===1,"Removing helmet changed flight or hid head");
+  G.stamina=0;
+  attackTap();
+  check(G.hs==="home"&&!aerialDive(),"Rejected tap animated");
+  G.stamina=STAMINA_MAX;
+  attackTap();tick(4);
+  check(aerialDive()>.9&&heroLift()<34,"Missing strike dive");
+  dodgeTap();tick(6);
+  check(dodgeArc()>.99&&heroLift()>52&&G.inv>0,"Missing fan");
+  render();
+  reducedEffects=true;
+  check(heroLift()===46,"Reduced motion still bobs");
+  S.look.armour="caldera_regent";tick(8);
+  check(!G.lift&&G.inv<=0,"Landing or vulnerability");
+  const e=makeEnemy(20,false,"burrhog");
+  const cracks=()=>G.fx.filter(f=>f.k==="fracture").length;
+  heroHit(e,2);
+  check(!cracks(),"Reduced fracture");
+  reducedEffects=false;
+  heroHit(e,0);
+  check(!cracks(),"Ordinary strike fractured ground");
+  heroHit(e,2);
+  check(cracks()===1,"Missing grounded finisher");
+  tick(15);
+  check(!cracks(),"Persistent fracture");
+  return {wings,body:S.look.body,shield:S.look.shield};
+}
+
 async function colossal() {
   const {check,step}=bot;
   await rigLoad("aether_seraph");
@@ -589,7 +638,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
