@@ -2,7 +2,13 @@
 
 /* ============ sound (synthesised with Web Audio, no files) ============ */
 // Browsers only allow audio after a gesture, so the context is created on the first tap.
-let AC=null,NOISE=null,muted=false;try{muted=localStorage.getItem("onward_mute")==="1"}catch(e){}
+let AC=null,NOISE=null;
+// Music and sound effects mute separately. The old single key still counts for both until a new key is saved, so
+// players who had sound off stay silent.
+function readMutes(getStore){try{const st=getStore(),old=st.getItem("onward_mute")==="1",f=k=>{const v=st.getItem(k);return v===null?old:v==="1"};
+  return{sfx:f("onward_mute_sfx"),music:f("onward_mute_music")}}catch(e){return{sfx:false,music:false}}}
+let{sfx:sfxMuted,music:musicMuted}=readMutes(()=>localStorage);
+const anySound=()=>!sfxMuted||!musicMuted;
 // iPhone (Safari and above all a home-screen app): Web Audio starts in the "ambient" session, which the silent switch
 // mutes, and it may only start or resume inside a touchend/click (pointerdown and touchstart do not count). It is also
 // "interrupted" after the app goes to the background. So: ask for the "playback" session, keep a silent looping
@@ -14,7 +20,7 @@ function silentWav(){const n=800,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
 function audioOn(){
   try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
-  if(!muted){if(!silentEl){silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.setAttribute("playsinline","")}
+  if(anySound()){if(!silentEl){silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.setAttribute("playsinline","")}
     if(silentEl.paused)silentEl.play().catch(()=>{})}
   if(AC){if(AC.state!=="running")AC.resume().catch(()=>{});return}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
@@ -38,7 +44,7 @@ function noise(dur,vol,type,freq,at=0){
   n.connect(f).connect(g).connect(AC.destination);n.start(t,Math.random()*.5);n.stop(t+dur+.02);
 }
 function sfx(name){
-  if(!AC||muted||AC.state!=="running")return;
+  if(!AC||sfxMuted||AC.state!=="running")return;
   switch(name){
     case"hit":noise(.08,.45,"bandpass",2400);tone(240,90,.1,"square",.08);tone(90,50,.09,"sine",.25);break;
     case"heavy":noise(.14,.5,"lowpass",1400);tone(160,45,.2,"sine",.45);break;
@@ -56,26 +62,21 @@ function sfx(name){
     case"beat":tone(72,40,.16,"sine",.5);tone(62,36,.2,"sine",.4,.17);break; // low-HP heartbeat, lub-dub
   }
 }
-// Boss music (plan step 4c): a low pulse with a slow bass walk while a boss lives; it speeds up in phase 2. Scheduled from the
-// game clock (hit-stop pauses it, slow-mo drags it), so it follows the fight. The heartbeat plays when the hero is below 25%
-// HP or a boss is in its final stand (the same 0.785 s period as the arena pulse).
-let musAcc=0,musStep=0,beatN=-1;
+// Music now lives in music.js (musicUpdate). This keeps the low-HP heartbeat, which is a sound effect: it plays when the hero
+// is below 25% HP or a boss is in its final stand (the same 0.785 s period as the arena pulse).
+let beatN=-1;
 function musicTick(dt){
-  if(!AC||muted||AC.state!=="running")return;
+  if(!AC||AC.state!=="running")return;
   const boss=G.enemies.find(e=>e.boss&&e.dead<=0);
   const low=G.dead<=0&&(G.hp<=stats.maxHp*.25||(boss&&boss.hp<=boss.maxHp*.2));
   const bt=Math.floor(G.t/.785);if(low&&bt!==beatN)sfx("beat");beatN=bt;
-  if(!boss||G.dead>0){musAcc=musStep=0;return}
-  const fast=boss.p2||boss.phase===2,step=fast?.3:.42;
-  musAcc+=dt;if(musAcc<step)return;musAcc-=step;musStep++;
-  const root=[55,55,65.4,49][(musStep>>3)%4];
-  tone(root,root*.98,step*1.6,"triangle",.07);
-  if(musStep%4===2)tone(root*3,root*2.99,step*.9,"sine",.02);
-  if(fast&&musStep%2)noise(.05,.05,"highpass",5000);
+  try{musicUpdate(dt/Math.max(1,speed))}catch(e){} // music must never stop the game loop; speed x2/x3 calls update() more than once a frame
 }
-const muteBtn=$("#mute");
-function muteShow(){muteBtn.textContent=muted?"\u{1F507} SOUND OFF":"\u{1F50A} SOUND ON"}
-muteBtn.onclick=()=>{muted=!muted;if(muted)silentEl?.pause();else audioOn();try{localStorage.setItem("onward_mute",muted?"1":"0")}catch(e){}muteShow()}; // own key: never touches the campaign save
+const sfxBtn=$("#sfxMute"),musicBtn=$("#musicMute");
+function muteShow(){sfxBtn.textContent=sfxMuted?"\u{1F507} SFX OFF":"\u{1F50A} SFX ON";musicBtn.textContent=musicMuted?"\u{1F507} MUSIC OFF":"\u{1F3B5} MUSIC ON"}
+function muteSet(key,off){try{localStorage.setItem(key,off?"1":"0")}catch(e){}muteShow();if(!anySound())silentEl?.pause();else audioOn()} // own keys: never touch the campaign save
+sfxBtn.onclick=()=>{sfxMuted=!sfxMuted;muteSet("onward_mute_sfx",sfxMuted)};
+musicBtn.onclick=()=>{musicMuted=!musicMuted;muteSet("onward_mute_music",musicMuted)};
 muteShow();
 const effectsBtn=$("#effects");
 let reducedEffects=matchMedia("(prefers-reduced-motion: reduce)").matches;
