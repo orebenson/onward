@@ -63,6 +63,21 @@ function chapterBoss(at){
   const id=CHAPTER_RIGS[key];
   return id&&RIG.chars[id]?id:null;
 }
+// One solitary greater foe per 100 m stretch, after boss priority and
+// before choosing pack size. No extra random draws on earlier routes.
+const QUARRY_FOES=["quarry_guard","bell_knight","cinder_drake"];
+function spawnGreater(){
+  if(G.dist<FORESHADOW_FROM||G.moon>0)return false;
+  const band=Math.floor((G.dist-FORESHADOW_FROM)/100);
+  if(G.greaterBand===band)return false;
+  const id=QUARRY_FOES[band%QUARRY_FOES.length];
+  if(!RIG.chars[id])return false;
+  G.greaterBand=band;
+  G.swarm=null;
+  G.enemies.push(makeEnemy(lvlHere(),false,id));
+  G.nextSpawn=G.dist+10;
+  return true;
+}
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
@@ -103,6 +118,7 @@ function spawnEncounter(dt){
       G.nextSpawn=G.dist+8;
       return;
     }
+    if(spawnGreater())return;
     const roll=Math.random();
     G.swarm=null;
     const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);

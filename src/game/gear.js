@@ -12,13 +12,13 @@ const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
 const CHAPTER_GEAR={
-  "armour|titan":{world:1,ordinal:1,tier:4,released:false},
-  "armour|ancient_titan":{world:1,ordinal:2,tier:5,released:false},
-  "armour|runic_ascendant":{world:1,ordinal:3,tier:6,released:false},
+  "armour|titan":{world:1,ordinal:1,tier:4,released:true,foreshadow:true},
+  "armour|ancient_titan":{world:1,ordinal:2,tier:5,released:true,foreshadow:true},
+  "armour|runic_ascendant":{world:1,ordinal:3,tier:6,released:true,foreshadow:true},
   "armour|stonewing":{world:1,ordinal:4,tier:6,released:false},
   "armour|worldbreaker":{world:1,ordinal:5,tier:7,released:false},
   "armour|primordial_giant":{world:1,ordinal:6,tier:8,released:false},
-  "weapon|quarry_blade":{world:1,ordinal:1,tier:4,released:false},
+  "weapon|quarry_blade":{world:1,ordinal:1,tier:4,released:true,foreshadow:true},
   "weapon|pillar_lance":{world:1,ordinal:2,tier:6,released:false},
   "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:false}
 };
@@ -79,9 +79,15 @@ function openingReward(e){
   else save();
   return true;
 }
+const FORESHADOW_FROM=12000;
+function chapterVisible(slot,id){
+  const piece=chapterPiece(slot,id);
+  if(!piece)return true;
+  return piece.released&&(!locked(slot,id)||!practice&&Math.max(S.best||0,G.dist)>=FORESHADOW_FROM);
+}
 function dropGear(boss,x=HX+120){
   const best=Math.max(S.best||0,G.dist),pool=[];
-  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&gate(s,id)<=best&&!G.loot.some(l=>l.s===s&&l.id===id))pool.push([s,id]);
+  for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&(gate(s,id)<=best||chapterPiece(s,id)?.foreshadow&&chapterVisible(s,id))&&!G.loot.some(l=>l.s===s&&l.id===id))pool.push([s,id]);
   // rare pieces only come from bosses, and a boss prefers one
   const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
   const p=pick.length?pick:boss?pool:[];if(!p.length)return;
@@ -196,7 +202,7 @@ function chapterPrice(slot,id){
   const p=chapterPiece(slot,id);
   if(!p?.released||practice||!chapterAvailable(slot+"|"+id))return 0;
   const {cycle,slot:index}=chapterProgress();
-  const open=p.world===1?Math.max(S.best||0,G.dist)>=12000:cycle>0||index>=(p.world-1)*4;
+  const open=p.world===1?Math.max(S.best||0,G.dist)>=FORESHADOW_FROM:cycle>0||index>=(p.world-1)*4;
   if(!open)return 0;
   if(slot==="weapon")return p.ordinal===1?6:0;
   return slot==="armour"?[0,4,6,8][p.ordinal]||0:0;
@@ -215,7 +221,7 @@ function renderLook(){
   const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
   let h="";
   for(const[slot,name]of LOOK_SLOTS){
-    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]&&(chapterPiece(slot,id)?.released??true));if(!ids.length)continue;
+    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]&&chapterVisible(slot,id));if(!ids.length)continue;
     const cur=S.look[slot],profiles=slot==="weapon"?WEAPON_COMBAT:slot==="armour"?ARMOUR_COMBAT:null;
     const note=profiles?.[cur]?.note;
     const worn=gearStats(slot,cur),wr=worn?RARITY[worn.r]:null;
