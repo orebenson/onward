@@ -551,7 +551,7 @@ For the contrast probe, crop the RGBA composite to its alpha bounds. Resize to t
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| GAME-00 | R5 | P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
+| GAME-00 | R5 | Complete.  P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
 | GAME-01a | GAME-00 | P1 dodge protection. Align the visible window and protection, give success feedback once, preserve rest and later beats. Demonstrate boundary tests on original art. |
 | GAME-01b | GAME-01a | P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
 | GAME-02 | GAME-00 | P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
@@ -590,6 +590,20 @@ The playthrough reached about 2,200 m. It provides evidence about the opening, i
 **Proposed area studies for P5** · Use existing local silhouettes where possible. Pair the meadow with charging tusks, autumn with branching antlers, blossom with sweeping petals, swamp with a lunging jaw, desert with a burrowing crest, crystal with refracting shell plates, tundra with a frost mane, volcano with a vented carapace, stormcoast with storm wings, sunken with a lantern lure, hellscape with a horned furnace and starfall with an orbiting stone ring. For each, map small, large and boss roles to actual available IDs before authoring missing rigs. Make the large enemy teach a slower version of the area boss's tell. Test recognition with backgrounds hidden and sound muted.
 
 **Open for playtesting** · Stamina layout and costs, Flurry numbers, signature frequency, exact area lineups, perk balance, boss strength, backup selection and marker presentation. Keep normal pressure on the return walk unless later feedback calls for a change. The 500 m setback, persistent stacked graves and early difficulty target are decided.
+
+##### GAME-00 baseline
+
+Chromium at 390×844, seed 17, 30 Hz on the unchanged R5 game. Run `node tests/bot.mjs runBasic runDodge runStats runGear runBoth` separately from the accelerated route tests. Start fresh and tap five times per second in range. The dodge policy reacts to scheduled attacks within 120 ms. Spend earned points alternating Strength and Vitality, or equip the first available drop per slot and later higher rarities, only in the specified profiles. No special moves or injected kills, HP, XP or travel. Stop at death or 2,200 m. The JSON reports the full area mix and boss timing.
+
+| Profile | First death or limit | Hits | Avoided contacts | Low stamina taps | Points spent | Gear swaps | Cleared bosses in seconds |
+|---|---|---|---|---|---|---|---|
+| runBasic | 351 m | 38 | 0 | 237 | 0 | 0 | None |
+| runDodge | 430 m | 35 | 12 | 342 | 0 | 0 | None |
+| runStats | 1897 m | 158 | 59 | 457 | 27 | 0 | ogre brute 9.9, dusk wyrm 11.4, wraith knight 16.27 |
+| runGear | 431 m | 52 | 29 | 401 | 0 | 3 | None |
+| runBoth | 1633 m | 102 | 34 | 653 | 29 | 10 | ogre brute 6.98, dusk wyrm 20.57, wraith knight 16.32 |
+
+The fully painted runBasic result matched the paint-skipping run exactly. Keep every frame's pose sampling and visual random draws, as sampling travel at 5 Hz changed the seed stream. These are observations for one input policy and seed. Different play styles or equipment choices can diverge. Re-run multiple seeds after correcting dodge and contact before changing early difficulty.
 
 #### Full enemy and boss art rework
 
@@ -902,6 +916,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-00 Measured five independent seed-17 campaign runs at 30 Hz through first death. Fully painted runBasic matched the paint-skipping replay exactly. Recorded hits, avoided beats, low stamina taps, equipment changes, area composition and boss timing. No gameplay changes.
 - ART-00b added deterministic neutral stills, silhouette overlap, surviving contrast by region and staged camera crops. Inspected 54 large rigs and 36 chapter views. Three near-identical pairs were flagged at 94% overlap. These are diagnostic warnings.
 - ART-00 captured 63 portrait states across 27 opponents and measured four pinned comparison rigs. No runtime change.
 - Planning only. Split the R5 follow-up into two [independently mergeable queues](#two-agent-ticket-board). Added the [large enemy generation standard](../rig/OUTLINE.md#large-enemy-design-standard). Automated validation remains planned.
