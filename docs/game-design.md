@@ -465,13 +465,13 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 | GAME-01b | `backup/game-01b` | Partial |
 | Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
 
-**Known issues.** The design gate does not yet read ART-02 close-up layers (`phase_crop`, `art_source`), so no chapter creature redraw can pass until that is wired. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
-1. GAME-01b, and wiring close-up layers into the design gate. These unblock the pilots.
+1. GAME-01b. It unblocks the Colossus and Frost Wyrm pilots. Reed Hydra (ART-04) can start now.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords.
@@ -1009,6 +1009,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- The design gate now measures close-up layers and phase swaps as the game draws them. Changed close art or swaps make an inspection stale, and the crop reports the coarsest layer from its real pixels, overlays included. Limits, legacy exemptions and runtime are unchanged.
 - ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
 - GAME-01a Dodge protection now lasts the whole visible 0.4 s hop. A blow due mid-dodge resolves at once, so it cannot land after the hop back, and a meteor cast no longer freezes the dodge. Success gives one label, refund and afterimage (outline with reduced effects). Added the `dodgeWindow` scenario. A frame-perfect dodge bot now goes further (seed 17 runDodge 430 to 546 m, runBoth died at 1,633 m, now survives 2,200 m); retune under GAME-07a.

@@ -101,12 +101,15 @@ def test_gate(frozen):
    out=assemble.root/'draft';inspect_large('frost_wyrm',out)
    path=folder/'design.json';shutil.copy(out/'frost_wyrm/design.json',path)
    assert check_designs()[0]
-   record=load(path)
-   for v in record['views'].values():v.update(result='pass',notes='fixture note with enough words')
-   for test,t in record['tests'].items():
-    view={'gain':'phone','identity':'silhouette'}.get(test,'full')
-    cells=[('phase-1','B2'),('phase-2','B2')] if test=='crop' else [(view,c) for c in ('A1','B2','C3')]
-    t.update(result='pass',examples=[dict(view=v,cell=c,what='fixture example with enough words') for v,c in cells])
+   def accepted():
+    record=load(out/'frost_wyrm/design.json')
+    for v in record['views'].values():v.update(result='pass',notes='fixture note with enough words')
+    for test,t in record['tests'].items():
+     view={'gain':'phone','identity':'silhouette'}.get(test,'full')
+     cells=[('phase-1','B2'),('phase-2','B2')] if test=='crop' else [(view,c) for c in ('A1','B2','C3')]
+     t.update(result='pass',examples=[dict(view=v,cell=c,what='fixture example with enough words') for v,c in cells])
+    return record
+   record=accepted()
    def verdict(r):path.write_text(json.dumps(r));return check_designs()[0]
    assert verdict(record)==[]==check_designs()[0]
    for edit,expected in (
@@ -130,6 +133,23 @@ def test_gate(frozen):
    im=Image.open(skull).convert('RGBA');im.paste((90,20,30,255),(im.width//2,im.height//2,im.width//2+24,im.height//2+24));im.save(skull)
    assert any('source art changed' in f for f in check_designs()[0])
    skull.write_bytes(good);assert check_designs()[0]==[]
+   # At a size that enlarges the ordinary art, close layers clear the crops and join the record.
+   wyrm['combat']['height']=24;close=folder/'close';close.mkdir()
+   shutil.copy(folder/'parts/jaw.png',folder/'parts/jaw_worn.png');wyrm['parts']['jaw_worn']=dict(wyrm['parts']['jaw'])
+   wyrm['colossal'][1]['swap']={'jaw':'jaw_worn'}
+   assert all(any(n in f and 'enlarged' in f for f in check_designs()[0]) for n in ('phase-1','phase-2'))
+   for key in wyrm['parts']:
+    im=Image.open(folder/'parts'/(key+'.png')).convert('RGBA');im.resize((im.width*2,im.height*2),Image.Resampling.LANCZOS).save(close/(key+'.png'))
+   wyrm['close']={key:{'scale':2*S} for key in wyrm['parts']}
+   inspect_large('frost_wyrm',out);assert verdict(accepted())==[]
+   for key,stale,fresh,part in (('hind','phase-1','phase-2',4),('jaw_worn','phase-2','phase-1',12)):
+    layer=close/(key+'.png');good=layer.read_bytes();im=Image.open(layer);w,h=im.size
+    x,y=w//part,h//part;im.paste((90,20,30,255),((w-x)//2,(h-y)//2,(w+x)//2,(h+y)//2));im.save(layer);failures=check_designs()[0]
+    assert any('source art changed' in f for f in failures) and any(stale+': inspection missing or stale' in f for f in failures),(key,failures)
+    assert not any(' '+fresh+':' in f for f in failures),(key,failures)
+    layer.unlink();assert any(stale in f and 'enlarged' in f for f in check_designs()[0]),key
+    layer.write_bytes(good);assert check_designs()[0]==[]
+   wyrm['colossal'][1].pop('swap');assert any('framing' in f for f in check_designs()[0])
  finally:
   assemble.root=home;assemble.design_baseline=design_baseline;chars.clear();chars.update(keep);sources.update(keep)
 
@@ -252,6 +272,11 @@ def test_close():
    assert crop.size==plain[0].size and crop.tobytes()!=plain[0].tobytes() and zoom<1
    assert any(p==(255,0,0,255) for n,p in crop.getcolors(1<<20))
    assert render(id,swap=c['colossal'][1]['swap']).tobytes()!=rest
+   # A coarse overlay counts, and so does a file smaller than its declared scale.
+   c['close']['pin']['scale']=5;Image.new('RGBA',(50,50),'red').save(folder/'pin.png')
+   assert abs(phase_crop(id,c['colossal'][0],0,points,h)[1]-plain[1]*S/5)<.002
+   c['close']['pin']['scale']=12;shutil.copy(parts/'boot_near.png',folder/'boot_near.png')
+   assert phase_crop(id,c['colossal'][0],0,points,h)[1]==plain[1]
    # A missing file leaves the ordinary part and is reported.
    (folder/'boot_near.png').unlink();(folder/'pin.png').unlink()
    crop,zoom=phase_crop(id,c['colossal'][0],0,points,h)
