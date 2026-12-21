@@ -1,0 +1,315 @@
+{
+  "id": "the_colossus",
+  "combat": {
+    "family": "the_colossus",
+    "chapter": "W1",
+    "height": 64,
+    "unlock": 16000,
+    "scale": 1,
+    "style": "slam",
+    "health": 2,
+    "power": 1.9,
+    "speed": 1,
+    "windup": 1.4,
+    "recovery": 0.81,
+    "cooldown": 1.2,
+    "frontExtent": 90
+  },
+  "enemy": "big",
+  "parts": {
+    "arm_far": {
+      "bone": "arm_far",
+      "size": [
+        89,
+        80
+      ],
+      "anchor": [
+        25,
+        35
+      ],
+      "rotation": 0
+    },
+    "boot_far": {
+      "bone": "boot_far",
+      "size": [
+        70,
+        76
+      ],
+      "anchor": [
+        25,
+        16
+      ],
+      "rotation": 0
+    },
+    "boot_near": {
+      "bone": "boot_near",
+      "size": [
+        70,
+        76
+      ],
+      "anchor": [
+        25,
+        16
+      ],
+      "rotation": 0
+    },
+    "cuirass": {
+      "bone": "cuirass",
+      "size": [
+        151,
+        111
+      ],
+      "anchor": [
+        75,
+        63
+      ],
+      "rotation": 0
+    },
+    "fist_far": {
+      "bone": "fist_far",
+      "size": [
+        66,
+        71
+      ],
+      "anchor": [
+        33,
+        27
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        124,
+        94
+      ],
+      "anchor": [
+        63,
+        73
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        74,
+        41
+      ],
+      "anchor": [
+        32,
+        12
+      ],
+      "rotation": 0
+    },
+    "heart": {
+      "bone": "heart",
+      "size": [
+        44,
+        44
+      ],
+      "anchor": [
+        22,
+        22
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        93,
+        98
+      ],
+      "anchor": [
+        46,
+        45
+      ],
+      "rotation": 0
+    },
+    "fist_near": {
+      "bone": "fist_near",
+      "size": [
+        66,
+        71
+      ],
+      "anchor": [
+        32,
+        26
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "arm_far": [
+      149,
+      78
+    ],
+    "boot_far": [
+      75,
+      130
+    ],
+    "boot_near": [
+      133,
+      130
+    ],
+    "cuirass": [
+      108,
+      104
+    ],
+    "fist_far": [
+      189,
+      102
+    ],
+    "crown": [
+      119,
+      64
+    ],
+    "jaw": [
+      128,
+      68
+    ],
+    "heart": [
+      135,
+      107
+    ],
+    "arm_near": [
+      53,
+      72
+    ],
+    "fist_near": [
+      46,
+      114
+    ]
+  },
+  "draw_order": [
+    "arm_far",
+    "boot_far",
+    "boot_near",
+    "cuirass",
+    "fist_far",
+    "crown",
+    "jaw",
+    "heart",
+    "arm_near",
+    "fist_near"
+  ],
+  "motion": {
+    "arm_far": [
+      2,
+      7,
+      -16
+    ],
+    "boot_far": [
+      0,
+      -9,
+      0
+    ],
+    "boot_near": [
+      0,
+      9,
+      0
+    ],
+    "cuirass": [
+      1,
+      3,
+      3
+    ],
+    "fist_far": [
+      2,
+      6,
+      9
+    ],
+    "crown": [
+      1,
+      3,
+      4
+    ],
+    "jaw": [
+      1,
+      2,
+      6
+    ],
+    "heart": [
+      0,
+      0,
+      0
+    ],
+    "arm_near": [
+      1,
+      -7,
+      -9
+    ],
+    "fist_near": [
+      2,
+      5,
+      15
+    ]
+  },
+  "prepare": {
+    "arm_far": 14,
+    "boot_far": 0,
+    "boot_near": 0,
+    "cuirass": -2,
+    "fist_far": -8,
+    "crown": -3,
+    "jaw": -5,
+    "heart": 0,
+    "arm_near": 9,
+    "fist_near": -18
+  },
+  "points": {
+    "ankle": [
+      175,
+      181
+    ],
+    "knuckles": [
+      220,
+      124
+    ],
+    "chin": [
+      167,
+      78
+    ],
+    "corePlate": [
+      155,
+      107
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "ankle",
+      "pattern": "quake",
+      "label": "HEEL"
+    },
+    {
+      "at": 0.75,
+      "point": "knuckles",
+      "pattern": "sweep",
+      "label": "KNUCKLES"
+    },
+    {
+      "at": 0.5,
+      "point": "chin",
+      "omit": [
+        "arm_far",
+        "fist_far",
+        "cuirass"
+      ],
+      "pattern": "gaze",
+      "label": "GAZE"
+    },
+    {
+      "at": 0.2,
+      "point": "corePlate",
+      "omit": [
+        "arm_far",
+        "fist_far",
+        "cuirass",
+        "jaw",
+        "crown"
+      ],
+      "pattern": "pulse",
+      "label": "HEART"
+    }
+  ]
+}

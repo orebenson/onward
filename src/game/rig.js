@@ -49,7 +49,7 @@ function rigLayers(L,o){
     if(hidden.includes(slot)||RIG.chars[L.helmet]?.full_face&&["head","face","accessory"].includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
     const src=c.motion?L.body:/^(pauldron_|greave_|mantle$)/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
-    if(!src)continue;
+    if(!src||o.omit?.includes(slot))continue;
     if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron_|greave_|mantle$)/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
     if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){

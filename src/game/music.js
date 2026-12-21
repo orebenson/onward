@@ -33,7 +33,7 @@ function musicIntensity(){
   if(G.dead>0)return"explore";
   if(boss){
     if(boss.hp<=boss.maxHp*FINAL_HP)return"final";
-    return boss.p2||boss.phase===2?"phase2":"boss";
+    return boss.p2||boss.phase>=2?"phase2":"boss";
   }
   if(G.enemies.some(e=>e.boss&&e.dead>0))return"kill";
   return G.enemies.some(e=>e.dead<=0&&e.x-G.hx<FIGHT_RANGE)?"fight":"explore";

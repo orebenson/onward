@@ -148,6 +148,9 @@ function update(dt){
   updateForm(dt);
   if(G.reveal){
     const boss=G.reveal;
+    if(boss.p.chapter==="W1"&&!reducedEffects&&boss.revealTime<.96&&boss.revealTime+dt>=.96){
+      burst(boss.x,GY,"#dfa76a",32);sfx("heavy");
+    }
     boss.revealTime+=dt;
     G.walk=false;
     updateFx(dt);

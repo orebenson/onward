@@ -686,6 +686,21 @@
    "signature": "tempest",
    "airborne": false
   },
+  "the_colossus": {
+   "family": "the_colossus",
+   "chapter": "W1",
+   "height": 64,
+   "unlock": 16000,
+   "scale": 1,
+   "style": "slam",
+   "health": 2,
+   "power": 1.9,
+   "speed": 1,
+   "windup": 1.4,
+   "recovery": 0.81,
+   "cooldown": 1.2,
+   "frontExtent": 90
+  },
   "thorn_sentinel": {
    "family": "humanoid",
    "style": "dash",
@@ -2662,6 +2677,51 @@
     153.0
    ]
   },
+  "the_colossus": {
+   "body": [
+    7.2,
+    -8.8,
+    221.8,
+    189.8
+   ],
+   "bar": [
+    114.5,
+    -8.8
+   ],
+   "hit": [
+    221.8,
+    90.5
+   ],
+   "core": [
+    114.5,
+    90.5
+   ],
+   "feet": [
+    50.2,
+    177.8,
+    189.8
+   ],
+   "low": [
+    177.5,
+    187.8
+   ],
+   "ankle": [
+    175,
+    181
+   ],
+   "knuckles": [
+    220,
+    124
+   ],
+   "chin": [
+    167,
+    78
+   ],
+   "corePlate": [
+    155,
+    107
+   ]
+  },
   "thorn_sentinel": {
    "body": [
     50.5,
@@ -3194,6 +3254,7 @@
    "storm_roc",
    "sunbreaker",
    "tempest_hydra",
+   "the_colossus",
    "thunder_revenant",
    "veiled_seraph",
    "wraith_knight"

@@ -27,6 +27,10 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  quake:[["meteor",1.4,1.06],["guillotine",1.66]],
+  sweep:[["shockwave",1.24],["barrage",1.72,.89,1.05]],
+  gaze:[["storm",1.52],["guillotine",1.8]],
+  pulse:[["shockwave",1.18,1.08],["guillotine",2.03]],
   boulder:[["meteor",1.48],["meteor",1.85]],
   fingers:[["guillotine",1.08,.97],["guillotine",1.6,1.14]],
   piston:[["meteor",1.28],["meteor",1.65]],
@@ -38,6 +42,12 @@ const HORROR_CASTS={
 };
 function horrorCast(e){
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  if(e.p.chapter==="W1"){
+    const names={quake:[["STOMP","QUAKE"],["FIST"]],sweep:[["SWEEP"],["COMBO","COMBO","COMBO"]],
+      gaze:[["EYE BEAM"],["CRUSH"]],pulse:[["CORE","CORE"],["DELAYED FIST"]]};
+    e.warnings=names[e.horror][(e.cycle-1)%2];
+    if(!reducedEffects&&e.warnings[0].includes("FIST"))burst(HX,GY-290,"#edca8a",22);
+  }
   e.breakable=e.cycle%2===0;
   e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
   e.wind=wind;e.hits=[wind];
@@ -77,6 +87,10 @@ function updateColossal(e){
   if(e.dead)return;
   while(e.phase<e.colossal.length&&e.hp<=e.maxHp*e.colossal[e.phase].at){
     const phase=e.colossal[e.phase++];
+    if(e.p.chapter&&!reducedEffects){
+      const p=partImpact(e);
+      burst(p.x,p.y,"#f6cc83",24);
+    }
     focusColossal(e,phase);
     e.atk=e.hit=e.cycle=0;
     e.breakable=e.guarding=false;
@@ -304,6 +318,10 @@ function drawEnemy(c,e,t,noBar,ink){
   pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
   if(e.revealTime!=null){
+    if(e.p.chapter==="W1"&&!reducedEffects){
+      const heel=(rigPt(e.rig,"feet")[0]-RIG.master.ground[0])*RIG_K;
+      c.translate(heel,0);c.rotate(-.36*clamp(e.revealTime/.96,0,1)**2);c.translate(-heel,0);
+    }
     c.globalAlpha=clamp((1.8-e.revealTime)/.35,0,1);
   }else if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
     const q=e.dead/.6;c.globalAlpha=clamp(1-q*q,0,1);
@@ -326,9 +344,9 @@ function drawEnemy(c,e,t,noBar,ink){
     }
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
-      filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
+      filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();

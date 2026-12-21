@@ -227,6 +227,10 @@ function drawScene(c,scene=G.scene){
 const BOSS_INTRO=1.5;
 function bossIntro(boss){
   G.bossCard={t:0,name:enemyName(boss.rig)};
+  if(boss.p.chapter==="W1"){
+    sfx("beat");
+    if(!reducedEffects)for(const x of [HX+100,HX+340])burst(x,GY-50,"#dec492",25);
+  }
   sfx("roar");
   if(!reducedEffects)G.shake=Math.max(G.shake,9);
 }
@@ -489,7 +493,7 @@ function drawChapterTell(c,e){
   if(e.atk&&e.hit<e.hits.length){
     const q=castProgress(e),r=40+120*(1-q);
     const hammer=phase.pattern==="hammer";
-    if(phase.pattern==="boulder"){
+    if(phase.pattern==="boulder"||e.warnings?.[e.hit]==="STOMP"){
       c.fillStyle="rgba(16,6,24,.72)";
       c.beginPath();c.ellipse(HX,GY-8,45+105*q,8+20*q,0,0,TAU);c.fill();
     }
@@ -505,6 +509,10 @@ function drawChapterTell(c,e){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
     const retract=elapsed>=0&&elapsed<.24;
     if(!retract&&e.hit>=e.hits.length){c.restore();return}
+    if(e.warnings){
+      drawWorldStrike(c,e,e.warnings[retract?e.hit-1:e.hit],retract?1-elapsed/.24:castProgress(e));
+      c.restore();return;
+    }
     const hammer=phase.pattern==="hammer";
     const toss=phase.pattern==="boulder",sweep=phase.pattern==="fingers";
     const part=toss?"boulder":sweep?"fingers":hammer?((retract?e.hit-1:e.hit)?"ram_near":"ram_far"):"boot_far";
@@ -518,6 +526,38 @@ function drawChapterTell(c,e){
       const size=toss?3:13;
       c.translate(HX,GY-(reducedEffects?260:460)*(1-drop*drop));
       c.scale(-size,size);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+    }
+  }
+  c.restore();
+}
+
+function drawWorldStrike(c,e,move,q){
+  const drop=clamp((q-.72)/.28,0,1)**2;
+  const p=partImpact(e),size=foeScale(e);
+  c.save();
+  if(move==="QUAKE"||move==="CORE"){
+    const pulse=move==="CORE";
+    c.strokeStyle=pulse?"#ffd15a":"#dd9768";c.lineWidth=10;
+    const x=pulse?p.x:HX+380*(1-drop);
+    c.beginPath();c.ellipse(x,pulse?p.y:GY-6,42+q*115,pulse?42+q*115:38,0,0,TAU);c.stroke();
+  }else if(move==="EYE BEAM"){
+    // The slit narrows above the jaw. The beam follows that same line.
+    const x=p.x+19*size,y=p.y-21*size;
+    c.fillStyle="#ffdf74";c.beginPath();c.ellipse(x,y,8*size,(3-2.8*q)*size,0,0,TAU);c.fill();
+    c.strokeStyle="#ff9145";c.lineWidth=3+drop*64;
+    c.beginPath();c.moveTo(x,y);c.lineTo(HX,GY-45);c.stroke();
+  }else{
+    const sweep=move==="SWEEP",crush=move==="CRUSH";
+    for(const side of crush?[-1,1]:[1]){
+      const part=move==="STOMP"?"boot_far":side<0?"fist_near":"fist_far";
+      const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
+      c.save();
+      if(sweep||crush){
+        c.translate(HX+side*(crush?42:0)+side*650*(1-drop),GY-58);
+        c.rotate(side*(Math.PI/2+(sweep?.35*(1-q):0)));
+      }else c.translate(HX,GY-635*(1-drop));
+      c.scale(-18,18);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+      c.restore();
     }
   }
   c.restore();

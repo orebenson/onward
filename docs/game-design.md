@@ -662,6 +662,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- W1 The 64× warrior uses an ankle, knuckles, jaw and heart with distinct warnings and a rear-heel fall. Long forearms and heavy knuckles draw on [gorilla anatomy](https://nationalzoo.si.edu/animals/western-lowland-gorilla). Verified rig assembly, validation, poses, Studio, all portrait phases and fall, worldOne with ground and flight, behemoth, colossal, contacts, musicLogic and smoke. Held for R1.
 - S2 Learn the five-rank lane slam with Shockwave 3 after W1. Verified one hit per living foe, no later arrivals, one form, cooldown, empty cast and respec. Assembly, validation, portrait gameplay, Studio Moves, giantPalm, quarryBlow, forms and smoke passed.
 - S1 Added a five-rank move after L1 with Sunder 3, triple plate wear and a single health hit. Verified assembly, validation, Studio Moves, portrait UI, quarryBlow, statTree, chapterSave, forms and smoke. Waiting on R1 for the campaign clear.
 - L2 Stone Giant uses a 28× silhouette, a growing landing shadow and a wrist handoff. The long arms and curled grasp follow [orangutan anatomy](https://nationalzoo.si.edu/animals/orangutan). Held for R1. Verified assembly, validation, pose sheet, Studio, portrait phases, behemoth with repeat XP, schedule and smoke.
