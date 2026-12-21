@@ -63,6 +63,7 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
+  icemantle:"#9fefff",
   serpentwake:"#5bffba",
   giantpalm:"#7dffda",
   quarryblow:"#ffbe4e",
@@ -193,6 +194,14 @@ function drawScene(c,scene=G.scene){
       }
       break;
     }
+    case "icemantle":
+      c.translate((G.hx??HX)-x,GY-y-45);
+      for(let i=0;i<6;i++){
+        c.rotate(Math.PI/3);
+        c.beginPath();c.moveTo(0,0);c.lineTo(0,78*spread);
+        c.moveTo(-17,56*spread);c.lineTo(0,38*spread);c.lineTo(17,56*spread);trace(6);
+      }
+      break;
     case "giantpalm":
       c.translate(HX-x,GY-y);
       for(let i=0;i<5;i++){

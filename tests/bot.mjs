@@ -1338,7 +1338,37 @@ async function serpentWake(){
   return {hit,cd};
 }
 
-const cases = {serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function iceMantle(){
+  const {check}=bot;
+  S.lvl=80;S.chapter.cleared=4;
+  Object.assign(S.stats,{str:10,vit:4,guard:6,bulwark:4,shockwave:3});
+  renderStats();check(!unlocked(STAT.icemantle),"Premature mantle");
+  S.chapter.cleared=5;S.stats.bulwark=3;renderStats();
+  check(!unlocked(STAT.icemantle),"Missing prerequisite");
+  S.stats.bulwark=4;renderStats();
+  $("button[data-s=icemantle][data-d='1']").click();
+  check(stats.moves.icemantle===1,"Cannot learn");
+  const id="primordial_giant";
+  await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
+  chapterPiece("armour",id).released=true;
+  const e=makeEnemy(1,false,"ghoul");G.enemies=[e];G.hp=stats.maxHp;G.inv=0;
+  useMove("icemantle");const form=G.form,cd=G.cd.icemantle;
+  useMove("icemantle");check(form&&form===G.form&&cd>0&&G.iceT===2,"Cast");
+  render();G.inv=.1;G.hs="dodge";hitHero(5,e);
+  check(G.dodged&&G.iceT===2,"Dodge consumed mantle");
+  G.inv=0;G.hs="home";hitHero(1,{heavy:true,boss:true});
+  const hp=G.hp;check(hp<stats.maxHp&&G.iceT===2,"Heavy bypass");
+  fireMove("icemantle",5);check(G.iceT===4,"Stacked duration");
+  hitHero(10,e);check(G.iceT===0&&hp===G.hp,"Missed absorb");
+  hitHero(10,e);check(G.hp<hp,"Multiple absorbs");
+  G.enemies=[];updateForm(0);G.cd.icemantle=0;useMove("icemantle");
+  check(G.iceT===2&&!G.form,"Empty cast");
+  heroCombat(null,2.1);check(!G.iceT,"Expiry");
+  $("#respec").click();check(!stats.moves.icemantle,"Respec");
+  return {cd};
+}
+
+const cases = {iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

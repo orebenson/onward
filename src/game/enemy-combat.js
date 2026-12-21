@@ -19,6 +19,12 @@ function hitHero(amount,src){
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
     if(!G.hp)die();return;
   }
+  if(G.iceT>0&&G.inv<=0&&amount>0){
+    G.iceT=0;
+    floatText(G.hx,GY-heroLift()-90,"ABSORBED","#9fefff",true);
+    burst(G.hx,GY-heroLift()-42,"#9fefff",10);
+    return;
+  }
   if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
   if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true);dodgeRefund()}return}
