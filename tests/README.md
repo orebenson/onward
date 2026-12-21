@@ -37,6 +37,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `quarryBlow` checks the L1 milestone, Sunder prerequisite, single hit on plate break, cooldown, no target and respec.
 - `giantPalm` verifies W1, Shockwave, one hit per living enemy, one form activation, empty casts and respec.
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
+- `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.

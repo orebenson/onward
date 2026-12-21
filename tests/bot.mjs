@@ -441,6 +441,7 @@ function schedule() {
   }
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
   Object.assign(G,{dist:14500,nextBoss:14500,moonIn:0});
+  for(const key of Object.keys(CHAPTER_RIGS))delete CHAPTER_RIGS[key];
   check(!chapterBoss(14500)&&enemyRig(true)==="dusk_wyrm","Unreleased slot changed rotation");
   // Private browser fixture only. No player-facing selector.
   for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
@@ -642,7 +643,7 @@ async function rarities(){
   const {check}=bot;
   const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,5);
   for(const p of Object.values(CHAPTER_GEAR))p.released=false;
-  S.best=12000;
+  S.best=12000;S.chapter.cleared=4;
   const legacy=gearStats("armour","aether_seraph");
   check(legacy.r===3&&RARITY.length===9,"Legacy tier");
   for(const [i,id] of ids.entries()){
@@ -733,7 +734,7 @@ async function purchases(){
   const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!chapterPiece(slot,id)&&!RARES[id]).slice(0,6);
   for(const [i,id] of ids.entries()){
     const key=slot+"|"+id;
-    CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4,released:true};
+    CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4,released:true,foreshadow:i<3};
     delete gearCache[key];
   }
   const [id,other]=ids;
@@ -757,6 +758,7 @@ async function discovery(){
   const {check}=bot;
   const id="ogre_brute",key="armour|caldera_regent";
   CHAPTER_RIGS.W1=id;
+  for(const p of Object.values(CHAPTER_GEAR))p.released=false;
   CHAPTER_GEAR[key]={world:1,ordinal:6,tier:8,released:true};
   S.beast={};$("#beastBtn").click();
   check(!$("#beast img[data-id=ogre_brute]")&&!$("#beast .record"),"Spoiler");
@@ -1009,6 +1011,7 @@ async function titanSets(){
     stats=calc();render();results.push([id,stats.maxHp,stats.guard]);
   }
   const e=makeEnemy(5,true,"ogre_brute");
+  chapterPiece("armour",ids[5]).released=false;
   G.enemies=[e];startForm();check(!G.form,"Unreleased form");
   chapterPiece("armour",ids[5]).released=true;
   startForm();e.plate=1;heroHit(e,2);
@@ -1075,7 +1078,7 @@ async function behemoth(){
   const rewards={};
   for(const id of ["iron_behemoth","stone_giant"]){
     const phases=RIG.chars[id].colossal;
-    check(!beastBosses().includes(id),"Unreleased Bestiary entry");
+    check(beastBosses().includes(id),"Released Bestiary entry");
     let xp;
     for(const reduced of [false,true]){
       reducedEffects=reduced;
@@ -1194,7 +1197,49 @@ async function worldOne(){
   return views;
 }
 
-const cases = {worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function firstBlock(){
+  const {check}=bot;
+  const route=["iron_behemoth","dusk_wyrm","stone_giant","the_colossus"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:14500,dist:14500,moon:0,moonIn:Infinity});
+  S.best=14500;
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=the_colossus]")&&!$("#look [data-id=primordial_giant]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=14500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    const e=G.enemies[0];
+    check(e?.rig===id&&load().chapter.pending===at,"Pending "+id);
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+1&&load().beast[id]===1&&!load().chapter.pending,"Victory "+id);
+    if(e.colossal){
+      check(G.reveal===e,"Missing reveal");
+      while(G.reveal)update(1/30);
+    }
+    lootFlush();victories.push([at,id,S.chapter.marks]);
+  }
+  check(S.chapter.marks===5&&S.own["armour|worldbreaker"]&&!S.own["armour|primordial_giant"],"First guarantee");
+  check(buyChapterGear("armour","titan")&&S.chapter.marks===1,"Mark purchase");
+  await rigLoad("worldbreaker");renderLook();
+  $("#look button[data-id=worldbreaker]").click();render();
+  check(load().look.armour==="worldbreaker"&&load().chapter.cleared===4,"Reload");
+  G.dist=16500;G.enemies=[];spawnEncounter(.03);
+  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  return victories;
+}
+
+const cases = {firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

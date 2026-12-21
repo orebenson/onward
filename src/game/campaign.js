@@ -42,7 +42,7 @@ const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=150
 const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
 // Register complete blocks in order at release. Missing entries leave the
 // normal rotation intact, including for saves ahead of the current rollout.
-const CHAPTER_RIGS={};
+const CHAPTER_RIGS={L1:"iron_behemoth",L2:"stone_giant",W1:"the_colossus"};
 function chapterEncounter({cycle,slot}){
   if(slot===32)return "W9";
   const block=Math.floor(slot/4);
