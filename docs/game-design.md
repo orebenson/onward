@@ -468,7 +468,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 9 of 92 active tickets (10%).** Art 6 of 74 (ART-00, 00b, 00c, 01, 02, 04). The total rose from 52 when the [legacy art queue](#legacy-art-queue) added 40 tickets. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 9 of 76 active tickets (12%).** Art 6 of 58 (ART-00, 00b, 00c, 01, 02, 04). The [legacy art queue](#legacy-art-queue) holds 24 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -490,7 +490,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
 6. ART-31, then GAME-09.
 7. Unlimited endgame (decided, no ticket yet).
-8. [Legacy art queue](#legacy-art-queue), ART-32 to ART-71. Last of the active work, above all deferred items.
+8. [Legacy art queue](#legacy-art-queue), ART-40 and ART-49 to ART-71. Last of the active work, above all deferred items.
 
 **Working rules (owner).**
 
@@ -689,6 +689,8 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 **Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after all other active tickets and above every deferred item.
 
+**Decided · bosses and mini bosses only (owner, 2026-12-21).** Human-sized enemies are fine as they are. ART-32 to 39 and ART-41 to 48 are dropped and their ids are not reused. ART-40 and ART-49 to 71 remain (24 tickets).
+
 **Audit result** · The game has 75 enemies and bosses. 27 already have a rebuild ticket (ART-03 to 05 and ART-07 to 30). Of the other 48, 5 fit and 43 do not. The 43 are covered by 40 tickets, ART-32 to ART-71.
 
 **Method** · Every assembled still was inspected by eye, large and at phone size, beside the rebuilt Frost Wyrm and Reed Hydra, Dusk Wyrm and Wraith Knight. The ART-00 contrast probe agreed. At 96 px the four references score 80–90%, the other three that fit 72–77%, and everything that fails 66% or less. Outlines of the part files were compared to find reused art.
@@ -745,29 +747,11 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 **Tickets** · Each row is one PR and requires ART-06. Order follows the distance where the creature first appears. Briefs are proposals. Keep rig IDs, unlocks, rewards, timing and save keys. The [acceptance list](#full-enemy-and-boss-art-rework) for art tickets applies. Large rigs must also pass the design gate once changed.
 
-- Two tickets cover a family, because its members share one base body and head: the three goblins, and the two Rime foes. Each member still needs its own silhouette.
-- All 16 hero-built foes share the same torso, sleeve and boot outlines, and keep the hero's locked skeleton. Put the new detail in the head, armour, helmet, weapon and shield.
 - The ten bosses from Gale Chimera onward are mostly recoloured parts of earlier bosses. Draw each one new, without borrowing from the rebuilt donors.
 
 | ID | Creature | First seen | Rebuild | Jointed animation needed |
 |---|---|---|---|---|
-| ART-32 | Bandit Raider | Start | Notched blade with a wrapped grip, stitched leather plates that overlap, a torn headband with loose tails. | Hero skeleton. Add lagging headband tails. |
-| ART-33 | Burrhog | Start | Keep the design. Separate the quill rows over a dark underlayer, add fur edges and give the legs knees and claws. | Yes. Quill rows, knees, jaw. |
-| ART-34 | Ghoul | 90 m | Sunken cheek, exposed teeth and jaw hinge, torn wrappings over ribs, splintered club. | Hero skeleton. Add a loose jaw and rags. |
-| ART-35 | Goblin Scout, Goblin Archer, Goblin Shaman | 160 m | Three silhouettes: patched scout hood and hooked knife, archer quiver and layered bow, shaman bone mantle and caged staff orb. | Hero skeleton. Add ears, bowstring and hanging charms. |
-| ART-36 | Orc Warrior | 230 m | Asymmetric plate over hide, bound tusks, a flanged mace with a riveted collar. | Hero skeleton. Add shifting plates. |
-| ART-37 | Skeleton Guard | 310 m | Real eye sockets, teeth and jaw, exposed ribs and spine behind broken mail, a dented layered shield. | Hero skeleton. Add a jaw hinge. |
-| ART-38 | Bandit Assassin | 380 m | Folded hood with depth, a harness of sheathed knives and a second blade for its paired cuts. | Hero skeleton. Add scarf tails. |
-| ART-39 | Thorn Sentinel | 445 m | Bark plates grown over the limbs, thorn ridges and a spearhead bound in living vine. | Hero skeleton. Add flexing vines. |
 | ART-40 | Ogre Brute | 500 m | Stacked strata with deep seams, knuckle joints, embedded roots and lit cracks that lead into the fists. | Yes. Shoulder, elbow and fingers for the ground wave. |
-| ART-41 | Dire Wolf | 620 m | Layered mane and fur tufts, a muzzle with full teeth and gums, haunches, hocks and claws. | Yes. Hocks, spine, jaw and tail for the leap. |
-| ART-42 | Ash Reaver | 675 m | Cracked ember skin, ridged horns with roots, scorched armour plates and a club with glowing seams. | Hero skeleton. Add embers that follow the club. |
-| ART-43 | Fire Wisp | 830 m | Nested flame tongues around a caged coal core, with charred shards in orbit. | Yes. Chained flame tongues and an opening core before it bursts. |
-| ART-44 | Rime Guard, Rime Archer | 850 m | Carry the helmet detail through the body: ice-rimed plates, frozen mail and exposed ribs. Give the two different skulls. | Hero skeleton. Add a bowstring and hanging ice. |
-| ART-45 | Frost Seer | 910 m | Layered frost robe, an ice-lens headdress and a casting focus that shows how it holds the orb. | Hero skeleton. Add lagging robe panels. |
-| ART-46 | Sun Knight | 1,080 m | Engraved plate, a feathered helmet wing in rows, an original sun shield with raised rays. | Hero skeleton. Add hinged tassets. |
-| ART-47 | Moon Duelist | 1,200 m | Lacquered lamellar, a pinned hair ornament and paired sabres with inlaid crescents. | Hero skeleton. Add a sash and hair ribbon. |
-| ART-48 | Salt Imp | 1,280 m | Salt crust over barnacled hide, fins, webbed ears and a branching coral cudgel. | Hero skeleton. Add fin flicks. |
 | ART-49 | Hollow Gaze | 2,000 m | Layered eyelids over a wet socket, plated shell with veins and tendrils with suckers. W6 reuses this art. | Yes. Eyelids and chained tendrils. |
 | ART-50 | Siege Tortoise | 2,500 m | Raised, chipped scutes with growth rings, siege timbers and iron straps on the rim, folded neck skin. | Yes. Neck, knees and a shell that tucks before the roll. |
 | ART-51 | Orc Warchief | 3,500 m | Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. | Yes. Elbows, wrists and banner. |
@@ -1139,6 +1123,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Owner limited art rebuilds to bosses and mini bosses; 16 human-sized tickets dropped.
 - Kept the Reed Hydra drawing script and shape helpers for reuse (owner). ART-06 should move the shared helpers into `rig/tools/`.
 - Planning only. Audited all 75 enemies against the art detail standard. 27 already had tickets, 5 fit and 43 do not. Added ART-32 to ART-71 at the back of the active queue.
 - ART-04 rebuilt the [Reed Hydra](../rig/characters/reed_hydra/rig.json) from 21 jointed parts and passed the design gate. A tall reed-crowned neck and a stout shovel-jawed neck now take turns to coil, whip, bite and recoil, and the far neck crosses in front as it strikes. The resting head tracks the hero. It flinches when hit, relaxes from an interrupted bite and collapses when defeated. Each bite lands once, on the same beat as before. Attack timing, damage, spacing and saves are unchanged. Other rigs can use the same optional keyed poses.
