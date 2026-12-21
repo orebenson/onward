@@ -298,6 +298,7 @@ function attackPose(e,t=e.atk){
 // A staged boss moves its own joints through every blow, flinch, stagger, phase handoff and its defeat. The pose is a pure
 // function of the clocks the fight already runs on (e.atk, e.cd, e.revealTime), so it decides nothing.
 const staged=e=>e.colossal&&e.p.chapter?RIG.chars[e.rig]?.stage:null;
+const reeling=e=>!e.atk&&e.cycle>0&&e.reel?.attack===e.attack&&!!e.reel;
 const REVEAL_T=1.8,PULSE={breath:t=>Math.sin(t*1.7),lag:t=>Math.sin(t*1.7-.9),beat:t=>Math.exp(-4*(t*1.15%1))-.25,blink:t=>Math.max(0,Math.cos(t*1.3))**60};
 function stageKey(e,atk=e.atk){
   const s=staged(e),{sample,blend}=RigDetail;
@@ -305,7 +306,7 @@ function stageKey(e,atk=e.atk){
   if(!atk){
     const q=e.cdMax>0?1-e.cd/e.cdMax:1;
     if(!e.cycle)return sample(s.enter[e.phase-1],q);
-    if(e.reel&&e.reel.attack===e.attack)return blend(e.reel.from,sample(s.stagger,q),clamp(q/.1,0,1));
+    if(reeling(e))return blend(e.reel.from,sample(s.stagger,q),clamp(q/.1,0,1));
     return {};
   }
   const n=e.hits.filter(h=>h<=atk).length,last=e.hits.length-1,blow=i=>s.moves[e.warnings[i]],from=e.hits[n-1]||0;

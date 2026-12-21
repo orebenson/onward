@@ -59,7 +59,7 @@ function exposePart(e,key){
 }
 function partImpact(e){
   if(!e.contact)return null;
-  if(staged(e)&&(e.atk||e.reel&&e.reel.attack===e.attack)&&!e.dead){ // sparks and numbers follow the limb while it is in play, but stay beside the hero
+  if(staged(e)&&(e.atk||reeling(e))&&!e.dead){ // sparks and numbers follow the limb while it is in play, but stay beside the hero
     const p=stageContact(e),k=foeScale(e),x=e.x+e.ko+(e.step||0)-foeFront(e);
     return {x:clamp(p.x,x-3*k,x+3*k),y:clamp(p.y,GY-60-8*k,GY-20)};
   }
