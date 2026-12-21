@@ -280,16 +280,30 @@ function beastIcon(img){
     const L=enemyLoadout({rig:id}),e=rigExtent(L,{});if(!e)return;
     const cvs=document.createElement("canvas");cvs.width=132;cvs.height=96;
     const w=e[2]-e[0],h=e[3]-e[1],sc=Math.min(124/w,90/h),g=RIG.master.ground;
-    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(96-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0,detailed:true});
+    rigDraw(cvs.getContext("2d"),(132-w*sc)/2+(g[0]-e[0])*sc,(96-h*sc)/2+(g[1]-e[1])*sc,sc,L,{clip:"idle",t:0,detailed:true,pose:Object.values(CHAPTER_RIGS).includes(id)?-1:undefined});
     img.src=beastIcons[id]=cvs.toDataURL();
   }).catch(()=>{});
+}
+function chapterRecord(id,n){
+  const key=Object.keys(CHAPTER_RIGS).find(k=>CHAPTER_RIGS[k]===id);
+  if(!key||!n)return "";
+  const world=Number(key.slice(1));
+  const items=key.startsWith("W")?Object.entries(CHAPTER_GEAR).filter(([,p])=>p.released&&p.world===world):[];
+  const signature=items.find(([,p])=>p.ordinal===6);
+  let line="";
+  if(signature)line=S.own[signature[0]]?"Signature owned" :n>=4?"Signature guaranteed next win":`Signature guaranteed in ${Math.max(1,5-n)} wins or fewer`;
+  return `<div class="record"><span>Returns automatically on the route</span>
+    ${line?`<strong>${line}</strong>`:""}
+    ${items.map(([k])=>`<span class="${S.own[k]?"owned":""}">${S.own[k]?"✓":"○"} ${k.split("|")[1].replaceAll("_"," ")}</span>`).join("")}</div>`;
 }
 function renderBeast(){
   const el=$("#beast");if(!RIG.manifest||!el)return;
   const ids=beastBosses(),got=ids.filter(id=>S.beast[id]).length;
   el.innerHTML=`<div class="bh">BOSSES DEFEATED  ${got} / ${ids.length}</div><div class="bg">`+ids.map(id=>{
     const n=S.beast[id]|0,m=(RIG.manifest.combat[id].unlock/1000).toFixed(1).replace(/\.0$/,"");
-    return`<div class="bc ${n?"":"lk"}"><img data-id="${id}" alt=""><b>${n?enemyName(id):"???"}</b><i>${n?"Defeated ×"+n:"Appears at "+m+" km"}</i></div>`}).join("")+"</div>";
+    const record=chapterRecord(id,n);
+    const hidden=!n&&Object.values(CHAPTER_RIGS).includes(id);
+    return`<div class="bc ${record?"known":""} ${n?"":"lk"}">${hidden?'<div class="mystery">?</div>':`<img data-id="${id}" alt="">`}<b>${n?enemyName(id):"???"}</b><i>${n?"Defeated ×"+n:"Appears at "+m+" km"}</i>${record}</div>`}).join("")+"</div>";
   el.querySelectorAll("img").forEach(beastIcon);
 }
 function chapterAvailable(key){
