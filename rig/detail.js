@@ -185,10 +185,41 @@ const RigDetail=(()=>{
   function point(c,k,[x,y],pose){
     const [bx,by]=c.bones[k];x-=bx;y-=by;
     for(const [dx,dy,b] of chain(c,k).reverse()){
-      const r=angle(c,b,pose)*Math.PI/180,s=Math.sin(r),n=Math.cos(r);
-      [x,y]=[dx+x*n-y*s,dy+x*s+y*n];
+      const [turn=0,jx=0,jy=0,grow=0]=pose.joints?.[b]||[];
+      const r=(angle(c,b,pose)+turn)*Math.PI/180,s=Math.sin(r),n=Math.cos(r);x*=1+grow;y*=1+grow;
+      [x,y]=[dx+jx+x*n-y*s,dy+jy+x*s+y*n];
     }
     return [x,y];
+  }
+  // One frame of a staged move. track is [[q, {bone:[degrees,dx,dy,growth,toward]}], ...] and a bone a key leaves out
+  // rests there. In a blow the key at q 1 is the contact, so the limb is still accelerating when it lands.
+  function sample(track,q,blow){
+    let i=0;while(i<track.length-2&&q>=track[i+1][0])i++;
+    const [t0,a]=track[i],[t1,b]=track[i+1]||track[i],u=t1>t0?Math.min(1,Math.max(0,(q-t0)/(t1-t0))):1;
+    return blend(a,b,blow&&t1===1?u**3:u*u*(3-2*u));
+  }
+  function blend(a,b,u){
+    const out={};
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)]))out[k]=[0,1,2,3,4].map(i=>(a[k]?.[i]||0)*(1-u)+(b[k]?.[i]||0)*u);
+    return out;
+  }
+  // Turn authored values into joint offsets. The end of a limb (rig.json limbs: end -> [upper, lower]) is placed on the
+  // canvas and its two joints are solved from there: a planted foot stays planted while the hips move, and a travelling
+  // fist can never leave its wrist. slack is how far the hero stands from the authored spot, followed by "toward".
+  function solve(c,key,slack=0){
+    const joints={},put=k=>key[k]||[0,0,0,0,0],deg=180/Math.PI;
+    for(const k in key){const [r,x,y,s,w=0]=key[k];joints[k]=[r,x+w*slack,y,s]}
+    for(const [end,[up,low]] of Object.entries(c.limbs||{})){
+      const base=c.parents[up],[r,dx,dy,,w=0]=put(end),pose={clip:"still",amp:0,joints},[ux,uy]=point(c,base,c.bones[up],pose);
+      let turn=0;for(const [,,b] of chain(c,base))turn+=joints[b]?.[0]||0;
+      const A=c.bones[up],B=c.bones[low],E=c.bones[end],a=Math.hypot(B[0]-A[0],B[1]-A[1]),b=Math.hypot(E[0]-B[0],E[1]-B[1]);
+      const tx=E[0]+dx+w*slack-ux,ty=E[1]+dy-uy,d=Math.min(a+b-.01,Math.max(Math.abs(a-b)+.01,Math.hypot(tx,ty)));
+      const side=Math.sign((B[0]-A[0])*(E[1]-A[1])-(B[1]-A[1])*(E[0]-A[0]))||1; // joints keep the bend they are drawn with
+      const aim=Math.atan2(ty,tx)-side*Math.acos((a*a+d*d-b*b)/(2*a*d)),ex=a*Math.cos(aim),ey=a*Math.sin(aim),n=d/Math.hypot(tx,ty);
+      const u=(aim-Math.atan2(B[1]-A[1],B[0]-A[0]))*deg,l=(Math.atan2(ty*n-ey,tx*n-ex)-Math.atan2(E[1]-B[1],E[0]-B[0]))*deg;
+      joints[up]=[u-turn,0,0,0];joints[low]=[l-u,0,0,0];joints[end]=[r-l,0,0,0];
+    }
+    return joints;
   }
   for(const [id,color] of Object.entries({
     ash_reaver:"ruby",bandit_raider:"brass",bandit_assassin:"ruby",frost_seer:"ice",
@@ -221,5 +252,5 @@ const RigDetail=(()=>{
       }
     }
   }
-  return {attach,motion,chain,angle,point};
+  return {attach,motion,chain,angle,point,sample,blend,solve};
 })();

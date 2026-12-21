@@ -15,6 +15,9 @@ for(const [k,d] of Object.entries(parts)){
 }
 await b.close();
 if(!only)for(const [f,test] of [['parts',k=>parts[k]],['close',k=>parts[k]?.close]])for(const p of fs.readdirSync(dir+'/'+f))if(!test(p.slice(0,-4)))fs.unlinkSync(dir+'/'+f+'/'+p);
+// One row per part, bone or key frame, so diffs stay readable.
+const compact=(v,d=0)=>{const flat=JSON.stringify(v);if(flat.length<150&&d||typeof v!=='object'||!v)return flat;const pad=' '.repeat(d+1),a=Array.isArray(v);
+ return (a?'[':'{')+'\n'+Object.entries(v).map(([k,x])=>pad+(a?'':JSON.stringify(k)+': ')+compact(x,d+1)).join(',\n')+'\n'+' '.repeat(d)+(a?']':'}')};
 const old=JSON.parse(fs.readFileSync(dir+'/rig.json'));
 const out=spec(old,parts);
-fs.writeFileSync(dir+'/rig.json',JSON.stringify(out,null,1)+'\n');
+fs.writeFileSync(dir+'/rig.json',compact(out)+'\n');

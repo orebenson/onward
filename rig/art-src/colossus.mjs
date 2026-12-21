@@ -187,10 +187,10 @@ const core=()=>{ // faceted heart with severed bronze arteries
  return mass(d,EMBER,fill([[150,97.4],[147,95],[143.6,95.8],[141.8,99.4],[148,102]],EMBER.l)+fill([[150,97.4],[148,102],[150,110],[153.4,102.6],[158.2,99.4],[156.4,95.8],[153,95]],EMBER.m)+fill([[158.2,99.4],[153.4,102.6],[150,110],[156.6,104.4]],EMBER.s)
   +line([[150,97.4],[148,102],[150,110]],n(.3,.8),EMBER.d)+line([[141.8,99.4],[148,102],[153.4,102.6],[158.2,99.4]],n(.3,.8),EMBER.d)+n(line([[153.4,102.6],[150,110]],.3,EMBER.d)+line([[144,97.2],[146.4,96]],.5,'#fff')+fill([[149.2,101],[150.4,99],[151.6,101],[150.4,104]],'#fff')+crack([[156.8,97],[155,99.4],[156,101.6]],.4)+line([[145,104],[147,105.8]],.3,EMBER.l)),{ink:n(.9,2)})};
 const cage=()=>{let s='';
- for(const [a,b,c] of [[141,139.2,141],[159,160.8,159]])s+=solid([[a-1,94.6],[a+1,94.6],[b+1,102],[c+1,109],[c-1,109],[b-1,102]],BRONZE,{k:n(.3,.8),ink:n(.4,1)});
+ for(const [a,b,c] of [[141,139.2,141],[159,160.8,159]])s+=solid([[a-1.4,94.6],[a+1.4,94.6],[b+1.4,102],[c+1.4,109],[c-1.4,109],[b-1.4,102]],BRONZE,{k:n(.3,.8),ink:n(.4,1)});
  s+=solid([[139,100.6],[143,101.4],[146,101.2],[146,102.8],[142,103],[139,102.6]],BRONZE,{k:.3,ink:n(.35,.8)})+solid([[161,100.6],[157,101.4],[154,101.2],[154,102.8],[158,103],[161,102.6]],BRONZE,{k:.3,ink:n(.35,.8)});
- s+=rivet(140,101.6,n(.8,1))+rivet(160,101.6,n(.8,1));
- s+=solid([[138.4,93.2],[161.6,93.2],[161,96],[139,96]],BRONZE,{k:n(.35,.8),ink:n(.4,1)})+solid([[138,107.4],[162,107.4],[161.4,110],[138.6,110]],BRONZE,{k:n(.35,.8),ink:n(.4,1)});
+ s+=rivet(140,101.6,.8)+rivet(160,101.6,.8);
+ s+=solid([[138.5,93],[161.5,93],[161.5,96],[138.5,96]],BRONZE,{k:n(.35,.8),ink:n(.4,1)})+solid([[138,107],[162,107],[162,110],[138,110]],BRONZE,{k:n(.35,.8),ink:n(.4,1)});
  return s+n(rivets([142,94.6],[158,94.6],5,.5)+rivets([142,108.7],[158,108.7],5,.5))};
 
 /* ---------- far arm ---------- */
@@ -224,7 +224,7 @@ const ulnaFar=worn=>{let s='';
 const HAND=[[186,156],[214,155],[218,161],[219,169],[216,174],[208,175],[200,175.6],[191,175],[185,173],[183,165]];
 const lowHand=(x0,x1,y,worn,mat=BRONZE)=>fill([[x0-6,y-4],[x1+6,y-4],[x1+6,y+22],[x0-6,y+22]],STONE.l)+[.25,.5,.75].map((u,i)=>fill([[x0+(x1-x0)*u,y-4],[x0+(x1-x0)*(u+.25)+2,y-4],[x0+(x1-x0)*(u+.25)+3,y+22],[x0+(x1-x0)*u,y+22]],i%2?STONE.m:STONE2.m)+line([[x0+(x1-x0)*u,y-4],[x0+(x1-x0)*u,y+14]],.9,SOFT)).join('')
  +solid(worn?[[x0-3,y+9.4],[x1-12,y+11],[x1-15,y+20],[x0-3,y+18.6]]:[[x0-3,y+9.4],[x1+3,y+8.6],[x1+3,y+18],[(x0+x1)/2,y+20],[x0-3,y+18.6]],mat,{k:2,ink:1.3})+(worn?crack([[x1-4,y],[x1-9,y+7],[x1-5,y+12],[x1-11,y+20]],3):'');
-const lowDigit=(x,w,top,cut)=>mass(cut?[[x-w/2,top],[x+w/2,top],[x+w/2,181],[x+w/4,183.4],[x,180.8],[x-w/4,182.6],[x-w/2,180.4]]:[[x-w/2,top],[x+w/2,top],[x+w/2+.2,187.6],[x+w/2-1.4,190],[x-w/2+1.2,190],[x-w/2-.2,187]],STONE,cut?'':etch([[x-w/2,179.6],[x+w/2,179.2]],[[x-w*.2,183],[x+w*.1,185.4]]),{ink:1.7,k:1.7});
+const lowDigit=(x,w,top,a,b)=>mass(a,STONE,'',{ink:1.7,k:1.7})+mass(b,STONE,'',{ink:1.7,k:1.7})+(top?fill([[x-w/2+1.7,176],[x+w/2-1.7,176],[x+w/2-1.7,184],[x-w/2+1.7,184]],STONE.m)+fill([[x-w/2+1.7,176],[x-w/2+2.4,176],[x-w/2+2.4,184],[x-w/2+1.7,184]],STONE.l)+etch([[x-w*.2,183],[x+w*.1,185.4]]):'');
 const fistFar=worn=>{if(!K.N)return mass(HAND,STONE,lowHand(185,217,156,worn));let s='';
  s+=solid([[183,156],[219,155],[220,170],[183,170]],STONE,{k:n(.8,1.7)});
  // recessed channels where the tendons run to each knuckle
@@ -239,9 +239,10 @@ const fistFar=worn=>{if(!K.N)return mass(HAND,STONE,lowHand(185,217,156,worn));l
  if(worn)s+=crack([[214,155],[209,161],[212,166],[206,171],[208,175]],n(1.6,2.4))+fill([[219,161],[213.6,164],[215,168],[212,172],[219,175]],INK);
  return mass(HAND,STONE,s)};
 // Four separate fingers: proximal block, exposed hinge, chipped distal block that takes the weight.
-const digit=(x,w,top,sd,worn)=>()=>{if(!K.N)return lowDigit(x,w+.2,top,worn);
+const digit=(x,w,top,sd,worn)=>()=>{
  const a=[[x-w/2+.6,top],[x+w/2-.4,top-.4],[x+w/2+.2,180.4],[x-w/2,180.6]],b=chips([[x-w/2-.2,180],[x+w/2+.2,179.6],[x+w/2+.5,187.6],[x+w/2-1.4,190],[x-w/2+1.2,190],[x-w/2-.6,187]],sd,1.2,.7);
  const stub=[[x-w/2,180],[x-w/4,182.4],[x,180.8],[x+w/4,183.6],[x+w/2,181]];
+ if(!K.N)return lowDigit(x,w,!worn,a,worn?[[x-w/2,178.6],[x+w/2,178.2],...stub.slice().reverse()]:b);
  let s=mass(a,STONE,n(line([[x-w*.2,top+5],[x-w*.24,178.4]],.3,STONE.s)+line([[x+w*.22,top+5.4],[x+w*.2,177]],.24,STONE.s)+(sd%2?crack([[x+w*.3,top+3.6],[x+w*.05,top+6.4],[x+w*.24,top+8.4]],.55):fill([[x-w/2,176],[x-w/2+1.8,176.6],[x-w/2+1.4,178.6],[x-w/2,179]],STONE.d)))
   +n(solid([[x-w*.32,top+4.4],[x+w*.32,top+4.1],[x+w*.32,top+6],[x-w*.32,top+6.2]],BRONZE,{k:.25,ink:.28})),{ink:n(1.1,2.6),k:n(.7,1.5)});
  if(worn)return s+mass([[x-w/2,178.6],[x+w/2,178.2],...stub.slice().reverse()],STONE2,fill([[x-1,179],[x+1,179],[x+.7,184],[x-.7,184]],BRONZE.m),{ink:n(1,2.2)});
@@ -355,7 +356,7 @@ export const parts={
  shin_near:{bone:[137,144],parent:'thigh_near',box:bb(SHIN),draw:()=>shin(0,0,0),close:24},
  boot_near:{bone:[146,172],parent:'shin_near',box:bb(BOOT),draw:()=>boot(0,0,0),close:24},
  cuirass:{bone:[104,112],parent:'pelvis',box:[60,48,113,84],draw:cuirass,close:20},
- heart:{bone:[150,80],parent:'cuirass',box:[136,78,28,43],draw:heart,close:24},
+ heart:{bone:[150,84],parent:'cuirass',box:[136,78,28,43],draw:heart,close:24},
  core:{bone:[150,102],parent:'heart',box:[141,94,18,17],draw:core,close:24},
  cage:{bone:[150,94],parent:'heart',box:[137,92,26,20],draw:cage,close:24},
  door:{bone:[126,96],parent:'cuirass',box:bb(DOOR),draw:doorShut},
@@ -363,7 +364,7 @@ export const parts={
  jaw:{bone:[138,62],parent:'skull',box:bb(JAW),draw:()=>jaw(0),close:24},
  skull:{bone:[128,60],parent:'cuirass',box:bb(SKULL),draw:skull,close:24},
  brow:{bone:[142,42],parent:'skull',box:[138,29,38,20],draw:brow,close:24},
- arm_near:{bone:[54,72],parent:'cuirass',box:[14,25,81,98],draw:armNear},
+ arm_near:{bone:[64,72],parent:'cuirass',box:[14,25,81,98],draw:armNear},
  digit_a:{bone:[188.6,172],parent:'fist_far',box:[183,167,11,23],draw:digit(188.6,8.4,168,11),close:24},
  digit_b:{bone:[196.6,172],parent:'fist_far',box:[191,167,11,23],draw:digit(196.6,8.6,168,12),close:24},
  digit_c:{bone:[204.8,172],parent:'fist_far',box:[199,167,11,23],draw:digit(204.8,8.6,168,13),close:24},

@@ -337,7 +337,7 @@ anatomy={
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'spines','breast','jaw','tail'},
- 'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near'},
+ 'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near','thigh_far','shin_far','thigh_near','shin_near','pelvis','core','cage','door','skull','brow','ulna_far','ulna_near','digit_a','digit_b','digit_c','digit_d','thumb','fingers_near'},
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'boot_far','boot_near','helm','bud','breast','gauntlet','lance'},
@@ -500,10 +500,10 @@ for id,c in chars.items():
   if skin.getpixel(cheek):ImageDraw.floodfill(skin,cheek,128)
   check(skin.getpixel(tuple(c['ear_sample']))==128,'ear must join cheek without a closed outline')
  else:check(False,'set ear_sample and skin_sample in head texture coordinates')
- silhouette=head.getchannel('A').point(lambda a:255 if a>=128 else 0)
- check(abs(silhouette.getbbox()[3]-431)<=4,'chin height outside tolerance')
+ face_mask=head.getchannel('A').point(lambda a:255 if a>=128 else 0)
+ check(abs(face_mask.getbbox()[3]-431)<=4,'chin height outside tolerance')
  for y,edge in [(300,438),(350,431),(380,418),(400,401)]:
-  span=silhouette.crop((0,y,silhouette.width,y+1)).getbbox()
+  span=face_mask.crop((0,y,face_mask.width,y+1)).getbbox()
   check(span and abs(span[2]-edge)<=4,'cheek contour at row '+str(y))
  # Sample through the trim and the ink below it, independent of fabric colour.
  cuff=Image.open(parts/'sleeve_right.png')
