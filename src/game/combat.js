@@ -204,6 +204,7 @@ function followThrough(tgt,weapon,stroke){
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
+  serpentwake:{m:1.8,a:1,returnTime:.42,t:"SERPENT WAKE"},
   giantpalm:{m:2.85,a:1,t:"GIANT'S PALM",s:1},
   quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
   blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
@@ -277,6 +278,7 @@ function fireMove(id,L,landing=false){
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    if(M.returnTime&&e.hp>0)(e.afterHits??=[]).push({left:M.returnTime,damage:d});
     const part=partImpact(e),ix=part?.x??e.x,iy=part?.y??GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
       if(id==="meteor")hitstop(.09);

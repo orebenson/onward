@@ -297,8 +297,8 @@ function showcase(weaponCombo){
    if(stopped)G.stop-=raw
    else G.slowT-=raw
    this.time+=dt
+   if(enemy.afterHits?.length)tickAfterHits(enemy,dt)
    if(weaponCombo){
-    if(enemy.afterHits?.length)tickAfterHits(enemy,dt)
     G.hx??=HX
     G.lastBladeExchange??=lastPreviewBlade
     G.exchangeVariant??=lastPreviewVariant

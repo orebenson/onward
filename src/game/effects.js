@@ -63,6 +63,7 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
+  serpentwake:"#5bffba",
   giantpalm:"#7dffda",
   quarryblow:"#ffbe4e",
   blackhole:"#bf7cff", whirlwind:"#43ffd3", shockwave:"#ffb43c", barrage:"#fb6ce7", bloodrite:"#ff365a",
@@ -183,6 +184,15 @@ function drawScene(c,scene=G.scene){
     case "shieldcharge":
       for(let i=-3;i<=3;i++){c.save();c.translate(0,i*36);cut(0,radius,6);c.restore()}
       arc(110+spread*65,.52,1.57,TAU,15);break;
+    case "serpentwake":{
+      const head=HX+(W-HX)*(1-Math.abs(2*p-1)),dir=p<.5?1:-1;
+      c.translate(head-x,GY-y-42);
+      for(let i=0;i<16;i++){
+        c.save();c.translate(-dir*i*13,Math.sin(i*.54+p*17)*14);
+        arc(15-i*.8,.72,dir*.3,TAU,6-i*.3);c.restore();
+      }
+      break;
+    }
     case "giantpalm":
       c.translate(HX-x,GY-y);
       for(let i=0;i<5;i++){
