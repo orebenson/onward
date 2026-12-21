@@ -44,6 +44,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `iceMantle` checks the clear gate, respec, cooldown, expiry, dodge, heavy bypass and single absorption.
 - `reedFoes` checks neck alternation, delayed arrow, pawing, misses, dodges and recovery.
 - `worldTwo` checks one actor, stable contact, venom cancellation, dodge beats, staggers and reveal with and without flight.
+- `secondBlock` plays the Serpent crossings, death retry, grounded attacks, field foes, gates, guarantee and fallback.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.

@@ -12,15 +12,15 @@ const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
 const CHAPTER_GEAR={
-  "armour|feathercoil":{world:2,ordinal:1,tier:4,released:false},
-  "armour|scaleguard":{world:2,ordinal:2,tier:5,released:false},
-  "armour|gale_viper":{world:2,ordinal:3,tier:6,released:false},
-  "armour|coil_knight":{world:2,ordinal:4,tier:6,released:false},
-  "armour|sky_leviathan":{world:2,ordinal:5,tier:7,released:false},
-  "armour|ouroboros":{world:2,ordinal:6,tier:8,released:false},
-  "weapon|scale_knife":{world:2,ordinal:1,tier:4,released:false},
-  "weapon|fang_pike":{world:2,ordinal:2,tier:6,released:false},
-  "weapon|coil_saber":{world:2,ordinal:3,tier:7,released:false},
+  "armour|feathercoil":{world:2,ordinal:1,tier:4,released:true,foreshadow:true},
+  "armour|scaleguard":{world:2,ordinal:2,tier:5,released:true,foreshadow:true},
+  "armour|gale_viper":{world:2,ordinal:3,tier:6,released:true,foreshadow:true},
+  "armour|coil_knight":{world:2,ordinal:4,tier:6,released:true},
+  "armour|sky_leviathan":{world:2,ordinal:5,tier:7,released:true},
+  "armour|ouroboros":{world:2,ordinal:6,tier:8,released:true},
+  "weapon|scale_knife":{world:2,ordinal:1,tier:4,released:true,foreshadow:true},
+  "weapon|fang_pike":{world:2,ordinal:2,tier:6,released:true},
+  "weapon|coil_saber":{world:2,ordinal:3,tier:7,released:true},
   "armour|titan":{world:1,ordinal:1,tier:4,released:true,foreshadow:true},
   "armour|ancient_titan":{world:1,ordinal:2,tier:5,released:true,foreshadow:true},
   "armour|runic_ascendant":{world:1,ordinal:3,tier:6,released:true,foreshadow:true},
@@ -94,7 +94,7 @@ function chapterVisible(slot,id){
   if(!piece)return true;
   if(!piece.released||practice)return false;
   if(!locked(slot,id))return true;
-  if(piece.foreshadow)return Math.max(S.best||0,G.dist)>=FORESHADOW_FROM;
+  if(piece.foreshadow)return piece.world===1?Math.max(S.best||0,G.dist)>=FORESHADOW_FROM:S.chapter.cleared>=(piece.world-1)*4;
   return S.chapter.cleared>=piece.world*4;
 }
 function dropGear(boss,x=HX+120){

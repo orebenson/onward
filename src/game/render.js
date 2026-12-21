@@ -150,6 +150,8 @@ function render(){
   }
 }
 function hud(c){
+  // Keep pickup and move messages below the boss attack instructions.
+  if(G.toastT>0)$("#toast").classList.toggle("below-cue",G.enemies.some(e=>e.boss&&!e.dead));
   // minimal: hp bar (with number) and distance side by side
   const y=10,h=18,dw=62,bw=W-16-dw-MENU_W-16; // menu button sits at the right end of this row
   c.fillStyle="#000a";c.fillRect(8,y,bw,h);

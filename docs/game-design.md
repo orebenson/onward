@@ -456,7 +456,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 4. For each implementation PR serve the root via HTTP, check console and inspect 390×844 captures. Verify normal and reduced effects, old and fresh campaign, pause/resume and unchanged Practice saves. For combat include input timing, damage and before/after captures on foot and airborne. For data include deterministic positive, negative and reload cases. Show rollback by withholding the registration without erasing ownership. Do not mark done on a mock alone.
 5. Character work requires active donors or creature rigs, source parts, pivots, layers, motions, assembly and validation from rig/, Studio and game review. Use world/ sources, assembly and World Studio for scenery. Extend shared combat/effects and weapon moves, rebuild Moves preview when extracted code changes. No flattened actors, hand-edited manifests or separate preview renderer.
 
-#### Live route through R1
+#### Live route through R2
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
@@ -467,7 +467,16 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 | 15.5 km | Stone Giant | 2 marks total. |
 | 16 km | The Colossus | 5 marks total before spending. Guaranteed unowned regular armour if available, separate Primordial Giant roll. Giant’s Palm can be learned with Shockwave 3. |
 
-The firstBlock fixture advances to each crossing and checks an actual rendered basic strike on each new rig. It reduces remaining HP for the killing blow. It forces a regular Worldbreaker reward, purchases Titan for four marks, then equips Worldbreaker and checks the saved look. This measures progression and contact, not natural clear times. Veteran saves start at the next eligible crossing. After the fourth win the next chapter slot stays unearned until R2. The legacy route continues. The signature guarantee across repeat cycles requires R10.
+The firstBlock fixture advances to each crossing and checks an actual rendered basic strike on each new rig. It reduces remaining HP for the killing blow. It forces a regular Worldbreaker reward, purchases Titan for four marks, then equips Worldbreaker and checks the saved look. This measures progression and contact, not natural clear times. Veteran saves start at the next eligible crossing. After the fourth win, Reed Hydra, Coil Archer and Root Ox enter the field. Feathercoil, Scaleguard, Gale Viper and Scale Knife enter eligible drops and mark offers. Distance alone cannot open the second family.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 16.5 km | Frost Wyrm | 6 marks total before spending. Ice Mantle opens with Bulwark 4. |
+| 17 km | Wraith Knight | 6 marks. One legacy encounter consumed. |
+| 17.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
+| 18 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
+
+The secondBlock fixture begins at four clears with an empty purse, dies and retries at Frost Wyrm, then follows the same accelerated method. It receives Sky Leviathan, buys Feathercoil, equips Sky Leviathan and verifies the saved look. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
 
 #### Foundation and first playable encounter
 
@@ -545,7 +554,7 @@ For each story, test a grounded short weapon and a flying long weapon at 390×84
 
 ##### W2 · The World Serpent
 
-- [ ] **Teach delayed beats.** Scales slide past a fixed foreground rock to a rattling rhythm. Attack a planted coil. A raised ridge warns of a tail slap, then a second ridge travels back before the return strike. Below 60%, a fang pins the coil and becomes the contact point. Interrupt the swelling venom sac or dodge at droplet impact. Below 25%, alternate a single slow slap and a paired snap.
+- [x] **Teach delayed beats.** Scales slide past a fixed foreground rock to a rattling rhythm. Attack a planted coil. A raised ridge warns of a tail slap, then a second ridge travels back before the return strike. Below 60%, a fang pins the coil and becomes the contact point. Interrupt the swelling venom sac or dodge at droplet impact. Below 25%, alternate a single slow slap and a paired snap.
 - **Reveal and proof.** Unwind the creature across several valleys as the rattle slows. Confirm that moving background coils cannot take extra area damage and no venom survives the fang's withdrawal.
 
 ##### W3 · The Living Mountain
@@ -638,6 +647,7 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 
 - **R0 — Foreshadowing.** Complete in #156. Original scope. After E03, E09, E10, G1, A1 and K1. Introduce G1 in late ordinary slots, distant footprints and the first Mythical family drops. At 12 km open only A1 regular 1–3 and K1 first for eligible drops and purchases. Verify no earlier change, no spoiler silhouette and a reachable grounded option.
 - **R1 — First complete block.** Complete with G1, A1, K1, L1–2, W1 and S1–2. Reproduce with `node tests/bot.mjs foreshadow firstBlock behemoth worldOne quarryBlow giantPalm`. Original scope. After R0, E11, L1–2, W1 and S1–2. Enable four slots and gate rewards on campaign kills. Capture 14.5 / 15 / 15.5 / 16 km, the first reveal, the guaranteed item, a mark purchase and equipped successor. Until the next block ships, fall back to legacy encounters beyond released slots and retain the next unearned block.
+- **R2 — Second complete block.** Integrated K2, A2, G2, S3, S4, L3, L4 and W2. Reproduce with `node tests/bot.mjs secondBlock worldTwo reedFoes iceMantle serpentWake serpentSets serpentWeapons firstBlock behemoth`.
 - **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9. R7 adds G5 and S11. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
 - **R10 — Endless cycles.** After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
@@ -675,6 +685,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- R2 After W1, open the Reed foes, first four offers and four new crossings. All 48 Chromium cases passed at seed 17. Inspected portrait encounters, reveal and equipped Sky Leviathan. Moved pickup messages below the boss cue and verified both on screen. The accelerated test covers progression and contact, with natural pacing still to measure.
 - W2 The planted coil of [Frost Wyrm](../rig/characters/frost_wyrm/rig.json) supports a long neck while the tail unwinds separately. The 82× Serpent uses three stationary targets in sequence. Passed poses, validation, Studio, portrait reveals, worldTwo, worldOne, behemoth and firstBlock.
 - L4 The broad stance of [Stone Giant](../rig/characters/stone_giant/rig.json) keeps both heels planted beneath separate fist pivots. Tested both 39× phases, stagger, delayed hit cancellation, repeat XP, reduced effects, rig validation, pose sheet, Studio and portrait play.
 - L3 The [Reed Hydra](../rig/characters/reed_hydra/rig.json) shows how a coiled base can support a raised neck. Frost Wyrm uses that stance at 32× scale with a tail to jaw handoff. Passed assembly, validation, poses, Studio, portrait phases, behemoth and worldOne including stagger and repeat XP.
