@@ -1,0 +1,17 @@
+{
+  "id": "scale_knife",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        124,
+        60
+      ],
+      "anchor": [
+        21,
+        30
+      ],
+      "rotation": -49
+    }
+  }
+}

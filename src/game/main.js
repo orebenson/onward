@@ -56,12 +56,13 @@ function fullscreenFx(){
 const staminaBar=$("#stamina"),attackButton=$("#atk");
 staminaBar.style.setProperty("--segment",100*ATTACK_COST/STAMINA_MAX+"%");
 function moveUi(){
-  const points=Math.floor(G.stamina);
-  if(staminaBar.dataset.points!==String(points)){
+  const points=Math.floor(G.stamina),cost=attackCost();
+  if(staminaBar.dataset.points!==String(points)||staminaBar.dataset.cost!==String(cost)){
+    staminaBar.dataset.cost=cost;
     staminaBar.dataset.points=points;
     staminaBar.style.setProperty("--fill",100*points/STAMINA_MAX+"%");
-    attackButton.classList.toggle("tired",points<ATTACK_COST);
-    attackButton.setAttribute("aria-label","Attack, stamina "+points+" of "+STAMINA_MAX+", costs "+ATTACK_COST);
+    attackButton.classList.toggle("tired",points<cost);
+    attackButton.setAttribute("aria-label","Attack, stamina "+points+" of "+STAMINA_MAX+", costs "+cost);
   }
  // shadow sweeps off a move row as it recharges; only touches rows that are on screen
   for(const r of document.querySelectorAll("#stats [data-mv]")){

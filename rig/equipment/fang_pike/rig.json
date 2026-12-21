@@ -1,0 +1,17 @@
+{
+  "id": "fang_pike",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        198,
+        56
+      ],
+      "anchor": [
+        21,
+        28
+      ],
+      "rotation": -49
+    }
+  }
+}

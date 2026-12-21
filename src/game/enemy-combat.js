@@ -216,6 +216,7 @@ function updateEnemy(e,dt,scroll,front){
   if(!ranged(e)){const want=e.rank>0&&!(e.atk>0&&e.atk<e.end)?PILE_WAIT:0;e.step=(e.step??want)+(want-(e.step??want))*Math.min(1,dt*14)} // drawn only: the foes behind the front one wait a step back and come in for the swing; the front one stays hittable
   e.ko*=Math.exp(-dt*4); // knockback is a drawn offset only, so it never changes spacing or who gets hit
   if(e.dead>0){e.dead+=dt;return}
+  if(e.afterHits?.length){tickAfterHits(e,dt);if(e.dead)return}
   if(e.colossal)updateColossal(e);
   const changing=!e.colossal&&e.p.secondMove&&e.hp<=e.maxHp*.5;
   const close=e.colossal?heroReach(e)-2:Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it

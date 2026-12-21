@@ -1,0 +1,17 @@
+{
+  "id": "coil_saber",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        162,
+        88
+      ],
+      "anchor": [
+        21,
+        44
+      ],
+      "rotation": -49
+    }
+  }
+}

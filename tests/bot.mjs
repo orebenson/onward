@@ -1244,7 +1244,39 @@ async function firstBlock(){
   return victories;
 }
 
-const cases = {firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function serpentWeapons(){
+  const {check}=bot;
+  const ids=["scale_knife","fang_pike","coil_saber"],reach=[];
+  await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
+  Object.assign(S.look,{shield:"dawn_buckler"});
+  const boss=makeEnemy(10,true,"the_colossus");
+  for(const [i,id] of ids.entries()){
+    check(!chapterPiece("weapon",id).released&&RIG.manifest.tips[id],"Staged weapon");
+    S.look.weapon=id;
+    Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0});
+    attackTap();render();
+    check(G.stamina===(i?100:108)&&G.lunge>0,"Miss cost "+id);
+    if(!i){
+      G.stamina=12;moveUi();check(attackButton.classList.contains("tired"),"Combo cost");
+      G.chainT=0;moveUi();check(!attackButton.classList.contains("tired"),"Opener cost");
+    }
+    const e=makeEnemy(15,false,"ghoul");G.enemies=[e,boss];
+    reach.push(heroReach(e));e.x=HX+heroReach(e);e.breakable=true;
+    heroHit(e,0);check(!!e.afterHits===(i===1),"Wrong opening hit");
+    heroHit(e,2);check(!e.breakable,"Interrupt");
+    const hp=e.hp,combo=G.streak;
+    if(i){
+      tickAfterHits(e,.1);check(e.hp===hp,"Early follow-up");
+      tickAfterHits(e,.25);check(e.hp<hp&&!e.afterHits.length&&G.streak===combo,"Recursive strike");
+      heroHit(e,2);e.dead=.01;const before=boss.hp;
+      updateEnemy(e,.4,0,null);check(boss.hp===before,"Carried over");
+    }
+  }
+  check(reach[1]>reach[2]&&reach[2]>reach[0],"Weapon lengths");
+  return reach;
+}
+
+const cases = {serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

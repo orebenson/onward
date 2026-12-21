@@ -270,7 +270,7 @@ function showcase(weaponCombo){
  stats.moves=MOVES
  return {
   time:0,amp:0,swing:0,loaded:false,jump:0,
-  complete(){return !weaponCombo||G.taps===3&&G.hs==='home'},
+  complete(){return !weaponCombo||G.taps===3&&G.hs==='home'&&!enemy.afterHits?.length},
   sceneSilhouette,
   accent(){
    const frame=G.impactFrame
@@ -298,6 +298,7 @@ function showcase(weaponCombo){
    else G.slowT-=raw
    this.time+=dt
    if(weaponCombo){
+    if(enemy.afterHits?.length)tickAfterHits(enemy,dt)
     G.hx??=HX
     G.lastBladeExchange??=lastPreviewBlade
     G.exchangeVariant??=lastPreviewVariant
