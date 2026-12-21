@@ -340,7 +340,9 @@ function drawForm(c,x,y){
   c.save();
   c.globalAlpha=Math.min(1,form.left*4)*(reducedEffects?.18:.38);
   const pose=strike&&!reducedEffects?Math.sin(Math.PI*G.atkAnim):0;
-  rigDraw(c,x-30,y,RIG_K*(reducedEffects?1.15:1.55),S.look,
+  const giant=form.armour==="primordial_giant";
+  const actor=giant?{...S.look,weapon:null,shield:null}:S.look;
+  rigDraw(c,x-30+(giant?pose*42:0),y,RIG_K*(reducedEffects?1.15:1.55),actor,
     {clip:strike?"strike":"idle",pose,t:G.t,filter:"brightness(1.6) saturate(.6)"});
   c.restore();
 }

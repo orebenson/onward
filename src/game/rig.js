@@ -55,6 +55,8 @@ function rigLayers(L,o){
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
+      if(k==="mantle"&&src==="primordial_giant"&&o.orbit)
+        M.translateSelf(9*Math.sin(2*o.orbit),6*Math.cos(2*o.orbit));
       if(k==="mantle"&&RIG.chars[src].flight)M.rotateSelf(7*(o.flap||0));
       M.rotateSelf(k==="hand_grip"?v.rotation+(c.parts.weapon?.rotation??RIG.chars[wid].parts.weapon.rotation):k==="weapon"?(c.parts[k]?.rotation??v.rotation):v.rotation);
       if(k.startsWith("hand_")){

@@ -12,6 +12,12 @@ const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
 const CHAPTER_GEAR={
+  "armour|titan":{world:1,ordinal:1,tier:4,released:false},
+  "armour|ancient_titan":{world:1,ordinal:2,tier:5,released:false},
+  "armour|runic_ascendant":{world:1,ordinal:3,tier:6,released:false},
+  "armour|stonewing":{world:1,ordinal:4,tier:6,released:false},
+  "armour|worldbreaker":{world:1,ordinal:5,tier:7,released:false},
+  "armour|primordial_giant":{world:1,ordinal:6,tier:8,released:false},
   "weapon|quarry_blade":{world:1,ordinal:1,tier:4,released:false},
   "weapon|pillar_lance":{world:1,ordinal:2,tier:6,released:false},
   "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:false}
@@ -47,6 +53,8 @@ function gearStats(slot,id){
   let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
   const left=[...pool],fx={};
   for(let i=0;i<Math.min(R.k,piece?pool.length:left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
+  if(slot==="armour"&&id==="titan")fx.hpP+=.06;
+  if(slot==="armour"&&id==="ancient_titan")fx.guard+=.025;
   return gearCache[key]={r,fx};
 }
 function gearFx(){

@@ -640,7 +640,7 @@ const bosses = {
 };
 async function rarities(){
   const {check}=bot;
-  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,5);
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,5);
   const legacy=gearStats("armour","aether_seraph");
   check(legacy.r===3&&RARITY.length===9,"Legacy tier");
   for(const [i,id] of ids.entries()){
@@ -697,7 +697,7 @@ async function forms(){
 
 async function chapterRewards(){
   const {check}=bot;
-  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,7);
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,7);
   for(const [i,id] of ids.entries()){
     const key="armour|"+id;
     CHAPTER_GEAR[key]={world:i===6?2:1,ordinal:i>=5?6:i+1,tier:i>=5?8:4,released:true};
@@ -727,7 +727,7 @@ async function chapterRewards(){
 
 async function purchases(){
   const {check}=bot;
-  const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!RARES[id]).slice(0,6);
+  const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!chapterPiece(slot,id)&&!RARES[id]).slice(0,6);
   for(const [i,id] of ids.entries()){
     const key=slot+"|"+id;
     CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4,released:true};
@@ -793,7 +793,32 @@ async function quarryWeapons(){
   return lengths;
 }
 
-const cases = {quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function titanSets(){
+  const {check}=bot;
+  const ids=["titan","ancient_titan","runic_ascendant","stonewing","worldbreaker","primordial_giant"];
+  await Promise.all(ids.map(rigLoad));
+  G.nextSpawn=Infinity;G.hs="home";G.hx=HX;
+  const results=[];
+  for(const [i,id] of ids.entries()){
+    const key="armour|"+id;
+    check(!chapterPiece("armour",id).released&&locked("armour",id),"Premature unlock");
+    S.own={[key]:1};S.look.armour=id;save();
+    check(lookSanitize(load().look).armour===id,"Predecessor required");
+    G.lastTap=-9;G.stamina=0;
+    for(let j=0;j<15;j++)update(1/30);
+    check(G.lift===Number(i===2||i===3),"Lift "+id);
+    check(Math.abs(G.stamina-(i===2?26.4:22))<.01,"Recovery "+id);
+    stats=calc();render();results.push([id,stats.maxHp,stats.guard]);
+  }
+  const e=makeEnemy(5,true,"ogre_brute");
+  G.enemies=[e];startForm();check(!G.form,"Unreleased form");
+  chapterPiece("armour",ids[5]).released=true;
+  startForm();e.plate=1;heroHit(e,2);
+  check(!G.form.charged&&!e.plate,"Echo not consumed");
+  return results;
+}
+
+const cases = {titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

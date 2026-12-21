@@ -658,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- A1 Added Titan through Primordial Giant as separate sets, including two automatic flight options. Campaign availability waits for R0 and R1. Verified rig assembly, validation, Studio Moves, portrait renders, titanSets, forms, purchases, chapterRewards, rarities, gear and smoke.
 - K1 Complete behind release gates. Quarry Blade, Pillar Lance and Fault Axe use modular grip assets. Verified longer lance reach, misses, plate-only axe cleave, three-hit profiles, shield clearance, Studio and phone previews. Assembly and validation passed.
 - E11 Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker.
 - E10 Added mark prices, source and balance, deliberate purchase review and duplicate checks. First affordable four-mark choice follows two Lessers and W1 at 16 km on the trial route. Verified purchases, chapterRewards, gear, smoke and portrait offers.

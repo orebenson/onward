@@ -104,7 +104,7 @@ function render(){
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
   const cast=G.scene?Math.sin(Math.PI*clamp(G.scene.time/.6,0,1)):0;
   const flap=G.lift*wingBeat(G.t,aerialDive(),dodgeArc(),Math.max(jump,cast),reducedEffects);
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap,clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap,orbit:reducedEffects?0:G.t,clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
     weaponTip:toWorld?tip=>{
       const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
       const beat=G.t-G.swT;

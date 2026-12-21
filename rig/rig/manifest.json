@@ -2,7 +2,9 @@
  "flight": [
   "aether_seraph",
   "ivory_ascendant",
-  "obsidian_revenant"
+  "obsidian_revenant",
+  "runic_ascendant",
+  "stonewing"
  ],
  "combat": {
   "abyss_leviathan": {
@@ -2566,6 +2568,7 @@
   "abyss_harpoon",
   "aether_seraph",
   "anchorfall",
+  "ancient_titan",
   "arc_saw",
   "ash_drake",
   "astral_oracle",
@@ -2625,6 +2628,7 @@
   "pillar_lance",
   "pine_watch",
   "porcelain_vanguard",
+  "primordial_giant",
   "quarry_blade",
   "quill_knife",
   "ratchet_axe",
@@ -2639,6 +2643,7 @@
   "riptide_trident",
   "rose_duelist",
   "rose_rapier",
+  "runic_ascendant",
   "sand_jackal",
   "sand_scarab",
   "scarab_lord",
@@ -2650,6 +2655,7 @@
   "spore_mallet",
   "star_pilot",
   "starfall_glaive",
+  "stonewing",
   "storm_maul",
   "storm_tower",
   "sun_disc",
@@ -2663,6 +2669,7 @@
   "thunder_rook",
   "tide_axe",
   "tide_empress",
+  "titan",
   "tusk_cleaver",
   "volcano_smith",
   "vulcan",
@@ -2671,7 +2678,8 @@
   "wild_boar",
   "wind_shear",
   "winter_stag",
-  "woodsmans_hook"
+  "woodsmans_hook",
+  "worldbreaker"
  ],
  "characters": [
   "crescent_samurai",
@@ -2828,6 +2836,7 @@
   ],
   "armour": [
    "aether_seraph",
+   "ancient_titan",
    "ash_drake",
    "astral_oracle",
    "briar_queen",
@@ -2859,6 +2868,7 @@
    "pearl_swan",
    "pine_watch",
    "porcelain_vanguard",
+   "primordial_giant",
    "raven_plague",
    "raven_post",
    "reef_caller",
@@ -2867,21 +2877,25 @@
    "relic_moon_hare",
    "roman_legionnaire",
    "rose_duelist",
+   "runic_ascendant",
    "sand_jackal",
    "sand_scarab",
    "scarab_lord",
    "sky_courier",
    "solara",
    "star_pilot",
+   "stonewing",
    "sunfire_archon",
    "thunder_ram",
    "thunder_rook",
    "tide_empress",
+   "titan",
    "volcano_smith",
    "vulcan",
    "wax_knight",
    "wild_boar",
-   "winter_stag"
+   "winter_stag",
+   "worldbreaker"
   ],
   "accessory": [
    "crescent_samurai",
