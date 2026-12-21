@@ -750,7 +750,23 @@ async function purchases(){
   return {marks:S.chapter.marks};
 }
 
-const cases = {purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function discovery(){
+  const {check}=bot;
+  const id="ogre_brute",key="armour|caldera_regent";
+  CHAPTER_RIGS.W1=id;
+  CHAPTER_GEAR[key]={world:1,ordinal:6,tier:8,released:true};
+  S.beast={};$("#beastBtn").click();
+  check(!$("#beast img[data-id=ogre_brute]")&&!$("#beast .record"),"Spoiler");
+  S.beast[id]=4;renderBeast();
+  const record=()=>$("#beast .record").textContent;
+  check(record().includes("next win")&&record().includes("automatically"),"Missing protection");
+  S.own[key]=1;renderBeast();
+  check(record().includes("Signature owned")&&!$("#beast button, #beast a"),"Picker or wrong ownership");
+  $("#gearTab").click();check(!$("#beast").classList.contains("on"),"Trapped in Bestiary");
+  return {owned:true};
+}
+
+const cases = {discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

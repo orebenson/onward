@@ -484,7 +484,7 @@ Original scope. Trace campaign distance, next boss, death/reset, save, drop and 
 
 **E10 — Gear purchases** · Complete. Added mark prices, source and balance, deliberate purchase review and duplicate checks. First affordable four-mark choice follows two Lessers and W1 at 16 km on the trial route. Verified purchases, chapterRewards, gear, smoke and portrait offers. Original scope.  After E09. Trial one earned mark per Lesser and three per World plus one for exhausted pools. In the existing Gear row show source, cost and balance on released regular pieces 1–3 and first weapon after their chapter block opens. Trial prices 4/6/8 marks and 6 for the weapon. Spend once on deliberate purchase, never on preview. No real money, stat-point spending or new combat control. Recheck eligibility and balance on commit. Test insufficient funds, double tap, simultaneous drop, save and full collection. Remaining regular items come from family victories. Record time to affordable choice.
 
-**E11 — Bestiary and discovery** · After E09. Reuse silhouettes, unlock distance, kill counts and first-kill toast. Hide full art until victory. Afterwards show defeated pose, family drops, owned status, guarantee progress and automatic return rule. No interactive boss destinations. Check spoiler prevention in player-facing previews, zero-kill migration, exhausted family and scrolling back to Stats/Gear.
+**E11 — Bestiary and discovery** · Complete. Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker. Original scope.  After E09. Reuse silhouettes, unlock distance, kill counts and first-kill toast. Hide full art until victory. Afterwards show defeated pose, family drops, owned status, guarantee progress and automatic return rule. No interactive boss destinations. Check spoiler prevention in player-facing previews, zero-kill migration, exhausted family and scrolling back to Stats/Gear.
 
 #### Field encounters
 
@@ -658,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- E11 Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker.
 - E10 Added mark prices, source and balance, deliberate purchase review and duplicate checks. First affordable four-mark choice follows two Lessers and W1 at 16 km on the trial route. Verified purchases, chapterRewards, gear, smoke and portrait offers.
 - E09 Added guaranteed family rewards, independent fifth-win signature protection, marks and visual-only pickup replay. Tested chapterRewards, schedule, rarities, chapterSave and smoke. No live sources enabled yet.
 - E08 Added a four-second encounter-local rig projection and single-use finisher echo for signature testing. Verified forms, contacts, armourMotion and colossal, rig build and validation, and a portrait fixture. Individual signature art and perks belong to A1–A8.
