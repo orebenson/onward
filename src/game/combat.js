@@ -28,6 +28,7 @@ function heroTarget(){
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
+  if(G.royal&&(G.royal.t-=dt)<=0)G.royal=null;
   if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
   if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
   if(G.meteorCast)return;
@@ -258,6 +259,7 @@ function followThrough(tgt,weapon,stroke){
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
+  royalguard:{m:1,t:"ROYAL GUARD"},
   icemantle:{m:0,t:"ICE MANTLE"},
   rootchoir:{m:1.5,t:"ROOT CHOIR"},
   threadcutter:{m:1.2,a:1,arcs:2,t:"THREAD CUTTER"},
@@ -338,6 +340,11 @@ function fireMove(id,L,landing=false){
     // A recast restarts the pulses instead of stacking a second choir.
     G.choir={left:3,t:.3,heal:.06+.015*(L-1)};
     toast(M.t,"#8fe36a");sfx("choir");return;
+  }
+  if(id==="royalguard"){
+    // A recast refreshes the stance; the counter itself is stored, not dealt here.
+    G.royal={t:3+.5*(L-1),dmg:Math.round(stats.dmg*M.m*(2+.4*(L-1)))};
+    toast(M.t,"#ffd24a");sfx("bell");return;
   }
   if(id==="icemantle"){
     G.iceT=2+.5*(L-1);

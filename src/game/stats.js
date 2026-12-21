@@ -72,6 +72,7 @@ const STATS=[
   {id:"serpentwake", kind:"move", name:"Serpent Wake", ic:"🐍", cap:5, after:8, req:{shockwave:4}, d:"Strike the lane twice on the same foes"},
   {id:"threadcutter", kind:"move", name:"Thread Cutter", ic:"🧵", cap:5, after:9, req:{whirlwind:3}, d:"Two crossing arcs cut every foe in the lane"},
   {id:"rootchoir", kind:"move", name:"Root Choir", ic:"🌿", cap:5, after:12, req:{recovery:4}, d:"Heal in three pulses, never above max HP"},
+  {id:"royalguard", kind:"move", name:"Royal Guard", ic:"👑", cap:5, after:16, req:{shieldcharge:3}, d:"Catch the next normal hit and strike back once"},
   {id:"icemantle", kind:"move", name:"Ice Mantle", ic:"❄️", cap:5, after:5, req:{bulwark:4}, d:"Stop one normal hit for 2–4s. Dodge heavies."},
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));

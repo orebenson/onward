@@ -42,6 +42,7 @@ function hitHero(amount,src){
     burst(G.hx,GY-heroLift()-42,"#9fefff",10);
     return;
   }
+  if(G.royal&&G.inv<=0&&amount>0){royalCounter(src);return}
   if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
   if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true);dodgeRefund()}return}
@@ -136,6 +137,16 @@ function kingFeint(e){
   if(e.p.chapter!=="W4"||!e.atk||e.warnings?.[e.hit]!=="BACKSWING")return 0;
   const f=(castProgress(e)-.15)/.4;
   return f>0&&f<1?Math.sin(Math.PI*f):0;
+}
+// Royal Guard: the caught hit deals nothing and one counter lands on its source.
+// Direct damage only, so no heroHit, form echo, counter window or second guard.
+function royalCounter(src){
+  const d=G.royal.dmg;G.royal=null;
+  floatText(G.hx,GY-heroLift()-100,"ROYAL GUARD","#ffd24a",true);burst(G.hx+16,GY-heroLift()-40,"#ffd24a",10);sfx("block");
+  if(!src||src.dead||src.hp<=0||!G.enemies.includes(src))return;
+  src.hp-=src.plate>0?plateHit(src,d):d;src.hurt=.15;
+  const p=partImpact(src);impact(p?.x??src.x,p?.y??GY-45,1);floatText(p?.x??src.x,(p?.y??GY-60*Math.min(src.size,1.6))-14,d,"#ffd24a",true);
+  if(src.hp<=0)killEnemy(src);
 }
 function castProgress(e){
   const start=e.hits[e.hit-1]||0;
