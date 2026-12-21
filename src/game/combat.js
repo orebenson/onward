@@ -99,9 +99,9 @@ function heroHit(tgt,i){
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
   const counter=G.counterT>0;if(counter){dmg*=COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
-  const low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
-  const cx=tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
-  const cy=hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
+  const part=partImpact(tgt),low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
+  const cx=part?.x??tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
+  const cy=part?part.y:hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
   if(tgt.guarding){dmg=Math.max(1,Math.round(dmg*(weapon?.throughGuard??.35)));floatText(tgt.x,GY-92,"BLOCK","#96e8ff");sfx("block")}
   else sfx(crit?"crit":fin?"heavy":"hit");
   if(tgt.warded&&!crit&&!fin)dmg=Math.max(1,Math.round(dmg*.5)); // warded: only crits and finishers land in full
@@ -119,7 +119,7 @@ function heroHit(tgt,i){
   }
   G.streak=(G.streakT>0?G.streak:0)+1;G.streakT=2.5; // combo counter: a pop per landed hit from the third, growing in size and colour
   if(G.streak>=3)floatText(G.hx+34,GY-150,"x"+G.streak+" HIT",G.streak>=10?"#ff8a5a":G.streak>=6?"#ffd95a":"#9fdcff",G.streak>=6);
-  floatText(tgt.x,GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
+  floatText(part?.x??tgt.x,part?cy-12:GY-60*tgt.size,(crit?"CRIT ":"")+dmg,crit?"#ffd95a":armoured?"#b9c4cf":"#fff",crit); // steel grey: armour ate a big share
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
@@ -208,12 +208,12 @@ function fireMove(id,L,landing=false){
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
-    const iy=GY-45*Math.min(e.size,1.6);
+    const part=partImpact(e),ix=part?.x??e.x,iy=part?.y??GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
       if(id==="meteor")hitstop(.09);
-      impactFrame(id,e.x,iy);
+      impactFrame(id,ix,iy);
     }
-    impact(e.x,iy,1.4);floatText(e.x,GY-60*e.size-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
+    impact(ix,iy,1.4);floatText(ix,(part?iy-12:GY-60*e.size)-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
     if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
     if(e.hp<=0)killEnemy(e)},i*90);
 }
