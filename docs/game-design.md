@@ -521,6 +521,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Decided · more art detail (owner, 2026-12-21, important).** Existing enemies need visibly more detail in their art. Every creature art ticket must show that gain at phone size against its current art.
 
+**Decided · art standard (owner, 2026-12-21).** The owner approved the look of the ART-03, 04 and 05 pilots. All enemy art from now on keeps that standard. The rule is in [rig/AGENTS.md](../rig/AGENTS.md#art-detail-standard-owner-mandatory).
+
 **Decided · new enemies paused (owner, 2026-12-21).** Work on fixing existing creatures first. G5, W6, W7, W8, W9 and the releases that need them (R6–R11) are deferred, not cancelled. The ART queue continues.
 
 **Decided · all redraws are back (owner, 2026-12-21).** All 14 deferred redraws are active again, so all 27 shipped expansion creatures get rebuilt: 34 ART tickets in total. This replaces the 17-build budget below for existing creatures. New creatures stay paused.
@@ -1030,6 +1032,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Owner approved the pilot creature art and made it the standard for all enemy art.
 - The design gate now measures close-up layers and phase swaps as the game draws them. Changed close art or swaps make an inspection stale, and the crop reports the coarsest layer from its real pixels, overlays included. Limits, legacy exemptions and runtime are unchanged.
 - ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
