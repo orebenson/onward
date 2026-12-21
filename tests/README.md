@@ -13,6 +13,14 @@ The runner uses `CHROMIUM`, then `/usr/bin/chromium` if installed, then Playwrig
 
 Read one JSON line per scenario on stdout. Each includes the name, seed, pass flag, metrics and errors. Any assertion, console error or page exception fails the command. Replay with the same name, seed (default 17), browser and checkout. Set `SHOTS` to save a final phone screenshot per case including failures. The runner controls game frames at 30 Hz and seeds Math.random. Weapon contact frames and the sky check render at full rate. Travel and timed boss rituals sample at 5 Hz to save CPU. Use `FULL_RENDER=1` to draw every frame. Browser layout, timers, image loading and CSS transitions still run in real time.
 
+### Fresh campaign profiles
+
+Run `SEED=17 node tests/bot.mjs runBasic runDodge runStats runGear runBoth` explicitly. These longer scenarios stop at the first death or 2,200 m. Each starts a new page, spends no time or resources outside play, attacks in range at five taps per second, and uses no specials. All except runBasic attempt a dodge within 120 ms of a scheduled beat. RunStats spends earned points alternating Strength and Vitality. RunGear equips a drop when its slot is empty or rarity increases. RunBoth does both.
+
+Read `distance` as the distance before respawn and `firstDeath` as absent for a survivor. Hits and avoided beats count enemy contacts, excluding spatial misses. Stalls count attempts while under the displayed stamina cost. Boss times are simulation seconds from encounter start to defeat, with `elapsed` for interrupted fights. The area mix counts each spawned actor once. The scenario uses the same simulation and transform sampling as the other bots. It calls render on every frame to preserve the visual random draws interleaved with combat rolls. For speed it skips canvas paint calls except with `SHOTS` or `FULL_RENDER=1`. Keep seed, renderer settings and browser constant for comparisons. Use the accelerated route scenarios separately to verify later progression.
+
+### Regression cases
+
 - `smoke` equips Sol, Iona and two relic pieces, reloads the campaign, checks Practice save isolation, compares every enemy’s campaign scale with Rig Studio, then opens World Studio.
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
 - `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.

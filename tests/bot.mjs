@@ -2593,9 +2593,76 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
+// Fresh campaign profiles. Stop before the first respawn can spend points.
+// Drive only player actions, preserving travel, damage, drops and simulation time.
+async function freshRun({name,fast}){
+  // Preserve rig transforms and all sampled contacts, skip only pixels in long runs.
+  if(fast)for(const fn of ["fillRect","clearRect","strokeRect","drawImage","fill","stroke","fillText","strokeText"])ctx[fn]=()=>{};
+  const {check}=bot;
+  check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
+  const dodge=name!=="runBasic",points=["runStats","runBoth"].includes(name);
+  const gear=["runGear","runBoth"].includes(name);
+  const out={hits:0,avoided:0,stalls:0,swaps:0,points:0,bosses:[],areas:{}};
+  const observed=new Set(),drops=new Set();
+  const contact=hitHero,fall=die;
+  die=()=>{out.firstDeath=Math.floor(G.dist);fall()};
+  hitHero=(amount,src)=>{
+    const hp=G.hp;
+    contact(amount,src);
+    if(G.dead||G.hp<hp)out.hits++;
+    else if(G.hs==="dodge"&&G.inv>0)out.avoided++;
+  };
+  for(let frame=0;frame<30*900&&!G.dead&&G.dist<2200;frame++){
+    if(points&&free()){
+      const id=S.stats.str<=S.stats.vit?"str":"vit";
+      if(step(id,1))out.points++;
+    }
+    if(gear)for(const key of Object.keys(S.own)){
+      if(drops.has(key))continue;
+      drops.add(key);
+      const [slot,id]=key.split("|");
+      if(!LOOK_OPT.includes(slot))continue;
+      const current=gearStats(slot,S.look[slot]);
+      if(current&&gearStats(slot,id).r<=current.r)continue;
+      await rigLoad(id);
+      $('#look button[data-slot="'+slot+'"][data-id="'+id+'"]').click();
+      check(S.look[slot]===id,"Equip "+id);
+      out.swaps++;
+    }
+    for(const e of G.enemies){
+      if(observed.has(e))continue;
+      observed.add(e);
+      const area=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length].name;
+      const mix=out.areas[area]??={};
+      mix[e.rig]=(mix[e.rig]||0)+1;
+      if(e.boss)out.bosses.push({rig:e.rig,start:G.t});
+    }
+    const boss=out.bosses.at(-1);
+    if(boss&&boss.seconds===undefined&&!G.enemies.some(e=>e.boss&&!e.dead))boss.seconds=+(G.t-boss.start).toFixed(2);
+    const e=heroTarget();
+    if(dodge&&G.enemies.some(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk))dodgeTap();
+    if(e&&e.x-HX<=heroReach(e)&&frame%6===0&&G.hs!=="dodge"){
+      if(G.stamina<attackCost())out.stalls++;
+      attackTap();
+    }
+    bot.step();
+  }
+  for(const b of out.bosses){
+    if(b.seconds===undefined)b.elapsed=+(G.t-b.start).toFixed(2);
+    delete b.start;
+  }
+  out.distance=out.firstDeath??Math.floor(G.dist);
+  out.level=S.lvl;
+  check(G.dead||G.dist>=2200,"Campaign stalled");
+  check(!!out.points===points&&(!out.swaps||gear)&&(!out.avoided||dodge),"Profile changed");
+  return out;
+}
+
 const cases = {fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
+// Opt-in longitudinal scenarios take longer than isolated checks.
+for(const name of ["runBasic","runDodge","runStats","runGear","runBoth"])cases[name]=freshRun;
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
 if (!Number.isSafeInteger(seed)) throw Error("SEED must be an integer");
 const executablePath = process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
@@ -2641,7 +2708,7 @@ try {
       if (failed.length) throw Error("Rig load failed: " + failed);
       // Draw all contact frames. Travel and timer-driven rituals can sample at
       // 5 fps while simulation still runs at 30 fps. The sky check reads pixels.
-      if (!process.env.FULL_RENDER && name !== "darkness" && name !== "smoke") await page.evaluate(()=>{
+      if (cases[name] !== freshRun && !process.env.FULL_RENDER && name !== "darkness" && name !== "smoke") await page.evaluate(()=>{
         const draw = render;
         let count = 0;
         render = ()=>{
@@ -2651,7 +2718,7 @@ try {
       });
       if (name === "smoke") metrics = await smoke(page,base);
       else {
-        metrics = await page.evaluate(cases[name], {name,...bosses[name]});
+        metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
       }
     } catch(e) {
