@@ -30,6 +30,7 @@ function heroCombat(tgt,dt){
   if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
   if(G.trenchT>0)G.trenchT=Math.max(0,G.trenchT-dt);
   if(G.royal&&(G.royal.t-=dt)<=0)G.royal=null;
+  if(G.dawn&&(G.dawn.t-=dt)<=0)G.dawn=null; // unspent guard fades with the dawn
   if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
   if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
   if(G.meteorCast)return;
@@ -138,6 +139,8 @@ function heroHit(tgt,i){
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
   if(tgt.plate>0)dmg=plateHit(tgt,dmg,(weapon?.plate??1)+(S.look.armour==="worldbreaker"?.3:0));
   tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
+  // Dawn Shield turns a share of dealt damage into guard, never into HP.
+  if(G.dawn)G.dawn.guard=Math.min(G.dawn.cap,G.dawn.guard+dmg*G.dawn.rate);
   if(tgt.guarding){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
     tgt.ko=Math.min(16,tgt.ko+4*pw/tgt.size);
@@ -278,6 +281,7 @@ function followThrough(tgt,weapon,stroke){
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
   deepcurrent:{m:2.6,front:1,t:"DEEP CURRENT"},
+  dawnshield:{m:1,t:"DAWN SHIELD"},
   royalguard:{m:1,t:"ROYAL GUARD"},
   icemantle:{m:0,t:"ICE MANTLE"},
   rootchoir:{m:1.5,t:"ROOT CHOIR"},
@@ -372,6 +376,11 @@ function fireMove(id,L,landing=false){
     // A recast refreshes the stance; the counter itself is stored, not dealt here.
     G.royal={t:3+.5*(L-1),dmg:Math.round(stats.dmg*M.m*(2+.4*(L-1)))};
     toast(M.t,"#ffd24a");sfx("bell");return;
+  }
+  if(id==="dawnshield"){
+    // A recast refreshes the time and keeps the guard already built; the cap holds either way.
+    G.dawn={t:4+.5*(L-1),guard:G.dawn?.guard||0,cap:Math.round(stats.maxHp*(.15+.03*(L-1))),rate:.25};
+    toast(M.t,"#ffb86a");sfx("bell");return;
   }
   if(id==="icemantle"){
     G.iceT=2+.5*(L-1);

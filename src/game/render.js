@@ -83,6 +83,14 @@ function render(){
     c.beginPath();c.moveTo(0,-66);c.lineTo(52,-46);c.lineTo(48,16);c.lineTo(0,62);c.lineTo(-48,16);c.lineTo(-52,-46);c.closePath();c.fill();c.stroke();
     c.restore();
   }
+  if(G.dawn&&!ink){
+    // A sunrise arc in front of the hero, filling as guard builds.
+    const f=G.dawn.guard/G.dawn.cap;
+    c.save();c.translate(hx+30,hy-44);c.strokeStyle="#ffb86a";c.lineWidth=3+5*f;c.globalAlpha=.55+.45*f;
+    c.beginPath();c.arc(0,0,58,-Math.PI*.42,Math.PI*.42);c.stroke();
+    c.fillStyle="#ffcf6a44";c.beginPath();c.arc(0,0,58,-Math.PI*.42*f,Math.PI*.42*f);c.lineTo(0,0);c.fill();
+    c.restore();
+  }
   if(G.webT>0&&!ink){
     c.save();c.translate(hx,GY-4);c.globalAlpha=Math.min(1,G.webT*2)*.85;
     c.strokeStyle="#e8e2ff";c.lineWidth=2;

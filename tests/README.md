@@ -59,6 +59,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `mountainSets` checks six Living Mountain sets: gate, restore, flight, regen, healing, finisher, elite damage, splash range and the Living Fortress ward against a dodge, an ordinary hit and two heavies.
 - `serpentSets` checks four flying and two grounded sets, opener costs, projectile protection, shield counter and one venom charge.
 - `serpentWake` checks unlock, cooldown, respec, form activation and delayed contacts bound to the original targets.
+- `dawnShield` checks the gate, guard building to its cap with HP unchanged, soaking and overflow, and that the shield never heals.
 - `deepCurrent` checks the gate and that Deep Current strikes only the front foe, including a flyer listed after a grounded foe.
 - `royalGuard` learns Royal Guard and checks the single caught hit, one non-recursive counter, heavy bypass, refresh, expiry, death and respec.
 - `iceMantle` checks the clear gate, respec, cooldown, expiry, dodge, heavy bypass and single absorption.

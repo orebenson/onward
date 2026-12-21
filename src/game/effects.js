@@ -64,6 +64,7 @@ function drawImpactFrame(c,frame){
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
   deepcurrent:"#4ad8ff",
+  dawnshield:"#ffb86a",
   royalguard:"#ffd24a",
   icemantle:"#9fefff",
   rootchoir:"#8fe36a",
@@ -223,6 +224,12 @@ function drawScene(c,scene=G.scene){
         for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*w*.7,0);c.quadraticCurveTo(i*w*1.2,top*.5,i*w*.3,top);trace(12-Math.abs(i)*4)}
         for(let i=0;i<5;i++){c.beginPath();c.arc(Math.sin(i*2.4)*w*.8,top+i*10-30*spread,6+i%2*4,0,TAU);trace(4)}}
       arc(30+spread*60,.22,0,TAU,8);
+      break;
+    case "dawnshield":
+      // Rays rise behind the hero like a sunrise.
+      c.translate((G.hx??HX)-x,GY-y-10);
+      for(let i=0;i<7;i++){const a=-Math.PI*(.15+.7*i/6);c.beginPath();c.moveTo(Math.cos(a)*30,Math.sin(a)*30);c.lineTo(Math.cos(a)*(60+80*spread),Math.sin(a)*(60+80*spread));trace(7)}
+      arc(40+spread*30,.35,Math.PI,Math.PI,6);
       break;
     case "royalguard":
       c.translate((G.hx??HX)-x+30,GY-y-48);
