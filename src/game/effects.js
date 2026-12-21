@@ -63,6 +63,7 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
+  royalguard:"#ffd24a",
   icemantle:"#9fefff",
   rootchoir:"#8fe36a",
   threadcutter:"#ffe0f4",
@@ -212,6 +213,10 @@ function drawScene(c,scene=G.scene){
         c.quadraticCurveTo(Math.sin(a)*90,-60*spread,Math.sin(a)*58,-130*spread);trace(7-Math.abs(i-3));
       }
       arc(40+spread*40,.3,0,TAU,6);
+      break;
+    case "royalguard":
+      c.translate((G.hx??HX)-x+30,GY-y-48);
+      for(let i=0;i<3;i++){c.beginPath();c.moveTo(0,-40*spread-i*8);c.lineTo(26*spread+i*6,-28*spread);c.lineTo(22*spread+i*6,10*spread);c.lineTo(0,38*spread+i*8);c.lineTo(-22*spread-i*6,10*spread);c.lineTo(-26*spread-i*6,-28*spread);c.closePath();trace(6-i*2)}
       break;
     case "icemantle":
       c.translate((G.hx??HX)-x,GY-y-45);

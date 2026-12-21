@@ -53,6 +53,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `mountainSets` checks six Living Mountain sets: gate, restore, flight, regen, healing, finisher, elite damage, splash range and the Living Fortress ward against a dodge, an ordinary hit and two heavies.
 - `serpentSets` checks four flying and two grounded sets, opener costs, projectile protection, shield counter and one venom charge.
 - `serpentWake` checks unlock, cooldown, respec, form activation and delayed contacts bound to the original targets.
+- `royalGuard` learns Royal Guard and checks the single caught hit, one non-recursive counter, heavy bypass, refresh, expiry, death and respec.
 - `iceMantle` checks the clear gate, respec, cooldown, expiry, dodge, heavy bypass and single absorption.
 - `reedFoes` checks neck alternation, delayed arrow, pawing, misses, dodges and recovery.
 - `worldTwo` checks one actor, stable contact, venom cancellation, dodge beats, staggers and reveal with and without flight.

@@ -1342,6 +1342,45 @@ async function serpentWake(){
   return {hit,cd};
 }
 
+async function royalGuard(){
+  const {check}=bot;
+  S.lvl=90;S.chapter.cleared=15;
+  Object.assign(S.stats,{str:10,vit:4,luck:4,guard:6,bulwark:4,finisher:4,crit:4,shieldcharge:3});
+  renderStats();check(!unlocked(STAT.royalguard),"Premature guard");
+  S.chapter.cleared=16;S.stats.shieldcharge=2;renderStats();
+  check(!unlocked(STAT.royalguard),"Missing prerequisite");
+  S.stats.shieldcharge=3;renderStats();
+  $("button[data-s=royalguard][data-d='1']").click();
+  check(stats.moves.royalguard===1,"Cannot learn");
+  const id="primordial_giant";
+  await Promise.all([id,"guard_sword"].map(rigLoad));S.look.armour=id;S.own["armour|"+id]=1;
+  S.look.weapon="guard_sword";S.own["weapon|guard_sword"]=1;stats=calc();
+  chapterPiece("armour",id).released=true;
+  const e=makeEnemy(1,false,"ghoul");e.hp=e.maxHp=1e5;e.plate=0;G.enemies=[e];G.hp=stats.maxHp;G.inv=0;G.counterT=0;
+  useMove("royalguard");const form=G.form,cd=G.cd.royalguard,guard=G.royal;
+  useMove("royalguard");check(form?.charged&&guard&&G.royal===guard&&cd>0,"Cast");
+  render();G.inv=.1;G.hs="dodge";hitHero(5,e);
+  check(G.dodged&&G.royal===guard,"Dodge consumed guard");
+  G.inv=0;G.hs="home";hitHero(1,{heavy:true,boss:true});
+  const hp=G.hp;check(hp<stats.maxHp&&G.royal===guard,"Heavy bypass");
+  // One caught hit, one counter, nothing echoed: no form charge, no parry window, no second guard.
+  const kills=S.beast[e.rig]|0;
+  G.counterT=0;hitHero(10,e);
+  check(G.hp===hp&&!G.royal&&1e5-e.hp===guard.dmg,"Counter "+(1e5-e.hp)+"/"+guard.dmg);
+  check(form.charged&&!G.counterT,"Echo");
+  hitHero(10,e);check(G.hp<hp&&G.counterT>0,"Multiple catches");
+  // A counter that kills settles the kill once.
+  fireMove("royalguard",1);G.counterT=0;e.hp=1;hitHero(10,e);
+  check(e.dead&&(S.beast[e.rig]|0)===kills&&!G.royal,"Lethal counter");
+  fireMove("royalguard",1);check(G.royal.t===3,"Refresh");fireMove("royalguard",3);check(G.royal.t===4,"Stacked");
+  G.enemies=[];updateForm(0);heroCombat(null,4.1);check(!G.royal,"Expiry");
+  fireMove("royalguard",1);hitHero(5,null);check(!G.royal,"Sourceless hit");
+  fireMove("royalguard",1);die();check(!G.royal,"Death");
+  $("#respec").click();check(!stats.moves.royalguard,"Respec");
+  chapterPiece("armour",id).released=false;
+  return {cd,counter:guard.dmg};
+}
+
 async function iceMantle(){
   const {check}=bot;
   S.lvl=80;S.chapter.cleared=4;
@@ -2056,7 +2095,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
