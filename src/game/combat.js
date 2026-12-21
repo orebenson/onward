@@ -29,6 +29,7 @@ function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
   if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
+  if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   G.dodgeT-=dt;
@@ -175,6 +176,12 @@ function quakeSplash(tgt,dmg){
     if(e.hp<=0)killEnemy(e);
   }
 }
+function choirPulse(){
+  const choir=G.choir,gain=Math.max(0,Math.min(stats.maxHp-G.hp,Math.round(stats.maxHp*choir.heal*healGain())));
+  G.hp+=gain;
+  floatText(G.hx,GY-heroLift()-90-12*(3-choir.left),"+"+gain,"#8fe36a");burst(G.hx,GY-heroLift()-30,"#8fe36a",8);
+  choir.t=.6;if(--choir.left<=0)G.choir=null;
+}
 const healGain=()=>S.look.armour==="mosswing"?1.25:1;
 const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
 function plateHit(e,d,wear=1){
@@ -226,6 +233,7 @@ function followThrough(tgt,weapon,stroke){
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
   icemantle:{m:0,t:"ICE MANTLE"},
+  rootchoir:{m:1.5,t:"ROOT CHOIR"},
   serpentwake:{m:1.8,a:1,returnTime:.42,t:"SERPENT WAKE"},
   giantpalm:{m:2.85,a:1,t:"GIANT'S PALM",s:1},
   quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
@@ -291,6 +299,11 @@ function fireMove(id,L,landing=false){
     return;
   }
   startScene(id,aim);
+  if(id==="rootchoir"){
+    // A recast restarts the pulses instead of stacking a second choir.
+    G.choir={left:3,t:.3,heal:.06+.015*(L-1)};
+    toast(M.t,"#8fe36a");sfx("choir");return;
+  }
   if(id==="icemantle"){
     G.iceT=2+.5*(L-1);
     toast(M.t,"#9fefff");sfx("bell");return;
