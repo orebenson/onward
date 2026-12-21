@@ -1,4 +1,7 @@
 const WEAPON_COMBAT={
+  bark_maul:{style:"maul",interval:1.2,stagger:.55,note:"Finisher staggers ordinary attacks · 20% slower"},
+  thorn_spear:{style:"lance",damage:.87,reach:23,follow:{range:105,count:2,damage:.42},note:"Finisher pierces two · −13% direct damage"},
+  summit_edge:{style:"blade",interval:1.15,finisher:1.65,note:"65% stronger finisher · 15% slower"},
   scale_knife:{style:"blade",openerCost:12,damage:.91,note:"Short blade · 12 stamina opener · −9% damage"},
   fang_pike:{style:"lance",damage:.89,afterHit:{delay:.28,ratio:.2},note:"Long reach · delayed sting · −11% direct damage"},
   coil_saber:{style:"blade",interval:1.12,afterHit:{delay:.16,ratio:.48,finisher:true},note:"Return cut after finishers · 12% slower"},

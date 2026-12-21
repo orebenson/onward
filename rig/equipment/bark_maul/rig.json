@@ -1,0 +1,17 @@
+{
+  "id": "bark_maul",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        157,
+        106
+      ],
+      "anchor": [
+        21,
+        53
+      ],
+      "rotation": -49
+    }
+  }
+}
