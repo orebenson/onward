@@ -1,0 +1,77 @@
+{
+  "id": "living_fortress",
+  "parts": {
+    "armour": {
+      "bone": "body",
+      "size": [
+        70,
+        54
+      ],
+      "anchor": [
+        35,
+        35
+      ],
+      "rotation": 0
+    },
+    "pauldron_left": {
+      "bone": "arm_left",
+      "size": [
+        60,
+        46
+      ],
+      "anchor": [
+        36,
+        25
+      ],
+      "rotation": 0
+    },
+    "pauldron_right": {
+      "bone": "arm_right",
+      "size": [
+        60,
+        46
+      ],
+      "anchor": [
+        24,
+        25
+      ],
+      "rotation": 0
+    },
+    "greave_left": {
+      "bone": "leg_left",
+      "size": [
+        26,
+        23
+      ],
+      "anchor": [
+        13,
+        -8
+      ],
+      "rotation": 0
+    },
+    "greave_right": {
+      "bone": "leg_right",
+      "size": [
+        26,
+        23
+      ],
+      "anchor": [
+        13,
+        -8
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "body",
+      "size": [
+        90,
+        134
+      ],
+      "anchor": [
+        89,
+        135
+      ],
+      "rotation": 0
+    }
+  }
+}

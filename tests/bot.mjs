@@ -1525,7 +1525,65 @@ async function summitWeapons(){
   return reach;
 }
 
-const cases = {summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function mountainSets(){
+  const {check}=bot;
+  const ids=["rootbound","mosswing","fault_knight","cloudpeak","earthshaker","living_fortress"];
+  await Promise.all(ids.map(rigLoad));
+  Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0});
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("armour",id);
+    check(piece.world===3&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    S.own["armour|"+id]=1;S.look.armour=id;save();
+    check(lookSanitize(load().look).armour===id,"Restore "+id);
+    check(!!RIG.chars[id].flight===[1,3].includes(i),"Flight "+id);
+    stats=calc();render();
+  }
+  S.look.armour="rootbound";stats=calc();
+  const regen=stats.regen;S.look.armour="titan";S.own["armour|titan"]=1;stats=calc();
+  check(Math.abs(regen-stats.regen-.003)<1e-9,"Rootbound regen");
+  S.look.armour="mosswing";check(healGain()===1.25,"Mosswing heal");
+  S.look.armour="titan";check(healGain()===1,"Heal leak");
+  // Fixed rolls: compare each set against Titan on the same hit.
+  Math.random=()=>.5;
+  const hit=(armour,i,make)=>{
+    S.look.armour=armour;stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;G.counterT=0;G.form=null;
+    const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
+    heroHit(e,i);return 1e6-e.hp;
+  };
+  const elite=()=>makeEnemy(10,false,"ghoul",true),plain=()=>makeEnemy(10,false,"ghoul");
+  const fault=hit("fault_knight",2,plain)/hit("titan",2,plain),faultOpen=hit("fault_knight",0,plain)/hit("titan",0,plain);
+  check(Math.abs(fault-1.2)<.03&&Math.abs(faultOpen-1)<.03,"Fault Knight finisher "+fault);
+  const cloud=hit("cloudpeak",0,elite)/hit("titan",0,elite),cloudPlain=hit("cloudpeak",0,plain)/hit("titan",0,plain);
+  check(Math.abs(cloud-1.25)<.03&&Math.abs(cloudPlain-1)<.03,"Cloudpeak elites "+cloud);
+  // Earthshaker: one finisher splash to a nearby foe only.
+  S.look.armour="earthshaker";stats=calc();stats.crit=0;stats.dmg=1000;
+  const [a,b,c]=[0,1,2].map(()=>makeEnemy(10,false,"ghoul"));
+  for(const [k,e] of [a,b,c].entries()){e.x=HX+80+[0,90,400][k];e.hp=e.maxHp=1e6;e.plate=0;e.armor=0}
+  G.enemies=[a,b,c];heroHit(a,0);check(b.hp===1e6,"Splash on opener");
+  heroHit(a,2);const splash=1e6-b.hp;
+  check(splash>0&&c.hp===1e6,"Splash range");
+  // Living Fortress: dodge keeps the ward, one heavy spends it, a second heavy lands in full.
+  S.look.armour="living_fortress";stats=calc();
+  const boss=makeEnemy(30,true,"ogre_brute"),pack=makeEnemy(30,true,"ogre_brute");
+  for(const e of [boss,pack]){e.plate=0;e.hp=e.maxHp=1e6;e.heavy=true}
+  G.enemies=[boss,pack];
+  const piece=chapterPiece("armour","living_fortress");
+  startForm();check(!G.form,"Unreleased form");
+  piece.released=true;startForm();check(G.form?.charged,"Ward missing");
+  G.hp=stats.maxHp;G.hs="dodge";G.inv=.1;G.dodged=false;hitHero(5,boss);
+  check(G.form.charged&&G.hp===stats.maxHp,"Dodge spent the ward");
+  G.hs="home";G.inv=0;hitHero(5,null);check(G.form.charged,"Ordinary hit spent the ward");
+  G.hp=stats.maxHp;hitHero(5,boss);
+  const warded=stats.maxHp-G.hp,shock=1e6-boss.hp;
+  G.hp=stats.maxHp;hitHero(5,pack);const full=stats.maxHp-G.hp;
+  check(!G.form.charged&&shock>0&&pack.hp===1e6,"Ward spent twice");
+  check(warded<full*.5,"Ward absorbed too little");
+  G.form.charged=true;die();check(!G.form,"Form survived death");
+  piece.released=false;
+  return {fault,cloud,splash,warded,full,shock};
+}
+
+const cases = {mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

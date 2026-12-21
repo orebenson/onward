@@ -391,6 +391,16 @@ function drawForm(c,x,y){
     }
     c.restore();return;
   }
+  if(form.armour==="living_fortress"){
+    const im=RIG.imgs["living_fortress/mantle"];
+    if(im){
+      // Fragments close in and lock while the ward holds, then drift apart once it is spent.
+      const lock=form.charged?Math.min(1,(4-form.left)*3):0,s=reducedEffects?1.2:1.4+.25*(1-lock);
+      c.globalAlpha*=form.charged?2.2:1;
+      c.drawImage(im,x-60*s,y-130*s,90*s,134*s);
+    }
+    c.restore();return;
+  }
   const giant=form.armour==="primordial_giant";
   const actor=giant?{...S.look,weapon:null,shield:null}:S.look;
   rigDraw(c,x-30+(giant?pose*42:0),y,RIG_K*(reducedEffects?1.15:1.55),actor,

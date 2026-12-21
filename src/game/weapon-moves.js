@@ -33,6 +33,12 @@ function wingBeat(time,dive,dodge,cast,reduced){
   return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
 }
 const ARMOUR_COMBAT={
+  rootbound:{note:"Bark · +0.3% HP regen"},
+  mosswing:{note:"Flight · +25% healing received"},
+  fault_knight:{note:"Split granite · +20% finisher damage"},
+  cloudpeak:{note:"Flight · +25% damage to elites"},
+  earthshaker:{note:"Seismic boots · finishers splash 35% to nearby foes"},
+  living_fortress:{note:"Special · a stone ward absorbs the next heavy hit and sends one shockwave back"},
   feathercoil:{note:"Flight · combo openers cost 4 less stamina"},
   scaleguard:{note:"Scales · 20% less projectile damage"},
   gale_viper:{note:"Flight · lunges cost 5 less stamina"},
