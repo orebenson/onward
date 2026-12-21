@@ -2,6 +2,36 @@
 
 Applies to newly authored characters. Preserve the original 18 and their source files. Use the chosen donor for geometry and the shared line specification for rendering. The legacy samurai is a fit reference, not an approved line-weight sample.
 
+## Large enemy design standard
+
+**Mandatory during generation.** Apply to new and revised bosses, Lessers, World encounters, greater field enemies, giants and any creature presented at large scale, including entries in the small pool. The authoring agent owns the entire pass, failure, redraw and retest cycle. Never delegate acceptance to the player or wait for owner sign-off. A failed or unexamined design stays out of the release. The rules below apply now as authoring instructions. Automated enforcement is planned in ART-00b and ART-00c. The current geometry validator alone cannot establish artistic quality.
+
+### Reference quality floor
+
+Compare static artwork to the existing [Dusk Wyrm](characters/dusk_wyrm/assembled.png) and [Wraith Knight](characters/wraith_knight/assembled.png). The first carries its design from layered skull and teeth through rib gaps, wing membranes and talons. The second carries it from inset visor through overlapping pauldrons, chain fastenings, blade inlays and stepped greaves. Require equivalent visual richness across the figure and every combat crop, while keeping the creature original. Use both for hybrid designs. Do not copy their parts or use a bone-count target. The [planned code checks](../docs/game-design.md#intricacy-checks-in-the-generation-pipeline) supplement this rule.
+
+### Generate the structure before the motion
+
+1. Choose a defining biological or mechanical idea that explains the creature's posture, attack and construction. Name a reference and identify the supporting mass, focal organ and force path into the striking surface. Design from this structure. A donor may supply pivots and proportions. A palette swap, enlarged sprite, new hat or extra joints on the same drawing fails.
+2. Draw a distinctive outer contour with deliberate negative spaces. Build secondary overlapping forms that explain how large masses connect, bear weight, flex or protect something. Finish selected regions with small material-specific details, such as recessed sockets, chipped lips exposing a different stratum, sutures under tension or fitted retaining pins. Use a recurring motif adapted to the creature's anatomy. Leave quiet planes around the focal point.
+3. Compose each exposed combat region as a complete illustration. For example, a giant ankle could have a split cast-bronze cuff, an inset pressure chamber behind its lip, a pin passing through a forked bracket, and a stress fracture following the load into the stone foot. A big flat boot with several drawn lines fails even if every line moves. Keep the shared ink, cel shadows and upper-left light. The humanoid hand, locked donor contour and equipment comparison rules below apply to compatible character rigs. Bespoke creatures require their own anatomy.
+4. Stop before animation. Render neutral stills with pose, camera and lighting fixed, no particles, shake, bloom, labels, motion trails or screen overlays. Compare at equal height against the closest existing design, as a flat silhouette and in greyscale. Inspect the full figure, the actual 390×844 encounter framing and every phase crop. Inspect the reveal at its intended display size. A detail invisible at its intended scale earns no credit.
+
+### Required pass conditions
+
+Each row must pass independently. Report a visible, located example in the generated still for every judgment. A score elsewhere cannot compensate. These are minimum art requirements, not counts of files or bones.
+
+| Test | Pass condition |
+|---|---|
+| Identity | The black silhouette differs from its nearest donor in at least two structural regions, such as stance and jaw profile. Removing accessories and colour still leaves a distinct creature. |
+| Construction | In the full design, at least three separate zones show how forms fit together. Include the focal region, a support or body junction, and the attacking anatomy. Each shows overlap, a recessed or revealed structure and a material-specific finish. For unusual anatomy use functional equivalents. |
+| Depth and hierarchy | Large masses, secondary structures and fine functional detail all read in a stationary image. Occlusion and shading separate front, middle and recessed forms. The eye or principal mechanism remains the strongest focal point. |
+| Material logic | At least two surface treatments read differently without colour, through edge profile, joints, shadow shapes or wear. A single-material creature can contrast intact and exposed structures. Repeated marks, decorative noise and identical stamped plates alone earn no credit. |
+| Combat crop | Every actual phase crop contains a recognisable landmark, an intelligible contact surface and a supporting structure leading into it. Each has bespoke detail at the displayed scale. Reject blank magnified polygons, cropped-off landmarks, fuzzy outlines and details hidden behind UI. |
+| Readability | At phone size the target and direction of force remain clear against both light and dark backgrounds. Verify quiet space around warnings again with the HUD restored. A phase change alters visible structure even in greyscale. |
+
+**Failure handling** · Record the failed region, rebuild the deficient forms, regenerate the stills and repeat all checks before animating. After motion and camera integration, repeat on in-game captures for every phase. Compare the final artwork to its passing stills. Invalidate the result when art, layer order, composition, framing or scale changes. Record the creature ID, reference, evidence images, per-row outcome and corrections in the ticket evidence. If evidence is unavailable, report the ticket incomplete. Never lower the threshold to clear an individual asset. Geometry, motion and gameplay tests remain additional requirements.
+
 ## Line weights
 
 | Feature | Native logical pixels | 4× texture pixels |
