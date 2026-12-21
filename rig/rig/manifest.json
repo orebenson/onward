@@ -247,6 +247,21 @@
    "power": 1.05,
    "frontExtent": 18
   },
+  "drowned_idol": {
+   "family": "drowned_idol",
+   "chapter": "L8",
+   "height": 44,
+   "unlock": 21500,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.5,
+   "power": 1.7,
+   "speed": 1,
+   "windup": 1.3,
+   "recovery": 0.78,
+   "cooldown": 1.25,
+   "frontExtent": 108
+  },
   "dune_serpent": {
    "family": "dune_serpent",
    "style": "dash",
@@ -1910,6 +1925,43 @@
     52.2,
     161.0,
     189.8
+   ]
+  },
+  "drowned_idol": {
+   "body": [
+    31.0,
+    3.2,
+    219.2,
+    187.0
+   ],
+   "bar": [
+    125.1,
+    3.2
+   ],
+   "hit": [
+    219.2,
+    95.1
+   ],
+   "core": [
+    125.1,
+    95.1
+   ],
+   "feet": [
+    31.0,
+    179.2,
+    187.0
+   ],
+   "low": [
+    218.0,
+    150.5
+   ],
+   "anchor": [
+    190,
+    170
+   ],
+   "chain": [
+    140,
+    168
    ]
   },
   "dune_serpent": {
@@ -3983,6 +4035,7 @@
    "blood_harbinger",
    "bone_colossus",
    "cinder_basilisk",
+   "drowned_idol",
    "dune_serpent",
    "dusk_wyrm",
    "eclipse_devourer",

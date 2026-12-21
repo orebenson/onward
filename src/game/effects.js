@@ -642,6 +642,26 @@ function drawWorldStrike(c,e,move,q){
     c.globalAlpha=1;c.strokeStyle="#8fe6ff";c.lineWidth=3+5*q;
     c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
     if(move==="ROD DISCHARGE"&&drop>0){c.fillStyle="rgba(255,240,140,"+(.5*drop)+")";c.fillRect(HX-26,0,52,GY)}
+  }else if(move==="ANCHOR DROP"){
+    const v=RIG.chars[e.rig].parts.arm_far,im=RIG.imgs[e.rig+"/arm_far"];
+    c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,30+80*q,8+12*q,0,0,TAU);c.fill();
+    c.translate(HX,GY-620*(1-drop));c.scale(-4,4);c.drawImage(im,-v.size[0]*.75,-v.size[1]*.85,...v.size);
+  }else if(move==="CHAIN"||move==="TIDE PULSE"){
+    // Both roll in from the right along the fixed ground line; nothing lifts the road or the hero.
+    const tide=move==="TIDE PULSE",x=HX+380*(1-q);
+    c.lineWidth=5;c.strokeStyle="#21323a";
+    if(tide){
+      c.fillStyle="rgba(110,210,235,.7)";c.beginPath();c.moveTo(x+260,GY);
+      for(let i=0;i<=10;i++)c.lineTo(x+260-i*30,GY-40-30*Math.sin(Math.PI*i/10)-(reducedEffects?0:6*Math.sin(i*1.3+G.t*8)));
+      c.lineTo(x-40,GY);c.closePath();c.fill();c.stroke();
+    }else{
+      c.fillStyle="#b4bac6";
+      for(let i=0;i<9;i++){
+        const lx=x+i*34,ly=GY-30-i*16;
+        c.beginPath();i%2?c.ellipse(lx,ly,18,10,-.45,0,TAU):c.ellipse(lx,ly,10,18,-.45,0,TAU);c.stroke();c.lineWidth=3;c.strokeStyle="#b4bac6";c.stroke();c.lineWidth=5;c.strokeStyle="#21323a";
+      }
+    }
+    c.strokeStyle=tide?"#9fe0f0":"#e0b04a";c.lineWidth=3+4*q;c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
   }else if(e.p.chapter==="W3"){
     const shade=(x,s)=>{c.fillStyle="rgba(16,6,24,.62)";c.beginPath();c.ellipse(x,GY-6,s*(20+70*q),s*(6+12*q),0,0,TAU);c.fill()};
     const slab=(x,y,s)=>{
