@@ -870,7 +870,89 @@ function musicBars() {
   return {};
 }
 
-const cases = {musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+function musicPlay() {
+  const {check} = bot;
+  const starts = [];
+  const mk = () => { const n = {connect(x){return x||n}, start(t){starts.push(t)}, stop(){}, type:"", buffer:null,
+    frequency:{value:0,setValueAtTime(){},exponentialRampToValueAtTime(){}},
+    gain:{value:1,setValueAtTime(){},exponentialRampToValueAtTime(){},linearRampToValueAtTime(){}}}; return n; };
+  AC = {currentTime:0, state:"running", destination:mk(), createGain:mk, createOscillator:mk, createBiquadFilter:mk, createBufferSource:mk};
+  NOISE = {};
+  musicMuted = false;
+  const run = (seconds, dt=1/30) => { for (let i=0;i<seconds/dt;i++) { AC.currentTime += dt; musicUpdate(dt); } };
+  const foe = () => ({x:G.hx+100, dead:0, hp:10, maxHp:10});
+  G.enemies = []; G.dist = 10; G.dead = 0;
+  run(8);
+  check(starts.length > 0 && starts.every(Number.isFinite), "Nothing scheduled or non-finite time");
+  check(starts.every(t => t <= AC.currentTime + .75), "Scheduled too far ahead");
+  check(MUS.log.length >= 2 && MUS.log.every(b => b.beat % 4 === 0 && b.intensity === "explore"), "Explore bars on bar lines");
+  const n0 = starts.length;
+  musicUpdate(0);
+  check(starts.length === n0, "A zero-length frame must schedule nothing");
+  // A fight starting mid-bar must wait for the next bar line.
+  G.enemies = [foe()];
+  const before = MUS.log.length;
+  run(.2);
+  run(6);
+  const after = MUS.log.slice(before);
+  check(after.length && after.every(b => b.beat % 4 === 0) && after[after.length-1].intensity === "fight", "Fight bar on a bar line");
+  // Biome change lands on a bar line too.
+  G.dist = worldRig.length + worldRig.blend/2 + 1;
+  run(8);
+  check(MUS.log[MUS.log.length-1].biome === worldRig.biomes[1].name, "Biome change not picked up");
+  // A boss that vanishes (death, reload) must drop back to fight or explore.
+  G.enemies = [foe(), {...foe(), boss:true, rig:RIG.manifest.enemies.big[0]}];
+  run(6);
+  check(MUS.log[MUS.log.length-1].intensity === "boss", "Boss bar");
+  G.enemies = [];
+  run(8);
+  check(MUS.log[MUS.log.length-1].intensity === "explore", "Music stuck in boss state");
+  // Suspended context and muted music schedule nothing and leave no backlog.
+  const n1 = starts.length;
+  AC.state = "suspended"; run(3);
+  check(starts.length === n1, "Scheduled while suspended");
+  AC.state = "running"; musicMuted = true; run(3);
+  check(starts.length === n1 && musicGain.gain.value === 0, "Scheduled while muted");
+  musicMuted = false; run(1);
+  check(musicGain.gain.value > 0 && starts.length < n1 + 80, "Backlog after unmute");
+  // Extreme distance and an unknown boss id must not break the player.
+  G.dist = 1e9; G.enemies = [{...foe(), boss:true, rig:"no_such_boss"}];
+  run(6);
+  check(starts.every(Number.isFinite), "Non-finite start time");
+  return {starts: starts.length};
+}
+
+// Renders each intensity through a real OfflineAudioContext, so silence, NaN or clipping shows up without anyone listening.
+async function musicRender() {
+  const {check} = bot;
+  const out = {};
+  const savedAC = AC, savedNoise = NOISE;
+  for (const intensity of ["explore","fight","boss","phase2","final"]) {
+    const secs = 14, ctx = new OfflineAudioContext(1, 22050*secs, 22050);
+    let now = 0;
+    Object.defineProperty(ctx, "currentTime", {get:()=>now});
+    Object.defineProperty(ctx, "state", {get:()=>"running"});
+    AC = ctx; NOISE = ctx.createBuffer(1, 22050, 22050);
+    const d = NOISE.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    musicMuted = false; MUS.ac = null; MUS.pos = 0; MUS.next = 0;
+    const foe = {x:G.hx+100, dead:0, hp:10, maxHp:10};
+    G.enemies = intensity==="explore" ? [] : intensity==="fight" ? [foe]
+      : [{...foe, boss:true, rig:RIG.manifest.enemies.big[2], p2:intensity==="phase2", hp:intensity==="final"?1:10}];
+    G.dist = 10; G.dead = 0;
+    for (let i=0;i<secs*30;i++) { musicUpdate(1/30); now += 1/30; }
+    const buf = await ctx.startRendering(), x = buf.getChannelData(0);
+    let peak = 0, sum = 0;
+    for (const v of x) { check(Number.isFinite(v), "NaN in " + intensity); peak = Math.max(peak, Math.abs(v)); sum += v*v; }
+    const rms = Math.sqrt(sum/x.length);
+    check(peak > .01, "Silent: " + intensity);
+    check(peak <= 1, "Clipping: " + intensity + " " + peak.toFixed(2));
+    out[intensity] = {peak:+peak.toFixed(3), rms:+rms.toFixed(3)};
+  }
+  AC = savedAC; NOISE = savedNoise;
+  return out;
+}
+
+const cases = {musicRender, musicPlay, musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

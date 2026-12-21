@@ -61,22 +61,15 @@ function sfx(name){
     case"beat":tone(72,40,.16,"sine",.5);tone(62,36,.2,"sine",.4,.17);break; // low-HP heartbeat, lub-dub
   }
 }
-// Boss music (plan step 4c): a low pulse with a slow bass walk while a boss lives; it speeds up in phase 2. Scheduled from the
-// game clock (hit-stop pauses it, slow-mo drags it), so it follows the fight. The heartbeat plays when the hero is below 25%
-// HP or a boss is in its final stand (the same 0.785 s period as the arena pulse).
-let musAcc=0,musStep=0,beatN=-1;
+// Music now lives in music.js (musicUpdate). This keeps the low-HP heartbeat, which is a sound effect: it plays when the hero
+// is below 25% HP or a boss is in its final stand (the same 0.785 s period as the arena pulse).
+let beatN=-1;
 function musicTick(dt){
-  if(!AC||!anySound()||AC.state!=="running")return;
+  if(!AC||AC.state!=="running")return;
   const boss=G.enemies.find(e=>e.boss&&e.dead<=0);
   const low=G.dead<=0&&(G.hp<=stats.maxHp*.25||(boss&&boss.hp<=boss.maxHp*.2));
   const bt=Math.floor(G.t/.785);if(low&&bt!==beatN)sfx("beat");beatN=bt;
-  if(!boss||G.dead>0||musicMuted){musAcc=musStep=0;return}
-  const fast=boss.p2||boss.phase===2,step=fast?.3:.42;
-  musAcc+=dt;if(musAcc<step)return;musAcc-=step;musStep++;
-  const root=[55,55,65.4,49][(musStep>>3)%4];
-  tone(root,root*.98,step*1.6,"triangle",.07);
-  if(musStep%4===2)tone(root*3,root*2.99,step*.9,"sine",.02);
-  if(fast&&musStep%2)noise(.05,.05,"highpass",5000);
+  musicUpdate(dt);
 }
 const sfxBtn=$("#sfxMute"),musicBtn=$("#musicMute");
 function muteShow(){sfxBtn.textContent=sfxMuted?"\u{1F507} SFX OFF":"\u{1F50A} SFX ON";musicBtn.textContent=musicMuted?"\u{1F507} MUSIC OFF":"\u{1F3B5} MUSIC ON"}
