@@ -46,10 +46,24 @@ function bodyFront(L){
   return GEO[key]=x[2]-RIG.master.ground[0];
 }
 const foeScale=e=>RIG_K*e.size;
+// Chapter poses expose one mirrored, rig-local point on the existing actor.
+// Preserve the world contact plane when the next pose has a different extent.
+function exposePart(e,key){
+  const point=rigPt(e.rig,key);
+  if(!e.boss||!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||point[0]<=RIG.master.ground[0])return false;
+  const front=foeFront(e);
+  e.contact=point;
+  e.x+=foeFront(e)-front;
+  return true;
+}
+function partImpact(e){
+  if(!e.contact)return null;
+  return {x:e.x+e.ko+(e.step||0)-foeFront(e),y:GY+(e.contact[1]-RIG.master.ground[1])*foeScale(e)};
+}
 // A towering enemy's wings can project far beyond its legs. Meet the sword
 // at the lower silhouette while keeping the whole creature in the camera.
 function foeFront(e){
-  const low=e.boss&&rigPt(e.rig,"low");
+  const low=e.contact||(e.boss&&rigPt(e.rig,"low"));
   const b=low?low[0]-RIG.master.ground[0]:bodyFront(enemyLoadout(e));
   return b==null?30*e.size:b*foeScale(e);
 }

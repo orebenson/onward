@@ -293,6 +293,47 @@ function gear() {
   return {piece:id, boss:got[0], common:common[0]};
 }
 
+async function contacts() {
+  const {check}=bot;
+  await rigLoad("thorn_lance");
+  const e=makeEnemy(30,true,"ogre_brute");
+  G.enemies=[e];
+  G.hs="home"; G.hx=HX;
+  e.x=HX+heroReach(e);
+  const near=(x,y)=>Math.abs(x-y)<1e-6;
+  const plane=e.x-foeFront(e);
+  check(exposePart(e,"low") && !exposePart(e,"body") && !exposePart(e,"missing"),"Socket validation");
+  for(const weapon of ["samurai","thorn_lance"]){
+    const stance=e.x-heroReach(e,weapon);
+    for(const socket of ["hit","low"]){
+      check(exposePart(e,socket),"Missing contact");
+      check(near(e.x-heroReach(e,weapon),stance)&&near(partImpact(e).x,plane)&&e.x>HX,"Reach discontinuity");
+    }
+  }
+  stats.crit=0;
+  e.hp=e.maxHp=1000; e.plate=100;
+  heroHit(e,0);
+  check(e.hp===1000-Math.max(1,Math.round((100-e.plate)*PLATE_TAKEN))&&e.plate<100,"Plate applied twice");
+  const hp=e.hp,plate=e.plate;
+  exposePart(e,"hit");
+  check(e.hp===hp&&e.plate===plate,"Handoff changed health");
+  e.plate=1;
+  fireMove("shockwave",1);
+  await new Promise(resolve=>setTimeout(resolve,40));
+  check(e.hp<hp&&e.plate===0,"Area hit failed to break plate");
+  // Make each ranged hit exactly one damage, including across a handoff.
+  stats.dmg=2;
+  const before=e.hp;
+  fireMove("barrage",1);
+  await new Promise(resolve=>setTimeout(resolve,125));
+  check(e.hp<before&&e.hp>before-5,"Barrage did not straddle handoff");
+  exposePart(e,"low");
+  await new Promise(resolve=>setTimeout(resolve,400));
+  check(e.hp===before-5&&G.enemies.length===1,"Duplicated or lost barrage hit");
+  check(G.floats.some(f=>near(f.x0,partImpact(e).x)),"Missed exposed part");
+  return {plane,hits:before-e.hp};
+}
+
 function schedule() {
   const {check} = bot;
   const sequence=[];
@@ -501,7 +542,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
