@@ -813,7 +813,39 @@ function mute() {
   return {sfxMuted, musicMuted};
 }
 
-const cases = {mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+function musicLogic() {
+  const {check} = bot;
+  const names = worldRig.biomes.map(b=>b.name);
+  for (const n of names) {
+    const p = PALETTES[n];
+    check(p && p.root>0 && p.bpm>0 && p.mode.length>=4, "Missing palette for " + n);
+  }
+  check(biomeAt(0)===names[0] && biomeAt(worldRig.length*names.length+worldRig.blend)===names[0], "Biome should loop");
+  for (const d of [-5, NaN, undefined, 1e7]) check(PALETTES[biomeAt(d)], "biomeAt must always give a palette, got " + d);
+  const ids = RIG.manifest.enemies.big;
+  const motifs = new Set(ids.map(id=>bossTheme(id).motif.join()));
+  check(motifs.size >= Math.min(20, ids.length), "Boss motifs too alike: " + motifs.size);
+  for (const id of ids) {
+    const a = bossTheme(id), b = bossTheme(id);
+    check(JSON.stringify(a)===JSON.stringify(b) && a.motif.length===8, "Boss theme not stable for " + id);
+    check(a.motif.every(d=>d>=0&&d<7) && Number.isFinite(a.bpmOffset) && a.modeShift>=0 && a.modeShift<3, "Bad theme for " + id);
+  }
+  check(Number.isFinite(scaleFreq(65.41,[0,1,6,7],-9,2)) && Math.abs(scaleFreq(100,[0,2,4,5,7,9,11],7)-200)<.01, "scaleFreq");
+  const foe = (extra={}) => ({x:G.hx+100, dead:0, hp:10, maxHp:10, ...extra});
+  const was = G.enemies;
+  const is = list => { G.enemies = list; return musicIntensity(); };
+  check(is([])==="explore", "explore");
+  check(is([foe({x:G.hx+900})])==="explore", "far foe stays explore");
+  check(is([foe()])==="fight", "fight");
+  check(is([foe({boss:true})])==="boss", "boss");
+  check(is([foe({boss:true, p2:true})])==="phase2", "phase2 flag");
+  check(is([foe({boss:true, hp:2})])==="final", "final");
+  check(is([foe({boss:true, dead:.5})])==="kill", "kill");
+  G.enemies = was;
+  return {biomes: names.length, bosses: ids.length};
+}
+
+const cases = {musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
