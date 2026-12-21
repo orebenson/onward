@@ -1368,7 +1368,41 @@ async function iceMantle(){
   return {cd};
 }
 
-const cases = {iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function reedFoes(){
+  const {check}=bot;
+  const sizes={};
+  G.dist=16000;
+  for(const id of ['reed_hydra', 'coil_archer', 'root_ox']){
+    for(const mode of ["hit","dodge","miss"]){
+      Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[]});
+      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      e.dmg=5; // keep the level-one fixture alive at endgame distance
+      sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
+      check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
+      e.x=HX+heroReach(e)-2+(mode==="miss"?300:0);
+      G.enemies=mode==="hit"?[e]:[e,other];
+      beginAttack(e);
+      const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
+      while(e.atk<e.wind-.08)advance(.02);
+      check(G.hp===stats.maxHp,"Early contact");
+      if(id==="root_ox")check(e.paws===2,"No pawing");
+      if(mode==="dodge")dodgeTap();
+      updateFx(1);render();advance(.1);render();
+      check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);
+      if(mode==="dodge")check(G.dodged,"No counter");
+      if(id==="coil_archer")check(G.fx.some(f=>f.k==="reedArrow"),"No reedArrow");
+      advance(e.end-e.atk+.01);
+      check(!e.atk&&e.cd>0,"Recovery");
+      if(id==="reed_hydra"){
+        const rest=e.restNeck;beginAttack(e);
+        check(rest&&rest!==e.restNeck,"Repeated neck");
+      }
+    }
+  }
+  return sizes;
+}
+
+const cases = {reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

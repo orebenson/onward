@@ -34,6 +34,7 @@ function rigLayers(L,o){
   const bone=(k,M)=>{
     if(c.motion){
       const [x,y]=c.bones[k],angle=c.motion[k][["idle","walk","strike"].indexOf(o.clip)]||0;
+      if(k===o.restBone){M.translateSelf(x,y);return}
       const preparing=o.clip==="strike"&&amp<0&&c.prepare?.[k]!=null;
       const pose=o.detailed?RigDetail.motion(k,o.clip,o.t,amp):amp;
       M.translateSelf(x,y).rotateSelf(preparing ? c.prepare[k]*(-amp/.45) : pose*angle);return;
