@@ -293,6 +293,37 @@ function gear() {
   return {piece:id, boss:got[0], common:common[0]};
 }
 
+function chapterSave() {
+  const {check} = bot;
+  for(const chapter of [undefined,null,{pending:-500,cleared:1.5},{pending:"15000",cleared:-2}]){
+    localStorage.setItem(KEY,JSON.stringify({stats:{},dist:31000,chapter}));
+    S=load();
+    check(!S.chapter.pending && !S.chapter.cleared && S.dist===31000,"Veteran migration");
+  }
+  G.dist=31000;
+  check(!beginChapterSlot(14000) && !beginChapterSlot(31500),"Invalid crossing accepted");
+  G.dist=31500;
+  check(beginChapterSlot(31500) && !beginChapterSlot(31500),"Duplicate crossing");
+  S=load();
+  check(S.chapter.pending===31500 && chapterProgress().slot===0,"Pending lost on reload");
+  die();
+  check(G.nextBoss===31500 && S.chapter.pending===31500,"Death skipped slot");
+  G.dead=0;
+  G.dist=31500;
+  check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
+  save(); S=load();
+  check(!S.chapter.pending && chapterProgress().slot===1,"Victory lost");
+  S.chapter.cleared=32;
+  G.dist=47500;
+  check(beginChapterSlot(47500) && finishChapterSlot(47500),"Finale");
+  save(); S=load();
+  check(chapterProgress().cycle===1 && chapterProgress().slot===0,"Cycle rollover");
+  localStorage.removeItem(KEY);
+  resetting=true; save();
+  check(!load().chapter.cleared && !localStorage.getItem(KEY),"Reset rewrote progress");
+  return {ok:true};
+}
+
 function saves() {
   const {check} = bot;
   S.lvl = 7; S.stats = {str:3};
@@ -422,7 +453,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

@@ -466,7 +466,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 Original scope. Trace campaign distance, next boss, death/reset, save, drop and Practice paths in current main. Record a reproducible before/after table here for 13,499 / 13,500 / 14,000 m, the 27th boss and Ogre Brute rollover. Capture one grounded run and Aether Seraph, Ivory Ascendant and Obsidian Revenant at equal stats. Record travel, reach, stamina, vulnerability, combo, special and dodge timings. Verify the actual route against this draft before locking gates. Documentation and test evidence only.
 
-**E02 — Chapter state** · After E01. Extend the existing campaign save minimally with chapter progress, pending encounter, completed milestones and cycle. Derive unlocks from legitimate campaign progress. A returning veteran beyond the threshold starts at the first unearned slot on the next eligible crossing, never a backlog of spawns or retroactive loot. Test omitted fields, repeated load, reset, defeat, respawn, same-frame crossing and Practice isolation. No chapter spawns yet.
+**E02 — Chapter state** · Complete. Campaign saves now track completed slots and the pending crossing. Milestones and cycle derive from victories. No new spawns. Chromium passed chapterSave, boundaries, saves, death and smoke including Practice isolation. Original scope.  After E01. Extend the existing campaign save minimally with chapter progress, pending encounter, completed milestones and cycle. Derive unlocks from legitimate campaign progress. A returning veteran beyond the threshold starts at the first unearned slot on the next eligible crossing, never a backlog of spawns or retroactive loot. Test omitted fields, repeated load, reset, defeat, respawn, same-frame crossing and Practice isolation. No chapter spawns yet.
 
 **E03 — Schedule** · After E02. In the existing enemy rotation reserve slots only for released content. Trial route follows the first 27 bosses and preserves Ogre Brute at 14 km. Start foreshadowing at 12 km. Begin chapter at 14.5 km. Each of eight 2 km blocks uses four consecutive 500 m slots for a Lesser, legacy rotation, Lesser, then the next World. Carry a ten-entry Lesser cursor across blocks. After W8 use the next boss slot for W9. Continue ordinary travel between encounters. Preserve the legacy cursor when substituting, defer Blood Moon overlap and prevent a simultaneous boss or pack. Verify a printed two-cycle sequence, large distance step, reload and death. A failed required encounter stays pending for the next valid progression slot. Players never choose the occupant.
 
@@ -658,6 +658,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- E02 Campaign saves now track completed slots and the pending crossing. Milestones and cycle derive from victories. No new spawns. Chromium passed chapterSave, boundaries, saves, death and smoke including Practice isolation.
 - E01 verified campaign boundaries and flight. Corrected stale 100 m death test to the shipped 50 m penalty.
 - Endgame expansion approved and split into agent-sized delivery tickets. Planning only. No implementation started.
 - Boss armour plate (2026-12-20, step 5b): half damage until a plate worth 25% of max HP breaks, then a stagger. Boss spectacle plan complete.
