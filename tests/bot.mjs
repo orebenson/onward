@@ -1244,7 +1244,7 @@ async function firstBlock(){
   $("#look button[data-id=worldbreaker]").click();render();
   check(load().look.armour==="worldbreaker"&&load().chapter.cleared===4,"Reload");
   G.dist=16500;G.enemies=[];spawnEncounter(.03);
-  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  check(G.enemies[0].rig==="frost_wyrm"&&S.chapter.pending===16500,"Second block");
   return victories;
 }
 
@@ -1255,7 +1255,7 @@ async function serpentWeapons(){
   Object.assign(S.look,{shield:"dawn_buckler"});
   const boss=makeEnemy(10,true,"the_colossus");
   for(const [i,id] of ids.entries()){
-    check(!chapterPiece("weapon",id).released&&RIG.manifest.tips[id],"Staged weapon");
+    check(!chapterVisible("weapon",id)&&RIG.manifest.tips[id],"Weapon spoiler");
     S.look.weapon=id;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0});
     attackTap();render();
@@ -1287,7 +1287,7 @@ async function serpentSets(){
   Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity});
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("armour",id);
-    check(piece.world===2&&!piece.released,"Staged gate");
+    check(piece.world===2&&!chapterVisible("armour",id),"Armour spoiler");
     S.own["armour|"+id]=1;S.look.armour=id;stats=calc();
     check(!!RIG.chars[id].flight===![1,3].includes(i),"Flight "+id);
     check(attackCost()===(i===0?16:i===2?15:20),"Stamina "+id);
@@ -1446,7 +1446,60 @@ async function worldTwo(){
   return views;
 }
 
-const cases = {worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function secondBlock(){
+  const {check}=bot;
+  const route=["frost_wyrm","wraith_knight","infernal_titan","world_serpent"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:16500,dist:16500,moon:0,moonIn:Infinity});
+  S.best=16500;S.chapter.cleared=4;S.chapter.last=16000;
+  check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
+  const field=new Set();
+  for(let d=16100;d<=16300;d+=100){
+    G.dist=d;check(spawnGreater(),"Missing field foe");field.add(G.enemies.pop().rig);
+  }
+  check(REED_FOES.every(id=>field.has(id)),"Unreachable field enemy");
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=world_serpent]")&&!$("#look [data-id=ouroboros]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=16500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    if(i===0){
+      die();check(load().chapter.pending===at&&G.nextBoss===at,"Lost retry");
+      Object.assign(G,{dead:0,dist:at,hp:stats.maxHp,hs:"home",hx:HX});
+      spawnEncounter(.03);
+    }
+    const e=G.enemies[0];
+    check(e?.rig===id&&load().chapter.pending===at,"Pending "+id);
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+5&&load().beast[id]===1&&!load().chapter.pending,"Victory "+id);
+    if(e.colossal){
+      check(G.reveal===e,"Missing reveal");
+      while(G.reveal)update(1/30);
+    }
+    lootFlush();victories.push([at,id,S.chapter.marks]);
+  }
+  check(S.chapter.marks===5&&S.own["armour|sky_leviathan"]&&!S.own["armour|ouroboros"],"W2 guarantee");
+  check(buyChapterGear("armour","feathercoil")&&S.chapter.marks===1,"Serpent purchase");
+  await rigLoad("sky_leviathan");renderLook();
+  $("#look button[data-id=sky_leviathan]").click();render();
+  check(load().look.armour==="sky_leviathan"&&load().chapter.cleared===8,"Saved successor");
+  G.dist=18500;G.enemies=[];spawnEncounter(.03);
+  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  return victories;
+}
+
+const cases = {secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
