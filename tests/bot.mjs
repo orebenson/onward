@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem","drowned_idol"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem","drowned_idol","solar_sphinx"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -2077,6 +2077,55 @@ async function idolTide(){
   return {gaps,ground};
 }
 
+async function sphinxFeint(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"solar_sphinx"),phases=RIG.chars.solar_sphinx.colossal;
+  Object.assign(G,{dist:22500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!CHAPTER_RIGS.L9&&!beastBosses().includes("solar_sphinx"),"Released before R5");
+  sfxMuted=musicMuted=true;
+  const texts=[],strikes=[],rings=[],fill=CanvasRenderingContext2D.prototype.fillText,ell=CanvasRenderingContext2D.prototype.ellipse,draw=drawWorldStrike;
+  CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
+  let inStrike=false;
+  CanvasRenderingContext2D.prototype.ellipse=function(...a){if(inStrike)rings.push(a);return ell.apply(this,a)};
+  const tell=drawChapterTell;
+  drawWorldStrike=(c,f,move,q)=>{strikes.push(move);return draw(c,f,move,q)};
+  drawChapterTell=(c,f)=>{inStrike=true;try{return tell(c,f)}finally{inStrike=false}};
+  let feints=0;
+  try{
+    for(const phase of [1,2])for(const cycle of [0,1]){
+      if(phase===2&&e.phase===1){e.hp=.5*e.maxHp;updateColossal(e)}
+      beginAttack(e);
+      check(e.warnings.join()===(phase===1?"PAW SWIPE":"CHARGE,BEAM"),"Warnings "+e.warnings);
+      for(const [n,at] of e.hits.entries()){
+        if(phase===1){
+          // Mid feint: the paw lifts, nothing marks the ground and nothing lands.
+          while(castProgress(e)<.35){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+          rings.length=strikes.length=0;(bot.draw||render)();
+          check(kingFeint(e)>.5&&strikes.includes("PAW SWIPE")&&!rings.length,"Feint drew a ring");
+          check(G.hp===stats.maxHp,"Feint dealt damage");feints++;
+        }
+        while(e.atk<at-.12){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        texts.length=strikes.length=rings.length=0;(bot.draw||render)();
+        const label=e.warnings[n]+"  "+(n+1)+"/"+e.hits.length;
+        check(texts.some(t=>t.startsWith(label)),"Muted label "+label);
+        check(strikes.includes(e.warnings[n])&&rings.length,"Muted strike "+label);
+        check(!kingFeint(e),"Feint into contact");
+        const ready=G.dodgeT<=-DODGE_REST;dodgeTap();
+        check(ready&&G.hs==="dodge","Dodge not ready before "+label);
+        const hp=G.hp;while(e.hit<=n){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+        check(G.hp===hp,"Beat landed through a dodge");
+      }
+      while(e.atk){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+      check(G.dodgeT<=-DODGE_REST,"No dodge after recovery");
+    }
+  }finally{CanvasRenderingContext2D.prototype.fillText=fill;CanvasRenderingContext2D.prototype.ellipse=ell;drawWorldStrike=draw;drawChapterTell=tell}
+  // An undodged beam lands.
+  beginAttack(e);while(!e.hit){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+  check(G.hp<stats.maxHp,"Beam missed an idle hero");
+  return {feints};
+}
+
 async function golemArcs(){
   const {check}=bot;
   const e=makeEnemy(10,true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
@@ -2296,7 +2345,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
