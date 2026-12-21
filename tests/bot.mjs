@@ -725,7 +725,32 @@ async function chapterRewards(){
   return {wins:S.beast[e.rig]};
 }
 
-const cases = {chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function purchases(){
+  const {check}=bot;
+  const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!RARES[id]).slice(0,6);
+  for(const [i,id] of ids.entries()){
+    const key=slot+"|"+id;
+    CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4,released:true};
+    delete gearCache[key];
+  }
+  const [id,other]=ids;
+  check(!chapterPrice(slot,id),"Early sale");
+  S.best=12000;
+  check(ids.map(id=>chapterPrice(slot,id)).join()==="4,6,8,0,0,0","Invalid prices");
+  check(!buyChapterGear(slot,id),"Insufficient balance");
+  S.chapter.marks=10;renderLook();
+  const offer=$("#look").querySelector("button.offer[data-id="+id+"]");
+  window.confirm=()=>false;offer.click();
+  check(S.chapter.marks===10&&locked(slot,id),"Preview spent marks");
+  window.confirm=()=>true;offer.click();
+  check(!buyChapterGear(slot,id)&&load().chapter.marks===6&&load().own[slot+"|"+id],"Double spend");
+  lootSpawn(slot,other,HX,false);
+  check(!buyChapterGear(slot,other)&&S.chapter.marks===6,"In-flight drop charged");
+  lootFlush();check(!chapterPrice(slot,other),"Owned item still for sale");
+  return {marks:S.chapter.marks};
+}
+
+const cases = {purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

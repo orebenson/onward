@@ -180,6 +180,22 @@ function gearBadge(){
   t.classList.toggle("nw",n>0&&!t.classList.contains("on"));
   t.innerHTML="GEAR"+(t.classList.contains("nw")?`<span>${n}</span>`:"");
 }
+function chapterPrice(slot,id){
+  const p=chapterPiece(slot,id);
+  if(!p?.released||practice||!chapterAvailable(slot+"|"+id))return 0;
+  const {cycle,slot:index}=chapterProgress();
+  const open=p.world===1?Math.max(S.best||0,G.dist)>=12000:cycle>0||index>=(p.world-1)*4;
+  if(!open)return 0;
+  if(slot==="weapon")return p.ordinal===1?6:0;
+  return slot==="armour"?[0,4,6,8][p.ordinal]||0:0;
+}
+function buyChapterGear(slot,id){
+  const price=chapterPrice(slot,id);
+  if(!price||price>S.chapter.marks)return false;
+  S.chapter.marks-=price;
+  awardGear(slot,id);
+  return true;
+}
 function renderLook(){
   stats=calc();G.hp=Math.min(G.hp,stats.maxHp); // gear changed or became known: its stats count at once
   gearBadge();
@@ -199,10 +215,18 @@ function renderLook(){
       const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
       const piece=chapterPiece(slot,id);
       const tier=piece?RARITY[gs.r].n:"";
+      const cost=piece?chapterPrice(slot,id):0;
+      if(cost){
+        const label=id.replaceAll("_"," ");
+        h+=`<button class="card st offer ${tier}" style="--rc:${RARITY[gs.r].c}" data-slot="${slot}" data-id="${id}" aria-label="Buy ${label} for ${cost} marks" ${cost>S.chapter.marks?"disabled":""}><img data-slot="${slot}" data-id="${id}" alt="${label}"><b class="tier">${tier}</b><small>W${piece.world} · ${cost} marks</small></button>`;
+        continue;
+      }
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
       h+=`<button class="card ${tier} ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${tier?`<b class="tier">${tier}</b>`:""}${lk?`<small>${piece?"W"+piece.world:g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
     }
-    h+=`</div></div>`;
+    h+="</div>";
+    if(!practice&&ids.some(id=>chapterPiece(slot,id)))h+=`<p class="gear-note">Balance · ${S.chapter.marks} marks. Tap an offer to review.</p>`;
+    h+="</div>";
   }
   pg.innerHTML=h;pg.scrollTop=keep;pg.querySelectorAll(".strip").forEach(s=>s.scrollLeft=sl[s.dataset.slot]||0);
   if(lookIO)lookIO.disconnect();
@@ -211,6 +235,13 @@ function renderLook(){
 }
 $("#look").addEventListener("click",e=>{
   const b=e.target.closest(".card");if(!b||b.disabled)return;
+  if(b.classList.contains("offer")){
+    const {slot,id}=b.dataset,price=chapterPrice(slot,id);
+    if(!price||price>S.chapter.marks)return;
+    const st=gearStats(slot,id),details=Object.entries(st.fx).map(([k,v])=>chipText(k,v)).join(" · ");
+    if(confirm(`Buy ${id.replaceAll("_"," ")} for ${price} marks?\n${RARITY[st.r].n} · World ${chapterPiece(slot,id).world}\n${details}\nBalance after purchase · ${S.chapter.marks-price}`))buyChapterGear(slot,id);
+    return;
+  }
   delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
   if(S.look[b.dataset.slot]!== (b.dataset.id||null))G.form=null;
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
@@ -303,7 +334,8 @@ function beastLog(e){
   const first=!S.beast[e.rig];S.beast[e.rig]=(S.beast[e.rig]|0)+1;
   chapterReward(e,S.beast[e.rig]);
   save();
-  if(e.chapterKey?.startsWith("W"))showChapterLoot();
+  if(e.chapterKey?.startsWith("W")&&S.chapter.pickups.length)showChapterLoot();
+  else if(e.chapterKey)renderLook();
   if(first){toast("BESTIARY: "+enemyName(e.rig),"#ffd95a");G.toastT=3}
   renderBeast();
 }
