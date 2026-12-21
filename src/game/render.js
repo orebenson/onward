@@ -38,7 +38,7 @@ function render(){
   c.globalAlpha=1;drawAmbient(c);drawMoon(c);drawArena(c,G.enemies.find(e=>e.boss&&e.dead<=0));
   // Keep the boss clock independent of the hero's special, including time stops.
   for(const e of G.enemies){
-    if(!e.signature||!e.atk||e.dead)continue;
+    if(!e.signature||!e.atk||e.dead||e.p.chapter)continue;
     const id=e.signature,elapsed=e.atk-e.wind;
     const until=e.ritual?e.hits[e.hit]-e.atk:-elapsed;
     if(until>0){
@@ -61,6 +61,7 @@ function render(){
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
   for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
+  for(const e of G.enemies)if(e.colossal&&e.p.chapter&&!e.dead)drawChapterTell(c,e);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
   const toWorld=ink?null:c.getTransform().inverse(); // also records the weapon tip each frame for contact hits
@@ -136,7 +137,7 @@ function render(){
     c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";
     c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";
     c.fillStyle=now?"#ffda54":e.breakable?"#7dffda":"#fff";
-    const label=(MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
+    const label=(e.colossal?.[e.phase-1]?.label||MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
     const cueY=e.colossal?86:76;
     c.strokeText(label,10,cueY);c.fillText(label,10,cueY);
     c.restore();

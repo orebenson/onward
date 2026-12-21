@@ -140,7 +140,8 @@ function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
   if(e.plate<=0){
     e.plate=0;const y=GY-60*Math.min(e.size,1.6);
-    floatText(e.x,y-40,"PLATE BROKEN!","#c9d3dc",true);burst(e.x,y,"#c9d3dc",40);sfx("heavy");hitstop(.12);
+    const x=partImpact(e)?.x??e.x;
+    floatText(x,y-40,"PLATE BROKEN!","#c9d3dc",true);burst(x,y,"#c9d3dc",40);sfx("heavy");hitstop(.12);
     if(!reducedEffects)G.shake=Math.max(G.shake,8);
     if(e.atk)breakCast(e);else e.cd=Math.max(e.cd,1);
   }
@@ -284,6 +285,7 @@ function updateFx(dt){
   const boss=G.enemies.find(e=>e.boss||e.p.greater);
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
+  if(boss?.colossal&&boss.p.chapter&&!G.reveal)target=.65;
   if(boss&&(!boss.colossal||G.reveal)){
     const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
     const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);
