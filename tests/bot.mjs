@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -1658,7 +1658,35 @@ async function spiderWeb(){
   return {web:1.6};
 }
 
-const cases = {spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function trollRecovery(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"mountain_troll"),phases=RIG.chars.mountain_troll.colossal;
+  Object.assign(G,{dist:19500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!beastBosses().includes("mountain_troll")&&!Object.values(CHAPTER_RIGS).includes("mountain_troll"),"Released early");
+  // Dodge every beat with real input timing: each dodge must be accepted, each beat avoided.
+  const gaps=[];
+  for(const phase of [1,2])for(const cycle of [0,1]){
+    if(phase===2&&e.phase===1){e.hp=.5*e.maxHp;updateColossal(e)}
+    beginAttack(e);
+    check(e.warnings.join()===(phase===1?"CLUB SLAM":"ELBOW,BACKSWING"),"Warnings "+e.warnings);
+    let t=0;
+    for(const at of e.hits){
+      while(e.atk<at-.12){updateEnemy(e,1/30,0,null);heroCombat(null,1/30);t+=1/30}
+      const ready=G.dodgeT<=-DODGE_REST;dodgeTap();
+      check(ready&&G.hs==="dodge","Dodge not ready before "+e.warnings[e.hits.indexOf(at)]);
+      const hp=G.hp;while(e.hit<=e.hits.indexOf(at)){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+      check(G.hp===hp,"Beat landed through a dodge");
+    }
+    gaps.push(e.end-e.hits.at(-1));
+    while(e.atk){updateEnemy(e,1/30,0,null);heroCombat(null,1/30)}
+    // Recovery fits the next dodge before the following cast can land.
+    check(G.dodgeT<=-DODGE_REST,"No dodge after recovery");
+  }
+  return {gaps};
+}
+
+const cases = {trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
