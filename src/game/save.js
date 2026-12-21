@@ -6,11 +6,38 @@ const practice=new URLSearchParams(location.search).get("practice");
 let S;
 // default hero look (rig character ids); declared here because fresh() runs before the rig section
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{}}}
+// Only victories advance the chapter. Distance alone never awards a milestone.
+// The cleared prefix identifies both the next encounter and all prior milestones.
+const CHAPTER_START=14500, CHAPTER_SLOTS=33;
+function chapterState(raw){
+  const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
+  const at=raw?.pending;
+  return {cleared,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
+}
+function chapterProgress(){
+  const n=S.chapter.cleared;
+  return {cycle:Math.floor(n/CHAPTER_SLOTS),slot:n%CHAPTER_SLOTS};
+}
+function beginChapterSlot(at){
+  if(practice||resetting||S.chapter.pending||at<CHAPTER_START||at>G.dist||!Number.isSafeInteger(at)||at%500)return false;
+  S.chapter.pending=at;
+  S.dist=G.dist;
+  save();
+  return true;
+}
+// The caller records victory and Bestiary credit together in the same save.
+function finishChapterSlot(at){
+  if(practice||resetting||!at||S.chapter.pending!==at)return false;
+  S.chapter.pending=0;
+  S.chapter.cleared++;
+  return true;
+}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState()}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
+  j.chapter=chapterState(j.chapter);
   return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared
 function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
