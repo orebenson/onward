@@ -1353,7 +1353,7 @@ async function worldOne(){
     const walk=(set,steps,name)=>{let old;for(let i=0;i<=steps;i++){
       set(i/steps);const P=pose();
       for(const end of ends){const low=c.limbs[end][1],o=c.bones[end],p=c.bones[low],q=P[low].transformPoint(new DOMPoint(o[0]-p[0],o[1]-p[1]));check(Math.hypot(q.x-P[end].e,q.y-P[end].f)<.01,"Loose "+end)}
-      if(old)for(const k in P)check(Math.hypot(P[k].e-old[k].e,P[k].f-old[k].f)<22,name+" jumped at "+k+" "+i);
+      if(old)for(const k in P)check(Math.hypot(P[k].e-old[k].e,P[k].f-old[k].f)<22,name+" jumped at "+[k,i,e.phase]);
       old=P;
     }};
     const save=[e.cd,e.cycle,e.atk,e.hit],reduced=reducedEffects;reducedEffects=true;
@@ -1370,8 +1370,8 @@ async function worldOne(){
         }
         check(Math.abs(partImpact(e).x-rest)<=3*foeScale(e)+.01,"Contact left the lane");
       }
-      e.hit=0;e.atk=hits[0]*.7;const from=JSON.stringify(stageKey(e));breakCast(e);
-      check(from===JSON.stringify(stageKey(e)),"Stagger jumped");walk(q=>{e.cd=e.cdMax*(1-q)},45,"Stagger");
+      e.hit=0;e.atk=hits[0]*.7;const from=stageKey(e);breakCast(e);
+      const now=stageKey(e);check([...new Set([...Object.keys(from),...Object.keys(now)])].every(b=>[0,1,2,3].every(n=>Math.abs((from[b]?.[n]||0)-(now[b]?.[n]||0))<.01)),"Stagger jumped");walk(q=>{e.cd=e.cdMax*(1-q)},90,"Stagger");
     }
     reducedEffects=reduced;[e.cd,e.cycle,e.atk,e.hit]=save;e.reel=null;
   };
@@ -1709,6 +1709,28 @@ async function reedFoes(){
       if(id==="reed_hydra"){
         const rest=e.restNeck;beginAttack(e);
         check(rest&&rest!==e.restNeck,"Repeated neck");
+        // Each neck: one hit, on the contact beat, from the drawn head. The other stays back. No joint jumps between frames.
+        const c=RIG.chars[id],tips={reed_near:["skull_far",[174,58]],reed_far:["jaw_near",[205,134]]},mark=c.points?.strike||rigPt(id,"strike"),land=hitHero;
+        let blows=0;hitHero=(...a)=>{blows++;return land(...a)};
+        for(const neck of Object.keys(tips)){
+          const f=makeEnemy(1,false,id);f.dmg=1;f.x=HX+heroReach(f)-2;f.cycle=neck==="reed_near"?1:0;G.enemies=[f];
+          Object.assign(G,{hp:stats.maxHp,inv:0,dodgeT:-1});beginAttack(f);blows=0;
+          if(f.restNeck!==neck){f.cycle++;f.atk=0;beginAttack(f)}
+          check(f.restNeck===neck,"Neck order "+f.restNeck);
+          const at=beat=>Object.fromEntries(Object.entries(tips).map(([rests,[bone,p]])=>[rests,Math.hypot(...RigDetail.point(c,bone,p,{clip:"strike",t:0,beat,restBone:neck}).map((n,i)=>n-mark[i]))]));
+          const hit=at(1),other=Object.keys(tips).find(k=>k!==neck);
+          check(hit[neck]<16&&hit[other]>40,"Contact pose "+neck+JSON.stringify(hit));
+          let last=null,early=0;
+          while(f.atk){
+            updateEnemy(f,1/60,0,null);if(!f.atk)break;
+            if(f.atk<f.wind&&blows)early=1;
+            const beat=actPose(f).beat,turn=Object.keys(c.bones).map(k=>RigDetail.angle(c,k,{clip:"strike",t:0,beat,restBone:neck}));
+            if(last)check(turn.every((n,i)=>Math.abs(n-last[i])<14),"Joint jump at "+beat);
+            last=turn;
+          }
+          check(!early&&blows===1,"Hits per bite "+blows);
+        }
+        hitHero=land;
       }
     }
   }

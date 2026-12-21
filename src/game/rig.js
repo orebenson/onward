@@ -70,7 +70,7 @@ function rigLayers(L,o){
     if(c.motion){
       for(const [x,y,b] of RigDetail.chain(c,k)){
         const [turn=0,jx=0,jy=0,grow=0]=o.joints?.[b]||[];
-        M.translateSelf(x+jx,y+jy).rotateSelf(RigDetail.angle(c,b,{...o,amp,wind:.45})+turn).scaleSelf(1+grow);
+        M.translateSelf(x+jx,y+jy).rotateSelf(RigDetail.angle(c,b,at)+turn).scaleSelf(1+grow);
       }
       return;
     }
@@ -81,7 +81,8 @@ function rigLayers(L,o){
   };
   const held=!hidden.includes("weapon")&&wid&&RIG.chars[wid].parts.weapon&&c.parts.hand_grip;
   const out=[];
-  for(let slot of c.draw_order||m.draw_order){
+  const at={...o,amp,wind:.45};
+  for(let slot of c.motion?RigDetail.order(c,at):m.draw_order){
     if(hidden.includes(slot)||RIG.chars[L.helmet]?.full_face&&["head","face","accessory"].includes(slot))continue;
     if(held&&slot==="hand_right")slot="hand_grip";
     const src=c.motion?L.body:/^(pauldron_|greave_|mantle$)/.test(slot)?L.armour:slot==="face"?L.head:["head","weapon","shield","helmet","armour","accessory"].includes(slot)?L[slot]:L.body;
@@ -92,6 +93,7 @@ function rigLayers(L,o){
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==shown&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
+      if(c.acts)M.scaleSelf(RigDetail.swell(c,v.bone,at));
       if(k==="mantle"&&src==="primordial_giant"&&o.orbit)
         M.translateSelf(9*Math.sin(2*o.orbit),6*Math.cos(2*o.orbit));
       if(k==="mantle"&&RIG.chars[src].flight)M.rotateSelf(7*(o.flap||0));

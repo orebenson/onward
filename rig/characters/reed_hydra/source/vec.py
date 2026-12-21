@@ -1,0 +1,74 @@
+"""Vector helpers for bespoke creature cutouts. Everything is in rest-canvas logical units."""
+import math
+INK='#1b1324'
+def cat(pts,closed=True):
+    # Smooth spline. A third element marks a corner.
+    n=len(pts);P=[p[:2] for p in pts];C=[len(p)>2 for p in pts]
+    def tan(i,side):
+        if C[i] or (not closed and i in (0,n-1)):
+            j=(i+1)%n if side>0 else (i-1)%n
+            if not closed and ((side>0 and i==n-1) or (side<0 and i==0)):return (0,0)
+            return ((P[j][0]-P[i][0])*side*.9,(P[j][1]-P[i][1])*side*.9)
+        a,b=P[(i-1)%n],P[(i+1)%n];return ((b[0]-a[0])*.5,(b[1]-a[1])*.5)
+    d=f'M{P[0][0]:.2f} {P[0][1]:.2f}'
+    for i in range(n if closed else n-1):
+        j=(i+1)%n;t0=tan(i,1);t1=tan(j,-1)
+        L=math.dist(P[i],P[j])
+        def cap(t):
+            m=math.hypot(*t);return t if m<=L*1.1 or m==0 else (t[0]*L*1.1/m,t[1]*L*1.1/m)
+        t0,t1=cap(t0),cap(t1)
+        d+=f'C{P[i][0]+t0[0]/3:.2f} {P[i][1]+t0[1]/3:.2f} {P[j][0]-t1[0]/3:.2f} {P[j][1]-t1[1]/3:.2f} {P[j][0]:.2f} {P[j][1]:.2f}'
+    return d+('Z' if closed else '')
+def poly(pts):return 'M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y,*_ in pts)+'Z'
+def line(pts):return cat(pts,False)
+def sample(pts,n=10):
+    out=[];m=len(pts)
+    for i in range(m-1):
+        p0=pts[max(0,i-1)];p1=pts[i];p2=pts[i+1];p3=pts[min(m-1,i+2)]
+        for k in range(n):
+            t=k/n;out.append(tuple(.5*(2*p1[a]+(p2[a]-p0[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t*t+(3*p1[a]-p0[a]-3*p2[a]+p3[a])*t**3) for a in (0,1)))
+    return out+[tuple(pts[-1][:2])]
+def tube(pts,w,round_ends=True,n=10):
+    # Outline of a spline with varying full width.
+    c=sample(pts,n);m=len(c);L=[];R=[]
+    for i,(x,y) in enumerate(c):
+        a=c[max(0,i-1)];b=c[min(m-1,i+1)];dx,dy=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dy) or 1
+        q=i/(m-1)*(len(w)-1);k=min(len(w)-2,int(q));r=(w[k]+(w[k+1]-w[k])*(q-k))/2
+        L.append((x+dy/l*r,y-dx/l*r));R.append((x-dy/l*r,y+dx/l*r))
+    def cap(i,j,r):
+        # Half circle beyond an end.
+        (x,y),(u,v)=c[i],c[j];a=math.atan2(y-v,x-u);return [(x+r*math.cos(a+t),y+r*math.sin(a+t)) for t in [math.pi/2*(k/4) for k in range(-3,4)]]
+    e=cap(-1,-2,w[-1]/2) if round_ends and w[-1]>1 else []
+    s=cap(0,1,w[0]/2) if round_ends and w[0]>1 else []
+    return poly(L+e+R[::-1]+s)
+class Frame:
+    # Local axes along a bone. s runs from A to B, t is positive on the ventral side.
+    def __init__(self,A,B):
+        self.A=A;self.L=math.dist(A,B);self.u=((B[0]-A[0])/self.L,(B[1]-A[1])/self.L);self.v=(-self.u[1],self.u[0])
+    def __call__(self,s,t,*c):return (self.A[0]+self.u[0]*s+self.v[0]*t,self.A[1]+self.u[1]*s+self.v[1]*t,*c)
+class Part:
+    n=0
+    def __init__(self,name,pivot,parent=None):self.name=name;self.pivot=pivot;self.parent=parent;self.out=[]
+    def uid(self):Part.n+=1;return f'i{Part.n}'
+    def fill(self,d,c,extra=''):self.out.append(f'<path d="{d}" fill="{c}" {extra}/>');return self
+    def ln(self,pts,c=INK,w=1.5,raw=False):
+        if w<THIN and c!=INK:return self
+        self.out.append(f'<path d="{pts if raw else line(pts)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>');return self
+    def cel(self,d,pal,s=3,h=1.5,ink=3.5,inside=''):
+        # Flat fill, one lower right shadow and one upper left highlight cut from the shape itself.
+        shade,base,light=pal;i=self.uid();sx,sy=s if isinstance(s,tuple) else (s,s);hx,hy=h if isinstance(h,tuple) else (h,h)
+        self.out.append(f'<clipPath id="{i}"><path d="{d}"/></clipPath><mask id="m{i}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="360" height="320"><rect x="-60" y="-60" width="360" height="320" fill="#fff"/><path d="{d}" fill="#000" transform="translate({-sx} {-sy})"/></mask>'
+          f'<g clip-path="url(#{i})"><path d="{d}" fill="{light}"/><path d="{d}" fill="{base}" transform="translate({hx} {hy})"/><path d="{d}" fill="{shade}" mask="url(#m{i})"/>{inside}</g>')
+        if ink:self.out.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{ink}" stroke-linejoin="round"/>')
+        return self
+def F(d,c):return f'<path d="{d}" fill="{c}"/>'
+THIN=1.25
+def S(pts,c=INK,w=1.5):
+    if w<THIN and c!=INK:return ''
+    return f'<path d="{line(pts)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+def circle(x,y,r):return f'M{x-r:.2f} {y:.2f}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z'
+def ell(x,y,a,b,rot=0):
+    p=[];t=math.radians(rot)
+    for k in range(24):
+        q=k*math.tau/24;X,Y=a*math.cos(q),b*math.sin(q);p.append((x+X*math.cos(t)-Y*math.sin(t),y+X*math.sin(t)+Y*math.cos(t)))
+    return poly(p)

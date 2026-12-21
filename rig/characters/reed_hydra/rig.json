@@ -1,129 +1,40 @@
 {
-  "id": "reed_hydra",
-  "combat": {
-    "family": "reed_hydra",
-    "scale": 5,
-    "windup": 1.25,
-    "greater": 2,
-    "style": "chop",
-    "unlock": 16000,
-    "health": 1.5,
-    "speed": 1.4,
-    "recovery": 0.88,
-    "cooldown": 1.12,
-    "power": 1.35
-  },
-  "enemy": "small",
-  "parts": {
-    "reed_far": {
-      "bone": "reed_far",
-      "size": [
-        132,
-        136
-      ],
-      "anchor": [
-        11,
-        136
-      ],
-      "rotation": 0
-    },
-    "roots": {
-      "bone": "roots",
-      "size": [
-        165,
-        77
-      ],
-      "anchor": [
-        83,
-        47
-      ],
-      "rotation": 0
-    },
-    "reed_near": {
-      "bone": "reed_near",
-      "size": [
-        156,
-        139
-      ],
-      "anchor": [
-        46,
-        113
-      ],
-      "rotation": 0
-    },
-    "reeds": {
-      "bone": "reeds",
-      "size": [
-        125,
-        86
-      ],
-      "anchor": [
-        71,
-        62
-      ],
-      "rotation": 0
-    }
-  },
-  "bones": {
-    "reed_far": [
-      96,
-      131
-    ],
-    "roots": [
-      93,
-      159
-    ],
-    "reed_near": [
-      82,
-      130
-    ],
-    "reeds": [
-      75,
-      163
-    ]
-  },
-  "draw_order": [
-    "reed_far",
-    "roots",
-    "reed_near",
-    "reeds"
-  ],
-  "motion": {
-    "reed_far": [
-      3,
-      -5,
-      48
-    ],
-    "roots": [
-      1,
-      3,
-      3
-    ],
-    "reed_near": [
-      -3,
-      6,
-      44
-    ],
-    "reeds": [
-      2,
-      4,
-      -7
-    ]
-  },
-  "prepare": {
-    "reed_far": -13,
-    "roots": -2,
-    "reed_near": -15,
-    "reeds": 4
-  },
-  "points": {
-    "hit": [
-      155,
-      178
-    ],
-    "strike": [
-      190,
-      184
-    ]
-  }
+ "id": "reed_hydra",
+ "combat": {"family": "reed_hydra", "scale": 5, "windup": 1.25, "greater": 2, "style": "chop", "unlock": 16000, "health": 1.5, "speed": 1.4, "recovery": 0.88, "cooldown": 1.12, "power": 1.35},
+ "enemy": "small",
+ "parts": {
+  "stalks": {"bone": "stalks", "size": [210, 110], "anchor": [54, 97], "rotation": 0},
+  "reed_far": {"bone": "reed_far", "size": [46, 49], "anchor": [30, 38], "rotation": 0},
+  "far1": {"bone": "far1", "size": [45, 52], "anchor": [30, 44], "rotation": 0},
+  "far2": {"bone": "far2", "size": [53, 51], "anchor": [29, 42], "rotation": 0},
+  "far3": {"bone": "far3", "size": [54, 60], "anchor": [22, 49], "rotation": 0},
+  "far4": {"bone": "far4", "size": [43, 52], "anchor": [9, 40], "rotation": 0},
+  "sac_far": {"bone": "sac_far", "size": [46, 44], "anchor": [19, 6], "rotation": 0},
+  "jaw_far": {"bone": "jaw_far", "size": [69, 29], "anchor": [11, 6], "rotation": 0},
+  "crest_back": {"bone": "crest_back", "size": [57, 45], "anchor": [51, 35], "rotation": 0},
+  "skull_far": {"bone": "skull_far", "size": [95, 41], "anchor": [19, 17], "rotation": 0},
+  "crest_front": {"bone": "crest_front", "size": [52, 38], "anchor": [11, 31], "rotation": 0},
+  "roots": {"bone": "roots", "size": [204, 69], "anchor": [98, 47], "rotation": 0},
+  "reed_near": {"bone": "reed_near", "size": [58, 55], "anchor": [33, 39], "rotation": 0},
+  "near1": {"bone": "near1", "size": [57, 57], "anchor": [23, 37], "rotation": 0},
+  "near2": {"bone": "near2", "size": [52, 53], "anchor": [12, 33], "rotation": 0},
+  "collar": {"bone": "collar", "size": [71, 33], "anchor": [35, 22], "rotation": 0},
+  "sac_near": {"bone": "sac_near", "size": [70, 52], "anchor": [14, 6], "rotation": 0},
+  "jaw_near": {"bone": "jaw_near", "size": [89, 40], "anchor": [12, 9], "rotation": 0},
+  "skull_near": {"bone": "skull_near", "size": [94, 56], "anchor": [28, 29], "rotation": 0},
+  "reeds": {"bone": "reeds", "size": [68, 52], "anchor": [50, 42], "rotation": 0},
+  "reeds_near": {"bone": "reeds_near", "size": [57, 18], "anchor": [41, 12], "rotation": 0}
+ },
+ "bones": {"stalks": [34, 168], "reed_far": [64, 150], "far1": [50, 122], "far2": [47, 93], "far3": [58, 66], "far4": [80, 46], "sac_far": [112, 52], "jaw_far": [112, 49], "crest_back": [97, 30], "skull_far": [106, 37], "crest_front": [108, 25], "roots": [88, 168], "reed_near": [99, 158], "near1": [100, 133], "near2": [114, 112], "collar": [100, 160], "sac_near": [149, 122], "jaw_near": [147, 117], "skull_near": [138, 104], "reeds": [32, 180], "reeds_near": [139, 184]},
+ "draw_order": ["stalks", "reed_far", "far1", "far2", "far3", "far4", "sac_far", "jaw_far", "crest_back", "skull_far", "crest_front", "roots", "reed_near", "near1", "near2", "collar", "sac_near", "jaw_near", "skull_near", "reeds", "reeds_near"],
+ "motion": {"stalks": [2, 3, 5], "reed_far": [1.2, 2, -9], "far1": [1.6, 2.6, -4], "far2": [2, 3, 1], "far3": [2.2, 3.2, 6], "far4": [2, 3, 8], "sac_far": [3, 5, -8], "jaw_far": [2.4, 4, 9], "crest_back": [4, 6, -10], "skull_far": [-6, -9, 12], "crest_front": [-3.5, -5, 10], "roots": [0, 0, 0], "reed_near": [1.2, 2.2, -5], "near1": [1.8, 2.8, 8], "near2": [2, 3, 22], "collar": [0, 0, 0], "sac_near": [2, 4, 13], "jaw_near": [2.2, 4, 7], "skull_near": [-3.6, -6, 1], "reeds": [1.6, 3, 5], "reeds_near": [-1.6, -3, -10]},
+ "points": {"body": [4.2, -4.5, 216.0, 188.8], "bar": [110.1, -4.5], "hit": [155, 178], "strike": [190, 184], "look": [160, 66], "core": [110.1, 92.2]},
+ "parents": {"stalks": "roots", "reed_far": "roots", "far1": "reed_far", "far2": "far1", "far3": "far2", "far4": "far3", "sac_far": "skull_far", "jaw_far": "skull_far", "crest_back": "skull_far", "skull_far": "far4", "crest_front": "skull_far", "reed_near": "roots", "near1": "reed_near", "near2": "near1", "collar": "roots", "sac_near": "jaw_near", "jaw_near": "skull_near", "skull_near": "near2", "reeds": "roots", "reeds_near": "roots"},
+ "acts": {
+  "reed_far": {"rests": "reed_near", "at": [0, 0.3, 0.7, 0.86, 1, 1.14, 1.5, 2], "turn": {"reed_far": [0, -7, -11, 7, 19, 19, -2, 0], "far1": [0, -3, -6, 6, 19, 19, -2, 0], "far2": [0, 2, 1, 5, 16, 16, -3, 0], "far3": [0, 7, 7, 2, 10, 11, -3, 0], "far4": [0, 9, 10, 1, 6, 6, -3, 0], "skull_far": [0, -17, -25, 5, -25, -22, 4, 0], "reed_near": [0, -8, -17, -27, -31, -29, -14, 0], "near1": [0, 4, 6, -2, -2, -2, 0, 0], "near2": [0, 16, 32, 29, 35, 32, 15, 0], "skull_near": [0, -10, -18, -16, -16, -15, -6, 0], "jaw_far": [0, 4, 26, 36, 12, -5, 3, 0], "sac_far": [0, -4, -12, 10, 22, 16, -8, 0], "crest_back": [0, -6, -20, 12, 26, 20, -12, 0], "crest_front": [0, 5, 17, -16, -30, -24, 8, 0], "jaw_near": [0, -5, -9, -10, -9, -9, -3, 0], "sac_near": [0, 2, 4, 6, 5, 4, 1, 0], "stalks": [0, -2, -5, 4, 7, 5, -3, 0], "reeds": [0, -1, -4, 3, 6, 4, -2, 0], "reeds_near": [0, 1, 3, -4, -8, -5, 2, 0]}, "swell": {"sac_far": [1, 1.12, 1.34, 1.1, 0.78, 0.8, 1.06, 1], "sac_near": [1, 1, 0.95, 0.93, 0.93, 0.95, 1, 1], "collar": [1, 1, 1.03, 1, 0.97, 0.98, 1, 1]}, "over": {"slots": ["far2", "far3", "far4", "sac_far", "jaw_far", "crest_back", "skull_far", "crest_front"], "before": "reeds", "from": 0.74, "until": 1.44}, "track": {"near2": 0.4, "skull_near": 0.8}},
+  "reed_near": {"rests": "reed_far", "at": [0, 0.3, 0.7, 0.86, 1, 1.14, 1.5, 2], "turn": {"reed_near": [0, -18, -27, 3, -5, -7, -14, 0], "near1": [0, 3, -11, -5, 8, 9, -3, 0], "near2": [0, 28, 10, -12, 22, 25, 8, 0], "skull_near": [0, -7, 4, 18, 1, -9, -3, 0], "reed_far": [0, -1, -3, -6, -9, -8, -3, 0], "far1": [0, -1, -2, -4, -4, -4, -2, 0], "far2": [0, 0, -2, 0, 1, 1, 0, 0], "far3": [0, 0, -1, 3, 6, 5, 1, 0], "far4": [0, 0, -1, 4, 8, 7, 2, 0], "skull_far": [0, 7, 6, 11, 12, 12, 8, 0], "jaw_near": [0, 5, 24, 26, 7, -7, 2, 0], "sac_near": [0, -3, -9, 8, 13, 8, -4, 0], "jaw_far": [0, 2, 8, 10, 9, 7, 2, 0], "sac_far": [0, 1, 4, -5, -8, -5, 2, 0], "crest_back": [0, -4, -12, -14, -10, -8, -3, 0], "crest_front": [0, 4, 12, 14, 10, 8, 2, 0], "stalks": [0, -1, -3, 3, 5, 3, -2, 0], "reeds": [0, -1, -3, 3, 5, 3, -1, 0], "reeds_near": [0, 2, 5, -6, -10, -7, 3, 0]}, "swell": {"sac_near": [1, 1.08, 1.24, 1.08, 0.82, 1.12, 1.04, 1], "sac_far": [1, 1.02, 1.08, 1.04, 0.96, 0.98, 1, 1], "collar": [1, 1.03, 1.07, 1, 0.94, 0.97, 1.01, 1]}, "track": {"far4": 0.4, "skull_far": 0.8}},
+  "stagger": {"at": [0, 0.12, 0.34, 0.62, 1], "turn": {"reed_far": [0, -5, -3, 1, 0], "far1": [0, -7, -5, 2, 0], "far2": [0, -9, -7, 2, 0], "far3": [0, -8, -9, 3, 0], "far4": [0, -6, -8, 3, 0], "skull_far": [0, 16, 22, -6, 0], "jaw_far": [0, 22, 16, 2, 0], "crest_back": [0, 18, -16, 6, 0], "crest_front": [0, -16, 18, -6, 0], "sac_far": [0, 14, -12, 5, 0], "reed_near": [0, -6, -4, 1, 0], "near1": [0, -8, -7, 2, 0], "near2": [0, -7, -8, 3, 0], "skull_near": [0, 14, 15, -4, 0], "jaw_near": [0, 16, 12, 1, 0], "sac_near": [0, 10, -9, 4, 0], "stalks": [0, -6, 4, -2, 0], "reeds": [0, -5, 4, -2, 0], "reeds_near": [0, 6, -4, 2, 0]}, "swell": {"sac_far": [1, 0.8, 0.9, 1.05, 1], "sac_near": [1, 0.82, 0.9, 1.05, 1], "collar": [1, 1.06, 0.97, 1.02, 1]}},
+  "defeat": {"at": [0, 0.18, 0.55, 0.8, 1], "turn": {"reed_far": [0, -1, 5, 5, 5], "far1": [0, -2, 7, 9, 8], "far2": [0, -3, 9, 12, 11], "far3": [0, -4, 9, 12, 11], "far4": [0, -4, 8, 11, 10], "skull_far": [0, -10, -24, -29, -29], "reed_near": [0, -12, -12, -10, -10], "near1": [0, -5, 14, 14, 13], "near2": [0, 3, 43, 40, 37], "skull_near": [0, -6, -35, -42, -36], "jaw_far": [0, 30, 16, 8, 10], "jaw_near": [0, 22, 4, 8, 7], "crest_back": [0, -22, 20, 34, 32], "crest_front": [0, 18, -14, 24, 26], "sac_far": [0, -10, 14, 6, 8], "sac_near": [0, -6, 6, -10, -9], "stalks": [0, -6, -1, -4, -3], "reeds": [0, -6, 5, 10, 9], "reeds_near": [0, 6, -6, -10, -9]}, "swell": {"sac_far": [1, 1.25, 0.7, 0.55, 0.5], "sac_near": [1, 1.2, 0.66, 0.46, 0.42], "collar": [1, 1.05, 0.95, 0.9, 0.88]}},
+  "idle": {"lag": {"reed_far": 0, "far1": 0.45, "far2": 0.9, "far3": 1.35, "far4": 1.8, "skull_far": 2.1, "jaw_far": 2.7, "sac_far": 2.9, "crest_back": 2.6, "crest_front": 2.6, "stalks": 0.8, "reed_near": 1.9, "near1": 2.3, "near2": 2.7, "skull_near": 3, "jaw_near": 3.6, "sac_near": 3.8, "reeds": 0.4, "reeds_near": 1.2}, "breath": {"sac_far": 0.05, "sac_near": 0.06, "collar": 0.018}, "track": {"far4": 0.35, "skull_far": 0.65, "near2": 0.3, "skull_near": 0.7}}
+ }
 }

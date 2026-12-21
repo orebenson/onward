@@ -2,6 +2,21 @@
 
 Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
+## Art detail standard (owner, mandatory)
+
+All new or changed enemy and boss art, large or small, matches the detail of the rebuilt Frost Wyrm, Reed Hydra and Colossus (ART-03 to 05), approved by the owner on 2026-12-21:
+
+- Layered forms that show how the creature is built: jointed pieces, overlaps, recesses and fittings.
+- Material detail (scales, ice, reeds, stone, metal) that reads at phone size.
+- A distinct silhouette. Flat fills, a few accent lines or a recolour do not pass.
+- Jointed animation, not sliding cut-outs.
+
+Large creatures must also pass the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) and its gate. The gate does not check small enemies, so inspect their stills by eye at 390x844.
+
+## Keep the art scripts (owner)
+
+Keep the script that draws a creature in `characters/<id>/source/` and commit it. Start from the Reed Hydra's: `source/vec.py` (curves, tubes and fill helpers) and `source/art.py` (leaves, braids, plates and spines). Reuse these shapes before writing new ones. No hardcoded paths. `build.py` overwrites `parts/` and `rig.json`, and has not been rerun since it was restored, so check the diff after running it. ART-06 moves the shared helpers to `tools/`.
+
 ## Choose a template
 
 Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
@@ -93,6 +108,17 @@ For a big encounter, design an original body at normal preview size first. Use a
 Add an optional `"parents": {"fist_near": "arm_near", "arm_near": "cuirass"}` map to a creature's rig.json to chain joints. Keep `bones` as absolute rest positions. A listed joint inherits its parent's motion and then adds its own angle. An unlisted joint stays independent. Each pivot must sit on opaque art of both its own part and its parent's part at rest. The validator rejects cycles, unknown joints and disconnected pivots.
 
 `RigDetail.point(rig, bone, [x, y], pose)` in detail.js gives the position of a rest-canvas point fixed to a bone, in the same units as `points`. Equal inputs always give equal output. Pass `wind: .45` to match the game's wind-up. In Studio, set **Motion** and drag **Hold pose** to freeze one instant. **Joints** marks both fighters, with parented joints in blue. Run `python tools/validate.py --test-joints` after changing this code.
+
+### Keyed poses
+
+A parented creature can replace the wind-up and strike columns with an optional `acts` map. The Reed Hydra is the example. Rigs without it are unchanged, and `motion` still supplies idle and walk.
+
+- **Strikes.** Any key holding `rests` is a strike, chosen when that neck is the resting one. `at` lists times: 0 to 1 is the wind-up, exactly 1 is contact, 1 to 2 the recovery. `turn` gives degrees per joint at each time. `swell` gives the size of a single part, for pouches. Start and end at rest.
+- **Overlap.** `"over": {"slots": [...], "before": "reeds", "from": 0.74, "until": 1.44}` moves a crossing neck forward in the draw order. Swap while the necks are apart.
+- **Reactions.** `stagger` runs from 0 to 1 after a hit and fades out near contact. `defeat` runs from 0 to 1 and replaces the shared tumble. An interrupted attack relaxes to rest by itself.
+- **Idle.** `lag` delays each joint's sway, `breath` pulses a part, and `track` turns joints toward the hero. A strike's own `track` names the joints that keep watching.
+
+Poses only draw. Hits still come from the `strike` point and the attack timing, so pin `points` when new art would move them.
 
 ### Close-up layers and phase swaps
 
