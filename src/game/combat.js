@@ -28,6 +28,7 @@ function heroTarget(){
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
+  if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   G.dodgeT-=dt;
@@ -324,7 +325,7 @@ function killEnemy(e){
     if(e.colossal){
       G.reveal=e;e.revealTime=0;
       e.atk=e.hurt=e.ko=0;e.signature=null;e.breakable=false;
-      G.shots.length=0;G.meteorCast=G.scene=G.bossCard=G.impactFrame=null;
+      G.shots.length=0;G.meteorCast=G.scene=G.bossCard=G.impactFrame=null;G.webT=0;
       G.shake=G.zoom=G.lunge=0;
       G.hs="home";G.hx=HX;G.hitDone=true;G.atkAnim=G.chainT=0;
     }else{

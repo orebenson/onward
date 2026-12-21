@@ -29,6 +29,21 @@
    "signature": "blackhole",
    "airborne": false
   },
+  "abyssal_spider": {
+   "family": "abyssal_spider",
+   "chapter": "L5",
+   "height": 30,
+   "unlock": 18500,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.36,
+   "power": 1.6,
+   "speed": 1,
+   "windup": 1.3,
+   "recovery": 0.75,
+   "cooldown": 1.25,
+   "frontExtent": 110
+  },
   "amber_stag": {
    "family": "amber_stag",
    "style": "dash",
@@ -1348,6 +1363,43 @@
    "low": [
     169.5,
     163.0
+   ]
+  },
+  "abyssal_spider": {
+   "body": [
+    1.5,
+    63.0,
+    218.5,
+    189.0
+   ],
+   "bar": [
+    110.0,
+    63.0
+   ],
+   "hit": [
+    218.5,
+    126.0
+   ],
+   "core": [
+    110.0,
+    126.0
+   ],
+   "feet": [
+    11.8,
+    152.2,
+    189.0
+   ],
+   "low": [
+    218.2,
+    178.2
+   ],
+   "needle": [
+    212,
+    182
+   ],
+   "fang": [
+    196,
+    156
    ]
   },
   "amber_stag": {
@@ -3731,6 +3783,7 @@
   ],
   "big": [
    "abyss_leviathan",
+   "abyssal_spider",
    "amber_stag",
    "blood_harbinger",
    "bone_colossus",

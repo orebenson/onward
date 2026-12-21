@@ -33,12 +33,13 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.
 - `foreshadow` checks the 12 km threshold, field rotation, gear visibility and independent grounded drops.
-- `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm and Infernal Titan joints, the two hammer impacts, interrupt and repeat XP.
+- `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm, Infernal Titan and Abyssal Spider joints, the two hammer impacts, interrupt and repeat XP.
 - `quarryBlow` checks the L1 milestone, Sunder prerequisite, single hit on plate break, cooldown, no target and respec.
 - `giantPalm` verifies W1, Shockwave, one hit per living enemy, one form activation, empty casts and respec.
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
 - `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
+- `spiderWeb` checks the Abyssal Spider needle web, stamina pause, unblocked dodge, the double bite and web cleanup on defeat and death.
 - `mountainFoes` checks the bud, feint and raised shield tells with hit, dodge, miss and recovery, a finisher interrupt and shield blocking.
 - `mountainSets` checks six Living Mountain sets: gate, restore, flight, regen, healing, finisher, elite damage, splash range and the Living Fortress ward against a dodge, an ordinary hit and two heavies.
 - `serpentSets` checks four flying and two grounded sets, opener costs, projectile protection, shield counter and one venom charge.

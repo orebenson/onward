@@ -57,6 +57,8 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  needle:[["guillotine",1.4],["guillotine",1.78]],
+  bite:[["barrage",1.3,.95],["barrage",1.82,1.02]],
   rattle:[["guillotine",1.37,1.16],["guillotine",1.85,1.12]],
   venom:[["bloodrite",1.6],["bloodrite",2.04]],
   snap:[["guillotine",1.78],["guillotine",1.44,.91]],
@@ -83,6 +85,7 @@ function horrorCast(e){
     e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
     e.rattles=0;
   }
+  if(e.p.chapter==="L5")e.warnings=e.phase===1?["NEEDLE LEG"]:["BITE","BITE"];
   if(e.p.chapter==="L4")e.warnings=e.phase===1?["HEEL SPARKS"]:["FIST","LAVA BURST"];
   if(e.p.chapter==="L3")e.warnings=e.phase===1?["TAIL RAKE"]:["FROST BREATH","FROST SURGE"];
   if(e.p.chapter==="W1"){
@@ -242,6 +245,8 @@ function enemyContact(e,touched){
     burst(HX,GY-55,SPECIAL_INK[e.signature],12);
     const hp=G.hp;
     hitHero(e.dmg,e);
+    // A landed needle leaves a web that pauses stamina recovery. It never blocks a dodge.
+    if(e.warnings?.[e.hit-1]==="NEEDLE LEG"&&G.hp<hp&&!G.dead)G.webT=1.6;
     if(e.signature==="bloodrite"&&G.hp<hp){
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05/e.pulses);
       floatText(e.x,GY-120,"+"+Math.round(5/e.pulses)+"%","#7dff8a");
