@@ -468,7 +468,11 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Decided · more art detail (owner, 2026-12-21, important).** Existing enemies need visibly more detail in their art. Every creature art ticket must show that gain at phone size against its current art.
 
-**Decided · new enemies paused (owner, 2026-12-21).** Work on fixing existing creatures first. G5, W6, W7, W8, W9 and the releases that need them (R6–R11) are deferred, not cancelled. The ART queue continues. The 14 deferred redraws stay deferred.
+**Decided · new enemies paused (owner, 2026-12-21).** Work on fixing existing creatures first. G5, W6, W7, W8, W9 and the releases that need them (R6–R11) are deferred, not cancelled. The ART queue continues.
+
+**Decided · all redraws are back (owner, 2026-12-21).** All 14 deferred redraws are active again, so all 27 shipped expansion creatures get rebuilt: 34 ART tickets in total. This replaces the 17-build budget below for existing creatures. New creatures stay paused.
+
+**Decided · giant swords (owner, 2026-12-21).** Add a few ridiculously large swords for the hero.
 
 **Decided · 17 character builds instead of 34.** Prioritise distinctive, intricate designs. This selection supersedes the earlier full-roster redraw. Keep all shipped creatures playable. Preserve every gameplay ticket, all eight World encounters, the finale, the equipment and move schedules, and the [large enemy design standard](../rig/OUTLINE.md#large-enemy-design-standard).
 
@@ -487,7 +491,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 
 **Planning status** · Track completion in each ticket row. Each row with a ticket ID is one independently mergeable PR after its listed dependencies. The P and V headings below are design briefs, not extra PRs. Use the board IDs in branch names, test reports and the change log. The 20 remaining original expansion tickets above stay separate. No new chapter content is required to complete either workstream.
 
-**Agent A · Creature design** resumes at ART-00c. Own the appearance and animation of the 13 selected shipped creatures, rig source, Studio, visual effects and presentation. Read [the mandatory large enemy standard](../rig/OUTLINE.md#large-enemy-design-standard). The authoring agent checks generated stills without effects, repairs failures and repeats the checks independently. No owner review or approval step. Do the concept, final rig and verification in that creature's PR. Do not alter hit timing, difficulty, rewards, controls, save fields or unlocks.
+**Agent A · Creature design** resumes at ART-00c. Own the appearance and animation of all 27 shipped expansion creatures, rig source, Studio, visual effects and presentation. Read [the mandatory large enemy standard](../rig/OUTLINE.md#large-enemy-design-standard). The authoring agent checks generated stills without effects, repairs failures and repeats the checks independently. No owner review or approval step. Do the concept, final rig and verification in that creature's PR. Do not alter hit timing, difficulty, rewards, controls, save fields or unlocks.
 
 **Agent B · Gameplay** resumes at GAME-01a. Own combat simulation, progression, inventory, saves, stats UI, encounters and balance. Read [the playtest response](#playtest-response) and [the owner's notes](playtest-notes-2026-12-21.md). Use existing enemies and rigs, including for area experiments. Record any missing art as follow-up work for A. Gameplay must work with the original R5 assets throughout.
 
@@ -509,11 +513,11 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 | ART-05 | ART-00c, ART-02, GAME-01b | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | ART-03, ART-04, ART-05 | Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 
-After ART-06 each of the ten active rows in the [creature table](#full-enemy-and-boss-art-rework) is a separate PR with ART-06 as its only prerequisite. Start with Thorn Elder and Reef Widow. Keep the other ticket numbers stable.
+After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-art-rework) is a separate PR with ART-06 as its only prerequisite. Start with Thorn Elder and Reef Widow. Keep the other ticket numbers stable.
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30 | Audit the 13 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the 14 unchanged opponents for regressions. Retain shared render paths they use. Deferred tickets and future expansion content never block ART-31 or GAME-09. |
+| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Future expansion content never blocks ART-31 or GAME-09. |
 
 ###### Intricacy checks in the generation pipeline
 
@@ -639,44 +643,34 @@ The fully painted runBasic result matched the paint-skipping run exactly. Keep e
 3. **V2a · Reed Hydra pilot, counts as G2a art.** Give each neck a different chain of vertebrae, jaw hinge and throat sac. The inactive head tracks the hero and the striking neck compresses, extends and recoils. Change overlap order as the necks cross. A clipped fang or a decorative rear head cannot deal a second hit.
 4. **V2b · Frost Wyrm pilot, counts as L3 art.** Connect the planted coil to overlapping ice scutes, a flexing tail fan, hinged jaw and illuminated throat. Show frost climbing the throat before the breath, a contracting chest at release and ice shedding on stagger. Keep the tail-to-jaw handoff at grounded reach. Verify cancellation midway through the charge.
 
-**Per-creature delivery** · Each named entry below is one further art ticket. The original IDs in parentheses identify shipped encounters. Each design must pass all six static tests in the rig guide before motion work. These ten tickets plus the three pilots cover 13 existing opponents. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
+**Per-creature delivery** · Each named entry below is one further art ticket. The original IDs in parentheses identify shipped encounters. Each design must pass all six static tests in the rig guide before motion work. These 24 tickets plus the three pilots cover all 27 existing expansion opponents. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
 
 | Art ID | Creature | Defining reconstruction and movement |
 |---|---|---|
+| ART-07 (G1a) | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
+| ART-08 (G1b) | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
 | ART-09 (G1c) | Cinder Drake | Folding sail ribs, expanding chest and split jaw. Ember light runs from the ribs to the muzzle before the cone. |
+| ART-10 (G2b) | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
 | ART-11 (G2c) | Root Ox | Braided root horns and independently loaded shoulders. Two planted hoof scrapes lead into a low, heavy charge. |
 | ART-12 (G3a) | Thorn Elder | Twisting bark fingers part around a pulsing bud. Petals fold shut on interruption. |
+| ART-13 (G3b) | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
+| ART-14 (G3c) | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
 | ART-15 (G4a) | Reef Widow | Coral sockets, alternating jointed legs and serrated hook. Show tension passing along the hook limb before release. |
+| ART-16 (G4b) | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
+| ART-17 (G4c) | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
 | ART-18 (L1) | Iron Behemoth | Sliding piston sleeves, hoses and pressure valves. A seized knee vents before paired hammers recoil independently. |
+| ART-19 (L2) | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
+| ART-20 (L4) | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
 | ART-21 (L5) | Abyssal Spider | Eight alternating leg chains, layered abdomen and folding fangs. Web tension and two distinct jaw closures cue bites. |
+| ART-22 (L6) | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
+| ART-23 (L7) | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
+| ART-24 (L8) | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
 | ART-25 (L9) | Solar Sphinx | Flexing paw pads, retracting claws and articulated sun discs. A harmless feint precedes the real lens alignment and beam. |
+| ART-26 (L10) | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
 | ART-27 (W2) | World Serpent | A continuous spine drives overlapping scales behind the foreground coil. The return ripple reverses, fang embeds and venom sac empties. Unwind across distant valleys. |
+| ART-28 (W3) | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
 | ART-29 (W4) | Eternal King | Articulate the sword grip, signet hand and crown segments. Cloth and chain lag behind the leaning throne. The decree draws breath and the crown fractures on defeat. |
 | ART-30 (W5) | Abyssal One | Tapered tentacle chains compress individual suckers. Transfer weight between anchored limbs. Open layered eyelids and drain water to reveal the complete seabed creature. |
-
-<details>
-<summary>Deferred redesigns · 14 existing creatures remain playable with their current art</summary>
-
-These are archived briefs only. Exclude them from assignments, merge prerequisites and completion counts. Retain the original IDs if the owner reopens them.
-
-| Archived ID | Creature | Design brief |
-|---|---|---|
-| Deferred ART-07 (G1a) | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
-| Deferred ART-08 (G1b) | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
-| Deferred ART-10 (G2b) | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
-| Deferred ART-13 (G3b) | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
-| Deferred ART-14 (G3c) | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
-| Deferred ART-16 (G4b) | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
-| Deferred ART-17 (G4c) | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
-| Deferred ART-19 (L2) | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
-| Deferred ART-20 (L4) | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
-| Deferred ART-22 (L6) | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
-| Deferred ART-23 (L7) | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
-| Deferred ART-24 (L8) | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
-| Deferred ART-26 (L10) | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
-| Deferred ART-28 (W3) | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
-
-</details>
 
 **Future designs** · Four new creatures ship under G5, W7, W8 and W9. Build Ash Wyvern with folding wing spars, The First Dragon with a chest-to-throat ignition chain, The Devourer of Worlds with a layered consuming maw and The First Being with eight individually moving seals. Apply the complete generation checks to all four. W6 uses the shared Hollow Gaze rig.
 
@@ -951,6 +945,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Owner restored all 14 deferred redraws and asked for a few giant swords. New creatures stay paused.
 - Planning only. Owner made more enemy art detail a priority.
 - Planning only. Owner paused new enemies: G5, W6–W9 and R6–R11 deferred. Existing creature art continues.
 - Approved the [17-build creature budget](#approved-creature-budget). Deferred 14 redraws and two future field foes. W6 reuses Hollow Gaze. Kept the generation checks, gameplay queue, progression and existing roster intact.
