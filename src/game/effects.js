@@ -601,7 +601,18 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="VENOM"){
+  if(move==="NEEDLE LEG"||move==="BITE"){
+    const bite=move==="BITE",part=bite?"fang":"needle",v=RIG.chars[e.rig].parts[part];
+    c.strokeStyle="#9d8cff";c.lineWidth=4+8*q;
+    c.beginPath();c.ellipse(HX,GY-8,30+q*60,9,0,0,TAU);c.stroke();
+    if(bite){
+      c.translate(HX+420*(1-drop),GY-70);c.scale(-4,4);
+      c.drawImage(RIG.imgs[e.rig+"/"+part],-v.size[0]*.8,-v.size[1]*.5,...v.size);
+    }else{
+      c.translate(HX,GY-560*(1-drop));c.scale(-4,4);
+      c.drawImage(RIG.imgs[e.rig+"/"+part],-v.size[0]*.85,-v.size[1],...v.size);
+    }
+  }else if(move==="VENOM"){
     const x=p.x+(HX-p.x)*drop,y=p.y-125+drop*139;
     c.strokeStyle="#77d542";c.lineWidth=5;
     c.fillStyle="#d8ff53";c.beginPath();

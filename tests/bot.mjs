@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -1630,7 +1630,35 @@ async function mountainFoes(){
   return {sizes,blocked,open};
 }
 
-const cases = {mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function spiderWeb(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"abyssal_spider"),phases=RIG.chars.abyssal_spider.colossal;
+  Object.assign(G,{dist:18500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!beastBosses().includes("abyssal_spider")&&!Object.values(CHAPTER_RIGS).includes("abyssal_spider"),"Released early");
+  // A dodged needle leaves no web.
+  beginAttack(e);if(e.breakable)beginAttack(e);
+  e.atk=e.hits[0]-.05;dodgeTap();updateEnemy(e,.06,0,null);
+  check(G.dodged&&!(G.webT>0),"Web after a dodge");
+  // A landed needle webs the lane: stamina pauses, dodge still answers.
+  Object.assign(G,{hs:"home",inv:0,dodgeT:-9});beginAttack(e);beginAttack(e);
+  e.atk=e.hits[0]-.05;updateEnemy(e,.06,0,null);check(G.webT>0,"No web");
+  G.stamina=10;G.lastTap=-9;update(.2);check(G.stamina===10,"Stamina recovered in web");
+  G.dodgeT=-9;dodgeTap();check(G.hs==="dodge"&&G.inv>0,"Web locked the dodge");
+  // Second phase: dodging the first bite leaves the second dangerous.
+  Object.assign(G,{hs:"home",inv:0,dodgeT:-9,webT:0,hp:stats.maxHp});
+  e.hp=.5*e.maxHp;updateColossal(e);
+  beginAttack(e);if(e.breakable)beginAttack(e);
+  check(e.hits.length===2&&e.warnings.join()==="BITE,BITE","Double bite");
+  e.atk=e.hits[0]-.05;dodgeTap();updateEnemy(e,.06,0,null);check(G.hp===stats.maxHp,"First bite landed");
+  Object.assign(G,{hs:"home",inv:0});e.atk=e.hits[1]-.05;updateEnemy(e,.06,0,null);
+  check(G.hp<stats.maxHp,"Second bite missing");
+  G.webT=1;killEnemy(e);check(!G.webT,"Web outlived the spider");
+  G.webT=1;die();check(!G.webT,"Web survived death");
+  return {web:1.6};
+}
+
+const cases = {spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

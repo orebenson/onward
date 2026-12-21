@@ -1,0 +1,191 @@
+{
+  "id": "abyssal_spider",
+  "combat": {
+    "family": "abyssal_spider",
+    "chapter": "L5",
+    "height": 30,
+    "unlock": 18500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.36,
+    "power": 1.6,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 110
+  },
+  "enemy": "big",
+  "parts": {
+    "legs_far": {
+      "bone": "legs_far",
+      "size": [
+        142,
+        110
+      ],
+      "anchor": [
+        72,
+        48
+      ],
+      "rotation": 0
+    },
+    "abdomen": {
+      "bone": "abdomen",
+      "size": [
+        122,
+        100
+      ],
+      "anchor": [
+        62,
+        56
+      ],
+      "rotation": 0
+    },
+    "legs_near": {
+      "bone": "legs_near",
+      "size": [
+        146,
+        117
+      ],
+      "anchor": [
+        105,
+        59
+      ],
+      "rotation": 0
+    },
+    "cephalo": {
+      "bone": "cephalo",
+      "size": [
+        76,
+        56
+      ],
+      "anchor": [
+        32,
+        36
+      ],
+      "rotation": 0
+    },
+    "needle": {
+      "bone": "needle",
+      "size": [
+        75,
+        119
+      ],
+      "anchor": [
+        6,
+        50
+      ],
+      "rotation": 0
+    },
+    "fang": {
+      "bone": "fang",
+      "size": [
+        55,
+        43
+      ],
+      "anchor": [
+        19,
+        14
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "legs_far": [
+      96,
+      128
+    ],
+    "abdomen": [
+      62,
+      118
+    ],
+    "legs_near": [
+      112,
+      132
+    ],
+    "cephalo": [
+      138,
+      124
+    ],
+    "needle": [
+      150,
+      116
+    ],
+    "fang": [
+      166,
+      136
+    ]
+  },
+  "draw_order": [
+    "legs_far",
+    "abdomen",
+    "legs_near",
+    "cephalo",
+    "needle",
+    "fang"
+  ],
+  "motion": {
+    "legs_far": [
+      0,
+      -8,
+      0
+    ],
+    "abdomen": [
+      1,
+      3,
+      -4
+    ],
+    "legs_near": [
+      0,
+      8,
+      0
+    ],
+    "cephalo": [
+      2,
+      4,
+      6
+    ],
+    "needle": [
+      2,
+      6,
+      16
+    ],
+    "fang": [
+      3,
+      4,
+      20
+    ]
+  },
+  "prepare": {
+    "legs_far": 0,
+    "abdomen": 6,
+    "legs_near": 0,
+    "cephalo": -6,
+    "needle": -24,
+    "fang": -18
+  },
+  "points": {
+    "needle": [
+      212,
+      182
+    ],
+    "fang": [
+      196,
+      156
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "needle",
+      "pattern": "needle",
+      "label": "NEEDLE LEG"
+    },
+    {
+      "at": 0.5,
+      "point": "fang",
+      "pattern": "bite",
+      "label": "DOUBLE BITE"
+    }
+  ]
+}

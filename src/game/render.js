@@ -77,6 +77,13 @@ function render(){
     for(let i=0;i<6;i++)c.lineTo(61*Math.sin(i*TAU/6),68*Math.cos(i*TAU/6));
     c.closePath();c.fill();c.stroke();c.restore();
   }
+  if(G.webT>0&&!ink){
+    c.save();c.translate(hx,GY-4);c.globalAlpha=Math.min(1,G.webT*2)*.85;
+    c.strokeStyle="#e8e2ff";c.lineWidth=2;
+    for(let i=0;i<8;i++){c.beginPath();c.moveTo(0,0);c.lineTo(52*Math.cos(i*TAU/8),12*Math.sin(i*TAU/8));c.stroke()}
+    for(const r of [.35,.7,1]){c.beginPath();c.ellipse(0,0,52*r,12*r,0,0,TAU);c.stroke()}
+    c.restore();
+  }
   if(G.form&&!ink)drawForm(c,hx,hy);
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY-2,25,5,0,0,TAU);c.fill();
