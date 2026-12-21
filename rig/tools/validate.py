@@ -22,6 +22,7 @@ assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right
 anatomy={
  'world_serpent':{'tail','neck','crown','coil','fang','skull'},
  'living_mountain':{'ridge','cliff','eyes','fault','chin','thumb'},
+ 'eternal_king':{'throne','robe','head','sword','boot','hand'},
  'drowned_idol':{'base','arm_far','body','head','arm_near','chain'},
  'thunder_golem':{'leg_far','arm_far','leg_near','torso','head','arm_near'},
  'mountain_troll':{'leg_far','arm_far','leg_near','belly','head','arm_near'},
