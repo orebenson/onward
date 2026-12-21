@@ -281,7 +281,7 @@ function updateFx(dt){
   for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)));
   G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
   for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
-  const boss=G.enemies.find(e=>e.boss);
+  const boss=G.enemies.find(e=>e.boss||e.p.greater);
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
   if(boss&&(!boss.colossal||G.reveal)){

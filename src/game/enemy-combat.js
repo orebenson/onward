@@ -41,6 +41,7 @@ function horrorCast(e){
   for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
   e.pulses=e.hits.length;
   e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
+  if(e.rig==="bell_knight")e.chimes=0;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 function castProgress(e){
@@ -116,6 +117,7 @@ function beginAttack(e){
   }
   if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
+  if(e.rig==="bell_knight")e.chimes=0;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 // Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
@@ -139,7 +141,25 @@ const SIGNATURE_BEATS={
   whirlwind:[0,.16],storm:[0,.09,.18],barrage:[0,.06,.12,.18],
   tempest:[0,.17],cataclysm:[0,.12,.2]
 };
+// Greater foes share one contact frame and one damage event. The drake
+// breathes to a fixed point on the lane, even if the hero dodges away.
+function fieldPoint(e,key){
+  const [x,y]=rigPt(e.rig,key),[gx,gy]=RIG.master.ground,k=foeScale(e);
+  return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
+}
 function enemyContact(e,touched){
+  if(e.p.greater){
+    const end=fieldPoint(e,"strike"),mouth=rigPt(e.rig,"mouth");
+    if(mouth){
+      G.fx.push({k:"breath",...fieldPoint(e,"mouth"),end,t:0});
+      sfx("roar");
+    }else{
+      impact(end.x,end.y,2);
+      sfx(e.rig==="quarry_guard"?"slam":"swing");
+    }
+    if(end.x-(mouth?114:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg,e);
+    return;
+  }
   if(e.signature){
     if(e.ritual)e.breakable=false;
     if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
@@ -194,6 +214,10 @@ function updateEnemy(e,dt,scroll,front){
   if(ranged(e)&&!changing&&!e.atk&&e.hopCd<=0&&(e.hops||0)<HOP_MAX&&e.x-G.hx<stop*.62){e.hops=(e.hops||0)+1;e.hop=HOP_T;e.hopCd=HOP_REST;e.guarding=false;sfx("swing");burst(e.x,GY-3,"#d9c9a5",6);return}
   if(e.atk>0){
     e.atk+=dt;
+    if(e.rig==="bell_knight"&&e.chimes<2&&e.atk>=e.wind*(.15+.38*e.chimes)){
+      e.chimes++;sfx("bell");
+      G.fx.push({k:"chime",...fieldPoint(e,"bell"),t:0});
+    }
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
       // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
       // contact, then whiffs (a dodge pulls the hero out of it). No fresh tip (unarmed creature, headless) keeps the old timing.
@@ -295,9 +319,9 @@ function drawEnemy(c,e,t,noBar,ink){
   c.restore();
   c.filter="none";c.restore();
   if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=e.colossal?W*.7:dx,bw=e.boss?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=e.colossal?W*.7:dx,bw=e.boss||e.p.greater?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
   c.save();
-  if(e.boss){
+  if(e.boss||e.p.greater){
     const k=1+G.pullback;
     c.translate(ex,by);c.scale(k,k);c.translate(-ex,-by);
   }
