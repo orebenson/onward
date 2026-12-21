@@ -461,3 +461,34 @@ function drawFx(c){
   }
   c.restore();
 }
+
+// The closing ring and the descending rig part share the damage clock.
+function drawChapterTell(c,e){
+  const phase=e.colossal[e.phase-1],p=partImpact(e);
+  c.save();
+  c.lineWidth=4;c.strokeStyle="#ffe39a";
+  c.beginPath();c.arc(p.x,p.y,19,0,TAU);c.stroke();
+  if(e.atk&&e.hit<e.hits.length){
+    const q=castProgress(e),r=40+120*(1-q);
+    const hammer=phase.pattern==="hammer";
+    c.strokeStyle=e.breakable?"#7dffda":e.hit?"#ffad33":"#ff4df5";
+    c.lineWidth=6;
+    c.beginPath();c.ellipse(HX,GY-5,r,.2*r,0,0,TAU);c.stroke();
+    c.beginPath();c.arc(HX,GY-52,r,-Math.PI/2,TAU*q-Math.PI/2);c.stroke();
+    if(hammer){
+      c.beginPath();c.ellipse(HX,GY-5,r+12,.2*r+6,0,0,TAU);c.stroke();
+    }
+  }
+  if(e.atk){
+    const last=e.hits[e.hit-1],elapsed=e.atk-last;
+    const retract=elapsed>=0&&elapsed<.24;
+    if(!retract&&e.hit>=e.hits.length){c.restore();return}
+    const hammer=phase.pattern==="hammer";
+    const part=hammer?((retract?e.hit-1:e.hit)?"ram_near":"ram_far"):"boot_far";
+    const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
+    const drop=retract?1-elapsed/.24:clamp((castProgress(e)-.72)/.28,0,1);
+    c.translate(HX,GY-(reducedEffects?260:460)*(1-drop*drop));
+    c.scale(-13,13);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
+  }
+  c.restore();
+}

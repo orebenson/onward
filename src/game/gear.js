@@ -291,7 +291,7 @@ $("#look").addEventListener("click",e=>{if(dragMoved){e.stopPropagation();e.prev
 // Bestiary (plan step 6): one card per boss in unlock order. Defeating one in the campaign records it in S.beast (kill count);
 // unseen bosses show as black silhouettes with the distance they appear at. Practice never writes it.
 const beastIcons={};
-function beastBosses(){const m=RIG.manifest;return[...m.enemies.big].filter(id=>RIG.chars[id]&&m.combat[id]).sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock)}
+function beastBosses(){const m=RIG.manifest;return[...m.enemies.big].filter(id=>RIG.chars[id]&&m.combat[id]&&(!m.combat[id].chapter||CHAPTER_RIGS[m.combat[id].chapter]===id)).sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock)}
 function beastIcon(img){
   const id=img.dataset.id;if(beastIcons[id]){img.src=beastIcons[id];return}
   rigLoad(id).then(()=>{

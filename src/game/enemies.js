@@ -9,7 +9,7 @@ function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
   const reserved=boss?Object.values(CHAPTER_RIGS):[];
-  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
   if(!pool.length)return null;
   if(boss)pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
   return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);
@@ -58,7 +58,7 @@ function exposePart(e,key){
 }
 function partImpact(e){
   if(!e.contact)return null;
-  return {x:e.x+e.ko+(e.step||0)-foeFront(e),y:GY+(e.contact[1]-RIG.master.ground[1])*foeScale(e)};
+  return {x:e.x+e.ko+(e.step||0)-foeFront(e),y:GY+(e.focusY||0)+(e.contact[1]-RIG.master.ground[1])*foeScale(e)};
 }
 // A towering enemy's wings can project far beyond its legs. Meet the sword
 // at the lower silhouette while keeping the whole creature in the camera.
@@ -129,7 +129,7 @@ const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
 function bossScale(id,p){
   const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
-  const ratio=({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
+  const ratio=p.height??({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
     Math.min(6,1.7+p.unlock/1500+(p.unlock>=3500?.65:0));
   return Math.max(p.scale,ratio*height("samurai")/height(id));
 }

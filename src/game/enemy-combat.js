@@ -27,6 +27,8 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  piston:[["meteor",1.28],["meteor",1.65]],
+  hammer:[["guillotine",1.16,.92],["guillotine",1.72,1.04]],
   knight:[["guillotine",1.2,.86],["tempest",1.68,1.12,.88]],
   dragon:[["meteor",1.05],["cataclysm",1.65,.96]],
   eye:[["barrage",.95,1.22],["blackhole",1.55,.84]],
@@ -41,7 +43,6 @@ function horrorCast(e){
   for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
   e.pulses=e.hits.length;
   e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
-  if(e.rig==="bell_knight")e.chimes=0;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 function castProgress(e){
@@ -61,15 +62,20 @@ function startColossal(e,phases){
   e.style="slam";
   e.moving=false;
   e.unyielding=true;
-  exposePart(e,phases[0].point);
+  focusColossal(e,phases[0]);
   e.x=HX+heroReach(e)-2;
   e.cd=e.cdMax=BOSS_INTRO;
+}
+function focusColossal(e,phase){
+  if(!exposePart(e,phase.point)||!e.p.chapter)return;
+  // Lower the selected joint into the strike plane, clipping below the lane.
+  e.focusY=(RIG.master.ground[1]-e.contact[1])*foeScale(e)-60;
 }
 function updateColossal(e){
   if(e.dead)return;
   while(e.phase<e.colossal.length&&e.hp<=e.maxHp*e.colossal[e.phase].at){
     const phase=e.colossal[e.phase++];
-    exposePart(e,phase.point);
+    focusColossal(e,phase);
     e.atk=e.hit=e.cycle=0;
     e.breakable=e.guarding=false;
     e.signature=null;
@@ -287,7 +293,13 @@ function drawEnemy(c,e,t,noBar,ink){
   const toW=ink?null:c.getTransform().inverse(); // world space, to record the weapon tip: muzzle for shooters, contact for melee
   const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
   const dx=e.x+e.ko+(e.step||0);
-  c.save();pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
+  c.save();
+  const focused=e.colossal&&e.p.chapter&&!e.dead;
+  if(focused){
+    c.beginPath();c.rect(-VIEW_W,-GY*3,VIEW_W*4,GY*4);c.clip();
+    c.translate(0,e.focusY);
+  }
+  pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
   if(e.revealTime!=null){
     c.globalAlpha=clamp((1.8-e.revealTime)/.35,0,1);
@@ -303,22 +315,22 @@ function drawEnemy(c,e,t,noBar,ink){
     if(flight)c.translate(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
     if(e.move==="pounce"||e.move==="dash")c.translate(14*pose,-Math.max(0,pose)*10);
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
-    if(e.style==="slam")c.translate(0,Math.min(0,pose)*12);
+    if(!focused&&e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
-    if(e.hurt){
+    if(e.hurt&&!focused){
       // Keep recoil from throwing an entire wing out of frame on a critical hit.
       const recoil=e.hurt/Math.max(1,s/2);
       c.translate(-recoil*44,0);c.scale(1+recoil*.5,1-recoil*.5);
     }
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();
-  if(noBar||e.dead>0||G.scene?.targets?.includes(e))return;
+  if(focused||noBar||e.dead>0||G.scene?.targets?.includes(e))return;
   const ex=e.colossal?W*.7:dx,bw=e.boss||e.p.greater?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
   c.save();
   if(e.boss||e.p.greater){
