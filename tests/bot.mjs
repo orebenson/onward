@@ -1730,7 +1730,35 @@ async function worldThree(){
   return views;
 }
 
-const cases = {worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function rootChoir(){
+  const {check}=bot;
+  S.lvl=80;S.chapter.cleared=11;
+  Object.assign(S.stats,{str:4,vit:6,guard:4,recovery:4});
+  renderStats();check(!unlocked(STAT.rootchoir),"Premature choir");
+  S.chapter.cleared=12;S.stats.recovery=3;renderStats();
+  check(!unlocked(STAT.rootchoir),"Missing prerequisite");
+  S.stats.recovery=4;renderStats();
+  $("button[data-s=rootchoir][data-d='1']").click();
+  check(stats.moves.rootchoir===1,"Cannot learn");
+  G.enemies=[];G.nextSpawn=Infinity;
+  // Pulses heal on the game clock and clamp to max HP.
+  G.hp=Math.round(stats.maxHp*.5);const start=G.hp;
+  useMove("rootchoir");const cd=G.cd.rootchoir;useMove("rootchoir");
+  check(cd>0&&G.choir?.left===3&&G.cd.rootchoir===cd,"Cast");
+  const heals=[];
+  for(let i=0;i<60;i++){const hp=G.hp;heroCombat(null,1/30);if(G.hp>hp)heals.push(G.hp-hp)}
+  check(heals.length===3&&!G.choir,"Pulse count "+heals);
+  G.hp=stats.maxHp-1;G.cd.rootchoir=0;useMove("rootchoir");
+  for(let i=0;i<60;i++)heroCombat(null,1/30);
+  check(G.hp===stats.maxHp,"Overheal "+G.hp);
+  // A recast restarts the pulses, death clears them.
+  G.hp=start;fireMove("rootchoir",1);heroCombat(null,.35);fireMove("rootchoir",1);check(G.choir.left===3,"Stacked choir");
+  die();check(!G.choir,"Choir survived death");
+  $("#respec").click();check(!stats.moves.rootchoir,"Respec");
+  return {cd,heals};
+}
+
+const cases = {rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

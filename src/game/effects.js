@@ -64,6 +64,7 @@ function drawImpactFrame(c,frame){
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
   icemantle:"#9fefff",
+  rootchoir:"#8fe36a",
   serpentwake:"#5bffba",
   giantpalm:"#7dffda",
   quarryblow:"#ffbe4e",
@@ -194,6 +195,16 @@ function drawScene(c,scene=G.scene){
       }
       break;
     }
+    case "rootchoir":
+      // Roots rise in a ring around the hero.
+      c.translate((G.hx??HX)-x,GY-y);
+      for(let i=0;i<7;i++){
+        const a=(i-3)*.32;
+        c.beginPath();c.moveTo(i*14-42,0);
+        c.quadraticCurveTo(Math.sin(a)*90,-60*spread,Math.sin(a)*58,-130*spread);trace(7-Math.abs(i-3));
+      }
+      arc(40+spread*40,.3,0,TAU,6);
+      break;
     case "icemantle":
       c.translate((G.hx??HX)-x,GY-y-45);
       for(let i=0;i<6;i++){
