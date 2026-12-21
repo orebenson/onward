@@ -277,6 +277,7 @@ function followThrough(tgt,weapon,stroke){
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
+  deepcurrent:{m:2.6,front:1,t:"DEEP CURRENT"},
   royalguard:{m:1,t:"ROYAL GUARD"},
   icemantle:{m:0,t:"ICE MANTLE"},
   rootchoir:{m:1.5,t:"ROOT CHOIR"},
@@ -342,7 +343,9 @@ function fireMove(id,L,landing=false){
   if(id==="tempest")startScene(id,G.enemies.find(e=>!e.dead)||{x:W*.6,size:1});
   if(id==="tempest"){const o=Object.keys(stats.moves).filter(k=>MOVES[k]&&k!=="blackhole");for(let i=0;i<2&&o.length;i++)fireMove(o[rint(0,o.length-1)],L);return}
   const M=MOVES[id],alive=G.enemies.filter(e=>e.dead<=0);if(!M)return;
-  const aim=alive[0]||{x:W*.6,size:1}; // no enemy: the move still plays, it just hits nothing
+  // Front moves aim at the nearest foe on the lane, whatever its order in the list or its height.
+  const front=M.front&&alive.length?alive.reduce((a,b)=>b.x<a.x?b:a):null;
+  const aim=front||alive[0]||{x:W*.6,size:1}; // no enemy: the move still plays, it just hits nothing
   if(id==="blackhole"){
     startScene(id,aim);
     const scene=G.scene;
@@ -379,7 +382,7 @@ function fireMove(id,L,landing=false){
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1)*healGain());
-  const targets=M.a?alive:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?L>>1:0); // arcs: a fixed count that ranks never extend
+  const targets=M.a?alive:front?[front]:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?L>>1:0); // arcs: a fixed count that ranks never extend
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
