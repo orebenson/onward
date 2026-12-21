@@ -88,7 +88,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
   - Enemy melee damage lands when the drawn weapon tip touches the hero (up to 0.2 s after the windup ends, else it whiffs, so a dodge pulls you out of it). The red attack-bar flash still warns first. Unarmed creatures keep the windup timing.
   - Health bars of foes waiting at the back of the pile fade to 40%; the front and attacking foes stay solid.
   - Chained taps ease from the blade's current pose over 0.09 s instead of snapping back to the wind-up, so double and triple taps read as one flowing string.
-  - Special moves stay pinned at the top of STATS (usable ones first), so new unlocks never push them down.
+  - Special moves stay pinned at the top of STATS (usable ones first), so new unlocks never push them down. Order (owner, 2026-12-21): unlocked moves, then unlocked stats (newest first, base stats last), then every locked row (locked moves, then the next-up locked stats, then "more to discover"); a locked row never sits above an unlocked one.
   - A shooter only queues behind melee foes already ahead of it, so a late arrival walks past instead of teleporting it back.
   - Bot check (headless, so enemy hits use the old timing; no dodging, 300 s, balanced, tap every 0.5 s): 1.06–1.13 km, 4–7 deaths. Harder than before because waves now arrive whole.
 - Zoomed-out view (owner, 2026-12-19, proposed): the combat view shows 520 world px across (was 440), about 15% further out, so a full pile, its step-ins and the shooters behind it fit on a portrait phone with room to read them.
