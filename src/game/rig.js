@@ -131,8 +131,7 @@ function rigDraw(c,x,y,scale,L,o){
   for(const [im,v,M] of ly){
     c.save();c.transform(M.a,M.b,M.c,M.d,M.e,M.f);
     if(o.weaponTip&&im===RIG.imgs[L.weapon+"/weapon"]){
-      const tipX=v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0];
-      o.weaponTip(c.getTransform().transformPoint(new DOMPoint(tipX,0)));
+      o.weaponTip(c.getTransform().transformPoint(new DOMPoint(...weaponEnd(v))));
     }
     c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore();
   }

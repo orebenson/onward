@@ -101,7 +101,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
   - Waves arrive together as one group (sizes up to 5 from 450 m and 6 from 800 m), and up to 6 foes can be alive at once (was 4).
   - Combat text stacks: each pop near still-fresh ones starts a row higher, zigzagging, so a busy fight builds a tower of numbers up the screen. The owner likes the floating text (damage, CRIT, DODGE, MISS) and wants more of it.
   - A swing that passes without touching plays a soft whoosh, leaves a pale streak and pops a grey MISS.
-  - Enemy melee damage lands when the drawn weapon tip touches the hero (up to 0.2 s after the windup ends, else it whiffs, so a dodge pulls you out of it). The red attack-bar flash still warns first. Unarmed creatures keep the windup timing.
+  - Enemy melee damage lands when the weapon tip or leading limb touches the hero (up to 0.2 s after the windup ends, else it whiffs, so a dodge pulls you out of it). The red attack-bar flash still warns first. Contact is sampled on the game clock from the same pose that is drawn, so frame rate and skipped drawing do not change it.
   - Health bars of foes waiting at the back of the pile fade to 40%; the front and attacking foes stay solid.
   - Chained taps ease from the blade's current pose over 0.09 s instead of snapping back to the wind-up, so double and triple taps read as one flowing string.
   - Special moves stay pinned at the top of STATS (usable ones first), so new unlocks never push them down. Order (owner, 2026-12-21): unlocked moves, then unlocked stats (newest first, base stats last), then every locked row (locked moves, then the next-up locked stats, then "more to discover"); a locked row never sits above an unlocked one.
@@ -468,21 +468,23 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 7 of 52 active tickets (13%).** Art 5 of 34 (ART-00, 00b, 00c, 01, 02). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 8 of 52 active tickets (15%).** Art 5 of 34 (ART-00, 00b, 00c, 01, 02). Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| GAME-01b | `backup/game-01b` | Partial |
+| ART-03 | `backup/art-03` | Started |
+| ART-04 | `backup/art-04` | Started |
+| ART-05 | `backup/art-05` | Started |
 
-**Known issues.** The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
-1. GAME-01b. It unblocks the Colossus and Frost Wyrm pilots. Reed Hydra (ART-04) can start now.
+1. Done: GAME-01b and the close-layer design gate.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords: done (not counted as a ticket). Owner decided to keep their long reach.
@@ -547,6 +549,14 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 **Agent B · Gameplay** resumes at GAME-01a. Own combat simulation, progression, inventory, saves, stats UI, encounters and balance. Read [the playtest response](#playtest-response) and [the owner's notes](playtest-notes-2026-12-21.md). Use existing enemies and rigs, including for area experiments. Record any missing art as follow-up work for A. Gameplay must work with the original R5 assets throughout.
 
 **Shared boundary** · Work in separate branches or worktrees based on merged main. B owns attack timing and collision logic in `enemy-combat.js`. A owns its drawing functions and the visual layers in `effects.js`. B publishes the game-time beat, windup, contact interval and damage result. A consumes those values and supplies deterministic rig geometry in the same coordinate system as the existing sockets. Until both changes land, retain the existing timing interface and contact fallback for unmigrated rigs. Keep a single authoritative damage event per beat. No renderer-side hit decisions or new gameplay dependency on Studio. GAME-01b owns the integration test for that contract and can use an existing fixture. ART-03 is its first consumer on a rebuilt boss.
+
+**Timing contract (GAME-01b)** · All times are game-time seconds. Drawing reads these and decides nothing.
+
+- `attackBeat(e)` gives the beat in progress or null: `beat` index, `start`, `at` (blow due), `from` and `until` (contact interval) and `windup` from 0 to 1. `start`, `at`, `from` and `until` are on `e.atk`, the time since the windup began.
+- `strikePoint(e,atk)` gives the lane position of the weapon tip or leading limb at that moment. `actorShift` holds the drawn body movement and is shared with `drawEnemy`, so change it there, never in one place only. `heroTip(a)` and `heroSwing(a)` do the same for the hero.
+- `e.result` is the single outcome of the latest beat: `beat`, `time` on `G.t`, `outcome` and the contact point `x`, `y` when sampled. Outcomes are `hit`, `dodge`, `blocked` (no HP lost), `miss`, or `launched` until that beat's projectile lands. It clears when the next attack begins.
+- Ordinary melee waits up to 0.2 s for contact, then misses. Casts, including every chapter phase, signature moves, shots, ground slams, explosions and greater foes still resolve exactly on the beat with their existing reach. ART-03 can draw from `attackBeat` without changing that.
+- Limb rigs whose contact pose falls short of their own stance get the shortfall credited (`limbCredit`). Thunder Revenant is the largest at about 36 px. A rebuild that reaches its stance needs no credit.
 
 **Merge discipline** · Each PR must run without the other agent's unmerged branch. Scope edits to owned functions, one board row and one change-log entry. For a shared file, merge the first ready PR, rebase the other and rerun the affected checks. The author whose change requires assembly regenerates outputs last from rebased sources, including Studio if extracted combat code changed. Never resolve generated files by choosing one side. If a prerequisite is missing, pick another ready row. Keep each save change backward readable and each visual migration independently reversible. Apply the [common PR checks](#how-to-take-one-piece) to every ticket.
 
@@ -655,7 +665,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 |---|---|---|
 | GAME-00 | R5 | Complete.  P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
 | GAME-01a | GAME-00 | Complete.  P1 dodge protection. Align the visible window and protection, give success feedback once, preserve rest and later beats. Demonstrate boundary tests on original art. |
-| GAME-01b | GAME-01a | P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
+| GAME-01b | GAME-01a | Complete.  P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
 | GAME-02 | GAME-00 | P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
 | GAME-03a | GAME-01a | P3 Flurry. Ship the learned move using the shared attack-cost calculation. Test activation at zero stamina, expiry and discounts. Keep damage and dodge unchanged. |
 | GAME-03b | GAME-03a | P3 stamina readability. Compare a threshold and readiness indicator on phone, including exhausted, discounted and free swings. Leave costs unchanged pending evidence. |
@@ -1023,6 +1033,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - The design gate now measures close-up layers and phase swaps as the game draws them. Changed close art or swaps make an inspection stale, and the crop reports the coarsest layer from its real pixels, overlays included. Limits, legacy exemptions and runtime are unchanged.
 - ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
+- GAME-01b Contact is sampled on the game clock for enemy weapons, limbs and projectiles and for the hero's swings, never from the last drawn frame. A limb that visibly misses now deals no damage. Published the [timing contract](#two-agent-ticket-board) and the `contactClock` scenario. Over seeds 17, 23 and 41 dodging runs end at about the same distance (runDodge 546–552 m before, 561–569 m now). Attack-only runs fall a little sooner (303–351 m before, 235–305 m now). Short-reach foes at the back of a pile sometimes whiff, limbs included. Retune under GAME-07a.
 - GAME-01a Dodge protection now lasts the whole visible 0.4 s hop. A blow due mid-dodge resolves at once, so it cannot land after the hop back, and a meteor cast no longer freezes the dodge. Success gives one label, refund and afterimage (outline with reduced effects). Added the `dodgeWindow` scenario. A frame-perfect dodge bot now goes further (seed 17 runDodge 430 to 546 m, runBoth died at 1,633 m, now survives 2,200 m); retune under GAME-07a.
 - Added three giant swords, Gatebreaker, Glacier Tomb and Noonfall, as Legendary boss drops (Proposed, see [Rare gear and flight](#rare-gear-and-flight)). Existing move classes and stat budget. Giant blades stop at the ground on a downswing. Passed giantSwords and a frame-by-frame look at 390×844.
 - Planning only. Owner restored all 14 deferred redraws and asked for a few giant swords. New creatures stay paused.

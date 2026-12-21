@@ -43,15 +43,22 @@ function heroCombat(tgt,dt){
   if(G.hs==="combo"){
     const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
     const fin=G.combo===2,d=sd*(fin?1.3:1);
+    const from=G.swT;
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?12:6)*Math.sin(Math.PI*G.atkAnim))-G.hx)*Math.min(1,dt*18); // every swing steps into the target, the finisher further
     // the swing lands about a third in, so a tap is felt at once; with nothing in reach it simply whiffs
-    // Damage lands when the drawn weapon tip touches the target's body; a swing that passes without touching whiffs.
-    // Headless (no frame drawn, so no fresh tip) falls back to the reach check a third of the way in.
+    // Damage lands when the weapon tip touches the target's body; a swing that passes without touching whiffs.
+    // The tip is sampled on the game clock through the whole frame, so slow or skipped drawing changes nothing.
+    // Without rig art (and in Rig Studio) it falls back to the reach check a third of the way in.
     if(!G.hitDone&&G.swT>=d*.15){
-      const fresh=G.tip&&G.t-G.tip.t<.07,front=live?tgt.x+tgt.ko+(tgt.step||0)-foeFront(tgt):Infinity;
-      if(fresh?G.tip.x>=front:G.swT>=d*.36){G.hitDone=true;if(live&&(fresh||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
-      else if(fresh&&G.swT>=d*.75){G.hitDone=true;whiff()}
+      const front=live?tgt.x+tgt.ko+(tgt.step||0)-foeFront(tgt):Infinity,end=Math.min(G.swT,d*.75);
+      let tip=null,touched=false;
+      if(G.stamina!=null)for(let t=clamp(from,d*.15,end);;t=Math.min(end,t+CONTACT_STEP)){
+        tip=heroTip(t/d);
+        if(!tip||(touched=tip.x>=front)||t>=end)break;
+      }
+      if(tip?touched:G.swT>=d*.36){G.hitDone=true;if(live&&(tip||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
+      else if(tip&&G.swT>=d*.75){G.hitDone=true;whiff()}
     }
     if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
   }
@@ -91,7 +98,7 @@ function attackTap(){
   const tgt=heroTarget();
   const w=S.look.weapon;
   const interval=stats.atkInt*(WEAPON_COMBAT[w]?.interval??1)*(ARMOUR_COMBAT[S.look.armour]?.interval??1)*(G.mod==="chill"?1.2:1);
-  const chained=G.hs==="combo";G.blendPose=chained?G.lastPose??null:null;G.blendRot=chained?G.lastRot??null:null;
+  const last=G.hs==="combo"&&G.stamina!=null?heroSwing():null;G.blendPose=last?.pose??null;G.blendRot=last?.rot??null;
   if(G.chainT>0&&G.combo<2)G.combo++;
   else{G.combo=0;G.exchange=chooseExchange(tgt);G.exchangeWeapon=w;G.exchangeInterval=interval}
   if(!tgt||tgt.x-G.hx>heroReach(tgt,w))G.lunge=LUNGE_T; // nothing in reach: the tap also dashes the hero a step forward
@@ -100,11 +107,32 @@ function attackTap(){
 }
 // Miss feedback (owner, 2026-12-19): a softer whoosh, a pale fading streak along the swing and a grey MISS.
 const BLEND_T=.09;
-function heroPose(stroke,bq,ink){
-  let p=weaponStrokePose(stroke,G.atkAnim);
-  if(p!==undefined)p=Math.min(p,WEAPON_COMBAT[G.exchangeWeapon]?.poseMax??p); // giant blades stop at the ground instead of sinking off screen
-  if(G.blendPose!=null&&bq<1)p=G.blendPose+(p-G.blendPose)*bq;
-  if(!ink)G.lastPose=p;return p;
+// The swing's body transform and weapon pose at progress a (0..1). Render draws it and heroTip measures it.
+function heroSwing(a=G.atkAnim){
+  const stroke=G.exchange?.[G.combo],swing=stroke?Math.sin(Math.PI*a):0,k=G.combo===2?1.5:1;
+  const d=Math.min(.28,(G.exchangeInterval??stats.atkInt)*.8)*(G.combo===2?1.3:1);
+  // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
+  // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
+  const bq=G.blendPose!=null?clamp(Math.min(G.swT,a*d)/BLEND_T,0,1):1;
+  // anticipation then follow-through, stronger on the finisher; pivot on the feet
+  let sx=1,sy=1,r=0;
+  if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
+  let rot=r+.14*aerialDive(a)+swing*(stroke?.arc??0)*.15,pose=weaponStrokePose(stroke,a);
+  if(pose!==undefined)pose=Math.min(pose,WEAPON_COMBAT[G.exchangeWeapon]?.poseMax??pose); // giant blades stop at the ground instead of sinking off screen
+  if(bq<1){
+    if(G.blendRot!=null)rot=G.blendRot+(rot-G.blendRot)*bq;
+    pose=G.blendPose+(pose-G.blendPose)*bq;
+  }
+  return {sx,sy,rot,pose,x:G.hx-G.hurt*30+swing*(stroke?.lean??0),y:GY-heroLift(a)};
+}
+// Lane position of the hero's weapon tip at swing progress a, from the same transforms the renderer uses.
+function heroTip(a){
+  if(!RIG.ready)return null;
+  const q=heroSwing(a),ly=rigLayers(S.look,{clip:"strike",t:a*.58,pose:q.pose,only:["weapon"]}),[gx,gy]=RIG.master.ground;
+  if(!ly?.length)return null;
+  const [,v,M]=ly[0],[x,y]=weaponEnd(v);
+  const p=new DOMMatrix().translateSelf(q.x,q.y).rotateSelf(q.rot*180/Math.PI).scaleSelf(q.sx*RIG_K,q.sy*RIG_K).translateSelf(-gx,-gy).multiplySelf(M).transformPoint(new DOMPoint(x,y));
+  return {x:p.x,y:p.y};
 }
 function whiff(){
   sfx("whiff");
