@@ -29,11 +29,11 @@ function renderStats(){
   // Locked rows show only the frontier (every prerequisite stat already open) so the list hints at more without listing the whole tree.
   const lockRow=s=>`<div class="row lk${s.kind==="move"?" sp":""}"><div class="ic"><b>${s.ic}</b></div><div class="nm">???<small>${Object.entries(s.req).map(([k,n])=>{const c=Math.min(S.stats[k]||0,n);return`<span class="${c>=n?"met":""}">${STAT[k].name} ${c}/${n}</span>`}).join(" · ")}</small></div><div class="lock">🔒</div></div>`;
   const lockedMv=STATS.filter(s=>s.kind==="move"&&!unlocked(s));
-  // Every locked special shows, greyed and tagged, so players know there is a move to chase (owner, 2026-12-20).
+  // Every locked special still shows, greyed and tagged, so players know there is a move to chase (owner, 2026-12-20), but below the unlocked rows.
   for(const id of[...mvs.filter(id=>S.stats[id]>0),...mvs.filter(id=>!(S.stats[id]>0))])h+=row(STAT[id]);
-  for(const s of lockedMv)h+=lockRow(s);
   for(const id of order.filter(id=>STAT[id].kind!=="move"))h+=row(STAT[id]);
   for(const s of STATS)if(s.kind==="base")h+=row(s);
+  for(const s of lockedMv)h+=lockRow(s); // every locked row sits below every unlocked one (owner, 2026-12-21)
   const next=STATS.filter(s=>!unlocked(s)&&Object.keys(s.req).every(k=>S.order.includes(k)));
   const nextRest=next.filter(s=>s.kind!=="move");
   for(const s of nextRest)h+=lockRow(s);

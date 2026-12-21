@@ -19,7 +19,7 @@ function hitHero(amount,src){
   if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
   if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
   if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true);dodgeRefund()}return}
-  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
+  const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(src?.boss?1-stats.bossGuard:1)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));
   G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
@@ -260,11 +260,14 @@ function drawEnemy(c,e,t,noBar,ink){
   }
   if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
-  // Attack bar (owner, 2026-12-19): fills while the foe gets ready, turns red for the windup, so a dodge can be timed.
-  const wq=e.atk?(e.ritual?castProgress(e):e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
+  // Attack bar (owner, 2026-12-19; reworked 2026-12-21): one bar fills left to right and the blow lands exactly when it reaches the end,
+  // no flashing. The first half is the foe getting ready (amber), the second half is the windup (red; magenta for a heavy), so a dodge can be timed to the end.
+  const wq=e.atk?(e.ritual?castProgress(e):e.atk<e.wind?.5+.5*e.atk/e.wind:0):e.ready&&e.cdMax>0?.5*clamp(1-e.cd/e.cdMax,0,1):0;
   if(wq>0){
-    c.fillStyle="#000a";rr(ex-bw/2-1.5,by+6.5,bw+3,6,3);c.fill();
-    c.fillStyle=e.atk?(e.heavy?(Math.sin(G.t*40)>0?"#ff4df5":"#fff"):Math.sin(G.t*40)>0?"#ff4a3a":"#ffd2c8"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,3,1.5);c.fill();
+    c.fillStyle="#000c";rr(ex-bw/2-1.5,by+6.5,bw+3,7,3);c.fill();
+    c.fillStyle=e.atk||wq>=.5?(e.heavy?"#ff4df5":"#ff4a3a"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,4,1.5);c.fill();
+    c.fillStyle="#fff";c.fillRect(ex+bw/2-1,by+6.5,1.5,7); // the end of the bar: the blow lands here
+    c.font="12px system-ui";c.textAlign="right";c.fillStyle="#fff";c.fillText("⚔",ex-bw/2-2,by+14);
     if(!e.ritual&&e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
   }
   c.fillStyle=e.guarding?"#89dbff":e.boss?"#e0b04a":e.elite?"#b06cff":"#e0554d";rr(ex-bw/2,by,bw*Math.max(0,e.hp/e.maxHp),5,3);c.fill();
