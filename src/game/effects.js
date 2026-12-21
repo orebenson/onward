@@ -340,7 +340,9 @@ function drawForm(c,x,y){
   c.save();
   c.globalAlpha=Math.min(1,form.left*4)*(reducedEffects?.18:.38);
   const pose=strike&&!reducedEffects?Math.sin(Math.PI*G.atkAnim):0;
-  rigDraw(c,x-30,y,RIG_K*(reducedEffects?1.15:1.55),S.look,
+  const giant=form.armour==="primordial_giant";
+  const actor=giant?{...S.look,weapon:null,shield:null}:S.look;
+  rigDraw(c,x-30+(giant?pose*42:0),y,RIG_K*(reducedEffects?1.15:1.55),actor,
     {clip:strike?"strike":"idle",pose,t:G.t,filter:"brightness(1.6) saturate(.6)"});
   c.restore();
 }
@@ -367,6 +369,16 @@ function drawFx(c){
         c.fill();c.restore();
       }
       c.restore();
+    }else if(f.k==="chime"){
+      const q=f.t/.24;
+      c.globalAlpha=1-q;c.strokeStyle="#fff6af";c.lineWidth=7;
+      c.beginPath();c.arc(f.x,f.y,68+(reducedEffects?0:105*q),0,TAU);c.stroke();
+    }else if(f.k==="breath"){
+      c.globalAlpha=.86*(1-f.t/.24);
+      for(const [width,col] of [[114,"#e34a20"],[72,"#ff9630"],[32,"#fff3ae"]]){
+        c.fillStyle=col;c.beginPath();c.moveTo(f.x,f.y);
+        c.lineTo(f.end.x-width,f.end.y);c.lineTo(f.end.x+width,f.end.y);c.fill();
+      }
     }else if(f.k==="ring"){
       const q=f.t/.2,r=8+q*(20+f.p*14);
       c.globalAlpha=clamp(1-q,0,1);c.fillStyle="#fff8e0";c.beginPath();c.arc(f.x,f.y,r*.6,0,TAU);c.fill();

@@ -662,6 +662,9 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- R0 After Frost Harrow, the first eligible ordinary wave in each 100 m band becomes a solitary greater foe. Footprints, Titan, Ancient Titan, Runic Ascendant and Quarry Blade open at 12 km. Verified 11999/12000 m, legacy priority, four unique drops, grounded ownership, gear and rewards, schedule, smoke, portrait gameplay and World Studio, all 12 biome joins and world assembly.
+- G1 Added three field rigs at 5.36–5.74 hero heights with a raised pick, twin chimes and a breath cone. Excluded from ordinary rolls pending R0. Verified rig assembly and validation, portrait tells and contacts, Studio Moves, greater, smoke, contacts, colossal and schedule.
+- A1 Added Titan through Primordial Giant as separate sets, including two automatic flight options. Campaign availability waits for R0 and R1. Verified rig assembly, validation, Studio Moves, portrait renders, titanSets, forms, purchases, chapterRewards, rarities, gear and smoke.
 - K1 Complete behind release gates. Quarry Blade, Pillar Lance and Fault Axe use modular grip assets. Verified longer lance reach, misses, plate-only axe cleave, three-hit profiles, shield clearance, Studio and phone previews. Assembly and validation passed.
 - E11 Added hidden unrevealed chapter cards, a rig portrait on victory, collection status and automatic return guidance. Checked discovery, chapterRewards, schedule, smoke and 390×844 layout. No boss picker.
 - E10 Added mark prices, source and balance, deliberate purchase review and duplicate checks. First affordable four-mark choice follows two Lessers and W1 at 16 km on the trial route. Verified purchases, chapterRewards, gear, smoke and portrait offers.

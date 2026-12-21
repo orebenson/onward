@@ -2,7 +2,9 @@
  "flight": [
   "aether_seraph",
   "ivory_ascendant",
-  "obsidian_revenant"
+  "obsidian_revenant",
+  "runic_ascendant",
+  "stonewing"
  ],
  "combat": {
   "abyss_leviathan": {
@@ -71,6 +73,19 @@
    "recovery": 0.27,
    "cooldown": 0.76,
    "power": 1
+  },
+  "bell_knight": {
+   "family": "bell_knight",
+   "scale": 4.8,
+   "windup": 1.27,
+   "greater": 1,
+   "style": "chop",
+   "unlock": 12000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
   },
   "blood_harbinger": {
    "family": "blood_harbinger",
@@ -143,6 +158,19 @@
    "secondMove": "pounce",
    "signature": "meteor",
    "airborne": false
+  },
+  "cinder_drake": {
+   "family": "ember_drake",
+   "scale": 4.6,
+   "windup": 1.44,
+   "greater": 1,
+   "style": "chop",
+   "unlock": 12000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
   },
   "dire_wolf": {
    "family": "quadruped",
@@ -446,6 +474,19 @@
    "frontExtent": 51,
    "secondMove": "flurry",
    "airborne": false
+  },
+  "quarry_guard": {
+   "family": "quarry_guard",
+   "scale": 4.8,
+   "windup": 1.12,
+   "greater": 1,
+   "style": "chop",
+   "unlock": 12000,
+   "health": 1.5,
+   "speed": 1.4,
+   "recovery": 0.88,
+   "cooldown": 1.12,
+   "power": 1.35
   },
   "reef_tyrant": {
    "family": "reef_tyrant",
@@ -1209,6 +1250,39 @@
     190.0
    ]
   },
+  "bell_knight": {
+   "body": [
+    27.2,
+    6.2,
+    212.8,
+    189.8
+   ],
+   "bar": [
+    120.0,
+    6.2
+   ],
+   "hit": [
+    162,
+    178
+   ],
+   "core": [
+    120.0,
+    98.0
+   ],
+   "feet": [
+    48.0,
+    164.0,
+    189.8
+   ],
+   "bell": [
+    126,
+    71
+   ],
+   "strike": [
+    187,
+    187
+   ]
+  },
   "blood_harbinger": {
    "body": [
     12.2,
@@ -1344,6 +1418,39 @@
    "low": [
     160.5,
     174.0
+   ]
+  },
+  "cinder_drake": {
+   "body": [
+    10.2,
+    9.2,
+    209.8,
+    188.8
+   ],
+   "bar": [
+    110.0,
+    9.2
+   ],
+   "hit": [
+    167,
+    179
+   ],
+   "core": [
+    110.0,
+    99.0
+   ],
+   "feet": [
+    53.2,
+    165.5,
+    188.8
+   ],
+   "strike": [
+    192,
+    190
+   ],
+   "mouth": [
+    189,
+    126
    ]
   },
   "crescent_samurai": {
@@ -2019,6 +2126,35 @@
     153.8
    ]
   },
+  "quarry_guard": {
+   "body": [
+    27.2,
+    18.2,
+    230.8,
+    189.8
+   ],
+   "bar": [
+    129.0,
+    18.2
+   ],
+   "hit": [
+    162,
+    178
+   ],
+   "core": [
+    129.0,
+    104.0
+   ],
+   "feet": [
+    48.0,
+    164.0,
+    189.8
+   ],
+   "strike": [
+    190,
+    182
+   ]
+  },
   "reef_tyrant": {
    "body": [
     10.2,
@@ -2566,6 +2702,7 @@
   "abyss_harpoon",
   "aether_seraph",
   "anchorfall",
+  "ancient_titan",
   "arc_saw",
   "ash_drake",
   "astral_oracle",
@@ -2625,6 +2762,7 @@
   "pillar_lance",
   "pine_watch",
   "porcelain_vanguard",
+  "primordial_giant",
   "quarry_blade",
   "quill_knife",
   "ratchet_axe",
@@ -2639,6 +2777,7 @@
   "riptide_trident",
   "rose_duelist",
   "rose_rapier",
+  "runic_ascendant",
   "sand_jackal",
   "sand_scarab",
   "scarab_lord",
@@ -2650,6 +2789,7 @@
   "spore_mallet",
   "star_pilot",
   "starfall_glaive",
+  "stonewing",
   "storm_maul",
   "storm_tower",
   "sun_disc",
@@ -2663,6 +2803,7 @@
   "thunder_rook",
   "tide_axe",
   "tide_empress",
+  "titan",
   "tusk_cleaver",
   "volcano_smith",
   "vulcan",
@@ -2671,7 +2812,8 @@
   "wild_boar",
   "wind_shear",
   "winter_stag",
-  "woodsmans_hook"
+  "woodsmans_hook",
+  "worldbreaker"
  ],
  "characters": [
   "crescent_samurai",
@@ -2828,6 +2970,7 @@
   ],
   "armour": [
    "aether_seraph",
+   "ancient_titan",
    "ash_drake",
    "astral_oracle",
    "briar_queen",
@@ -2859,6 +3002,7 @@
    "pearl_swan",
    "pine_watch",
    "porcelain_vanguard",
+   "primordial_giant",
    "raven_plague",
    "raven_post",
    "reef_caller",
@@ -2867,21 +3011,25 @@
    "relic_moon_hare",
    "roman_legionnaire",
    "rose_duelist",
+   "runic_ascendant",
    "sand_jackal",
    "sand_scarab",
    "scarab_lord",
    "sky_courier",
    "solara",
    "star_pilot",
+   "stonewing",
    "sunfire_archon",
    "thunder_ram",
    "thunder_rook",
    "tide_empress",
+   "titan",
    "volcano_smith",
    "vulcan",
    "wax_knight",
    "wild_boar",
-   "winter_stag"
+   "winter_stag",
+   "worldbreaker"
   ],
   "accessory": [
    "crescent_samurai",
@@ -2893,8 +3041,10 @@
    "ash_reaver",
    "bandit_assassin",
    "bandit_raider",
+   "bell_knight",
    "briar_warden",
    "burrhog",
+   "cinder_drake",
    "dire_wolf",
    "fire_wisp",
    "frost_seer",
@@ -2905,6 +3055,7 @@
    "hollow_strider",
    "moon_duelist",
    "orc_warrior",
+   "quarry_guard",
    "rime_archer",
    "rime_guard",
    "salt_imp",

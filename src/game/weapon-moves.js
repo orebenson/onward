@@ -27,6 +27,12 @@ function wingBeat(time,dive,dodge,cast,reduced){
   return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
 }
 const ARMOUR_COMBAT={
+  titan:{note:"Riveted plates · +6% HP"},
+  ancient_titan:{note:"Pillar guard · +2.5% guard"},
+  runic_ascendant:{note:"Flight · +20% stamina recovery"},
+  stonewing:{note:"Flight · stronger perfect-dodge counter"},
+  worldbreaker:{note:"Fractured stone · +30% plate wear"},
+  primordial_giant:{note:"Special · a spectral giant echoes your next finisher for four seconds"},
   jade_ranger:{interval:.9,taken:1.1,note:"Light · 10% shorter attack interval · +10% damage taken"},
   dawn_guard:{interval:1.12,taken:.85,note:"Heavy · −15% damage taken · 12% longer attack interval"},
   ember_oni:{damage:1.12,taken:1.08,note:"Aggressive · +12% strike damage · +8% damage taken"}

@@ -9,7 +9,7 @@ function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
   const reserved=boss?Object.values(CHAPTER_RIGS):[];
-  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
   if(!pool.length)return null;
   if(boss)pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
   return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);
@@ -152,7 +152,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
     xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier*(G.moon?MOON_XP:1))}; // XP follows only the square root of the depth HP, so levels do not run away
   if(e.style==="block")e.cd=1.1;
   e.arch=ARCH[rig];
-  if(boss)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);
+  if(boss||p.greater)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop

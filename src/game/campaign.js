@@ -63,6 +63,21 @@ function chapterBoss(at){
   const id=CHAPTER_RIGS[key];
   return id&&RIG.chars[id]?id:null;
 }
+// One solitary greater foe per 100 m stretch, after boss priority and
+// before choosing pack size. No extra random draws on earlier routes.
+const QUARRY_FOES=["quarry_guard","bell_knight","cinder_drake"];
+function spawnGreater(){
+  if(G.dist<FORESHADOW_FROM||G.moon>0)return false;
+  const band=Math.floor((G.dist-FORESHADOW_FROM)/100);
+  if(G.greaterBand===band)return false;
+  const id=QUARRY_FOES[band%QUARRY_FOES.length];
+  if(!RIG.chars[id])return false;
+  G.greaterBand=band;
+  G.swarm=null;
+  G.enemies.push(makeEnemy(lvlHere(),false,id));
+  G.nextSpawn=G.dist+10;
+  return true;
+}
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
@@ -103,6 +118,7 @@ function spawnEncounter(dt){
       G.nextSpawn=G.dist+8;
       return;
     }
+    if(spawnGreater())return;
     const roll=Math.random();
     G.swarm=null;
     const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
@@ -149,7 +165,7 @@ function update(dt){
     G.walk=false;updateFx(dt);return}
   // Count only the part of this frame after the recovery delay.
   const recovering=clamp(G.t-G.lastTap-STAMINA_DELAY,0,dt);
-  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering);
+  G.stamina=Math.min(STAMINA_MAX,G.stamina+STAMINA_RATE*recovering*(S.look.armour==="runic_ascendant"?1.2:1));
   // target = nearest alive enemy
   let tgt=null;for(const e of G.enemies)if(e.dead<=0&&(!tgt||e.x<tgt.x))tgt=e;
   const reach=tgt?heroReach(tgt):0;
@@ -179,7 +195,7 @@ function update(dt){
   const lunging=!tgt?.colossal&&G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
   if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
-    if(!Object.values(CHAPTER_RIGS).includes(practice)&&Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
+    if(!RIG.manifest.combat[practice]?.greater&&!Object.values(CHAPTER_RIGS).includes(practice)&&Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
       const foe=makeEnemy(boss?3:6,boss,practice);
       G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);

@@ -66,14 +66,15 @@ const World=(()=>{
         // The material changes as the boundary travels across the screen.
         const at=(anchor-w/2)/(6*speed);
         const rig=cloudRig??wrap(Math.floor(at/length)),slot=rig.slots[key];
-        if(noise(n+1,seed)>=slot.density)continue;
+        const trail=key==="edge"&&m>=12000&&i%9===0;
+        if(!trail&&noise(n+1,seed)>=slot.density)continue;
         // Keep landmarks at least four cells apart, even at biome joins.
         let pool=slot.parts;
         if(key==='grove' && i%4 && pool.includes('gate')){
           pool=pool.filter(id=>id!=='gate');
           if(!pool.length)continue;
         }
-        const part=pool[Math.floor(noise(n+2,seed)*pool.length)];
+        const part=trail?"footprint":pool[Math.floor(noise(n+2,seed)*pool.length)];
         const x=anchor-off,y=ground*(1-lift)-(key==='clouds'?r*56:0);
         const s=solid?1:slot.scale*(.72+.49*noise(n+3,seed));
         c.save();c.globalAlpha*=opacity;c.translate(x,y);c.scale(s,s);
@@ -332,7 +333,14 @@ const World=(()=>{
       }else oval(fall?'#ffffffcf':'#fffbacbc',x,y,size);
     });
     layer('edge',(part,r)=>{
-      if(part==='pebbles'){
+      if(part==='footprint'){
+        // A sunken heel and three toes break the ridge behind the lane.
+        oval(stone,0,-9,59,14);oval(deep,0,-8,54,11);
+        for(const [x,y,r] of [[13,-22,10],[34,-21,9],[51,-17,7]]){
+          oval(stone,x,y,r+2,6);oval(deep,x,y+1,r,4);
+        }
+        path(lip,'M-59 -8 L-45 -15 -36 -15 -30 -11 -45 -12 Z M-21 -18 L-5 -20 4 -18 -5 -16 Z');
+      }else if(part==='pebbles'){
         oval(deep,0,-3,11,6);oval(stone,-1,-6,8,4);
       }else if(part==='slag'){
         path(deep,'M-18 1 L-10 -8 -6 -17 1 -12 6 -19 17 1');

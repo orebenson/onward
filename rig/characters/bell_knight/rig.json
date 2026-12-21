@@ -1,0 +1,179 @@
+{
+  "id": "bell_knight",
+  "combat": {
+    "family": "bell_knight",
+    "scale": 4.8,
+    "windup": 1.27,
+    "greater": 1,
+    "style": "chop",
+    "unlock": 12000,
+    "health": 1.5,
+    "speed": 1.4,
+    "recovery": 0.88,
+    "cooldown": 1.12,
+    "power": 1.35
+  },
+  "enemy": "small",
+  "parts": {
+    "boot_far": {
+      "bone": "boot_far",
+      "size": [
+        64,
+        62
+      ],
+      "anchor": [
+        27,
+        16
+      ],
+      "rotation": 0
+    },
+    "boot_near": {
+      "bone": "boot_near",
+      "size": [
+        64,
+        62
+      ],
+      "anchor": [
+        27,
+        16
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        126,
+        105
+      ],
+      "anchor": [
+        59,
+        72
+      ],
+      "rotation": 0
+    },
+    "helm": {
+      "bone": "helm",
+      "size": [
+        101,
+        87
+      ],
+      "anchor": [
+        47,
+        69
+      ],
+      "rotation": 0
+    },
+    "lance": {
+      "bone": "lance",
+      "size": [
+        80,
+        99
+      ],
+      "anchor": [
+        10,
+        25
+      ],
+      "rotation": 0
+    },
+    "gauntlet": {
+      "bone": "gauntlet",
+      "size": [
+        74,
+        109
+      ],
+      "anchor": [
+        36,
+        30
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "boot_far": [
+      128,
+      144
+    ],
+    "boot_near": [
+      73,
+      144
+    ],
+    "breast": [
+      100,
+      127
+    ],
+    "helm": [
+      117,
+      75
+    ],
+    "lance": [
+      143,
+      113
+    ],
+    "gauntlet": [
+      63,
+      86
+    ]
+  },
+  "draw_order": [
+    "boot_far",
+    "boot_near",
+    "breast",
+    "helm",
+    "lance",
+    "gauntlet"
+  ],
+  "motion": {
+    "boot_far": [
+      0,
+      -12,
+      0
+    ],
+    "boot_near": [
+      0,
+      12,
+      0
+    ],
+    "breast": [
+      1,
+      4,
+      3
+    ],
+    "helm": [
+      2,
+      5,
+      6
+    ],
+    "lance": [
+      2,
+      5,
+      2
+    ],
+    "gauntlet": [
+      3,
+      -10,
+      -10
+    ]
+  },
+  "prepare": {
+    "boot_far": 0,
+    "boot_near": 0,
+    "breast": -4,
+    "helm": -8,
+    "lance": -32,
+    "gauntlet": 14
+  },
+  "points": {
+    "hit": [
+      162,
+      178
+    ],
+    "bell": [
+      126,
+      71
+    ],
+    "strike": [
+      187,
+      187
+    ]
+  }
+}

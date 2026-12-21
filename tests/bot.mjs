@@ -640,7 +640,9 @@ const bosses = {
 };
 async function rarities(){
   const {check}=bot;
-  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,5);
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,5);
+  for(const p of Object.values(CHAPTER_GEAR))p.released=false;
+  S.best=12000;
   const legacy=gearStats("armour","aether_seraph");
   check(legacy.r===3&&RARITY.length===9,"Legacy tier");
   for(const [i,id] of ids.entries()){
@@ -697,7 +699,8 @@ async function forms(){
 
 async function chapterRewards(){
   const {check}=bot;
-  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,7);
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,7);
+  for(const p of Object.values(CHAPTER_GEAR))p.released=false;
   for(const [i,id] of ids.entries()){
     const key="armour|"+id;
     CHAPTER_GEAR[key]={world:i===6?2:1,ordinal:i>=5?6:i+1,tier:i>=5?8:4,released:true};
@@ -727,7 +730,7 @@ async function chapterRewards(){
 
 async function purchases(){
   const {check}=bot;
-  const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!RARES[id]).slice(0,6);
+  const slot="armour",ids=RIG.manifest.slots.armour.filter(id=>locked(slot,id)&&!chapterPiece(slot,id)&&!RARES[id]).slice(0,6);
   for(const [i,id] of ids.entries()){
     const key=slot+"|"+id;
     CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4,released:true};
@@ -988,7 +991,86 @@ function musicFixes() {
   return {};
 }
 
-const cases = {musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function titanSets(){
+  const {check}=bot;
+  const ids=["titan","ancient_titan","runic_ascendant","stonewing","worldbreaker","primordial_giant"];
+  await Promise.all(ids.map(rigLoad));
+  G.nextSpawn=Infinity;G.hs="home";G.hx=HX;
+  const results=[];
+  for(const [i,id] of ids.entries()){
+    const key="armour|"+id;
+    check(!chapterVisible("armour",id)&&locked("armour",id),"Premature unlock");
+    S.own={[key]:1};S.look.armour=id;save();
+    check(lookSanitize(load().look).armour===id,"Predecessor required");
+    G.lastTap=-9;G.stamina=0;
+    for(let j=0;j<15;j++)update(1/30);
+    check(G.lift===Number(i===2||i===3),"Lift "+id);
+    check(Math.abs(G.stamina-(i===2?26.4:22))<.01,"Recovery "+id);
+    stats=calc();render();results.push([id,stats.maxHp,stats.guard]);
+  }
+  const e=makeEnemy(5,true,"ogre_brute");
+  G.enemies=[e];startForm();check(!G.form,"Unreleased form");
+  chapterPiece("armour",ids[5]).released=true;
+  startForm();e.plate=1;heroHit(e,2);
+  check(!G.form.charged&&!e.plate,"Echo not consumed");
+  return results;
+}
+
+async function greater(){
+  const {check}=bot;
+  const sizes={};
+  G.dist=12000;
+  for(const id of ["quarry_guard","bell_knight","cinder_drake"]){
+    for(const mode of ["hit","dodge","miss"]){
+      Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[]});
+      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      e.dmg=5; // keep the level-one fixture alive at endgame distance
+      sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
+      check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
+      e.x=HX+heroReach(e)-2+(mode==="miss"?300:0);
+      G.enemies=mode==="hit"?[e]:[e,other];
+      beginAttack(e);
+      const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
+      while(e.atk<e.wind-.08)advance(.02);
+      check(G.hp===stats.maxHp,"Early contact");
+      if(id==="bell_knight")check(e.chimes===2,"Missing bell");
+      if(mode==="dodge")dodgeTap();
+      updateFx(1);render();advance(.1);render();
+      check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);
+      if(mode==="dodge")check(G.dodged,"No counter");
+      if(id==="cinder_drake")check(G.fx.some(f=>f.k==="breath"),"No breath");
+      advance(e.end-e.atk+.01);
+      check(!e.atk&&e.cd>0,"Recovery");
+    }
+  }
+  return sizes;
+}
+
+async function foreshadow(){
+  const {check}=bot;
+  Object.assign(G,{dist:11999,nextSpawn:0,nextBoss:12000,hs:"home",hx:HX});
+  for(const slot of LOOK_OPT)for(const id of RIG.manifest.slots[slot])if(!chapterPiece(slot,id))S.own[slot+"|"+id]=1;
+  renderLook();dropGear(false);
+  check(!G.loot.length&&!$("#look .tier")&&!spawnGreater(),"Early release");
+  G.dist=12000;spawnEncounter(.03);
+  check(G.enemies.length===1&&G.enemies[0].rig==="frost_harrow","Legacy boss priority");
+  G.enemies=[];renderLook();
+  check($("#look").querySelectorAll(".offer").length===4,"Offer count");
+  const ids=["titan","ancient_titan","runic_ascendant","quarry_blade"];
+  for(let i=0;i<5;i++)dropGear(false);
+  check(G.loot.length===4&&ids.every(id=>G.loot.some(l=>l.id===id)),"Drop gate");
+  lootFlush();S.look.armour="titan";await rigLoad("titan");
+  check(!RIG.chars.titan.flight&&S.own["armour|titan"],"No grounded option");
+  for(const [i,id] of QUARRY_FOES.entries()){
+    G.dist=12020+i*100;G.enemies=[];spawnEncounter(.03);spawnEncounter(.03);
+    check(G.enemies.length===1&&G.enemies[0].rig===id&&!G.swarm&&!G.waveLeft,"Field rotation "+id);
+    check(!spawnGreater(),"Repeated greater foe");
+    G.walk=false;updateFx(1);render();
+  }
+  return ids;
+}
+
+const cases = {musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

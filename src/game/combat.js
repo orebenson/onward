@@ -98,7 +98,7 @@ function heroHit(tgt,i){
   if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
-  const counter=G.counterT>0;if(counter){dmg*=COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
+  const counter=G.counterT>0;if(counter){dmg*=S.look.armour==="stonewing"?1.8:COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
   const part=partImpact(tgt),low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
   const cx=part?.x??tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
   const cy=part?part.y:hp?GY-(RIG.master.ground[1]-hp[1])*k+(fin?10:0)-(low&&tgt.p.airborne?8*tgt.size:0):GY-(fin?46:56)*Math.min(tgt.size,1.6);
@@ -108,7 +108,7 @@ function heroHit(tgt,i){
   let armoured=false;
   if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
-  if(tgt.plate>0)dmg=plateHit(tgt,dmg,weapon?.plate);
+  if(tgt.plate>0)dmg=plateHit(tgt,dmg,(weapon?.plate??1)+(S.look.armour==="worldbreaker"?.3:0));
   tgt.hp-=dmg;G.dpsD=(G.dpsD||0)+Math.min(dmg,Math.max(0,tgt.hp+dmg)); // overkill does not count
   if(tgt.guarding){
     G.fx.push({k:"block",x:cx,y:cy,t:0});
@@ -281,7 +281,7 @@ function updateFx(dt){
   for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<(f.life??(f.k==="ring"?.2:.24)));
   G.xpShow+=(S.xp/xpNeed(S.lvl)-G.xpShow)*Math.min(1,dt*8);G.lvlFlash=Math.max(0,G.lvlFlash-dt);
   for(const l of G.lines){l.x+=l.vx*dt;l.t+=dt}G.lines=G.lines.filter(l=>l.t<l.l);
-  const boss=G.enemies.find(e=>e.boss);
+  const boss=G.enemies.find(e=>e.boss||e.p.greater);
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
   if(boss&&(!boss.colossal||G.reveal)){
