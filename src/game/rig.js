@@ -9,12 +9,12 @@ const rigJson=u=>rigUrl(u).then(r=>{if(!r.ok)throw new Error(u+" "+r.status);ret
 function rigLoad(id){
   if(RIG.loading[id])return RIG.loading[id];
   const dir=(RIG.manifest.equipment?.includes(id)?"rig/equipment/":"rig/characters/")+id+"/";
-  return RIG.loading[id]=rigJson(dir+"rig.json").then(j=>Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
+  return RIG.loading[id]=rigJson(dir+"rig.json").then(j=>(Object.keys(j.parents||{}).forEach(k=>RigDetail.chain(j,k)),Promise.all(Object.keys(j.parts).map(k=>new Promise((res,rej)=>{
     const im=new Image();im.onload=()=>res();im.onerror=()=>rej(new Error(id+"/"+k));
     const u=dir+"parts/"+k+".png";RIG.imgs[id+"/"+k]=im;
     if(BUST)rigUrl(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{im.src=URL.createObjectURL(b)}).catch(()=>{im.src=u}); // refetched under its normal URL, shown from the blob
     else im.src=u;
-  }))).then(()=>{RIG.chars[id]=j}))
+  })))).then(()=>{RIG.chars[id]=j}))
   .catch(e=>{RIG.failed[id]=1;lookFix();throw e});
 }
 async function rigInit(){
@@ -33,12 +33,8 @@ function rigLayers(L,o){
   for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])return null;
   const bone=(k,M)=>{
     if(c.motion){
-      const [x,y]=c.bones[k],angle=c.motion[k][["idle","walk","strike"].indexOf(o.clip)]||0;
-      if(o.unwind&&k==="tail"){M.translateSelf(x,y).rotateSelf(-26*o.unwind);return}
-      if(k===o.restBone){M.translateSelf(x,y);return}
-      const preparing=o.clip==="strike"&&amp<0&&c.prepare?.[k]!=null;
-      const pose=o.detailed?RigDetail.motion(k,o.clip,o.t,amp):amp;
-      M.translateSelf(x,y).rotateSelf(preparing ? c.prepare[k]*(-amp/.45) : pose*angle);return;
+      for(const [x,y,b] of RigDetail.chain(c,k))M.translateSelf(x,y).rotateSelf(RigDetail.angle(c,b,{...o,amp,wind:.45}));
+      return;
     }
     const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];
     if(p)bone(p,M);

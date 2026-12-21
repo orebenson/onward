@@ -157,6 +157,39 @@ const RigDetail=(()=>{
     if(clip==="strike")return amp>0?amp-.12*phase*Math.sin(amp*Math.PI):amp;
     return Math.sin(t*(clip==="walk"?6.8:3.1)-phase);
   }
+  // Creature joints. rig.json bones are absolute rest positions. An optional
+  // parents map makes a bone inherit its parent's motion. Unlisted bones stay
+  // independent. Returns root-first [offset x, offset y, bone] steps.
+  function chain(c,k){
+    const out=[],seen=new Set();
+    for(let p;k!=null;k=p){
+      if(seen.has(k))throw new Error(c.id+" joint cycle at "+k);
+      if(!c.bones[k])throw new Error(c.id+" unknown joint "+k);
+      seen.add(k);p=c.parents?.[k];
+      const [x,y]=c.bones[k],[px,py]=c.bones[p]||[0,0];
+      out.unshift([x-px,y-py,k]);
+    }
+    return out;
+  }
+  // Degrees a creature bone turns about its own pivot. Depends only on the
+  // arguments, so equal inputs give equal poses. wind is the amplitude at which
+  // the caller's wind-up reaches the full prepare angle.
+  function angle(c,k,{clip,t=0,amp,detailed,wind=1,unwind,restBone}){
+    if(unwind&&k==="tail")return -26*unwind;
+    if(k===restBone)return 0;
+    if(clip==="strike"&&amp<0&&c.prepare?.[k]!=null)return c.prepare[k]*(-amp/wind);
+    return (detailed?motion(k,clip,t,amp):amp)*(c.motion[k][["idle","walk","strike"].indexOf(clip)]||0);
+  }
+  // Where a rest-canvas point fixed to a bone lands in a sampled pose, in the
+  // same logical units as manifest.points.
+  function point(c,k,[x,y],pose){
+    const [bx,by]=c.bones[k];x-=bx;y-=by;
+    for(const [dx,dy,b] of chain(c,k).reverse()){
+      const r=angle(c,b,pose)*Math.PI/180,s=Math.sin(r),n=Math.cos(r);
+      [x,y]=[dx+x*n-y*s,dy+x*s+y*n];
+    }
+    return [x,y];
+  }
   for(const [id,color] of Object.entries({
     ash_reaver:"ruby",bandit_raider:"brass",bandit_assassin:"ruby",frost_seer:"ice",
     ghoul:"leaf",goblin_archer:"amber",goblin_scout:"leaf",goblin_shaman:"indigo",
@@ -188,5 +221,5 @@ const RigDetail=(()=>{
       }
     }
   }
-  return {attach,motion};
+  return {attach,motion,chain,angle,point};
 })();

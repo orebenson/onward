@@ -29,6 +29,58 @@ if sys.argv[1:]==['--test-inspection']:
  test_inspection()
  raise SystemExit
 
+def joint_issues(id):
+ # A parented pivot must sit on opaque art of both parts at rest, so the
+ # joint stays covered however the parent turns.
+ c=chars[id];parents=c.get('parents',{});out=[]
+ if not parents:return out
+ if not c.get('motion'):return ['parents need a creature rig']
+ for k in parents:
+  try:chain(c,k)
+  except ValueError as e:out.append(str(e))
+ if out:return sorted(set(out))
+ for k,p in parents.items():
+  if p is None:out.append(k+' has an empty parent');continue
+  x,y=c['bones'][k]
+  for part in (k,p):
+   im,ox,oy=render(id,only=part,offset=True)
+   xy=(round(x*S+ox),round(y*S+oy))
+   if not (0<=xy[0]<im.width and 0<=xy[1]<im.height) or im.getpixel(xy)[3]<128:out.append(k+' pivot disconnected from '+part)
+ return out
+
+def test_joints():
+ import cmath
+ id='the_colossus';c=chars[id];saved=c.get('parents')
+ nested=dict(arm_near='cuirass',fist_near='arm_near',arm_far='cuirass',fist_far='arm_far')
+ angles=dict(cuirass=12,arm_near=-31,fist_near=17)
+ try:
+  c.pop('parents',None)
+  rest=render(id).tobytes();loose=render(id,only='fist_near',angles=angles)
+  assert joint_issues(id)==[]
+  c['parents']=nested
+  assert joint_issues(id)==[] and chain(c,'fist_near')==['cuirass','arm_near','fist_near']
+  assert render(id).tobytes()==rest==render(id,angles={'jaw':0}).tobytes()
+  # Same turns composed independently as complex numbers.
+  a,b,d=[complex(*c['bones'][k]) for k in chain(c,'fist_near')]
+  turn=lambda deg:cmath.rect(1,math.radians(deg))
+  want=a+turn(12)*((b-a)+turn(-31)*(d-b))
+  x,y,total=joint(c,'fist_near',angles)
+  assert abs(complex(x,y)-want)<1e-9 and total==-2
+  assert render(id,only='fist_near',angles=angles).tobytes()!=loose.tobytes()
+  c['parents']=dict(nested,cuirass='fist_near')
+  assert any('cycle' in e for e in joint_issues(id))
+  c['parents']=dict(jaw='jaw');assert any('cycle' in e for e in joint_issues(id))
+  c['parents']=dict(jaw='absent');assert joint_issues(id)==['unknown joint absent']
+  c['parents']=dict(fist_near='boot_far');assert joint_issues(id)==['fist_near pivot disconnected from boot_far']
+ finally:
+  c.pop('parents',None)
+  if saved is not None:c['parents']=saved
+ print('Nested joint fixtures passed')
+
+if sys.argv[1:]==['--test-joints']:
+ test_joints()
+ raise SystemExit
+
 profiles=load(root/'rig/variants.json')
 from hands import hand, rounded
 from PIL import ImageChops, ImageDraw
@@ -114,6 +166,7 @@ for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
  check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
+ for error in joint_issues(id):check(False,error)
  if c.get('enemy'):
   profile=c['combat']
   if not c.get('motion'):check(profile['scale']==1,'player skeleton requires player scale 1')
