@@ -13,6 +13,10 @@ All new or changed enemy and boss art, large or small, matches the detail of the
 
 Large creatures must also pass the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) and its gate. The gate does not check small enemies, so inspect their stills by eye at 390x844.
 
+## Keep the art scripts (owner)
+
+Keep the script that draws a creature in `characters/<id>/source/` and commit it. Start from the Reed Hydra's: `source/vec.py` (curves, tubes and fill helpers) and `source/art.py` (leaves, braids, plates and spines). Reuse these shapes before writing new ones. No hardcoded paths. `build.py` overwrites `parts/` and `rig.json`, and has not been rerun since it was restored, so check the diff after running it. ART-06 moves the shared helpers to `tools/`.
+
 ## Choose a template
 
 Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
