@@ -2716,6 +2716,123 @@ function nestedJoints(){
   return {legacy,front,nestedFront,contact};
 }
 
+// Author a sharp Colossus boot, a pinned overlay and a cracked fist in memory. Nothing ships with close art yet.
+async function closeLayers(){
+  const {check}=bot,id="the_colossus",c=RIG.chars[id],ink="#201726";
+  const draw=(w,h,k,paint)=>{const im=document.createElement("canvas");im.width=w*k;im.height=h*k;const g=im.getContext("2d");g.scale(k/4,k/4);g.lineJoin=g.lineCap="round";paint(g);return im};
+  const shape=(g,d,fill,line=0)=>{const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(line){g.lineWidth=line;g.strokeStyle=ink;g.stroke(p)}};
+  const rivet=(g,x,y,r=5)=>{shape(g,`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,"#8a4f1d",3);shape(g,`M${x-r*.5} ${y-r*.2}a${r*.6} ${r*.6} 0 0 1 ${r*.7} ${-r*.5}`,"#ffe5a0")};
+  const crop=(g,im)=>{g.globalCompositeOperation="destination-in";g.drawImage(im,0,0)};
+  const boot=draw(70,76,24,g=>{
+    shape(g,"M0 0H280V304H0Z","#586588");
+    shape(g,"M112 180L165 140 168 206 118 234Z M168 208L258 224 262 250 150 232Z","#30335a");
+    shape(g,"M36 150L58 150 48 250 26 250Z","#a9c1cf");
+    for(let i=0;i<4;i++)shape(g,`M${34+i*30} ${170+i*7}h26l-5 22h-22Z`,i%2?"#6f7ea3":"#46517a",3);
+    for(let i=0;i<7;i++)shape(g,`M${70+i*20} ${246-i*2}l6 -14 6 14v14h-12Z`,"#7d8db0",2.5);
+    shape(g,"M22 212L88 246 250 224",null,10);
+    shape(g,"M174 168L182 190 196 184 204 206 222 204 230 218",null,3);
+    shape(g,"M176 172L183 193 196 188 203 209",null,0);
+    shape(g,"M8 262H274V280H8Z","#ee9b35",4);shape(g,"M8 262H274V267H8Z","#ffe5a0");shape(g,"M8 275H274V280H8Z","#9a5522");
+    for(let i=0;i<9;i++)rivet(g,28+i*21,271);
+    shape(g,"M130 8L198 60 180 146 104 182 22 144 8 66Z","#99502a",15);
+    shape(g,"M22 68L104 118 186 72 184 90 104 136 24 88Z","#ee9b35",3);
+    for(let i=0;i<4;i++){rivet(g,34+i*17,88+i*9);rivet(g,174-i*15,88+i*8)}
+    shape(g,"M232 234L254 257 232 279 210 257Z","#5d2c1c",7);shape(g,"M232 243L246 257 232 271 218 257Z","#ff7230",3);shape(g,"M232 243V257H218Z","#fff4da");
+    shape(g,"M22 140L16 212 8 296H272L258 224 168 208 172 148",null,16);
+    shape(g,"M130 8L198 60 180 146 104 182 22 144 8 66Z",null,15);
+    crop(g,RIG.imgs[id+"/boot_near"]);
+  });
+  const pins=draw(20,12,24,g=>{for(const x of [14,40,66]){shape(g,`M${x-9} 12h18v24h-18Z`,"#c8d8e2",4);shape(g,`M${x-6} 15h5v18h-5Z`,"#fff")}});
+  // Damage shows at ordinary resolution too, so the reveal keeps it.
+  const fist=k=>draw(66,71,k,g=>{
+    g.drawImage(RIG.imgs[id+"/fist_far"],0,0);
+    shape(g,"M96 134L118 160 104 184 132 214 122 268 150 268 148 208 124 178 136 158 118 132Z","#ff7230",6);
+    if(k>4){
+      shape(g,"M108 140L125 160 113 182 140 212 137 262",null,0);g.lineWidth=5;g.strokeStyle="#ffe5a0";g.stroke(new Path2D("M108 140L125 160 113 182 140 212 137 262"));
+      for(let i=0;i<5;i++)rivet(g,62+i*30,104-i*2);
+      for(let i=0;i<3;i++)shape(g,`M${168+i*14} ${150+i*16}l12 -5 5 10 -10 8Z`,"#7d8db0",3);
+      shape(g,"M228 172L250 195 228 217 206 195Z","#5d2c1c",7);shape(g,"M228 181L242 195 228 209 214 195Z","#ff7230",3);shape(g,"M228 181V195H214Z","#fff4da");
+    }
+    crop(g,RIG.imgs[id+"/fist_far"]);
+  });
+  const heart=k=>draw(44,44,k,g=>{g.drawImage(RIG.imgs[id+"/heart"],0,0);shape(g,"M88 30L100 62 84 88 104 112 90 148","#fff4da",6)});
+  const art={boot_near:boot,toe_pins:pins,fist_worn:fist(24),heart_open:heart(24)};
+  const net=window.fetch,decode=window.createImageBitmap,shut=ImageBitmap.prototype.close;
+  const live=new Map();let bytes=0,peak=0,asked=[],missing=new Set();
+  window.fetch=(u,o)=>{
+    const k=/the_colossus\/close\/(\w+)\.png$/.exec(u)?.[1];
+    if(!k)return net(u,o);
+    asked.push(k);
+    if(missing.has(k))return Promise.resolve(new Response("",{status:404}));
+    return new Promise(r=>art[k].toBlob(b=>r(new Response(b))));
+  };
+  window.createImageBitmap=async(...a)=>{const im=await decode(...a),n=im.width*im.height*4;live.set(im,n);bytes+=n;peak=Math.max(peak,bytes);return im};
+  ImageBitmap.prototype.close=function(){if(live.has(this)){bytes-=live.get(this);live.delete(this)}shut.call(this)};
+  const held=()=>Object.keys(CLOSE.held).sort().join(),settle=async()=>{
+    for(let i=0;i<200;i++){await new Promise(r=>setTimeout(r,10));if(Object.entries(CLOSE.held).every(([k,l])=>l.im||missing.has(k)))return}
+    check(false,"Close layers never loaded");
+  };
+  const snap=name=>{bot.draw();const d=ctx.getImageData(0,0,cv.width,cv.height).data;let h=0;for(let i=0;i<d.length;i++)h=Math.imul(h^d[i],16777619);return h};
+  const plain={phases:c.colossal,parts:c.parts};
+  const start=()=>{
+    Object.assign(G,{hx:HX,hs:"home",dist:16000,nextSpawn:Infinity,nextBoss:16500,hp:stats.maxHp,dead:0,reveal:null,shake:0,zoom:0,pullback:0,pan:0});
+    G.parts=[];G.floats=[];G.fx=[];G.shots=[];G.loot=[];G.t=G.hurt=G.killFlash=0;
+    const e=makeEnemy(50,true,id);e.seed=e.hue=0;G.enemies=[e];startColossal(e,c.colossal);updateFx(5);G.bossCard=null;return e;
+  };
+  const phase=(e,n)=>{e.hp=e.maxHp*c.colossal[n-1].at;updateColossal(e);G.parts=[];updateFx(5);G.bossCard=null};
+  const out={};
+  try{
+    RIG.imgs[id+"/fist_worn"]=fist(4);
+    RIG.imgs[id+"/heart_open"]=heart(4);
+    c.parts={...plain.parts,fist_worn:{...plain.parts.fist_far},heart_open:{...plain.parts.heart}};
+    c.colossal=plain.phases.map((p,i)=>i?{...p,swap:{fist_far:"fist_worn",...(i===3&&{heart:"heart_open"})}}:p);
+    // Reference frames before any close art is declared.
+    let e=start();const ref=snap("plain-1");check(ref===snap()&&!asked.length,"Unstable reference frame");
+    phase(e,2);const refSwap=snap("plain-2");
+    const worn=c.colossal[1].swap;delete c.colossal[1].swap;check(snap()!==refSwap,"Phase swap not drawn");
+    c.colossal[1].swap={fist_far:"absent"};snap();c.colossal[1].swap=worn;
+    c.close={boot_near:{scale:24},toe_pins:{over:"boot_near",size:[20,12],anchor:[-12,-35],scale:24},fist_worn:{scale:24},heart_open:{scale:24}};
+    // First frame: requests go out, the ordinary rig is drawn meanwhile.
+    e=start();check(snap()===ref,"Pending layer changed the ordinary rig");
+    check(held()==="boot_near,fist_worn,toe_pins","Loaded beyond the next phase: "+held());
+    await settle();check(snap("close-1")!==ref,"Close layer not drawn");out.firstMB=+(bytes/2**20).toFixed(1);
+    phase(e,2);check(snap("close-2")!==refSwap&&held()==="boot_near,fist_worn,toe_pins","Phase 2 layers: "+held());
+    await settle();
+    phase(e,3);snap();check(held()==="boot_near,heart_open,toe_pins","Phase 3 layers: "+held());
+    phase(e,4);const early=snap();await settle();check(snap("close-4")!==early,"Opened heart not drawn");
+    e.hp=-1;killEnemy(e);G.parts=[];updateFx(5);G.shake=0;
+    // The full body is smaller than the ordinary art, so the reveal needs no close layer. The damage stays.
+    const wide=snap("reveal"),kept=CLOSE.held;CLOSE.held={};check(snap()===wide,"Close layer drawn in the reveal");CLOSE.held=kept;
+    const last=c.colossal[3].swap;delete c.colossal[3].swap;check(snap("reveal-plain")!==wide,"Reveal lost the damage");c.colossal[3].swap=last;
+    while(G.reveal)update(.03);
+    bot.draw();check(!held()&&!live.size&&bytes===0,"Memory held after the reveal");
+    // Absent files leave the ordinary part.
+    const layers=c.close;delete c.close;e=start();const bare=snap();c.close=layers; // the win changed the HUD
+    missing=new Set(["boot_near","toe_pins"]);e=start();bot.draw();await settle();check(snap()===bare,"Missing layer fallback");
+    die();G.dead=0;bot.draw();check(!live.size,"Fallback leak");
+    missing=new Set();
+    // Skip what does not fit.
+    const budget=RIG.master.close_budget_mb;RIG.master.close_budget_mb=13;
+    e=start();bot.draw();check(held()==="boot_near,toe_pins","Budget ignored: "+held());RIG.master.close_budget_mb=budget;
+    die();G.dead=0;bot.draw();
+    // Retries, half of them abandoned while files are still loading.
+    asked=[];peak=0;const marks=[];
+    for(let i=0;i<12;i++){
+      e=start();bot.draw();if(i%2){await settle();phase(e,1+i%4);bot.draw()}
+      die();G.dead=0;bot.draw();
+      await new Promise(r=>setTimeout(r,400));marks.push(live.size);
+    }
+    check(marks.every(n=>!n)&&!held()&&bytes===0,"Retry leak "+marks);
+    check(peak<=budget*2**20,"Over budget "+peak);
+    out.retries=marks.length;out.requests=asked.length;out.peakMB=+(peak/2**20).toFixed(1);
+  }finally{
+    window.fetch=net;window.createImageBitmap=decode;ImageBitmap.prototype.close=shut;
+    c.parts=plain.parts;c.colossal=plain.phases;delete c.close;delete RIG.imgs[id+"/fist_worn"];delete RIG.imgs[id+"/heart_open"];
+  }
+  start();check(snap()!==0&&!held(),"Shipped rig uses close art");
+  return out;
+}
+
 async function freshRun({name,fast}){
   // Preserve rig transforms and all sampled contacts, skip only pixels in long runs.
   if(fast)for(const fn of ["fillRect","clearRect","strokeRect","drawImage","fill","stroke","fillText","strokeText"])ctx[fn]=()=>{};
@@ -2779,7 +2896,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
+const cases = {closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
@@ -2793,7 +2910,7 @@ const publicFiles = [
   /^(?:index\.html|apple-touch-icon\.png|styles\/game\.css|src\/game\/[\w-]+\.js)$/,
   /^world\/(?:index\.html|world\.js|rig\/manifest\.js)$/,
   /^rig\/(?:index\.html|detail\.js|rig\/(?:manifest|master)\.json)$/,
-  /^rig\/(?:characters|equipment)\/[\w-]+\/(?:rig\.json|armed\.png|parts\/[\w-]+\.png)$/
+  /^rig\/(?:characters|equipment)\/[\w-]+\/(?:rig\.json|armed\.png|(?:parts|close)\/[\w-]+\.png)$/
 ];
 const server = createServer((req,res)=>{
   let path = new URL(req.url, "http://localhost").pathname;

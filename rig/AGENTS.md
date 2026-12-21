@@ -94,6 +94,17 @@ Add an optional `"parents": {"fist_near": "arm_near", "arm_near": "cuirass"}` ma
 
 `RigDetail.point(rig, bone, [x, y], pose)` in detail.js gives the position of a rest-canvas point fixed to a bone, in the same units as `points`. Equal inputs always give equal output. Pass `wind: .45` to match the game's wind-up. In Studio, set **Motion** and drag **Hold pose** to freeze one instant. **Joints** marks both fighters, with parented joints in blue. Run `python tools/validate.py --test-joints` after changing this code.
 
+### Close-up layers and phase swaps
+
+A creature with `colossal` phases can change parts between phases and carry sharper art for its crops. Both are optional.
+
+- **Phase swap.** Put the alternate cutout in `parts/` and `parts`, bound to the bone of the part it replaces. Leave it out of `draw_order`. Add `"swap": {"fist_far": "fist_worn"}` to each phase that shows it. The reveal uses the last phase's swaps, including slots that phase omits, so repeat lasting damage there.
+- **Close layer.** Save PNGs in `characters/<id>/close/` and list them under `close`. `"boot_near": {"scale": 24}` replaces that part. `"toe_pins": {"over": "boot_near", "size": [20, 12], "anchor": [-12, -35], "scale": 24}` sits on top. The anchor is the part's pivot measured from the layer's top left. `scale` is texture pixels per logical unit, above the ordinary 4. A phone at 3× pixel density shows the Colossus at about 31 in phase 1 and 26 later. `over` can name an alternate part.
+
+Close art sharpens the ordinary part without changing its outline or contact. The game draws it only where ordinary art would be enlarged, so the reveal never uses it. It loads the current and next phase, holds at most `close_budget_mb` in rig/master.json of decoded pixels, and releases everything with the encounter. The ordinary part is drawn until a layer arrives, or if it fails.
+
+Run `python tools/validate.py --test-close` and `node tests/bot.mjs closeLayers` after changing this code. `--inspect-large` includes both features in its phase crops and reports the coarsest art visible in each. Studio's **Phase** control shows swaps and hidden parts at ordinary resolution. See the [test fixture](reviews/art-02.jpg), ordinary art on the left.
+
 ### Boss design and review
 
 1. Start from an anatomy reference and a gameplay action. Record the reference link and what you learned in the design notes. Draw original art. Check the outline at player scale before adding encounter scale. Prefer a readable creature with a clear face and weight-bearing structure. Avoid floating props with an eye as the entire design.

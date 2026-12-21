@@ -538,7 +538,7 @@ function drawEnemy(c,e,t,noBar,ink){
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,unwind,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,unwind,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
       weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
