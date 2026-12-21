@@ -4,7 +4,11 @@
 const HX=95; // hero screen x
 const WALK=110; // base walk speed in world units/s (was 70: felt like a stroll)
 const STAMINA_MAX=120,ATTACK_COST=20,STAMINA_DELAY=.4,STAMINA_RATE=44;
-const G={stamina:STAMINA_MAX,cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,intro:S.dist===0?0:null,waveLeft:0,waveDelay:0,nextBoss:Math.max(500,(Math.floor(S.dist/500)+1)*500),
+function nextBossAt(distance){
+  const next=Math.max(500,(Math.floor(distance/500)+1)*500);
+  return S.chapter.pending||Math.max(next,S.chapter.last+500);
+}
+const G={stamina:STAMINA_MAX,cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp:0,enemies:[],atkT:0,atkAnim:0,hurt:0,dist:S.dist,nextSpawn:S.dist+18,intro:S.dist===0?0:null,waveLeft:0,waveDelay:0,nextBoss:nextBossAt(S.dist),
   shots:[],floats:[],loot:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,pullback:0,pan:0,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats;
