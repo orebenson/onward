@@ -151,6 +151,7 @@ function update(dt){
     if(boss.p.chapter==="W1"&&!reducedEffects&&boss.revealTime<.96&&boss.revealTime+dt>=.96){
       burst(boss.x,GY,"#dfa76a",32);sfx("heavy");
     }
+    if(boss.p.chapter==="W2"&&[.09,.26,.55,1.08].some(t=>boss.revealTime<t&&boss.revealTime+dt>=t))sfx("rattle");
     boss.revealTime+=dt;
     G.walk=false;
     updateFx(dt);
