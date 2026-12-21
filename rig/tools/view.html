@@ -315,7 +315,7 @@ function showcase(weaponCombo){
     this.swing=G.atkAnim*.68
     B.H.ph=G.atkAnim>0?'swing':'idle'
     const stroke=G.exchange?.[G.combo]
-    this.amp=weaponStrokePose(stroke,G.atkAnim)??Math.sin(G.atkAnim*2*Math.PI)
+    this.amp=Math.min(weaponStrokePose(stroke,G.atkAnim)??Math.sin(G.atkAnim*2*Math.PI),WEAPON_COMBAT[G.exchangeWeapon]?.poseMax??1e9)
     B.hx+=Math.sin(Math.PI*G.atkAnim)*(stroke?.lean??0)/K
    }else{
    this.swing=clamp(this.time-.28,0,.68)

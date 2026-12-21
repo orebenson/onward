@@ -102,6 +102,7 @@ function attackTap(){
 const BLEND_T=.09;
 function heroPose(stroke,bq,ink){
   let p=weaponStrokePose(stroke,G.atkAnim);
+  if(p!==undefined)p=Math.min(p,WEAPON_COMBAT[G.exchangeWeapon]?.poseMax??p); // giant blades stop at the ground instead of sinking off screen
   if(G.blendPose!=null&&bq<1)p=G.blendPose+(p-G.blendPose)*bq;
   if(!ink)G.lastPose=p;return p;
 }

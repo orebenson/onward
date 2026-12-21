@@ -1924,6 +1924,41 @@ async function kingWeapons(){
   return {reach,solo,parried,plain};
 }
 
+async function giantSwords(){
+  const {check,step}=bot;
+  const ids=["gatebreaker","glacier_tomb","noonfall"],bases=["storm_maul","samurai","tide_axe"],landed={};
+  const hero=RIG.master.ground[1]-rigPt("samurai","body")[1];
+  await Promise.all(ids.map(rigLoad));
+  for(const [i,id] of ids.entries()){
+    S.own={};
+    check(RIG.manifest.tips[id][0]>hero*1.5,"Not oversized "+id);
+    check(gearStats("weapon",id).r===3&&locked("weapon",id),"Rarity "+id);
+    for(const k of ["damage","interval","style","throughGuard"])check(WEAPON_COMBAT[id][k]===WEAPON_COMBAT[bases[i]][k],"Class rule "+id+" "+k);
+    // Only a boss at or past the unlock distance can drop it.
+    for(const r in RARES)if(r!==id)for(const s of LOOK_OPT)S.own[s+"|"+r]=1;
+    const drops=(dist,boss)=>{S.best=G.dist=dist;G.loot=[];dropGear(boss);const hit=G.loot.some(l=>l.id===id);G.loot=[];return hit};
+    check(!drops(RARES[id]-1,true)&&!drops(RARES[id],false)&&drops(RARES[id],true),"Drop gate "+id);
+    awardGear("weapon",id);S.look.weapon=id;save();
+    check(lookSanitize(load().look).weapon===id,"Restore "+id);
+    stats=calc();G.dist=S.best=0;
+    // Up to 80% of reach every live swing must land by tip contact. Nearer the limit some strokes whiff, as they do for
+    // Tide Axe and Regent Halberd, so the 95% count is reported and not required.
+    const e=makeEnemy(15,false,"ghoul"),swings=part=>{const x=HX+heroReach(e)*part;let hits=0;
+    for(let n=0;n<9;n++){
+      Object.assign(e,{x,hp:1e9,maxHp:1e9,plate:0,armor:0,atk:0,cd:1e9,ko:0,spd:0});
+      Object.assign(G,{enemies:[e],hs:n%3?G.hs:"home",hx:HX,stamina:100,nextSpawn:Infinity,inv:9});
+      if(n%3===0)G.chainT=0;
+      attackTap();check(G.hs==="combo","No swing "+id);
+      while(G.hs==="combo"){e.x=x;e.ko=0;e.atk=0;step()}
+      if(e.hp<1e9)hits++;
+    }
+    return hits};
+    landed[id]={melee:+(meleeRange(e)/heroReach(e)).toFixed(2),at80:swings(.8),at95:swings(.95)};
+    check(landed[id].at80===9&&landed[id].melee<.8,"Tip whiffed "+id+" "+JSON.stringify(landed[id]));
+  }
+  return landed;
+}
+
 async function summitWeapons(){
   const {check}=bot;
   const ids=["bark_maul","thorn_spear","summit_edge"];
@@ -2896,7 +2931,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
