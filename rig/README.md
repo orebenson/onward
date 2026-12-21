@@ -83,6 +83,14 @@ Open /rig/. It lays out like the game: SIMULATE, RANDOM and a download icon at t
 
 The studio shows the enemy family, style, unlock distance and wind-up. Use Strike to inspect a motion cycle. Wolf, wisp and the two boss rigs use dedicated part layouts. Their incompatible humanoid controls are disabled. The former humanoid Ogre is preserved in references/legacy/.
 
+### Inspect large creature drafts
+
+From `rig/`, run `python tools/assemble.py --inspect-large frost_wyrm /tmp/onward-draft` or replace the ID with `all`. The output directory contains per-creature PNGs and `report.json`. This command never publishes the manifest or Studio. It reports defects without a failing exit status so the agent can examine drafts. Run `python tools/validate.py --test-inspection` for the synthetic checks.
+
+Compare `full` and `phone` at 192 and 96 px occupied height, then look at the silhouette, greyscale and nearest equal-height donor. Overlap is the intersection of opaque masks divided by their union. The 94% warning flags near-identical contours. Contrast measures surviving internal edges by the [R5 method](../docs/game-design.md#art-00-baseline-at-r5). Cell A1 is upper left, C3 lower right. Cells covering less than 3.5% of measured interior or fewer than 20 pixels are omitted. High contrast alone cannot guarantee intentional design.
+
+Chapter views isolate the neutral source at each phase's equilibrium camera, at 390×844 with the R5 starter reach and no HUD, environment or effects. Zoom measures displayed pixels per source texel. Inspect any enlargement, unsupported socket or missing crop and repeat with live captures for animation, HUD and alternate equipment. Keep the probe in sync when changing the camera, starter weapon or rig scale.
+
 ### Reviewing large enemies
 
 During generation, apply the [mandatory large enemy design standard](OUTLINE.md#large-enemy-design-standard) before animation and again at actual combat scale. The authoring agent must regenerate failing designs. Studio motion sheets and geometry validation alone do not certify design intricacy. Use internal campaign fixtures for chapter creatures excluded from Practice.
