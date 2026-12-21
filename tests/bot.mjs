@@ -1081,16 +1081,16 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm"]){
     const phases=RIG.chars[id].colossal;
-    check(beastBosses().includes(id),"Released Bestiary entry");
+    check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
     for(const reduced of [false,true]){
       reducedEffects=reduced;
       Object.assign(G,{dist:reduced?22500:14500,hx:HX,hs:"home",hp:stats.maxHp,inv:0});
       const e=makeEnemy(10,true,id);
       G.enemies=[e];startColossal(e,phases);updateFx(1);render();
-      check(e.plate>0&&e.contact===rigPt(id,"ankle"),"Opening");
+      check(e.plate>0&&e.contact===rigPt(id,phases[0].point),"Opening");
       if(reduced)check(e.xp>xp,"Repeat XP");
       xp=e.xp;
       for(const i of [0,1]){
@@ -1104,7 +1104,8 @@ async function behemoth(){
           updateEnemy(e,.06,0,null);
           check(G.hp<hp,"Missing contact");
         }
-        beginAttack(e);check(e.breakable,"Missing interrupt");heroHit(e,2);
+        beginAttack(e);check(e.breakable,"Missing interrupt");
+        e.atk=e.wind*.76;render();heroHit(e,2);render();
         check(!e.atk&&!e.signature,"Still active");
       }
       killEnemy(e);check(G.reveal===e,"No reveal");updateFx(1);render();
