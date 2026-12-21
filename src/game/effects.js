@@ -63,6 +63,7 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
+  quarryblow:"#ffbe4e",
   blackhole:"#bf7cff", whirlwind:"#43ffd3", shockwave:"#ffb43c", barrage:"#fb6ce7", bloodrite:"#ff365a",
   shieldcharge:"#55eaff", guillotine:"#ff5043", meteor:"#ff7627", chain:"#65bdff",
   laststand:"#ffd23b", timeslip:"#87fff4", tempest:"#b589ff", cataclysm:"#ff4733", storm:"#b492ff"
@@ -93,7 +94,8 @@ function pullIntoVoid(c,e,x,y){
 }
 function startScene(id,target){
   if(G.scene?.id==="tempest"&&G.scene.time<.6)return;
-  G.scene={id,time:0,x:clamp(target.x,80,W-60),y:GY-55*Math.min(target.size,1.6)};
+  const point=target.contact&&partImpact(target);
+  G.scene={id,time:0,x:point?.x??clamp(target.x,80,W-60),y:point?.y??GY-55*Math.min(target.size,1.6)};
 }
 function sceneSilhouette(){
   return !reducedEffects&&G.scene&&G.scene.id!=="blackhole"&&G.scene.time<.19;
@@ -180,6 +182,13 @@ function drawScene(c,scene=G.scene){
     case "shieldcharge":
       for(let i=-3;i<=3;i++){c.save();c.translate(0,i*36);cut(0,radius,6);c.restore()}
       arc(110+spread*65,.52,1.57,TAU,15);break;
+    case "quarryblow":
+      cut(1.38,radius,28*(1-p));
+      for(let i=-2;i<=2;i++){
+        c.beginPath();c.moveTo(0,0);c.lineTo(i*22,21);
+        c.lineTo(i*17,32);c.lineTo(i*(37+spread*48),55);trace(6);
+      }
+      break;
     case "guillotine":
       cut(1.3,radius,44*(1-p));cut(-.24,radius,10);break;
     case "meteor":
