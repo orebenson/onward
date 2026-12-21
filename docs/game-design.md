@@ -452,11 +452,11 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 Start on current main. Read the repository instructions and the approved endgame direction above. Use this plan and the change log to track completed work. No prior chat or temporary scripts are required.
 
-- **Live through R2** (PR #174). E01–E11, R0–R2, K1–K2, A1–A2, G1–G2, L1–L4, W1–W2 and S1–S4 are integrated. The eighth win is the World Serpent at 18 km on an uninterrupted run. Legacy bosses continue while slot nine waits for R3. Preserve veteran saves, automatic retries and the absence of boss selection.
+- **Live through R3.** E01–E11, R0–R3, K1–K3, A1–A3, G1–G3, L1–L6, W1–W3, S1–S5 and S7 are integrated. The twelfth win is the Living Mountain at 20 km on an uninterrupted run. Legacy bosses continue while slot thirteen waits for R4. Preserve veteran saves, automatic retries and the absence of boss selection.
 - **K3 complete, staged.** Bark Maul, Thorn Spear and Summit Edge have rigs, profiles and tests. Keep their release flags off until R3. The R2 baseline passed 48 Chromium scenarios at seed 17. K3 passed `node tests/bot.mjs summitWeapons serpentWeapons secondBlock`, rig validation and portrait game and Studio reviews. The route fixtures shorten fights. Natural pacing and matched grounded versus flying balance remain open.
 - **A3 complete, staged.** Rootbound through Living Fortress are registered for world 3 with release flags off until R3. Reproduce with `node tests/bot.mjs mountainSets`.
-- **Then finish R3** with the R3 integration ticket. Follow the R2 pattern in `src/game/campaign.js` and `tests/bot.mjs`. Move the fallback assertion from secondBlock to the new last live block and verify the handoff at 18.5 km. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
-- **Remaining after K3** (37 tickets including the R3 integration; A3, G3, L5, L6, W3, S5 and S7 done). A4–A8, K4–K8, G4–G5, L7–L10, W4–W9, S6, S8–S12 and R3–R11. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
+- **R3 complete.** World 3 is live. Next take A4, then the rest of block 4 and R4. Follow the R3 pattern in `src/game/campaign.js` and `tests/bot.mjs`: move the fallback assertion from thirdBlock to the new last live block and verify the handoff at 20.5 km. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
+- **Remaining after K3** (37 tickets; A3, G3, L5, L6, W3, S5, S7 and R3 done). A4–A8, K4–K8, G4–G5, L7–L10, W4–W9, S6, S8–S12 and R4–R11. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
 
 #### How to take one piece
 
@@ -466,7 +466,7 @@ Start on current main. Read the repository instructions and the approved endgame
 4. For each implementation PR serve the root via HTTP, check console and inspect 390×844 captures. Verify normal and reduced effects, old and fresh campaign, pause/resume and unchanged Practice saves. For combat include input timing, damage and before/after captures on foot and airborne. For data include deterministic positive, negative and reload cases. Show rollback by withholding the registration without erasing ownership. Do not mark done on a mock alone.
 5. Character work requires active donors or creature rigs, source parts, pivots, layers, motions, assembly and validation from rig/, Studio and game review. Use world/ sources, assembly and World Studio for scenery. Extend shared combat/effects and weapon moves, rebuild Moves preview when extracted code changes. No flattened actors, hand-edited manifests or separate preview renderer.
 
-#### Live route through R2
+#### Live route through R3
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
@@ -486,7 +486,16 @@ The firstBlock fixture advances to each crossing and checks an actual rendered b
 | 17.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
 | 18 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
 
-The secondBlock fixture begins at four clears with an empty purse, dies and retries at Frost Wyrm, then follows the same accelerated method. It receives Sky Leviathan, buys Feathercoil, equips Sky Leviathan and verifies the saved look. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
+The secondBlock fixture begins at four clears with an empty purse, dies and retries at Frost Wyrm, then follows the same accelerated method. It receives Sky Leviathan, buys Feathercoil, equips Sky Leviathan and verifies the saved look. After the eighth win, Thorn Elder, Crown Sentinel and Bronze Herald enter the field. Rootbound, Mosswing, Fault Knight and Bark Maul enter eligible drops and mark offers.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 18.5 km | Abyssal Spider | 1 mark from an empty purse. A landed needle webs stamina recovery for 1.6 s. Root Choir opens with Recovery 4 and Thread Cutter with Whirlwind 3 from nine clears. |
+| 19 km | Legacy boss | 1 mark. One legacy encounter consumed. |
+| 19.5 km | Mountain Troll | 2 marks. |
+| 20 km | Living Mountain | 5 marks. Guaranteed unowned regular armour if available, separate Living Fortress roll. |
+
+The thirdBlock fixture begins at eight clears with an empty purse, dies and retries at the Abyssal Spider, then follows the same accelerated method. It equips the guaranteed armour, buys a second mountain piece and verifies the saved look. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
 
 #### Foundation and first playable encounter
 
@@ -658,6 +667,7 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 - **R0 — Foreshadowing.** Complete in #156. Original scope. After E03, E09, E10, G1, A1 and K1. Introduce G1 in late ordinary slots, distant footprints and the first Mythical family drops. At 12 km open only A1 regular 1–3 and K1 first for eligible drops and purchases. Verify no earlier change, no spoiler silhouette and a reachable grounded option.
 - **R1 — First complete block.** Complete with G1, A1, K1, L1–2, W1 and S1–2. Reproduce with `node tests/bot.mjs foreshadow firstBlock behemoth worldOne quarryBlow giantPalm`. Original scope. After R0, E11, L1–2, W1 and S1–2. Enable four slots and gate rewards on campaign kills. Capture 14.5 / 15 / 15.5 / 16 km, the first reveal, the guaranteed item, a mark purchase and equipped successor. Until the next block ships, fall back to legacy encounters beyond released slots and retain the next unearned block.
 - **R2 — Second complete block.** Integrated K2, A2, G2, S3, S4, L3, L4 and W2. Reproduce with `node tests/bot.mjs secondBlock worldTwo reedFoes iceMantle serpentWake serpentSets serpentWeapons firstBlock behemoth`.
+- **R3 — Third complete block.** Integrated K3, A3, G3, S5, S7, L5, L6 and W3. Reproduce with `node tests/bot.mjs thirdBlock secondBlock worldThree spiderWeb trollRecovery mountainFoes mountainSets summitWeapons rootChoir threadCutter`.
 - **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9. R7 adds G5 and S11. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
 - **R10 — Endless cycles.** After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
@@ -695,6 +705,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- R3 After the eighth win, open the mountain foes, Rootbound, Mosswing, Fault Knight and Bark Maul, and the crossings at 18.5–20 km: Abyssal Spider, one legacy boss, Mountain Troll and Living Mountain. Moved the fallback check to thirdBlock (now at 20.5 km) and verified the 18.5 km handoff in secondBlock.
 - S7 Thread Cutter opens after the L5 clear (9 slots) with Whirlwind 3. Two crossing arcs hit every living foe exactly twice at any rank; an interruptible cast is staggered once by the cast itself, never by the arcs. Passed threadCutter, rootChoir, statTree, serpentWake, giantPalm, Studio rebuild and a portrait cast. Also recorded the S5 status that missed its own merge.
 - S5 Root Choir opens after the W3 clear (12 slots) with Recovery 4. It heals three pulses of 6% max HP (+1.5% per rank) 0.6 s apart on the game clock, clamps to max HP, restarts on recast and clears on death. Passed rootChoir, statTree, iceMantle, forms, smoke, Studio rebuild and a portrait cast.
 - W3 Staged the 90× Living Mountain for R3. A root-covered thumb takes the falling slab under decorative pebbles, the fault line at 65% alternates a dodged eruption with an interruptible fissure, and the cracked chin at 30% drops two rocks with separate shadows. Birds scatter on the first cast and a low stone choir sounds on each cast, silent in the reveal. The biome is never changed, so nothing needs restoring. Passed worldThree in normal and reduced effects with ground and flight, worldTwo, behemoth, colossal, musicLogic, smoke, rig validation and portrait phases and reveal.

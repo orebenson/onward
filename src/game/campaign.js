@@ -43,7 +43,8 @@ const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
 // Register complete blocks in order at release. Missing entries leave the
 // normal rotation intact, including for saves ahead of the current rollout.
 const CHAPTER_RIGS={L1:"iron_behemoth",L2:"stone_giant",W1:"the_colossus",
-  L3:"frost_wyrm",L4:"infernal_titan",W2:"world_serpent"};
+  L3:"frost_wyrm",L4:"infernal_titan",W2:"world_serpent",
+  L5:"abyssal_spider",L6:"mountain_troll",W3:"living_mountain"};
 function chapterEncounter({cycle,slot}){
   if(slot===32)return "W9";
   const block=Math.floor(slot/4);
@@ -68,11 +69,12 @@ function chapterBoss(at){
 // before choosing pack size. No extra random draws on earlier routes.
 const QUARRY_FOES=["quarry_guard","bell_knight","cinder_drake"];
 const REED_FOES=["reed_hydra","coil_archer","root_ox"];
+const MOUNTAIN_FOES=["thorn_elder","crown_sentinel","bronze_herald"];
 function spawnGreater(){
   if(G.dist<FORESHADOW_FROM||G.moon>0)return false;
   const band=Math.floor((G.dist-FORESHADOW_FROM)/100);
   if(G.greaterBand===band)return false;
-  const pool=S.chapter.cleared>=4?REED_FOES:QUARRY_FOES;
+  const pool=S.chapter.cleared>=8?MOUNTAIN_FOES:S.chapter.cleared>=4?REED_FOES:QUARRY_FOES;
   const id=pool[band%pool.length];
   if(!RIG.chars[id])return false;
   G.greaterBand=band;
