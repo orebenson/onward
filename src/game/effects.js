@@ -632,7 +632,26 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="ROD DISCHARGE"||move==="ARC"){
+  if(e.p.chapter==="W4"){
+    const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
+    const piece=(part,x,y,s)=>{const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];if(!im)return;
+      c.save();c.translate(x,y);c.scale(-s,s);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()};
+    const shade=()=>{c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,30+80*q,8+12*q,0,0,TAU);c.fill()};
+    if(move==="DOWNWARD CUT"){
+      // The crossguard rises with the bell, then the blade falls on the marked shadow.
+      shade();piece("sword",HX,GY-560*(1-drop)+(drop?0:-60*Math.min(1,q*2)),3.2);ring("#ff4df5");
+    }else if(move==="DECREE"){
+      const glow=e.breakable?"#7dffda":"#ffd24a";
+      for(let i=0;i<3;i++){c.strokeStyle=glow;c.globalAlpha=(1-i*.3)*(.4+.6*q);c.lineWidth=4;
+        c.beginPath();c.arc(HX,GY-50,30+i*26+90*(1-q),0,TAU);c.stroke()}
+      c.globalAlpha=1;ring(glow);
+    }else if(move==="GAUNTLET"){shade();piece("hand",HX,GY-520*(1-drop),3.4);ring("#ff4df5")}
+    else if(move==="BACKSWING"){
+      const lift=kingFeint(e);
+      if(lift>0)piece("hand",HX+40,GY-160-120*lift,2.6);
+      else if(castProgress(e)>=.55){const s=clamp((q-.55)/.45,0,1);piece("hand",HX-360*(1-s),GY-40,3);ring("#ffad33")}
+    }
+  }else if(move==="ROD DISCHARGE"||move==="ARC"){
     // Muted timing stays readable: the bolt thickens toward the beat and a ring tightens on the hero.
     const sx=HX+(move==="ARC"?140*Math.sin(e.hit*2.1+1):0),sy=GY-420,n=8,jag=reducedEffects?6:18;
     c.strokeStyle="#ffe85a";c.lineWidth=2+7*q;c.globalAlpha=.35+.65*q;

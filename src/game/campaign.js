@@ -156,6 +156,10 @@ function update(dt){
     if(boss.p.chapter==="W1"&&!reducedEffects&&boss.revealTime<.96&&boss.revealTime+dt>=.96){
       burst(boss.x,GY,"#dfa76a",32);sfx("heavy");
     }
+    // The crown splits as the throne comes into view.
+    if(boss.p.chapter==="W4"&&boss.revealTime<.6&&boss.revealTime+dt>=.6){
+      const p=fieldPoint(boss,"crown");burst(p.x-14,p.y,"#e8ad3a",reducedEffects?6:18);burst(p.x+14,p.y,"#ffe28a",reducedEffects?6:18);sfx("bell");
+    }
     if(boss.p.chapter==="W2"&&[.09,.26,.55,1.08].some(t=>boss.revealTime<t&&boss.revealTime+dt>=t))sfx("rattle");
     boss.revealTime+=dt;
     G.walk=false;

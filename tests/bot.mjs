@@ -1903,6 +1903,58 @@ async function trollRecovery(){
   return {gaps};
 }
 
+async function worldFour(){
+  const {check}=bot;
+  await rigLoad("runic_ascendant");
+  const id="eternal_king",phases=RIG.chars[id].colossal;
+  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"Released early");
+  const views=[];let feint=0;
+  for(const reduced of [false,true]){
+    reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
+    Object.assign(G,{hx:HX,hs:"home",dist:22000,nextSpawn:Infinity,nextBoss:22500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[],dodgeT:-9});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const plane=partImpact(e).x;
+    for(const [i,phase] of phases.entries()){
+      e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
+      check(e.phase===i+1&&!e.atk&&G.enemies.length===1,"Phase "+i);
+      check(Math.abs(partImpact(e).x-plane)<.01&&Math.abs(partImpact(e).y-GY+60)<.01,"Shifted contact");
+      for(let j=0;j<2;j++){
+        e.cycle=j;beginAttack(e);
+        check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
+        check(e.warnings.join()===["DOWNWARD CUT","DECREE","GAUNTLET,BACKSWING"][i],"Cue "+e.warnings);
+        for(const [n,at] of e.hits.entries()){
+          if(e.warnings[n]==="BACKSWING"){
+            // The false lift: no damage, no dodge spent, never the live cue.
+            const sounds=[],play=sfx,hp=G.hp,dodge=G.dodgeT;sfx=k=>sounds.push(k);
+            const texts=[],fill=CanvasRenderingContext2D.prototype.fillText;
+            CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
+            try{
+              let peak=0;
+              while(e.atk<at-.3){updateEnemy(e,1/30,0,null);heroCombat(null,1/30);peak=Math.max(peak,kingFeint(e));if(kingFeint(e)>.9){texts.length=0;bot.draw?.()??render()}}
+              feint=Math.max(feint,peak);
+              check(peak>.9&&G.hp===hp&&G.hs!=="dodge"&&G.dodgeT<=dodge&&!sounds.length,"Feint "+peak+sounds);
+              check(!texts.some(t=>t.includes("DODGE NOW")),"Feint played the live cue");
+            }finally{sfx=play;CanvasRenderingContext2D.prototype.fillText=fill}
+          }
+          e.atk=Math.max(e.atk,at-.06);render();
+          if(j&&e.breakable){heroHit(e,2);check(!e.atk,"Interrupt");break}
+          G.hs="dodge";G.inv=.2;G.dodged=false;
+          updateEnemy(e,.07,0,null);check(G.dodged,"Missed dodge "+e.warnings[n]);
+          G.hs="home";G.inv=0;
+        }
+        if(e.atk)while(e.atk)updateEnemy(e,.05,0,null);
+      }
+      heroHit(e,i%3);check(G.enemies.length===1,"Unexpected summon");
+    }
+    beginAttack(e);e.atk=e.hits[0]-.05;e.hp=-1;killEnemy(e);const hp=G.hp;
+    updateEnemy(e,1,0,null);updateFx(1);render();
+    check(G.hp===hp&&!e.atk&&G.pullback>10,"Unsafe reveal");
+    views.push(G.pullback);
+    while(G.reveal)update(.03);
+  }
+  return {views,feint};
+}
+
 async function worldThree(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
@@ -2004,7 +2056,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

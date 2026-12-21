@@ -59,6 +59,9 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  cut:[["guillotine",1.4],["guillotine",1.8]],
+  decree:[["storm",1.4],["storm",1.86]],
+  bow:[["meteor",1.3,1.72],["meteor",1.84,1.78]],
   discharge:[["storm",1.36],["storm",1.8]],
   arcs:[["barrage",1.28,.98],["barrage",1.8,1.02]],
   anchor:[["meteor",1.42],["meteor",1.82]],
@@ -96,6 +99,10 @@ function horrorCast(e){
     e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
     e.rattles=0;
   }
+  if(e.p.chapter==="W4"){
+    e.warnings=e.phase===1?["DOWNWARD CUT"]:e.phase===2?["DECREE"]:["GAUNTLET","BACKSWING"];
+    if(e.phase===1)sfx("bell");
+  }
   if(e.p.chapter==="W3"){
     e.warnings=e.phase===1?["FALLING SLAB"]:e.phase===2?[e.cycle%2?"ERUPTION":"FISSURE"]:["ROCK","ROCK"];
     e.pebbles=0;sfx("choir");
@@ -122,6 +129,13 @@ function horrorCast(e){
   e.pulses=e.hits.length;
   e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
   e.hit=0;e.atk=.0001;e.guarding=false;
+}
+// The bowing king lifts his gauntlet early between the slam and the real backswing.
+// The false lift has no ring, no sound and no damage; it only tests patience.
+function kingFeint(e){
+  if(e.p.chapter!=="W4"||!e.atk||e.warnings?.[e.hit]!=="BACKSWING")return 0;
+  const f=(castProgress(e)-.15)/.4;
+  return f>0&&f<1?Math.sin(Math.PI*f):0;
 }
 function castProgress(e){
   const start=e.hits[e.hit-1]||0;

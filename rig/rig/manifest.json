@@ -324,6 +324,21 @@
    "secondMove": "frenzy",
    "airborne": false
   },
+  "eternal_king": {
+   "family": "eternal_king",
+   "chapter": "W4",
+   "height": 100,
+   "unlock": 22000,
+   "scale": 1,
+   "style": "slam",
+   "health": 1.65,
+   "power": 1.75,
+   "speed": 1,
+   "windup": 1.3,
+   "recovery": 0.75,
+   "cooldown": 1.25,
+   "frontExtent": 128
+  },
   "fire_wisp": {
    "family": "flying",
    "style": "detonate",
@@ -2078,6 +2093,47 @@
    "low": [
     167.5,
     180.0
+   ]
+  },
+  "eternal_king": {
+   "body": [
+    6.8,
+    0.0,
+    224.0,
+    189.2
+   ],
+   "bar": [
+    115.4,
+    0.0
+   ],
+   "hit": [
+    224.0,
+    94.6
+   ],
+   "core": [
+    115.4,
+    94.6
+   ],
+   "feet": [
+    6.8,
+    175.2,
+    189.2
+   ],
+   "low": [
+    216.2,
+    178.5
+   ],
+   "blade": [
+    202,
+    172
+   ],
+   "signet": [
+    176,
+    124
+   ],
+   "crown": [
+    146,
+    6
    ]
   },
   "fire_wisp": {
@@ -4040,6 +4096,7 @@
    "dusk_wyrm",
    "eclipse_devourer",
    "ember_drake",
+   "eternal_king",
    "frost_harrow",
    "frost_wyrm",
    "gale_chimera",
