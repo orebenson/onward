@@ -160,7 +160,7 @@ function followThrough(tgt,weapon,stroke){
   for(const e of behind){
     const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?(weapon.throughGuard??.35):1)));
     const x=e.x+e.ko-18*e.size,y=GY-46*Math.min(e.size,1.6);
-    e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
+    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.12;e.ko=Math.min(50,e.ko+10/e.size);
     if(stroke?.thrust)slash(x,y,.55,false,2,stroke);
     else impact(x,GY-12,.65);
     floatText(e.x,GY-60*e.size,d,e.guarding?"#96e8ff":"#fff");
