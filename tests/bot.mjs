@@ -1605,6 +1605,65 @@ async function secondBlock(){
   return victories;
 }
 
+async function fifthBlock(){
+  const {check}=bot;
+  const route=["solar_sphinx","legacy","hollow_moon","abyssal_one"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:22500,dist:22500,moon:0,moonIn:Infinity});
+  S.best=22500;S.chapter.cleared=16;S.chapter.last=22000;S.chapter.marks=0;
+  check(chapterPrice("armour","deepwatch")===4&&chapterVisible("weapon","reef_hook")&&!chapterVisible("weapon","trench_fork"),"Entry gates");
+  check(!milestoneMet(STAT.dawnshield)&&!milestoneMet(STAT.deepcurrent),"Early moves");
+  const field=new Set();
+  for(let d=22100;d<=22300;d+=100){
+    G.dist=d;check(spawnGreater(),"Missing field foe");field.add(G.enemies.pop().rig);
+  }
+  check(ABYSS_FOES.every(id=>field.has(id)),"Unreachable field enemy");
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=abyssal_one]")&&!$("#look [data-id=void_sovereign]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=22500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    if(i===0){
+      die();check(load().chapter.pending===at&&G.nextBoss===at,"Lost retry");
+      Object.assign(G,{dead:0,dist:at,hp:stats.maxHp,hs:"home",hx:HX});
+      spawnEncounter(.03);
+    }
+    const e=G.enemies[0],want=id==="legacy"?chapterBoss(at):id;
+    check(e?.rig===want&&load().chapter.pending===at,"Pending "+id);
+    if(id==="legacy")check(!Object.values(CHAPTER_RIGS).includes(e.rig),"Legacy reused a chapter rig");
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+17&&load().beast[e.rig]>=1&&!load().chapter.pending,"Victory "+id);
+    if(e.colossal){
+      check(G.reveal===e,"Missing reveal");
+      while(G.reveal)update(1/30);
+    }
+    lootFlush();victories.push([at,e.rig,S.chapter.marks]);
+  }
+  check(milestoneMet(STAT.dawnshield)&&milestoneMet(STAT.deepcurrent),"Moves still locked");
+  const regular=["deepwatch","voidwalker","leviathan","abyssal","trench_warden"];
+  check(S.chapter.marks===5&&regular.some(id=>S.own["armour|"+id])&&!S.own["armour|void_sovereign"],"W5 guarantee");
+  const won=regular.find(id=>S.own["armour|"+id]);
+  const buy=won==="deepwatch"?"voidwalker":"deepwatch",price=chapterPrice("armour",buy);
+  check(price>0&&buyChapterGear("armour",buy)&&S.chapter.marks===5-price&&S.own["armour|"+buy],"Abyss purchase");
+  await rigLoad(won);renderLook();
+  $(`#look button[data-id=${won}]`).click();render();
+  check(load().look.armour===won&&load().chapter.cleared===20,"Saved successor");
+  G.dist=24500;G.enemies=[];spawnEncounter(.03);
+  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  return victories;
+}
+
 async function fourthBlock(){
   const {check}=bot;
   const route=["thunder_golem","legacy","drowned_idol","eternal_king"],victories=[];
@@ -1658,7 +1717,7 @@ async function fourthBlock(){
   $(`#look button[data-id=${won}]`).click();render();
   check(load().look.armour===won&&load().chapter.cleared===16,"Saved successor");
   G.dist=22500;G.enemies=[];spawnEncounter(.03);
-  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  check(G.enemies[0].rig==="solar_sphinx"&&S.chapter.pending===22500,"Handoff");
   return victories;
 }
 
@@ -1727,7 +1786,7 @@ async function abyssWeapons(){
   const reach=[],finish=[];
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("weapon",id);
-    check(piece.world===5&&piece.ordinal===i+1&&!piece.released&&!chapterVisible("weapon",id),"Staged gate "+id);
+    check(piece.world===5&&piece.ordinal===i+1&&piece.released&&!chapterVisible("weapon",id),"Locked gate "+id);
     S.look.weapon=id;stats=calc();stats.crit=0;stats.dmg=1000;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0,inv:0});
     attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
@@ -1826,7 +1885,7 @@ async function abyssSets(){
   Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0,streak:0,streakT:0});
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("armour",id);
-    check(piece.world===5&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    check(piece.world===5&&piece.released&&!chapterVisible("armour",id),"Locked gate "+id);
     S.own["armour|"+id]=1;S.look.armour=id;save();
     check(lookSanitize(load().look).armour===id,"Restore "+id);
     check(!!RIG.chars[id].flight===[1,3,5].includes(i),"Flight "+id);
@@ -1863,7 +1922,7 @@ async function abyssSets(){
   S.look.armour="void_sovereign";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
   const piece=chapterPiece("armour","void_sovereign");
   const pack=[0,1,2].map(()=>{const f=makeEnemy(10,false,"ghoul");Object.assign(f,{plate:0,armor:0,hp:1e7,maxHp:1e7});return f});
-  G.enemies=[...pack];G.form=null;startForm();check(!G.form,"Unreleased form");
+  G.enemies=[...pack];G.form=null;piece.released=false;startForm();check(!G.form,"Unreleased form");
   piece.released=true;startForm();const form=G.form;check(form&&form.store===0,"Disc missing");
   for(let k=0;k<20;k++)heroHit(pack[k%3],k%3);
   check(form.store===form.cap,"Store not capped "+form.store+"/"+form.cap);
@@ -1877,7 +1936,6 @@ async function abyssSets(){
   const left=pack.map(f=>f.hp);updateForm(.01);
   check(stored>0&&!G.form&&pack.every((f,k)=>f.hp===left[k]),"Pulse on an empty field");
   G.enemies=[makeEnemy(10,false,"ghoul")];startForm();die();check(!G.form,"Form survived death");
-  piece.released=false;
   return {lev,half,full,cap:form.cap,pulse};
 }
 
@@ -2149,7 +2207,7 @@ async function moonEclipse(){
   const e=makeEnemy(10,true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
   Object.assign(G,{dist:23500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!CHAPTER_RIGS.L10&&!beastBosses().includes("hollow_moon"),"Released before R5");
+  check(beastBosses().includes("hollow_moon")&&CHAPTER_RIGS.L10==="hollow_moon","Not registered");
   sfxMuted=musicMuted=true;
   const texts=[],strikes=[],fill=CanvasRenderingContext2D.prototype.fillText,draw=drawWorldStrike;
   CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
@@ -2193,7 +2251,7 @@ async function sphinxFeint(){
   const e=makeEnemy(10,true,"solar_sphinx"),phases=RIG.chars.solar_sphinx.colossal;
   Object.assign(G,{dist:22500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!CHAPTER_RIGS.L9&&!beastBosses().includes("solar_sphinx"),"Released before R5");
+  check(beastBosses().includes("solar_sphinx")&&CHAPTER_RIGS.L9==="solar_sphinx","Not registered");
   sfxMuted=musicMuted=true;
   const texts=[],strikes=[],rings=[],fill=CanvasRenderingContext2D.prototype.fillText,ell=CanvasRenderingContext2D.prototype.ellipse,draw=drawWorldStrike;
   CanvasRenderingContext2D.prototype.fillText=function(t,...a){texts.push(String(t));return fill.call(this,t,...a)};
@@ -2307,7 +2365,7 @@ async function worldFive(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
   const id="abyssal_one",phases=RIG.chars[id].colossal;
-  check(!CHAPTER_RIGS.W5&&!beastBosses().includes(id),"Released before R5");
+  check(beastBosses().includes(id)&&CHAPTER_RIGS.W5===id,"Not registered");
   const views=[],cues=[["LASH","INK JET"],["FIRST LIMB,SECOND LIMB","FIRST LIMB,SECOND LIMB"],["SURGE","WHIRLPOOL"]];
   const step=(e,dt=1/30)=>{updateEnemy(e,dt,0,null);updateShots(dt);heroCombat(null,dt)};
   for(const reduced of [false,true]){
@@ -2535,7 +2593,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
