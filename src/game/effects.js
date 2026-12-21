@@ -63,6 +63,7 @@ function drawImpactFrame(c,frame){
 }
 // Plain top-level helpers so later moves (special attacks, boss telegraphs) can call them.
 const SPECIAL_INK={
+  deepcurrent:"#4ad8ff",
   royalguard:"#ffd24a",
   icemantle:"#9fefff",
   rootchoir:"#8fe36a",
@@ -213,6 +214,15 @@ function drawScene(c,scene=G.scene){
         c.quadraticCurveTo(Math.sin(a)*90,-60*spread,Math.sin(a)*58,-130*spread);trace(7-Math.abs(i-3));
       }
       arc(40+spread*40,.3,0,TAU,6);
+      break;
+    case "deepcurrent":
+      // The column rises from the road under the target and reaches past a flying foe's body.
+      c.translate(0,GY-y);
+      {const rise=Math.min(1,p*5),top=-(GY-y+110)*rise,w=26+14*rise;
+        c.fillStyle=color+"8c";c.beginPath();c.moveTo(-w,0);c.quadraticCurveTo(-w*1.4,top*.5,-w*.5,top);c.lineTo(w*.5,top);c.quadraticCurveTo(w*1.4,top*.5,w,0);c.closePath();c.fill();
+        for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*w*.7,0);c.quadraticCurveTo(i*w*1.2,top*.5,i*w*.3,top);trace(12-Math.abs(i)*4)}
+        for(let i=0;i<5;i++){c.beginPath();c.arc(Math.sin(i*2.4)*w*.8,top+i*10-30*spread,6+i%2*4,0,TAU);trace(4)}}
+      arc(30+spread*60,.22,0,TAU,8);
       break;
     case "royalguard":
       c.translate((G.hx??HX)-x+30,GY-y-48);

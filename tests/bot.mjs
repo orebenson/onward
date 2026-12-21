@@ -1342,6 +1342,36 @@ async function serpentWake(){
   return {hit,cd};
 }
 
+async function deepCurrent(){
+  const {check}=bot;
+  S.lvl=90;S.chapter.cleared=19;
+  Object.assign(S.stats,{str:10,vit:4,luck:4,guard:6,bulwark:4,shockwave:4,serpentwake:3});
+  renderStats();check(!unlocked(STAT.deepcurrent),"Premature current");
+  S.chapter.cleared=20;S.stats.serpentwake=2;renderStats();check(!unlocked(STAT.deepcurrent),"Missing prerequisite");
+  S.stats.serpentwake=3;renderStats();
+  $("button[data-s=deepcurrent][data-d='1']").click();
+  check(stats.moves.deepcurrent===1,"Cannot learn");
+  // A flying foe at the front, listed after a grounded one further back: the current finds the flyer.
+  await Promise.all(["storm_roc","ghoul"].map(rigLoad));
+  const ground=makeEnemy(1,false,"ghoul"),flyer=makeEnemy(1,false,"storm_roc");
+  check(flyer.p.airborne||flyer.p.family==="flying","Not airborne");
+  for(const e of [ground,flyer]){e.hp=e.maxHp=1e5;e.plate=0}
+  ground.x=HX+260;flyer.x=HX+90;G.enemies=[ground,flyer];
+  Object.assign(G,{hp:stats.maxHp,dead:0,meteorCast:null,cd:{}});
+  Math.random=()=>.5;
+  useMove("deepcurrent");
+  check(G.scene?.id==="deepcurrent"&&Math.abs(G.scene.x-clamp(flyer.x,80,W-60))<.01,"Aimed at "+G.scene?.x);
+  await new Promise(r=>setTimeout(r,60));
+  const dealt=1e5-flyer.hp;
+  check(dealt>0&&ground.hp===1e5,"Hit "+dealt+"/"+(1e5-ground.hp));
+  G.scene.time=.4;(bot.draw||render)();
+  // Empty lane: the move still plays and hits nothing.
+  G.enemies=[];G.cd={};useMove("deepcurrent");await new Promise(r=>setTimeout(r,30));
+  check(G.scene?.id==="deepcurrent","Empty lane");
+  $("#respec").click();check(!stats.moves.deepcurrent,"Respec");
+  return {dealt};
+}
+
 async function royalGuard(){
   const {check}=bot;
   S.lvl=90;S.chapter.cleared=15;
@@ -2468,7 +2498,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
