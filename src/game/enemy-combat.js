@@ -57,6 +57,8 @@ function hitHero(amount,src){
 // Alternate a compulsory dodge sequence with an interruptible cast. Each interval
 // exceeds the full dodge + rest, even when the second phase adds a final beat.
 const HORROR_CASTS={
+  club:[["meteor",1.38],["meteor",1.8]],
+  backswing:[["guillotine",1.22,1.08],["guillotine",1.78,1.12]],
   needle:[["guillotine",1.4],["guillotine",1.78]],
   bite:[["barrage",1.3,.95],["barrage",1.82,1.02]],
   rattle:[["guillotine",1.37,1.16],["guillotine",1.85,1.12]],
@@ -85,6 +87,7 @@ function horrorCast(e){
     e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
     e.rattles=0;
   }
+  if(e.p.chapter==="L6")e.warnings=e.phase===1?["CLUB SLAM"]:["ELBOW","BACKSWING"];
   if(e.p.chapter==="L5")e.warnings=e.phase===1?["NEEDLE LEG"]:["BITE","BITE"];
   if(e.p.chapter==="L4")e.warnings=e.phase===1?["HEEL SPARKS"]:["FIST","LAVA BURST"];
   if(e.p.chapter==="L3")e.warnings=e.phase===1?["TAIL RAKE"]:["FROST BREATH","FROST SURGE"];
