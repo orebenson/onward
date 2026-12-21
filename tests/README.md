@@ -39,6 +39,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
 - `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
+- `mountainFoes` checks the bud, feint and raised shield tells with hit, dodge, miss and recovery, a finisher interrupt and shield blocking.
 - `mountainSets` checks six Living Mountain sets: gate, restore, flight, regen, healing, finisher, elite damage, splash range and the Living Fortress ward against a dodge, an ordinary hit and two heavies.
 - `serpentSets` checks four flying and two grounded sets, opener costs, projectile protection, shield counter and one venom charge.
 - `serpentWake` checks unlock, cooldown, respec, form activation and delayed contacts bound to the original targets.
