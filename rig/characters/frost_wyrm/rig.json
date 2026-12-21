@@ -1,0 +1,145 @@
+{
+  "id": "frost_wyrm",
+  "combat": {
+    "family": "frost_wyrm",
+    "chapter": "L3",
+    "height": 32,
+    "unlock": 16500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.27,
+    "power": 1.6,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 115
+  },
+  "enemy": "big",
+  "parts": {
+    "spines": {
+      "bone": "spines",
+      "size": [
+        116,
+        131
+      ],
+      "anchor": [
+        74,
+        109
+      ],
+      "rotation": 0
+    },
+    "breast": {
+      "bone": "breast",
+      "size": [
+        128,
+        126
+      ],
+      "anchor": [
+        62,
+        75
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        171,
+        116
+      ],
+      "anchor": [
+        64,
+        62
+      ],
+      "rotation": 0
+    },
+    "tail": {
+      "bone": "tail",
+      "size": [
+        196,
+        73
+      ],
+      "anchor": [
+        50,
+        42
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "spines": [
+      84,
+      113
+    ],
+    "breast": [
+      80,
+      130
+    ],
+    "jaw": [
+      110,
+      81
+    ],
+    "tail": [
+      76,
+      158
+    ]
+  },
+  "draw_order": [
+    "spines",
+    "breast",
+    "jaw",
+    "tail"
+  ],
+  "motion": {
+    "spines": [
+      3,
+      -6,
+      -9
+    ],
+    "breast": [
+      -2,
+      3,
+      8
+    ],
+    "jaw": [
+      3,
+      -6,
+      19
+    ],
+    "tail": [
+      1,
+      5,
+      -8
+    ]
+  },
+  "prepare": {
+    "spines": 13,
+    "breast": -7,
+    "jaw": -19,
+    "tail": 11
+  },
+  "points": {
+    "tail": [
+      218,
+      170
+    ],
+    "jaw": [
+      213,
+      81
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "tail",
+      "pattern": "rake",
+      "label": "TAIL RAKE"
+    },
+    {
+      "at": 0.5,
+      "point": "jaw",
+      "pattern": "frost",
+      "label": "FROST BREATH"
+    }
+  ]
+}

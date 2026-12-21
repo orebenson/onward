@@ -569,7 +569,19 @@ function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
   const p=partImpact(e),size=foeScale(e);
   c.save();
-  if(move==="QUAKE"||move==="CORE"){
+  if(move==="TAIL RAKE"){
+    const v=RIG.chars[e.rig].parts.tail;
+    c.translate(HX+420*(1-drop),GY-55);
+    c.scale(-6,6);
+    c.drawImage(RIG.imgs[e.rig+"/tail"],-v.size[0],-v.size[1]*.72,...v.size);
+  }else if(move.startsWith("FROST")){
+    // The frost belongs to the active beat. A stagger removes it immediately.
+    for(const side of [-1,0,1]){
+      c.strokeStyle=side?"#52bbff":"#ceffff";c.lineWidth=5+drop*22;
+      c.beginPath();c.moveTo(p.x,p.y);
+      c.lineTo(p.x+(HX-p.x)*q,GY-48+side*q*46);c.stroke();
+    }
+  }else if(move==="QUAKE"||move==="CORE"){
     const pulse=move==="CORE";
     c.strokeStyle=pulse?"#ffd15a":"#dd9768";c.lineWidth=10;
     const x=pulse?p.x:HX+380*(1-drop);
