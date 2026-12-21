@@ -67,7 +67,8 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `worldTwo` checks one actor, stable contact, venom cancellation, dodge beats, staggers and reveal with and without flight.
 - `secondBlock` plays the Serpent crossings, death retry, grounded attacks, field foes, gates, guarantee and the 18.5 km handoff.
 - `thirdBlock` plays the Mountain crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 20.5 km handoff.
-- `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and fallback.
+- `fifthBlock` plays the 22.5–24 km crossings from sixteen clears: entry gates, abyss field foes, a death retry, four victories, the W5 guarantee, a purchase, move gates and the fallback after the block.
+- `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 22.5 km handoff.
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
