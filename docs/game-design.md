@@ -12,7 +12,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 ### Endgame expansion — approved direction
 
-The first block is playable through 16 km. Later blocks, the finale and repeat cycles are pending. See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only.
+Five blocks are playable through 24 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](#agent-handoff-after-r5), [playtest response](#playtest-response) and [enemy art rework](#full-enemy-and-boss-art-rework). See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only.
 
 - Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Add 15 greater enemies, 10 recurring Lesser Colossals, eight named World Colossals and one ultimate boss. Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
 - Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
@@ -162,7 +162,7 @@ The first block is playable through 16 km. Later blocks, the finale and repeat c
 
   Anatomy references are the [active creature rigs](../rig/characters/) and [joint poses](../rig/boss-poses.png). The hybrids retain the donors’ load-bearing pivots and outline masks. The Hydra needs separate jaw hinges and the Basilisk’s face must sit above the moving shell. Encounter scale grows up to six times the bare Samurai height while the camera widens around the baseline. Difficulty tiers remain independent of roster length.
 - **Combat feel (spectacle Phase 1, built; superseded in part by manual combat):** each tap is one swing from where the hero stands; the third swing of a quick string is the heavier finisher with a lunge, more knockback and hit-stop. Hits show a white flash on the enemy rig, squash, knockback (a drawn offset only, so spacing and enemy hits are unchanged), a slash crescent and impact flash, screen shake scaled to damage and a popping damage number (gold and larger on crits). Crits and finishers add hit-stop; crits add a short slow-mo and zoom. Enemies die by being knocked back, tipping over, shrinking and fading with a burst. A boss kill adds slow-mo (0.6 s at 0.3x), a zoom punch, a white flash and "Boss defeated!". Synthesised Web Audio sounds (hit, heavy, crit, block, enemy swing, enemy death, hero hurt, boss slam) start on the first tap; a mute button (bottom left of the game view) is stored under `onward_mute`, apart from the save.
-- **Death:** respawn at full HP, lose 100 m of progress. The hero's soul rises as a pale translucent ghost that sways and fades over 2 s (no falling over).
+- **Death (historical):** the original design cost 100 m. R5 currently costs 50 m. The [approved grave change](#playtest-response) targets about 500 m and equipped gear recovery. The hero's soul rises as a pale translucent ghost that sways and fades over 2 s (no falling over).
 - **Save:** browser `localStorage`.
 - **HUD/menu:** canvas world on top, with pause, speed, DODGE and ATTACK in one row on its ground; tabbed panel (Stats / Gear) below that.
 
@@ -448,30 +448,87 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Proposed execution details.** Completion is recorded per ticket. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
 
-#### Agent handoff after K3
+#### Agent handoff after R5
 
-Start on current main. Read the repository instructions and the approved endgame direction above. Use this plan and the change log to track completed work. No prior chat or temporary scripts are required.
+**Baseline** · Main at `2e3ff20`, PR #200. Five of eight World blocks are live. The twentieth victory is the Abyssal One at 24 km on an uninterrupted run. The game falls back to legacy bosses at 24.5 km. Keep the next chapter slot unearned until R6. The original rollout shipped E01–E11, R0–R5, A1–A5, K1–K5, G1–G4, L1–L10, W1–W5, S1–S8 and S10. That includes 30 armour sets, 15 weapons, nine specials and 27 new opponents. A shipped encounter still needs its visual rework below.
 
-- **Live through R5.** E01–E11, R0–R5, K1–K5, A1–A5, G1–G4, L1–L10, W1–W5, S1–S8 and S10 are integrated. The twentieth win is the Abyssal One at 24 km on an uninterrupted run. Legacy bosses continue while slot twenty-one waits for R6. Preserve veteran saves, automatic retries and the absence of boss selection.
-- **K3 complete, staged.** Bark Maul, Thorn Spear and Summit Edge have rigs, profiles and tests. Keep their release flags off until R3. The R2 baseline passed 48 Chromium scenarios at seed 17. K3 passed `node tests/bot.mjs summitWeapons serpentWeapons secondBlock`, rig validation and portrait game and Studio reviews. The route fixtures shorten fights. Natural pacing and matched grounded versus flying balance remain open.
-- **A3 complete, staged.** Rootbound through Living Fortress are registered for world 3 with release flags off until R3. Reproduce with `node tests/bot.mjs mountainSets`.
-- **S6 complete.** Royal Guard is learnable after 16 clears with Shield Charge 3, so it stays unreachable until R4. Reproduce with `node tests/bot.mjs royalGuard`.
-- **W4 complete, staged.** The Eternal King is authored for 22 km with no chapter registration until R4. Reproduce with `node tests/bot.mjs worldFour`.
-- **L8 complete, staged.** The Drowned Idol is authored for 21.5 km with no chapter registration until R4. Reproduce with `node tests/bot.mjs idolTide behemoth`.
-- **L7 complete, staged.** The Thunder Golem is authored for 20.5 km with no chapter registration until R4. Reproduce with `node tests/bot.mjs golemArcs behemoth`.
-- **K4 complete, staged.** Guard Sword, Regent Halberd and Crown Splitter are registered for world 4 with release flags off until R4. Reproduce with `node tests/bot.mjs kingWeapons`.
-- **A4 complete, staged.** Crown Guard through Last Dynasty are registered for world 4 with release flags off until R4. Reproduce with `node tests/bot.mjs kingSets`.
-- **S10 complete.** Dawn Shield is learnable after 17 clears with Guard 8, so it stays unreachable until R5. Reproduce with `node tests/bot.mjs dawnShield`.
-- **S8 complete.** Deep Current is learnable after 20 clears with Serpent Wake 3, so it stays unreachable until R5. Reproduce with `node tests/bot.mjs deepCurrent`.
-- **W5 complete, staged.** The Abyssal One is authored for 24 km with no chapter registration until R5. Reproduce with `node tests/bot.mjs worldFive`.
-- **L10 complete, staged.** The Hollow Moon is authored for 23.5 km with no chapter registration until R5. Reproduce with `node tests/bot.mjs moonEclipse behemoth`.
-- **L9 complete, staged.** The Solar Sphinx is authored for 22.5 km with no chapter registration until R5. Reproduce with `node tests/bot.mjs sphinxFeint behemoth`.
-- **G4 complete, staged.** Reef Widow, Lantern Eel and Astral Ram are greater foes kept out of the field pool until R5. Reproduce with `node tests/bot.mjs abyssFoes`.
-- **K5 complete, staged.** Reef Hook, Trench Fork and Undertow Axe are registered for world 5 with release flags off until R5. Reproduce with `node tests/bot.mjs abyssWeapons`.
-- **A5 complete, staged.** Deepwatch through Void Sovereign are registered for world 5 with release flags off until R5. Reproduce with `node tests/bot.mjs abyssSets`.
-- **R5 complete.** World 5 is live. For R6 follow the same pattern: move the fallback assertion from fifthBlock to the new last live block and verify the handoff at 24.5 km. G5 waits for R7, so the abyss foes stay in the field through R6. Dawn Shield and Deep Current are learnable after 17 and 20 clears; S9 joins in R6.
-- **R4 complete.** World 4 is live. For R5 follow the R4 pattern in `src/game/campaign.js` and `tests/bot.mjs`: move the fallback assertion from fourthBlock to the new last live block, verify the handoff at 22.5 km and switch the field pool to the G4 foes at sixteen clears. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
-- **Remaining after K3** (37 tickets; A3, A4, K4, G3, L5–L8, W3, W4, S5–S7, R3, R4, A5, K5, G4, L9, L10, W5, S8, S10 and R5 done). A6–A8, K6–K8, G5, W6–W9, S9, S11, S12 and R6–R11. Next take A6, K6, W6 and S9, then R6. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
+**Remaining original scope** · 20 tickets. These are separate from the playtest and art work. Preserve their IDs and dependencies.
+
+| Release | Prerequisites still to build | First uninterrupted finish |
+|---|---|---|
+| R6 | A6, K6, W6 Celestial Watcher, S9 | 26 km |
+| R7 | A7, K7, G5, W7 First Dragon, S11 | 28 km |
+| R8 | A8, K8, W8 Devourer of Worlds, S12 | 30 km |
+| R9 | W9 First Being and story resolution | 30.5 km |
+| R10, R11 | Automatic endless cycles, then release audit | After finale |
+
+**Decided** · Preserve manual Attack, Dodge and tapped specials. No jump, aiming, flight input or boss selector. Flight remains optional. Armour sets stay independent. Keep the stage steady and withhold the full World silhouette until defeat. Rework **every** new field foe, Lesser and World boss. Apply the same standard to future encounters on first delivery. Keep the [original playtest notes](playtest-notes-2026-12-21.md) intact. Their Decided section supersedes conflicting older design targets. Older descriptions of the current implementation remain useful baselines.
+
+**Recommended sequence** · Start P0 then P1. Land P2 and P3 before changing difficulty. Demonstrate V0–V2 on the Colossus, Reed Hydra and Frost Wyrm before producing more creatures. Finish P4–P7, then work through the remaining art starting with the six recoloured foes and then by encounter order, then R6–R11. For a limited budget, checkpoint after P0–P2, then after the three visual examples. Each ID below is a separate reviewable change. Record evidence and any carryover in the change log. This is a plan, with no runtime changes yet.
+
+#### Playtest response
+
+The playthrough reached about 2,200 m. It provides evidence about the opening, including the Dragon and Wraith Knight. The accelerated chapter fixtures verify progression and contact only. Measure later difficulty separately.
+
+| Ticket | Work and acceptance |
+|---|---|
+| P0 · Baseline | Extend `tests/bot.mjs` with deterministic runs from fresh saves comparing basic attacks alone, deliberate dodging, spending points, equipping drops and using both. Record first death, boss duration, hits taken, avoided beats, stamina stalls, gear changes and area mix. Keep a separate uninterrupted test without injected kills, XP, HP or distance. Preserve the existing fast route tests. |
+| P1 · Dodge correctness | In `combat.js` movement lasts 0.40 s and protection lasts 0.30 s. Give the visible evasive motion and protection one clock. In `enemy-combat.js` resolve each beat when its actual swept weapon, limb or projectile reaches the hero, including large frame steps. Replace the dependency on a previously rendered tip for hit authority. A spatial miss does no damage. Give one flash or reduced-effects outline and one refund on a successful dodge. Keep the remaining beats dangerous. Test just before, during and after the dodge, the final 100 ms, heavy and ordinary attacks, projectiles, slowed time, pause and 30/60/120 Hz. Verify with a frame-by-frame recording and hit log. |
+| P2 · Move discovery | In `stats-ui.js` retain available specials first and available stats next. Combine visible locked specials and stats, sort by minimum additional prerequisite points, count shared prerequisites once, then break ties by stable stat order. Keep future milestones hidden. Show the missing requirement and cost. Recheck after spending, respec, load and chapter victory. Preserve scroll position and tap targets. |
+| P3 · Flurry and stamina | Add the early learned Flurry special with zero attack stamina cost for a timed window. No damage, swing-speed, dodge-cost or invulnerability change. Increase duration and cooldown with level. Use the same cost calculation for the bar, disabled state, combo and actual spend. Test zero stamina, the last free swing, expiry, death, pause, respec and overlapping weapon discounts. Prototype a visible next-swing threshold and separate dodge readiness cue before changing the economy. |
+| P4a · Persistent graves | Replace the 50 m setback in `campaign.js` with about 500 m, clamped at zero. In `save.js` atomically save distance, the equipped gear snapshot, a unique grave ID and a usable backup loadout. Start old saves with no graves. Keep cosmetic body and earned stats. Proposed fallback is the last valid unequipped loadout, then starter gear. Reserve the dropped gear so it cannot be re-equipped, purchased or rerolled while missing. Preserve ownership, prior graves, marks, pending rewards and pending boss identity. Never delete an unrecovered grave. No repairs, durability, gold cost or extra return enemies. |
+| P4b · Recovery | Recover automatically on reaching or crossing the marker, including travel overshoot and a grave at a boss crossing. Resolve recovery before locking the lane. Return each item once, retain the backup and offer deliberate re-equip. Prototype an edge marker with distance and stacked count. Test two deaths before recovery, coincident graves, starter-only death, page close during pickup, reload at the crossing, repeated boss attempts, no duplicate rewards, Practice isolation and saved gear unavailable during flight. Ship P4a behind an inactive path until recovery works. |
+| P5 · Area identity | Use the active world biome ID in the encounter pool. Give each area a recognisable family and a frequent large signature enemy. Preserve onboarding, boss priority, Blood Moon, safe lane spacing and chapter gates. Trial one guaranteed signature appearance in the first eligible stretch, then compare one per 100 m versus 150 m. Do not place chapter monsters in the opening. Log actual encounters per area and verify every transition and short area. |
+| P6 · Gear and stats | Compare the same encounter with starter gear, one persistent set and two area-appropriate loadouts at fixed stat spend. Audit `gearStats`, perk text, guard limits, adaptive enemy scaling and actual damage taken. Trial distinct perks for early sets where a swap currently changes only numbers. Show the trade-off before equipping. Verify that defence saves a hit, offence shortens a fight and switching can beat wearing one set through 2.2 km. Preserve grounded alternatives and avoid requiring rare drops. |
+| P7 · Difficulty | After P1, P3, P4b, P5 and P6, repeat P0 across multiple seeds and human runs. Aim for an unequipped, unupgraded player to struggle around 800–1,000 m and hit a wall near 1 km. Include a separate unequipped run with points spent. Test Dragon at 1 km and Wraith Knight at 1.5 km first. Trial one clearly signalled dodge check per boss before increasing HP. Compare deliberate play against mashing at matched gear. Check later Worlds with natural finishes, then repeat after art changes. No unavoidable hit, artificial death or forced flight. |
+
+**Proposed area studies for P5** · Use existing local silhouettes where possible. Pair the meadow with charging tusks, autumn with branching antlers, blossom with sweeping petals, swamp with a lunging jaw, desert with a burrowing crest, crystal with refracting shell plates, tundra with a frost mane, volcano with a vented carapace, stormcoast with storm wings, sunken with a lantern lure, hellscape with a horned furnace and starfall with an orbiting stone ring. For each, map small, large and boss roles to actual available IDs before authoring missing rigs. Make the large enemy teach a slower version of the area boss's tell. Test recognition with backgrounds hidden and sound muted.
+
+**Open for playtesting** · Stamina layout and costs, Flurry numbers, signature frequency, exact area lineups, perk balance, boss strength, backup selection and marker presentation. Keep normal pressure on the return walk unless later feedback calls for a change. The 500 m setback, persistent stacked graves and early difficulty target are decided.
+
+#### Full enemy and boss art rework
+
+**Direction** · Use Terraria as a reference for intricate silhouettes, moving anatomy, material detail, phase transformations and memorable attack rhythms. Keep Onward's own designs and readable outlines. Each crop should show what is alive, where the weight rests and what is about to strike. A player should be able to recognise a boss from a close-up of the attacking limb. Keep the ground fixed and the hero, target and warning clear.
+
+**Diagnosis at R5** · The 27 assembled rigs have 4–10 parts each. Several limbs and entire heads are single cutouts. In `enemy-combat.js` the focused pose is forced to zero. `drawChapterTell` and `drawWorldStrike` in `effects.js` independently enlarge and translate images of parts. The G3 and G4 change logs also record that six opponents were recoloured from G1 and G2. Give those six new silhouettes and anatomical motion first after the pilots. Compare each against its donor as a black silhouette at gameplay size. Extra texture alone would leave the underlying problems visible. Solve motion, contact, framing and surface detail together.
+
+1. **V0 · Shared rig and review tools.** Capture the current 27 at phone size and mark the planted joint, active socket, damaging frame and reveal. Extend the creature rig, assembler, validator and Studio to support parented pivots, chained segments, bounded idle motion, per-phase layer swaps and separate close-detail layers anchored to the same bones. Choose detail resolution from actual pixels occupied by the crop. Load high-detail parts for the current encounter on demand and release them after exit. Preserve old rigs until migrated. Measure startup bytes, peak memory and frame times on the same phone before and after. Include a missing-detail fallback to the ordinary rig and a deterministic pose scrubber in Studio.
+2. **V1 · Colossus pilot, counts as W1 art.** Replace the frozen pose with a sequence driven by P1's shared combat clock. An ankle flexes under weight, overlapping greaves shear apart, tendons draw articulated fingers into a fist, the planted wrist buckles, the jaw drops and the chest opens around a suspended beating heart. Build oversized rivets, chipped bevels and moving dust seams that stay sharp in the crop. Keep damage visible through later phases and the collapsing full-body reveal. The wrist must remain connected as the fist travels. Use the same transforms for the rendered fist, contact, warning and hit spark. Keep one HP pool through all four phases.
+3. **V2a · Reed Hydra pilot, counts as G2a art.** Give each neck a different chain of vertebrae, jaw hinge and throat sac. The inactive head tracks the hero and the striking neck compresses, extends and recoils. Change overlap order as the necks cross. A clipped fang or a decorative rear head cannot deal a second hit.
+4. **V2b · Frost Wyrm pilot, counts as L3 art.** Connect the planted coil to overlapping ice scutes, a flexing tail fan, hinged jaw and illuminated throat. Show frost climbing the throat before the breath, a contracting chest at release and ice shedding on stagger. Keep the tail-to-jaw handoff at grounded reach. Verify cancellation midway through the charge.
+
+**Per-creature delivery** · Each named entry below is one further art ticket. Combined with the three pilots this covers all 27 existing introductions. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
+
+| Art ID | Creature | Defining reconstruction and movement |
+|---|---|---|
+| G1a | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
+| G1b | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
+| G1c | Cinder Drake | Folding sail ribs, expanding chest and split jaw. Ember light runs from the ribs to the muzzle before the cone. |
+| G2b | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
+| G2c | Root Ox | Braided root horns and independently loaded shoulders. Two planted hoof scrapes lead into a low, heavy charge. |
+| G3a | Thorn Elder | Twisting bark fingers part around a pulsing bud. Petals fold shut on interruption. |
+| G3b | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
+| G3c | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
+| G4a | Reef Widow | Coral sockets, alternating jointed legs and serrated hook. Show tension passing along the hook limb before release. |
+| G4b | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
+| G4c | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
+| L1 | Iron Behemoth | Sliding piston sleeves, hoses and pressure valves. A seized knee vents before paired hammers recoil independently. |
+| L2 | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
+| L4 | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
+| L5 | Abyssal Spider | Eight alternating leg chains, layered abdomen and folding fangs. Web tension and two distinct jaw closures cue bites. |
+| L6 | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
+| L7 | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
+| L8 | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
+| L9 | Solar Sphinx | Flexing paw pads, retracting claws and articulated sun discs. A harmless feint precedes the real lens alignment and beam. |
+| L10 | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
+| W2 | World Serpent | A continuous spine drives overlapping scales behind the foreground coil. The return ripple reverses, fang embeds and venom sac empties. Unwind across distant valleys. |
+| W3 | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
+| W4 | Eternal King | Articulate the sword grip, signet hand and crown segments. Cloth and chain lag behind the leaning throne. The decree draws breath and the crown fractures on defeat. |
+| W5 | Abyssal One | Tapered tentacle chains compress individual suckers. Transfer weight between anchored limbs. Open layered eyelids and drain water to reveal the complete seabed creature. |
+
+**Future designs** · Build G5's Ash Wyvern with folding wing spars, Eclipse Monk with separated floating stone seals and Star Hound with a coiling double-pounce spine. Give W6 concentric articulated lenses, W7 a chest-to-throat ignition chain, W8 a layered consuming maw and W9 eight individually moving seals. Follow the existing W stories below for encounter mechanics. Use the new rig path from the first prototype.
+
+**Acceptance for every art ticket** · Review side-by-side gameplay clips at 390×844 of idle, anticipation, impact, recovery, interrupted attack, transition and defeat where applicable. Include one comparison with the camera locked and particles hidden. Movement must remain legible in silhouette. Reject visible gaps, detached limbs, stretched or blurry edges, static crops behind moving overlays, sliding feet, warning occlusion and decorative hits. Verify a short grounded weapon and long flying weapon, normal and reduced effects, muted cues, pause, stagger, defeat mid-cast and reload. Record contact frame versus damage frame, peak memory and frame-time change. Rebuild and validate from `rig/`, inspect boss poses and Studio Moves, and run relevant bot scenarios before merging. Final audit checks all 27 IDs plus all seven future creatures, with no second hitbox from detail layers.
 
 #### How to take one piece
 
@@ -481,7 +538,7 @@ Start on current main. Read the repository instructions and the approved endgame
 4. For each implementation PR serve the root via HTTP, check console and inspect 390×844 captures. Verify normal and reduced effects, old and fresh campaign, pause/resume and unchanged Practice saves. For combat include input timing, damage and before/after captures on foot and airborne. For data include deterministic positive, negative and reload cases. Show rollback by withholding the registration without erasing ownership. Do not mark done on a mock alone.
 5. Character work requires active donors or creature rigs, source parts, pivots, layers, motions, assembly and validation from rig/, Studio and game review. Use world/ sources, assembly and World Studio for scenery. Extend shared combat/effects and weapon moves, rebuild Moves preview when extracted code changes. No flattened actors, hand-edited manifests or separate preview renderer.
 
-#### Live route through R4
+#### Live route through R5
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
@@ -519,7 +576,16 @@ The thirdBlock fixture begins at eight clears with an empty purse, dies and retr
 | 21.5 km | Drowned Idol | 2 marks. |
 | 22 km | Eternal King | 5 marks. Guaranteed unowned regular armour if available, separate Last Dynasty roll. Royal Guard opens with Shield Charge 3. |
 
-The fourthBlock fixture repeats the method from twelve clears. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
+The fourthBlock fixture repeats the method from twelve clears. After the sixteenth win, Reef Widow, Lantern Eel and Astral Ram enter the field. Deepwatch, Voidwalker, Leviathan and Reef Hook open for offers and eligible drops.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 22.5 km | Solar Sphinx | 17 clears. Dawn Shield opens with Guard 8. |
+| 23 km | Legacy rotation | 18 clears. |
+| 23.5 km | Hollow Moon | 19 clears. |
+| 24 km | Abyssal One | 20 clears. Deep Current opens with Serpent Wake 3. |
+
+The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 24.5 km until R6. The signature guarantee across repeat cycles requires R10.
 
 #### Foundation and first playable encounter
 
@@ -731,6 +797,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning after PR #200. Reconciled R5 progress, linked the [playtest response](#playtest-response) and scoped the [full enemy and boss art rework](#full-enemy-and-boss-art-rework). No game changes.
 - R5 After the sixteenth win, open Deepwatch, Voidwalker, Leviathan and Reef Hook, the abyss foes (Reef Widow, Lantern Eel, Astral Ram) as the field pool, and the crossings at 22.5–24 km: Solar Sphinx, one legacy boss, Hollow Moon and the Abyssal One. Dawn Shield becomes learnable after the seventeenth win and Deep Current after the twentieth. Added fifthBlock (entry gates, every field foe reachable, no spoilers, death retry at the sphinx, four victories, guaranteed regular, mark purchase, saved successor, move gates, fallback at 24.5 km), moved the fallback check out of fourthBlock and verified the 22.5 km handoff there and in a 390×844 capture. Staged checks in the block-5 tests now assert registration and locked gates.
 - S10 Dawn Shield (after 17 clears, Guard 8) lasts 4 s (+0.5 s per rank). A quarter of the damage the hero deals becomes guard, capped at 15% of max HP (+3% per rank). Guard soaks incoming hits before HP, after dodge, Ice Mantle, Royal Guard and parry checks. Guard never becomes HP, soaked damage builds nothing back, and unspent guard fades on expiry or death. A recast refreshes the time and keeps the guard already built. Passed dawnShield (gate, prerequisite, build to cap with HP unchanged, soak, overflow, no heal while idle, refresh, expiry, death, respec), plus deepCurrent, royalGuard, iceMantle, rootChoir, statTree, death, stamina, kingWeapons, abyssSets, smoke and 390×844 captures.
 - S8 Deep Current (after 20 clears, Serpent Wake 3) bursts a water column under the front foe: the nearest foe on the lane, whatever its list order, grounded or flying. One hit at 2.6× damage, +30% per rank. The column rises from the road past a flying foe's body. Passed deepCurrent (gate, prerequisite, a flyer in front of a grounded foe listed first, empty lane, respec), plus royalGuard, iceMantle, rootChoir, threadCutter, serpentWake, giantPalm, quarryBlow, statTree, death, smoke and a 390×844 capture.
