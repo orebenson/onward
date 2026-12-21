@@ -1,0 +1,17 @@
+{
+  "id": "guard_sword",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        180,
+        80
+      ],
+      "anchor": [
+        21,
+        40
+      ],
+      "rotation": -49
+    }
+  }
+}

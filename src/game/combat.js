@@ -113,6 +113,7 @@ function heroHit(tgt,i){
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
   if(fin&&weapon?.finisher)dmg*=weapon.finisher;
+  if(weapon?.solo&&G.enemies.filter(e=>!e.dead).length===1)dmg*=weapon.solo;
   if(!i&&S.look.armour==="sky_leviathan")dmg*=1.2;
   if(fin&&S.look.armour==="fault_knight")dmg*=1.2;
   if(tgt.elite&&!tgt.boss&&S.look.armour==="cloudpeak")dmg*=1.25;
@@ -165,6 +166,7 @@ function heroHit(tgt,i){
       floatText(tgt.x,GY-85,"STAGGER","#bcf462");
     }
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
+    if(weapon?.sweep)sweep(tgt,weapon.sweep);
     if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
     if(S.look.armour==="thousand_blades")bladeStrike(tgt,dmg,.3,"#dfe7f7");
   }
@@ -178,6 +180,17 @@ function bladeStrike(tgt,dmg,ratio,col,kill=true){
   const p=partImpact(tgt);
   impact(p?.x??tgt.x,p?.y??GY-45,.6);floatText((p?.x??tgt.x)+14,(p?.y??GY-60*Math.min(tgt.size,1.6))-22,d,col);
   if(kill&&tgt.hp<=0)killEnemy(tgt);
+}
+// Halberd sweep: one light contact on every other living foe within reach, on either side.
+// Direct damage only, so it never re-enters heroHit, combo counting or specials.
+function sweep(tgt,{range,damage}){
+  if(!reducedEffects)G.fx.push({k:"fracture",x:G.hx+range*.5,y:GY,t:0,life:.3});
+  for(const e of G.enemies.filter(e=>e!==tgt&&!e.dead&&Math.abs(e.x-G.hx)<=range+heroReach(e))){
+    const d=Math.max(1,Math.round(stats.dmg*damage*(e.guarding?.35:1)));
+    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.12;
+    impact(e.x,GY-40*Math.min(e.size,1.6),.5);floatText(e.x,GY-60*Math.min(e.size,1.6),d,"#ffd6a0");
+    if(e.hp<=0)killEnemy(e);
+  }
 }
 // Seismic boots: a finisher shakes nearby foes once. Never re-enters heroHit, so no combo, charge or life steal.
 function quakeSplash(tgt,dmg){

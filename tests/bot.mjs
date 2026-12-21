@@ -1556,6 +1556,44 @@ async function thirdBlock(){
   return victories;
 }
 
+async function kingWeapons(){
+  const {check}=bot;
+  const ids=["guard_sword","regent_halberd","crown_splitter"];
+  await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
+  Object.assign(S.look,{shield:"dawn_buckler",armour:null});Math.random=()=>.5;stats=calc();stats.crit=0;
+  const reach=[];
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("weapon",id);
+    check(piece.world===4&&piece.ordinal===i+1&&!piece.released&&!chapterVisible("weapon",id),"Staged gate "+id);
+    S.look.weapon=id;
+    Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0});
+    attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
+    const pack=Array.from({length:4},()=>makeEnemy(15,false,"ghoul"));
+    const e=pack[0],far=makeEnemy(15,false,"ghoul");
+    reach.push(heroReach(e));
+    pack.forEach((m,n)=>{m.hp=10000;m.plate=0;m.x=HX+heroReach(e)+n*40});
+    far.hp=10000;far.x=HX+900;
+    G.enemies=[...pack,far];beginAttack(e);render();
+    heroHit(e,2);
+    const swept=pack.slice(1).filter(m=>m.hp<10000).length;
+    check(swept===(i===1?3:0)&&far.hp===10000,"Sweep "+id+" "+swept);
+    e.breakable=true;beginAttack(e);e.breakable=true;heroHit(e,2);check(e.staggers>=1&&!e.atk,"Interrupt "+id);
+  }
+  // Crown Splitter: +40% on a lone foe only.
+  const strike=(n)=>{const foes=Array.from({length:n},()=>makeEnemy(15,false,"ghoul"));foes.forEach(f=>{f.hp=f.maxHp=1e6;f.plate=0;f.armor=0});G.enemies=foes;G.counterT=0;stats.dmg=1000;heroHit(foes[0],0);return 1e6-foes[0].hp};
+  S.look.weapon="crown_splitter";stats=calc();stats.crit=0;
+  const solo=strike(1)/strike(2);
+  check(Math.abs(solo-1.4)<.03,"Lone foe "+solo);
+  // Guard Sword: an ordinary hit is parried for 25% and primes one counter; heavies ignore it.
+  const taken=w=>{S.look.weapon=w;stats=calc();stats.guard=0;stats.maxHp=1e4;Object.assign(G,{hp:1e4,inv:0,form:null,iceT:0,dead:0,counterT:0});hitHero(100,null);return 1e4-G.hp};
+  const parried=taken("guard_sword"),primed=G.counterT>0,plain=taken("quarry_blade");
+  check(Math.abs(parried/plain-.75)<.02&&primed&&!G.counterT,"Parry "+parried+"/"+plain);
+  S.look.weapon="guard_sword";stats=calc();G.counterT=0;G.hp=stats.maxHp;
+  const boss=makeEnemy(15,true,"ogre_brute");boss.heavy=true;hitHero(5,boss);check(!G.counterT,"Heavy parried");
+  check(reach[1]>reach[0]&&reach[1]>reach[2],"Reach "+reach);
+  return {reach,solo,parried,plain};
+}
+
 async function summitWeapons(){
   const {check}=bot;
   const ids=["bark_maul","thorn_spear","summit_edge"];
@@ -1898,7 +1936,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

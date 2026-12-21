@@ -1,4 +1,7 @@
 const WEAPON_COMBAT={
+  guard_sword:{style:"blade",damage:.92,parry:.75,note:"Parries ordinary hits for 25% and primes a counter · −8% damage"},
+  regent_halberd:{style:"lance",interval:1.15,reach:14,sweep:{range:150,damage:.3},note:"Finisher sweeps every foe within reach · 15% slower"},
+  crown_splitter:{style:"blade",interval:1.1,solo:1.4,note:"+40% against a lone foe · 10% slower"},
   bark_maul:{style:"maul",interval:1.2,stagger:.55,note:"Finisher staggers ordinary attacks · 20% slower"},
   thorn_spear:{style:"lance",damage:.87,reach:23,follow:{range:105,count:2,damage:.42},note:"Finisher pierces two · −13% direct damage"},
   summit_edge:{style:"blade",interval:1.15,finisher:1.65,note:"65% stronger finisher · 15% slower"},
