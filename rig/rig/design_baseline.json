@@ -1,0 +1,492 @@
+{
+ "commit": "2e3ff20",
+ "sheet": "f4bf382cedbaccb7c073f5a52e346fcc9570a5dd9f78f674519a48ffab9ee5ec",
+ "rigs": {
+  "abyss_leviathan": {
+   "source": "e27a82d25822fa6e9f407c1d9b302c9d0af6959bda4968f0d24a8043d37f4703",
+   "box": [
+    0,
+    0,
+    199,
+    192
+   ]
+  },
+  "abyssal_one": {
+   "source": "fa07380cc7fa12b428307f14b416a194be50f6022ea5e2ed596aad82553ade71",
+   "box": [
+    199,
+    0,
+    431,
+    192
+   ]
+  },
+  "abyssal_spider": {
+   "source": "ce6bcc19ebbfd49143b978267eb9e79e67262eb5b4021bbe2b9268cb48319470",
+   "box": [
+    431,
+    0,
+    760,
+    192
+   ]
+  },
+  "amber_stag": {
+   "source": "01d44c871744bce66d944fbb2f8bd6bb0d0262c234d41e9d3eb79682ba848811",
+   "box": [
+    760,
+    0,
+    995,
+    192
+   ]
+  },
+  "astral_ram": {
+   "source": "0d1d2f697670e6ad2aca763e1d189dd643a2630300709a70e53169ec5a12e871",
+   "box": [
+    995,
+    0,
+    1211,
+    192
+   ]
+  },
+  "bell_knight": {
+   "source": "129a572b8598929c5d31c50dce2051511dafc1d49802f2877eae677a0c00244c",
+   "box": [
+    1211,
+    0,
+    1405,
+    192
+   ]
+  },
+  "blood_harbinger": {
+   "source": "f53d9ff5dad994b6958b48109aee38fc2da70affda737426b5786ca575d80d16",
+   "box": [
+    1405,
+    0,
+    1616,
+    192
+   ]
+  },
+  "bone_colossus": {
+   "source": "a584fe17456c6702fb8ff4491367f7835181f72a16b1ea1f034175b09b161811",
+   "box": [
+    1616,
+    0,
+    1822,
+    192
+   ]
+  },
+  "bronze_herald": {
+   "source": "c03eb69ac8415e20e790e9ba0ad8e9a2821f3bf47143b01f36ea2fba8d628dca",
+   "box": [
+    1822,
+    0,
+    2004,
+    192
+   ]
+  },
+  "cinder_basilisk": {
+   "source": "fa1c2fde595a44f4d1637d064db99aa2fd1c48d296ad9dc4788a449980d876a8",
+   "box": [
+    0,
+    192,
+    236,
+    384
+   ]
+  },
+  "cinder_drake": {
+   "source": "aa8483e5d976e258841160b03cd847285e11aee327c578d6a32c952fd6257059",
+   "box": [
+    236,
+    192,
+    449,
+    384
+   ]
+  },
+  "coil_archer": {
+   "source": "95fa9a0e1f85fb5d3541268fc8ecb47e4c903688a42e5240534ee5f273100b1d",
+   "box": [
+    449,
+    192,
+    674,
+    384
+   ]
+  },
+  "crown_sentinel": {
+   "source": "1cbff033a2c078ab7ecd9e099778df97233c7f2a6d6cf234a4f168408f4a6303",
+   "box": [
+    674,
+    192,
+    902,
+    384
+   ]
+  },
+  "drowned_idol": {
+   "source": "f129d0f39a291a46d450d93542f6be82665d748f592e1ecc30099db47a078a0c",
+   "box": [
+    902,
+    192,
+    1098,
+    384
+   ]
+  },
+  "dune_serpent": {
+   "source": "f66413858fd2fdbe3d5194f08e0fb0acff20dd6118c6545348b87ae4fccf3506",
+   "box": [
+    1098,
+    192,
+    1304,
+    384
+   ]
+  },
+  "dusk_wyrm": {
+   "source": "b8ab2cb737bcaf3feaf757912ac705807e9ba23e5c6cef8258484559cd977439",
+   "box": [
+    1304,
+    192,
+    1538,
+    384
+   ]
+  },
+  "eclipse_devourer": {
+   "source": "2ba83c8394a5bf673ff7bbe9d1d36399f8be92b4a19d872c0cc08f60b92504d9",
+   "box": [
+    1538,
+    192,
+    1752,
+    384
+   ]
+  },
+  "ember_drake": {
+   "source": "7f9a0f7962416fab91b6ac6b6bc580ca06f7672aa41ccae3d1a81bba71e8dcd2",
+   "box": [
+    1752,
+    192,
+    1971,
+    384
+   ]
+  },
+  "eternal_king": {
+   "source": "569616cf453583cd0000b90e902fc7c765988be06a730d7416065e73fe4e2e0d",
+   "box": [
+    0,
+    384,
+    220,
+    576
+   ]
+  },
+  "frost_harrow": {
+   "source": "6f1c0a77895731f8668e9d44a97b93dce357b020b81cdbe0357a0699b9da0123",
+   "box": [
+    220,
+    384,
+    473,
+    576
+   ]
+  },
+  "frost_wyrm": {
+   "source": "9047e80b4cdc6b3cb235a5d3fcf09dbbf6e7e40091f18799f37dc3dcc88ce787",
+   "box": [
+    473,
+    384,
+    693,
+    576
+   ]
+  },
+  "gale_chimera": {
+   "source": "b1c602da55bf047cd10573a547219f67e209df71356ac870687034b96f5d9f44",
+   "box": [
+    693,
+    384,
+    916,
+    576
+   ]
+  },
+  "hollow_gaze": {
+   "source": "64b91679b8cf402fc837462a6e45db02b19d976196c5301e7e3b21418a6bfd39",
+   "box": [
+    916,
+    384,
+    1124,
+    576
+   ]
+  },
+  "hollow_moon": {
+   "source": "47692bbc972a040011bf19173114d7d8cccd3b48d8d465b4a143f8addd55d4fb",
+   "box": [
+    1124,
+    384,
+    1343,
+    576
+   ]
+  },
+  "infernal_titan": {
+   "source": "1f2a6b34e1059a7c5e5b5c8a6adcdc74892b149840f3f4c881022e795234ba82",
+   "box": [
+    1343,
+    384,
+    1542,
+    576
+   ]
+  },
+  "iron_behemoth": {
+   "source": "41ccf0723724b412a3a0de04c40607bd8e0487301a2112a23266f4a493a00580",
+   "box": [
+    1542,
+    384,
+    1753,
+    576
+   ]
+  },
+  "iron_boar": {
+   "source": "e06ef481d8de031fdaeda9f93fa56441236b9c787ebf150fdd30d6106a2286ee",
+   "box": [
+    1753,
+    384,
+    1987,
+    576
+   ]
+  },
+  "lantern_eel": {
+   "source": "334e574e378fb302dc8a677cb9aef931bf23aedbe72d836701e8d4acdf3ead2e",
+   "box": [
+    0,
+    576,
+    210,
+    768
+   ]
+  },
+  "living_mountain": {
+   "source": "a48743d842530e89caf9758c3b7514a8648d1e7e7258965c97350e8a0acde938",
+   "box": [
+    210,
+    576,
+    459,
+    768
+   ]
+  },
+  "mire_king": {
+   "source": "1de4e19d01fab1e2f40b3522ea0e79cafedbb30e40adfc4e571b7e6a7892bb7f",
+   "box": [
+    459,
+    576,
+    667,
+    768
+   ]
+  },
+  "mountain_troll": {
+   "source": "6f3abd4d16bd715341192d2418293b027470da657991fb7a855aaa62f56d7302",
+   "box": [
+    667,
+    576,
+    891,
+    768
+   ]
+  },
+  "ogre_brute": {
+   "source": "4b88332c32901507e8c793d87f28a13c23dea8b2bf67c647a16c1b9c9a0855fc",
+   "box": [
+    891,
+    576,
+    1128,
+    768
+   ]
+  },
+  "orc_warchief": {
+   "source": "2ea887db60bc944c752ab18db448aac20e13f5494ce57e89951b071e5541689e",
+   "box": [
+    1128,
+    576,
+    1324,
+    768
+   ]
+  },
+  "prism_scorpion": {
+   "source": "95739c485683bf25f47cb23accc6583e9734245f3a43297f4b7cbf381bb67152",
+   "box": [
+    1324,
+    576,
+    1528,
+    768
+   ]
+  },
+  "quarry_guard": {
+   "source": "7e56994848e353e083b269dcf6f0ebf4ef6490f278173eed8cd174ceda2bf0f0",
+   "box": [
+    1528,
+    576,
+    1756,
+    768
+   ]
+  },
+  "reed_hydra": {
+   "source": "1731f2dc843f9c52e2ef1d482e46754590038ac6ea9eb8983bf16ffc386120f6",
+   "box": [
+    1756,
+    576,
+    1967,
+    768
+   ]
+  },
+  "reef_tyrant": {
+   "source": "1a6ddc347551d622558ba505cadfec5a164c4fa6e29a321dba0b80d31693ac32",
+   "box": [
+    0,
+    768,
+    279,
+    960
+   ]
+  },
+  "reef_widow": {
+   "source": "ede9b41336d32437243b224af6a668be133938f93da5d6f5d2f2ff1a89c17fed",
+   "box": [
+    279,
+    768,
+    482,
+    960
+   ]
+  },
+  "rift_manticore": {
+   "source": "6fa6f2bf17b3840478019641c3b19e216b2ca6fc37eecc985de7fcab0161b2d0",
+   "box": [
+    482,
+    768,
+    687,
+    960
+   ]
+  },
+  "root_ox": {
+   "source": "af5cacf01a7444c38ba93928227633cfb44bc94d3f7a4fd2515f3880ed32ec37",
+   "box": [
+    687,
+    768,
+    903,
+    960
+   ]
+  },
+  "siege_tortoise": {
+   "source": "22fea6c43c6186a26304b99c4dc6b493c0cb36b9d155d102700db126e968073d",
+   "box": [
+    903,
+    768,
+    1139,
+    960
+   ]
+  },
+  "sky_manta": {
+   "source": "2da0decaf3e51a65e05f79d324ddd7e0f182166875334f2e770cd9b14e8e02a2",
+   "box": [
+    1139,
+    768,
+    1454,
+    960
+   ]
+  },
+  "solar_sphinx": {
+   "source": "08521adc942612981d2ac12c1d0abd7e70d0200ee16dfa33bbb83a5517233ddc",
+   "box": [
+    1454,
+    768,
+    1662,
+    960
+   ]
+  },
+  "stone_giant": {
+   "source": "6ab9007f5b282488e571e877fda5b026fbfc0a3bc3dafc7525e62e737186ea4e",
+   "box": [
+    1662,
+    768,
+    1874,
+    960
+   ]
+  },
+  "storm_roc": {
+   "source": "886127f93a669b9ee97b6af34fedbfed975ee8d0e63f4e3830713fa860c9e64c",
+   "box": [
+    0,
+    960,
+    220,
+    1152
+   ]
+  },
+  "sunbreaker": {
+   "source": "ba9668e450412b464ebcb1dae7fda1243b457f93ce8cb8e4959d4297cfffdec9",
+   "box": [
+    220,
+    960,
+    416,
+    1152
+   ]
+  },
+  "tempest_hydra": {
+   "source": "720a894f32a12755188b6fd2379bf2c950aea1034a858a9d6cdffc1f245bab90",
+   "box": [
+    416,
+    960,
+    633,
+    1152
+   ]
+  },
+  "the_colossus": {
+   "source": "8de3bce8557c40eea2d0eb2e6e19cdf406546aa25b37a5b6233c477c878bd53c",
+   "box": [
+    633,
+    960,
+    840,
+    1152
+   ]
+  },
+  "thorn_elder": {
+   "source": "1bda1f9f06c7466c40dcad667f902db37551ac27af07c4765cdc9249f695ebd6",
+   "box": [
+    840,
+    960,
+    1026,
+    1152
+   ]
+  },
+  "thunder_golem": {
+   "source": "44f04248e5609b00b7482717e449e30abcf3c7bf802d26dfadb76799111c5ef5",
+   "box": [
+    1026,
+    960,
+    1220,
+    1152
+   ]
+  },
+  "thunder_revenant": {
+   "source": "bed62eba1e562ec95412132f08ab0f6f7485ab0201434cb4f3974d66b5d1ce35",
+   "box": [
+    1220,
+    960,
+    1455,
+    1152
+   ]
+  },
+  "veiled_seraph": {
+   "source": "683c0fa558e4c902bff2dfbf6f7e0a05c36a1672b3a6a90ff837373b6e8f602f",
+   "box": [
+    1455,
+    960,
+    1682,
+    1152
+   ]
+  },
+  "world_serpent": {
+   "source": "8c17830339058879354bf0e219323c53ed8d8df50aa68fa64d34b15cb5ba0322",
+   "box": [
+    1682,
+    960,
+    1950,
+    1152
+   ]
+  },
+  "wraith_knight": {
+   "source": "d4775b1f94de74e20f7300fbe7113455ae5b5282a52c734e9399c762509d1128",
+   "box": [
+    0,
+    1152,
+    318,
+    1344
+   ]
+  }
+ }
+}
