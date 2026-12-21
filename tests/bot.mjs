@@ -215,13 +215,49 @@ function levelup() {
   return {lvl:S.lvl};
 }
 
+async function boundaries() {
+  const {check} = bot;
+  G.nextSpawn = Infinity;
+  const travel = {};
+  // Deliberately hold calculated stats constant to isolate the motion profile.
+  const foe = makeEnemy(1,false,"burrhog");
+  const reach = heroReach(foe);
+  for (const armour of [null,"aether_seraph","ivory_ascendant","obsidian_revenant"]) {
+    if (armour) await rigLoad(armour);
+    S.look.armour = armour;
+    Object.assign(G,{dist:0,hs:"home",hx:HX,lift:0,inv:0,dodgeT:-9,lastTap:-9,stamina:120});
+    for (let i=0;i<15;i++) update(1/30);
+    const start = G.dist;
+    for (let i=0;i<30;i++) update(1/30);
+    const speed = (G.dist-start)*6;
+    travel[armour||"ground"] = Math.round(speed);
+    check(Math.abs(speed-(armour?143:110))<.001,"Travel "+armour+" "+speed+" "+G.lift+" "+G.hs);
+    check(heroReach(foe)===reach && G.inv<=0,"Flight changed reach or vulnerability");
+    attackTap();
+    check(G.stamina===100 && G.chainT===.7 && Math.abs(moveCd("shockwave")-6.6)<1e-6,"Attack profile");
+    dodgeTap();
+    check(G.inv===.3 && G.dodgeT===.4,"Dodge profile");
+  }
+  Object.assign(G,{dist:13499,nextBoss:13500});
+  spawnEncounter(0);
+  check(!G.enemies.length,"Early boss");
+  for (const [distance,id] of [[13500,"eclipse_devourer"],[14000,"ogre_brute"]]) {
+    G.dist = distance;
+    spawnEncounter(0);
+    spawnEncounter(0);
+    check(G.enemies.length===1 && G.enemies[0].rig===id && G.nextBoss===distance+500,"Boss at "+distance);
+    G.enemies.length=0;
+  }
+  return {travel,reach,nextBoss:G.nextBoss};
+}
+
 function death() {
   const {check, zero} = bot;
   G.nextSpawn = 400;
   G.dist = 650; G.dead = 0;
   S.stats = zero(); S.lvl = 1; renderStats();
   die();
-  check(G.dead > 0 && G.dist === 550 && G.nextBoss === 1000, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.dead > 0 && G.dist === 600 && G.nextBoss === 1000, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
   G.dist = 20; G.dead = 0;
@@ -386,7 +422,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
