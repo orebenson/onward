@@ -1081,7 +1081,7 @@ async function foreshadow(){
 async function behemoth(){
   const {check}=bot;
   const rewards={};
-  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem"]){
+  for(const id of ["iron_behemoth","stone_giant","frost_wyrm","infernal_titan","abyssal_spider","mountain_troll","thunder_golem","drowned_idol"]){
     const phases=RIG.chars[id].colossal;
     check(beastBosses().includes(id)===(CHAPTER_RIGS[RIG.manifest.combat[id].chapter]===id),"Bestiary visibility");
     let xp;
@@ -1807,6 +1807,36 @@ async function spiderWeb(){
   return {web:1.6};
 }
 
+async function idolTide(){
+  const {check}=bot;
+  const e=makeEnemy(10,true,"drowned_idol"),phases=RIG.chars.drowned_idol.colossal;
+  Object.assign(G,{dist:21500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,phases);
+  check(!beastBosses().includes("drowned_idol")&&!Object.values(CHAPTER_RIGS).includes("drowned_idol"),"Released early");
+  const ground=GY,gaps=[];
+  const step=()=>{updateEnemy(e,1/30,0,null);heroCombat(null,1/30);bot.draw?.()??render();
+    check(GY===ground&&heroLift()===0,"Ground line moved")};
+  for(const phase of [1,2])for(const cycle of [0,1]){
+    if(phase===2&&e.phase===1){e.hp=.5*e.maxHp;updateColossal(e)}
+    beginAttack(e);const focus=e.focusY;
+    check(e.warnings.join()===(phase===1?"ANCHOR DROP":"CHAIN,TIDE PULSE"),"Warnings "+e.warnings);
+    for(const [n,at] of e.hits.entries()){
+      while(e.atk<at-.12)step();
+      const ready=G.dodgeT<=-DODGE_REST;dodgeTap();
+      check(ready&&G.hs==="dodge","Dodge not ready before "+e.warnings[n]);
+      const hp=G.hp;while(e.hit<=n)step();
+      check(G.hp===hp,"Beat landed through a dodge");
+    }
+    gaps.push(e.end-e.hits.at(-1));
+    while(e.atk)step();
+    check(e.focusY===focus,"Stage shifted during the cast");
+    check(G.dodgeT<=-DODGE_REST,"No dodge after recovery");
+  }
+  beginAttack(e);while(!e.hit)step();
+  check(G.hp<stats.maxHp,"Tide missed an idle hero");
+  return {gaps,ground};
+}
+
 async function golemArcs(){
   const {check}=bot;
   const e=makeEnemy(10,true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
@@ -1974,7 +2004,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

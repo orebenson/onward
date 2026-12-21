@@ -61,6 +61,8 @@ function hitHero(amount,src){
 const HORROR_CASTS={
   discharge:[["storm",1.36],["storm",1.8]],
   arcs:[["barrage",1.28,.98],["barrage",1.8,1.02]],
+  anchor:[["meteor",1.42],["meteor",1.82]],
+  tide:[["shockwave",1.3,1.06],["shockwave",1.84,1.1]],
   slab:[["meteor",1.42],["meteor",1.82]],
   fissure:[["cataclysm",1.36],["cataclysm",1.86]],
   collapse:[["guillotine",1.4,1.1],["guillotine",1.84,1.16]],
@@ -100,6 +102,7 @@ function horrorCast(e){
     // The ridge wakes: wind stops and birds scatter once per encounter.
     if(e.cycle===1&&!reducedEffects)for(const x of [W*.55,W*.75,W*.9])burst(x,GY-260,"#2a2236",5);
   }
+  if(e.p.chapter==="L8")e.warnings=e.phase===1?["ANCHOR DROP"]:["CHAIN","TIDE PULSE"];
   if(e.p.chapter==="L7")e.warnings=e.phase===1?["ROD DISCHARGE"]:["ARC","ARC"];
   if(e.p.chapter==="L6")e.warnings=e.phase===1?["CLUB SLAM"]:["ELBOW","BACKSWING"];
   if(e.p.chapter==="L5")e.warnings=e.phase===1?["NEEDLE LEG"]:["BITE","BITE"];
