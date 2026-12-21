@@ -99,6 +99,18 @@ function render(){
     c.restore();
   }
   if(G.form&&!ink)drawForm(c,hx,hy);
+  // Dodge success tell: an afterimage left where the blow passed, or a still outline with reduced effects.
+  if(G.dodgeFlash>0&&G.dead<=0&&!ink){
+    c.save();
+    if(reducedEffects){
+      c.strokeStyle="#9fefff";c.lineWidth=3;c.beginPath();c.ellipse(hx,hy-46,34,56,0,0,TAU);c.stroke();
+    }else if(RIG.ready){
+      c.globalAlpha=.8*G.dodgeFlash/DODGE_FLASH;
+      c.filter="brightness(0) invert(1) drop-shadow(0 0 6px #4ad8ff)";
+      rigDraw(c,G.dodgeX??hx,hy,RIG_K,S.look,{clip:"idle",t:G.t});
+    }
+    c.restore();
+  }
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY-2,25,5,0,0,TAU);c.fill();
   }

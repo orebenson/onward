@@ -26,6 +26,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
 - `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
+- `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.

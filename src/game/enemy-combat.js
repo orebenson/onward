@@ -26,10 +26,18 @@ function bastion(dmg,src){
   }
   return Math.max(1,Math.round(dmg*.4));
 }
+// One tell and one refund per dodge, however many blows it slips.
+function dodgeSuccess(heavy){
+  if(G.dodged)return;
+  G.dodged=true;G.dodgeFlash=DODGE_FLASH;
+  floatText(G.hx,GY-heroLift()-80,heavy?"PERFECT DODGE":"DODGE",heavy?"#ffd95a":"#9fdcff",true);
+  if(heavy)sfx("crit");
+  dodgeRefund();
+}
 function hitHero(amount,src){
   if(G.dead>0)return;
+  if(G.hs==="dodge"){dodgeSuccess(!!src?.heavy);return} // the visible hop is the whole protection window
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
-    if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"PERFECT DODGE","#ffd95a",true);sfx("crit");dodgeRefund()}return}
     let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
     if(S.look.armour==="deepwatch")dmg=Math.max(1,Math.round(dmg*.85));
     if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
@@ -46,7 +54,7 @@ function hitHero(amount,src){
   if(G.royal&&G.inv<=0&&amount>0){royalCounter(src);return}
   if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
   if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
-  if(G.inv>0){if(G.hs==="dodge"&&!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"DODGE","#9fdcff",true);dodgeRefund()}return}
+  if(G.inv>0)return;
   if(S.look.armour==="coil_knight"&&S.look.shield&&stats.guard>0&&Math.round(amount*stats.guard)>0){
     G.counterT=COUNTER_WINDOW;
     floatText(G.hx,GY-heroLift()-110,"BLOCK · COUNTER","#9fdcff");
@@ -296,6 +304,8 @@ function fieldPoint(e,key){
   return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
 }
 function enemyContact(e,touched){
+  // Mid-dodge, reach is judged from where the hop began, so backing away still earns the dodge and a true miss does not.
+  const heroX=G.hs==="dodge"?G.dodgeX??G.hx:G.hx;
   if(e.p.greater){
     e.breakable=false;
     const end=fieldPoint(e,"strike"),mouth=rigPt(e.rig,"mouth");
@@ -312,7 +322,7 @@ function enemyContact(e,touched){
       sfx(e.rig==="quarry_guard"||e.rig==="bronze_herald"?"slam":"swing");
     }
     // The ram's rush carries it a body length past its stance, so stepping back alone does not clear it.
-    if(end.x-(mouth?114:0)-(e.rig==="astral_ram"?RAM_RUSH:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
+    if(end.x-(mouth?114:0)-(e.rig==="astral_ram"?RAM_RUSH:0)<=heroX+(bodyFront(S.look)??30)*RIG_K&&heroX<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
     return;
   }
   if(e.signature){
@@ -345,7 +355,7 @@ function enemyContact(e,touched){
   }
   sfx("swing");
   if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
-  if(touched||e.x-G.hx<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
+  if(touched||e.x-heroX<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -420,8 +430,10 @@ function updateEnemy(e,dt,scroll,front){
     }
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
       // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
-      // contact, then whiffs (a dodge pulls the hero out of it). No fresh tip (unarmed creature, headless) keeps the old timing.
-      const tip=!e.ritual&&!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
+      // contact, then whiffs. No fresh tip (unarmed creature, headless) keeps the old timing.
+      // A blow due mid-dodge resolves at once as dodged: waiting could land it after the hero hops back.
+      const dodging=G.hs==="dodge";
+      const tip=!dodging&&!e.ritual&&!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
       if(tip&&tip.x>front&&e.atk<e.hits[e.hit]+.2)break;
       e.hit++;if(!tip||tip.x<=front)enemyContact(e,!!tip);
       if(e.dead||G.dead)return;

@@ -239,7 +239,7 @@ function update(dt){
     heroCombat(G.pileTop=heroTarget(),dt); // the walk still follows the nearest foe; blows go to the one on top of the pile
   }
   G.enemies=G.enemies.filter(e=>e.dead<.6);
-  G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);
+  G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);G.dodgeFlash=Math.max(0,(G.dodgeFlash||0)-dt);
   updateFx(dt);
   S.dist=G.dist;
 }

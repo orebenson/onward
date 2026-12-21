@@ -127,6 +127,78 @@ function stamina() {
   return {accepted, recovered:STAMINA_MAX};
 }
 
+// The visible hop and the protection share one window. Drives update() directly at several frame rates.
+function dodgeWindow() {
+  const {check} = bot;
+  const reset = () => {
+    Object.assign(G,{dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:50,inv:0,hs:"home",hx:HX,lift:0,
+      dodgeT:-9,dodged:false,dodgeFlash:0,enemies:[],shots:[],floats:[],meteorCast:null,iceT:0});
+  };
+  const foe = heavy => {
+    const e = makeEnemy(1,false,"ghoul");
+    e.hp = e.maxHp = 1e9; e.x = HX+meleeRange(e); G.enemies = [e];
+    beginAttack(e); e.heavy = heavy; e.ritual = false; e.wind = 1; e.hits = [1]; e.end = 2;
+    return e;
+  };
+  // Tap the dodge `lead` seconds before the beat (negative: after it) and report what the beat did.
+  const trial = (hz,lead,heavy,{slow=1,tip=false,meteor=false}={}) => {
+    reset();
+    const e = foe(heavy), dt = slow/hz;
+    e.atk = 1-Math.max(lead,0)-.0005; // just inside the frame, clear of rounding at the beat
+    if (lead >= 0) dodgeTap();
+    let shown = false;
+    for (let i=0;i<hz*4 && !e.hit;i++) {
+      shown = G.hs === "dodge"; // the pose on screen when this frame's contact is tested
+      if (tip) e.tip = {x:e.x,y:0,t:G.t}; // a drawn weapon that has not reached the hero
+      if (meteor && i === 1) G.meteorCast = {t:-9,level:1};
+      update(dt);
+    }
+    if (lead < 0) dodgeTap();
+    if (meteor) for (let i=0;i<hz;i++) update(dt); // the hop must still finish while the cast hangs
+    return {hit:G.hp < stats.maxHp, dodged:G.dodged, shown, flash:G.dodgeFlash};
+  };
+  const rates = {};
+  for (const hz of [30,60,120]) {
+    for (const heavy of [false,true]) {
+      for (const lead of [.01,.1,.2,.31,.35,.4-1/hz]) {
+        const r = trial(hz,lead,heavy);
+        check(!r.hit && r.dodged && r.shown && r.flash > 0,"Hit through a visible dodge "+[hz,lead,heavy]);
+      }
+      for (const lead of [.45,.6,-.01]) {
+        const r = trial(hz,lead,heavy);
+        check(r.hit && !r.dodged && !r.shown,"Protected outside the dodge "+[hz,lead,heavy]);
+      }
+    }
+    // Sweep the whole boundary: the outcome must always equal what was on screen.
+    for (let lead=.3;lead<.5;lead+=.005) {
+      const r = trial(hz,lead,false);
+      check(r.hit === !r.shown,"Window mismatch "+[hz,lead]);
+    }
+    rates[hz] = true;
+  }
+  check(!trial(30,.38,true,{slow:.22}).hit,"Slowed time");
+  check(!trial(30,.05,false,{tip:true}).hit,"Waiting blade landed after the dodge");
+  check(!trial(30,.38,true,{meteor:true}).hit && G.hs !== "dodge","Meteor cast froze the dodge");
+  // Pause: frames with no update leave the window where it was.
+  reset(); dodgeTap(); const left = G.dodgeT; paused = true; bot.step(30); paused = false;
+  check(G.dodgeT === left && G.hs === "dodge","Pause spent the dodge");
+  // Projectiles.
+  reset(); dodgeTap(); G.shots.push({x:G.hx+2,y:GY-54,style:"arrow",dmg:20,src:null}); update(1/30);
+  check(G.hp === stats.maxHp && G.dodged && !G.shots.length,"Arrow through a dodge");
+  // Two beats in one dodge give one refund and one tell; a later beat stays dangerous.
+  reset(); const e = foe(false); e.hits = [1,1.1,1.8]; e.atk = .95; G.lastTap = G.t; dodgeTap(); // a fresh tap holds off stamina recovery
+  for (let i=0;i<9;i++) update(1/30);
+  check(e.hit === 2 && G.hp === stats.maxHp && G.stamina === 50+ATTACK_COST,"Refund "+G.stamina);
+  check(G.floats.filter(f=>f.txt === "DODGE").length === 1,"Repeated feedback");
+  dodgeTap(); // still inside the rest: ignored
+  for (let i=0;i<60 && e.hit<3;i++) update(1/30);
+  check(G.hp < stats.maxHp,"Later beat was protected");
+  // A foe out of reach misses; dodging it earns nothing.
+  reset(); const far = foe(false); far.x += 120; far.atk = .99; G.lastTap = G.t; dodgeTap(); update(1/30);
+  check(far.hit === 1 && !G.dodged && G.stamina === 50,"Credit for a spatial miss");
+  return {rates};
+}
+
 function darkness() {
   const {check, step, until} = bot;
   G.nextSpawn = G.nextBoss = Infinity;
@@ -236,7 +308,7 @@ async function boundaries() {
     attackTap();
     check(G.stamina===100 && G.chainT===.7 && Math.abs(moveCd("shockwave")-6.6)<1e-6,"Attack profile");
     dodgeTap();
-    check(G.inv===.3 && G.dodgeT===.4,"Dodge profile");
+    check(G.inv===.4 && G.dodgeT===.4,"Dodge profile");
   }
   Object.assign(G,{dist:13499,nextBoss:13500});
   spawnEncounter(0);
@@ -2707,7 +2779,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
