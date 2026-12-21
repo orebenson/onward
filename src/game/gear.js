@@ -9,15 +9,25 @@ const LOOK_OPT=["weapon","shield","helmet","armour"];
 const GEAR_DROP=.12,GEAR_PITY=10,GEAR_STEP=40;
 const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
 const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
+// Independent piece IDs. A family is registered before its block is released.
+// Each entry specifies world (1..8), ordinal within its slot, tier and release status.
+const CHAPTER_GEAR={};
+const chapterPiece=(slot,id)=>CHAPTER_GEAR[slot+"|"+id];
 let GATE=null;
 function gate(s,id){
-  if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
+  if(chapterPiece(s,id))return Infinity;
+  if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g)&&!chapterPiece(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
   return GATE[s+"|"+id]??0;
 }
 // Gear stats (owner, 2026-12-19): weapon, armour, helmet and shield pieces each have a rarity and 1 to 3 stats from the
 // stat tree's own effects. Rarity follows how deep a piece unlocks (boss rares are Legendary); which stats a piece has
 // is fixed per piece (picked from its slot's pool by a hash of its id), so a piece always means the same thing.
-const RARITY=[{n:"Common",c:"#c9b79a",m:1,k:1},{n:"Rare",c:"#5aaeff",m:1.6,k:2},{n:"Epic",c:"#c07bff",m:2.3,k:2},{n:"Legendary",c:"#ffb43a",m:3.2,k:3}];
+const RARITY=[{n:"Common",c:"#c9b79a",m:1,k:1},{n:"Rare",c:"#5aaeff",m:1.6,k:2},{n:"Epic",c:"#c07bff",m:2.3,k:2},{n:"Legendary",c:"#ffb43a",m:3.2,k:3},
+  {n:"Mythical",c:"#4debd9",m:3.5,k:3},
+  {n:"Ascended",c:"#94eb62",m:3.8,k:3},
+  {n:"Divine",c:"#fff3b0",m:4.1,k:3},
+  {n:"Primordial",c:"#ff785d",m:4.4,k:3},
+  {n:"Transcendent",c:"#ff94d9",m:4.7,k:3}];
 const GEAR_POOL={weapon:[["dmgP",.06],["crit",.03],["critX",.15],["fin",.08],["leech",.02]],armour:[["hpP",.08],["guard",.04],["regen",.002]],
   helmet:[["crit",.02],["guard",.03],["xp",.06],["move",.04]],shield:[["guard",.05],["hpP",.06],["regen",.002]]};
 const GEAR_CHIP={dmgP:"DMG",crit:"CRIT",critX:"CRIT DMG",fin:"FINISHER",leech:"LEECH",hpP:"HP",guard:"GUARD",regen:"REGEN",xp:"XP",move:"COOLDOWN"};
@@ -26,12 +36,13 @@ let gearOn=false;
 function gearStats(slot,id){
   const key=slot+"|"+id;if(gearCache[key])return gearCache[key];
   const pool=GEAR_POOL[slot];if(!pool||!id||!RIG.manifest)return null;
+  const piece=chapterPiece(slot,id);
   const own=RIG.manifest.gear_stats?.[id]; // authored in equipment/<id>/rig.json "stats": {rarity, fx}; else picked below
-  if(own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
-  const g=gate(slot,id),r=Object.hasOwn(RARES,id)?3:g<=200?0:g<=600?1:2,R=RARITY[r];
+  if(!piece&&own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
+  const g=gate(slot,id),r=piece?.tier??(Object.hasOwn(RARES,id)?3:g<=200?0:g<=600?1:2),R=RARITY[r];
   let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
   const left=[...pool],fx={};
-  for(let i=0;i<Math.min(R.k,left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
+  for(let i=0;i<Math.min(R.k,piece?pool.length:left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
   return gearCache[key]={r,fx};
 }
 function gearFx(){
@@ -97,12 +108,22 @@ function drawLoot(c){
   for(const l of G.loot){
     const on=l.t>=.5?Math.min(1,(l.t-.5)*4):0,magnet=l.t>=.9;
     c.save();c.translate(l.x,l.y);
+    if(l.r>=4&&on>0&&!magnet){
+      // One through five rays distinguish the new drops without relying on hue.
+      c.save();c.strokeStyle=l.col;c.lineWidth=2;
+      c.globalAlpha=reducedEffects?.8:on;
+      for(let i=0;i<l.r-3;i++){
+        const dx=i-(l.r-4)/2,h=(reducedEffects?66:88+l.r*9)-Math.abs(dx)*12;
+        c.beginPath();c.moveTo(dx*5,-14);c.lineTo(dx*13,-h);c.stroke();
+      }
+      c.restore();
+    }
     if(!reducedEffects&&on>0&&!magnet){ // light column rising from the ground, brighter for rarer pieces
       c.globalCompositeOperation="lighter";const h=60+l.r*25,g=c.createLinearGradient(0,0,0,-h);
-      g.addColorStop(0,l.col);g.addColorStop(1,"#0000");c.globalAlpha=(.35+.1*l.r)*on*(.8+.2*Math.sin(G.t*6));c.fillStyle=g;c.fillRect(-9-l.r*2,-h,18+l.r*4,h+8);
+      g.addColorStop(0,l.col);g.addColorStop(1,"#0000");c.globalAlpha=Math.min(.9,.35+.1*l.r)*on*(.8+.2*Math.sin(G.t*6));c.fillStyle=g;c.fillRect(-9-l.r*2,-h,18+l.r*4,h+8);
       c.globalAlpha=.5*on;c.beginPath();c.ellipse(0,8,16,5,0,0,TAU);c.fill();c.globalCompositeOperation="source-over";
     }
-    const bob=l.t>=.5&&!magnet?Math.sin(G.t*5+l.x)*2.5-10:0,sz=44*(magnet?Math.max(.4,1-(l.t-.9)*.8):1);
+    const bob=l.r>=4&&reducedEffects?-10:l.t>=.5&&!magnet?Math.sin(G.t*5+l.x)*2.5-10:0,sz=44*(magnet?Math.max(.4,1-(l.t-.9)*.8):1);
     // The piece itself, no frame: a rarity-coloured glow follows the art's outline.
     c.globalAlpha=1;if(!reducedEffects){c.shadowColor=l.col;c.shadowBlur=14}
     if(l.img.complete&&l.img.naturalWidth){const w=sz*1.1,h=w*156/132;c.drawImage(l.img,-w/2,bob-h/2,w,h)}
@@ -110,6 +131,7 @@ function drawLoot(c){
   }
 }
 function awardGear(s,id){
+  if(!locked(s,id))return;
   S.own[s+"|"+id]=1;S.fresh[s+"|"+id]=1;G.pity=0;save();renderLook();
   toast("New "+s+" • "+id.replaceAll("_"," "),Object.hasOwn(RARES,id)?"#ffdc92":"#fff");sfx("crit");
 }
@@ -161,7 +183,7 @@ function renderLook(){
   const keep=pg.scrollTop,sl={};pg.querySelectorAll(".strip").forEach(s=>sl[s.dataset.slot]=s.scrollLeft);
   let h="";
   for(const[slot,name]of LOOK_SLOTS){
-    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]);if(!ids.length)continue;
+    const ids=(RIG.manifest.slots[slot]||[]).filter(id=>!RIG.failed[id]&&(chapterPiece(slot,id)?.released??true));if(!ids.length)continue;
     const cur=S.look[slot],profiles=slot==="weapon"?WEAPON_COMBAT:slot==="armour"?ARMOUR_COMBAT:null;
     const note=profiles?.[cur]?.note;
     const worn=gearStats(slot,cur),wr=worn?RARITY[worn.r]:null;
@@ -171,8 +193,10 @@ function renderLook(){
     const best=S.best||0;
     for(const id of ids){
       const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
+      const piece=chapterPiece(slot,id);
+      const tier=piece?RARITY[gs.r].n:"";
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
-      h+=`<button class="card ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${lk?`<small>${g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
+      h+=`<button class="card ${tier} ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${tier?`<b class="tier">${tier}</b>`:""}${lk?`<small>${piece?"W"+piece.world:g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
     }
     h+=`</div></div>`;
   }
