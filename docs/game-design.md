@@ -452,6 +452,31 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 ### Endgame delivery plan
 
+#### Current handoff (start here)
+
+**Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
+
+**Progress · 5 of 52 active tickets (10%).** Art 3 of 34 (ART-00, 00b, 01). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+
+**In progress, not merged.** GAME-01b, ART-00c, ART-02 and the giant swords (working names Gatebreaker, Glacier Tomb, Noonfall). If the session that ran them is gone, their unmerged work is lost: redo them from their rows.
+
+**Priority order (proposed).** Art detail is the owner's stated priority.
+
+1. GAME-01b, ART-00c, ART-02. These unblock the pilots.
+2. ART-03, 04, 05 pilots, then ART-06.
+3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
+4. Giant swords.
+5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
+6. ART-31, then GAME-09.
+7. Unlimited endgame (decided, no ticket yet).
+
+**Working rules (owner).**
+
+- One ticket per PR. Merge as you go, after its checks pass.
+- After each merge, update this section and give the owner the percentage.
+- Use Opus for timing, saves, balance and art. Use Sonnet for small, well-specified changes.
+- GAME-07a must account for GAME-01a: a perfect dodger now gets much further.
+
 **Proposed execution details.** Completion is recorded per ticket. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
 
 #### Agent handoff after R5
