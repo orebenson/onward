@@ -27,6 +27,7 @@ function heroTarget(){
 }
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
+  if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   G.dodgeT-=dt;
@@ -204,6 +205,7 @@ function followThrough(tgt,weapon,stroke){
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
+  icemantle:{m:0,t:"ICE MANTLE"},
   serpentwake:{m:1.8,a:1,returnTime:.42,t:"SERPENT WAKE"},
   giantpalm:{m:2.85,a:1,t:"GIANT'S PALM",s:1},
   quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
@@ -269,6 +271,10 @@ function fireMove(id,L,landing=false){
     return;
   }
   startScene(id,aim);
+  if(id==="icemantle"){
+    G.iceT=2+.5*(L-1);
+    toast(M.t,"#9fefff");sfx("bell");return;
+  }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}

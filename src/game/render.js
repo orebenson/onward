@@ -71,6 +71,12 @@ function render(){
   const hx=G.hx-G.hurt*30+swing*(stroke?.lean??0); // swing lean and recoil are drawn offsets
   const jump=G.meteorCast?Math.sin(Math.PI*G.meteorCast.t/METEOR_WINDUP)**.82:0;
   const lift=heroLift()+jump*74,hy=GY-lift;
+  if(G.iceT>0&&!ink){
+    c.save();c.translate(hx,hy-45);c.strokeStyle="#affaff";c.lineWidth=4;
+    c.fillStyle="#62cfff55";c.beginPath();
+    for(let i=0;i<6;i++)c.lineTo(61*Math.sin(i*TAU/6),68*Math.cos(i*TAU/6));
+    c.closePath();c.fill();c.stroke();c.restore();
+  }
   if(G.form&&!ink)drawForm(c,hx,hy);
   if(lift>0){
     c.fillStyle="rgba(27,14,38,.24)";c.beginPath();c.ellipse(hx,GY-2,25,5,0,0,TAU);c.fill();
