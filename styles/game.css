@@ -64,7 +64,7 @@ canvas{display:block;width:100%}
 .row .nm small{display:block;color:#ffdcac;font-size:11px;margin-top:2px}
 .row .v{min-width:34px;text-align:center;font-size:18px;color:#ffe59f;line-height:1}
 .row .v i{display:block;font-style:normal;font-size:10px;color:#e0b98a;margin-top:2px}
-.row .v.max{font-size:13px;color:#ffd447;text-shadow:0 0 6px #ffb20088,0 2px #351707}
+
 .btn{width:36px;height:36px;padding:0;font:inherit;font-size:23px;color:white;text-shadow:0 2px #0005;background:linear-gradient(#83d85b,#38934b)}
 .btn.m{background:linear-gradient(#fc8750,#bc3926)}
 .btn:disabled{background:#522d1a;color:#b18763;box-shadow:inset 0 2px #311708}

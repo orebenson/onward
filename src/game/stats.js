@@ -5,6 +5,7 @@
 // and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
 // fx keys: dmg, hp (flat); dmgP, hpP, fin (finisher dmg), rhy (dmg per hit in a string), tempo (tap chain window, s), fill (finisher skips move cooldown), crit, critX (crit damage), guard, leech,
 // regen, walk, xp, move (special cooldown reduction) as fractions. Moves store a level only (no fx).
+// cap is no longer a game limit (owner, 2026-12-21: levels are unlimited); only the rig studio still uses it as its preview range.
 const STATS=[
   {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
   {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
@@ -57,10 +58,10 @@ const STATS=[
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",
   guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown"};
-// A row shows what it gives at its current level (MAX counts one bonus level); at 0 it shows what one level gives.
-const fxText=(s,v=0)=>{const l=v>0?v+(v>=s.cap?1:0):1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
+// A row shows what it gives at its current level; at 0 it shows what one level gives.
+const fxText=(s,v=0)=>{const l=v>0?v:1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
 for(const s of STATS)if(s.fx)s.d=fxText(s);
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
-  if(!p||STATS.indexOf(p)>=i||s.req[k]>p.cap)console.error("STATS: "+s.id+" needs "+k+" "+s.req[k]+", which is not an earlier stat within its cap")}});
+  if(!p||STATS.indexOf(p)>=i)console.error("STATS: "+s.id+" needs "+k+", which is not an earlier stat")}});
 if(Object.keys(STAT).length!==STATS.length)console.error("STATS: duplicate id");

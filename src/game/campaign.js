@@ -12,7 +12,7 @@ function die(){
   G.dist=Math.max(0,G.dist-50);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
   let n=free();
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
-    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
+    for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];S.stats[s.id]++;n--}
     stats=calc();G.hp=stats.maxHp;renderStats();save();
     toast("You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
   }else

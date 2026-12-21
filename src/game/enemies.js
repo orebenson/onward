@@ -88,7 +88,7 @@ function addAffixes(e){
   if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
 }
 function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);if(RIG.chars[foe.rig].motion)foe.size*=.85}
-const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_BOSS_CAP=3,ADAPT_ELITE_CAP=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
+const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Biome modifiers (difficulty plan step 7): from the route's second pass, four biomes punish one way of stacking, so where a
@@ -141,12 +141,13 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop
-  // faster than the target gets more HP (and a little more damage), capped, so stacking still shows but never trivialises
-  // it. Driven by real damage dealt, because tap rate, not stats, made 6 km bosses fall in 2 s in bot runs. Trash never scales.
+  // faster than the target gets more HP (and a little more damage), so stacking still shows but never trivialises
+  // it. Driven by real damage dealt, because tap rate, not stats, made 6 km bosses fall in 2 s in bot runs.
+  // Uncapped, with trash included (owner, 2026-12-21): stat levels are unlimited, so enemies must keep pace with any build.
   const dps=heroDps();
-  if((boss||el)&&!practice&&G.dist>=ADAPT_FROM&&dps>0){
-    const target=boss?ADAPT_BOSS_TTK:ADAPT_ELITE_TTK,fast=e.maxHp/dps;
-    if(fast<target){const m=Math.min(boss?ADAPT_BOSS_CAP:ADAPT_ELITE_CAP,Math.pow(target/fast,.7));e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
+  if(!practice&&G.dist>=ADAPT_FROM&&dps>0){
+    const target=boss?ADAPT_BOSS_TTK:el?ADAPT_ELITE_TTK:ADAPT_TRASH_TTK,fast=e.maxHp/dps;
+    if(fast<target){const m=Math.pow(target/fast,.7);e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
   }
   if(el&&!practice)addAffixes(e);
   // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): from PLATE_FROM a boss wears a plate worth
