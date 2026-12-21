@@ -1495,6 +1495,63 @@ async function secondBlock(){
   $("#look button[data-id=sky_leviathan]").click();render();
   check(load().look.armour==="sky_leviathan"&&load().chapter.cleared===8,"Saved successor");
   G.dist=18500;G.enemies=[];spawnEncounter(.03);
+  check(G.enemies[0].rig==="abyssal_spider"&&S.chapter.pending===18500,"Handoff");
+  return victories;
+}
+
+async function thirdBlock(){
+  const {check}=bot;
+  const route=["abyssal_spider","legacy","mountain_troll","living_mountain"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:18500,dist:18500,moon:0,moonIn:Infinity});
+  S.best=18500;S.chapter.cleared=8;S.chapter.last=18000;S.chapter.marks=0;
+  check(chapterPrice("armour","rootbound")===4&&chapterVisible("weapon","bark_maul")&&!chapterVisible("weapon","thorn_spear"),"Entry gates");
+  const field=new Set();
+  for(let d=18100;d<=18300;d+=100){
+    G.dist=d;check(spawnGreater(),"Missing field foe");field.add(G.enemies.pop().rig);
+  }
+  check(MOUNTAIN_FOES.every(id=>field.has(id)),"Unreachable field enemy");
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=living_mountain]")&&!$("#look [data-id=living_fortress]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=18500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    if(i===0){
+      die();check(load().chapter.pending===at&&G.nextBoss===at,"Lost retry");
+      Object.assign(G,{dead:0,dist:at,hp:stats.maxHp,hs:"home",hx:HX});
+      spawnEncounter(.03);
+    }
+    const e=G.enemies[0],want=id==="legacy"?chapterBoss(at):id;
+    check(e?.rig===want&&load().chapter.pending===at,"Pending "+id);
+    if(id==="legacy")check(!Object.values(CHAPTER_RIGS).includes(e.rig),"Legacy reused a chapter rig");
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+9&&load().beast[e.rig]>=1&&!load().chapter.pending,"Victory "+id);
+    if(e.colossal){
+      check(G.reveal===e,"Missing reveal");
+      while(G.reveal)update(1/30);
+    }
+    lootFlush();victories.push([at,e.rig,S.chapter.marks]);
+  }
+  const regular=["rootbound","mosswing","fault_knight","cloudpeak","earthshaker"];
+  check(S.chapter.marks===5&&regular.some(id=>S.own["armour|"+id])&&!S.own["armour|living_fortress"],"W3 guarantee");
+  const won=regular.find(id=>S.own["armour|"+id]);
+  const buy=won==="rootbound"?"mosswing":"rootbound",price=chapterPrice("armour",buy);
+  check(price>0&&buyChapterGear("armour",buy)&&S.chapter.marks===5-price&&S.own["armour|"+buy],"Mountain purchase");
+  await rigLoad(won);renderLook();
+  $(`#look button[data-id=${won}]`).click();render();
+  check(load().look.armour===won&&load().chapter.cleared===12,"Saved successor");
+  G.dist=20500;G.enemies=[];spawnEncounter(.03);
   check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
   return victories;
 }
@@ -1532,7 +1589,7 @@ async function mountainSets(){
   Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0});
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("armour",id);
-    check(piece.world===3&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    check(piece.world===3&&piece.released&&!chapterVisible("armour",id),"Locked gate "+id);
     S.own["armour|"+id]=1;S.look.armour=id;save();
     check(lookSanitize(load().look).armour===id,"Restore "+id);
     check(!!RIG.chars[id].flight===[1,3].includes(i),"Flight "+id);
@@ -1568,7 +1625,7 @@ async function mountainSets(){
   for(const e of [boss,pack]){e.plate=0;e.hp=e.maxHp=1e6;e.heavy=true}
   G.enemies=[boss,pack];
   const piece=chapterPiece("armour","living_fortress");
-  startForm();check(!G.form,"Unreleased form");
+  piece.released=false;startForm();check(!G.form,"Unreleased form");
   piece.released=true;startForm();check(G.form?.charged,"Ward missing");
   G.hp=stats.maxHp;G.hs="dodge";G.inv=.1;G.dodged=false;hitHero(5,boss);
   check(G.form.charged&&G.hp===stats.maxHp,"Dodge spent the ward");
@@ -1579,7 +1636,6 @@ async function mountainSets(){
   check(!G.form.charged&&shock>0&&pack.hp===1e6,"Ward spent twice");
   check(warded<full*.5,"Ward absorbed too little");
   G.form.charged=true;die();check(!G.form,"Form survived death");
-  piece.released=false;
   return {fault,cloud,splash,warded,full,shock};
 }
 
@@ -1635,7 +1691,7 @@ async function spiderWeb(){
   const e=makeEnemy(10,true,"abyssal_spider"),phases=RIG.chars.abyssal_spider.colossal;
   Object.assign(G,{dist:18500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!beastBosses().includes("abyssal_spider")&&!Object.values(CHAPTER_RIGS).includes("abyssal_spider"),"Released early");
+  check(beastBosses().includes("abyssal_spider")&&CHAPTER_RIGS.L5==="abyssal_spider","Not registered");
   // A dodged needle leaves no web.
   beginAttack(e);if(e.breakable)beginAttack(e);
   e.atk=e.hits[0]-.05;dodgeTap();updateEnemy(e,.06,0,null);
@@ -1663,7 +1719,7 @@ async function trollRecovery(){
   const e=makeEnemy(10,true,"mountain_troll"),phases=RIG.chars.mountain_troll.colossal;
   Object.assign(G,{dist:19500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!beastBosses().includes("mountain_troll")&&!Object.values(CHAPTER_RIGS).includes("mountain_troll"),"Released early");
+  check(beastBosses().includes("mountain_troll")&&CHAPTER_RIGS.L6==="mountain_troll","Not registered");
   // Dodge every beat with real input timing: each dodge must be accepted, each beat avoided.
   const gaps=[];
   for(const phase of [1,2])for(const cycle of [0,1]){
@@ -1690,7 +1746,7 @@ async function worldThree(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
   const id="living_mountain",phases=RIG.chars[id].colossal;
-  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"Released early");
+  check(beastBosses().includes(id)&&CHAPTER_RIGS.W3===id,"Not registered");
   const views=[];
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
@@ -1787,7 +1843,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
