@@ -641,6 +641,8 @@ const bosses = {
 async function rarities(){
   const {check}=bot;
   const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,5);
+  for(const p of Object.values(CHAPTER_GEAR))p.released=false;
+  S.best=12000;
   const legacy=gearStats("armour","aether_seraph");
   check(legacy.r===3&&RARITY.length===9,"Legacy tier");
   for(const [i,id] of ids.entries()){
@@ -698,6 +700,7 @@ async function forms(){
 async function chapterRewards(){
   const {check}=bot;
   const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!chapterPiece("armour",id)&&!RARES[id]).slice(0,7);
+  for(const p of Object.values(CHAPTER_GEAR))p.released=false;
   for(const [i,id] of ids.entries()){
     const key="armour|"+id;
     CHAPTER_GEAR[key]={world:i===6?2:1,ordinal:i>=5?6:i+1,tier:i>=5?8:4,released:true};
@@ -801,7 +804,7 @@ async function titanSets(){
   const results=[];
   for(const [i,id] of ids.entries()){
     const key="armour|"+id;
-    check(!chapterPiece("armour",id).released&&locked("armour",id),"Premature unlock");
+    check(!chapterVisible("armour",id)&&locked("armour",id),"Premature unlock");
     S.own={[key]:1};S.look.armour=id;save();
     check(lookSanitize(load().look).armour===id,"Predecessor required");
     G.lastTap=-9;G.stamina=0;
@@ -848,7 +851,31 @@ async function greater(){
   return sizes;
 }
 
-const cases = {greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function foreshadow(){
+  const {check}=bot;
+  Object.assign(G,{dist:11999,nextSpawn:0,nextBoss:12000,hs:"home",hx:HX});
+  for(const slot of LOOK_OPT)for(const id of RIG.manifest.slots[slot])if(!chapterPiece(slot,id))S.own[slot+"|"+id]=1;
+  renderLook();dropGear(false);
+  check(!G.loot.length&&!$("#look .tier")&&!spawnGreater(),"Early release");
+  G.dist=12000;spawnEncounter(.03);
+  check(G.enemies.length===1&&G.enemies[0].rig==="frost_harrow","Legacy boss priority");
+  G.enemies=[];renderLook();
+  check($("#look").querySelectorAll(".offer").length===4,"Offer count");
+  const ids=["titan","ancient_titan","runic_ascendant","quarry_blade"];
+  for(let i=0;i<5;i++)dropGear(false);
+  check(G.loot.length===4&&ids.every(id=>G.loot.some(l=>l.id===id)),"Drop gate");
+  lootFlush();S.look.armour="titan";await rigLoad("titan");
+  check(!RIG.chars.titan.flight&&S.own["armour|titan"],"No grounded option");
+  for(const [i,id] of QUARRY_FOES.entries()){
+    G.dist=12020+i*100;G.enemies=[];spawnEncounter(.03);spawnEncounter(.03);
+    check(G.enemies.length===1&&G.enemies[0].rig===id&&!G.swarm&&!G.waveLeft,"Field rotation "+id);
+    check(!spawnGreater(),"Repeated greater foe");
+    G.walk=false;updateFx(1);render();
+  }
+  return ids;
+}
+
+const cases = {foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

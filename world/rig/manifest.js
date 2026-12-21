@@ -93,7 +93,8 @@ const worldRig = {
         "grass",
         "pebbles",
         "ice",
-        "slag"
+        "slag",
+        "footprint"
       ]
     },
     "body": {
