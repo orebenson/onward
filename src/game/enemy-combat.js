@@ -233,11 +233,15 @@ function beginAttack(e){
   if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
   if(e.rig==="root_ox")e.paws=0;
-  if(e.rig==="reed_hydra")e.restNeck=e.cycle%2?"reed_far":"reed_near";
+  if(e.rig==="reed_hydra"||e.rig==="lantern_eel")e.restNeck=e.cycle%2?"reed_far":"reed_near";
   if(e.rig==="bell_knight")e.chimes=0;
   // G3 tells. The bud is open for the whole windup, the feint deals nothing, the shield drops before the bash.
   if(e.rig==="thorn_elder"){e.breakable=true;e.bloomed=false}
   if(e.rig==="crown_sentinel")e.feinted=false;
+  // G4 tells. The widow's coils are open to a finisher, the eel flashes once, the ram lowers its horns before the rush.
+  if(e.rig==="reef_widow"){e.breakable=true;e.coils=0}
+  if(e.rig==="lantern_eel")e.flashed=false;
+  if(e.rig==="astral_ram")e.lowered=false;
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 // Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
@@ -265,6 +269,7 @@ const SIGNATURE_BEATS={
 };
 // Greater foes share one contact frame and one damage event. The drake
 // breathes to a fixed point on the lane, even if the hero dodges away.
+const RAM_RUSH=70;
 function fieldPoint(e,key){
   const [x,y]=rigPt(e.rig,key),[gx,gy]=RIG.master.ground,k=foeScale(e);
   return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
@@ -279,11 +284,14 @@ function enemyContact(e,touched){
     }else if(mouth){
       G.fx.push({k:"breath",...fieldPoint(e,"mouth"),end,t:0});
       sfx("roar");
+    }else if(e.rig==="lantern_eel"){
+      G.fx.push({k:"pulse",...fieldPoint(e,"lure"),end,t:0});sfx("roar");
     }else{
       impact(end.x,end.y,2);
       sfx(e.rig==="quarry_guard"||e.rig==="bronze_herald"?"slam":"swing");
     }
-    if(end.x-(mouth?114:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
+    // The ram's rush carries it a body length past its stance, so stepping back alone does not clear it.
+    if(end.x-(mouth?114:0)-(e.rig==="astral_ram"?RAM_RUSH:0)<=G.hx+(bodyFront(S.look)??30)*RIG_K&&G.hx<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
     return;
   }
   if(e.signature){
@@ -361,6 +369,18 @@ function updateEnemy(e,dt,scroll,front){
     if(e.rig==="crown_sentinel"&&!e.feinted&&e.atk>=e.wind*.45){
       e.feinted=true;const s=fieldPoint(e,"strike");
       G.fx.push({k:"feint",...s,t:0});sfx("whiff");floatText(s.x,s.y-90,"FEINT","#d8d8d8");
+    }
+    if(e.rig==="reef_widow"&&e.breakable&&e.coils<2&&e.atk>=e.wind*(.15+.35*e.coils)){
+      e.coils++;const h=fieldPoint(e,"hit"),t=fieldPoint(e,"bar"),b={x:(h.x+t.x)/2,y:h.y*.6+t.y*.4};
+      G.fx.push({k:"coil",...b,r:(h.y-t.y)*.5/e.coils,t:0,life:.3});floatText(b.x,b.y-40,"COIL","#ff9ec4");sfx("rattle");
+    }
+    if(e.rig==="lantern_eel"&&!e.flashed&&e.atk>=e.wind*.6){
+      e.flashed=true;const l=fieldPoint(e,"lure");
+      G.fx.push({k:"flash",...l,t:0});floatText(l.x,l.y-40,"FLASH","#ffe066");sfx("bell");
+    }
+    if(e.rig==="astral_ram"&&!e.lowered&&e.atk>=e.wind*.3){
+      e.lowered=true;const h=fieldPoint(e,"horns");
+      burst(h.x,h.y,"#ffd54a",reducedEffects?3:10);floatText(h.x,h.y-60,"HORNS","#ffd54a");sfx("beat");
     }
     if(e.rig==="bronze_herald"){
       const up=e.atk<e.wind*.55;
@@ -464,7 +484,7 @@ function drawEnemy(c,e,t,noBar,ink){
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
     const pose=attackPose(e),flight=e.p.airborne||e.p.family==="flying";
     if(flight)c.translate(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
-    if(e.move==="pounce"||e.move==="dash")c.translate(14*pose,e.rig==="root_ox"?0:-Math.max(0,pose)*10);
+    if(e.move==="pounce"||e.move==="dash")c.translate((e.rig==="astral_ram"?RAM_RUSH/e.size*Math.max(0,pose):0)+14*pose,e.rig==="root_ox"||e.rig==="astral_ram"?0:-Math.max(0,pose)*10);
     if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
     if(!focused&&e.style==="slam")c.translate(0,Math.min(0,pose)*12);
     if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}

@@ -1,0 +1,137 @@
+{
+  "id": "astral_ram",
+  "combat": {
+    "family": "astral_ram",
+    "scale": 5.6,
+    "windup": 1.43,
+    "greater": 4,
+    "style": "pounce",
+    "unlock": 22500,
+    "health": 1.5,
+    "speed": 1.4,
+    "recovery": 0.88,
+    "cooldown": 1.12,
+    "power": 1.35
+  },
+  "enemy": "small",
+  "parts": {
+    "hind": {
+      "bone": "hind",
+      "size": [
+        53,
+        80
+      ],
+      "anchor": [
+        25,
+        17
+      ],
+      "rotation": 0
+    },
+    "fore": {
+      "bone": "fore",
+      "size": [
+        53,
+        80
+      ],
+      "anchor": [
+        25,
+        14
+      ],
+      "rotation": 0
+    },
+    "hump": {
+      "bone": "hump",
+      "size": [
+        159,
+        142
+      ],
+      "anchor": [
+        93,
+        115
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        132,
+        144
+      ],
+      "anchor": [
+        61,
+        87
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "hind": [
+      52,
+      127
+    ],
+    "fore": [
+      130,
+      124
+    ],
+    "hump": [
+      100,
+      123
+    ],
+    "head": [
+      141,
+      100
+    ]
+  },
+  "draw_order": [
+    "hind",
+    "fore",
+    "hump",
+    "head"
+  ],
+  "motion": {
+    "hind": [
+      0,
+      10,
+      7
+    ],
+    "fore": [
+      0,
+      -10,
+      9
+    ],
+    "hump": [
+      2,
+      4,
+      8
+    ],
+    "head": [
+      3,
+      7,
+      28
+    ]
+  },
+  "prepare": {
+    "hind": 4,
+    "fore": 22,
+    "hump": -6,
+    "head": -14
+  },
+  "points": {
+    "hit": [
+      159,
+      177
+    ],
+    "strike": [
+      191,
+      181
+    ],
+    "paw": [
+      140,
+      185
+    ],
+    "horns": [
+      150,
+      84
+    ]
+  }
+}
