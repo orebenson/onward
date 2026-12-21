@@ -1686,7 +1686,51 @@ async function trollRecovery(){
   return {gaps};
 }
 
-const cases = {trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function worldThree(){
+  const {check}=bot;
+  await rigLoad("runic_ascendant");
+  const id="living_mountain",phases=RIG.chars[id].colossal;
+  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"Released early");
+  const views=[];
+  for(const reduced of [false,true]){
+    reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
+    Object.assign(G,{hx:HX,hs:"home",dist:20000,nextSpawn:Infinity,nextBoss:20500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[]});
+    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const plane=partImpact(e).x;
+    // Decorative pebbles fall through the slab windup without registering as attacks.
+    beginAttack(e);if(e.breakable)beginAttack(e);
+    while(e.atk<e.hits[0]-.05)updateEnemy(e,1/30,0,null);
+    check(e.pebbles===3&&G.hp===stats.maxHp,"Pebbles hurt");
+    e.atk=e.cycle=0;
+    for(const [i,phase] of phases.entries()){
+      e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
+      check(e.phase===i+1&&!e.atk&&G.enemies.length===1,"Phase "+i);
+      check(Math.abs(partImpact(e).x-plane)<.01&&Math.abs(partImpact(e).y-GY+60)<.01,"Shifted contact");
+      for(let j=0;j<2;j++){
+        beginAttack(e);
+        check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
+        if(i===1)check(e.warnings[0]===(j?"FISSURE":"ERUPTION"),"Fault cue");
+        for(const at of e.hits){
+          e.atk=at-.06;render();
+          if(j&&e.breakable){heroHit(e,2);check(!e.atk,"Interrupt");break}
+          G.hs="dodge";G.inv=.2;G.dodged=false;
+          updateEnemy(e,.07,0,null);check(G.dodged,"Missed dodge");
+          G.hs="home";G.inv=0;
+        }
+        if(e.atk)while(e.atk)updateEnemy(e,.05,0,null);
+      }
+      heroHit(e,i%3);check(G.enemies.length===1,"Unexpected summon");
+    }
+    beginAttack(e);e.atk=e.hits[0]-.05;e.hp=-1;killEnemy(e);const hp=G.hp;
+    updateEnemy(e,1,0,null);updateFx(1);render();
+    check(G.hp===hp&&!e.atk&&G.pullback>10,"Unsafe reveal");
+    views.push(G.pullback);
+    while(G.reveal)update(.03);
+  }
+  return views;
+}
+
+const cases = {worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
