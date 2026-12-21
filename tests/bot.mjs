@@ -638,7 +638,32 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function rarities(){
+  const {check}=bot;
+  const ids=RIG.manifest.slots.armour.filter(id=>locked("armour",id)&&!RARES[id]).slice(0,5);
+  const legacy=gearStats("armour","aether_seraph");
+  check(legacy.r===3&&RARITY.length===9,"Legacy tier");
+  for(const [i,id] of ids.entries()){
+    const key="armour|"+id;
+    CHAPTER_GEAR[key]={world:1,ordinal:i+1,tier:4+i,released:i!==4};
+    delete gearCache[key];
+    const st=gearStats("armour",id);
+    check(st.r===4+i&&Object.keys(st.fx).length===3&&st.fx.guard<.2,"Budget");
+    check(gate("armour",id)===Infinity,"Generic drop leak");
+  }
+  renderLook();
+  check($("#look").querySelectorAll(".tier").length===4,"Release gate");
+  const id=ids[0];awardGear("armour",id);
+  S.look.armour=id;delete S.fresh["armour|"+id];awardGear("armour",id);
+  check(!S.fresh["armour|"+id]&&calc().maxHp>40,"Duplicate or missing bonus");
+  save();check(load().look.armour===id,"Equipped item lost");
+  for(const slot of LOOK_OPT)for(const item of RIG.manifest.slots[slot])if(!chapterPiece(slot,item))S.own[slot+"|"+item]=1;
+  S.best=1e9;dropGear(true);dropGear(false);
+  check(!G.loot.length,"Exclusive drop leaked");
+  return RARITY.map(t=>t.n);
+}
+
+const cases = {rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
