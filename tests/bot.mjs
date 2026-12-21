@@ -1276,7 +1276,36 @@ async function serpentWeapons(){
   return reach;
 }
 
-const cases = {serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function serpentSets(){
+  const {check}=bot;
+  const ids=["feathercoil","scaleguard","gale_viper","coil_knight","sky_leviathan","ouroboros"];
+  await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
+  Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity});
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("armour",id);
+    check(piece.world===2&&!piece.released,"Staged gate");
+    S.own["armour|"+id]=1;S.look.armour=id;stats=calc();
+    check(!!RIG.chars[id].flight===![1,3].includes(i),"Flight "+id);
+    check(attackCost()===(i===0?16:i===2?15:20),"Stamina "+id);
+    render();
+    if(i===1){
+      G.hp=100;G.shots=[{x:HX,y:GY,style:"arrow",dmg:50}];updateShots(.01);
+      check(100-G.hp===Math.round(40*(1-stats.guard)),"Scale protection");
+    }
+    if(i===3){S.look.shield="dawn_buckler";hitHero(20);check(G.counterT>0,"No block")}
+  }
+  const e=makeEnemy(30,true,"the_colossus");G.enemies=[e];G.stamina=0;
+  chapterPiece("armour","ouroboros").released=true;
+  startForm();render();G.hs="dodge";G.inv=.1;G.dodged=false;hitHero(5,e);
+  check(G.stamina===40&&G.form.venom&&!G.form.charged,"Charge");
+  const hp=G.hp;G.inv=0;G.hs="home";hitHero(5,e);check(G.hp<hp,"Later hit suppressed");
+  G.counterT=0;stats.crit=0;Math.random=()=>.5;e.plate=0;
+  let prev=e.hp;heroHit(e,0);const venom=prev-e.hp;prev=e.hp;heroHit(e,0);
+  check(!G.form.venom&&venom>prev-e.hp,"Venom did not expire");
+  return {venom};
+}
+
+const cases = {serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

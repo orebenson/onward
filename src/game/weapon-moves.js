@@ -30,6 +30,12 @@ function wingBeat(time,dive,dodge,cast,reduced){
   return idle*(1-Math.max(dive,fan))-1.55*dive+1.8*fan;
 }
 const ARMOUR_COMBAT={
+  feathercoil:{note:"Flight · combo openers cost 4 less stamina"},
+  scaleguard:{note:"Scales · 20% less projectile damage"},
+  gale_viper:{note:"Flight · lunges cost 5 less stamina"},
+  coil_knight:{note:"Shield · blocking damage primes a counter"},
+  sky_leviathan:{note:"Flight · +20% opening strike damage"},
+  ouroboros:{note:"Special · dodge to recover stamina and prime one venom strike"},
   titan:{note:"Riveted plates · +6% HP"},
   ancient_titan:{note:"Pillar guard · +2.5% guard"},
   runic_ascendant:{note:"Flight · +20% stamina recovery"},

@@ -65,7 +65,13 @@ function dodgeTap(){
 }
 function attackCost(){
   const opener=G.chainT<=0||G.combo===2;
-  return opener?WEAPON_COMBAT[S.look.weapon]?.openerCost??ATTACK_COST:ATTACK_COST;
+  const base=opener?WEAPON_COMBAT[S.look.weapon]?.openerCost??ATTACK_COST:ATTACK_COST;
+  if(opener&&S.look.armour==="feathercoil")return base-4;
+  if(S.look.armour==="gale_viper"){
+    const tgt=heroTarget();
+    if(!tgt||tgt.x-G.hx>heroReach(tgt))return base-5;
+  }
+  return base;
 }
 function attackTap(){
   if(G.reveal||G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
@@ -103,6 +109,11 @@ function heroHit(tgt,i){
   if(fin&&tgt.breakable)breakCast(tgt);
   const weapon=WEAPON_COMBAT[G.exchangeWeapon??S.look.weapon];
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
+  if(!i&&S.look.armour==="sky_leviathan")dmg*=1.2;
+  if(G.form?.venom&&G.form.foes.includes(tgt)){
+    G.form.venom=false;dmg*=1.35;
+    floatText(G.hx,GY-105,"VENOM","#74ff97");
+  }
   const counter=G.counterT>0;if(counter){dmg*=S.look.armour==="stonewing"?1.8:COUNTER_MULT;G.counterT=0;floatText(tgt.x,GY-120*Math.min(tgt.size,1.6),"COUNTER!","#9fdcff",true)}dmg=Math.round(dmg);
   const part=partImpact(tgt),low=tgt.boss&&rigPt(tgt.rig,"low"),hp=low||rigPt(tgt.rig,"hit"),k=foeScale(tgt);
   const cx=part?.x??tgt.x+tgt.ko+(tgt.step||0)-(hp?foeFront(tgt)*(low?1:.8):18*tgt.size);
@@ -220,7 +231,7 @@ function updateForm(dt){
 }
 function formStrike(e,fin,damage){
   const form=G.form;
-  if(!fin||!form.charged||!form.foes.includes(e))return;
+  if(form.world!==1||!fin||!form.charged||!form.foes.includes(e))return;
   form.charged=false;
   if(e.hp<=0)return;
   // A single post-contact echo, with its own plate check. Never re-enter heroHit.
