@@ -675,6 +675,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- S3 W2 plus Shockwave 4 opens a two-pass special. Return damage follows the original targets on their combat clocks. Passed serpentWake, giantPalm, rig validation and game and Studio phone previews.
 - A2 Six independent sets staged for R2. Verified costs, protection, counters, one venom strike after a dodge, rig validation, phone portraits, Studio, Titan sets and the first live block.
 - K2 Scale Knife opens for 12 stamina, Fang Pike stings the original target and Coil Saber returns on a finisher. Held for R2. Verified assembly, validation, portrait shield and weapon renders, Studio Moves, serpentWeapons, quarryWeapons, stamina, firstBlock and smoke.
 - S1fix A plated second target behind a smaller foe exposed a missing special move variable in lance follow-through. Reproduced the exception in quarryWeapons, restored normal piercing wear and verified quarryWeapons, quarryBlow and firstBlock at 390×844.

@@ -1305,7 +1305,40 @@ async function serpentSets(){
   return {venom};
 }
 
-const cases = {serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function serpentWake(){
+  const {check}=bot;
+  S.lvl=80;S.chapter.cleared=7;
+  Object.assign(S.stats,{str:10,vit:4,guard:6,bulwark:4,shockwave:3});
+  renderStats();check(!unlocked(STAT.serpentwake),"Premature wake");
+  S.chapter.cleared=8;S.stats.shockwave=2;renderStats();
+  check(!unlocked(STAT.serpentwake),"Missing prerequisite");
+  S.stats.shockwave=4;renderStats();
+  $("button[data-s=serpentwake][data-d='1']").click();
+  check(stats.moves.serpentwake===1,"Cannot learn");
+  const id="primordial_giant";
+  await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
+  chapterPiece("armour",id).released=true;
+  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(1,false,id));
+  for(const e of pack)e.hp=10000;
+  pack[2].dead=.1;G.enemies=pack;stats.crit=0;Math.random=()=>.5;
+  useMove("serpentwake");const form=G.form,cd=G.cd.serpentwake;
+  const newcomer=makeEnemy(1,false,"ghoul");pack.push(newcomer);
+  useMove("serpentwake");await new Promise(r=>setTimeout(r,30));
+  const hit=Math.round(stats.dmg*1.8);
+  check(form&&G.form===form&&cd>0&&cd===G.cd.serpentwake,"Duplicate cast");
+  check(pack.slice(0,2).every(e=>e.hp===10000-hit)&&pack[2].hp===10000&&newcomer.hp===newcomer.maxHp,"Wrong contacts");
+  tickAfterHits(pack[0],.41);check(pack[0].hp===10000-hit,"Early return");
+  tickAfterHits(pack[0],.02);tickAfterHits(pack[0],1);
+  check(pack[0].hp===10000-2*hit,"Wrong return count");
+  G.enemies=[newcomer];updateEnemy(newcomer,.5,0,true);
+  check(newcomer.hp===newcomer.maxHp&&!newcomer.afterHits,"Leaked to next wave");
+  render();G.enemies=[];updateForm(0);G.cd.serpentwake=0;useMove("serpentwake");
+  check(G.cd.serpentwake>0&&!G.form,"Empty cast");
+  $("#respec").click();check(!stats.moves.serpentwake,"Respec");
+  return {hit,cd};
+}
+
+const cases = {serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
