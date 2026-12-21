@@ -458,7 +458,18 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Progress · 5 of 52 active tickets (10%).** Art 3 of 34 (ART-00, 00b, 01). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
-**In progress, not merged.** GAME-01b, ART-00c, ART-02 and the giant swords (working names Gatebreaker, Glacier Tomb, Noonfall). If the session that ran them is gone, their unmerged work is lost: redo them from their rows.
+**In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+
+| Work | Backup branch | State at last update |
+|---|---|---|
+| GAME-01b | `backup/game-01b` | Partial |
+| ART-00c | `backup/art-00c` | Committed, awaiting final report and merge checks |
+| ART-02 | `backup/art-02` | Partial, may hold conflict markers in `tests/bot.mjs` |
+| Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
+
+**Known issues.** `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+
+**Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
