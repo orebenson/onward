@@ -22,7 +22,7 @@ async function rigInit(){
     [RIG.manifest,RIG.master]=await Promise.all([rigJson("rig/rig/manifest.json"),rigJson("rig/rig/master.json")]);
     const en=Object.values(RIG.manifest.enemies||{}).flat();
     await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...en].filter(Boolean))].map(rigLoad)); // allSettled: a failed enemy only drops that enemy
-    const full=G.hp>=stats.maxHp;gearOn=true;lookFix();renderLook();if(full)G.hp=stats.maxHp;RIG.ready=true; // worn gear can raise max HP once the manifest is known
+    const full=G.hp>=stats.maxHp;gearOn=true;lookFix();renderLook();if(full)G.hp=stats.maxHp;RIG.ready=true;showChapterLoot(); // worn gear can raise max HP once the manifest is known
   }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
 }
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.

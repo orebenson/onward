@@ -75,6 +75,7 @@ function spawnEncounter(dt){
     if(rig){
       if(!S.chapter.pending&&!beginChapterSlot(G.nextBoss))return;
       boss.chapterAt=G.nextBoss;
+      boss.chapterKey=chapterEncounter(chapterProgress());
       const phases=RIG.chars[rig].colossal;
       if(phases)startColossal(boss,phases);
     }

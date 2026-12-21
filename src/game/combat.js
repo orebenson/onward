@@ -267,7 +267,7 @@ function killEnemy(e){
     }
     toast(enemyName(e.rig)+" defeated!","#ffd95a");
   }
-  if(!practice&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.colossal?W*.65:e.x)}
+  if(!practice&&!e.chapterKey?.startsWith("W")&&RIG.manifest&&!openingReward(e)){G.pity=(G.pity||0)+1;if(e.boss||G.pity>=GEAR_PITY||Math.random()<GEAR_DROP*(G.moon?MOON_DROP:1))dropGear(e.boss,e.colossal?W*.65:e.x)}
 }
 function updateFx(dt){
   G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);

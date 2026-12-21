@@ -13,7 +13,9 @@ function chapterState(raw){
   const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
   const last=raw?.last;
   const at=raw?.pending;
-  return {cleared,last:cleared&&Number.isSafeInteger(last)&&last>=CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
+  const marks=Number.isSafeInteger(raw?.marks)&&raw.marks>=0?raw.marks:0;
+  const pickups=Array.isArray(raw?.pickups)?raw.pickups.filter(k=>typeof k==="string").slice(0,2):[];
+  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
 }
 function chapterProgress(){
   const n=S.chapter.cleared;
