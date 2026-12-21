@@ -1,4 +1,34 @@
 from assemble import *
+# Diagnostics remain separate from normal assembly so incomplete art can be
+# inspected and corrected even when it cannot be published.
+def test_inspection():
+ id='wraith_knight'
+ im=render(id)
+ mask=silhouette(at_height(im,192))
+ assert nearest_silhouette(id,mask,{id:mask})==(0,None)
+ tint=Image.new('RGBA',im.size,'red');tint.putalpha(im.getchannel('A'))
+ assert nearest_silhouette('tint',silhouette(at_height(tint,192)),{id:mask})==(1,id)
+ assert not inspect_design(id,im,{},0)['issues']
+ c=chars[id]
+ try:
+  before=design_metrics(at_height(im,192))
+  c['bones']['unused']=[10,10]
+  assert design_metrics(at_height(render(id),192))==before
+ finally:c['bones'].pop('unused')
+ assert design_metrics(Image.new('RGBA',(192,192),'red'))['contrast']==0
+ assert inspect_design(id,Image.new('RGBA',(32,32)),{},0)['issues']
+ id='frost_wyrm';phase=chars[id]['colossal'][0]
+ h=master['ground'][1]-body_points('samurai')['bar'][1]
+ try:
+  point=phase['point'];phase['point']='absent'
+  assert any('missing landmark' in error for error in inspect_design(id,render(id),{},h)['issues'])
+ finally:phase['point']=point
+ print('Large creature inspection fixtures passed')
+
+if sys.argv[1:]==['--test-inspection']:
+ test_inspection()
+ raise SystemExit
+
 profiles=load(root/'rig/variants.json')
 from hands import hand, rounded
 from PIL import ImageChops, ImageDraw
