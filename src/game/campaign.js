@@ -9,7 +9,7 @@ function die(){
   lootFlush();G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
-  G.dist=Math.max(0,G.dist-50);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=(Math.floor(G.dist/500)+1)*500;
+  G.dist=Math.max(0,G.dist-50);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=nextBossAt(G.dist);
   let n=free();
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
     for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
@@ -34,21 +34,50 @@ function moonUpdate(dt){
   }
   if(G.dist<MOON_FROM)return;
   if(G.moonIn==null)G.moonIn=MOON_FIRST;
-  if(G.enemies.some(e=>e.boss))return;
+  if(G.enemies.some(e=>e.boss)||G.dist>=G.nextBoss&&chapterBoss(G.nextBoss))return;
   if((G.moonIn-=dt)<=0){G.moon=MOON_LEN;sfx("roar");toast("BLOOD MOON RISES! Drops x2","#ff5a5a");G.toastT=3.5;if(!reducedEffects)G.shake=Math.max(G.shake,6)}
 }
 const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
 // Introduce each silhouette alone before random packs start forming.
 const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
+// Register complete blocks in order at release. Missing entries leave the
+// normal rotation intact, including for saves ahead of the current rollout.
+const CHAPTER_RIGS={};
+function chapterEncounter({cycle,slot}){
+  if(slot===32)return "W9";
+  const block=Math.floor(slot/4);
+  if(slot%4===3)return "W"+(block+1);
+  if(slot%4===1)return "legacy";
+  return "L"+(1+(cycle*16+block*2+slot%4/2)%10);
+}
+function chapterBoss(at){
+  if(practice||at<CHAPTER_START)return null;
+  const progress=chapterProgress(),key=chapterEncounter(progress);
+  if(progress.slot<32&&!CHAPTER_RIGS["W"+(1+Math.floor(progress.slot/4))])return null;
+  if(key==="legacy"){
+    // Replacing three out of four crossings must not consume three old bosses.
+    const pool=beastBosses().filter(id=>!Object.values(CHAPTER_RIGS).includes(id)&&RIG.manifest.combat[id].unlock<=at);
+    const skipped=25*progress.cycle+3*Math.floor(progress.slot/4)+1;
+    return pool[(at/500-1-skipped)%pool.length]||null;
+  }
+  const id=CHAPTER_RIGS[key];
+  return id&&RIG.chars[id]?id:null;
+}
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
     G.waveLeft=0;
     if(G.enemies.length||G.shots.length)return;
-    const boss=makeEnemy(lvlHere()+1,true);
+    const rig=chapterBoss(G.nextBoss);
+    if(rig&&G.moon>0)return;
+    const boss=makeEnemy(lvlHere()+1,true,rig||undefined);
     if(!boss)return;
+    if(rig){
+      if(!S.chapter.pending&&!beginChapterSlot(G.nextBoss))return;
+      boss.chapterAt=G.nextBoss;
+    }
     G.enemies.push(boss);bossIntro(boss);
-    G.nextBoss+=500;G.nextSpawn=G.dist+20;
+    G.nextBoss=rig?Math.max(G.nextBoss+500,(Math.floor(G.dist/500)+1)*500):G.nextBoss+500;G.nextSpawn=G.dist+20;
     return;
   }
 
@@ -133,7 +162,7 @@ function update(dt){
   const lunging=G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
   if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
-    if(Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
+    if(!Object.values(CHAPTER_RIGS).includes(practice)&&Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
       const foe=makeEnemy(boss?3:6,boss,practice);
       G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);

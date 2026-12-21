@@ -293,6 +293,54 @@ function gear() {
   return {piece:id, boss:got[0], common:common[0]};
 }
 
+function schedule() {
+  const {check} = bot;
+  const sequence=[];
+  for(let cycle=0;cycle<2;cycle++){
+    const keys=Array.from({length:33},(_,slot)=>chapterEncounter({cycle,slot}));
+    check(keys.filter(k=>k.startsWith("W")).join()==="W1,W2,W3,W4,W5,W6,W7,W8,W9","World order");
+    check(keys.filter(k=>k==="legacy").length===8,"Legacy count");
+    sequence.push(...keys);
+  }
+  sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
+  Object.assign(G,{dist:14500,nextBoss:14500,moonIn:0});
+  check(!chapterBoss(14500)&&enemyRig(true)==="dusk_wyrm","Unreleased slot changed rotation");
+  // Private browser fixture only. No player-facing selector.
+  for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
+    const id="test_"+key;
+    CHAPTER_RIGS[key]=id;
+    RIG.chars[id]=RIG.chars[source];
+    RIG.loading[id]=RIG.loading[source];
+    RIG.manifest.points[id]=RIG.manifest.points[source];
+    RIG.manifest.combat[id]=RIG.manifest.combat[source];
+    RIG.manifest.enemies.big.push(id);
+  }
+  moonUpdate(.1);
+  check(!G.moon,"Moon began at crossing");
+  G.moon=1; spawnEncounter(0);
+  check(!G.enemies.length,"Moon overlapped");
+  G.moon=0; G.shots.push({}); spawnEncounter(0);
+  check(!G.enemies.length,"Shot overlapped");
+  G.shots.length=0;
+  spawnEncounter(0); spawnEncounter(0);
+  check(G.enemies.length===1&&G.enemies[0].rig==="test_L1","First slot");
+  S=load();
+  check(nextBossAt(S.dist)===14500,"Reload skipped boss");
+  die();
+  check(G.nextBoss===14500,"Death skipped boss");
+  G.dist=14500; G.dead=0;
+  spawnEncounter(0);
+  const boss=G.enemies[0];
+  killEnemy(boss); killEnemy(boss);
+  check(load().chapter.cleared===1 && S.beast[boss.rig]===1,"Duplicate win or unsaved slot");
+  check(nextBossAt(14490)===15000,"Reused a completed crossing");
+  G.enemies.length=0;
+  G.dist=16100;
+  spawnEncounter(0);
+  check(G.enemies.length===1 && G.enemies[0].rig==="dusk_wyrm" && G.nextBoss===16500,"Legacy cursor or backlog");
+  return {sequence:sequence.join(" ")};
+}
+
 function chapterSave() {
   const {check} = bot;
   for(const chapter of [undefined,null,{pending:-500,cleared:1.5},{pending:"15000",cleared:-2}]){
@@ -453,7 +501,7 @@ const bosses = {
   eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
   angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
 };
-const cases = {chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

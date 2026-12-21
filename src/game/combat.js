@@ -218,6 +218,7 @@ function fireMove(id,L,landing=false){
     if(e.hp<=0)killEnemy(e)},i*90);
 }
 function killEnemy(e){
+  if(e.chapterAt&&!finishChapterSlot(e.chapterAt))return;
   e.dead=.001;hitstop(.12);sfx("death");
   burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){if(!practice)beastLog(e);G.fails=0;sfx("slam");killCam(e);impactFrame("boss",e.x,GY-50*Math.min(e.size,1.6));toast(enemyName(e.rig)+" defeated!","#ffd95a")}

@@ -8,7 +8,8 @@ const enemyName=id=>id.replaceAll("_"," ").toUpperCase();
 function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
-  const pool=m.enemies[boss?"big":"small"].filter(id=>RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  const reserved=boss?Object.values(CHAPTER_RIGS):[];
+  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
   if(!pool.length)return null;
   if(boss)pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
   return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);

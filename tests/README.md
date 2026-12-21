@@ -24,6 +24,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `boundaries` checks travel and combat at fixed stats across four kits and the 27th boss rollover.
 - `death` checks the 50 m penalty, boss reset, auto-spend of unspent points and the floor at 0 m.
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
+- `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.

@@ -11,8 +11,9 @@ const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,he
 const CHAPTER_START=14500, CHAPTER_SLOTS=33;
 function chapterState(raw){
   const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
+  const last=raw?.last;
   const at=raw?.pending;
-  return {cleared,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
+  return {cleared,last:cleared&&Number.isSafeInteger(last)&&last>=CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
 }
 function chapterProgress(){
   const n=S.chapter.cleared;
@@ -28,6 +29,7 @@ function beginChapterSlot(at){
 // The caller records victory and Bestiary credit together in the same save.
 function finishChapterSlot(at){
   if(practice||resetting||!at||S.chapter.pending!==at)return false;
+  S.chapter.last=at;
   S.chapter.pending=0;
   S.chapter.cleared++;
   return true;
