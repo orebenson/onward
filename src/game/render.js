@@ -66,7 +66,7 @@ function render(){
   for(const e of G.enemies)if(e.colossal&&e.p.chapter&&!e.dead)drawChapterTell(c,e);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;
-  const toWorld=ink?null:c.getTransform().inverse(); // also records the weapon tip each frame for contact hits
+  const toWorld=ink?null:c.getTransform().inverse(); // for the trail only; contact is sampled in heroTip
   c.save();
   const stroke=G.hs==="combo"?G.exchange?.[G.combo]:null;
   const swing=stroke?Math.sin(Math.PI*G.atkAnim):0;
@@ -129,25 +129,17 @@ function render(){
   }
   if(moving){c.translate(hx,hy);c.rotate(G.hs==="dash"?.14:-.08);c.translate(-hx,-hy)}
   if(G.hs==="dodge"){c.translate(hx,hy);c.rotate(-(.22-.14*G.lift)*dodgeArc());c.translate(-hx,-hy);c.globalAlpha=.75+.25*G.lift} // lean into the dash, back on the retreat
-  // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
-  // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
-  const bq=G.hs==="combo"&&G.blendPose!=null?clamp(G.swT/BLEND_T,0,1):1;
-  if(G.hs==="combo"&&G.dead<=0){ // anticipation then follow-through, stronger on the finisher; pivot on the feet
-    const a=G.atkAnim,k=G.combo===2?1.5:1;let sx=1,sy=1,r=0;
-    if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
-    let rot=r+.14*aerialDive()+swing*(stroke?.arc??0)*.15;
-    if(G.blendRot!=null&&bq<1)rot=G.blendRot+(rot-G.blendRot)*bq;
-    if(!ink)G.lastRot=rot;
-    c.translate(hx,hy);c.rotate(rot);c.scale(sx,sy);c.translate(-hx,-hy)}
+  const q=G.hs==="combo"?heroSwing():null;
+  if(q&&G.dead<=0){c.translate(hx,hy);c.rotate(q.rot);c.scale(q.sx,q.sy);c.translate(-hx,-hy)}
   if(ink)c.filter=ink;
   else if(G.hurt>0&&G.dead<=0)c.filter="brightness(1.8)";
   const hw=(G.walk||moving)&&G.dead<=0;
   // strike clip t = swing progress * 0.58 s, so one swing (atkAnim 0..1) plays exactly one full strike period
   const cast=G.scene?Math.sin(Math.PI*clamp(G.scene.time/.6,0,1)):0;
   const flap=G.lift*wingBeat(G.t,aerialDive(),dodgeArc(),Math.max(jump,cast),reducedEffects);
-  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap,orbit:reducedEffects?0:G.t,clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:heroPose(stroke,bq,ink),
+  if(RIG.ready)rigDraw(c,hx,hy,RIG_K,S.look,{flap,orbit:reducedEffects?0:G.t,clip:G.meteorCast||G.atkAnim>0||brace?"strike":hw&&lift<4?"walk":"idle",t:G.atkAnim>0?G.atkAnim*.58:G.t*(moving?2.5:G.walk?stats.walk:1),pose:G.meteorCast?-jump*.75:brace?-.6*brace:q?.pose,
     weaponTip:toWorld?tip=>{
-      const p0=toWorld.transformPoint(tip);G.tip={x:p0.x,y:p0.y,t:G.t};if(!swingTrail)return;
+      if(!swingTrail)return;
       const beat=G.t-G.swT;
       if(trailBeat===null||Math.abs(beat-trailBeat)>.015){weaponTrail.length=0;trailBeat=beat}
       const p=toWorld.transformPoint(tip),last=weaponTrail.at(-1);

@@ -36,6 +36,7 @@ function dodgeSuccess(heavy){
 }
 function hitHero(amount,src){
   if(G.dead>0)return;
+  G.struck=true;
   if(G.hs==="dodge"){dodgeSuccess(!!src?.heavy);return} // the visible hop is the whole protection window
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
     let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
@@ -179,9 +180,9 @@ function royalCounter(src){
   const p=partImpact(src);impact(p?.x??src.x,p?.y??GY-45,1);floatText(p?.x??src.x,(p?.y??GY-60*Math.min(src.size,1.6))-14,d,"#ffd24a",true);
   if(src.hp<=0)killEnemy(src);
 }
-function castProgress(e){
+function castProgress(e,t=e.atk){
   const start=e.hits[e.hit-1]||0;
-  return e.hit>=e.hits.length?0:(e.atk-start)/(e.hits[e.hit]-start);
+  return e.hit>=e.hits.length?0:(t-start)/(e.hits[e.hit]-start);
 }
 function breakCast(e){
   e.atk=0;e.signature=null;e.breakable=false;e.staggers=(e.staggers||0)+1;
@@ -225,6 +226,7 @@ function updateColossal(e){
   e.x=HX+heroReach(e)-2;
 }
 function beginAttack(e){
+  e.attack=(e.attack||0)+1;e.result=null;
   if(e.colossal){
     e.cycle++;
     e.tempo=1;
@@ -274,14 +276,13 @@ function beginAttack(e){
   e.hit=0;e.atk=.0001;e.guarding=false;
 }
 // Pose and contact are sampled from the same clock. Each strike reaches full extension at contact.
-function attackPose(e){
+function attackPose(e,t=e.atk){
   if(!e.atk)return 0;
-  const t=e.atk;
   // The sentinel's feint: a full false swing in mid windup with no damage frame.
   if(e.rig==="crown_sentinel"&&t<e.wind){const f=(t/e.wind-.35)/.2;if(f>0&&f<1)return .8*Math.sin(Math.PI*f)}
   const next=e.ritual?e.hits[e.hit]:e.wind;
   if(t<next){
-    let q=e.ritual?castProgress(e):t/e.wind;
+    let q=e.ritual?castProgress(e,t):t/e.wind;
     if(e.ritual&&e.hit){
       if(q<.3)return 1-q/.3;
       q=(q-.3)/.7;
@@ -289,8 +290,96 @@ function attackPose(e){
     return q<.7?-.45*q/.7:-.45+1.45*(q-.7)/.3;
   }
   if(e.signature&&t<=e.hits.at(-1))return 1;
-  if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/.22);
+  if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/(e.hits[1]-e.wind)); // haste shortens the gap
   return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
+}
+// ---- Timing contract (GAME-01b) ----
+// Everything runs on e.atk, game-time seconds since the windup began. Drawing reads these values and decides nothing.
+// attackBeat(e): the beat in progress, or null. at = when the blow is due, from/until = its contact interval, windup = 0..1.
+// strikePoint(e,atk): where the drawn weapon tip (or leading limb) is at that moment, in lane coordinates.
+// e.result: the one outcome of the latest beat: {beat, time, outcome, x, y}. time is on G.t, outcome is
+// "hit", "dodge", "blocked" (no HP lost), "miss", or "launched" until that beat's projectile lands.
+const CONTACT_WAIT=.2,CONTACT_STEP=1/120; // a blow may reach the hero this long after its beat; sampled this finely whatever the frame rate
+function attackBeat(e){
+  if(!e.atk||e.hit>=e.hits.length)return null;
+  const at=e.hits[e.hit],start=e.hits[e.hit-1]||0;
+  return {beat:e.hit,start,at,from:at,until:spatial(e)?Math.min(at+CONTACT_WAIT,e.end):at,windup:clamp((e.atk-start)/(at-start),0,1)};
+}
+// Casts, shots, ground slams, explosions and greater foes keep their own fixed contact at the beat.
+const spatial=e=>!e.ritual&&!e.signature&&!ranged(e)&&!e.p.greater&&e.style!=="slam"&&e.move!=="detonate";
+const heroFront=()=>G.hx+(bodyFront(S.look)??30)*RIG_K;
+// Drawn movement of the body on top of its lane position, in the foe's mirrored local space. Shared with drawEnemy.
+function actorShift(e,pose,t,focused){
+  const M=new DOMMatrix(),s=e.size,flight=e.p.airborne||e.p.family==="flying";
+  if(flight)M.translateSelf(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
+  if(e.move==="pounce"||e.move==="dash")M.translateSelf((e.rig==="astral_ram"?RAM_RUSH/e.size*Math.max(0,pose):0)+14*pose,e.rig==="root_ox"||e.rig==="astral_ram"?0:-Math.max(0,pose)*10);
+  if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
+  if(!focused&&e.style==="slam")M.translateSelf(0,Math.min(0,pose)*12);
+  if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);M.translateSelf(0,-58).scaleSelf(pulse,pulse).translateSelf(0,58)}
+  if(e.hurt&&!focused){
+    // Keep recoil from throwing an entire wing out of frame on a critical hit.
+    const recoil=e.hurt/Math.max(1,s/2);
+    M.translateSelf(-recoil*44,0).scaleSelf(1+recoil*.5,1-recoil*.5);
+  }
+  return M;
+}
+// Secondary motion bends some joints of detailed foes, so contact must sample the same variant.
+const foeDetailed=e=>e.boss||e.size*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
+function strikePoint(e,atk=e.atk){
+  if(!RIG.master||!RIG.chars[e.rig])return null;
+  const L=enemyLoadout(e),t=G.t-(e.atk-atk),focused=!!e.colossal&&!!e.p.chapter,pose=attackPose(e,atk),[gx,gy]=RIG.master.ground;
+  const ly=rigLayers(L,{clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,only:L.weapon?["weapon"]:null});
+  if(!ly)return null;
+  const base=new DOMMatrix().translateSelf(e.x+e.ko+(e.step||0),GY+(focused?e.focusY||0:0)).scaleSelf(-e.size,e.size)
+    .multiplySelf(actorShift(e,pose,t,focused)).scaleSelf(RIG_K,RIG_K).translateSelf(-gx,-gy);
+  let best=null;
+  for(const [,v,M] of ly){
+    if(!v.bone)continue; // decorative attachments never touch
+    const B=base.multiply(M),[ax,ay]=v.anchor,[w,h]=v.size;
+    for(const [x,y] of L.weapon?[weaponEnd(v)]:[[-ax,-ay],[w-ax,-ay],[-ax,h-ay],[w-ax,h-ay]]){
+      const p=B.transformPoint(new DOMPoint(x,y));
+      if(!best||p.x<best.x)best={x:p.x,y:p.y};
+    }
+  }
+  return best;
+}
+// Some limb rigs stand by a reach their contact pose never shows (the farthest pose is the recoil). Credit the shortfall in
+// px, so existing art still connects from its own stance. Weapon rigs need none.
+function limbCredit(e){
+  const L=enemyLoadout(e);if(L.weapon)return 0;
+  const key="c"+e.style+e.rig;
+  if(!(key in GEO)){
+    const full=strikeFront(L,e.style),ly=full!=null&&rigLayers(L,{clip:"strike",pose:1,style:e.style,detailed:foeDetailed(e)});
+    if(!ly)return 0;
+    let r=-1e9;
+    for(const [,v,M] of ly)if(v.bone)for(const x of [0,v.size[0]])for(const y of [0,v.size[1]])r=Math.max(r,M.transformPoint(new DOMPoint(x-v.anchor[0],y-v.anchor[1])).x);
+    GEO[key]=Math.max(0,full-(r-RIG.master.ground[0]));
+  }
+  return GEO[key]*foeScale(e);
+}
+// Walk the current beat's contact interval through the time this frame covered. null = still on its way.
+function sampleContact(e,from){
+  const {at,until}=attackBeat(e);
+  // A blow due mid-dodge resolves at once as dodged: waiting could land it after the hero hops back.
+  if(G.hs==="dodge"||!spatial(e))return {at,fixed:true};
+  const front=heroFront()+limbCredit(e),end=Math.min(e.atk,until);
+  let p;
+  for(let t=clamp(from,at,end);;t=Math.min(end,t+CONTACT_STEP)){
+    p=strikePoint(e,t);
+    if(!p)return {at,fixed:true}; // art not loaded: judge by lane reach
+    if(p.x<=front)return {at:t,...p,touched:true};
+    if(t>=end)break;
+  }
+  return e.atk>=until?{at:until,...p,touched:false}:null;
+}
+// The single place a beat turns into an outcome.
+function settle(e,mark,strike){
+  const hp=G.hp,shots=G.shots.length;
+  G.struck=false;strike();
+  const outcome=G.struck?G.hs==="dodge"?"dodge":G.dead||G.hp<hp?"hit":"blocked":G.shots.length>shots?"launched":"miss";
+  const old=e.result;
+  if(mark.attack!==e.attack||old&&(old.beat>mark.beat||old.beat===mark.beat&&old.outcome!=="launched"))return; // a late shot never overwrites a newer beat
+  e.result={beat:mark.beat,time:mark.time,outcome,x:mark.x??null,y:mark.y??null};
 }
 const SIGNATURE_BEATS={
   whirlwind:[0,.16],storm:[0,.09,.18],barrage:[0,.06,.12,.18],
@@ -342,15 +431,14 @@ function enemyContact(e,touched){
   }
   if(ranged(e)){
     if(e.style==="arrow")sfx("swing");
-    const dist=e.x-HX;
-    const muzzle=e.tip&&G.t-e.tip.t<.1?e.tip:{x:e.x-foeFront(e),y:GY-34*e.size}; // arrows and spells leave the drawn bow or staff tip
-    G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
+    const muzzle=strikePoint(e,e.hits[e.hit-1])||{x:e.x-foeFront(e),y:GY-34*e.size}; // arrows and spells leave the bow or staff tip as posed on the beat
+    G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null,foe:e,attack:e.attack,beat:e.hit-1});
     return;
   }
   if(e.style==="slam"){
     const x=e.x-Math.min(59*e.size,foeFront(e));
     burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
-    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null});
+    G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null,foe:e,attack:e.attack,beat:e.hit-1});
     return;
   }
   sfx("swing");
@@ -393,7 +481,7 @@ function updateEnemy(e,dt,scroll,front){
     // The ink leaves early and is timed to reach the hero on the beat, so the ring and the impact agree.
     if(e.p.chapter==="W5"&&!e.inked&&e.warnings?.[e.hit]==="INK JET"&&castProgress(e)>=.6){
       e.inked=true;const left=e.hits[e.hit]-e.atk;
-      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true}});
+      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true},foe:e,attack:e.attack,beat:e.hit});
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
@@ -429,13 +517,12 @@ function updateEnemy(e,dt,scroll,front){
       G.fx.push({k:"chime",...fieldPoint(e,"bell"),t:0});
     }
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
-      // Melee damage lands when the drawn weapon tip touches the hero (owner, 2026-12-19); it waits up to 0.2 s for
-      // contact, then whiffs. No fresh tip (unarmed creature, headless) keeps the old timing.
-      // A blow due mid-dodge resolves at once as dodged: waiting could land it after the hero hops back.
-      const dodging=G.hs==="dodge";
-      const tip=!dodging&&!e.ritual&&!ranged(e)&&e.tip&&G.t-e.tip.t<.1?e.tip:null,front=G.hx+(bodyFront(S.look)??30)*RIG_K;
-      if(tip&&tip.x>front&&e.atk<e.hits[e.hit]+.2)break;
-      e.hit++;if(!tip||tip.x<=front)enemyContact(e,!!tip);
+      // Melee damage lands when the weapon tip or limb touches the hero (owner, 2026-12-19); it waits up to CONTACT_WAIT
+      // for contact, then whiffs. Sampled from the game clock, never from the last drawn frame.
+      const mark=sampleContact(e,e.atk-dt);
+      if(!mark)break;
+      mark.time=G.t-e.atk+mark.at;mark.attack=e.attack;mark.beat=e.hit++;
+      settle(e,mark,()=>{if(mark.fixed||mark.touched)enemyContact(e,mark.touched)});
       if(e.dead||G.dead)return;
     }
     if(e.atk>=e.end){
@@ -455,16 +542,16 @@ function updateEnemy(e,dt,scroll,front){
   }else e.guarding=false;
 }
 // Dive toward the hit frame (45% of a swing), then climb back to the hover.
-function aerialDive(){
-  return G.hs==="combo"?G.lift*Math.sin(Math.PI*G.atkAnim):0;
+function aerialDive(a=G.atkAnim){
+  return G.hs==="combo"?G.lift*Math.sin(Math.PI*a):0;
 }
 function dodgeArc(){
   return G.hs==="dodge"?Math.sin(Math.PI*clamp(G.dodgeT/DODGE_T,0,1)):0;
 }
-function heroLift(){
+function heroLift(a=G.atkAnim){
   if(G.dead>0)return 0;
   const bob=reducedEffects?0:4*Math.sin(G.t*9)+12*dodgeArc();
-  return G.lift*(46+bob)-18*aerialDive();
+  return G.lift*(46+bob)-18*aerialDive(a);
 }
 function updateShots(dt){
   for(let i=G.shots.length-1;i>=0;i--){
@@ -473,7 +560,12 @@ function updateShots(dt){
     else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
     shot.x-=dx;
     // Ink is timed to the beat's ring, so it resolves where the dodge began rather than chasing the backstep.
-    if(shot.x<=(shot.style==="ink"&&G.hs==="dodge"?G.dodgeX:G.hx)){G.shots.splice(i,1);hitHero(shot.dmg*(S.look.armour==="scaleguard"&&shot.style!=="quake"?.8:1),shot.src);if(G.dead)return}
+    if(shot.x<=(shot.style==="ink"&&G.hs==="dodge"?G.dodgeX:G.hx)){
+      G.shots.splice(i,1);
+      const strike=()=>hitHero(shot.dmg*(S.look.armour==="scaleguard"&&shot.style!=="quake"?.8:1),shot.src);
+      if(shot.foe)settle(shot.foe,{attack:shot.attack,beat:shot.beat,time:G.t,x:shot.x,y:shot.y},strike);else strike();
+      if(G.dead)return;
+    }
   }
 }
 function drawShots(c){
@@ -499,7 +591,6 @@ function drawShots(c){
 }
 function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
-  const toW=ink?null:c.getTransform().inverse(); // world space, to record the weapon tip: muzzle for shooters, contact for melee
   const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
   const dx=e.x+e.ko+(e.step||0);
   c.save();
@@ -524,22 +615,12 @@ function drawEnemy(c,e,t,noBar,ink){
   c.save();
   // no fallback: until the rig art is loaded nothing is drawn (the HP bar below still is)
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
-    const pose=attackPose(e),flight=e.p.airborne||e.p.family==="flying";
-    if(flight)c.translate(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
-    if(e.move==="pounce"||e.move==="dash")c.translate((e.rig==="astral_ram"?RAM_RUSH/e.size*Math.max(0,pose):0)+14*pose,e.rig==="root_ox"||e.rig==="astral_ram"?0:-Math.max(0,pose)*10);
-    if(e.p.family==="sky_manta")c.translate(0,22*Math.max(0,pose));
-    if(!focused&&e.style==="slam")c.translate(0,Math.min(0,pose)*12);
-    if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);c.translate(0,-58);c.scale(pulse,pulse);c.translate(0,58)}
-    if(e.hurt&&!focused){
-      // Keep recoil from throwing an entire wing out of frame on a critical hit.
-      const recoil=e.hurt/Math.max(1,s/2);
-      c.translate(-recoil*44,0);c.scale(1+recoil*.5,1-recoil*.5);
-    }
+    const pose=attackPose(e),m=actorShift(e,pose,t,focused);
+    c.transform(m.a,m.b,m.c,m.d,m.e,m.f);
     const clip=e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
-    const detailed=e.boss||s*(RIG.master.ground[1]-rigPt(e.rig,"bar")[1])>RIG.master.ground[1]-rigPt("samurai","bar")[1];
+    const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
     rigDraw(c,0,0,RIG_K,enemyLoadout(e),{clip,detailed,unwind,restBone:e.atk?e.restNeck:null,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
-      weaponTip:toW?tp=>{const p=toW.transformPoint(tp);e.tip={x:p.x,y:p.y,t:G.t}}:null,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();

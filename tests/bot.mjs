@@ -149,7 +149,7 @@ function dodgeWindow() {
     let shown = false;
     for (let i=0;i<hz*4 && !e.hit;i++) {
       shown = G.hs === "dodge"; // the pose on screen when this frame's contact is tested
-      if (tip) e.tip = {x:e.x,y:0,t:G.t}; // a drawn weapon that has not reached the hero
+      if (tip) e.ko = 12; // knocked back, so the blade is still short of the hero on the beat
       if (meteor && i === 1) G.meteorCast = {t:-9,level:1};
       update(dt);
     }
@@ -197,6 +197,107 @@ function dodgeWindow() {
   reset(); const far = foe(false); far.x += 120; far.atk = .99; G.lastTap = G.t; dodgeTap(); update(1/30);
   check(far.hit === 1 && !G.dodged && G.stamina === 50,"Credit for a spatial miss");
   return {rates};
+}
+
+// The published timing contract: contact comes from the game clock and matches the drawn art, however often frames are drawn.
+async function contactClock() {
+  const {check} = bot, near = (a,b,d=.01) => Math.abs(a-b) < d;
+  const all = Object.values(RIG.manifest.enemies).flat();
+  const reset = () => Object.assign(G,{dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,
+    dodgeT:-9,dodged:false,enemies:[],shots:[],shake:0,zoom:0,hurt:0,stop:0,slowT:0,chainT:0,lastTap:-9});
+  const foe = id => {
+    const e = makeEnemy(1,RIG.manifest.enemies.big.includes(id),id);
+    e.hp = e.maxHp = 1e9; e.x = HX+Math.min(meleeRange(e),heroReach(e)-2); G.enemies = [e];
+    return e;
+  };
+  // 1. The sampled strike point is the drawn one, for every shipped foe, with knockback, step and recoil applied.
+  const paint = ctx.drawImage, parts = new Map(Object.entries(RIG.imgs).map(([k,im])=>[im,k]));
+  let drawn = 0;
+  for (const id of all) {
+    reset();
+    const e = foe(id), armed = !!RIG.chars[id].parts.weapon;
+    beginAttack(e); e.ko = 9; e.step = 4;
+    for (const q of [.4,.9,1,1.08]) for (const hurt of [0,.1]) {
+      e.atk = e.wind*q; e.hurt = hurt;
+      let best = Infinity;
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+      ctx.drawImage = (im,x,y,w,h) => {
+        const part = parts.get(im);
+        if (!part || armed && part !== id+"/weapon") return;
+        const M = ctx.getTransform(), v = RIG.chars[id].parts.weapon;
+        const points = armed ? [weaponEnd(v)] : [[x,y],[x+w,y],[x,y+h],[x+w,y+h]];
+        for (const p of points) best = Math.min(best,M.transformPoint(new DOMPoint(...p)).x);
+      };
+      drawEnemy(ctx,e,G.t,true); ctx.drawImage = paint; ctx.restore();
+      check(near(strikePoint(e).x,best,.05),"Sample left the drawing "+[id,q,hurt,strikePoint(e).x,best]);
+      drawn++;
+    }
+  }
+  // The hero's too, through a chained swing in the air.
+  reset(); G.lift = 1; attackTap();
+  let lane, tip;
+  const shots = drawShots, rig = rigDraw;
+  drawShots = c => { lane = c.getTransform().inverse(); shots(c); };
+  rigDraw = (c,x,y,k,L,o) => rig(c,x,y,k,L,L === S.look && o.weaponTip ? {...o,weaponTip:p=>{tip = p; o.weaponTip(p)}} : o);
+  for (let i=0;i<14;i++) {
+    if (i === 6) { G.hitDone = true; G.lastTap = -9; attackTap(); check(G.blendPose !== null,"Chain lost its blend"); }
+    G.swT += .015; G.atkAnim = clamp(G.swT/Math.min(.28,G.exchangeInterval*.8),.01,1); tip = null;
+    render();
+    const want = lane.transformPoint(tip), got = heroTip(G.atkAnim);
+    check(near(want.x,got.x,.05) && near(want.y,got.y,.05),"Hero sample left the drawing "+[i,want.x,got.x]);
+  }
+  drawShots = shots; rigDraw = rig;
+
+  // 2. Outcomes and times agree at every rate, with no frame drawn at all or a stale one.
+  const contact = hitHero; let calls = 0;
+  hitHero = (a,src) => { calls++; contact(a,src); };
+  const blow = (id,hz,setup) => {
+    reset();
+    const e = foe(id); beginAttack(e); calls = 0; setup?.(e);
+    const beat = attackBeat(e), t0 = G.t-e.atk;
+    for (let i=0;i<hz*6 && (!e.result || e.result.outcome === "launched");i++) { update(1/hz); if (hz === 60 && i%17 === 0) render(); }
+    check(e.result,"No outcome "+[id,hz]);
+    return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
+  };
+  const spread = {};
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","thunder_revenant"]) {
+    const runs = [20,30,60,120].map(hz=>blow(id,hz));
+    for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
+    const late = runs.map(r=>r.late);
+    spread[id] = +(Math.max(...late)-Math.min(...late)).toFixed(3);
+    check(spread[id] <= .03,"Frame rate moved the blow "+id+" "+late);
+    // Out of reach: the blow whiffs once and deals nothing.
+    for (const hz of [20,120]) {
+      const far = blow(id,hz,e=>{e.atk = attackBeat(e).at-.06; e.ko = 400*e.size});
+      check(far.outcome === "miss" && !far.calls && G.hp === stats.maxHp,"Hit from out of reach "+id+" "+JSON.stringify(far));
+    }
+  }
+  // 3. Projectiles: launched from the sampled bow, settled once on arrival, dodged or not.
+  const shot = [20,120].map(hz=>blow("goblin_archer",hz));
+  for (const r of shot) check(r.outcome === "hit" && r.calls === 1 && r.late > .05,"Arrow "+JSON.stringify(r));
+  check(Math.abs(shot[0].late-shot[1].late) < .06,"Frame rate moved the arrow");
+  reset();
+  const archer = foe("goblin_archer"); archer.x = HX+200; beginAttack(archer);
+  while (!G.shots.length) update(1/120);
+  check(archer.result.outcome === "launched" && archer.result.beat === 0,"Launch");
+  while (G.shots[0].x > G.hx+20) update(1/120);
+  dodgeTap(); while (G.shots.length) update(1/120);
+  check(archer.result.outcome === "dodge" && G.hp === stats.maxHp,"Dodged arrow "+archer.result.outcome);
+  hitHero = contact;
+
+  // 4. The hero's own swings, undrawn: same outcome at every rate, and a whiff out of reach.
+  const swing = (hz,gap) => {
+    reset(); G.lunge = 0; G.bladeAtReach = false; G.lastBladeExchange = -1;
+    const e = foe("ghoul"); e.x = HX+heroReach(e)-gap; e.p = {...e.p}; e.cd = 99;
+    attackTap(); let t = 0;
+    while (!G.hitDone) { heroCombat(e,1/hz); t += 1/hz; }
+    return {hit:e.hp < e.maxHp,t};
+  };
+  const hits = [20,30,60,120].map(hz=>swing(hz,20));
+  check(hits.every(h=>h.hit),"Swing missed at some rate "+JSON.stringify(hits));
+  check(Math.max(...hits.map(h=>h.t))-Math.min(...hits.map(h=>h.t)) <= .05,"Swing time");
+  for (const hz of [20,120]) check(!swing(hz,-60).hit,"Swing hit thin air");
+  return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
 }
 
 function darkness() {
@@ -2885,6 +2986,8 @@ async function freshRun({name,fast}){
     if(G.dead||G.hp<hp)out.hits++;
     else if(G.hs==="dodge"&&G.inv>0)out.avoided++;
   };
+  out.misses={};const judge=settle;
+  settle=(e,mark,strike)=>{judge(e,mark,strike);if(e.result?.outcome==="miss"){const k=e.rig+(e.rank?"+rank":"");out.misses[k]=(out.misses[k]||0)+1}};
   for(let frame=0;frame<30*900&&!G.dead&&G.dist<2200;frame++){
     if(points&&free()){
       const id=S.stats.str<=S.stats.vit?"str":"vit";
@@ -2931,7 +3034,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, smoke};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

@@ -23,7 +23,8 @@ function enemyLoadout(e){
 // clip, or for an unarmed creature the farthest any part gets; the target's hurtbox front is its body's leading edge.
 // Distances are game px from the fighter's ground point; CONTACT lets the tip sink in a little so swings connect.
 const GEO={},CONTACT=6;
-function tipLocal(L,v){const t=RIG.manifest?.tips?.[L.weapon];return t?[t[0]-v.anchor[0],t[1]-v.anchor[1]]:[v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0],0]}
+const weaponEnd=v=>[v.anchor[0]>v.size[0]/2?-v.anchor[0]:v.size[0]-v.anchor[0],0]; // far end of the weapon part along its shaft: the trail and contact follow it
+function tipLocal(L,v){const t=RIG.manifest?.tips?.[L.weapon];return t?[t[0]-v.anchor[0],t[1]-v.anchor[1]]:weaponEnd(v)}
 function strikeFront(L,style){
   const key="s"+style+JSON.stringify(L);if(key in GEO)return GEO[key];
   if(!RIG.master)return null;
