@@ -452,7 +452,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 Start on current main. Read the repository instructions and the approved endgame direction above. Use this plan and the change log to track completed work. No prior chat or temporary scripts are required.
 
-- **Live through R3.** E01–E11, R0–R3, K1–K3, A1–A3, G1–G3, L1–L6, W1–W3, S1–S5 and S7 are integrated. The twelfth win is the Living Mountain at 20 km on an uninterrupted run. Legacy bosses continue while slot thirteen waits for R4. Preserve veteran saves, automatic retries and the absence of boss selection.
+- **Live through R4.** E01–E11, R0–R4, K1–K4, A1–A4, G1–G3, L1–L8, W1–W4 and S1–S7 are integrated. The sixteenth win is the Eternal King at 22 km on an uninterrupted run. Legacy bosses continue while slot seventeen waits for R5. Preserve veteran saves, automatic retries and the absence of boss selection.
 - **K3 complete, staged.** Bark Maul, Thorn Spear and Summit Edge have rigs, profiles and tests. Keep their release flags off until R3. The R2 baseline passed 48 Chromium scenarios at seed 17. K3 passed `node tests/bot.mjs summitWeapons serpentWeapons secondBlock`, rig validation and portrait game and Studio reviews. The route fixtures shorten fights. Natural pacing and matched grounded versus flying balance remain open.
 - **A3 complete, staged.** Rootbound through Living Fortress are registered for world 3 with release flags off until R3. Reproduce with `node tests/bot.mjs mountainSets`.
 - **S6 complete.** Royal Guard is learnable after 16 clears with Shield Charge 3, so it stays unreachable until R4. Reproduce with `node tests/bot.mjs royalGuard`.
@@ -461,8 +461,8 @@ Start on current main. Read the repository instructions and the approved endgame
 - **L7 complete, staged.** The Thunder Golem is authored for 20.5 km with no chapter registration until R4. Reproduce with `node tests/bot.mjs golemArcs behemoth`.
 - **K4 complete, staged.** Guard Sword, Regent Halberd and Crown Splitter are registered for world 4 with release flags off until R4. Reproduce with `node tests/bot.mjs kingWeapons`.
 - **A4 complete, staged.** Crown Guard through Last Dynasty are registered for world 4 with release flags off until R4. Reproduce with `node tests/bot.mjs kingSets`.
-- **R3 complete.** World 3 is live. After A4 take then the rest of block 4 and R4. Follow the R3 pattern in `src/game/campaign.js` and `tests/bot.mjs`: move the fallback assertion from thirdBlock to the new last live block and verify the handoff at 20.5 km. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
-- **Remaining after K3** (37 tickets; A3, A4, K4, G3, L5, L6, L7, L8, W3, W4, S5, S6, S7 and R3 done). A5–A8, K5–K8, G4–G5, L9–L10, W5–W9, S8–S12 and R4–R11. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
+- **R4 complete.** World 4 is live. For R5 follow the R4 pattern in `src/game/campaign.js` and `tests/bot.mjs`: move the fallback assertion from fourthBlock to the new last live block, verify the handoff at 22.5 km and switch the field pool to the G4 foes at sixteen clears. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
+- **Remaining after K3** (37 tickets; A3, A4, K4, G3, L5–L8, W3, W4, S5–S7, R3 and R4 done). A5–A8, K5–K8, G4–G5, L9–L10, W5–W9, S8–S12 and R5–R11. Next take A5, K5, G4, L9, L10, W5, S8 and S10, then R5. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
 
 #### How to take one piece
 
@@ -472,7 +472,7 @@ Start on current main. Read the repository instructions and the approved endgame
 4. For each implementation PR serve the root via HTTP, check console and inspect 390×844 captures. Verify normal and reduced effects, old and fresh campaign, pause/resume and unchanged Practice saves. For combat include input timing, damage and before/after captures on foot and airborne. For data include deterministic positive, negative and reload cases. Show rollback by withholding the registration without erasing ownership. Do not mark done on a mock alone.
 5. Character work requires active donors or creature rigs, source parts, pivots, layers, motions, assembly and validation from rig/, Studio and game review. Use world/ sources, assembly and World Studio for scenery. Extend shared combat/effects and weapon moves, rebuild Moves preview when extracted code changes. No flattened actors, hand-edited manifests or separate preview renderer.
 
-#### Live route through R3
+#### Live route through R4
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
@@ -501,7 +501,16 @@ The secondBlock fixture begins at four clears with an empty purse, dies and retr
 | 19.5 km | Mountain Troll | 2 marks. |
 | 20 km | Living Mountain | 5 marks. Guaranteed unowned regular armour if available, separate Living Fortress roll. |
 
-The thirdBlock fixture begins at eight clears with an empty purse, dies and retries at the Abyssal Spider, then follows the same accelerated method. It equips the guaranteed armour, buys a second mountain piece and verifies the saved look. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
+The thirdBlock fixture begins at eight clears with an empty purse, dies and retries at the Abyssal Spider, then follows the same accelerated method. It equips the guaranteed armour, buys a second mountain piece and verifies the saved look, then checks the 20.5 km handoff. After the twelfth win, Crown Guard, Bannerlord, Thousand Blades and Guard Sword enter eligible drops and mark offers. The mountain foes stay in the field until G4 ships with R5.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 20.5 km | Thunder Golem | 1 mark from an empty purse. |
+| 21 km | Legacy boss | 1 mark. One legacy encounter consumed. |
+| 21.5 km | Drowned Idol | 2 marks. |
+| 22 km | Eternal King | 5 marks. Guaranteed unowned regular armour if available, separate Last Dynasty roll. Royal Guard opens with Shield Charge 3. |
+
+The fourthBlock fixture repeats the method from twelve clears. The next chapter slot remains pending release while legacy encounters continue. The signature guarantee across repeat cycles requires R10.
 
 #### Foundation and first playable encounter
 
@@ -673,6 +682,7 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 - **R0 — Foreshadowing.** Complete in #156. Original scope. After E03, E09, E10, G1, A1 and K1. Introduce G1 in late ordinary slots, distant footprints and the first Mythical family drops. At 12 km open only A1 regular 1–3 and K1 first for eligible drops and purchases. Verify no earlier change, no spoiler silhouette and a reachable grounded option.
 - **R1 — First complete block.** Complete with G1, A1, K1, L1–2, W1 and S1–2. Reproduce with `node tests/bot.mjs foreshadow firstBlock behemoth worldOne quarryBlow giantPalm`. Original scope. After R0, E11, L1–2, W1 and S1–2. Enable four slots and gate rewards on campaign kills. Capture 14.5 / 15 / 15.5 / 16 km, the first reveal, the guaranteed item, a mark purchase and equipped successor. Until the next block ships, fall back to legacy encounters beyond released slots and retain the next unearned block.
 - **R2 — Second complete block.** Integrated K2, A2, G2, S3, S4, L3, L4 and W2. Reproduce with `node tests/bot.mjs secondBlock worldTwo reedFoes iceMantle serpentWake serpentSets serpentWeapons firstBlock behemoth`.
+- **R4 — Fourth complete block.** Integrated K4, A4, S6, L7, L8 and W4. Reproduce with `node tests/bot.mjs fourthBlock thirdBlock worldFour golemArcs idolTide kingSets kingWeapons royalGuard`.
 - **R3 — Third complete block.** Integrated K3, A3, G3, S5, S7, L5, L6 and W3. Reproduce with `node tests/bot.mjs thirdBlock secondBlock worldThree spiderWeb trollRecovery mountainFoes mountainSets summitWeapons rootChoir threadCutter`.
 - **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9. R7 adds G5 and S11. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
@@ -711,6 +721,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- R4 After the twelfth win, open Crown Guard, Bannerlord, Thousand Blades and Guard Sword, and the crossings at 20.5–22 km: Thunder Golem, one legacy boss, Drowned Idol and Eternal King. Royal Guard becomes learnable after the sixteenth. The mountain foes remain the field pool until G4. Moved the fallback check to fourthBlock (now at 22.5 km) and verified the 20.5 km handoff in thirdBlock and in a 390×844 capture.
 - Design only, no code: playtest notes from the 2026-12-21 playthrough (gravestone death, dodge bug, early-game wall at ~1,000 m, flurry move, move list order, area enemy sets) recorded in [playtest-notes-2026-12-21.md](playtest-notes-2026-12-21.md).
 - S6 Royal Guard (after 16 clears, Shield Charge 3) raises a gold crest for 3–5 s. The next normal hit deals nothing and one counter of 2–3.6× damage lands on its source. Dodges and heavies leave it standing, a recast refreshes without stacking, and death or expiry clears it. The counter is direct damage, so it never re-enters a strike, spends a form charge, opens a counter window or triggers a second guard. Passed royalGuard with locked, learned, respec, rejected recast, dodge, heavy, lethal counter, sourceless hit and expiry, plus iceMantle, rootChoir, threadCutter, statTree, forms, kingWeapons, kingSets, death, stamina, smoke and 390×844 captures of the crest and counter.
 - W4 Staged the 100× Eternal King for R4. A bell rings as the crossguard rises and the blade falls on the marked shadow; strike the planted blade between cuts. At 70% the signet glows before a decree that alternates dodge and interrupt. At 35% the crown reaches road level: dodge the gauntlet, wait through a false lift with no ring, sound or damage, then dodge the marked backswing. The crown splits with a bell as the throne comes into view. Passed worldFour in normal and reduced effects with ground and flight, including a muted-cue and no-dodge check through the false lift, plus worldThree, worldTwo, worldOne, behemoth, colossal, musicLogic, contacts, schedule, thirdBlock, smoke, rig validation and portrait phases and reveal.

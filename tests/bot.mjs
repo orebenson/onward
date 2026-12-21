@@ -1538,6 +1538,63 @@ async function secondBlock(){
   return victories;
 }
 
+async function fourthBlock(){
+  const {check}=bot;
+  const route=["thunder_golem","legacy","drowned_idol","eternal_king"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:20500,dist:20500,moon:0,moonIn:Infinity});
+  S.best=20500;S.chapter.cleared=12;S.chapter.last=20000;S.chapter.marks=0;
+  check(chapterPrice("armour","crown_guard")===4&&chapterVisible("weapon","guard_sword")&&!chapterVisible("weapon","regent_halberd"),"Entry gates");
+  const field=new Set();
+  for(let d=20100;d<=20300;d+=100){
+    G.dist=d;check(spawnGreater(),"Missing field foe");field.add(G.enemies.pop().rig);
+  }
+  check(MOUNTAIN_FOES.every(id=>field.has(id)),"Unreachable field enemy");
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=eternal_king]")&&!$("#look [data-id=last_dynasty]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=20500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    if(i===0){
+      die();check(load().chapter.pending===at&&G.nextBoss===at,"Lost retry");
+      Object.assign(G,{dead:0,dist:at,hp:stats.maxHp,hs:"home",hx:HX});
+      spawnEncounter(.03);
+    }
+    const e=G.enemies[0],want=id==="legacy"?chapterBoss(at):id;
+    check(e?.rig===want&&load().chapter.pending===at,"Pending "+id);
+    if(id==="legacy")check(!Object.values(CHAPTER_RIGS).includes(e.rig),"Legacy reused a chapter rig");
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+13&&load().beast[e.rig]>=1&&!load().chapter.pending,"Victory "+id);
+    if(e.colossal){
+      check(G.reveal===e,"Missing reveal");
+      while(G.reveal)update(1/30);
+    }
+    lootFlush();victories.push([at,e.rig,S.chapter.marks]);
+  }
+  const regular=["crown_guard","bannerlord","thousand_blades","undying_king","royal_ascendant"];
+  check(S.chapter.marks===5&&regular.some(id=>S.own["armour|"+id])&&!S.own["armour|last_dynasty"],"W4 guarantee");
+  const won=regular.find(id=>S.own["armour|"+id]);
+  const buy=won==="crown_guard"?"bannerlord":"crown_guard",price=chapterPrice("armour",buy);
+  check(price>0&&buyChapterGear("armour",buy)&&S.chapter.marks===5-price&&S.own["armour|"+buy],"Royal purchase");
+  await rigLoad(won);renderLook();
+  $(`#look button[data-id=${won}]`).click();render();
+  check(load().look.armour===won&&load().chapter.cleared===16,"Saved successor");
+  G.dist=22500;G.enemies=[];spawnEncounter(.03);
+  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  return victories;
+}
+
 async function thirdBlock(){
   const {check}=bot;
   const route=["abyssal_spider","legacy","mountain_troll","living_mountain"],victories=[];
@@ -1591,7 +1648,7 @@ async function thirdBlock(){
   $(`#look button[data-id=${won}]`).click();render();
   check(load().look.armour===won&&load().chapter.cleared===12,"Saved successor");
   G.dist=20500;G.enemies=[];spawnEncounter(.03);
-  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  check(G.enemies[0].rig==="thunder_golem"&&S.chapter.pending===20500,"Handoff");
   return victories;
 }
 
@@ -1603,7 +1660,7 @@ async function kingWeapons(){
   const reach=[];
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("weapon",id);
-    check(piece.world===4&&piece.ordinal===i+1&&!piece.released&&!chapterVisible("weapon",id),"Staged gate "+id);
+    check(piece.world===4&&piece.ordinal===i+1&&piece.released&&!chapterVisible("weapon",id),"Locked gate "+id);
     S.look.weapon=id;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0});
     attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
@@ -1666,7 +1723,7 @@ async function kingSets(){
   Object.assign(G,{hs:"home",hx:HX,chainT:0,inv:0,nextSpawn:Infinity,counterT:0,buff:0,streak:0,streakT:0});
   for(const [i,id] of ids.entries()){
     const piece=chapterPiece("armour",id);
-    check(piece.world===4&&!piece.released&&!chapterVisible("armour",id),"Staged gate "+id);
+    check(piece.world===4&&piece.released&&!chapterVisible("armour",id),"Locked gate "+id);
     S.own["armour|"+id]=1;S.look.armour=id;save();
     check(lookSanitize(load().look).armour===id,"Restore "+id);
     check(!!RIG.chars[id].flight===[1,4].includes(i),"Flight "+id);
@@ -1696,7 +1753,7 @@ async function kingSets(){
   S.look.armour="last_dynasty";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
   const piece=chapterPiece("armour","last_dynasty");
   const boss=makeEnemy(10,true,"ogre_brute");Object.assign(boss,{plate:0,armor:0,hp:1e6,maxHp:1e6,x:HX+600});
-  G.enemies=[boss];G.form=null;startForm();check(!G.form,"Unreleased form");
+  G.enemies=[boss];G.form=null;piece.released=false;startForm();check(!G.form,"Unreleased form");
   piece.released=true;startForm();check(G.form?.soldiers===3,"Court missing");
   Object.assign(G,{stamina:120,hs:"home",chainT:0,lastTap:-9,atkAnim:0});
   attackTap();for(let j=0;j<30;j++){update(1/30);render()}
@@ -1710,7 +1767,6 @@ async function kingSets(){
   heroHit(weak,0);check(G.form?.soldiers===1||!G.form,"Soldier spent on a kill");
   G.enemies=[boss];startForm();check(G.form.soldiers===3,"Refresh stacked");
   render();die();check(!G.form,"Form survived death");
-  piece.released=false;
   return {combo,blades,crit,gains};
 }
 
@@ -1851,7 +1907,7 @@ async function idolTide(){
   const e=makeEnemy(10,true,"drowned_idol"),phases=RIG.chars.drowned_idol.colossal;
   Object.assign(G,{dist:21500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!beastBosses().includes("drowned_idol")&&!Object.values(CHAPTER_RIGS).includes("drowned_idol"),"Released early");
+  check(beastBosses().includes("drowned_idol")&&CHAPTER_RIGS.L8==="drowned_idol","Not registered");
   const ground=GY,gaps=[];
   const step=()=>{updateEnemy(e,1/30,0,null);heroCombat(null,1/30);bot.draw?.()??render();
     check(GY===ground&&heroLift()===0,"Ground line moved")};
@@ -1881,7 +1937,7 @@ async function golemArcs(){
   const e=makeEnemy(10,true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
   Object.assign(G,{dist:20500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
-  check(!beastBosses().includes("thunder_golem")&&!Object.values(CHAPTER_RIGS).includes("thunder_golem"),"Released early");
+  check(beastBosses().includes("thunder_golem")&&CHAPTER_RIGS.L7==="thunder_golem","Not registered");
   // Muted: every beat must still be readable from the label and the strike art alone.
   sfxMuted=musicMuted=true;
   const texts=[],strikes=[],fill=CanvasRenderingContext2D.prototype.fillText,draw=drawWorldStrike;
@@ -1946,7 +2002,7 @@ async function worldFour(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
   const id="eternal_king",phases=RIG.chars[id].colossal;
-  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"Released early");
+  check(beastBosses().includes(id)&&CHAPTER_RIGS.W4===id,"Not registered");
   const views=[];let feint=0;
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
@@ -2095,7 +2151,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
