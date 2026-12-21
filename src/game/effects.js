@@ -420,6 +420,18 @@ function drawForm(c,x,y){
     }
     c.restore();return;
   }
+  if(form.armour==="last_dynasty"){
+    const im=RIG.imgs["last_dynasty/mantle"];
+    if(im){
+      // The court stands behind the hero; one figure fades for each soldier called.
+      const s=reducedEffects?1.1:1.3;
+      for(let i=0;i<3;i++){
+        c.globalAlpha=Math.min(1,form.left*4)*(i<form.soldiers?(reducedEffects?.3:.6):.08);
+        c.drawImage(im,x-70*s-i*26*s,y-150*s+i*6*s,80*s,150*s);
+      }
+    }
+    c.restore();return;
+  }
   const giant=form.armour==="primordial_giant";
   const actor=giant?{...S.look,weapon:null,shield:null}:S.look;
   rigDraw(c,x-30+(giant?pose*42:0),y,RIG_K*(reducedEffects?1.15:1.55),actor,
