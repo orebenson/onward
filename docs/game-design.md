@@ -24,7 +24,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 **Decided (owner, 2026-12-21), not built.** Once every stat and special move is fully maxed, the player unlocks unlimited stats: all caps are removed. Enemies keep scaling without limit. This replaces the fixed stat caps after that point only.
 
-**Open:** whether percentage effects that could break combat at high levels, such as damage taken reduction (Dread Ward, capped at 50%) or cooldown reduction, keep a hard limit or give diminishing returns.
+**Decided (owner, 2026-12-21).** Uncap everything, including percentage effects such as damage taken reduction and cooldown reduction, even where this can break combat.
 
 ### Concept
 - Endless side-scrolling auto-battler RPG.
