@@ -48,6 +48,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 - `trollRecovery` frame-steps a dodge before every Mountain Troll beat in both phases and checks the dodge is ready again after each recovery.
 - `spiderWeb` checks the Abyssal Spider needle web, stamina pause, unblocked dodge, the double bite and web cleanup on defeat and death.
 - `mountainFoes` checks the bud, feint and raised shield tells with hit, dodge, miss and recovery, a finisher interrupt and shield blocking.
+- `abyssWeapons` stages the three Abyssal weapons and checks miss cost, prong strikes, undertow against normal and heavy hits, interrupt and reach.
 - `kingWeapons` stages the three Eternal King weapons and checks miss cost, parry counter, halberd sweep, lone-foe burst, interrupt and reach.
 - `abyssSets` stages the six Abyssal One sets and checks heavy reduction, dodge stamina, boss damage, capped life steal, the anchor ward and the capped void pulse with an empty-field discard.
 - `kingSets` stages the six Eternal King sets and checks defence, combo, blade, low-HP healing, crit and the three-soldier court.

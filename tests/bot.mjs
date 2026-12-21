@@ -1652,6 +1652,42 @@ async function thirdBlock(){
   return victories;
 }
 
+async function abyssWeapons(){
+  const {check}=bot;
+  const ids=["reef_hook","trench_fork","undertow_axe"];
+  await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
+  Object.assign(S.look,{shield:"dawn_buckler",armour:null});Math.random=()=>.5;stats=calc();stats.crit=0;
+  const reach=[],finish=[];
+  for(const [i,id] of ids.entries()){
+    const piece=chapterPiece("weapon",id);
+    check(piece.world===5&&piece.ordinal===i+1&&!piece.released&&!chapterVisible("weapon",id),"Staged gate "+id);
+    S.look.weapon=id;stats=calc();stats.crit=0;stats.dmg=1000;
+    Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0,inv:0});
+    attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
+    const pack=Array.from({length:3},()=>makeEnemy(15,false,"ghoul")),e=pack[0];
+    reach.push(heroReach(e));
+    pack.forEach((m,n)=>{m.hp=m.maxHp=1e6;m.plate=0;m.armor=0;m.x=HX+heroReach(e)+n*40});
+    G.enemies=[...pack];G.inv=0;heroHit(e,2);finish.push(1e6-e.hp);
+    check(pack.slice(1).every(m=>m.hp===1e6),"Spill "+id);
+    check((G.inv>0)===(i===2),"Undertow "+id);
+    if(i===2){
+      const hp=G.hp;hitHero(5,pack[1]);check(G.hp===hp,"Undertow let a hit through");
+      const b=makeEnemy(15,true,"ogre_brute");b.heavy=true;hitHero(5,b);check(G.hp<hp,"Undertow dodged a heavy");
+    }
+    G.inv=0;e.breakable=true;beginAttack(e);e.breakable=true;heroHit(e,2);check(e.staggers>=1&&!e.atk,"Interrupt "+id);
+  }
+  // Trench Fork: two prong strikes of 30% ride on the finisher only.
+  S.look.weapon="trench_fork";stats=calc();stats.crit=0;stats.dmg=1000;
+  const one=i=>{const f=makeEnemy(15,false,"ghoul");Object.assign(f,{hp:1e6,maxHp:1e6,plate:0,armor:0});G.enemies=[f];G.counterT=0;G.exchangeWeapon=null;G.exchange=null;heroHit(f,i);return 1e6-f.hp};
+  const base=WEAPON_COMBAT.trench_fork;delete WEAPON_COMBAT.trench_fork.prongs;const plainFin=one(2);base.prongs={count:2,ratio:.3};
+  const fork=one(2)/plainFin,opener=one(0);
+  check(Math.abs(fork-1.6)<.03,"Prongs "+fork);
+  delete base.prongs;const plainOpen=one(0);base.prongs={count:2,ratio:.3};
+  check(opener===plainOpen,"Prongs on an opener");
+  check(WEAPON_COMBAT.reef_hook.interval<1&&reach[0]<reach[1],"Reef Hook reach "+reach);
+  return {reach,finish,fork};
+}
+
 async function kingWeapons(){
   const {check}=bot;
   const ids=["guard_sword","regent_halberd","crown_splitter"];
@@ -2213,7 +2249,7 @@ async function threadCutter(){
   return {staggers:boss.staggers};
 }
 
-const cases = {abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+const cases = {abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));

@@ -1223,6 +1223,10 @@
    140.5,
    34.9
   ],
+  "reef_hook": [
+   137.2,
+   10.0
+  ],
   "regent_halberd": [
    222.0,
    74.8
@@ -1307,9 +1311,17 @@
    130.5,
    59.9
   ],
+  "trench_fork": [
+   214.5,
+   44.8
+  ],
   "tusk_cleaver": [
    139.8,
    2.5
+  ],
+  "undertow_axe": [
+   174.8,
+   46.2
   ],
   "wind_shear": [
    150.5,
@@ -1380,6 +1392,7 @@
   "quarry_blade": "#9c9eac",
   "quill_knife": "#9ba3d8",
   "ratchet_axe": "#a8a087",
+  "reef_hook": "#6b98aa",
   "regent_halberd": "#9e8d93",
   "rift_splitter": "#ff8e59",
   "rime_fork": "#9eccfc",
@@ -1401,7 +1414,9 @@
   "thorn_lance": "#c6b0b6",
   "thorn_spear": "#879b59",
   "tide_axe": "#71a59e",
+  "trench_fork": "#7b7d8b",
   "tusk_cleaver": "#c3826b",
+  "undertow_axe": "#78abb1",
   "wind_shear": "#81cef8",
   "woodsmans_hook": "#7fbe63"
  },
@@ -3754,6 +3769,7 @@
   "raven_post",
   "reef_caller",
   "reef_diver",
+  "reef_hook",
   "regent_halberd",
   "relic_ghost_lantern",
   "relic_moon_hare",
@@ -3797,8 +3813,10 @@
   "tide_axe",
   "tide_empress",
   "titan",
+  "trench_fork",
   "trench_warden",
   "tusk_cleaver",
+  "undertow_axe",
   "undying_king",
   "void_sovereign",
   "voidwalker",
@@ -3883,6 +3901,7 @@
    "quarry_blade",
    "quill_knife",
    "ratchet_axe",
+   "reef_hook",
    "regent_halberd",
    "rift_splitter",
    "rime_fork",
@@ -3907,7 +3926,9 @@
    "thorn_lance",
    "thorn_spear",
    "tide_axe",
+   "trench_fork",
    "tusk_cleaver",
+   "undertow_axe",
    "vesper_cartographer",
    "wind_shear",
    "woodsmans_hook"
