@@ -170,6 +170,7 @@ function followThrough(tgt,weapon,stroke){
 // A finisher checks the battlefield for eligible learned specials on a shared cooldown.
 // m=damage multiple of a normal hit, a=hits every enemy, n=extra hits, heal=share of damage (or max HP) healed.
 const MOVES={
+  giantpalm:{m:2.85,a:1,t:"GIANT'S PALM",s:1},
   quarryblow:{m:3.2,wear:3,t:"QUARRY BLOW",s:1},
   blackhole:{a:1,m:4,t:"BLACK HOLE"},whirlwind:{a:1,m:1.1,t:"WHIRLWIND"},shockwave:{a:1,m:.8,ko:60,t:"SHOCKWAVE",s:1},barrage:{n:4,m:.55,t:"PHANTOM BARRAGE"},
   bloodrite:{m:2.5,heal:1,t:"BLOOD RITE"},shieldcharge:{a:1,m:1,inv:1.5,ko:40,t:"SHIELD CHARGE"},guillotine:{m:4.5,crit:1,t:"GUILLOTINE",s:1},

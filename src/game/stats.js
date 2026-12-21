@@ -68,6 +68,7 @@ const STATS=[
   {id:"overlord",   kind:"stat", name:"Overlord",     ic:"👑", cap:20, req:{colossus:10,bastion:10}, fx:{dmgX:.03,hpX:.03}},
   {id:"apex",       kind:"stat", name:"Apex",         ic:"🔱", cap:20, req:{overlord:10,titanslayer:10,arcanum:10}, fx:{dmgX:.05,boss:.05}},
   {id:"quarryblow", kind:"move", name:"Quarry Blow", ic:"⛏️", cap:5, after:1, req:{sunder:3}, d:"One heavy hit with triple plate wear"},
+  {id:"giantpalm", kind:"move", name:"Giant's Palm", ic:"✋", cap:5, after:4, req:{shockwave:3}, d:"Slam every foe in the lane once"},
 ];
 const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",

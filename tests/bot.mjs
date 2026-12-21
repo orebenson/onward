@@ -1131,7 +1131,35 @@ async function quarryBlow(){
   return {hit,cd};
 }
 
-const cases = {quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
+async function giantPalm(){
+  const {check}=bot;
+  S.lvl=80;S.chapter.cleared=3;
+  Object.assign(S.stats,{str:10,vit:4,guard:6,bulwark:4,shockwave:3});
+  renderStats();check(!unlocked(STAT.giantpalm),"Premature palm");
+  S.chapter.cleared=4;S.stats.shockwave=2;renderStats();
+  check(!unlocked(STAT.giantpalm),"Missing prerequisite");
+  S.stats.shockwave=3;renderStats();
+  $("button[data-s=giantpalm][data-d='1']").click();
+  check(stats.moves.giantpalm===1,"Cannot learn");
+  const id="primordial_giant";
+  await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
+  chapterPiece("armour",id).released=true;
+  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(1,false,id));
+  for(const e of pack)e.hp=10000;
+  pack[2].dead=.1;G.enemies=pack;stats.crit=0;Math.random=()=>.5;
+  useMove("giantpalm");const form=G.form,cd=G.cd.giantpalm;
+  const newcomer=makeEnemy(1,false,"ghoul");pack.push(newcomer);
+  useMove("giantpalm");await new Promise(r=>setTimeout(r,30));
+  const hit=Math.round(stats.dmg*2.85);
+  check(form&&G.form===form&&cd>0&&cd===G.cd.giantpalm,"Duplicate cast");
+  check(pack.slice(0,2).every(e=>e.hp===10000-hit)&&pack[2].hp===10000&&newcomer.hp===newcomer.maxHp,"Wrong contacts");
+  render();G.enemies=[];updateForm(0);G.cd.giantpalm=0;useMove("giantpalm");
+  check(G.cd.giantpalm>0&&!G.form,"Empty cast");
+  $("#respec").click();check(!stats.moves.giantpalm,"Respec");
+  return {hit,cd};
+}
+
+const cases = {giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
