@@ -137,7 +137,7 @@ function render(){
     c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";
     c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";
     c.fillStyle=now?"#ffda54":e.breakable?"#7dffda":"#fff";
-    const label=(e.colossal?.[e.phase-1]?.label||MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
+    const label=(e.warnings?.[e.hit]||e.colossal?.[e.phase-1]?.label||MOVES[e.signature]?.t||"TEMPEST")+"  "+(e.hit+1)+"/"+e.hits.length+"  ·  "+cue;
     const cueY=e.colossal?86:76;
     c.strokeText(label,10,cueY);c.fillText(label,10,cueY);
     c.restore();

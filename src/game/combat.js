@@ -289,7 +289,8 @@ function updateFx(dt){
   const boss=G.enemies.find(e=>e.boss||e.p.greater);
   // Reserve space for overhead tells, moving wings and a dodge behind the hero.
   let target=0,pan=0;
-  if(boss?.colossal&&boss.p.chapter&&!G.reveal)target=.65;
+  if(boss?.colossal&&boss.p.chapter&&!G.reveal)
+    target=boss.p.chapter==="W1"?(boss.phase===1?1.7:2.25):.65;
   if(boss&&(!boss.colossal||G.reveal)){
     const [left,top,right]=rigPt(boss.rig,"body"),k=foeScale(boss);
     const tall=((RIG.master.ground[1]-top)*k+boss.size*15)/(GY-112);
@@ -302,8 +303,9 @@ function updateFx(dt){
       // Zoom around the shared ground line. Keep both hero and full rig in view.
       const min=Math.min(HX-70,boss.x-(right-RIG.master.ground[0])*k);
       const max=boss.x-(left-RIG.master.ground[0])*k;
-      pan=(min+max-W)/2;
-      target=Math.max(target,(max-min)/(.85*VIEW_W)-1);
+      const fall=boss.p.chapter==="W1"&&!reducedEffects?(RIG.master.ground[1]-top)*k*.34:0;
+      pan=(min+max+fall-W)/2;
+      target=Math.max(target,(max+fall-min)/(.85*VIEW_W)-1);
     }
   }
   const ease=G.reveal&&reducedEffects?1:1-Math.exp(-dt*4);
