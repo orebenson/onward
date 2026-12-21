@@ -85,4 +85,6 @@ The studio shows the enemy family, style, unlock distance and wind-up. Use Strik
 
 ### Reviewing large enemies
 
+During generation, apply the [mandatory large enemy design standard](OUTLINE.md#large-enemy-design-standard) before animation and again at actual combat scale. The authoring agent must regenerate failing designs. Studio motion sheets and geometry validation alone do not certify design intricacy. Use internal campaign fixtures for chapter creatures excluded from Practice.
+
 Run `python tools/boss_poses.py` from this directory after assembly to rebuild the [boss motion sheet](boss-poses.png). Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Simulate for timing; the game's `?practice=<enemy>` URL still shows camera movement, hovering and lunges.
