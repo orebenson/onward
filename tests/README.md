@@ -80,6 +80,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `thirdBlock` plays the Mountain crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 20.5 km handoff.
 - `fifthBlock` plays the 22.5–24 km crossings from sixteen clears: entry gates, abyss field foes, a death retry, four victories, the W5 guarantee, a purchase, move gates and the fallback after the block.
 - `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 22.5 km handoff.
+- `giantSwords` checks the three oversized swords: tip length against the hero, class rules, boss-only drop gates, save restore and tip contact on live swings.
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.

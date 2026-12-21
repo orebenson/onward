@@ -183,11 +183,23 @@ Best campaign distance opens the drop pool (see Gear drops below) for Rift Split
 
 Five additional matching helmet and armour pieces open for drops at 350 m (Sunfire Archon), 650 m (Tide Empress), 950 m (Astral Oracle), 1,500 m (Ivory Ascendant) and 1,750 m (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
 
+**Giant swords (proposed choices for the owner's request).** Three original blades, each longer than the hero is tall:
+
+| Sword | Design | Opens at | Move class |
+|---|---|---:|---|
+| Gatebreaker | A castle door with hinge straps, ring knocker and lit window, edged in steel | 1,100 m | Maul (+20% damage, 25% slower) |
+| Glacier Tomb | An iceberg with an ordinary sword and a fish frozen inside | 1,600 m | Blade (baseline) |
+| Noonfall | A clock tower with exposed gears, its hand pointing down the blade | 2,100 m | Axe (+10% damage, 10% slower) |
+
+- All are Legendary, drop only from bosses and use the normal Legendary stat budget. Damage and attack interval come from the existing class. No save change.
+- Reach is measured from the art like every weapon, so it is long: about 382 px against an ordinary foe, where Tide Axe has 250 and Regent Halberd 312. This covers the 260–280 px where shooters stand. To confirm in play.
+- `poseMax` in the weapon profile stops the downswing at the ground, so the blade is not hidden behind the buttons. It changes the drawn follow-through only.
+
 Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero stays airborne through the dash, combo and retreat, dipping toward the target on each hit. Flight leaves damage, attack timing and vulnerability unchanged. Studio previews bypass campaign locks. The matching character crest appears automatically with its original helmet, without a separate accessory picker. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
 
 ### Gear drops (proposed, numbers are placeholders)
 
-Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 1,750 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
+Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares keep their distance (250 m to 2,100 m), the rest open in list order 40 m apart. When the pool is empty nothing drops, which paces progress. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
 
 ### Standalone cosmetic gear
 
@@ -1012,6 +1024,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - ART-00c blocks assembly and validation of new or changed large rigs until measured limits, detail gain over the R5 art at phone size and a hash-bound image inspection all pass. 54 unchanged legacy rigs are exempt with a warning. No runtime or art change.
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
 - GAME-01a Dodge protection now lasts the whole visible 0.4 s hop. A blow due mid-dodge resolves at once, so it cannot land after the hop back, and a meteor cast no longer freezes the dodge. Success gives one label, refund and afterimage (outline with reduced effects). Added the `dodgeWindow` scenario. A frame-perfect dodge bot now goes further (seed 17 runDodge 430 to 546 m, runBoth died at 1,633 m, now survives 2,200 m); retune under GAME-07a.
+- Added three giant swords, Gatebreaker, Glacier Tomb and Noonfall, as Legendary boss drops (Proposed, see [Rare gear and flight](#rare-gear-and-flight)). Existing move classes and stat budget. Giant blades stop at the ground on a downswing. Passed giantSwords and a frame-by-frame look at 390×844.
 - Planning only. Owner restored all 14 deferred redraws and asked for a few giant swords. New creatures stay paused.
 - ART-02 added optional close-up art, per-phase part swaps and capped loading for colossal creatures. A temporary Colossus [fixture](../rig/reviews/art-02.jpg) shows crisp phase 1 and 2 crops and damage kept in the reveal. It held 22.5 MB of a 48 MB cap and returned to zero after each of 12 retries. No shipped rig uses it yet.
 - ART-01 added optional parented creature joints, repeatable pose and strike-point sampling, and a Studio pose hold with joint markers on both fighters. The validator rejects cycles and disconnected pivots. All 75 shipped enemies keep identical pose matrices, strike reach and measured points. No shipped rig uses parents yet.

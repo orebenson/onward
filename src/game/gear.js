@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============ UI: look ============ */
-const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750};
+const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750,gatebreaker:1100,glacier_tomb:1600,noonfall:2100};
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Gear drops from kills. Bodies and their own default kits are free; everything else is earned. Distance only decides when a piece

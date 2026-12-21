@@ -30,6 +30,12 @@ const WEAPON_FAMILIES={
 for(const [base,ids] of Object.entries(WEAPON_FAMILIES)){
   for(const id of ids)WEAPON_COMBAT[id]=WEAPON_COMBAT[base];
 }
+// Giant swords keep an existing move class. Only the art, and the reach measured from it, is oversized.
+Object.assign(WEAPON_COMBAT,{
+  gatebreaker:{...WEAPON_COMBAT.storm_maul,poseMax:.5,note:"Giant sword · +20% strike damage · 25% longer attack interval · guard pressure and a crowd finisher"},
+  noonfall:{...WEAPON_COMBAT.tide_axe,poseMax:.5,note:"Giant sword · +10% strike damage · 10% longer attack interval · stronger against guards"},
+  glacier_tomb:{...WEAPON_COMBAT.samurai,poseMax:.5,note:"Giant sword · varied cuts and thrusts"}
+});
 // Mantles pivot behind the body. Animate only that layer so the weapon
 // tip follows the same contact path in the game and the Moves preview.
 function wingBeat(time,dive,dodge,cast,reduced){
