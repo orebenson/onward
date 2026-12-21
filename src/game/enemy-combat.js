@@ -6,7 +6,7 @@ function dodgeRefund(){
   const before=G.stamina,form=G.form;
   const coil=form?.armour==="ouroboros"&&form.charged;
   if(coil){form.charged=false;form.venom=true}
-  G.stamina=Math.min(STAMINA_MAX,G.stamina+ATTACK_COST*(coil?2:1));
+  G.stamina=Math.min(STAMINA_MAX,G.stamina+ATTACK_COST*(coil?2:1)+(S.look.armour==="voidwalker"?10:0));
   if(G.stamina>before)floatText(G.hx+26,GY-heroLift()-100,"+STAMINA","#7dffda");
   floatText(G.hx+26,GY-heroLift()-118,"COUNTER READY","#9fdcff");
 }
@@ -31,6 +31,7 @@ function hitHero(amount,src){
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
     if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"PERFECT DODGE","#ffd95a",true);sfx("crit");dodgeRefund()}return}
     let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
+    if(S.look.armour==="deepwatch")dmg=Math.max(1,Math.round(dmg*.85));
     if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
     G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
@@ -50,6 +51,7 @@ function hitHero(amount,src){
     G.counterT=COUNTER_WINDOW;
     floatText(G.hx,GY-heroLift()-110,"BLOCK · COUNTER","#9fdcff");
   }
+  if(G.trenchT>0){amount*=.5;G.trenchT=0;floatText(G.hx,GY-heroLift()-120,"ANCHORED","#4ad8ff")}
   const parry=WEAPON_COMBAT[S.look.weapon]?.parry;
   if(parry){amount*=parry;G.counterT=COUNTER_WINDOW;floatText(G.hx,GY-heroLift()-110,"PARRY · COUNTER","#9fdcff")}
   const dmg=Math.max(1,Math.round(amount*(1-stats.guard)*(src?.boss?1-stats.bossGuard:1)*(ARMOUR_COMBAT[S.look.armour]?.taken??1)));

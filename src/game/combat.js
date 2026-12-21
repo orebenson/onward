@@ -28,6 +28,7 @@ function heroTarget(){
 function heroCombat(tgt,dt){
   G.atkT-=dt;G.chainT-=dt;G.inv-=dt;G.buff-=dt;
   if(G.iceT>0)G.iceT=Math.max(0,G.iceT-dt);
+  if(G.trenchT>0)G.trenchT=Math.max(0,G.trenchT-dt);
   if(G.royal&&(G.royal.t-=dt)<=0)G.royal=null;
   if(G.webT>0)G.webT=Math.max(0,G.webT-dt);
   if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
@@ -120,6 +121,7 @@ function heroHit(tgt,i){
   if(tgt.elite&&!tgt.boss&&S.look.armour==="cloudpeak")dmg*=1.25;
   if(G.streakT>0&&G.streak>=2&&S.look.armour==="bannerlord")dmg*=1.15;
   if(crit&&S.look.armour==="royal_ascendant")dmg*=1.2;
+  if(tgt.boss&&S.look.armour==="leviathan")dmg*=1.15;
   if(G.form?.venom&&G.form.foes.includes(tgt)){
     G.form.venom=false;dmg*=1.35;
     floatText(G.hx,GY-105,"VENOM","#74ff97");
@@ -153,6 +155,7 @@ function heroHit(tgt,i){
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
   if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1)*healGain());
+  if(S.look.armour==="abyssal")G.hp=Math.min(stats.maxHp,G.hp+Math.min(dmg*.05,stats.maxHp*.02)*healGain());
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
   if(tgt.summoner&&tgt.hp>0&&tgt.hp<tgt.maxHp*.5){tgt.summoner=false;summon(tgt)} // once, at half health
   if(G.form)formStrike(tgt,fin,dmg);
@@ -170,6 +173,18 @@ function heroHit(tgt,i){
     if(weapon?.sweep)sweep(tgt,weapon.sweep);
     if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
     if(S.look.armour==="thousand_blades")bladeStrike(tgt,dmg,.3,"#dfe7f7");
+    if(S.look.armour==="trench_warden")G.trenchT=3;
+  }
+}
+// One pulse shared across the living foes: the combined damage never exceeds the cap.
+function voidPulse(live,total){
+  const each=Math.max(1,Math.floor(total/live.length));
+  floatText(G.hx,GY-heroLift()-120,"VOID PULSE","#b49cff",true);
+  if(!reducedEffects)G.fx.push({k:"nova",x:G.hx,y:GY-50,t:0,surge:1,boss:false,life:.72});
+  for(const e of live){
+    e.hp-=e.plate>0?plateHit(e,each):each;e.hurt=.15;
+    floatText(e.x,GY-60*Math.min(e.size,1.6),each,"#b49cff");
+    if(e.hp<=0)killEnemy(e);
   }
 }
 // A follow-up blade or spectral soldier: one direct strike on the same foe. Never re-enters heroHit,
@@ -280,17 +295,23 @@ function startForm(){
   if(!piece?.released||piece.ordinal!==6||locked("armour",armour))return;
   const foes=G.enemies.filter(e=>!e.dead);
   if(!foes.length)return;
-  G.form={armour,world:piece.world,foes,left:4,charged:true,soldiers:piece.world===4?3:0};
+  G.form={armour,world:piece.world,foes,left:4,charged:true,soldiers:piece.world===4?3:0,store:0,cap:stats.dmg*2};
 }
 function updateForm(dt){
   const form=G.form;
   if(!form)return;
   form.left-=dt;
-  if(form.armour!==S.look.armour||G.dead||form.left<=0||
-      !form.foes.some(e=>!e.dead&&G.enemies.includes(e)))G.form=null;
+  const live=form.foes.filter(e=>!e.dead&&e.hp>0&&G.enemies.includes(e));
+  // The void pulse fires only on natural expiry with foes still standing; otherwise the store is discarded.
+  if(form.left<=0&&form.store>0&&live.length&&form.armour===S.look.armour&&!G.dead){const total=Math.min(form.store,form.cap);form.store=0;voidPulse(live,total)}
+  if(form.armour!==S.look.armour||G.dead||form.left<=0||!live.length)G.form=null;
 }
 function formStrike(e,fin,damage){
   const form=G.form;
+  if(form.world===5){
+    if(form.foes.includes(e))form.store=Math.min(form.cap,form.store+damage*.25);
+    return;
+  }
   if(form.world===4){
     // One soldier per connected basic attack; misses never reach heroHit, so they spend none.
     if(form.soldiers<=0||e.hp<=0||!form.foes.includes(e))return;

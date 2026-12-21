@@ -1,5 +1,6 @@
 {
  "flight": [
+  "abyssal",
   "aether_seraph",
   "bannerlord",
   "cloudpeak",
@@ -12,7 +13,9 @@
   "royal_ascendant",
   "runic_ascendant",
   "sky_leviathan",
-  "stonewing"
+  "stonewing",
+  "void_sovereign",
+  "voidwalker"
  ],
  "combat": {
   "abyss_leviathan": {
@@ -3661,6 +3664,7 @@
  "version": 3,
  "equipment": [
   "abyss_harpoon",
+  "abyssal",
   "aether_seraph",
   "anchorfall",
   "ancient_titan",
@@ -3690,6 +3694,7 @@
   "dawn_buckler",
   "dawn_chakram",
   "dawn_guard",
+  "deepwatch",
   "dragon_jaw",
   "dream_eater",
   "dune_khopesh",
@@ -3720,6 +3725,7 @@
   "jade_sabre",
   "koi_captain",
   "last_dynasty",
+  "leviathan",
   "living_fortress",
   "lobster_claw",
   "lotus_monk",
@@ -3791,8 +3797,11 @@
   "tide_axe",
   "tide_empress",
   "titan",
+  "trench_warden",
   "tusk_cleaver",
   "undying_king",
+  "void_sovereign",
+  "voidwalker",
   "volcano_smith",
   "vulcan",
   "wax_knight",
@@ -3966,6 +3975,7 @@
    "winter_stag"
   ],
   "armour": [
+   "abyssal",
    "aether_seraph",
    "ancient_titan",
    "ash_drake",
@@ -3982,6 +3992,7 @@
    "crescent_samurai",
    "crown_guard",
    "dawn_guard",
+   "deepwatch",
    "earthshaker",
    "ember_oni",
    "fault_knight",
@@ -3996,6 +4007,7 @@
    "jade_ranger",
    "koi_captain",
    "last_dynasty",
+   "leviathan",
    "living_fortress",
    "lotus_monk",
    "lotus_oracle",
@@ -4038,7 +4050,10 @@
    "thunder_rook",
    "tide_empress",
    "titan",
+   "trench_warden",
    "undying_king",
+   "void_sovereign",
+   "voidwalker",
    "volcano_smith",
    "vulcan",
    "wax_knight",
