@@ -1,0 +1,17 @@
+{
+  "id": "reef_hook",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        150,
+        80
+      ],
+      "anchor": [
+        21,
+        45
+      ],
+      "rotation": -49
+    }
+  }
+}

@@ -1,4 +1,7 @@
 const WEAPON_COMBAT={
+  reef_hook:{style:"blade",interval:.88,damage:.95,note:"Close slash · 12% shorter interval · short reach · −5% damage"},
+  trench_fork:{style:"lance",damage:.9,prongs:{count:2,ratio:.3},note:"Finisher adds two prong strikes for 30% each · −10% damage"},
+  undertow_axe:{style:"axe",interval:1.12,undertow:.35,note:"Finisher draws back out of normal hits for 0.35 s · 12% slower"},
   guard_sword:{style:"blade",damage:.92,parry:.75,note:"Parries ordinary hits for 25% and primes a counter · −8% damage"},
   regent_halberd:{style:"lance",interval:1.15,reach:14,sweep:{range:150,damage:.3},note:"Finisher sweeps every foe within reach · 15% slower"},
   crown_splitter:{style:"blade",interval:1.1,solo:1.4,note:"+40% against a lone foe · 10% slower"},

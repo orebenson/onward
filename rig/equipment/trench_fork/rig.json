@@ -1,0 +1,17 @@
+{
+  "id": "trench_fork",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        220,
+        90
+      ],
+      "anchor": [
+        21,
+        45
+      ],
+      "rotation": -49
+    }
+  }
+}

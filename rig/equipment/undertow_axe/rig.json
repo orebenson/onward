@@ -1,0 +1,17 @@
+{
+  "id": "undertow_axe",
+  "parts": {
+    "weapon": {
+      "bone": "grip",
+      "size": [
+        180,
+        110
+      ],
+      "anchor": [
+        21,
+        60
+      ],
+      "rotation": -49
+    }
+  }
+}

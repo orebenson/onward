@@ -171,6 +171,9 @@ function heroHit(tgt,i){
     }
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
     if(weapon?.sweep)sweep(tgt,weapon.sweep);
+    if(weapon?.prongs)for(let k=0;k<weapon.prongs.count;k++)bladeStrike(tgt,dmg,weapon.prongs.ratio,"#bdf0f0");
+    // The undertow pulls the hero back: ordinary hits miss briefly, heavies still need a dodge.
+    if(weapon?.undertow){G.inv=Math.max(G.inv,weapon.undertow);floatText(G.hx-10,GY-heroLift()-110,"UNDERTOW","#4ad8ff")}
     if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
     if(S.look.armour==="thousand_blades")bladeStrike(tgt,dmg,.3,"#dfe7f7");
     if(S.look.armour==="trench_warden")G.trenchT=3;
