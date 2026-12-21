@@ -10,11 +10,28 @@ function dodgeRefund(){
   if(G.stamina>before)floatText(G.hx+26,GY-heroLift()-100,"+STAMINA","#7dffda");
   floatText(G.hx+26,GY-heroLift()-118,"COUNTER READY","#9fdcff");
 }
+// Living Fortress: the first heavy hit that lands during the form spends the ward once, even in a pack.
+// The source, or the nearest living foe for a heavy projectile, takes a single shockwave back.
+function bastion(dmg,src){
+  G.form.charged=false;
+  const back=G.enemies.includes(src)&&!src.dead?src:G.enemies.find(e=>!e.dead);
+  floatText(G.hx,GY-heroLift()-95,"BASTION","#5ff0c0",true);
+  if(back){
+    const d=Math.max(1,Math.round(stats.dmg*2));
+    back.hp-=back.plate>0?plateHit(back,d):d;back.hurt=.15;
+    const p=partImpact(back),x=p?.x??back.x,y=p?.y??GY-45;
+    if(!reducedEffects)G.fx.push({k:"fracture",x,y:GY,t:0,life:.45});
+    impact(x,y,1.2);floatText(x,y-20,d,"#5ff0c0",true);
+    if(back.hp<=0)killEnemy(back);
+  }
+  return Math.max(1,Math.round(dmg*.4));
+}
 function hitHero(amount,src){
   if(G.dead>0)return;
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
     if(G.hs==="dodge"&&G.inv>0){if(!G.dodged){G.dodged=true;floatText(G.hx,GY-heroLift()-80,"PERFECT DODGE","#ffd95a",true);sfx("crit");dodgeRefund()}return}
-    const dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
+    let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
+    if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
     G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");
     if(!G.hp)die();return;

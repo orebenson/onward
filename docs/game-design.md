@@ -454,9 +454,9 @@ Start on current main. Read the repository instructions and the approved endgame
 
 - **Live through R2** (PR #174). E01–E11, R0–R2, K1–K2, A1–A2, G1–G2, L1–L4, W1–W2 and S1–S4 are integrated. The eighth win is the World Serpent at 18 km on an uninterrupted run. Legacy bosses continue while slot nine waits for R3. Preserve veteran saves, automatic retries and the absence of boss selection.
 - **K3 complete, staged.** Bark Maul, Thorn Spear and Summit Edge have rigs, profiles and tests. Keep their release flags off until R3. The R2 baseline passed 48 Chromium scenarios at seed 17. K3 passed `node tests/bot.mjs summitWeapons serpentWeapons secondBlock`, rig validation and portrait game and Studio reviews. The route fixtures shorten fights. Natural pacing and matched grounded versus flying balance remain open.
-- **Start with A3** (six independent Living Mountain armour sets, including Living Fortress). Use A2 as the implementation example in `rig/equipment/`, `src/game/gear.js`, `weapon-moves.js`, `combat.js`, `enemy-combat.js` and `effects.js`. Keep new pieces gated and test the ward against dodges and successive heavy hits. Use existing attack, dodge and special controls only. Flight remains optional and automatic.
+- **A3 complete, staged.** Rootbound through Living Fortress are registered for world 3 with release flags off until R3. Reproduce with `node tests/bot.mjs mountainSets`.
 - **Then finish R3** in separate tickets G3, L5, L6, W3, S5, S7 and finally R3 integration. Follow the R2 pattern in `src/game/campaign.js` and `tests/bot.mjs`. Move the fallback assertion from secondBlock to the new last live block and verify the handoff at 18.5 km. Keep the camera steady, expose every target at grounded reach and reserve the full silhouette for defeat.
-- **Remaining after K3** (44 tickets including the R3 work above). A3–A8, K4–K8, G3–G5, L5–L10, W3–W9, S5–S12 and R3–R11. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
+- **Remaining after K3** (43 tickets including the R3 work above; A3 done). A4–A8, K4–K8, G3–G5, L5–L10, W3–W9, S5–S12 and R3–R11. Follow the integration dependencies below. Record each completed ID and verification here as it lands.
 
 #### How to take one piece
 
@@ -695,6 +695,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- A3 Six independent Living Mountain sets staged for R3: Rootbound regeneration, Mosswing healing, Fault Knight finishers, Cloudpeak elite damage, Earthshaker finisher splash and the Living Fortress ward. A dodge keeps the ward, the first landed heavy spends it at 40% damage and sends one shockwave back, and a second heavy in the same pack lands in full. Verified mountainSets, serpentSets, titanSets, forms, gear, rarities, purchases, chapterRewards, armourMotion, iceMantle, stamina, smoke, secondBlock, rig assembly, validation and 390×844 portraits with a mixed helmet.
 - K3 Bark Maul staggers ordinary attacks, Thorn Spear pierces two followers and Summit Edge boosts finishers. Held for R3. Verified rig assembly, validation, gameplay, Studio, summitWeapons, serpentWeapons and secondBlock. See Agent handoff after K3 for remaining scope.
 - R2 After W1, open the Reed foes, first four offers and four new crossings. All 48 Chromium cases passed at seed 17. Inspected portrait encounters, reveal and equipped Sky Leviathan. Moved pickup messages below the boss cue and verified both on screen. The accelerated test covers progression and contact, with natural pacing still to measure.
 - W2 The planted coil of [Frost Wyrm](../rig/characters/frost_wyrm/rig.json) supports a long neck while the tail unwinds separately. The 82× Serpent uses three stationary targets in sequence. Passed poses, validation, Studio, portrait reveals, worldTwo, worldOne, behemoth and firstBlock.

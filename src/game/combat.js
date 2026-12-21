@@ -112,6 +112,8 @@ function heroHit(tgt,i){
   let dmg=Math.round(stats.dmg*TAP_DMG*(1+stats.rhy*i)*(fin?1+stats.fin:1)*(weapon?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)*rnd(.85,1.15));const crit=Math.random()<stats.crit;if(crit)dmg*=G.mod==="eclipse"?1+(stats.critX-1)*.6:stats.critX;if(G.buff>0)dmg*=1.6;dmg*=tgt.boss?1+stats.boss:tgt.elite?1+stats.elite:1;
   if(fin&&weapon?.finisher)dmg*=weapon.finisher;
   if(!i&&S.look.armour==="sky_leviathan")dmg*=1.2;
+  if(fin&&S.look.armour==="fault_knight")dmg*=1.2;
+  if(tgt.elite&&!tgt.boss&&S.look.armour==="cloudpeak")dmg*=1.25;
   if(G.form?.venom&&G.form.foes.includes(tgt)){
     G.form.venom=false;dmg*=1.35;
     floatText(G.hx,GY-105,"VENOM","#74ff97");
@@ -144,7 +146,7 @@ function heroHit(tgt,i){
   if(fin&&crit&&!tgt.guarding)impactFrame(weapon?.style==="lance"?"lance":weapon?.style==="maul"||weapon?.style==="axe"?"maul":"blade",cx,cy);
   if(tgt.guarding)hitstop(.035);
   else if(crit){hitstop(.1);slowmo(.15,.35);zoomPunch(cx,cy,.06)}else if(fin){hitstop(.09);zoomPunch(cx,cy,.035)}else hitstop(.045);
-  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1));
+  if(stats.leech>0)G.hp=Math.min(stats.maxHp,G.hp+dmg*stats.leech*(G.mod==="mire"?.5:1)*healGain());
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-(fin?.5+stats.fill*moveCd(k):.15)); // landed hits charge the special moves
   if(tgt.summoner&&tgt.hp>0&&tgt.hp<tgt.maxHp*.5){tgt.summoner=false;summon(tgt)} // once, at half health
   if(G.form)formStrike(tgt,fin,dmg);
@@ -159,8 +161,20 @@ function heroHit(tgt,i){
       floatText(tgt.x,GY-85,"STAGGER","#bcf462");
     }
     if(weapon?.follow)followThrough(tgt,weapon,G.exchange?.[i]);
+    if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
   }
 }
+// Seismic boots: a finisher shakes nearby foes once. Never re-enters heroHit, so no combo, charge or life steal.
+function quakeSplash(tgt,dmg){
+  const d=Math.max(1,Math.round(dmg*.35));
+  if(!reducedEffects)G.fx.push({k:"fracture",x:tgt.x,y:GY,t:0,life:.45});
+  for(const e of G.enemies.filter(e=>e!==tgt&&!e.dead&&Math.abs(e.x-tgt.x)<=140)){
+    e.hp-=e.plate>0?plateHit(e,d):d;e.hurt=.12;
+    impact(e.x,GY-12,.55);floatText(e.x,GY-60*Math.min(e.size,1.6),d,"#f0b85a");
+    if(e.hp<=0)killEnemy(e);
+  }
+}
+const healGain=()=>S.look.armour==="mosswing"?1.25:1;
 const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
 function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
@@ -284,7 +298,7 @@ function fireMove(id,L,landing=false){
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
-  if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1));
+  if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1)*healGain());
   const targets=M.a?alive:alive.slice(0,1),hits=1+(M.n||0)+(M.n?L>>1:0);
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
@@ -296,7 +310,7 @@ function fireMove(id,L,landing=false){
       impactFrame(id,ix,iy);
     }
     impact(ix,iy,1.4);floatText(ix,(part?iy-12:GY-60*e.size)-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
-    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d);
+    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d*healGain());
     if(e.hp<=0)killEnemy(e)},i*90);
 }
 function killEnemy(e){
