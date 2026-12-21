@@ -192,7 +192,7 @@ Five additional matching helmet and armour pieces open for drops at 350 m (Sunfi
 | Noonfall | A clock tower with exposed gears, its hand pointing down the blade | 2,100 m | Axe (+10% damage, 10% slower) |
 
 - All are Legendary, drop only from bosses and use the normal Legendary stat budget. Damage and attack interval come from the existing class. No save change.
-- Reach is measured from the art like every weapon, so it is long: about 382 px against an ordinary foe, where Tide Axe has 250 and Regent Halberd 312. This covers the 260–280 px where shooters stand. To confirm in play.
+- Reach is measured from the art like every weapon, so it is long: about 382 px against an ordinary foe, where Tide Axe has 250 and Regent Halberd 312. This covers the 260–280 px where shooters stand. **Decided (owner, 2026-12-21): keep the long reach.**
 - `poseMax` in the weapon profile stops the downswing at the ground, so the blade is not hidden behind the buttons. It changes the drawn follow-through only.
 
 Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatically during travel. At full lift it increases travel speed by 30%. The hero stays airborne through the dash, combo and retreat, dipping toward the target on each hit. Flight leaves damage, attack timing and vulnerability unchanged. Studio previews bypass campaign locks. The matching character crest appears automatically with its original helmet, without a separate accessory picker. The mobile preview stays visible while scrolling through controls, hidden slots are disabled and PNG export waits for all visible layers.
@@ -485,7 +485,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 1. GAME-01b, and wiring close-up layers into the design gate. These unblock the pilots.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
-4. Giant swords: done (not counted as a ticket). Their very long reach is Proposed, awaiting the owner.
+4. Giant swords: done (not counted as a ticket). Owner decided to keep their long reach.
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
 6. ART-31, then GAME-09.
 7. Unlimited endgame (decided, no ticket yet).
