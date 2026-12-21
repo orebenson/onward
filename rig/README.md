@@ -89,7 +89,7 @@ From `rig/`, run `python tools/assemble.py --inspect-large frost_wyrm /tmp/onwar
 
 Compare `full` and `phone` at 192 and 96 px occupied height, then look at the silhouette, greyscale and nearest equal-height donor. Overlap is the intersection of opaque masks divided by their union. The 94% warning flags near-identical contours. Contrast measures surviving internal edges by the [R5 method](../docs/game-design.md#art-00-baseline-at-r5). Cell A1 is upper left, C3 lower right. Cells covering less than 3.5% of measured interior or fewer than 20 pixels are omitted. High contrast alone cannot guarantee intentional design.
 
-Chapter views isolate the neutral source at each phase's equilibrium camera, at 390×844 with the R5 starter reach and no HUD, environment or effects. Zoom measures displayed pixels per source texel. Inspect any enlargement, unsupported socket or missing crop and repeat with live captures for animation, HUD and alternate equipment. Keep the probe in sync when changing the camera, starter weapon or rig scale.
+Chapter views isolate the neutral source at each phase's equilibrium camera, at 390×844 with the R5 starter reach and no HUD, environment or effects. Zoom measures displayed pixels per source texel, for the coarsest part or [close layer](AGENTS.md#close-up-layers-and-phase-swaps) in the crop. An upscaled copy of the ordinary part clears this number without adding detail. Reject it by eye. Inspect any enlargement, unsupported socket or missing crop and repeat with live captures for animation, HUD and alternate equipment. Keep the probe in sync when changing the camera, starter weapon or rig scale.
 
 ### Pass the design gate
 
@@ -100,7 +100,7 @@ Assembly and validation stop on any new or changed large rig that fails, before 
 3. Fill in the draft's `design.json`. For each view set `result` to `pass` and write `notes` on what the image shows. For each test give located `examples` with a view, a cell from A1 to C3 and what is visible there. Identity needs two, construction three cells of `full`, material two, crop one per phase and detail gain two cells of `phone`. Never fill it in from the numbers or without looking.
 4. Save it as `characters/<id>/design.json`, then assemble and validate.
 
-The record is tied to hashes of the source art, framing and each image. A changed view must be inspected again. Gameplay tuning and animation keys keep the pass. Do not edit `rig/design_baseline.json` or `references/design-baseline.png`. They hold the R5 art used for comparison. Hashes assume the same Pillow resampling, so a Pillow upgrade that changes pixels also requires new inspection.
+The record is tied to hashes of the source art (`parts/` and `close/`), framing (including phase swaps) and each image. A changed view must be inspected again. Gameplay tuning and animation keys keep the pass. Do not edit `rig/design_baseline.json` or `references/design-baseline.png`. They hold the R5 art used for comparison. Hashes assume the same Pillow resampling, so a Pillow upgrade that changes pixels also requires new inspection.
 
 ### Reviewing large enemies
 

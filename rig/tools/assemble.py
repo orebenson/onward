@@ -34,15 +34,15 @@ def cutouts(id,keys,density):
  c=sources[id]
  for key in keys:
   v=c['parts'][key];im=Image.open(parts_dir(id)/(key+'.png')).convert('RGBA')
-  if density==S:yield key,v,im;continue
+  if density==S:yield key,key,v,im;continue
   found=[(key,v,im)]
   for name,layer in c.get('close',{}).items():
    path=parts_dir(id).parent/'close'/(name+'.png')
    if layer.get('over',name)!=key or not path.exists():continue
    top=Image.open(path).convert('RGBA')
    if name==key:found[0]=(key,{**v,**layer},top)
-   else:found.append((key,{**v,**layer},top))
-  for k,p,art in found:yield k,p,art.resize(tuple(round(n*density) for n in p['size']),Image.Resampling.LANCZOS)
+   else:found.append((name,{**v,**layer},top))
+  for name,p,art in found:yield key,name,p,art.resize(tuple(round(n*density) for n in p['size']),Image.Resampling.LANCZOS)
 def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None,omit=(),swap=None,density=S):
  swaps=dict(swaps or {})
  if 'armour' in swaps:
@@ -64,8 +64,9 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
    if helmet!=src or 'helmet' not in sources[helmet]['parts']:continue
   group=sources[src]['parts']
   shown=(swap or {}).get(slot,slot)
-  keys=[key for key in group if (key==shown or slot=='face' and key.startswith('face_'+face+'_')) and slot not in omit and (only is None or key==only)]
-  for key,v,im in cutouts(src,keys,density):
+  keys=[key for key in group if (key==shown or slot=='face' and key.startswith('face_'+face+'_')) and slot not in omit and (only in (None,key) or c.get('close',{}).get(only,{}).get('over')==key)]
+  for key,name,v,im in cutouts(src,keys,density):
+   if only not in (None,key,name):continue
    if key in ('hand_left','hand_right','hand_grip'):
     # Keep the centre fixed when the grip switches to the wrist anchor.
     size=tuple(2*round(n*master['hand_scale']/2) for n in im.size)
@@ -211,13 +212,15 @@ def art_source(id):
  # stay out, so gameplay edits keep a pass and an unknown field drops it.
  skip={'id','enemy','combat','colossal','points','motion','prepare','parents'}
  h=hashlib.sha256(json.dumps({k:v for k,v in chars[id].items() if k not in skip},sort_keys=True).encode())
- for p in sorted(parts_dir(id).glob('*.png')):
-  im=Image.open(p).convert('RGBA');h.update((p.stem+str(im.size)).encode());h.update(im.tobytes())
+ for folder in ('parts','close'):
+  for p in sorted((parts_dir(id).parent/folder).glob('*.png')):
+   # Ordinary parts keep their bare name so frozen legacy hashes still match.
+   im=Image.open(p).convert('RGBA');h.update((('close/' if folder=='close' else '')+p.stem+str(im.size)).encode());h.update(im.tobytes())
  return h.hexdigest()
 
 def framing(id):
  c=chars[id];p=c.get('combat',{})
- return dict({k:p.get(k) for k in ('scale','height','chapter')},points=c.get('points'),phases=[[q.get('point'),q.get('omit',[])] for q in c.get('colossal',[])])
+ return dict({k:p.get(k) for k in ('scale','height','chapter')},points=c.get('points'),phases=[[q.get('point'),q.get('omit',[]),q.get('swap',{})] for q in c.get('colossal',[])])
 
 def render_hash(im):
  return hashlib.sha256((im.mode+str(im.size)).encode()+im.tobytes()).hexdigest()
@@ -303,8 +306,9 @@ def phase_crop(id,phase,index,points,hero_height):
  zoom=camera*.75*size/S
  x,y=points[phase['point']]
  swap=phase.get('swap',{})
- # Close layers are drawn at screen density, as the game does once the ordinary art would be enlarged.
- density=S*zoom if c.get('close') and zoom>1 else S
+ # The game draws close layers once a device pixel is finer than an ordinary texel, which holds for
+ # every phase on a phone. Compose them at the crop's own density.
+ close=c.get('close',{});density=S*zoom if close else S
  pixel=zoom*S/density
  # Gameplay clips below ground. The world is mirrored around the actor.
  px=195+(189.59154-200)*camera;py=422*.88-60*camera
@@ -312,13 +316,18 @@ def phase_crop(id,phase,index,points,hero_height):
   im,ox,oy=render(id,omit=phase.get('omit',[]),swap=swap,density=density,only=only,offset=True)
   matrix=(-1/pixel,0,x*density+ox+px/pixel,0,1/pixel,y*density+oy-py/pixel)
   return im.transform((390,round(422*.88)),Image.Transform.AFFINE,matrix,Image.Resampling.BICUBIC)
- if density!=S:
-  # Report the coarsest art left in the crop, so one sharp layer cannot hide an enlarged neighbour.
+ if close:
+  # Report the coarsest art left in the crop, so one sharp layer cannot hide an enlarged neighbour
+  # or overlay. Count the file's own pixels, not the scale it declares.
   scales=[]
   for slot in c['draw_order']:
    if slot in phase.get('omit',[]):continue
-   key=swap.get(slot,slot);layer=c['close'].get(key)
-   if cut(key).getbbox():scales.append(layer['scale'] if layer and (parts_dir(id).parent/'close'/(key+'.png')).exists() else S)
+   key=swap.get(slot,slot)
+   for name in [key]+[n for n,v in close.items() if v.get('over')==key]:
+    path=parts_dir(id).parent/'close'/(name+'.png');found=name in close and path.exists()
+    if (found or name==key) and cut(name).getbbox():
+     size=close[name].get('size') or c['parts'][name]['size'] if found else 0
+     scales.append(min(n/m for n,m in zip(Image.open(path).size,size)) if found else S)
   zoom=density/min(scales,default=S)
  return cut(),round(zoom,3)
 
