@@ -2,6 +2,7 @@
   "version": 5,
   "units": "logical px",
   "texture_scale": 4,
+  "close_budget_mb": 48,
   "canvas": [
     224,
     208

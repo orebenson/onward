@@ -81,6 +81,96 @@ if sys.argv[1:]==['--test-joints']:
  test_joints()
  raise SystemExit
 
+def close_issues(id):
+ # Phase swaps and close layers. Close art may only sharpen the ordinary part:
+ # the outline, pivot and measured contact points must not move when it loads.
+ c=chars[id];close=c.get('close',{});phases=c.get('colossal',[]);out=[]
+ for i,phase in enumerate(phases,1):
+  for slot,part in phase.get('swap',{}).items():
+   if slot not in c['draw_order']:out.append('phase '+str(i)+' swaps unknown slot '+slot)
+   elif part not in c['parts'] or part in c['draw_order']:out.append('phase '+str(i)+' needs a separate part '+part)
+ folder=parts_dir(id).parent/'close'
+ for p in sorted(folder.glob('*')):
+  if p.stem not in close:out.append('undeclared close layer '+p.name)
+ if close and not phases:out.append('close layers need colossal phases')
+ for name,layer in close.items():
+  part=c['parts'].get(layer.get('over',name));path=folder/(name+'.png')
+  if not part or name in c['parts'] and 'over' in layer:out.append(name+' close layer has no part');continue
+  if not path.exists():out.append(name+' close layer missing');continue
+  if name not in c['parts'] and not {'size','anchor'}<=set(layer):out.append(name+' close layer needs size and anchor');continue
+  if name in c['parts'] and set(layer)!={'scale'}:out.append(name+' replacement takes only a scale');continue
+  im=Image.open(path);size=layer.get('size',part['size']);scale=layer.get('scale',0)
+  if scale<=S or im.mode!='RGBA' or im.size!=tuple(n*scale for n in size):out.append(name+' close layer dimensions');continue
+  # Compare on the ordinary part's own pixels.
+  from PIL import ImageChops
+  base=silhouette(Image.open(parts_dir(id)/(layer.get('over',name)+'.png')).convert('RGBA'))
+  art=silhouette(im.resize(tuple(round(n*S) for n in size),Image.Resampling.LANCZOS))
+  top=Image.new('L',base.size);ax,ay=layer.get('anchor',part['anchor'])
+  top.paste(art,tuple(round((a-b)*S) for a,b in zip(part['anchor'],(ax,ay))))
+  both=ImageChops.darker(base,top).histogram()[255]
+  whole=(art if 'over' in layer else ImageChops.lighter(base,top)).histogram()[255]
+  if both<.97*max(1,whole):out.append(name+' close layer changes the silhouette')
+ # The game holds the current and next phase together. Mirrors closeWanted in rig.js.
+ for i in range(len(phases) if not out else 0):
+  names={k for p in phases[i:i+2] for slot in c['draw_order'] if slot not in p.get('omit',[]) for k,v in close.items() if v.get('over',k)==p.get('swap',{}).get(slot,slot)}
+  need=sum(math.prod(close[k].get('size') or c['parts'][k]['size'])*close[k]['scale']**2*4 for k in names)
+  if need>master['close_budget_mb']*2**20:out.append('phase '+str(i+1)+' close layers need '+str(round(need/2**20))+' MB')
+ return out
+
+def test_close():
+ import copy,shutil,tempfile
+ import assemble
+ id='the_colossus';saved=chars[id];real=assemble.parts_dir
+ h=master['ground'][1]-body_points('samurai')['bar'][1];points=body_points(id)
+ rest=render(id).tobytes();plain=phase_crop(id,saved['colossal'][0],0,points,h)
+ with tempfile.TemporaryDirectory() as tmp:
+  tmp=Path(tmp);shutil.copytree(root/'characters'/id,tmp/id)
+  folder=tmp/id/'close';folder.mkdir(exist_ok=True);parts=tmp/id/'parts'
+  c=chars[id]=sources[id]=copy.deepcopy(saved)
+  assemble.parts_dir=globals()['parts_dir']=lambda k:parts if k==id else real(k)
+  try:
+   boot=Image.open(parts/'boot_near.png')
+   def sharp(name,scale=12):
+    boot.resize(tuple(n//S*scale for n in boot.size),Image.Resampling.LANCZOS).save(folder/(name+'.png'))
+   for name in ('boot_near','boot_far'):sharp(name)
+   Image.new('RGBA',(120,120),'red').save(folder/'pin.png')
+   c['close']={'boot_near':{'scale':12},'boot_far':{'scale':12},'pin':{'over':'boot_near','size':[10,10],'anchor':[-25,-44],'scale':12}}
+   boot.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(parts/'boot_worn.png')
+   c['parts']['boot_worn']=dict(c['parts']['boot_near']);c['colossal'][1]['swap']={'boot_near':'boot_worn'}
+   assert close_issues(id)==[],close_issues(id)
+   # Ordinary output ignores close art and alternates. Only the crop changes.
+   assert render(id).tobytes()==rest
+   crop,zoom=phase_crop(id,c['colossal'][0],0,points,h)
+   assert crop.size==plain[0].size and crop.tobytes()!=plain[0].tobytes() and zoom<1
+   assert any(p==(255,0,0,255) for n,p in crop.getcolors(1<<20))
+   assert render(id,swap=c['colossal'][1]['swap']).tobytes()!=rest
+   # A missing file leaves the ordinary part and is reported.
+   (folder/'boot_near.png').unlink();(folder/'pin.png').unlink()
+   crop,zoom=phase_crop(id,c['colossal'][0],0,points,h)
+   assert zoom==plain[1] and close_issues(id)==['boot_near close layer missing','pin close layer missing']
+   sharp('boot_near');sharp('chain');c['close'].pop('pin')
+   def fails(text,change):
+    good=copy.deepcopy(c);change()
+    assert any(text in e for e in close_issues(id)),(text,close_issues(id))
+    c.clear();c.update(good)
+   fails('undeclared',lambda:None)
+   fails('dimensions',lambda:c['close']['boot_near'].update(scale=13))
+   fails('no part',lambda:c['close'].update(ghost={'over':'absent','scale':8}))
+   fails('unknown slot',lambda:c['colossal'][0].update(swap={'absent':'boot_worn'}))
+   fails('separate part',lambda:c['colossal'][0].update(swap={'boot_near':'boot_far'}))
+   fails('silhouette',lambda:c['close'].update(chain={'over':'boot_near','size':[70,76],'anchor':[60,16],'scale':12}))
+   (folder/'chain.png').unlink();master['close_budget_mb']=1
+   try:assert any('MB' in e for e in close_issues(id))
+   finally:master['close_budget_mb']=48
+   boot.transpose(Image.Transpose.FLIP_LEFT_RIGHT).resize((840,912)).save(folder/'boot_near.png')
+   assert close_issues(id)==['boot_near close layer changes the silhouette']
+  finally:chars[id]=sources[id]=saved;assemble.parts_dir=globals()['parts_dir']=real
+ print('Close layer fixtures passed')
+
+if sys.argv[1:]==['--test-close']:
+ test_close()
+ raise SystemExit
+
 profiles=load(root/'rig/variants.json')
 from hands import hand, rounded
 from PIL import ImageChops, ImageDraw
@@ -181,13 +271,16 @@ for id,c in chars.items():
   required=anatomy[profile['family']]
   check(set(c.get('prepare',{}))<=required,'unknown wind-up pivot')
   check(len(c['draw_order'])==len(set(c['draw_order'])),'duplicate creature layer')
-  check(required<=set(c['parts'])==set(c['draw_order'])==set(c['bones'])==set(c['motion']),'creature anatomy')
+  # Alternates appear only through a phase swap and move with the part they replace.
+  alternates={part:slot for phase in c.get('colossal',[]) for slot,part in phase.get('swap',{}).items()}
+  check(required<=set(c['parts'])-set(alternates)==set(c['draw_order'])==set(c['bones'])==set(c['motion']),'creature anatomy')
+  for error in close_issues(id):check(False,error)
   for key,v in c['parts'].items():
    im=Image.open(parts_dir(id)/(key+'.png'))
    check(im.mode=='RGBA' and im.getbbox() and im.size==tuple(n*S for n in v['size']),key+' cutout')
-   check(len(c['motion'][key])==3 and v['bone']==key,key+' clip binding')
-   if key.startswith(('fore','hind','foot_','boot_')):
-    check(c['bones'][key][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
+   check(len(c['motion'].get(v['bone'],[]))==3 and v['bone']==alternates.get(key,key),key+' clip binding')
+   if key.startswith(('fore','hind','foot_','boot_')) and v['bone'] in c['bones']:
+    check(c['bones'][v['bone']][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
   if c['enemy']=='big':
    check(len(required)>=4,'boss requires at least four anatomical parts')
    check(sum(bool(a) for a in c.get('prepare',{}).values())>=2,'wind-up needs two moving joints')

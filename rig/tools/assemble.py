@@ -28,14 +28,29 @@ def joint(c,k,angles):
   x+=dx*math.cos(t)-dy*math.sin(t);y+=dx*math.sin(t)+dy*math.cos(t)
   turn+=angles.get(b,0);px,py=bx,by
  return x,y,turn
-def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None,omit=()):
+def cutouts(id,keys,density):
+ # Ordinary parts at the texture scale. Any other density is a close-up: an
+ # authored close layer replaces its part, or sits over it, when the file exists.
+ c=sources[id]
+ for key in keys:
+  v=c['parts'][key];im=Image.open(parts_dir(id)/(key+'.png')).convert('RGBA')
+  if density==S:yield key,v,im;continue
+  found=[(key,v,im)]
+  for name,layer in c.get('close',{}).items():
+   path=parts_dir(id).parent/'close'/(name+'.png')
+   if layer.get('over',name)!=key or not path.exists():continue
+   top=Image.open(path).convert('RGBA')
+   if name==key:found[0]=(key,{**v,**layer},top)
+   else:found.append((key,{**v,**layer},top))
+  for k,p,art in found:yield k,p,art.resize(tuple(round(n*density) for n in p['size']),Image.Resampling.LANCZOS)
+def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles=None,omit=(),swap=None,density=S):
  swaps=dict(swaps or {})
  if 'armour' in swaps:
   for part in master['slots']:
    if part.startswith(('pauldron_', 'greave_', 'mantle')):swaps.setdefault(part,swaps['armour'])
  swaps.update({k:'none' for k in master['states'][state]})
  layers=[]
- c=chars[id];out=Image.new('RGBA',tuple(x*S for x in master['canvas']))
+ c=chars[id];out=Image.new('RGBA',tuple(round(x*density) for x in master['canvas']))
  weapon=(swaps or {}).get('weapon',id)
  held=weapon!='none' and 'weapon' in sources[weapon]['parts'] and 'hand_grip' in c['parts']
  sealed=sources.get(swaps.get('helmet',id),{}).get('full_face')
@@ -48,10 +63,9 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
    helmet=swaps.get('helmet',id)
    if helmet!=src or 'helmet' not in sources[helmet]['parts']:continue
   group=sources[src]['parts']
-  for key,v in group.items():
-   if not (key==slot or slot=='face' and key.startswith('face_'+face+'_')):continue
-   if key in omit or (only is not None and key!=only):continue
-   im=Image.open(parts_dir(src)/(key+'.png')).convert('RGBA')
+  shown=(swap or {}).get(slot,slot)
+  keys=[key for key in group if (key==shown or slot=='face' and key.startswith('face_'+face+'_')) and slot not in omit and (only is None or key==only)]
+  for key,v,im in cutouts(src,keys,density):
    if key in ('hand_left','hand_right','hand_grip'):
     # Keep the centre fixed when the grip switches to the wrist anchor.
     size=tuple(2*round(n*master['hand_scale']/2) for n in im.size)
@@ -65,10 +79,10 @@ def render(id,face='open',swaps=None,state='armed',offset=False,only=None,angles
     x,y,turn=joint(c,v['bone'],angles);r+=turn
    elif angles:r+=angles.get(key,0)
    if r:
-    t=math.radians(r);dx=im.width/2-a*S;dy=im.height/2-b*S
+    t=math.radians(r);dx=im.width/2-a*density;dy=im.height/2-b*density
     im=im.rotate(-r,Image.Resampling.BICUBIC,expand=True)
-    xy=(round(x*S+dx*math.cos(t)-dy*math.sin(t)-im.width/2),round(y*S+dx*math.sin(t)+dy*math.cos(t)-im.height/2))
-   else:xy=(round((x-a)*S),round((y-b)*S))
+    xy=(round(x*density+dx*math.cos(t)-dy*math.sin(t)-im.width/2),round(y*density+dx*math.sin(t)+dy*math.cos(t)-im.height/2))
+   else:xy=(round((x-a)*density),round((y-b)*density))
    layers.append((im,xy))
  rects=[]
  for im,(x,y) in layers:
@@ -131,12 +145,25 @@ def phase_crop(id,phase,index,points,hero_height):
  camera=390/520/(1+pull)
  zoom=camera*.75*size/S
  x,y=points[phase['point']]
- im,ox,oy=render(id,omit=phase.get('omit',[]),offset=True)
+ swap=phase.get('swap',{})
+ # Close layers are drawn at screen density, as the game does once the ordinary art would be enlarged.
+ density=S*zoom if c.get('close') and zoom>1 else S
+ pixel=zoom*S/density
  # Gameplay clips below ground. The world is mirrored around the actor.
  px=195+(189.59154-200)*camera;py=422*.88-60*camera
- matrix=(-1/zoom,0,x*S+ox+px/zoom,0,1/zoom,y*S+oy-py/zoom)
- crop=im.transform((390,round(422*.88)),Image.Transform.AFFINE,matrix,Image.Resampling.BICUBIC)
- return crop,round(zoom,3)
+ def cut(only=None):
+  im,ox,oy=render(id,omit=phase.get('omit',[]),swap=swap,density=density,only=only,offset=True)
+  matrix=(-1/pixel,0,x*density+ox+px/pixel,0,1/pixel,y*density+oy-py/pixel)
+  return im.transform((390,round(422*.88)),Image.Transform.AFFINE,matrix,Image.Resampling.BICUBIC)
+ if density!=S:
+  # Report the coarsest art left in the crop, so one sharp layer cannot hide an enlarged neighbour.
+  scales=[]
+  for slot in c['draw_order']:
+   if slot in phase.get('omit',[]):continue
+   key=swap.get(slot,slot);layer=c['close'].get(key)
+   if cut(key).getbbox():scales.append(layer['scale'] if layer and (parts_dir(id).parent/'close'/(key+'.png')).exists() else S)
+  zoom=density/min(scales,default=S)
+ return cut(),round(zoom,3)
 
 def inspect_design(id,im,pool,hero_height,out=None):
  c=chars[id];issues=[];views={};report={'id':id,'issues':issues,'views':views}

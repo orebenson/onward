@@ -21,6 +21,7 @@ function frameLane(c){
 }
 function render(){
   const c=ctx;c.setTransform(cv.width/W,0,0,cv.width/W,0,0);
+  closeSync(G.enemies.find(e=>e.colossal));
   const accent=G.impactFrame&&performance.now()<G.impactFrame.until?G.impactFrame:null;
   const ink=(accent&&!reducedEffects)||sceneSilhouette()?"brightness(0) invert(1)":null;
   c.save();

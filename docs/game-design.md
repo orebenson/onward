@@ -456,7 +456,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 5 of 52 active tickets (10%).** Art 3 of 34 (ART-00, 00b, 01). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 6 of 52 active tickets (12%).** Art 4 of 34 (ART-00, 00b, 01, 02). Gameplay 2 of 18 (GAME-00, 01a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -464,16 +464,15 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 |---|---|---|
 | GAME-01b | `backup/game-01b` | Partial |
 | ART-00c | `backup/art-00c` | Committed, awaiting final report and merge checks |
-| ART-02 | `backup/art-02` | Partial, may hold conflict markers in `tests/bot.mjs` |
 | Giant swords (Gatebreaker, Glacier Tomb, Noonfall) | `backup/giant-swords` | Partial |
 
-**Known issues.** `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** Auto mode can block `git push -f` to backup branches, so some backups lag behind local work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
-1. GAME-01b, ART-00c, ART-02. These unblock the pilots.
+1. GAME-01b, ART-00c. These unblock the pilots.
 2. ART-03, 04, 05 pilots, then ART-06.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords.
@@ -549,7 +548,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 | ART-00b | ART-00 | **Complete.** See [draft inspection](../rig/README.md#inspect-large-creature-drafts). Add deterministic still generation and structural preflight to the existing rig tools. Render actual phase crops, silhouette, greyscale, donor comparison and reveal from source. Check empty crops, missing landmarks, upscaling, duplicate silhouettes and absent evidence. Emit region-specific diagnostics. Test a recolour, extra inert bones, magnified flat art and a valid detailed fixture. Run in report mode on unchanged legacy assets. |
 | ART-00c | ART-00b | Enforce the [six visual tests](../rig/OUTLINE.md#required-pass-conditions) for new and changed large rigs during generation. The generating agent inspects actual images and redraws failures without user input. Bind per-view results to source and render hashes. Block release validation on missing, stale or failed checks. Allow draft rendering for retries. Prove a changed crop invalidates an earlier pass and that adding noise or splitting layers cannot rescue a rejected design. Deterministic checks catch mechanical defects. Semantic design judgments require agent image inspection. |
 | ART-01 | ART-00 | **Complete.** See [parented joints](../rig/AGENTS.md#parented-creature-joints). Add optional parented creature joints and deterministic pose sampling in the shared rig and Studio. Reject cycles and disconnected pivots. Compare unchanged legacy poses and measured strike points with a nested-joint fixture. |
-| ART-02 | ART-01 | Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
+| ART-02 | ART-01 | **Complete.** See [close-up layers](../rig/AGENTS.md#close-up-layers-and-phase-swaps). Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
 | ART-03 | ART-00c, ART-02, GAME-01b | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
 | ART-04 | ART-00c, ART-02 | Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | ART-00c, ART-02, GAME-01b | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
@@ -990,6 +989,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Planning only. Added the unlimited endgame: caps lift once all stats and moves are maxed, and enemies scale without limit.
 - GAME-01a Dodge protection now lasts the whole visible 0.4 s hop. A blow due mid-dodge resolves at once, so it cannot land after the hop back, and a meteor cast no longer freezes the dodge. Success gives one label, refund and afterimage (outline with reduced effects). Added the `dodgeWindow` scenario. A frame-perfect dodge bot now goes further (seed 17 runDodge 430 to 546 m, runBoth died at 1,633 m, now survives 2,200 m); retune under GAME-07a.
 - Planning only. Owner restored all 14 deferred redraws and asked for a few giant swords. New creatures stay paused.
+- ART-02 added optional close-up art, per-phase part swaps and capped loading for colossal creatures. A temporary Colossus [fixture](../rig/reviews/art-02.jpg) shows crisp phase 1 and 2 crops and damage kept in the reveal. It held 22.5 MB of a 48 MB cap and returned to zero after each of 12 retries. No shipped rig uses it yet.
 - ART-01 added optional parented creature joints, repeatable pose and strike-point sampling, and a Studio pose hold with joint markers on both fighters. The validator rejects cycles and disconnected pivots. All 75 shipped enemies keep identical pose matrices, strike reach and measured points. No shipped rig uses parents yet.
 - Planning only. Owner made more enemy art detail a priority.
 - Planning only. Owner paused new enemies: G5, W6–W9 and R6–R11 deferred. Existing creature art continues.

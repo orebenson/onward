@@ -109,7 +109,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <div class=pose><label>PLAYBACK<select id=repeat><option value=loop>Loop move</option><option value=all>Cycle all moves</option><option value=once>Play once</option></select></label></div>
 </div>
 <div id=stats class=page></div>
-<div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label><label class=lv>HOLD POSE<input id=scrub type=range min=0 max=1 step=.01 value=0></label></div><div id=rows></div></div>
+<div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label><label class=lv>HOLD POSE<input id=scrub type=range min=0 max=1 step=.01 value=0></label><label class=lv>PHASE<select id=phase><option value=0>Full</option></select></label></div><div id=rows></div></div>
 </div></div>
 <script src="../src/game/weapon-moves.js"></script>
 <script>/*WEAPON_FALLBACK*/</script>
@@ -137,7 +137,7 @@ function paintMeadow(){
 function resize(){const w=get('app').clientWidth;cv.style.height=Math.min(innerHeight*.62,clamp(innerHeight*.5,w*.8,w*1.15))+'px';get('stage').style.setProperty('--stage-height',cv.style.height);paintMeadow()}
 new ResizeObserver(paintMeadow).observe(cv);addEventListener('resize',resize)
 // ---- who fights, and where
-const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),foeLvl=get('foeLvl'),scrub=get('scrub'),biome=document.createElement('select')
+const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),foeLvl=get('foeLvl'),scrub=get('scrub'),phase=get('phase'),biome=document.createElement('select')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
 for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
 // ---- gear: one scrolling row per slot, everything unlocked
@@ -154,7 +154,7 @@ const foeSel={state:Object.keys(m.states)[0],face:m.expressions[0],slots:{}}
 let images={}
 
 // Gathers one character's layers in absolute coordinates (identity base), so callers place and scale them.
-function collect(id,sel,clipName,amp,ms,only,flap){ // only: draw just these slot groups (thumbnails)
+function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just these slot groups (thumbnails)
  const c=chars[id],motion=m.clips[clipName],hidden=m.states[sel.state],layers=[],pick=c.motion?{}:sel.slots,sv=k=>pick[k]||'original'
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
@@ -171,7 +171,9 @@ function collect(id,sel,clipName,amp,ms,only,flap){ // only: draw just these slo
  let held=!hidden.includes("weapon")&&chars[wid]?.parts.weapon&&c.parts.hand_grip
  const helm=sv('helmet')==='original'?id:sv('helmet')
  const sealed=!hidden.includes('helmet')&&chars[helm]?.full_face
+ const at=staged&&c.colossal?.[phase.value-1]
  for(let slot of c.draw_order||m.draw_order){
+ if(at?.omit?.includes(slot))continue
  if(hidden.includes(slot)||sealed&&['head','face','accessory'].includes(slot))continue
  if(held&&slot==='hand_right')slot='hand_grip'
  if(only&&!only.includes(slot==='face'?'head':/^(pauldron_|greave_|mantle$)/.test(slot)?'armour':slot))continue
@@ -180,8 +182,9 @@ function collect(id,sel,clipName,amp,ms,only,flap){ // only: draw just these slo
   let helmet=sv('helmet')==='original'?id:sv('helmet')
   if(hidden.includes('helmet')||helmet!==src||!chars[helmet]?.parts.helmet)continue
  }
+ const shown=at?.swap?.[slot]||slot
  for(let [k,v] of Object.entries(chars[src].parts)){
- if(k!==slot&&!(slot==='face'&&k.startsWith('face_'+sel.face+'_')))continue
+ if(k!==shown&&!(slot==='face'&&k.startsWith('face_'+sel.face+'_')))continue
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth){ready=false;continue}
  ctx.save();bone(v.bone)
@@ -445,7 +448,7 @@ function battle(ms){
  const hClip=waiting?clip.value:B.lift>.5&&B.H.ph==='idle'?'idle':pose(B.H,hMoving),fClip=waiting?clip.value:pose(B.F,fMoving)
  const amps=(clipName,amp)=>waiting||clipName!=='strike'?sine(ms,m.clips[clipName]):amp
  const flap=B.lift*wingBeat(ms/1000,dive,0,preview?.jump?Math.min(1,preview.jump/74):0,reducedEffects)
- const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms,null,flap),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms)
+ const hc=collect(id,hs,hClip,amps(hClip,hAmp),ms,null,flap),fc=collect(B.id,foeSel,fClip,amps(fClip,fAmp),ms,null,undefined,true)
  if(preview){preview.loaded=hc.ready&&fc.ready;if(!preview.loaded)return}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)
  const frame=preview?.accent(),ink=(frame&&!reducedEffects)||preview?.sceneSilhouette()?'brightness(0) invert(1)':null
@@ -580,7 +583,9 @@ document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{
 function syncControls(keep){ // keep: leave a running battle alone
  applyStats()
  if(paintMeadow.b!==biome.value){paintMeadow.b=biome.value;paintMeadow()}
- const c=chars[foe.value].combat
+ const c=chars[foe.value].combat,stages=chars[foe.value].colossal||[]
+ if(phase.length!==stages.length+1){phase.length=1;stages.forEach((p,i)=>phase.add(new Option(i+1,i+1)))}
+ phase.closest('label').style.display=stages.length?'':'none'
  get('profile').textContent=[c.family,c.style,c.unlock+' m',c.windup+'s wind-up'].map(pretty).join(' · ')
  if(!keep)battleReset()
 }

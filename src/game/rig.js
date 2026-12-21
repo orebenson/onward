@@ -25,6 +25,41 @@ async function rigInit(){
     const full=G.hp>=stats.maxHp;gearOn=true;lookFix();renderLook();if(full)G.hp=stats.maxHp;RIG.ready=true;showChapterLoot(); // worn gear can raise max HP once the manifest is known
   }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
 }
+// High-detail layers for the exposed part of one colossal creature (rig.json "close"). Decoded only for the current and
+// next phase, within master.close_budget_mb, and released with the encounter. Anything missing falls back to parts/.
+const CLOSE={key:"",rig:"",held:{}};
+// Damage stays visible in the reveal, so a defeated creature keeps its last phase.
+const rigPhase=e=>e.colossal?.[(e.revealTime!=null?e.colossal.length:e.phase)-1];
+function closeWanted(c,phases){
+  const want=[];let room=RIG.master.close_budget_mb*2**20;
+  for(const phase of phases)for(const slot of phase?c.draw_order:[]){
+    if(phase.omit?.includes(slot))continue;
+    const part=phase.swap?.[slot]||slot;
+    for(const [k,v] of Object.entries(c.close)){
+      if((v.over||k)!==part||want.includes(k))continue;
+      const [w,h]=v.size||c.parts[k].size,bytes=w*h*v.scale**2*4;
+      if(bytes<=room){want.push(k);room-=bytes}
+    }
+  }
+  return want;
+}
+function closeSync(e){
+  const c=e&&RIG.chars[e.rig],key=c?.close?e.rig+" "+e.phase:"";
+  if(key===CLOSE.key)return;
+  const want=key?closeWanted(c,[e.colossal[e.phase-1],e.colossal[e.phase]]):[];
+  for(const [k,layer] of Object.entries(CLOSE.held))if(CLOSE.rig!==e?.rig||!want.includes(k)){
+    layer.stop.abort();layer.im?.close();delete CLOSE.held[k];
+  }
+  CLOSE.key=key;CLOSE.rig=key&&e.rig;
+  for(const k of want){
+    if(CLOSE.held[k])continue;
+    const layer=CLOSE.held[k]={stop:new AbortController()};
+    fetch("rig/characters/"+e.rig+"/close/"+k+".png",{signal:layer.stop.signal,cache:BUST?"reload":"default"})
+      .then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()}).then(b=>createImageBitmap(b))
+      .then(im=>{if(CLOSE.held[k]===layer)layer.im=im;else im.close()}) // the phase may have ended while decoding
+      .catch(()=>{});
+  }
+}
 // Transform + source image for every layer of a loadout, in draw order. null if a needed character is not loaded yet.
 function rigLayers(L,o){
   const m=RIG.master,c=RIG.chars[L.body];if(!m||!c)return null;
@@ -50,8 +85,9 @@ function rigLayers(L,o){
     if(!src||o.omit?.includes(slot))continue;
     if(o.only&&!o.only.includes(slot==="face"?"head":/^(pauldron_|greave_|mantle$)/.test(slot)?"armour":["head","weapon","shield","helmet","armour","accessory"].includes(slot)?slot:"body"))continue;
     if(slot==="accessory"&&RIG.chars[src].crest_requires_helmet&&!L.helmet)continue;
+    const swap=o.swap?.[slot],shown=RIG.chars[src].parts[swap]?swap:slot;
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
-      if(k!==slot&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
+      if(k!==shown&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
       if(k==="mantle"&&src==="primordial_giant"&&o.orbit)
         M.translateSelf(9*Math.sin(2*o.orbit),6*Math.cos(2*o.orbit));
@@ -61,7 +97,11 @@ function rigLayers(L,o){
         const [w,h]=v.size.map(n=>Math.round(n*2*m.hand_scale)/2);
         M.translateSelf((v.size[0]-w)/2,(v.size[1]-h)/2);
         out.push([RIG.imgs[src+"/"+k],{...v,size:[w,h]},M]);
-      }else out.push([RIG.imgs[src+"/"+k],v,M]);
+      }else{
+        const im=o.close?.[k]?.im;
+        out.push([im||RIG.imgs[src+"/"+k],im?{...v,...c.close[k]}:v,M]);
+        if(o.close)for(const [n,d] of Object.entries(c.close))if(d.over===k&&o.close[n]?.im)out.push([o.close[n].im,d,M]);
+      }
       if(o.detailed)RigDetail.attach(out,c,k,M,o.clip,o.t,amp);
     }
   }
@@ -79,7 +119,12 @@ function rigExtent(L,o){
 }
 // Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
 function rigDraw(c,x,y,scale,L,o){
-  o=o||{};const ly=rigLayers(L,o);
+  o=o||{};
+  if(L.body===CLOSE.rig){ // only where the ordinary texture would be enlarged
+    const m=c.getTransform();
+    if(Math.hypot(m.a,m.b)*scale>RIG.master.texture_scale)o={...o,close:CLOSE.held};
+  }
+  const ly=rigLayers(L,o);
   if(!ly){for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id]&&!RIG.failed[id])rigLoad(id).catch(()=>{});return false}
   const g=RIG.master.ground;
   c.save();if(o.filter)c.filter=o.filter;c.translate(x,y);c.scale(o.flip?-scale:scale,scale);c.translate(-g[0],-g[1]);
