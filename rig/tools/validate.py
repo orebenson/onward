@@ -329,7 +329,7 @@ anatomy={
  'coil_archer':{'coils','torso','hood','bow','draw'},
  'root_ox':{'hind','fore','hump','head'},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','elbow','arm_far','pick','grip_near','grip_far'},
- 'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
+ 'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance','grip','clapper','arm_far','fist','visor'},
  'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
  'goblin_sapper':{'keg','arm_far','wrist_far','foot_far','foot_near','torso','spark','bomb','arm_near','wrist_near','head'},
  'goblin_outrider':{'tail','hind_far','fore_far','body','hind','fore','saddle','jaw','brock','cape','arm_far','rider','leg','plume','goblin','lance','arm_near'},

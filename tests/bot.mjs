@@ -2451,7 +2451,21 @@ async function greater(){
       const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
-      if(id==="bell_knight")check(e.chimes===2,"Missing bell");
+      if(id==="bell_knight"){
+        const rings=G.fx.filter(f=>f.k==="chime"),rig=RIG.chars[id];
+        check(e.chimes===2&&rings.length===2&&rings[0].x>rings[1].x+foeScale(e)*18,"Missing opposite bell contacts");
+        for(const beat of [0,.15,.53,.7,1,1.45,2]){
+          const pose={clip:"strike",beat};
+          for(const foot of ["boot_far","boot_near"]){
+            const [x,y]=RigDetail.point(rig,foot,[rig.bones[foot][0],190],pose);
+            check(x===rig.bones[foot][0]&&y===190,"Sliding sabaton at "+beat);
+          }
+          if(beat===1){
+            const [x,y]=RigDetail.point(rig,"lance",rig.points.strike,pose);
+            check(x===187&&y===187,"Lance missed the authored strike socket");
+          }
+        }
+      }
       if(mode==="dodge")dodgeTap();
       updateFx(1);render();advance(.1);render();
       check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);

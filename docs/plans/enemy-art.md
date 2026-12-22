@@ -284,3 +284,11 @@ The recessed lamp, split shoulder slab and copper pick collar replace the origin
 At 390×844 in Chromium, the raised hammer initially crossed the warning. Shortening the lift and reserving headroom at the bar socket cleared the arc. To repeat the review, use the seed 17 `greater` fixture at 12,000 m with Quarry Guard alone at hero reach minus two. Settle the camera with `updateFx(2)`. Compare scale knife on foot against thorn lance with Aether Seraph and reduced effects. Sample attack time at 0, 47%, 73% and 100% of windup and halfway through recovery. Freeze at 70%, release into hurt and inspect collapse separately. The bot checks early damage, the single hit, dodge, miss and recovery.
 
 A fixed-camera comparison before the final warning adjustment sampled 134 draws per version with particles cleared and forced canvas readback. Median and 95th percentile changed from 145 and 399 ms to 127 and 307 ms. Peak sampled JavaScript heap went from 5,094,252 to 5,101,548 bytes. Shared CPU load and readback dominate these measurements. They do not predict phone frame rate or include decoded textures.
+
+## Bell Knight (ART-08)
+
+[Phone sequence](../../rig/reviews/art-08.png) · The top row shows rest and the two chimes at 15% and 53% of the windup. The middle row shows the raised lance, contact and recovery. The last row shows the hit flash and defeat. The clapper swings to opposite sides before the lance lands. Both boots stay flat on y=190 throughout the attack.
+
+The greater scenario checks both ring positions, seven samples of each sole, the lance tip at (187,187) on beat 1, no early damage and one hit on the update crossing the end of windup. Dodge and out-of-range controls passed. Reviewed Gear and Moves at 390×844. The boss pose sheet only covers the big pool, so the phone sequence shows this field enemy.
+
+Seed 17, fixed camera with particles cleared, starter gear and Gatebreaker with Aether Seraph in reduced effects. With assembly running, 60 forced-readback samples per rig gave median and p95 of 52.1 and 154.4 ms before, 67.4 and 199.6 ms after. Repeating after assembly with 120 samples gave 52.9 and 116.4 ms before, 26.4 and 98.5 ms after. Peak sampled JS heap in the repeat was 7,942,980 bytes before and 7,583,908 after. The timings varied under shared CPU load and do not estimate phone performance.
