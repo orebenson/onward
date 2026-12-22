@@ -266,3 +266,11 @@ The before and after outputs are measured on those drafts in a disposable copy. 
 | 5 | **Stop committing `rig/index.html`** (31 MB, rebuilt by every art ticket). | under 1% | Mainly fewer merge conflicts and a smaller repo. The hosted Rig Studio link needs another way to be built |
 
 Recommended: 2 now, since it is free, then 3 and 1 before the next creature ticket. Doing similar creatures in one long session is not recommended, because context size is the main cost.
+
+### Thorn Elder (ART-12)
+
+At 96 px the split roots and raised fork read separately from the Guard's boots and helmet. The kernel swells between hooked fingers, then the petals fold across it on a finisher. The ring tracks the drawn kernel through the wrist turn. The original body bounds, strike and hit points stay fixed.
+
+In muted 390×844 Chromium comparisons at 30 Hz, both grounded knife runs took one 5 HP hit on frame 50 at 1.50 s. The reduced-effects flying spear run stayed out of range and dealt 3 damage. Interruption and defeat during wind-up cancelled contact. Checked pause, reload, a fixed camera with particles hidden, Studio and Moves. The boss sheet covers big enemies only, so the field encounter supplied the motion review.
+
+Median renderer task CPU at 65% wind-up was 22.52 ms before and 22.64 ms after over 12 alternating samples per rig with pixel readback. Separate 210-frame runs peaked at 15.24 and 7.82 MB of JS heap. Collection timing varies and those figures exclude decoded textures. Shared host contention made wall-clock timing unreliable.
