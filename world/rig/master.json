@@ -6,12 +6,12 @@
     {"biome": "meadow", "length": 1000},
     {"biome": "blossom", "length": 1000},
     {"biome": "autumn", "length": 1000},
-    {"biome": "warcamp", "length": 1000}
-  ],
-  "held": [
+    {"biome": "warcamp", "length": 1000},
     {"biome": "swamp", "length": 1000},
     {"biome": "toadstool", "length": 1000},
-    {"biome": "briarheart", "length": 1000},
+    {"biome": "briarheart", "length": 1000}
+  ],
+  "held": [
     {"biome": "crystal", "length": 1000},
     {"biome": "gravemoor", "length": 1000},
     {"biome": "ossuary", "length": 1000},
@@ -24,10 +24,12 @@
     "blossom",
     "autumn",
     "warcamp",
+    "swamp",
+    "toadstool",
+    "briarheart",
     "desert",
     "stormcoast",
     "tundra",
-    "swamp",
     "sunken",
     "crystal",
     "starfall",
