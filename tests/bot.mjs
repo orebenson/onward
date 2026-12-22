@@ -824,7 +824,7 @@ function death() {
   return {fails:G.fails};
 }
 
-// GAME-04d: the marker prototype draws only when a fixture sets G.graveMarker.
+// BUG-04: the grave marker draws in normal play whenever a grave is waiting.
 function graveMarker() {
   const {check, step, until} = bot;
   let drawn = [];
@@ -838,8 +838,6 @@ function graveMarker() {
   until(() => G.hs === "home");
   G.dist = 600;
   S.graves = [{id:1,dist:900,gear:[]},{id:2,dist:700,gear:[]}]; S.graveId = 2;
-  check(shown() === "", "Marker drawn in normal play");
-  G.graveMarker = true;
   check(shown() === "GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
   G.dist = 700; step();
   check(shown() === "GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
