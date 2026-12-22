@@ -113,7 +113,7 @@ canvas{display:block;width:100%}
 .card .tier{position:absolute;bottom:16px;width:100%;left:0;display:block;font:700 10px/15px system-ui;color:var(--rc);background:#1d1019}
 .card:has(.tier) img{position:absolute;top:0;left:0;height:60%}
 .card:has(.tier).on{outline:2px solid #fff1a8;outline-offset:-2px}
-.card.offer:disabled img{opacity:.5}
+.card:disabled img{opacity:.5}
 .card.offer small{font-size:10px}
 .card.Mythical{border-radius:12px 0}
 .card.Ascended{border-radius:0 12px}
