@@ -1249,6 +1249,93 @@ async function oldSaves(page,base){
   return {saves:list.length};
 }
 
+// Plays on from an old save at each distance: load, win a fight, die to a blow, reload, then walk back for the gear.
+// The boss pending at 16 km must still stand there after all that and pay its win once.
+async function saveJourney(page,base){
+  const reload = async ()=>{
+    await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+  };
+  const mid={str:20,vit:20,luck:8,crit:6,guard:6}, late={...mid,luck:20,crit:10,guard:10};
+  const none={cleared:0,marks:0,pickups:[],last:0,pending:0};
+  const trips=[
+    {dist:412.7,lvl:6,stats:{str:4,vit:4}},
+    {dist:3300.4,lvl:28,stats:{str:12,vit:10,luck:4,crit:4}},
+    {dist:6300.3,lvl:45,stats:{str:18,vit:16,luck:6,crit:5}},
+    {dist:12300.8,lvl:80,stats:mid},
+    {dist:16010.6,lvl:96,stats:mid,chapter:{cleared:3,marks:9,pickups:[],last:15500,pending:16000}},
+    {dist:24300.2,lvl:140,stats:late,chapter:{cleared:20,marks:40,pickups:[],last:24000,pending:0}},
+  ];
+  const report=[];
+  for (const {dist,lvl,stats,chapter} of trips) {
+    const old={lvl,xp:5,dist,best:dist+400,stats,order:[],openingKills:3,
+      look:{body:"samurai",head:"samurai",weapon:"rift_splitter",shield:null,helmet:null,armour:"aether_seraph",accessory:null},
+      own:{"weapon|rift_splitter":1,"weapon|starfall_glaive":1,"armour|aether_seraph":1,"armour|rootbound":1},
+      fresh:{},beast:{dusk_wyrm:3},chapter:chapter||none,
+      graves:[{id:2,dist:dist+300,gear:["armour|rootbound"]}],graveId:2,backup:{weapon:"starfall_glaive"}};
+    await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},JSON.stringify(old));
+    await reload();
+    const died = await page.evaluate(old=>{
+      const {check,until}=bot,at=old.dist+" m: ",pending=old.chapter.pending;
+      const start=pending?pending-1:old.dist; // a reload steps back to just before a boss that still stands
+      check(S.lvl===old.lvl&&S.xp===old.xp&&Object.entries(old.stats).every(([k,v])=>S.stats[k]===v),at+"level or stats");
+      check(Math.abs(S.dist-old.dist)<.01&&S.best===old.best,at+"distance "+S.dist);
+      check(S.look.weapon==="rift_splitter"&&S.look.armour==="aether_seraph"&&JSON.stringify(S.graves)===JSON.stringify(old.graves),at+"gear or grave");
+      check(JSON.stringify(S.chapter)===JSON.stringify(chapterState(old.chapter))&&S.chapter.pending===pending&&S.chapter.cleared===old.chapter.cleared,at+"chapter "+JSON.stringify(S.chapter));
+      // Win the next fight. A pending boss stays up, so only its first wound counts.
+      const total=()=>{let n=S.xp;for(let l=1;l<S.lvl;l++)n+=xpNeed(l);return n},had=total(),from=G.t;
+      let boss;
+      until(()=>{
+        G.hp=1e9;attackTap();
+        boss=G.enemies.find(e=>e.boss);
+        return pending?boss&&boss.hp<boss.maxHp:total()>had;
+      },300);
+      if(pending)check(boss.crossing===pending&&S.chapter.pending===pending,at+"wrong pending boss");
+      const fight=+(G.t-from).toFixed(1);
+      save();
+      const before=load(),worn=["weapon|rift_splitter","armour|aether_seraph"];
+      check(before.lvl>=old.lvl&&before.dist>=start-.01,at+"fight lost progress");
+      check(Object.keys(old.own).every(k=>before.own[k]),at+"fight lost gear");
+      // Die to a real blow.
+      until(()=>{if(G.hp>1)G.hp=1;return G.dead>0},120);
+      const s=load(),grave=s.graves.at(-1);
+      check(s.graves.length===2&&s.graves[0].id===2&&grave.id===3&&grave.gear.join()===worn.join(),at+"graves "+JSON.stringify(s.graves));
+      check(Math.abs(s.dist-(grave.dist-SETBACK))<.01&&(!pending||grave.dist===pending),at+"retry at "+s.dist);
+      check(s.look.weapon==="starfall_glaive"&&!s.look.armour,at+"backup "+JSON.stringify(s.look));
+      check(s.lvl>=before.lvl&&Object.entries(old.stats).every(([k,v])=>s.stats[k]>=v),at+"death lost level or stats");
+      check(JSON.stringify(s.chapter)===JSON.stringify(before.chapter)&&s.chapter.cleared===old.chapter.cleared,at+"death changed the chapter");
+      resetting=true;
+      return {fight,text:localStorage.getItem(KEY)};
+    },old);
+    await reload();
+    const won = await page.evaluate(({old,text})=>{
+      const {check,until}=bot,at=old.dist+" m: ",s=JSON.parse(text),pending=old.chapter.pending,grave=s.graves[1];
+      for(const k of Object.keys(s))check(JSON.stringify(S[k])===JSON.stringify(s[k]),at+"reload changed "+k);
+      G.nextSpawn=Infinity;
+      until(()=>!S.graves.some(g=>g.id===3),90);
+      check(G.dist>=grave.dist&&G.dist<grave.dist+3&&S.graves.length===1,at+"grave opened at "+G.dist);
+      for(const k of grave.gear){const [slot,id]=k.split("|");check(lookSanitize({...S.look,[slot]:id})[slot]===id,at+k+" not returned")}
+      if(!pending)return;
+      until(()=>G.enemies.some(e=>e.boss),60);
+      const boss=G.enemies.find(e=>e.boss),rig=boss.rig;
+      check(boss.crossing===pending,at+"boss at "+boss.crossing);
+      boss.hp=1;
+      until(()=>{G.hp=1e9;attackTap();return boss.dead>0},60);
+      save();resetting=true;
+      const now=load();
+      check(now.chapter.cleared===old.chapter.cleared+1&&!now.chapter.pending&&now.chapter.last===pending,at+"win "+JSON.stringify(now.chapter));
+      check(now.beast[rig]===(old.beast[rig]||0)+1,at+"Bestiary");
+      return rig;
+    },{old,text:died.text});
+    if(old.chapter.pending){
+      await reload();
+      await page.evaluate(({pending,cleared})=>bot.check(S.chapter.cleared===cleared+1&&!S.chapter.pending&&G.nextBoss>pending,"Beaten boss came back"),old.chapter);
+    }
+    report.push({dist,fight:died.fight,...(won&&{boss:won})});
+  }
+  return report;
+}
+
 function graveSave() {
   const {check} = bot;
   const [w1,w2,w3] = RIG.manifest.slots.weapon.filter(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
@@ -4959,6 +5046,7 @@ const cases = {
   gear,
   saves,
   oldSaves,
+  saveJourney,
   dodgeWindow,
   dodgeCue,
   contactClock,
@@ -5050,7 +5138,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","oldSaves","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","oldSaves","saveJourney","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
