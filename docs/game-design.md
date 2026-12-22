@@ -466,17 +466,17 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
-**Next up · ART-12 Thorn Elder, then ART-15 Reef Widow.** Start from main, read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and [creature briefs](#full-enemy-and-boss-art-rework). Use `rig/tools/vec.py` and keep drawing scripts with each creature. For Thorn Elder verify the bud pulses between jointed bark fingers and the petals close on interruption. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+**Art is paused (owner, 2026-12-22).** Work the gameplay (GAME) tickets only. ART-12 then ART-15 are next when art resumes; read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 12 of 79 active tickets (15%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 13 of 79 active tickets (16%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 4 of 18 (GAME-00, 01a, 01b, 05a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| — | — | No active ticket |
+| GAME-02, 03a, 04a, 04b, 06a | `backup/game-<id>` | In progress |
 
 **Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). The staged Colossus uses the live rig for strikes. Unmigrated effect strikes still draw ordinary images. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed). Profile Frost Wyrm phase 1 and Colossus phase 4 on a phone. They took 7.5 and 9.9 ms more CPU time per frame respectively than R5 in cloud Chromium.
 
