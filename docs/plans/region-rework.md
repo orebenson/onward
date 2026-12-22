@@ -9,7 +9,7 @@
 | 1 | Bandits | 0–2 km | Emerald Meadows, Blossom Vale | 0 |
 | 2 | Goblin Warcamp | 2–4 km | Ember Woods, Skullpike Camp | 0 |
 | 3 | Thornwood | 4–7 km | Mire Hollow, Toadstool Deep, Briarheart | 0 |
-| 4 | Crypt | 7–10 km | Twilight Grotto, new ×2 | 2 |
+| 4 | Crypt | 7–10 km | Twilight Grotto, Gravemoor, Ossuary Deep | 0 |
 | 5 | Frozen North | 10–13 km | Frostpeak, new ×2 | 2 |
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, new | 1 |
@@ -40,6 +40,12 @@
 - **Briarheart, 6–7 km.** Thorn brambles, giant roses and ruins held up by canes. Red roses turn pale halfway. Landmark: a thorned tree with a cracked heart.
 - Both have their own skyline, road-edge detail and ambient motes, and play Thornwood's music.
 
+**Gravemoor and Ossuary Deep (REG-11a)** · Region 4's second and third areas, on the held list for 8–9 and 9–10 km. Walk them with `?held`.
+
+- **Gravemoor:** a teal graveyard under a gutted cathedral. Headstones, iron fences with lamps, stone mourners. Halfway it turns to blue moonlight. Landmark: a lit mausoleum.
+- **Ossuary Deep:** burial tiers in plum and candle amber. Skull walls, open coffins, candelabra. Halfway the fires turn to green soulfire. Landmark: a giant ribcage.
+- Both play the Crypt music. REG-11b still needs their pools, large foes and lengths on the road.
+
 ## Enemies per region
 
 | # | Existing | New art needed |
@@ -47,7 +53,7 @@
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
 | 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
 | 3 | Thorn Sentinel, Dire Wolf, Sporecap Hermit, Snapvine, *Thorn Elder*, *Root Ox* | 0 |
-| 4 | Ghoul, Skeleton Guard | 4 |
+| 4 | Ghoul, Skeleton Guard, Crypt Bat, Gravedigger, Candle Wight, Pallbearer | 0 |
 | 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
 | 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
 | 7 | Ash Reaver, Fire Wisp, *Cinder Drake* | 3 |
@@ -59,6 +65,16 @@ Total 16 new enemies still to draw. *Italics* are today's greater enemies.
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
 - **Region 3's new pair (REG-10a).** The hermit is its caster: a toadstool elder who raises a spore lantern, then sweeps it down and the spell leaves the light. The snapvine is its bruiser: a walking flytrap whose neck coils back with the trap open, then whips forward. It bites faster when hurt. Both are held until REG-10b, with placeholder multipliers. See them at `?practice=sporecap_hermit` and `?practice=snapvine`.
+
+Total 12 new enemies still to draw. *Italics* are today's greater enemies.
+
+- **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
+- **Region 4's new four (REG-11a).** All held until REG-11b, which sets their real numbers. Suggested order: bat first, digger and wight in Gravemoor, pallbearer last. See them at `?practice=<id>`.
+  - `crypt_bat`: the quick one. It hovers, rears, then dives behind its skull mask. Light and frail, meant for packs and swarms.
+  - `gravedigger`: plain melee. He hauls the shovel back over his hood, then brings it down.
+  - `candle_wight`: the caster. It draws its censer back and flings soulfire.
+  - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
@@ -318,7 +334,7 @@ Same runs, first-try wins and median try of the other heroes:
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
-Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, after BUG-02 to BUG-18, so with the softer bosses, the short dodge flash and the 250 m death setback. These are the current numbers; the boss tables above are from single tickets. The [heroes](../../tests/README.md#fresh-campaign-profiles) are in the bot guide. Boss cells are first-try wins, then wins by the third try, of 24:
+Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, after BUG-02 to BUG-18, so with the softer bosses, the short dodge flash and the 250 m death setback. The `tank` row was measured again after BUG-19. These are the current numbers; the boss tables above are from single tickets. The [heroes](../../tests/README.md#fresh-campaign-profiles) are in the bot guide. Boss cells are first-try wins, then wins by the third try, of 24:
 
 | Hero | Past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km | 2 km gate | 2.5 km | 3 km | 4 km gate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -331,12 +347,12 @@ Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, afte
 | Dodges everything | 24 | 13, 41 | 0 | 24, 24 | 24, 24 | 24, 24 | 24, 24 | 24, 24 |
 | `power`, dodges half | 24 | 10, 42 | 1 | 24, 24 | 22, 24 | 24, 24 | 21, 24 | 9, 19 |
 | `flurry`, dodges half | 24 | 14, 40.5 | 0 | 23, 24 | 22, 24 | 23, 24 | 24, 24 | 21, 24 |
-| `tank`, dodges half | 21 | 119, 54 | 26 | 0, 2 | 6, 14 | 0, 3 | 1, 10 of 22 | 13, 18 of 21 |
+| `tank`, dodges half, since BUG-19 | 24 | 21, 41 | 0.5 | 23, 24 | 20, 24 | 22, 24 | 18, 24 | 6, 16 |
 
-- **Regions 1 and 2 are playable for every hero but `tank`.** All 216 other runs pass 4 km and beat every boss, in 11 tries at most.
+- **Regions 1 and 2 are playable for every hero.** All 240 runs pass 4 km and beat every boss, in 11 tries at most.
 - **The human-like hero needs a median of 1, 2, 2, 2 and 3.5 tries** at 1, 2, 2.5, 3 and 4 km. The 4 km gate is the hardest, as intended, and at the edge of "about three tries". BUG-18 had 42 of 71 by the third try there, so it stays as it is.
 - **No cliff at 4 km.** The hero who dodges half takes 1.35 s per kill before the gate and 1.49 s after (×1.10). At 2 km it falls from 3.09 to 1.49 s.
-- **A nearly pure defence build is a trap.** `tank` puts its first 20 points in Vitality and then buys Guard and Leech. Fights take two to four times as long, it dies most of all, and 3 of 24 runs stop at 2.5 or 3 km. Ticket BUG-19.
+- **A nearly pure defence build was a trap until BUG-19.** `tank` puts its first 20 points in Vitality and then buys Guard and Leech. It dealt so little damage that it took 119 minutes, died 26 times and 3 of 24 runs stopped at 2.5 or 3 km. Vitality above Strength now adds some damage. At 0.4 Strength a point 1 of 24 still stuck at the 4 km gate, at 0.45 none.
 - **Bosses cause most deaths.** Ordinary foes cause 1 of 26 for the hero who dodges half, but 123 of 330 for the human-like one.
 - **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
 - **Runs repeat exactly.** Four runs played twice came out identical.

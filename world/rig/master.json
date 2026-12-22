@@ -11,7 +11,10 @@
   "held": [
     {"biome": "swamp", "length": 1000},
     {"biome": "toadstool", "length": 1000},
-    {"biome": "briarheart", "length": 1000}
+    {"biome": "briarheart", "length": 1000},
+    {"biome": "crystal", "length": 1000},
+    {"biome": "gravemoor", "length": 1000},
+    {"biome": "ossuary", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -75,6 +78,8 @@
         "glacier",
         "island",
         "warfort",
+        "cathedral",
+        "catacomb",
         "capridge",
         "thorncrown"
       ]
@@ -101,6 +106,14 @@
         "watchtower",
         "totem",
         "bonfire",
+        "headstones",
+        "mausoleum",
+        "gravefence",
+        "mourner",
+        "ribarch",
+        "skullwall",
+        "coffin",
+        "candelabra",
         "toadstool",
         "lampcap",
         "rootarch",
@@ -124,6 +137,7 @@
         "slag",
         "footprint",
         "bones",
+        "candles",
         "shrooms",
         "thorns"
       ]
