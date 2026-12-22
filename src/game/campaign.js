@@ -168,7 +168,7 @@ function update(dt){
     boss.revealTime+=dt;
     G.walk=false;
     updateFx(dt);
-    if(boss.revealTime>=1.8){
+    if(boss.revealTime>=REVEAL_T){
       G.enemies=G.enemies.filter(e=>e!==boss);
       G.reveal=null;
       G.pan=G.pullback=0;

@@ -678,7 +678,7 @@ function wyrmPose(e,atk=e.atk,t=G.t){
   const flinch=e.hurt>0&&e.revealTime==null?e.hurt/.15*calm:0;
   if(flinch){p[breath?"skull":"tail_tip"]=(p[breath?"skull":"tail_tip"]||0)-3*Math.min(1,flinch);p.jaw=(p.jaw||0)+4*Math.min(1,flinch)}
   const flex={};for(const j in p)if(j[0]==="+")flex[j.slice(1)]=[1+p[j],1+p[j]];
-  return {joints:p,flex};
+  return {turns:p,flex};
 }
 // Frost gathered by the current cast, 0 to 1. A stagger or the release empties it.
 function wyrmFrost(e){
@@ -808,7 +808,7 @@ function drawFrostBreath(c,e,move,q,drop){
 
 // The closing ring and the descending rig part share the damage clock.
 function drawChapterTell(c,e){
-  const phase=e.colossal[e.phase-1],p=partImpact(e);
+  const phase=e.colossal[e.phase-1],p=staged(e)?stageContact(e):partImpact(e);
   c.save();
   if(e.p.chapter==="W2"&&e.phase===1){
     const travel=reducedEffects?0:(e.atk?castProgress(e):0)*96*(e.hit?-1:1);
@@ -844,6 +844,7 @@ function drawChapterTell(c,e){
       c.beginPath();c.ellipse(HX,GY-5,r+12,.2*r+6,0,0,TAU);c.stroke();
     }
   }
+  if(staged(e)){if(e.atk)drawStageStrike(c,e);c.restore();return}
   if(e.atk){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
     const retract=elapsed>=0&&elapsed<.24;
@@ -885,7 +886,7 @@ function drawDrain(c,e){
 const HUD_CLEAR=96; // screen y below the boss bar and the attack cue at y 86
 function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
-  const p=partImpact(e),size=foeScale(e);
+  const p=partImpact(e);
   c.save();
   if(e.p.chapter==="W5"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
@@ -1088,30 +1089,58 @@ function drawWorldStrike(c,e,move,q){
   }else if(move.startsWith("FROST")){
     // The frost belongs to the active beat. A stagger removes it immediately.
     drawFrostBreath(c,e,move,q,drop);
-  }else if(move==="QUAKE"||move==="CORE"){
-    const pulse=move==="CORE";
-    c.strokeStyle=pulse?"#ffd15a":"#dd9768";c.lineWidth=10;
-    const x=pulse?p.x:HX+380*(1-drop);
-    c.beginPath();c.ellipse(x,pulse?p.y:GY-6,42+q*115,pulse?42+q*115:38,0,0,TAU);c.stroke();
-  }else if(move==="EYE BEAM"){
-    // The slit narrows above the jaw. The beam follows that same line.
-    const x=p.x+19*size,y=p.y-21*size;
-    c.fillStyle="#ffdf74";c.beginPath();c.ellipse(x,y,8*size,(3-2.8*q)*size,0,0,TAU);c.fill();
-    c.strokeStyle="#ff9145";c.lineWidth=3+drop*64;
-    c.beginPath();c.moveTo(x,y);c.lineTo(HX,GY-45);c.stroke();
   }else{
-    const sweep=move==="SWEEP",crush=move==="CRUSH";
-    for(const side of crush?[-1,1]:[1]){
-      const part=move==="STOMP"?"boot_far":side<0?"fist_near":"fist_far";
-      const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
-      c.save();
-      if(sweep||crush){
-        c.translate(HX+side*(crush?42:0)+side*650*(1-drop),GY-58);
-        c.rotate(side*(Math.PI/2+(sweep?.35*(1-q):0)));
-      }else c.translate(HX,GY-635*(1-drop));
-      c.scale(-18,18);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
-      c.restore();
-    }
+    const v=RIG.chars[e.rig].parts.fist_far,im=RIG.imgs[e.rig+"/fist_far"];
+    c.translate(HX,GY-635*(1-drop));c.scale(-18,18);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
   }
   c.restore();
+}
+// A staged boss lands its own limbs, so this only adds what leaves them: grit from the straining joints, shockwaves, the
+// beam, and the dust and road cracks where the blow lands. All of it is sampled from the attack clock and the posed joints.
+function drawStageStrike(c,e){
+  const s=staged(e),k=foeScale(e),omit=e.colossal[e.phase-1].omit||[];
+  const hash=i=>{const n=Math.sin(i*127.1)*43758.5;return n-Math.floor(n)};
+  const due=e.hits[e.hit],start=e.hits[e.hit-1]||0,q=due?castProgress(e):0,since=e.hit?e.atk-start:9,move=e.warnings[e.hit],landed=e.warnings[e.hit-1];
+  if(!reducedEffects&&q>0)for(const [n,[bone,at]] of s.seams.entries()){
+    if(omit.includes(bone))continue;
+    const o=stagePoint(e,bone,at);
+    for(let i=0;i<9;i++){
+      const u=(hash(i+n*13)+G.t*(.8+hash(i+40)*.7))%1,r=(.16+.3*hash(i+7))*k*(1-u*.6);
+      c.globalAlpha=Math.min(1,q*3)*(1-u);c.fillStyle=i%3?"#b7a98f":"#e6d3a6";
+      c.fillRect(o.x+(hash(i+n)-.5)*5*k,o.y+u*u*9*k,r,r);
+    }
+  }
+  c.globalAlpha=1;
+  const live=since<.24&&e.hit>=e.hits.length||since<.12,shown=live?landed:move,glow=live?1-since/.24:q; // the last instant of a blow stays lit
+  if(shown==="EYE BEAM"){
+    const o=stagePoint(e,...s.eye),w=live?glow:clamp((q-.72)/.28,0,1)**3;
+    c.lineCap="round";
+    for(const [col,size] of [["#ff7a2f",1],["#ffc862",.6],["#fffbe0",.25]]){
+      c.strokeStyle=col;c.lineWidth=(.12+2.2*w)*k*size;c.beginPath();c.moveTo(o.x,o.y);c.lineTo(HX,GY-45);c.stroke();
+    }
+    c.fillStyle="#fffbe0";c.beginPath();c.arc(o.x,o.y,(.4+.9*glow)*k,0,TAU);c.fill();
+  }else if(shown==="CORE"){
+    const o=stagePoint(e,...s.core),far=Math.hypot(o.x-HX,o.y-GY+45)/k;
+    for(let i=0;i<3;i++){
+      const u=live?1:clamp(q*1.4-i*.2,0,1);
+      c.globalAlpha=(live?glow:1)*(1-i*.28);c.strokeStyle=i?"#ff8b3a":"#ffd15a";c.lineWidth=(.35-.08*i)*k;
+      c.beginPath();c.arc(o.x,o.y,(5+u*(far-5+1.4*i))*k,0,TAU);c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+  if(since<.5&&s.lands[landed]){
+    // The blow opens the road under the limb, sends a ring out from it and throws grit out of the seam.
+    const u=since/.5,x=HX;
+    c.globalAlpha=1-u;c.strokeStyle="#ffe2ad";c.lineWidth=.5*k*(1-u);c.beginPath();c.ellipse(x,GY-5,14*k*(1-(1-u)**2),2.2*k*(1-(1-u)**2),0,0,TAU);c.stroke();
+    c.globalAlpha=1-u*u;c.strokeStyle="#241a2c";c.lineWidth=.32*k;c.lineJoin="round";c.beginPath();
+    for(const d of [-1,1]){c.moveTo(x,GY-4);for(let i=1;i<6;i++)c.lineTo(x+d*i*1.35*k*Math.min(1,u*8),GY-4+(i%2?-.35:.25)*k)}
+    c.stroke();
+    const n=reducedEffects?6:16;
+    for(let i=0;i<n;i++){
+      const a=(i+.5)/n*Math.PI,v=(5+6*hash(i+3))*k*(1-(1-u)**3),r=(.5+.8*hash(i))*k*(1-u*.5);
+      c.fillStyle=i%3?"#cbb48a":"#8d7a68";c.globalAlpha=(1-u)*.85;
+      c.beginPath();c.arc(x+Math.cos(a)*v,GY-6-Math.sin(a)*v*.42+u*u*2*k,r,0,TAU);c.fill();
+    }
+    c.globalAlpha=1;
+  }
 }

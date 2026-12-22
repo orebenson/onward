@@ -68,7 +68,10 @@ function rigLayers(L,o){
   for(const id of new Set(Object.values(L)))if(id&&!RIG.chars[id])return null;
   const bone=(k,M)=>{
     if(c.motion){
-      for(const [x,y,b] of RigDetail.chain(c,k))M.translateSelf(x,y).rotateSelf(RigDetail.angle(c,b,at));
+      for(const [x,y,b] of RigDetail.chain(c,k)){
+        const [turn=0,jx=0,jy=0,grow=0]=o.joints?.[b]||[];
+        M.translateSelf(x+jx,y+jy).rotateSelf(RigDetail.angle(c,b,at)+turn).scaleSelf(1+grow);
+      }
       return;
     }
     const b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0];

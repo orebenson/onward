@@ -185,6 +185,7 @@ function castProgress(e,t=e.atk){
   return e.hit>=e.hits.length?0:(t-start)/(e.hits[e.hit]-start);
 }
 function breakCast(e){
+  if(staged(e))e.reel={attack:e.attack,from:stageKey(e)};
   if(e.rig==="frost_wyrm")e.broken={t:G.t,frost:wyrmFrost(e)}; // drawing only: the frost a stagger sheds
   e.atk=0;e.signature=null;e.breakable=false;e.staggers=(e.staggers||0)+1;
   e.cd=e.cdMax=1.5;
@@ -294,6 +295,44 @@ function attackPose(e,t=e.atk){
   if(e.hits.length>1&&t<e.hits[1])return 1-1.25*Math.sin(Math.PI*(t-e.wind)/(e.hits[1]-e.wind)); // haste shortens the gap
   return clamp((e.end-t)/(e.end-e.hits.at(-1)),0,1);
 }
+// ---- Staged bosses (rig.json "stage") ----
+// A staged boss moves its own joints through every blow, flinch, stagger, phase handoff and its defeat. The pose is a pure
+// function of the clocks the fight already runs on (e.atk, e.cd, e.revealTime), so it decides nothing.
+const staged=e=>e.colossal&&e.p.chapter?RIG.chars[e.rig]?.stage:null;
+const reeling=e=>!e.atk&&e.cycle>0&&e.reel?.attack===e.attack&&!!e.reel;
+const REVEAL_T=1.8,PULSE={breath:t=>Math.sin(t*1.7),lag:t=>Math.sin(t*1.7-.9),beat:t=>Math.exp(-4*(t*1.15%1))-.25,blink:t=>Math.max(0,Math.cos(t*1.3))**60};
+function stageKey(e,atk=e.atk){
+  const s=staged(e),{sample,blend}=RigDetail;
+  if(e.revealTime!=null)return sample(s.collapse,e.revealTime/REVEAL_T);
+  if(!atk){
+    const q=e.cdMax>0?1-e.cd/e.cdMax:1;
+    if(!e.cycle)return sample(s.enter[e.phase-1],q);
+    if(reeling(e)){const u=clamp(q/.2,0,1);return blend(e.reel.from,sample(s.stagger,q),u*u*(3-2*u))}
+    return {};
+  }
+  const n=e.hits.filter(h=>h<=atk).length,last=e.hits.length-1,blow=i=>s.moves[e.warnings[i]],from=e.hits[n-1]||0;
+  if(n>last)return sample(blow(last),1+(atk-from)/(e.end-from),true);
+  // A follow-up starts from the blow that just landed, not from rest.
+  const track=n?[[0,blow(n-1).find(k=>k[0]===1)[1]],...blow(n).slice(1)]:blow(n);
+  return sample(track,(atk-from)/(e.hits[n]-from),true);
+}
+function stageJoints(e,atk=e.atk){
+  const s=staged(e);if(!s)return null;
+  const key=stageKey(e,atk),add=(pose,w)=>{for(const k in pose){const v=key[k]??=[0,0,0,0,0];key[k]=v.map((n,i)=>n+w*(pose[k][i]||0))}};
+  if(!reducedEffects&&e.revealTime==null){
+    const t=G.t-(e.atk-atk)+(e.seed||0),calm=atk?Math.max(.3,1-atk/.3,1-(e.end-atk)/.3):1; // breathing never blurs a tell
+    for(const [curve,pose] of s.idle)add(pose,calm*PULSE[curve](t));
+    if(e.hurt)add(s.flinch,Math.min(1,e.hurt/.15));
+  }
+  const rest=e.x-foeFront(e);
+  return RigDetail.solve(RIG.chars[e.rig],key,(rest-HX)/foeScale(e)-2);
+}
+// Where a point fixed to a bone is drawn, in lane coordinates.
+function stagePoint(e,bone,point){
+  const [x,y]=RigDetail.point(RIG.chars[e.rig],bone,point,{clip:"strike",amp:0,joints:stageJoints(e)}),[gx,gy]=RIG.master.ground,k=foeScale(e);
+  return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(e.revealTime==null?e.focusY||0:0)+(y-gy)*k};
+}
+const stageContact=e=>stagePoint(e,staged(e).contact[e.colossal[e.phase-1].point],e.contact);
 // ---- Timing contract (GAME-01b) ----
 // Everything runs on e.atk, game-time seconds since the windup began. Drawing reads these values and decides nothing.
 // attackBeat(e): the beat in progress, or null. at = when the blow is due, from/until = its contact interval, windup = 0..1.
@@ -348,7 +387,7 @@ const rigPose=(e,atk,t)=>e.rig==="frost_wyrm"?wyrmPose(e,atk,t):null;
 function strikePoint(e,atk=e.atk){
   if(!RIG.master||!RIG.chars[e.rig])return null;
   const L=enemyLoadout(e),t=G.t-(e.atk-atk),focused=!!e.colossal&&!!e.p.chapter,pose=attackPose(e,atk),[gx,gy]=RIG.master.ground;
-  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e,atk,t),only:L.weapon?["weapon"]:null});
+  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",joints:stageJoints(e,atk),pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e,atk,t),only:L.weapon?["weapon"]:null});
   if(!ly)return null;
   const base=new DOMMatrix().translateSelf(e.x+e.ko+(e.step||0),GY+(focused?e.focusY||0:0)).scaleSelf(-e.size,e.size)
     .multiplySelf(actorShift(e,pose,t,focused)).scaleSelf(RIG_K,RIG_K).translateSelf(-gx,-gy);
@@ -616,17 +655,13 @@ function drawEnemy(c,e,t,noBar,ink){
   c.save();
   const focused=e.colossal&&e.p.chapter&&!e.dead;
   if(focused){
-    c.beginPath();c.rect(-VIEW_W,-GY*3,VIEW_W*4,GY*4);c.clip();
+    c.beginPath();c.rect(-VIEW_W*2,-GY*3,VIEW_W*6,GY*4);c.clip();
     c.translate(0,e.focusY);
   }
   pullIntoVoid(c,e,dx,GY);c.translate(dx,GY-hop);
   const s=e.size;c.scale(-s,s); // face left
   if(e.revealTime!=null){
-    if(e.p.chapter==="W1"&&!reducedEffects){
-      const heel=(rigPt(e.rig,"feet")[0]-RIG.master.ground[0])*RIG_K;
-      c.translate(heel,0);c.rotate(-.36*clamp(e.revealTime/.96,0,1)**2);c.translate(-heel,0);
-    }
-    c.globalAlpha=clamp((1.8-e.revealTime)/.35,0,1);
+    c.globalAlpha=clamp((REVEAL_T-e.revealTime)/.35,0,1);
   }else if(e.dead>0&&RIG.chars[e.rig]?.acts?.defeat){ // collapses where it stands
     c.globalAlpha=clamp((1-e.dead/.6)/.3,0,1);
   }else if(e.dead>0){ // launched back, tips over and shrinks away (local x is mirrored: negative = screen right)
@@ -639,11 +674,11 @@ function drawEnemy(c,e,t,noBar,ink){
   if(RIG.master&&e.rig&&RIG.chars[e.rig]){
     const pose=attackPose(e),m=actorShift(e,pose,t,focused);
     c.transform(m.a,m.b,m.c,m.d,m.e,m.f);
-    const act=actPose(e),clip=act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
+    const joints=stageJoints(e),act=actPose(e),clip=joints||act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
-      filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
+      filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();

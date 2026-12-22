@@ -210,7 +210,7 @@ def design_gain(now,old):
 def art_source(id):
  # Everything that decides the neutral drawing. Labels, tuning and animation keys
  # stay out, so gameplay edits keep a pass and an unknown field drops it.
- skip={'id','enemy','combat','colossal','points','motion','prepare','parents','acts'}
+ skip={'id','enemy','combat','colossal','points','motion','prepare','parents','acts','limbs','stage'}
  h=hashlib.sha256(json.dumps({k:v for k,v in chars[id].items() if k not in skip},sort_keys=True).encode())
  for folder in ('parts','close'):
   for p in sorted((parts_dir(id).parent/folder).glob('*.png')):

@@ -202,27 +202,27 @@ def act_issues(id):
 def test_joints():
  import cmath
  id='the_colossus';c=chars[id];saved=c.get('parents')
- nested=dict(arm_near='cuirass',fist_near='arm_near',arm_far='cuirass',fist_far='arm_far')
- angles=dict(cuirass=12,arm_near=-31,fist_near=17)
+ nested=dict(arm_near='cuirass',ulna_near='arm_near',arm_far='cuirass',ulna_far='arm_far')
+ angles=dict(cuirass=12,arm_near=-31,ulna_near=17)
  try:
   c.pop('parents',None)
-  rest=render(id).tobytes();loose=render(id,only='fist_near',angles=angles)
+  rest=render(id).tobytes();loose=render(id,only='ulna_near',angles=angles)
   assert joint_issues(id)==[]
   c['parents']=nested
-  assert joint_issues(id)==[] and chain(c,'fist_near')==['cuirass','arm_near','fist_near']
+  assert joint_issues(id)==[] and chain(c,'ulna_near')==['cuirass','arm_near','ulna_near']
   assert render(id).tobytes()==rest==render(id,angles={'jaw':0}).tobytes()
   # Same turns composed independently as complex numbers.
-  a,b,d=[complex(*c['bones'][k]) for k in chain(c,'fist_near')]
+  a,b,d=[complex(*c['bones'][k]) for k in chain(c,'ulna_near')]
   turn=lambda deg:cmath.rect(1,math.radians(deg))
   want=a+turn(12)*((b-a)+turn(-31)*(d-b))
-  x,y,total=joint(c,'fist_near',angles)
+  x,y,total=joint(c,'ulna_near',angles)
   assert abs(complex(x,y)-want)<1e-9 and total==-2
-  assert render(id,only='fist_near',angles=angles).tobytes()!=loose.tobytes()
-  c['parents']=dict(nested,cuirass='fist_near')
+  assert render(id,only='ulna_near',angles=angles).tobytes()!=loose.tobytes()
+  c['parents']=dict(nested,cuirass='ulna_near')
   assert any('cycle' in e for e in joint_issues(id))
   c['parents']=dict(jaw='jaw');assert any('cycle' in e for e in joint_issues(id))
   c['parents']=dict(jaw='absent');assert joint_issues(id)==['unknown joint absent']
-  c['parents']=dict(fist_near='boot_far');assert joint_issues(id)==['fist_near pivot disconnected from boot_far']
+  c['parents']=dict(ulna_near='boot_far');assert joint_issues(id)==['ulna_near pivot disconnected from boot_far']
  finally:
   c.pop('parents',None)
   if saved is not None:c['parents']=saved
@@ -273,19 +273,24 @@ def test_close():
  import assemble
  id='the_colossus';saved=chars[id];real=assemble.parts_dir
  h=master['ground'][1]-body_points('samurai')['bar'][1];points=body_points(id)
- rest=render(id).tobytes();plain=phase_crop(id,saved['colossal'][0],0,points,h)
+ rest=render(id).tobytes()
  with tempfile.TemporaryDirectory() as tmp:
-  tmp=Path(tmp);shutil.copytree(root/'characters'/id,tmp/id)
+  tmp=Path(tmp);shutil.copytree(real(id),tmp/id/'parts')
   folder=tmp/id/'close';folder.mkdir(exist_ok=True);parts=tmp/id/'parts'
   c=chars[id]=sources[id]=copy.deepcopy(saved)
   assemble.parts_dir=globals()['parts_dir']=lambda k:parts if k==id else real(k)
   try:
+   # Isolate the heel so neighbouring layers cannot set the crop resolution.
+   c.pop('close',None)
+   c['colossal'][0]['omit']=[k for k in c['draw_order'] if k!='boot_near']
+   plain=phase_crop(id,c['colossal'][0],0,points,h)
    boot=Image.open(parts/'boot_near.png')
    def sharp(name,scale=12):
-    boot.resize(tuple(n//S*scale for n in boot.size),Image.Resampling.LANCZOS).save(folder/(name+'.png'))
+    base=Image.open(parts/'boot_far.png') if name=='boot_far' else boot
+    base.resize(tuple(n//S*scale for n in base.size),Image.Resampling.LANCZOS).save(folder/(name+'.png'))
    for name in ('boot_near','boot_far'):sharp(name)
    Image.new('RGBA',(120,120),'red').save(folder/'pin.png')
-   c['close']={'boot_near':{'scale':12},'boot_far':{'scale':12},'pin':{'over':'boot_near','size':[10,10],'anchor':[-25,-44],'scale':12}}
+   c['close']={'boot_near':{'scale':12},'boot_far':{'scale':12},'pin':{'over':'boot_near','size':[10,10],'anchor':[-8,-2],'scale':12}}
    boot.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(parts/'boot_worn.png')
    c['parts']['boot_worn']=dict(c['parts']['boot_near']);c['colossal'][1]['swap']={'boot_near':'boot_worn'}
    assert close_issues(id)==[],close_issues(id)
@@ -314,11 +319,11 @@ def test_close():
    fails('no part',lambda:c['close'].update(ghost={'over':'absent','scale':8}))
    fails('unknown slot',lambda:c['colossal'][0].update(swap={'absent':'boot_worn'}))
    fails('separate part',lambda:c['colossal'][0].update(swap={'boot_near':'boot_far'}))
-   fails('silhouette',lambda:c['close'].update(chain={'over':'boot_near','size':[70,76],'anchor':[60,16],'scale':12}))
+   fails('silhouette',lambda:c['close'].update(chain={'over':'boot_near','size':[45,24],'anchor':[60,16],'scale':12}))
    (folder/'chain.png').unlink();master['close_budget_mb']=1
    try:assert any('MB' in e for e in close_issues(id))
    finally:master['close_budget_mb']=48
-   boot.transpose(Image.Transpose.FLIP_LEFT_RIGHT).resize((840,912)).save(folder/'boot_near.png')
+   boot.transpose(Image.Transpose.FLIP_LEFT_RIGHT).resize((540,288)).save(folder/'boot_near.png')
    assert close_issues(id)==['boot_near close layer changes the silhouette']
   finally:chars[id]=sources[id]=saved;assemble.parts_dir=globals()['parts_dir']=real
  print('Close layer fixtures passed')
@@ -360,7 +365,7 @@ anatomy={
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'back','coil','flank','loop','breast','neck','throat','spines','skull','shelf','crest','maw','gular','jaw_far','jaw','tail','tail_mid','tail_tip','fan_low','fan_top','fan_mid','cuff'},
- 'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near'},
+ 'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near','thigh_far','shin_far','thigh_near','shin_near','pelvis','core','cage','door','skull','brow','ulna_far','ulna_near','digit_a','digit_b','digit_c','digit_d','thumb','fingers_near'},
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'boot_far','boot_near','helm','bud','breast','gauntlet','lance'},

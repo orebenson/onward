@@ -486,9 +486,9 @@ function updateFx(dt){
       // Zoom around the shared ground line. Keep both hero and full rig in view.
       const min=Math.min(HX-70,boss.x-(right-RIG.master.ground[0])*k);
       const max=boss.x-(left-RIG.master.ground[0])*k;
-      const fall=boss.p.chapter==="W1"&&!reducedEffects?(RIG.master.ground[1]-top)*k*.34:0;
-      pan=(min+max+fall-W)/2;
-      target=Math.max(target,(max+fall-min)/(.85*VIEW_W)-1);
+      const slump=boss.p.chapter==="W1"?(RIG.master.ground[1]-top)*k*.16:0; // the falling head and hand slide past the rest pose
+      pan=(min-slump+max-W)/2;
+      target=Math.max(target,(max+slump-min)/(.85*VIEW_W)-1);
     }
   }
   const ease=G.reveal&&reducedEffects?1:1-Math.exp(-dt*4);

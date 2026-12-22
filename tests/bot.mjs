@@ -1349,6 +1349,35 @@ async function giantPalm(){
 
 async function worldOne(){
   const {check}=bot;
+  // Walk every clock of a staged phase: joints stay connected, nothing jumps between frames, each blow lands on the hero.
+  const stagedMotion=e=>{
+    const c=RIG.chars[e.rig],L=enemyLoadout(e),rest=e.x+e.ko+(e.step||0)-foeFront(e),ends=Object.keys(c.limbs);
+    const pose=()=>Object.fromEntries(rigLayers(L,{clip:"strike",pose:0,joints:stageJoints(e)}).map(([,v,M])=>[v.bone,M]));
+    const walk=(set,steps,name)=>{let old;for(let i=0;i<=steps;i++){
+      set(i/steps);const P=pose();
+      for(const end of ends){const low=c.limbs[end][1],o=c.bones[end],p=c.bones[low],q=P[low].transformPoint(new DOMPoint(o[0]-p[0],o[1]-p[1]));check(Math.hypot(q.x-P[end].e,q.y-P[end].f)<.01,"Loose "+end)}
+      if(old)for(const k in P)check(Math.hypot(P[k].e-old[k].e,P[k].f-old[k].f)<22,name+" jumped at "+[k,i,e.phase]);
+      old=P;
+    }};
+    const save=[e.cd,e.cycle,e.atk,e.hit],reduced=reducedEffects;reducedEffects=true;
+    e.atk=e.cycle=0;walk(q=>{e.cd=e.cdMax*(1-q)},30,"Handoff");
+    for(let j=0;j<2;j++){
+      beginAttack(e);const {warnings:names,hits,end}=e;
+      walk(q=>{e.atk=Math.max(.0001,q*end);e.hit=hits.filter(h=>h<=e.atk).length},Math.round(end*60),names.join());
+      for(const [i,at] of hits.entries()){
+        e.atk=at;e.hit=i+1;
+        const limb={STOMP:"boot_near",QUAKE:"boot_near",FIST:"fist_far",SWEEP:"fist_far",COMBO:"fist_far",CRUSH:"fingers_near","DELAYED FIST":"thumb"}[names[i]];
+        if(limb){
+          const M=pose()[limb],v=c.parts[limb],xs=[0,v.size[0]].flatMap(x=>[0,v.size[1]].map(y=>M.transformPoint(new DOMPoint(x-v.anchor[0],y-v.anchor[1])).x)),x=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+          check(x>Math.min(...xs)-6&&x<Math.max(...xs)+6,names[i]+" missed the hero "+[x,...xs]);
+        }
+        check(Math.abs(partImpact(e).x-rest)<=3*foeScale(e)+.01,"Contact left the lane");
+      }
+      e.hit=0;e.atk=hits[0]*.7;const from=stageKey(e);breakCast(e);
+      const now=stageKey(e);check([...new Set([...Object.keys(from),...Object.keys(now)])].every(b=>[0,1,2,3].every(n=>Math.abs((from[b]?.[n]||0)-(now[b]?.[n]||0))<.01)),"Stagger jumped");walk(q=>{e.cd=e.cdMax*(1-q)},90,"Stagger");
+    }
+    reducedEffects=reduced;[e.cd,e.cycle,e.atk,e.hit]=save;e.reel=null;
+  };
   await rigLoad("runic_ascendant");
   const id="the_colossus",phases=RIG.chars[id].colossal;
   const views=[];
@@ -1372,6 +1401,7 @@ async function worldOne(){
           G.hs="home";G.inv=0;
         }
       }
+      stagedMotion(e);
       heroHit(e,i%3);check(G.enemies.length===1,"Unexpected summon");
     }
     beginAttack(e);e.hp=-1;killEnemy(e);updateFx(1);render();
@@ -2828,7 +2858,7 @@ async function threadCutter(){
 
 // Fresh campaign profiles. Stop before the first respawn can spend points.
 // Drive only player actions, preserving travel, damage, drops and simulation time.
-// Nest the Colossus arms in memory and leave every other rig untouched.
+// Rebuild a loose Colossus and nest only its arms in memory. Every other rig stays untouched.
 function nestedJoints(){
   const {check}=bot,near=(a,b)=>Math.abs(a-b)<1e-6,mat=M=>[M.a,M.b,M.c,M.d,M.e,M.f];
   const pose=(L,o)=>Object.fromEntries(rigLayers(L,o).map(([im,v,M])=>[v.bone,M]));
@@ -2843,10 +2873,11 @@ function nestedJoints(){
       legacy++;
     }
   const id="the_colossus",c=RIG.chars[id],L=enemyLoadout({rig:id}),strike={clip:"strike",pose:1,t:0};
-  const before=pose(L,strike),front=strikeFront(L,"slam"),tip=[c.bones.fist_near[0]+20,c.bones.fist_near[1]+9];
+  const front=strikeFront(L,"slam"),tip=[c.bones.fist_near[0]+20,c.bones.fist_near[1]+9];
   const saved=c.parents,frontKey=Object.keys(GEO).find(k=>k[0]==="s"&&k.includes(id));
   let after,nestedFront,contact;
   try{
+    c.parents={};const before=pose(L,strike);
     c.parents={arm_near:"cuirass",fist_near:"arm_near",arm_far:"cuirass",fist_far:"arm_far"};
     delete GEO[frontKey];
     after=pose(L,strike);nestedFront=strikeFront(L,"slam");
@@ -2873,51 +2904,23 @@ function nestedJoints(){
     if(saved)c.parents=saved;else delete c.parents;
     delete GEO[frontKey];
   }
-  check(strikeFront(L,"slam")===front,"Legacy strike reach changed");
+  check(strikeFront(L,"slam")===front,"Strike reach not restored");
   return {legacy,front,nestedFront,contact};
 }
 
-// Author a sharp Colossus boot, a pinned overlay and a cracked fist in memory. Nothing ships with close art yet.
+// Give a Colossus stripped of its own close art and motion a marked boot, a pinned overlay and cracked alternates in memory.
 async function closeLayers(){
   const {check}=bot,id="the_colossus",c=RIG.chars[id],ink="#201726";
   const draw=(w,h,k,paint)=>{const im=document.createElement("canvas");im.width=w*k;im.height=h*k;const g=im.getContext("2d");g.scale(k/4,k/4);g.lineJoin=g.lineCap="round";paint(g);return im};
   const shape=(g,d,fill,line=0)=>{const p=new Path2D(d);if(fill){g.fillStyle=fill;g.fill(p)}if(line){g.lineWidth=line;g.strokeStyle=ink;g.stroke(p)}};
-  const rivet=(g,x,y,r=5)=>{shape(g,`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,"#8a4f1d",3);shape(g,`M${x-r*.5} ${y-r*.2}a${r*.6} ${r*.6} 0 0 1 ${r*.7} ${-r*.5}`,"#ffe5a0")};
-  const crop=(g,im)=>{g.globalCompositeOperation="destination-in";g.drawImage(im,0,0)};
-  const boot=draw(70,76,24,g=>{
-    shape(g,"M0 0H280V304H0Z","#586588");
-    shape(g,"M112 180L165 140 168 206 118 234Z M168 208L258 224 262 250 150 232Z","#30335a");
-    shape(g,"M36 150L58 150 48 250 26 250Z","#a9c1cf");
-    for(let i=0;i<4;i++)shape(g,`M${34+i*30} ${170+i*7}h26l-5 22h-22Z`,i%2?"#6f7ea3":"#46517a",3);
-    for(let i=0;i<7;i++)shape(g,`M${70+i*20} ${246-i*2}l6 -14 6 14v14h-12Z`,"#7d8db0",2.5);
-    shape(g,"M22 212L88 246 250 224",null,10);
-    shape(g,"M174 168L182 190 196 184 204 206 222 204 230 218",null,3);
-    shape(g,"M176 172L183 193 196 188 203 209",null,0);
-    shape(g,"M8 262H274V280H8Z","#ee9b35",4);shape(g,"M8 262H274V267H8Z","#ffe5a0");shape(g,"M8 275H274V280H8Z","#9a5522");
-    for(let i=0;i<9;i++)rivet(g,28+i*21,271);
-    shape(g,"M130 8L198 60 180 146 104 182 22 144 8 66Z","#99502a",15);
-    shape(g,"M22 68L104 118 186 72 184 90 104 136 24 88Z","#ee9b35",3);
-    for(let i=0;i<4;i++){rivet(g,34+i*17,88+i*9);rivet(g,174-i*15,88+i*8)}
-    shape(g,"M232 234L254 257 232 279 210 257Z","#5d2c1c",7);shape(g,"M232 243L246 257 232 271 218 257Z","#ff7230",3);shape(g,"M232 243V257H218Z","#fff4da");
-    shape(g,"M22 140L16 212 8 296H272L258 224 168 208 172 148",null,16);
-    shape(g,"M130 8L198 60 180 146 104 182 22 144 8 66Z",null,15);
-    crop(g,RIG.imgs[id+"/boot_near"]);
-  });
-  const pins=draw(20,12,24,g=>{for(const x of [14,40,66]){shape(g,`M${x-9} 12h18v24h-18Z`,"#c8d8e2",4);shape(g,`M${x-6} 15h5v18h-5Z`,"#fff")}});
   // Damage shows at ordinary resolution too, so the reveal keeps it.
-  const fist=k=>draw(66,71,k,g=>{
-    g.drawImage(RIG.imgs[id+"/fist_far"],0,0);
-    shape(g,"M96 134L118 160 104 184 132 214 122 268 150 268 148 208 124 178 136 158 118 132Z","#ff7230",6);
-    if(k>4){
-      shape(g,"M108 140L125 160 113 182 140 212 137 262",null,0);g.lineWidth=5;g.strokeStyle="#ffe5a0";g.stroke(new Path2D("M108 140L125 160 113 182 140 212 137 262"));
-      for(let i=0;i<5;i++)rivet(g,62+i*30,104-i*2);
-      for(let i=0;i<3;i++)shape(g,`M${168+i*14} ${150+i*16}l12 -5 5 10 -10 8Z`,"#7d8db0",3);
-      shape(g,"M228 172L250 195 228 217 206 195Z","#5d2c1c",7);shape(g,"M228 181L242 195 228 209 214 195Z","#ff7230",3);shape(g,"M228 181V195H214Z","#fff4da");
-    }
-    crop(g,RIG.imgs[id+"/fist_far"]);
-  });
-  const heart=k=>draw(44,44,k,g=>{g.drawImage(RIG.imgs[id+"/heart"],0,0);shape(g,"M88 30L100 62 84 88 104 112 90 148","#fff4da",6)});
-  const art={boot_near:boot,toe_pins:pins,fist_worn:fist(24),heart_open:heart(24)};
+  const marked=(part,k)=>{const [w,h]=c.parts[part].size;return draw(w,h,k,g=>{
+    g.drawImage(RIG.imgs[id+"/"+part],0,0);
+    shape(g,`M${w*2} 0L${w*2.6} ${h*1.4} ${w*1.6} ${h*2.2} ${w*2.4} ${h*4}`,null,k>4?9:14);
+    g.globalCompositeOperation="destination-in";g.drawImage(RIG.imgs[id+"/"+part],0,0);
+  })};
+  const pins=draw(20,12,24,g=>{for(const x of [14,40,66]){shape(g,`M${x-9} 12h18v24h-18Z`,"#c8d8e2",4);shape(g,`M${x-6} 15h5v18h-5Z`,"#fff")}});
+  const art={boot_near:marked("boot_near",24),toe_pins:pins,fist_worn:marked("fist_far",24),heart_open:marked("heart",24)};
   const net=window.fetch,decode=window.createImageBitmap,shut=ImageBitmap.prototype.close;
   const live=new Map();let bytes=0,peak=0,asked=[],missing=new Set();
   window.fetch=(u,o)=>{
@@ -2934,7 +2937,8 @@ async function closeLayers(){
     check(false,"Close layers never loaded");
   };
   const snap=name=>{bot.draw();const d=ctx.getImageData(0,0,cv.width,cv.height).data;let h=0;for(let i=0;i<d.length;i++)h=Math.imul(h^d[i],16777619);return h};
-  const plain={phases:c.colossal,parts:c.parts};
+  const shippedFist=RIG.imgs[id+"/fist_worn"],omits=[,,["cuirass","fist_far","arm_far"],["cuirass","fist_far","arm_far","skull","jaw","crown"]];
+  const plain={phases:c.colossal,parts:c.parts,close:c.close,stage:c.stage};
   const start=()=>{
     Object.assign(G,{hx:HX,hs:"home",dist:16000,nextSpawn:Infinity,nextBoss:16500,hp:stats.maxHp,dead:0,reveal:null,shake:0,zoom:0,pullback:0,pan:0});
     G.parts=[];G.floats=[];G.fx=[];G.shots=[];G.loot=[];G.t=G.hurt=G.killFlash=0;
@@ -2943,10 +2947,11 @@ async function closeLayers(){
   const phase=(e,n)=>{e.hp=e.maxHp*c.colossal[n-1].at;updateColossal(e);G.parts=[];updateFx(5);G.bossCard=null};
   const out={};
   try{
-    RIG.imgs[id+"/fist_worn"]=fist(4);
-    RIG.imgs[id+"/heart_open"]=heart(4);
+    delete c.close;delete c.stage;
+    RIG.imgs[id+"/fist_worn"]=marked("fist_far",4);
+    RIG.imgs[id+"/heart_open"]=marked("heart",4);
     c.parts={...plain.parts,fist_worn:{...plain.parts.fist_far},heart_open:{...plain.parts.heart}};
-    c.colossal=plain.phases.map((p,i)=>i?{...p,swap:{fist_far:"fist_worn",...(i===3&&{heart:"heart_open"})}}:p);
+    c.colossal=plain.phases.map(({swap,omit,...p},i)=>i?{...p,...(omits[i]&&{omit:omits[i]}),swap:{fist_far:"fist_worn",...(i===3&&{heart:"heart_open"})}}:p);
     // Reference frames before any close art is declared.
     let e=start();const ref=snap("plain-1");check(ref===snap()&&!asked.length,"Unstable reference frame");
     phase(e,2);const refSwap=snap("plain-2");
@@ -2973,7 +2978,7 @@ async function closeLayers(){
     die();G.dead=0;bot.draw();check(!live.size,"Fallback leak");
     missing=new Set();
     // Skip what does not fit.
-    const budget=RIG.master.close_budget_mb;RIG.master.close_budget_mb=13;
+    const budget=RIG.master.close_budget_mb;const mbOf=(w,h)=>w*h*24**2*4/2**20;RIG.master.close_budget_mb=mbOf(...c.parts.boot_near.size)+mbOf(20,12)+.5;
     e=start();bot.draw();check(held()==="boot_near,toe_pins","Budget ignored: "+held());RIG.master.close_budget_mb=budget;
     die();G.dead=0;bot.draw();
     // Retries, half of them abandoned while files are still loading.
@@ -2988,9 +2993,17 @@ async function closeLayers(){
     out.retries=marks.length;out.requests=asked.length;out.peakMB=+(peak/2**20).toFixed(1);
   }finally{
     window.fetch=net;window.createImageBitmap=decode;ImageBitmap.prototype.close=shut;
-    c.parts=plain.parts;c.colossal=plain.phases;delete c.close;delete RIG.imgs[id+"/fist_worn"];delete RIG.imgs[id+"/heart_open"];
+    Object.assign(c,{parts:plain.parts,colossal:plain.phases,close:plain.close,stage:plain.stage});
+    delete RIG.imgs[id+"/heart_open"];RIG.imgs[id+"/fist_worn"]=shippedFist;
   }
-  start();check(snap()!==0&&!held(),"Shipped rig uses close art");
+  // The shipped Colossus: every phase loads its files, and the whole fight stays inside the budget.
+  const e=start();out.shipped=[];
+  for(let n=1;n<=4;n++){
+    if(n>1)phase(e,n);bot.draw();for(let i=0;i<300&&!Object.values(CLOSE.held).every(l=>l.im);i++)await new Promise(r=>setTimeout(r,20));
+    const mb=Object.values(CLOSE.held).reduce((sum,l)=>sum+l.im.width*l.im.height*4,0)/2**20;out.shipped.push(+mb.toFixed(1));
+    check(mb>0&&mb<=RIG.master.close_budget_mb,"Shipped close art "+n+" "+mb);
+  }
+  G.enemies=[];bot.draw();check(!held(),"Shipped close art kept");
   return out;
 }
 
