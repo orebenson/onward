@@ -53,7 +53,8 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 |---|---|
 | Early giant, large area foes (6, 7) | REG-03 and REG-04 |
 | Area modifiers, Blood Moon, percentage hits (9, 10) | REG-08 |
-| Variety within a 1 km area, pace of the darkness (12, 13). Recommended: a palette and part shift halfway plus one landmark, and keep the new pace | Nothing. Best settled before REG-07 |
+| Variety within a 1 km area, pace of the darkness (12, 13). Recommended: a palette and part shift halfway plus one landmark, and keep the new pace | Nothing. Best settled before REG-10a |
+| Is "Skullpike Camp" the right name for the new goblin area (14)? | Nothing |
 | Which bigger creature workflow changes to make. Recommended: two agents per creature, then a shared capture tool and one pose player ([options](plans/enemy-art.md#what-the-pilots-cost-flow-01)) | Nothing. Best settled before the next creature ticket (ART-12) |
 | Reference track: what you like about it | Nothing. Final listening is MUS-05 |
 
