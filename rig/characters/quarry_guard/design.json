@@ -1,0 +1,143 @@
+{
+  "source": "6aac59b818cb6ce7b814cae0d9cdf3d3c41aeae3860661673fbce5d4b3631e08",
+  "framing": {
+    "scale": 4.8,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        162,
+        178
+      ],
+      "strike": [
+        190,
+        182
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ad7adc46aff68cecdbcdfc54f98a4b2ef729d4e1cb24556f1534e555309cc111",
+      "result": "pass",
+      "notes": "Notched dome and downward tapering spike frame the hunched body."
+    },
+    "greyscale": {
+      "render": "2aa34558afdee1d6561f65aa165fc8c977ddd6dece65e331b2c664dd86a477bd",
+      "result": "pass",
+      "notes": "Face lamp stays brightest above dark vents and recessed breast."
+    },
+    "full": {
+      "render": "052b5ec2d26268bc5eff218337a8d538e19dcedac74a0c2ad03e059f50e500d3",
+      "result": "pass",
+      "notes": "Stepped shin armour and a split pauldron carry the weight to the linked gauntlet."
+    },
+    "phone": {
+      "render": "64bfe9e12136347520410ec403d05cd2d68b63ad14757b11d315d6fd1e0ce213",
+      "result": "pass",
+      "notes": "Both grips and the chipped blade remain separate at gameplay size."
+    },
+    "before-after": {
+      "render": "e1af5f970957f2b4aa197f8fcc37e827c84cabab1df34f6ca5f5670339d076fd",
+      "result": "pass",
+      "notes": "Compared to the old single glove and flat shoes, distinct fingers and fitted toe blocks survive reduction."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "B1",
+          "what": "Low split dome under a projecting brim instead of the horned Iron Behemoth."
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Inset shin under a deep bent elbow instead of the donor\u2019s hanging square fist."
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Lens nested in copper ring over a leather band, vents recessed below the visor."
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Riven shoulder slab overlaps thick leather suspension and the inset slotted pin."
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "The two hoops sandwich a pin set into the dark collar of the pick."
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Bright headlamp pulls focus above shaded chin vents behind the shoulder."
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Chip interrupts pale steel edge below flat hammer face."
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Stone split runs into the recess surrounding a brass fastener."
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Front glove feeds into a banded socket above the tapering point in the single field view."
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Air gap between shin and bright sharpened spike leaves the downward strike clear."
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Segmented fingers close below a separate thumb in place of the round palm."
+        },
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Cut toe blocks with bright facets replace plain shoes."
+        }
+      ]
+    }
+  }
+}
