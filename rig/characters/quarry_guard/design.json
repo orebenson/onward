@@ -1,0 +1,151 @@
+{
+  "source": "d3091fa1bd66b579d8383381df9dae318c421042e9986525dbf6ecbbb281747d",
+  "framing": {
+    "scale": 4.8,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        162,
+        178
+      ],
+      "strike": [
+        190,
+        182
+      ],
+      "look": [
+        125,
+        53
+      ],
+      "bar": [
+        107,
+        -18
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ad7adc46aff68cecdbcdfc54f98a4b2ef729d4e1cb24556f1534e555309cc111",
+      "result": "pass",
+      "notes": "Notched dome and downward tapering spike frame the hunched body."
+    },
+    "greyscale": {
+      "render": "386ec8ed4b11feb4d83e67a9df36bc604df7287eed6c25135eaf01a43bf342eb",
+      "result": "pass",
+      "notes": "Face lamp stays brightest above dark vents and recessed breast."
+    },
+    "full": {
+      "render": "c116f68d00068db3131f5a21770eaa2f5ab3afb747b43768d7ee578746b7853c",
+      "result": "pass",
+      "notes": "Stepped shin armour and a split pauldron carry the weight to the linked gauntlet."
+    },
+    "phone": {
+      "render": "dbc24661fad1a87739b0c8fe15b7d4df66ef49be3ae1f138d636e50e4b2dfa70",
+      "result": "pass",
+      "notes": "Both grips and the chipped blade remain separate at gameplay size."
+    },
+    "before-after": {
+      "render": "00ab6a9b605094f273e21529120863cdb354fc937e0db73aa8dadc5bafa35ad1",
+      "result": "pass",
+      "notes": "Compared to the old single glove and flat shoes, distinct fingers and fitted toe blocks survive reduction."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "B1",
+          "what": "Low split dome under a projecting brim instead of the horned Iron Behemoth."
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Inset shin under a deep bent elbow instead of the donor\u2019s hanging square fist."
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Lens nested in copper ring over a leather band, vents recessed below the visor."
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Riven shoulder slab overlaps thick leather suspension and the inset slotted pin."
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "The two hoops sandwich a pin set into the dark collar of the pick."
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Bright headlamp pulls focus above shaded chin vents behind the shoulder."
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Chip interrupts pale steel edge below flat hammer face."
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Stone split runs into the recess surrounding a brass fastener."
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Front glove feeds into a banded socket above the tapering point in the single field view."
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Air gap between shin and bright sharpened spike leaves the downward strike clear."
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Segmented fingers close below a separate thumb in place of the round palm."
+        },
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Cut toe blocks with bright facets replace plain shoes."
+        }
+      ]
+    }
+  }
+}

@@ -274,3 +274,11 @@ At 96 px the split roots and raised fork read separately from the Guard's boots 
 In muted 390×844 Chromium comparisons at 30 Hz, both grounded knife runs took one 5 HP hit on frame 50 at 1.50 s. The reduced-effects flying spear run stayed out of range and dealt 3 damage. Interruption and defeat during wind-up cancelled contact. Checked pause, reload, a fixed camera with particles hidden, Studio and Moves. The boss sheet covers big enemies only, so the field encounter supplied the motion review.
 
 Median renderer task CPU at 65% wind-up was 22.52 ms before and 22.64 ms after over 12 alternating samples per rig with pixel readback. Separate 210-frame runs peaked at 15.24 and 7.82 MB of JS heap. Collection timing varies and those figures exclude decoded textures. Shared host contention made wall-clock timing unreliable.
+
+## Quarry Guard (ART-07)
+
+The recessed lamp, split shoulder slab and copper pick collar replace the original flat planes. The first hammer poll crowded the visor. Opening that gap separated the silhouettes. The shoulder lifts before the elbow and both hands ride on the handle through the swing. At beat 1 the four joints from chest through pick return to zero together, putting the chipped point at the original strike socket (190, 182). No new collision surface or damage event.
+
+At 390×844 in Chromium, the raised hammer initially crossed the warning. Shortening the lift and reserving headroom at the bar socket cleared the arc. To repeat the review, use the seed 17 `greater` fixture at 12,000 m with Quarry Guard alone at hero reach minus two. Settle the camera with `updateFx(2)`. Compare scale knife on foot against thorn lance with Aether Seraph and reduced effects. Sample attack time at 0, 47%, 73% and 100% of windup and halfway through recovery. Freeze at 70%, release into hurt and inspect collapse separately. The bot checks early damage, the single hit, dodge, miss and recovery.
+
+A fixed-camera comparison before the final warning adjustment sampled 134 draws per version with particles cleared and forced canvas readback. Median and 95th percentile changed from 145 and 399 ms to 127 and 307 ms. Peak sampled JavaScript heap went from 5,094,252 to 5,101,548 bytes. Shared CPU load and readback dominate these measurements. They do not predict phone frame rate or include decoded textures.
