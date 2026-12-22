@@ -306,3 +306,10 @@ At 390×844 with particles cleared and the camera fixed, 60 readback samples per
 [Phone sequence](../../rig/reviews/art-17.png) · Rest, two stages of the crouch, the bound, contact, two stages of recovery, then a hit and the defeat. The ram lowers its head over four planted hooves, leaves the ground only during the bound and lands flat on the damage beat. The horn is a spiral of overlapping sheaths around a star, set over a layered fleece.
 
 The abyssFoes scenario checks that the muzzle meets the unchanged rush contact point and that all four soles stay at y=190 at five moments of the attack. It also passed the hit, dodge, out-of-range and stepping-back cases. Frame cost was not measured.
+
+
+## Abyssal One (ART-30)
+
+[Phone sequence](../../rig/reviews/art-30.png) · One row per phase, with the last image showing the full reveal. Two chained lashes of three joints end in ribbed suckers, four webbed anchors carry the mantle, and layered lids surround the eye. The effects no longer draw a second, enlarged limb over the rig.
+
+The worldFive scenario samples the rig on the live attack clock. Each lash tip lands within 5 rig units of the hero at its own damage beat, with its pad level on y=176, and returns to the same spot after recovery. Hit times, warnings and the one-second gap between the two limbs are unchanged.

@@ -3967,6 +3967,20 @@ async function worldFive(){
         e.cycle=j;beginAttack(e);
         check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
         check(e.warnings.join()===cues[i][j],"Cue "+e.warnings);
+        // Sample the shared rig clock without advancing combat. A planted tip
+        // must stay level even while its parent follows the mantle.
+        const rig=RIG.chars[id], near="limb_near_2", far="limb_far_2";
+        const atPoint=(t,b,point)=>RigDetail.point(rig,b,rig.points[point],{clip:"strike",amp:0,joints:stageJoints(e,t)});
+        for(const [n,t] of e.hits.entries()){
+          const outer=!i || (i===1&&!n);
+          const [x,y]=atPoint(t,outer?near:far,outer?"tentacle":"limb");
+          if(i<2){
+            const target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+            check(Math.abs(x-target)<5&&Math.abs(y-176)<.05,"Lash off contact "+[i,n,x,y,target]);
+          }
+          const rest=atPoint(e.end,near,"tentacle");
+          check(Math.hypot(rest[0]-206,rest[1]-176)<.05,"Outer pad slid after recovery");
+        }
         if(i===1)check(e.hits[1]-e.hits[0]>=.99,"Limbs not offset");
         for(const [n,at] of e.hits.entries()){
           e.atk=Math.max(e.atk,at-.06);render();
