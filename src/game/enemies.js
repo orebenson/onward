@@ -154,6 +154,7 @@ const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_ward
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.
 // Every foe there takes the chapter's row, wherever its home is, as in a later rank. World bosses are the gates.
+const CHAPTER_ROAD=25000; // here and not in save.js, because Rig Studio reads this file only
 const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=9;
 function chapterRow(at){
   const n=Math.min(CHAPTER_BLOCKS-1,Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK));
