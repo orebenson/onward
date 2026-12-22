@@ -310,7 +310,7 @@ anatomy={
  'abyssal_one':{'mantle','anchor_0','web_0','anchor_1','web_1','anchor_2','web_2','anchor_3','web_3','eye','hood','lid','limb_far','limb_far_1','limb_far_2','limb_near','limb_near_1','limb_near_2'},
  'hollow_moon':{'plinth','arm_far','crescent','lens','arm_near','shard'},
  'solar_sphinx':{'sun','tail','haunch','body','foreleg','head'},
- 'drowned_idol':{'base','arm_far','body','head','arm_near','chain'},
+ 'drowned_idol':{'base','leg','thigh','arm_far','elbow_far','fist','body','head','jaw','mask','water','crown','arm_near','elbow_near','anchor','grip','link_0','link_1'},
  'thunder_golem':{'leg_far','arm_far','leg_near','torso','head','arm_near'},
  'mountain_troll':{'leg_far','arm_far','leg_near','belly','head','arm_near'},
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},

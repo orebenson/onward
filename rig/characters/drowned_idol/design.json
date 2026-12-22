@@ -1,5 +1,5 @@
 {
-  "source": "8f2b13e3fc79806883561fed1878650ecc6a83f1851d23ecff61496ad7060b80",
+  "source": "310b3e573148f2d3345dd188bbf7466bcac31a0431a1219b0e79823a2bf584d9",
   "framing": {
     "scale": 1,
     "height": 44,
@@ -32,27 +32,27 @@
   },
   "views": {
     "silhouette": {
-      "render": "7763dd290e7c1ed1b161f135e7c583228a644df730ec6dbe5354b38614104aac",
+      "render": "3517348e2c8683045aad38746e917db922dd31b433cb7fd5c6601344e9a69322",
       "result": "pass",
       "notes": "A hunched seated giant leans on a two-fluked anchor, with open gaps under the arm and beside the shank."
     },
     "greyscale": {
-      "render": "f4de6d3fd110fddf08bb3b6101ecf44cdf983f20c2dca2f3c039619f6f0ae2c8",
+      "render": "26bd75f34035dc07b070c87b86ab3ccfb59403fc0bd18ca25a2d7d5ac503e25b",
       "result": "pass",
       "notes": "The pale mask with two bright tear streams stands out from the dark headcloth and hollow."
     },
     "full": {
-      "render": "694436ed8045858c5ca346125d240191deea09757ea8273a165dc3f014ca1a1f",
+      "render": "520da3fdacc2e491a483a5467508c0943baa21ca2c3daf56de241d58b0b02700",
       "result": "pass",
       "notes": "Coursed stone back, fluted shin, bound fist and anchor all read as separate load-bearing pieces."
     },
     "phone": {
-      "render": "553366b21cc4cdf260ed3087794bbd916d6384800a435dba246a9a00070880f6",
+      "render": "ebcc148ba7b4b39ab72007e077edc913ebeb17ce7ae1042249d9834a6e180313",
       "result": "pass",
       "notes": "The weeping mask, gold cuff and gem on the anchor stay clear at phone size."
     },
     "before-after": {
-      "render": "b2b52282a076406223ac844caa1bac65dd302b3f5a0632453fc25517acee7f88",
+      "render": "b5a422f7b2a18ba39854caf6d45cfd7dda92c950d09bb55219c67940aeb31700",
       "result": "pass",
       "notes": "A slab body and curved line for an anchor become a jointed statue gripping a forged anchor."
     },
@@ -62,7 +62,7 @@
       "notes": "The stepped gold bezel holds the drowned gem at the foot of the hammered iron shank."
     },
     "phase-2": {
-      "render": "b1098082cd8d3b453f247007fb4bc0228ecc802852452d19f18a7dd1a3546b9a",
+      "render": "e68720bc1e6108b9b7e79c658744d8c3a8814432595680ab60ee35d96cb5beff",
       "result": "pass",
       "notes": "Plated barnacles sit on the wrist above two forged links with weld seams."
     }

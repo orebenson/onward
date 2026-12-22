@@ -48,7 +48,7 @@ p.cel(tube([(112, 86), (132, 95), (146, 112)], [32, 28, 24]), deep, 5, 3.6, 3.5)
 for x, y in [(121, 84), (133, 92)]:
     p.ln([(x, y), (x+1, y+9), (x-5, y+18)], INK, 2.8)
     p.ln([(x+4, y+2), (x+5, y+9), (x, y+17)], deep[2], 2.4)
-p = joint('fore_far', 146, 112, 'arm_far')
+p = joint('elbow_far', 146, 112, 'arm_far')
 block(p, [134, 104, 156, 102, 159, 118, 155, 146, 130, 146, 131, 122], stone)
 for x, c in ((138, stone[2]), (144.5, INK), (151, stone[2])):
     p.ln([(x, 108), (x-.5, 124), (x-1, 142)], c, 3)
@@ -119,7 +119,7 @@ for x, y, l in [(111, 53, 34), (138, 51, 27)]:
     p.cel(cat([(x-3.4, y, 1), (x+3.4, y, 1), (x+4.4, y+l*.6), (x+1.4, y+l), (x-4, y+l*.8)]), water, 2.4, 2, 2.6)
 
 # ---- anchor, its links and the arm that throws it ----
-p = joint('anchor', 184, 110)
+p = joint('anchor', 180, 111, 'elbow_near')
 shank = [174, 174, 177, 118, 193, 118, 196, 174]
 p.cel(cat([(159, 144, 1), (166, 158), (179, 165), (191, 165), (204, 158), (211, 144, 1), (220, 164), (211, 182), (203, 188, 1), (168, 188, 1), (159, 182), (150, 164)]), rust, 5, 3.6, 3.6)
 p.ln([(155, 163), (163, 176), (177, 181.5), (193, 181.5), (207, 176), (216, 163)], INK, 3.2)
@@ -151,29 +151,29 @@ p.cel(cat([(47, 95, 1), (52, 89), (66, 93), (78, 86), (87, 88, 1), (77, 103), (5
 p.ln([(52, 82), (53, 71), (63, 64)], pale[2], 3)
 p.ln([(62, 84), (64, 74), (74, 71), (77, 80), (70, 82)], pale[0], 3.2)
 barnacle(p, 61, 59, 6)
-p = joint('fore_near', 118, 119, 'arm_near')
-p.cel(tube([(118, 119), (146, 122), (168, 114)], [30, 30, 24]), stone, 5, 3.8, 3.6)
+p = joint('elbow_near', 118, 119, 'arm_near')
+p.cel(tube([(118, 119), (146, 122), (172, 113)], [30, 30, 24]), stone, 5, 3.8, 3.6)
 block(p, [128, 103, 152, 101, 155, 119, 150, 137, 129, 137, 126, 119], gold, 4, 3, 3.3)
 for x, c in ((135, gold[0]), (141.5, gold[2]), (148, gold[0])):
     p.ln([(x-1, 107), (x+1, 119), (x-2, 133)], c, 3)
 p.ln([(112, 109), (109, 119), (113, 129)], stone[2], 3)
 
-p = joint('grip', 182, 110, 'anchor')
+p = joint('grip', 180, 111, 'anchor')
 block(p, [163, 101, 178, 96, 201, 98, 204, 111, 199, 125, 171, 126, 162, 119], pale, 4, 3.2, 3.5)
 for x in (176, 189):
     p.ln([(x, 101), (x+1, 112), (x-1, 123)], INK, 2.8)
     p.ln([(x+5, 103), (x+5.6, 113)], pale[2], 3)
 
-p = joint('fist', 143, 146)
-block(p, [125, 188, 124, 162, 131, 146, 152, 145, 159, 158, 159, 188], stone, 5, 3.6, 3.6)
+p = joint('fist', 143, 142, 'elbow_far')
+block(p, [125, 188, 124, 160, 131, 140, 152, 139, 159, 156, 159, 188], stone, 5, 3.6, 3.6)
 for i, x in enumerate((130.5, 136.5, 142.5, 148.5, 154)):
     p.ln([(x+(142-x)*.25, 150), (x, 160), (x, 186)], INK if i % 2 else stone[2], 3)
 for i, (x, y, a) in enumerate([(131, 165, 20), (142, 167.5, 0), (153, 165, -20)]):
     p.cel(ell(x, y, 8.6, 5, a), gold, 2, 1.7, 2.6)
     p.fill(ell(x, y, 4.6, 1.7, a), INK)
 
-DRAW = ['arm_far', 'fore_far', 'fist', 'base', 'kelp', 'body', 'leg', 'thigh', 'head', 'jaw',
-        'mask', 'water', 'crown', 'anchor', 'link_0', 'link_1', 'arm_near', 'fore_near', 'grip']
+DRAW = ['arm_far', 'elbow_far', 'fist', 'base', 'kelp', 'body', 'leg', 'thigh', 'head', 'jaw',
+        'mask', 'water', 'crown', 'anchor', 'link_0', 'link_1', 'arm_near', 'elbow_near', 'grip']
 
 
 def fine(p):
@@ -225,21 +225,21 @@ def fine(p):
             cup(*q)
     elif p.name.startswith('link'):
         ring(*LINKS[p.name])
-    elif p.name == 'fore_far':
+    elif p.name == 'elbow_far':
         for i, y in enumerate((109, 116, 123, 130, 137, 142)):   # courses of small wet masonry
             stroke([(134, y+1), (144, y+2.6), (156-max(0, i-3)*1.2, y)], INK, .8)
             stroke([(134.6, y+2.2), (144, y+3.8), (155-max(0, i-3)*1.2, y+1.4)], stone[2], .6)
             for x in (138+i % 2*4, 147+i % 2*3):
                 stroke([(x, y+2.4), (x-.3, y+8)], stone[0], .8)
     elif p.name == 'fist':
-        for i, y in enumerate((148.5, 151.6, 154.7, 157.8)):     # wrist courses
-            stroke([(130-i*.9, y+1), (142, y+2.6), (154+i*.7, y+.6)], stone[0] if i % 2 else INK, .8)
+        for i, y in enumerate((141.4, 144, 146.6, 149.2, 151.8, 154.4, 157)):     # wrist courses
+            stroke([(131.6-i*.75, y+1), (142, y+2.6), (152+i*.85, y+.6)], stone[0] if i % 2 else INK, .8)
         for x in (125.8, 137.8, 149.8):                  # chipped knuckles
             for i in range(5):
                 stroke([(x+1+i*1.7, 175.4), (x+.8+i*1.7, 185)], [stone[2], stone[0]][i % 2], .75)
             stroke([(x+1.4, 173.6), (x+4, 172.6), (x+7, 173.8)], pale[2], .9)
         for x, y, a in [(131, 165, 20), (153, 165, -20), (142, 167.5, 0)]:
-            ring(x, y, 8.8, 5.2, a)
+            ring(x, y, 8, 4.8, a)
         for q in [(141, 153, 5.6), (149.4, 152.4, 3.4), (133.6, 154.6, 2.7)]:
             cup(*q)
 
@@ -270,9 +270,10 @@ with sync_playwright() as driver:
         if p.parent:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0, 0, 0]
-        if name in ('anchor', 'fist', 'fore_far', 'link_0', 'link_1', 'grip', 'fore_near'):
+        if name in ('anchor', 'fist', 'elbow_far', 'link_0', 'link_1', 'grip', 'elbow_near'):
             fine(p)
             (root / 'close' / (name+'.png')).write_bytes(shot(p, (r-l)*16, (b-t)*16, f'{l-10} {t-10} {r-l} {b-t}'))
             rig['close'][name] = dict(scale=16)
     browser.close()
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')
+import pose  # noqa: E402  adds the stage keys
