@@ -31,7 +31,8 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Death** keeps the 500 m setback. Replaying it gives XP.
 - **Strong builds** may one-hit a region. That is a reward, not a fault.
 - **Buffs** are elite spice only, never the difficulty curve.
-- **After the last region** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff.
+- **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9.
+- **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
 
@@ -166,9 +167,9 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 **Decided · art standard (owner, 2026-12-21).** The owner approved the look of the ART-03, 04 and 05 pilots. All enemy art from now on keeps that standard. The rule is in [rig/AGENTS.md](../rig/AGENTS.md#art-detail-standard-owner-mandatory).
 
-**Decided · new enemies paused (owner, 2026-12-21).** Work on fixing existing creatures first. G5, W6, W7, W8, W9 and the releases that need them (R6–R11) are deferred, not cancelled. The ART queue continues.
+**Decided · nothing is paused (owner, 2026-12-22).** Creature art, new creatures and the endgame tickets are all active again at a low priority instead. This replaces the 2026-12-21 pause on new enemies and the 2026-12-22 pause on art.
 
-**Decided · all redraws are back (owner, 2026-12-21).** All 14 deferred redraws are active again, so all 27 shipped expansion creatures get rebuilt: 34 ART tickets in total. This replaces the 17-build budget below for existing creatures. New creatures stay paused.
+**Decided · all redraws are back (owner, 2026-12-21).** All 14 deferred redraws are active again, so all 27 shipped expansion creatures get rebuilt: 34 ART tickets in total. This replaces the 17-build budget below for existing creatures.
 
 **Decided · giant swords (owner, 2026-12-21).** Add a few ridiculously large swords for the hero. Done, and they keep their long reach.
 
@@ -374,16 +375,20 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 **Region rework** (see the [plan](plans/region-rework.md#region-rework-plan))
 
-- [ ] **1. Chapters against regions.** Fifteen chapter bosses are live every 500 m from 14.5 km, with foreshadowing from 12 km. That now falls inside regions 5–9. Greater enemies, marks, chapter gear and eight specials also depend on chapter wins. Options: (a) move the chapter to after region 9, (b) make chapter bosses the gates or mini-bosses of regions 6–9, (c) keep both on the same road. Also decide whether the planned R10 endless cycles give way to ranks.
+- [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [ ] **2. Which step between regions?** The smoothed table (×2.5 health) or something gentler. It makes regions 2–8 softer than today.
 - [ ] **3. Hero XP pace.** Owner not sure. Is the proposed rising XP per region right, and how many levels should a region give?
-- [ ] **4. Art pause.** The full plan needs 22 new enemies and 13 new areas, but art and new creatures are paused. Should REG-05 to 07 wait, or be an exception? Regions 1–2 can be tested with existing art. The large creature redraws also compete for the same time.
+- [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **5. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall?
 - [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
 - [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
 - [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
 - [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
+
+**Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))
+
+- [ ] **Which bigger savings to make before the next creature ticket?** Ranked options: one pose player, two agents per creature, a shared capture tool, a shared drawing kit, and no longer committing the built Rig Studio page.
 
 **Everything else**
 

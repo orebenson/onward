@@ -2,7 +2,9 @@
 
 This file holds the authoring rules. [OUTLINE.md](OUTLINE.md) holds the line, shading and large enemy quality standards. [README.md](README.md) covers Rig Studio and the tool commands.
 
-Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
+**Creature or boss ticket?** Go straight to the [creature route](#creature-route). It lists the few parts of these guides you need.
+
+For a humanoid, read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
 ## Art detail standard (owner, mandatory)
 
@@ -94,6 +96,28 @@ For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a 
 ## Enemy authoring
 
 **Generation requirement for large enemies** · Follow the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) for every new or revised large opponent, including greater enemies stored in the small pool. Generate and inspect the static artwork first. All six criteria must pass on the generated images. Fix failures yourself and regenerate before authoring motion. Repeat at final gameplay framing before declaring completion. No owner review is required. A passing geometry validator, extra pivots or more animation never substitutes for intricate drawing.
+
+### Creature route
+
+Most of the cost of ART-03 to 05 was a large context carried through many small redraws ([measurements](../docs/plans/enemy-art.md#what-the-pilots-cost-flow-01)). Read little, draw first and fix several faults per draft. None of this relaxes a quality rule.
+
+1. **Read these from the repository root, one command at a time.** Output over about 30 KB is cut and has to be read again.
+   - `sed -n '/^## Art detail standard/,/^## Choose a template/p;/^## Enemy authoring/,$p' rig/AGENTS.md`
+   - `sed -n '/^## Large enemy design standard/,/^## Line weights/p' rig/OUTLINE.md`
+   - `sed -n '/^### Inspect large creature drafts/,$p' rig/README.md`
+   - `grep -E '<Creature Name>|^\*\*(Per-creature|Acceptance)' docs/plans/enemy-art.md`, the ticket row, and the creature's rig.json and assembled.png. Look at both quality references.
+2. **Draw before reading code.** Leave the game code, bots, assemble.py and validate.py until the still passes. The gate's limits are in the [calibration table](../docs/plans/enemy-art.md#art-00c-gate-calibration).
+3. **Draw the body at 192 and 96 px first.** All three pilots failed their early body stills mainly on noise and blotched fills. The one or two blank cells left came from clearing that up.
+   - Build texture from bold strokes that run the same way, about 5 to 7 units apart: plates, culms, ribs, braids. Crossing roots, round pads, rivets, toenails and small straps read as noise.
+   - Keep marks thicker than about 1.25 units. Thin lines in a colour close to the fill count as blotches.
+   - Use three clear tones per material. If a cell is blank, add one large form, not several small ones.
+   - For a creature with close layers, draw the body art and the close art separately. Shrunk close art was the Colossus's main failure.
+4. **Check each draft** with `--inspect-large` and open `sheet.png`. Red marks are noise, amber marks are blotches. Clear every listed fault in one edit, including the `rig:` ones, before animating. Aim two points past each limit so later touches do not fail it.
+5. **Finish the still**: judge it by eye against all pass conditions, record the [gate](README.md#pass-the-design-gate) and push a checkpoint. Motion and tuning keep the pass. Changed art needs its changed views inspected again.
+6. **Then animate**, using [keyed poses](#keyed-poses) as data where they can express the motion. Read only the game code the motion touches.
+7. **Test in order**: the scenarios for this creature while working, then merge main, then the full suite once. Run it in the background and check it at least every four minutes. A longer silent wait can make the model process its whole context again.
+
+### Who follows which rules
 
 Use the humanoid rules above for joint-compatible enemies. All player-skeleton enemies, including small and heavy profiles, require combat.scale 1 with no spawn size variation. Use the same body scale in normal encounters, elite waves, swarms, summons, Practice and Rig Studio. Compare feet, hips and shoulders against the unarmoured hero. Headgear and weapons can extend beyond those landmarks.
 

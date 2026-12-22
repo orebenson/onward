@@ -53,6 +53,7 @@ def test_gate(frozen):
      noise=Image.new('L',size);noise.putdata([rng.choice((0,255)) for _ in range(size[0]*size[1])])
      noise=noise.resize(big.size,Image.Resampling.BICUBIC if smooth else Image.Resampling.NEAREST)
      im=Image.blend(big.convert('RGB'),noise.convert('RGB'),strength).convert('RGBA');im.putalpha(big.getchannel('A'))
+     assert all('most in ' in e for e in rejected(im) if 'coherence' in e or 'gradient' in e)
      assert rejected(im) or rejected(im,'phone'),f'{id} rescued by noise {grain} {smooth} {strength}'
  # Work on scratch rigs. The live art and build outputs stay untouched.
  keep=copy.deepcopy(dict(chars));home=assemble.root
@@ -101,6 +102,11 @@ def test_gate(frozen):
    failures,_=check_designs();assert len(failures)==2 and 'no recorded image inspection' in failures[0],failures
    # The generated template is blank, so copying it unread never passes.
    out=assemble.root/'draft';inspect_large('frost_wyrm',out)
+   assert (out/'frost_wyrm/sheet.png').is_file() and 'sheet' not in load(out/'frost_wyrm/design.json')['views']
+   # Joint faults show in the draft report.
+   wyrm['parents']={'jaw':'tail'};inspect_large('frost_wyrm',out)
+   assert 'rig: jaw pivot disconnected from tail' in load(out/'frost_wyrm/report.json')['issues']
+   wyrm.pop('parents');inspect_large('frost_wyrm',out)
    path=folder/'design.json';shutil.copy(out/'frost_wyrm/design.json',path)
    assert check_designs()[0]
    def accepted():
@@ -159,25 +165,6 @@ if sys.argv[1:]==['--test-inspection']:
  test_inspection()
  raise SystemExit
 
-def joint_issues(id):
- # A parented pivot must sit on opaque art of both parts at rest, so the
- # joint stays covered however the parent turns.
- c=chars[id];parents=c.get('parents',{});out=[]
- if not parents:return out
- if not c.get('motion'):return ['parents need a creature rig']
- for k in parents:
-  try:chain(c,k)
-  except ValueError as e:out.append(str(e))
- if out:return sorted(set(out))
- for k,p in parents.items():
-  if p is None:out.append(k+' has an empty parent');continue
-  x,y=c['bones'][k]
-  for part in (k,p):
-   im,ox,oy=render(id,only=part,offset=True)
-   xy=(round(x*S+ox),round(y*S+oy))
-   if not (0<=xy[0]<im.width and 0<=xy[1]<im.height) or im.getpixel(xy)[3]<128:out.append(k+' pivot disconnected from '+part)
- return out
-
 def act_issues(id):
  # Keyed poses (AGENTS.md): every track matches its times, strikes start and end at rest and name known parts.
  c=chars[id];acts=c.get('acts');out=[]
@@ -231,42 +218,6 @@ def test_joints():
 if sys.argv[1:]==['--test-joints']:
  test_joints()
  raise SystemExit
-
-def close_issues(id):
- # Phase swaps and close layers. Close art may only sharpen the ordinary part:
- # the outline, pivot and measured contact points must not move when it loads.
- c=chars[id];close=c.get('close',{});phases=c.get('colossal',[]);out=[]
- for i,phase in enumerate(phases,1):
-  for slot,part in phase.get('swap',{}).items():
-   if slot not in c['draw_order']:out.append('phase '+str(i)+' swaps unknown slot '+slot)
-   elif part not in c['parts'] or part in c['draw_order']:out.append('phase '+str(i)+' needs a separate part '+part)
- folder=parts_dir(id).parent/'close'
- for p in sorted(folder.glob('*')):
-  if p.stem not in close:out.append('undeclared close layer '+p.name)
- if close and not phases:out.append('close layers need colossal phases')
- for name,layer in close.items():
-  part=c['parts'].get(layer.get('over',name));path=folder/(name+'.png')
-  if not part or name in c['parts'] and 'over' in layer:out.append(name+' close layer has no part');continue
-  if not path.exists():out.append(name+' close layer missing');continue
-  if name not in c['parts'] and not {'size','anchor'}<=set(layer):out.append(name+' close layer needs size and anchor');continue
-  if name in c['parts'] and set(layer)!={'scale'}:out.append(name+' replacement takes only a scale');continue
-  im=Image.open(path);size=layer.get('size',part['size']);scale=layer.get('scale',0)
-  if scale<=S or im.mode!='RGBA' or im.size!=tuple(n*scale for n in size):out.append(name+' close layer dimensions');continue
-  # Compare on the ordinary part's own pixels.
-  from PIL import ImageChops
-  base=silhouette(Image.open(parts_dir(id)/(layer.get('over',name)+'.png')).convert('RGBA'))
-  art=silhouette(im.resize(tuple(round(n*S) for n in size),Image.Resampling.LANCZOS))
-  top=Image.new('L',base.size);ax,ay=layer.get('anchor',part['anchor'])
-  top.paste(art,tuple(round((a-b)*S) for a,b in zip(part['anchor'],(ax,ay))))
-  both=ImageChops.darker(base,top).histogram()[255]
-  whole=(art if 'over' in layer else ImageChops.lighter(base,top)).histogram()[255]
-  if both<.97*max(1,whole):out.append(name+' close layer changes the silhouette')
- # The game holds the current and next phase together. Mirrors closeWanted in rig.js.
- for i in range(len(phases) if not out else 0):
-  names={k for p in phases[i:i+2] for slot in c['draw_order'] if slot not in p.get('omit',[]) for k,v in close.items() if v.get('over',k)==p.get('swap',{}).get(slot,slot)}
-  need=sum(math.prod(close[k].get('size') or c['parts'][k]['size'])*close[k]['scale']**2*4 for k in names)
-  if need>master['close_budget_mb']*2**20:out.append('phase '+str(i+1)+' close layers need '+str(round(need/2**20))+' MB')
- return out
 
 def test_close():
  import copy,shutil,tempfile

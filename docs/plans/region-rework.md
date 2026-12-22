@@ -2,7 +2,7 @@
 
 **Proposed (2026-12-22), plan only, nothing built.** The rules are in [Decided](../game-design.md#regions-and-fixed-enemy-stats), conflicts in [Open](../game-design.md#open), tickets in the [REG queue](../tickets.md#region-rework-queue). Every name, number and roster here is a working target.
 
-**Road** · Nine regions, 25 areas, 25 km, then ranks. "New" means art that does not exist yet.
+**Road** · Nine regions, 25 areas, 25 km, then the World boss chapter, then ranks. "New" means art that does not exist yet.
 
 | # | Region | Road | Areas | New areas |
 |---|---|---|---|---:|
@@ -94,7 +94,7 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 
 ## Ranks
 
-- After 25 km region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field.
+- After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.
 - Each rank tints enemies, adds one region-wide buff and multiplies the whole table so the first region of a rank is one gentle step above the last one passed. With the smoothed table that is about ×3,400 health per rank.
 - Beyond the named ranks, repeat the last name with a number.
 
