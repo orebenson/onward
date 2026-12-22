@@ -54,8 +54,11 @@ function hitHero(amount,src){
     return;
   }
   if(G.royal&&G.inv<=0&&amount>0){royalCounter(src);return}
-  if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp);
-  if(src?.vampiric&&src.hp>0&&G.inv<=0){src.hp=Math.min(src.maxHp,src.hp+src.maxHp*.03);floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a")} // heals on every landed hit // bruisers: a share of max HP when that beats their flat hit
+  if(src?.pct)amount=Math.max(amount,src.pct*stats.maxHp); // bruisers: a share of max HP when that beats their flat hit
+  if(src?.vampiric&&src.hp>0&&G.inv<=0&&!(src.fed>=src.maxHp)){ // heals on every landed hit, but one full bar in all: without a limit a fight could never end
+    const heal=Math.min(src.maxHp*.03,src.maxHp-src.hp,src.maxHp-(src.fed||0));
+    src.hp+=heal;src.fed=(src.fed||0)+heal;floatText(src.x,GY-80*Math.min(src.size,1.6),"+","#7dff8a");
+  }
   if(G.inv>0)return;
   if(S.look.armour==="coil_knight"&&S.look.shield&&stats.guard>0&&Math.round(amount*stats.guard)>0){
     G.counterT=COUNTER_WINDOW;
