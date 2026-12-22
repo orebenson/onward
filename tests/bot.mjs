@@ -115,13 +115,13 @@ function install(seed) {
   };
   // A stand-in audio context for the music scenarios. Every note start is recorded in the returned list.
   function fakeAudio() {
-    const starts = [], param = () => ({value:0, setValueAtTime(){}, linearRampToValueAtTime(){}, exponentialRampToValueAtTime(){}});
+    const starts = [], param = () => ({value:0, setValueAtTime(){}, linearRampToValueAtTime(){}, exponentialRampToValueAtTime(){}, setTargetAtTime(){}, cancelScheduledValues(){}});
     const mk = () => { const n = {connect(x){return x||n}, disconnect(){}, start(t){starts.push(t)}, stop(){}, setPeriodicWave(){}, type:"", buffer:null,
       frequency:param(), detune:param(), gain:param(), Q:param()}; return n; };
     AC = {currentTime:0, state:"running", sampleRate:100, destination:mk(), createGain:mk, createOscillator:mk, createBiquadFilter:mk,
       createBufferSource:mk, createConvolver:mk, createPeriodicWave:()=>({}), createBuffer:(c,n)=>({getChannelData:()=>new Float32Array(n)})};
     NOISE = {}; musicMuted = false;
-    Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null, killPending:false});
+    Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null});
     return starts;
   }
   window.bot = {check, step, until, tap, zero, duel, wav, fakeAudio};
@@ -1622,14 +1622,16 @@ function musicLogic() {
   check(biomeAt(0)===names[0] && names.every((n,i)=>biomeAt(World.middle(i))===n && biomeAt(World.loopFrom+worldRig.length*(names.length*5+i+.5))===names[(i+worldRig.opening.length)%names.length]), "Biome should loop");
   for (const d of [-5, NaN, undefined, 1e7]) check(names.includes(biomeAt(d)), "biomeAt must always give an area, got " + d);
   const ids = RIG.manifest.enemies.big;
-  const motifs = new Set(ids.map(id=>bossTheme(id).motif.join()));
-  check(motifs.size >= Math.min(20, ids.length), "Boss motifs too alike: " + motifs.size);
+  // No two bosses share a tune. Even the closest pair differs in several of its eight notes.
+  let closest = 8;
+  for (const a of ids) for (const b of ids) if (a<b) closest = Math.min(closest, bossTheme(a).motif.filter((d,i)=>d!==bossTheme(b).motif[i]).length);
+  check(closest >= 2, "Two boss tunes are too alike, differing in " + closest + " notes");
   for (const id of ids) {
     const a = bossTheme(id), b = bossTheme(id);
     check(JSON.stringify(a)===JSON.stringify(b) && a.motif.length===8, "Boss theme not stable for " + id);
-    check(a.motif.every(d=>d>=0&&d<7) && Number.isFinite(a.bpmOffset) && a.modeShift>=0 && a.modeShift<3, "Bad theme for " + id);
+    check(a.motif.every((d,i)=>d>=0 && d<7 && d!==a.motif[i-1]) && RHYTHMS[a.rhythm] && a.bpmOffset>=-4 && a.bpmOffset<=8, "Bad theme for " + id);
   }
-  check(Number.isFinite(scaleFreq(65.41,[0,1,6,7],-9,2)) && Math.abs(scaleFreq(100,[0,2,4,5,7,9,11],7)-200)<.01, "scaleFreq");
+  check(Number.isFinite(scaleFreq(65.41,[0,1,6,7],-9)) && Math.abs(scaleFreq(100,[0,2,4,5,7,9,11],7)-200)<.01, "scaleFreq");
   const foe = (extra={}) => ({x:G.hx+100, dead:0, hp:10, maxHp:10, ...extra});
   const was = G.enemies;
   const is = list => { G.enemies = list; return musicIntensity(); };
@@ -1641,7 +1643,7 @@ function musicLogic() {
   check(is([foe({boss:true, hp:2})])==="final", "final");
   check(is([foe({boss:true, dead:.5})])==="kill", "kill");
   G.enemies = was;
-  return {biomes: names.length, bosses: ids.length};
+  return {biomes: names.length, bosses: ids.length, closest};
 }
 
 function musicBars() {
@@ -1664,18 +1666,31 @@ function musicBars() {
     }
     check(musicBpm({intensity:"fight",region,boss:null})>p.bpm, "Fights are slightly faster in " + region);
   }
-  check(layers("boss","ogre_brute")==="arp,bass,drum,pad", "boss layers");
-  check(layers("phase2","ogre_brute")==="arp,bass,drum,lead,pad", "phase2 layers");
-  check(layers("final","ogre_brute")==="bass", "final layers " + layers("final","ogre_brute"));
+  check(layers("boss","ogre_brute")==="drone,drum,organ,theme", "boss layers " + layers("boss","ogre_brute"));
+  check(layers("phase2","ogre_brute")==="drone,drum,lead,organ,theme", "phase2 layers");
+  check(layers("final","ogre_brute")==="drone", "final layers " + layers("final","ogre_brute"));
   check(musicBar({intensity:"kill",region:"Frozen North",boss:"ogre_brute",bar:0}).length===0, "kill should be empty");
   for (const i of ["explore","fight","boss","phase2","final"]) for (const region of Object.keys(PALETTES)) for (const bar of [0,1,2,3,7]) {
     const ev = musicBar({intensity:i, region, boss:i==="explore"||i==="fight"?null:"ogre_brute", bar});
-    for (const e of ev) check(e.at>=0 && e.at<4 && e.freq>0 && Number.isFinite(e.freq) && e.dur>0 && e.vol>0 && e.vol<.5, "Bad event " + JSON.stringify(e));
+    for (const e of ev) check(INSTRUMENTS[e.inst] && e.at>=0 && e.at<4 && e.freq>0 && Number.isFinite(e.freq) && e.dur>0 && e.vol>0 && e.vol<.5, "Bad event " + JSON.stringify(e));
   }
   const a = JSON.stringify(musicBar({intensity:"boss",region:"Frozen North",boss:"ogre_brute",bar:2}));
   check(a===JSON.stringify(musicBar({intensity:"boss",region:"Frozen North",boss:"ogre_brute",bar:2})), "Not deterministic");
-  const arp = id => musicBar({intensity:"boss",region:"Frozen North",boss:id,bar:0}).filter(e=>e.layer==="arp").map(e=>e.freq.toFixed(1)).join();
-  check(arp("ogre_brute")!==arp(RIG.manifest.enemies.big[5]), "Boss arps should differ per boss");
+  // Every boss plays its own tune in every region, in that region's scale, and the same one in phase 2.
+  const tune = (region, boss, intensity="boss") => [0,1,2,3].flatMap(bar => musicBar({intensity,region,boss,bar}).filter(e=>e.layer==="theme").map(e=>[bar*4+e.at, e.freq.toFixed(1)])).join("|");
+  const ids = RIG.manifest.enemies.big;
+  for (const [region, p] of Object.entries(PALETTES)) {
+    check(new Set(ids.map(id=>tune(region, id))).size === ids.length, "Two bosses share a tune in " + region);
+    for (const id of ids) {
+      check(tune(region, id) === tune(region, id, "phase2"), "Phase 2 changed the tune of " + id);
+      for (const at of tune(region, id).split("|")) {
+        const hz = +at.split(",")[1], semis = 12*Math.log2(hz/p.root);
+        check(hz > 150 && hz < 700 && p.mode.some(m => Math.abs(((semis-m)%12+18)%12-6) < .05), "Out of range or key: " + id + " in " + region + " " + hz);
+      }
+    }
+    const hits = i => [0,1].flatMap(bar => musicBar({intensity:i,region,boss:i==="fight"?null:ids[0],bar}).filter(e=>e.layer==="drum")).reduce((n,e)=>n+e.vol,0);
+    check(hits("fight") < hits("boss") && hits("boss") < hits("phase2"), "Drums must grow from fight to phase 2 in " + region);
+  }
   const st = {region:"Frozen North", boss:"ogre_brute", bar:0};
   check(musicBpm({...st,intensity:"phase2"})>musicBpm({...st,intensity:"boss"}), "Phase 2 should be faster");
   check(musicBpm({...st,intensity:"explore",boss:null})===PALETTES["Frozen North"].bpm, "Explore uses the palette tempo");
@@ -1714,6 +1729,9 @@ function musicPlay() {
   G.enemies = [foe(), {...foe(), boss:true, rig:RIG.manifest.enemies.big[0]}];
   run(6);
   check(MUS.log[MUS.log.length-1].intensity === "boss", "Boss bar");
+  // A boss fight keeps one key, even if the hero is pushed into another region.
+  const key = MUS.region; G.dist = 10; run(20);
+  check(regionOf(biomeAt(G.dist)) !== key && MUS.region === key, "The boss tune changed key");
   G.enemies = [];
   run(8);
   check(MUS.log[MUS.log.length-1].intensity === "explore", "Music stuck in boss state");
@@ -1742,9 +1760,11 @@ async function musicRender() {
   const boss = RIG.manifest.enemies.big[2];
   // The bot freezes performance.now, but event timestamps still come from the real clock.
   const clock = () => new Event("t").timeStamp;
-  const saved = {AC, NOISE, musicMuted, random:Math.random, enemies:G.enemies, dist:G.dist, dead:G.dead};
-  const reset = () => Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null, killPending:false});
-  async function render(dist, intensity, secs) {
+  const saved = {AC, NOISE, musicMuted, sfxMuted, random:Math.random, enemies:G.enemies, dist:G.dist, dead:G.dead};
+  const reset = () => Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null});
+  // `sounds` lists sound effects as [seconds, name], played through the real sfx() on top of the music. `silent` mutes the music.
+  // `act(t, foe)` runs before every frame, so a clip can move from one state to the next.
+  async function render(dist, intensity, secs, {rig=boss, sounds=[], silent=false, act}={}) {
     // A private generator, so drum noise and therefore the numbers do not depend on what ran before.
     let r = 17; Math.random = () => ((r = (Math.imul(r,1664525) + 1013904223) >>> 0) / 2**32);
     const ctx = new OfflineAudioContext(1, Math.round(RATE*secs), RATE);
@@ -1763,22 +1783,65 @@ async function musicRender() {
     }
     AC = ctx; NOISE = ctx.createBuffer(1, RATE, RATE);
     const d = NOISE.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-    reset(); musicMuted = false;
+    reset(); musicMuted = silent; sfxMuted = false;
     const foe = {x:G.hx+100, dead:0, hp:10, maxHp:10};
     G.enemies = intensity==="explore" ? [] : intensity==="fight" ? [foe]
-      : [{...foe, boss:true, rig:boss, p2:intensity==="phase2", hp:intensity==="final"?1:10, dead:intensity==="kill"?.5:0}];
+      : [{...foe, boss:true, rig, p2:intensity==="phase2", hp:intensity==="final"?1:10, dead:intensity==="kill"?.5:0}];
     G.dist = dist; G.dead = 0;
     let t0 = clock();
     musicUpdate(0);
-    while (now < secs) { now += 1/30; musicUpdate(1/30); }
+    // Sound effects start on the audio clock, which moves in steps of 128 samples.
+    const queue = [...sounds].sort((a,b) => a[0]-b[0]);
+    const play = () => { for (; queue.length && queue[0][0] <= now; queue.shift()) { const t = now; now = Math.ceil(t*RATE/128)*128/RATE; sfx(queue[0][1]); now = t; } };
+    play();
+    while (now < secs) { now += 1/30; act?.(now, G.enemies[0]); musicUpdate(1/30); play(); }
     const updateMs = clock() - t0;
     t0 = clock();
     const buf = await ctx.startRendering();
     // The look-ahead also queues the next bar, which falls outside the clip.
     return {x:buf.getChannelData(0), renderMs:clock() - t0, updateMs, voices:voices.filter(v => v.start < secs - .01)};
   }
-  const out = {}, seen = new Set(), bad = [];
+  const out = {}, seen = new Set(), bad = [], mix = {};
   let clips = 0;
+  const top = (x, a=0, b=x.length/RATE) => { let p = 0; for (let i=Math.round(a*RATE);i<Math.min(x.length,Math.round(b*RATE));i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  const loud = (x, a, b) => { let s = 0; const i0 = Math.round(a*RATE), i1 = Math.round(b*RATE); for (let i=i0;i<i1;i++) s += x[i]*x[i]; return Math.sqrt(s/(i1-i0)); };
+  async function bossMix() {
+    const SECS = 10, spots = Object.keys(PALETTES).map(r => [r, World.middle(worldRig.biomes.findIndex(b => regionOf(b.name)===r))]);
+    // A busy fight: a three-hit string, a boss slam that lands as the hero is hurt, a critical hit and the heartbeat.
+    // Each clip starts it a little later, so 84 different timings are tried.
+    const busy = [];
+    for (let t=.3;t<SECS-2;t+=2.4) busy.push([t,"swing"],[t+.1,"hit"],[t+.4,"swing"],[t+.5,"hit"],[t+.8,"swing"],[t+.9,"heavy"],[t+1.2,"warn"],[t+1.5,"slam"],[t+1.5,"hurt"],[t+2,"crit"]);
+    for (let t=.1;t<SECS;t+=.785) busy.push([t,"beat"]);
+    Object.assign(mix, {music:0, effects:0, both:0, added:0, heart:{}, kill:{}});
+    for (const [i, rig] of RIG.manifest.enemies.big.entries()) for (const [k, state] of ["boss","phase2"].entries()) {
+      const [region, dist] = spots[(i+k*4)%spots.length], at = rig + " " + state + " in " + region;
+      const x = (await render(dist, state, SECS, {rig})).x, alone = top(x);
+      if (!x.every(Number.isFinite)) bad.push("Invalid samples: " + at);
+      if (alone >= PEAK_LIMIT) bad.push("Peak " + alone.toFixed(3) + ": " + at);
+      const sounds = busy.map(([t,n]) => [t+(i*2+k)*.29%2.4, n]);
+      const effects = top((await render(dist, state, SECS, {rig, sounds, silent:true})).x), both = top((await render(dist, state, SECS, {rig, sounds})).x);
+      // Effects alone can pass 1 when a slam, a hit and a heartbeat meet. Music may not be what pushes them there.
+      if (both >= Math.max(1, effects+.06)) bad.push("Clips with sound effects " + effects + " to " + both + ": " + at);
+      for (const [key, v] of Object.entries({music:alone, effects, both, added:both-effects})) mix[key] = +Math.max(mix[key], v).toFixed(3);
+    }
+    // The final stand under its heartbeat, then a whole fight that ends in a kill.
+    const beats = []; for (let t=17;t<25;t+=.785) beats.push([t,"beat"]);
+    for (const [region, dist] of spots) {
+      const stand = (await render(dist, "final", 8)).x, pulse = (await render(dist, "final", 8, {sounds:beats.map(([t,n]) => [t-16,n]), silent:true})).x;
+      const times = beats.map(([t]) => t-16).filter(t => t>2 && t<7.5);
+      // Share of the heartbeat over the drone while it beats.
+      mix.heart[region] = +Math.min(...times.map(t => loud(pulse, t, t+.3)/loud(stand, t, t+.3))).toFixed(2);
+      if (mix.heart[region] < 1.5) bad.push("The heartbeat is lost in " + region + " " + mix.heart[region]);
+      const fight = {act:(t, foe) => { if (!foe) return; foe.p2 = t>9; foe.hp = t>17 ? 1 : 10; if (t>25) foe.dead = .5; if (t>26) G.enemies = []; }};
+      const x = (await render(dist, "boss", 34, fight)).x;
+      // The bells are heard within half a second of the kill.
+      const peak = top(x);
+      mix.kill[region] = +(top(x, 25, 25.5)/top(x, 24, 25)).toFixed(2);
+      if (mix.kill[region] < 1.5) bad.push("The kill bells are late or lost in " + region);
+      if (peak >= PEAK_LIMIT || !x.every(Number.isFinite)) bad.push("Whole fight peak " + peak + " in " + region);
+      if (window.saveClip) { await window.saveClip(region.toLowerCase().replace(/\W+/g,"-") + "-whole-fight.wav", bot.wav((await render(dist, "boss", 34, {...fight, sounds:[...beats, [25,"death"]]})).x, RATE)); clips++; }
+    }
+  }
   try {
     for (const [index, {name:area}] of worldRig.biomes.entries()) {
       const name = regionOf(area);
@@ -1821,13 +1884,14 @@ async function musicRender() {
         }
       }
     }
+    await bossMix();
   } finally {
-    ({AC, NOISE, musicMuted} = saved); Math.random = saved.random;
+    ({AC, NOISE, musicMuted, sfxMuted} = saved); Math.random = saved.random;
     Object.assign(G, {enemies:saved.enemies, dist:saved.dist, dead:saved.dead}); reset();
   }
   check(Object.keys(PALETTES).every(n => seen.has(n)), "A palette was never rendered");
   check(!bad.length, bad.join("; "));
-  return {rate:RATE, repeats:REPEATS, boss, clips, results:out};
+  return {rate:RATE, repeats:REPEATS, boss, clips, mix, results:out};
 }
 
 // Plays each dungeon instrument alone through the real nodes, then the shared reverb, the mute and the clean-up after a note.
@@ -1904,7 +1968,7 @@ async function musicInstruments() {
     for (const [name, list] of Object.entries(pitches)) for (let i=0;i<4;i++) INSTRUMENTS[name](list[1], i*.5, HOLD, .05);
     check(all.reverbs === 1, "Shared reverbs " + all.reverbs);
     const together = await finish(all), voices = all.sources.length;
-    check(all.sources.every(v=>v.ended) && all.live.size === 5, "Voices left behind: " + all.live.size);
+    check(all.sources.every(v=>v.ended) && all.live.size === 7, "Voices left behind: " + all.live.size);
     open(1); check(musicRoom() !== first && musicRoom().bus.context === AC, "A new context must get its own reverb");
     // Muting in the middle of notes and tails is silent from that instant, sound effects still play, and unmuting adds nothing.
     // The page's own button is used, with no game frame in between, as when the game is paused.
@@ -1930,7 +1994,7 @@ async function musicInstruments() {
     return {results:out, together:{voices, peak:+peakOf(together.x).toFixed(3), renderMs:+(together.ms/9).toFixed(2)}, cost, mute};
   } finally {
     ({AC, NOISE, musicMuted, sfxMuted} = saved); Math.random = saved.random;
-    Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null, killPending:false});
+    Object.assign(MUS, {ac:null, pos:0, next:0, region:null, pending:[], log:[], last:null});
   }
 }
 
@@ -1973,16 +2037,18 @@ function musicFixes() {
   const at = n => { fake(); const was = speed; speed = n; for (let i=0;i<n;i++) musicTick(1/30); speed = was; return MUS.pos; };
   check(Math.abs(at(3)-at(1)) < 1e-9, "Music tempo follows game speed");
   // A boss corpse that lives for a single frame still earns the victory bar and stinger.
-  fake();
+  const starts = fake();
   const boss = foe({boss:true, rig:RIG.manifest.enemies.big[0]});
   G.enemies = [boss];
   const run = (seconds) => { for (let i=0;i<seconds*30;i++) { AC.currentTime += 1/30; musicTick(1/30); } };
   run(6);
   check(MUS.log[MUS.log.length-1].intensity === "boss", "Boss bar before the kill");
+  const rung = starts.length, fell = AC.currentTime;
   boss.dead = .001; AC.currentTime += 1/30; musicTick(1/30);   // one frame of corpse
+  check(starts.length > rung && starts.slice(rung).every(t => t - fell < .1), "The victory bells must start at once, not on the next bar line");
   G.enemies = [];
   run(8);
-  check(MUS.log.some(b => b.intensity === "kill"), "Kill bar missed: " + JSON.stringify(MUS.log.map(b=>b.intensity)));
+  check(MUS.log.filter(b => b.intensity === "kill").length === 1, "Kill bar missed: " + JSON.stringify(MUS.log.map(b=>b.intensity)));
   check(MUS.log[MUS.log.length-1].intensity === "explore", "Back to explore after the kill");
   // An exception in the music path must never reach the game loop.
   fake();
