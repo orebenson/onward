@@ -4535,9 +4535,9 @@ function regionStatsCheck(){
   check(rows.iron_boar[0].startsWith(OPENING.large.join()+","),"Large foe in the first kilometre");
   // The boss on a boundary belongs to the region behind it.
   const bosses=Object.fromEntries(Object.entries(REGION_BOSSES).map(([at,id])=>[id,same(id,[+at,+at+3],true)]));
-  check(bosses.iron_boar.startsWith(OPENING.boss.join()+","),"First boss");
+  check(bosses.iron_boar.startsWith(OPENING.bosses[500].join()+","),"First boss");
   const hp=id=>+bosses[id].split(",")[0];
-  check(hp("gale_chimera")===Math.round(200*1.22*REGION_MINI[0])&&hp("ogre_brute")===200*REGION_GATE[0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
+  check(hp("gale_chimera")===OPENING.bosses[1000][0]&&hp("ogre_brute")===200*REGION_GATE[0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
   G.dist=1500;
   const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
   check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
@@ -4592,7 +4592,7 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,end,stuck,minutes}){
+async function regionRun({odds,build,react=null,taps=5,end,stuck,minutes}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -4607,7 +4607,24 @@ async function regionRun({odds,build,end,stuck,minutes}){
     const left=f.dead||!f.atk?0:f.hits[f.hit]-f.atk,launches=!f.ritual&&!f.signature&&(ranged(f)||f.move==="slam");
     return left>0&&left<=.12&&!launches&&willDodge(f.seed+"|"+f.attack);
   })||G.shots.some(q=>(q.x-G.hx)/(q.style==="arrow"?290:190)<=.15&&willDodge(q.foe?.seed+"|"+q.attack+"|shot"));
+  // A person sees the bar flash, reacts after a while and so sometimes taps too late, or misses the flash altogether.
+  const noticed=new Set(),queue=[];
+  const reactions=()=>{
+    for(const f of G.enemies){
+      const left=f.dead?null:blowDue(f),key=f.seed+"|"+f.attack+"|"+f.hit;
+      if(left===null||left>DODGE_CUE||noticed.has(key))continue;
+      noticed.add(key);
+      if(willDodge(key)){willDodge(key+"|delay");queue.push(G.t+react[0]+(react[1]-react[0])*(policy/2**32))}
+    }
+    const ready=queue.some(t=>t<=G.t);
+    if(ready)queue.splice(0,queue.length,...queue.filter(t=>t>G.t));
+    return ready;
+  };
   const spend=()=>{
+    while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
+      const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0];
+      if(!id||!step(id,1))return;
+    }
     while(free()){
       const id=S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
         :["luck","crit","guard","fury","bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye","colossus","bastion","overlord"]
@@ -4649,27 +4666,27 @@ async function regionRun({odds,build,end,stuck,minutes}){
       const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
       e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
       e.plain=common(e)&&!e.fodder;
-      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist)===REGION_GATE};bosses.push(fight)}
+      if(e.boss){fight={foe:e,at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist)===REGION_GATE};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
       band().sec+=1/30;
       if(near)e.aim=(e.aim||0)+1/30;
-      if(due())dodgeTap();
-      if(near&&frame%6===0&&G.hs!=="dodge")attackTap();
+      if(react?reactions():due())dodgeTap();
+      if(near&&frame%Math.round(30/taps)===0&&G.hs!=="dodge")attackTap();
     }
     bot.step();
-    if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
+    if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.left=fight.foe.hp/fight.foe.maxHp;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
     if(fight&&fight.won===undefined&&!G.enemies.some(e=>e.boss&&!e.dead)){fight.won=1;fight.sec=+(G.t-fight.start).toFixed(1)}
     if(G.dist>best)best=G.dist;
     if(best>reset+50){reset=best;since=0} // only real progress ends a losing streak
     while(G.dist>=marks.length*BAND)mark();
   }
-  for(const f of bosses)delete f.start;
+  for(const f of bosses){delete f.start;delete f.foe}
   return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
-const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false}};
+const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4}};
 async function regions(page,base){
   const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:12},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
@@ -4701,7 +4718,7 @@ async function regions(page,base){
         // Totals below cover the 500 m after the mark, replays included.
         killsPerKm:round(sum("kills")/Math.max(1,b.length)*2),xpPerRun:round(sum("xp")/Math.max(1,b.length)),deaths:round(sum("deaths")/Math.max(1,b.length)),ttk:round(sum("ttk")/sum("n")),kill:round(sum("aim")/sum("n")),
         foeHp:round(sum("foeHp")/sum("n")),foeDmg:round(sum("foeDmg")/sum("n")),foeXp:round(sum("foeXp")/sum("n")),hitShare:round(sum("dmgShare")/sum("n")),
-        boss:boss.length?{runs:boss.length,gate:boss[0][0].gate||undefined,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
+        boss:boss.length?{runs:boss.length,gate:boss[0][0].gate||undefined,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,left:round(mid(boss.flatMap(f=>f.filter(x=>x.won===0).map(x=>x.left)))),tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
     });
     return [name,{best:all.map(r=>r.best).sort((a,b)=>a-b),deaths:mid(all.map(r=>r.falls.length)),level:mid(all.map(r=>r.lvl)),stops:all.map(r=>r.stop).join(" "),rows}];
   }));
