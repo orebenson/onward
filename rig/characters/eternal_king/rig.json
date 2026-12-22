@@ -17,152 +17,473 @@
   },
   "enemy": "big",
   "parts": {
+    "blades": {
+      "bone": "blades",
+      "size": [
+        101,
+        96
+      ],
+      "anchor": [
+        66,
+        78
+      ],
+      "rotation": 0
+    },
     "throne": {
       "bone": "throne",
       "size": [
-        170,
-        190
+        120,
+        156
       ],
       "anchor": [
-        54,
-        110
+        52,
+        134
       ],
       "rotation": 0
     },
-    "robe": {
-      "bone": "robe",
+    "arm_far": {
+      "bone": "arm_far",
       "size": [
-        134,
-        142
+        59,
+        48
       ],
       "anchor": [
-        54,
-        74
+        17,
+        17
       ],
       "rotation": 0
     },
-    "head": {
-      "bone": "head",
+    "elbow_far": {
+      "bone": "elbow_far",
       "size": [
-        49,
-        95
+        60,
+        49
       ],
       "anchor": [
-        25,
-        52
+        14,
+        35
       ],
       "rotation": 0
     },
     "sword": {
       "bone": "sword",
       "size": [
-        48,
-        176
+        54,
+        154
       ],
       "anchor": [
-        26,
-        100
+        27,
+        36
       ],
       "rotation": 0
     },
-    "boot": {
-      "bone": "boot",
+    "grip": {
+      "bone": "grip",
       "size": [
-        49,
-        28
+        31,
+        25
       ],
       "anchor": [
-        22,
-        22
+        16,
+        15
+      ],
+      "rotation": 0
+    },
+    "boot_far": {
+      "bone": "boot_far",
+      "size": [
+        41,
+        42
+      ],
+      "anchor": [
+        17,
+        16
+      ],
+      "rotation": 0
+    },
+    "boot_near": {
+      "bone": "boot_near",
+      "size": [
+        41,
+        42
+      ],
+      "anchor": [
+        17,
+        16
+      ],
+      "rotation": 0
+    },
+    "robe": {
+      "bone": "robe",
+      "size": [
+        96,
+        84
+      ],
+      "anchor": [
+        45,
+        72
+      ],
+      "rotation": 0
+    },
+    "skirt": {
+      "bone": "skirt",
+      "size": [
+        125,
+        66
+      ],
+      "anchor": [
+        38,
+        26
+      ],
+      "rotation": 0
+    },
+    "ermine": {
+      "bone": "ermine",
+      "size": [
+        92,
+        50
+      ],
+      "anchor": [
+        44,
+        20
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        68,
+        63
+      ],
+      "anchor": [
+        38,
+        47
+      ],
+      "rotation": 0
+    },
+    "beard": {
+      "bone": "beard",
+      "size": [
+        41,
+        61
+      ],
+      "anchor": [
+        20,
+        9
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        53,
+        44
+      ],
+      "anchor": [
+        27,
+        36
+      ],
+      "rotation": 0
+    },
+    "brow": {
+      "bone": "crown",
+      "size": [
+        53,
+        26
+      ],
+      "anchor": [
+        26,
+        16
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        79,
+        82
+      ],
+      "anchor": [
+        33,
+        28
+      ],
+      "rotation": 0
+    },
+    "elbow_near": {
+      "bone": "elbow_near",
+      "size": [
+        69,
+        35
+      ],
+      "anchor": [
+        16,
+        16
       ],
       "rotation": 0
     },
     "hand": {
       "bone": "hand",
       "size": [
-        52,
-        69
+        44,
+        40
       ],
       "anchor": [
+        13,
+        20
+      ],
+      "rotation": 0
+    },
+    "signet": {
+      "bone": "signet",
+      "size": [
+        26,
+        28
+      ],
+      "anchor": [
+        13,
+        14
+      ],
+      "rotation": 0
+    },
+    "knuckle": {
+      "bone": "knuckle",
+      "size": [
         33,
-        53
+        17
+      ],
+      "anchor": [
+        14,
+        7
+      ],
+      "rotation": 0
+    },
+    "crown_a": {
+      "bone": "signet",
+      "size": [
+        38,
+        24
+      ],
+      "anchor": [
+        11,
+        21
+      ],
+      "rotation": 0
+    },
+    "crown_b": {
+      "bone": "knuckle",
+      "size": [
+        38,
+        22
+      ],
+      "anchor": [
+        5,
+        13
       ],
       "rotation": 0
     }
   },
   "bones": {
+    "blades": [
+      63,
+      78
+    ],
     "throne": [
-      60,
-      110
+      58,
+      168
     ],
-    "robe": [
-      120,
-      120
+    "arm_far": [
+      138,
+      82
     ],
-    "head": [
-      150,
-      52
+    "elbow_far": [
+      166,
+      100
     ],
     "sword": [
       202,
-      110
+      72
     ],
-    "boot": [
-      190,
-      176
+    "grip": [
+      202,
+      72
+    ],
+    "boot_far": [
+      176,
+      164
+    ],
+    "boot_near": [
+      150,
+      164
+    ],
+    "robe": [
+      104,
+      128
+    ],
+    "skirt": [
+      98,
+      138
+    ],
+    "ermine": [
+      110,
+      70
+    ],
+    "head": [
+      126,
+      68
+    ],
+    "beard": [
+      134,
+      62
+    ],
+    "crown": [
+      125,
+      30
+    ],
+    "arm_near": [
+      96,
+      86
+    ],
+    "elbow_near": [
+      126,
+      122
     ],
     "hand": [
-      172,
-      124
+      164,
+      122
+    ],
+    "signet": [
+      176,
+      122
+    ],
+    "knuckle": [
+      170,
+      134
     ]
   },
   "draw_order": [
+    "blades",
     "throne",
-    "robe",
-    "head",
+    "arm_far",
+    "elbow_far",
     "sword",
-    "boot",
-    "hand"
+    "grip",
+    "boot_far",
+    "robe",
+    "boot_near",
+    "skirt",
+    "ermine",
+    "head",
+    "beard",
+    "crown",
+    "arm_near",
+    "elbow_near",
+    "hand",
+    "signet",
+    "knuckle"
   ],
   "motion": {
+    "blades": [
+      0,
+      0,
+      0
+    ],
     "throne": [
       0,
-      1,
+      0,
+      0
+    ],
+    "arm_far": [
+      0,
+      0,
+      0
+    ],
+    "elbow_far": [
+      0,
+      0,
+      0
+    ],
+    "sword": [
+      0,
+      0,
+      0
+    ],
+    "grip": [
+      0,
+      0,
+      0
+    ],
+    "boot_far": [
+      0,
+      0,
+      0
+    ],
+    "boot_near": [
+      0,
+      0,
       0
     ],
     "robe": [
+      0.5,
       1,
-      2,
       3
+    ],
+    "skirt": [
+      0.8,
+      2,
+      -2
+    ],
+    "ermine": [
+      0,
+      0,
+      0
     ],
     "head": [
       1,
-      3,
-      6
-    ],
-    "sword": [
       1,
-      2,
-      6
+      5
     ],
-    "boot": [
-      0,
+    "beard": [
       2,
-      2
+      3,
+      -7
+    ],
+    "crown": [
+      0,
+      0,
+      0
+    ],
+    "arm_near": [
+      0,
+      0,
+      0
+    ],
+    "elbow_near": [
+      0,
+      0,
+      0
     ],
     "hand": [
-      2,
-      4,
-      10
+      0,
+      0,
+      0
+    ],
+    "signet": [
+      0,
+      0,
+      0
+    ],
+    "knuckle": [
+      0,
+      0,
+      0
     ]
   },
   "prepare": {
-    "throne": 0,
-    "robe": -2,
-    "head": -4,
-    "sword": -8,
-    "boot": 0,
-    "hand": -10
+    "robe": -3,
+    "head": -5,
+    "arm_near": -8,
+    "elbow_near": -10,
+    "arm_far": -6
   },
   "points": {
     "blade": [
@@ -174,8 +495,8 @@
       124
     ],
     "crown": [
-      146,
-      6
+      184,
+      124
     ]
   },
   "colossal": [
@@ -183,19 +504,885 @@
       "at": 1,
       "point": "blade",
       "pattern": "cut",
-      "label": "PLANTED BLADE"
+      "label": "PLANTED BLADE",
+      "omit": []
     },
     {
       "at": 0.7,
       "point": "signet",
       "pattern": "decree",
-      "label": "SIGNET"
+      "label": "SIGNET",
+      "omit": [
+        "arm_far",
+        "elbow_far",
+        "grip",
+        "sword"
+      ]
     },
     {
       "at": 0.35,
       "point": "crown",
       "pattern": "bow",
-      "label": "FALLEN CROWN"
+      "label": "FALLEN CROWN",
+      "omit": [
+        "arm_far",
+        "elbow_far",
+        "grip",
+        "sword"
+      ],
+      "swap": {
+        "crown": "brow",
+        "signet": "crown_a",
+        "knuckle": "crown_b"
+      }
     }
-  ]
+  ],
+  "parents": {
+    "blades": "throne",
+    "arm_far": "robe",
+    "elbow_far": "arm_far",
+    "sword": "elbow_far",
+    "grip": "sword",
+    "skirt": "robe",
+    "ermine": "robe",
+    "head": "robe",
+    "beard": "head",
+    "crown": "head",
+    "arm_near": "robe",
+    "elbow_near": "arm_near",
+    "hand": "elbow_near",
+    "signet": "hand",
+    "knuckle": "hand"
+  },
+  "close": {
+    "sword": {
+      "scale": 18
+    },
+    "boot_far": {
+      "scale": 18
+    },
+    "skirt": {
+      "scale": 18
+    },
+    "elbow_near": {
+      "scale": 18
+    },
+    "hand": {
+      "scale": 18
+    },
+    "signet": {
+      "scale": 18
+    },
+    "knuckle": {
+      "scale": 18
+    },
+    "crown_a": {
+      "scale": 18
+    },
+    "crown_b": {
+      "scale": 18
+    }
+  },
+  "limbs": {
+    "sword": [
+      "arm_far",
+      "elbow_far"
+    ],
+    "hand": [
+      "arm_near",
+      "elbow_near"
+    ]
+  },
+  "stage": {
+    "contact": {
+      "blade": "sword",
+      "signet": "hand",
+      "crown": "hand"
+    },
+    "seams": [],
+    "lands": {
+      "DOWNWARD CUT": 1,
+      "GAUNTLET": 1
+    },
+    "idle": [
+      [
+        "breath",
+        {
+          "robe": [
+            0.4,
+            0,
+            0.6
+          ],
+          "head": [
+            -0.5
+          ]
+        }
+      ],
+      [
+        "lag",
+        {
+          "beard": [
+            2.4
+          ],
+          "skirt": [
+            1
+          ],
+          "blades": [
+            0.4
+          ]
+        }
+      ]
+    ],
+    "flinch": {
+      "robe": [
+        -2,
+        -1,
+        0
+      ],
+      "head": [
+        -5
+      ],
+      "beard": [
+        8
+      ],
+      "skirt": [
+        2
+      ],
+      "blades": [
+        1.5
+      ]
+    },
+    "stagger": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "robe": [
+            -2,
+            -1,
+            0
+          ],
+          "head": [
+            -5
+          ],
+          "beard": [
+            8
+          ],
+          "skirt": [
+            2
+          ],
+          "blades": [
+            1.5
+          ]
+        }
+      ],
+      [
+        0.7,
+        {
+          "head": [
+            3
+          ],
+          "beard": [
+            -4
+          ]
+        }
+      ],
+      [
+        1,
+        {}
+      ]
+    ],
+    "enter": [
+      [
+        [
+          0,
+          {
+            "head": [
+              14
+            ],
+            "beard": [
+              -9
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "head": [
+              -3
+            ],
+            "beard": [
+              4
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "hand": [
+              8,
+              -6,
+              5
+            ],
+            "robe": [
+              -3
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "hand": [
+              -3,
+              1,
+              -2
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "hand": [
+              -34,
+              -18,
+              -34
+            ],
+            "head": [
+              10
+            ]
+          }
+        ],
+        [
+          0.5,
+          {
+            "hand": [
+              -20,
+              -6,
+              -20
+            ],
+            "head": [
+              -4
+            ]
+          }
+        ],
+        [
+          0.8,
+          {
+            "hand": [
+              5,
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ]
+    ],
+    "collapse": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "head": [
+            -8
+          ],
+          "hand": [
+            -12,
+            -4,
+            -12
+          ],
+          "signet": [
+            -10,
+            0,
+            -2
+          ],
+          "knuckle": [
+            10,
+            0,
+            2
+          ]
+        }
+      ],
+      [
+        0.6,
+        {
+          "head": [
+            12,
+            2,
+            2
+          ],
+          "robe": [
+            3,
+            2,
+            2
+          ],
+          "beard": [
+            -8
+          ],
+          "hand": [
+            6,
+            -3,
+            4
+          ],
+          "signet": [
+            -34,
+            -6,
+            10
+          ],
+          "knuckle": [
+            44,
+            5,
+            26
+          ]
+        }
+      ],
+      [
+        1,
+        {
+          "head": [
+            24,
+            4,
+            5
+          ],
+          "robe": [
+            6,
+            5,
+            4
+          ],
+          "beard": [
+            -18
+          ],
+          "hand": [
+            16,
+            -6,
+            12
+          ],
+          "sword": [
+            5,
+            0,
+            0
+          ],
+          "signet": [
+            -62,
+            -12,
+            40
+          ],
+          "knuckle": [
+            78,
+            8,
+            40
+          ],
+          "blades": [
+            -3,
+            0,
+            2
+          ],
+          "skirt": [
+            -3
+          ]
+        }
+      ]
+    ],
+    "moves": {
+      "DOWNWARD CUT": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.3,
+          {
+            "sword": [
+              2,
+              -1,
+              -1
+            ],
+            "robe": [
+              2,
+              1,
+              1
+            ],
+            "head": [
+              4
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "sword": [
+              -5,
+              -7,
+              -25
+            ],
+            "robe": [
+              -4,
+              -3,
+              -2
+            ],
+            "head": [
+              -7
+            ],
+            "beard": [
+              6
+            ],
+            "skirt": [
+              2
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "sword": [
+              -6,
+              -7,
+              -28
+            ],
+            "robe": [
+              -5,
+              -3,
+              -2
+            ],
+            "head": [
+              -6
+            ],
+            "beard": [
+              9
+            ],
+            "skirt": [
+              3
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "sword": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              4,
+              3,
+              1
+            ],
+            "head": [
+              7
+            ],
+            "beard": [
+              -10
+            ],
+            "skirt": [
+              -3
+            ],
+            "blades": [
+              2
+            ]
+          }
+        ],
+        [
+          1.25,
+          {
+            "sword": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              5,
+              3,
+              2
+            ],
+            "head": [
+              9
+            ],
+            "beard": [
+              5
+            ],
+            "blades": [
+              -1
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "DECREE": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.4,
+          {
+            "hand": [
+              -5,
+              -4,
+              -6
+            ],
+            "robe": [
+              -2,
+              -2,
+              -2
+            ],
+            "head": [
+              -6
+            ],
+            "beard": [
+              4
+            ],
+            "signet": [
+              0,
+              0,
+              0,
+              0.05
+            ]
+          }
+        ],
+        [
+          0.8,
+          {
+            "hand": [
+              -10,
+              -9,
+              -13
+            ],
+            "robe": [
+              -4,
+              -3,
+              -3
+            ],
+            "head": [
+              -11
+            ],
+            "beard": [
+              8
+            ],
+            "signet": [
+              0,
+              0,
+              0,
+              0.12
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              4,
+              3,
+              1
+            ],
+            "head": [
+              7
+            ],
+            "beard": [
+              -9
+            ],
+            "signet": [
+              0,
+              0,
+              0,
+              0.16
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              3,
+              2,
+              1
+            ],
+            "head": [
+              4
+            ],
+            "signet": [
+              0,
+              0,
+              0,
+              0.05
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "GAUNTLET": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.34,
+          {
+            "hand": [
+              4,
+              -2,
+              3
+            ],
+            "robe": [
+              2,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          0.72,
+          {
+            "hand": [
+              -16,
+              -8,
+              -21
+            ],
+            "robe": [
+              -4,
+              -3,
+              -2
+            ],
+            "head": [
+              -6
+            ],
+            "beard": [
+              6
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "hand": [
+              -19,
+              -9,
+              -23
+            ],
+            "robe": [
+              -5,
+              -3,
+              -2
+            ],
+            "head": [
+              -6
+            ],
+            "beard": [
+              8
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              4,
+              3,
+              1
+            ],
+            "head": [
+              6
+            ],
+            "beard": [
+              -9
+            ],
+            "skirt": [
+              -3
+            ],
+            "blades": [
+              2
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              3,
+              2,
+              1
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "BACKSWING": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.15,
+          {
+            "hand": [
+              2,
+              -1,
+              1
+            ]
+          }
+        ],
+        [
+          0.35,
+          {
+            "hand": [
+              -14,
+              -5,
+              -17
+            ],
+            "head": [
+              -5
+            ],
+            "robe": [
+              -2,
+              -1,
+              -1
+            ]
+          }
+        ],
+        [
+          0.55,
+          {
+            "hand": [
+              0,
+              -4,
+              0
+            ],
+            "robe": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          0.82,
+          {
+            "hand": [
+              20,
+              -23,
+              5
+            ],
+            "robe": [
+              -5,
+              -4,
+              0
+            ],
+            "head": [
+              -3
+            ],
+            "beard": [
+              7
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "robe": [
+              5,
+              4,
+              1
+            ],
+            "head": [
+              7
+            ],
+            "beard": [
+              -11
+            ],
+            "skirt": [
+              -3
+            ]
+          }
+        ],
+        [
+          1.25,
+          {
+            "hand": [
+              -6,
+              2,
+              -3
+            ],
+            "robe": [
+              4,
+              3,
+              1
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ]
+    }
+  }
 }

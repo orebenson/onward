@@ -29,12 +29,12 @@ Start tickets only when the owner asks for work to resume or names one. In a con
    ```
 4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
 5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
-6. **Merge** latest main (`python3 tools/merge_main.py` settles the usual conflicts), rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
+6. **Merge** latest main (`python3 tools/merge_main.py` settles the usual conflicts), run `node tools/test_all.mjs --changed` if main touched your files, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
 
 An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
-To resume a ticket branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Unmerged branches are unverified work.
+To resume a ticket branch, check it for conflict markers, merge latest main, then rerun the ticket's checks. Unmerged branches are unverified work.
 
 ## Improve the process as you go
 
@@ -42,8 +42,21 @@ Owner, 2026-12-22: the dev process should keep improving itself.
 
 - **Watch.** Check subagents' pushed branches and reports while they run. Note repeated work, recurring blockers, slow steps and wasted tokens.
 - **Ask them.** End every subagent brief with: report any friction you hit that a script, doc line or test change would prevent.
+- **Commit it.** A script anyone would want again goes in the repo (`tools/`, `rig/tools/` or `tests/`), never only in a scratch folder, with one line in [tools](#shared-tools) or the nearest README. Do it in the ticket that wrote it or a small PR before finishing.
 - **Fix it.** When something costs time twice, automate it or document it in a small PR of its own, without waiting to be asked. Keep the fix smaller than what it saves, never weaken a check, and tell the owner in one line.
 - **Scope.** This covers the workflow, tools and docs only. Game ideas still go through the [Q&A](#new-ideas-and-bugs); anything large becomes a ticket.
+
+### Shared tools
+
+Check these before writing a new script.
+
+| Command | Does |
+|---|---|
+| `python3 tools/merge_main.py` | Merges main and settles the usual conflicts |
+| `node tools/test_all.mjs --changed [scenario...]` | Runs the few tests a diff needs; no arguments runs the full suite in parallel |
+| `node tools/stage.mjs <folder> 8300:ghoul,crypt_bat 10000:boss` | Phone screenshots of any foes or region boss at any metre |
+| `python3 tools/region_report.py <raw.json> [from metre]` | Kill times, levels, deaths and boss tries from a `regions` bot run (`REGION_RAW`) |
+| `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
 
 ## New ideas and bugs
 
@@ -100,11 +113,14 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 
 ### Verify before saying done
 
-- Run the scenarios for what you changed with `node tests/bot.mjs <names>`, and the full suite before merging a change to shared combat, saves or spawning.
-- Any change to saves, or to the id, cap or unlock of a stat, piece or boss, must pass `node tests/bot.mjs oldSaves`. Never weaken a save in it to pass.
-- Serve the root over HTTP, load `index.html` at 390x844 and check the console for errors.
-- Screenshot any visual change and look at it.
+Speed comes before coverage (owner, 2026-12-22): bugs that slip through are fixed as their own tickets.
+
+- Per ticket, run only `node tools/test_all.mjs --changed <the ticket's proof scenario>`. Do not run the full suite.
+- A change to saves, or to the id, cap or unlock of a stat, piece or boss, must still pass `oldSaves`. Never weaken a save in it to pass.
+- Balance runs: 12 seeds and only the bot heroes the ticket needs. Add more only if the result is borderline.
+- Screenshot only a visual change, one sheet, and look at it.
 - Say plainly what was not tested.
+- The full suite (`node tools/test_all.mjs`) runs once on main after a batch of merges, in the background. Each real failure becomes a `BUG-` row.
 
 ### Git
 

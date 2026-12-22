@@ -850,7 +850,11 @@ function drawChapterTell(c,e){
       c.beginPath();c.ellipse(HX,GY-5,r+12,.2*r+6,0,0,TAU);c.stroke();
     }
   }
-  if(staged(e)&&e.p.chapter!=="W5"){if(e.atk)drawStageStrike(c,e);c.restore();return}
+  if(staged(e)&&e.p.chapter!=="W5"){
+    if(e.atk)drawStageStrike(c,e);
+    // Phase two of the idol and the king adds its tide or decree rings beside the drawn blow.
+    if(!["L8","W4"].includes(e.p.chapter)||e.phase!==2){c.restore();return}
+  }
   if(e.atk){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
     const retract=elapsed>=0&&elapsed<.24;
@@ -923,22 +927,11 @@ function drawWorldStrike(c,e,move,q){
     }
   }else if(e.p.chapter==="W4"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
-    const piece=(part,x,y,s)=>{const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];if(!im)return;
-      c.save();c.translate(x,y);c.scale(-s,s);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()};
-    const shade=()=>{c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,30+80*q,8+12*q,0,0,TAU);c.fill()};
-    if(move==="DOWNWARD CUT"){
-      // The crossguard rises with the bell, then the blade falls on the marked shadow.
-      shade();piece("sword",HX,GY-560*(1-drop)+(drop?0:-60*Math.min(1,q*2)),3.2);ring("#ff4df5");
-    }else if(move==="DECREE"){
+    if(move==="DECREE"){
       const glow=e.breakable?"#7dffda":"#ffd24a";
       for(let i=0;i<3;i++){c.strokeStyle=glow;c.globalAlpha=(1-i*.3)*(.4+.6*q);c.lineWidth=4;
         c.beginPath();c.arc(HX,GY-50,30+i*26+90*(1-q),0,TAU);c.stroke()}
       c.globalAlpha=1;ring(glow);
-    }else if(move==="GAUNTLET"){shade();piece("hand",HX,GY-520*(1-drop),3.4);ring("#ff4df5")}
-    else if(move==="BACKSWING"){
-      const lift=kingFeint(e);
-      if(lift>0)piece("hand",HX+40,GY-160-120*lift,2.6);
-      else if(castProgress(e)>=.55){const s=clamp((q-.55)/.45,0,1);piece("hand",HX-360*(1-s),GY-40,3);ring("#ffad33")}
     }
   }else if(e.p.chapter==="L10"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,96-66*q,11,0,0,TAU);c.stroke()};
@@ -991,26 +984,15 @@ function drawWorldStrike(c,e,move,q){
     c.globalAlpha=1;c.strokeStyle="#8fe6ff";c.lineWidth=3+5*q;
     c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
     if(move==="ROD DISCHARGE"&&drop>0){c.fillStyle="rgba(255,240,140,"+(.5*drop)+")";c.fillRect(HX-26,0,52,GY)}
-  }else if(move==="ANCHOR DROP"){
-    const v=RIG.chars[e.rig].parts.arm_far,im=RIG.imgs[e.rig+"/arm_far"];
-    c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(HX,GY-6,30+80*q,8+12*q,0,0,TAU);c.fill();
-    c.translate(HX,GY-620*(1-drop));c.scale(-4,4);c.drawImage(im,-v.size[0]*.75,-v.size[1]*.85,...v.size);
-  }else if(move==="CHAIN"||move==="TIDE PULSE"){
-    // Both roll in from the right along the fixed ground line; nothing lifts the road or the hero.
-    const tide=move==="TIDE PULSE",x=HX+380*(1-q);
-    c.lineWidth=5;c.strokeStyle="#21323a";
-    if(tide){
-      c.fillStyle="rgba(110,210,235,.7)";c.beginPath();c.moveTo(x+260,GY);
-      for(let i=0;i<=10;i++)c.lineTo(x+260-i*30,GY-40-30*Math.sin(Math.PI*i/10)-(reducedEffects?0:6*Math.sin(i*1.3+G.t*8)));
-      c.lineTo(x-40,GY);c.closePath();c.fill();c.stroke();
-    }else{
-      c.fillStyle="#b4bac6";
-      for(let i=0;i<9;i++){
-        const lx=x+i*34,ly=GY-30-i*16;
-        c.beginPath();i%2?c.ellipse(lx,ly,18,10,-.45,0,TAU):c.ellipse(lx,ly,10,18,-.45,0,TAU);c.stroke();c.lineWidth=3;c.strokeStyle="#b4bac6";c.stroke();c.lineWidth=5;c.strokeStyle="#21323a";
-      }
-    }
-    c.strokeStyle=tide?"#9fe0f0":"#e0b04a";c.lineWidth=3+4*q;c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
+  }else if(move==="CHAIN"){ // the bound fist lands this one on the rig itself
+  }else if(move==="TIDE PULSE"){
+    // Rolls in from the right along the fixed ground line. Nothing lifts the road or the hero.
+    const x=HX+380*(1-q);
+    c.lineWidth=5;c.strokeStyle="#21323a";c.fillStyle="rgba(110,210,235,.7)";
+    c.beginPath();c.moveTo(x+260,GY);
+    for(let i=0;i<=10;i++)c.lineTo(x+260-i*30,GY-40-30*Math.sin(Math.PI*i/10)-(reducedEffects?0:6*Math.sin(i*1.3+G.t*8)));
+    c.lineTo(x-40,GY);c.closePath();c.fill();c.stroke();
+    c.strokeStyle="#9fe0f0";c.lineWidth=3+4*q;c.beginPath();c.ellipse(HX,GY-8,90-60*q,10,0,0,TAU);c.stroke();
   }else if(e.p.chapter==="W3"){
     const shade=(x,s)=>{c.fillStyle="rgba(16,6,24,.62)";c.beginPath();c.ellipse(x,GY-6,s*(20+70*q),s*(6+12*q),0,0,TAU);c.fill()};
     const slab=(x,y,s)=>{
