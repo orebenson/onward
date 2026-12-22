@@ -75,8 +75,8 @@ function install(seed) {
     // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
     // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
     // "flurry" taps every frame with a full bar. hz is the frame rate: at 30 a short interval can round away.
-    // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges.
-    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,hz=30,seed})=>{
+    // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges. dodgeOdds dodges whole attacks at that chance instead.
+    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,dodgeOdds=0,hz=30,seed})=>{
       let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
       Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
         hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
@@ -86,7 +86,7 @@ function install(seed) {
       const foes=[];
       for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
       const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
-      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0;
+      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0,coin=seed*104729+7;
       for(;frame<hz*LIMIT&&foes.some(e=>!e.dead);frame++){
         const e=heroTarget();
         if(e&&e.x-HX<=heroReach(e)){
@@ -94,9 +94,12 @@ function install(seed) {
           if(policy==="string"){
             if(G.stamina>=3*ATTACK_COST)holding=false;else if(G.combo===2||G.chainT<=0)holding=true;
           }
-          const f=dodgeEvery&&G.enemies.find(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk);
+          const f=(dodgeEvery||dodgeOdds)&&G.enemies.find(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk);
           if(f){
-            if(f.hits!==beat||f.hit!==step){beat=f.hits;step=f.hit;slip=beats++%dodgeEvery===0}
+            if(f.hits!==beat||f.hit!==step){
+              if(!dodgeOdds)slip=beats++%dodgeEvery===0;else if(f.hits!==beat){coin=(Math.imul(coin,1664525)+1013904223)>>>0;slip=coin/2**32<dodgeOdds}
+              beat=f.hits;step=f.hit;
+            }
             if(slip)dodgeTap();
           }
           if(policy==="flurry"){G.stamina=STAMINA_MAX;attackTap()}
@@ -1249,6 +1252,16 @@ async function boss({name, distance, rig, expectedHeight}) {
     return dodges;
   }
   const dodges = evadeCast();
+  function evadeLight() { // one dodge slips both light blows
+    until(()=>e.atk > 0);
+    check(e.light && !e.heavy && !e.breakable && !e.ritual && e.hits.length === 2, "Expected a light attack");
+    const startHp = G.hp;
+    until(()=>e.hits[0]-e.atk <= .14 && G.hs !== "dodge");
+    tap("#dodge");
+    until(()=>!e.atk);
+    check(G.hp === startHp && G.dodged, "Light attack was not slipped");
+  }
+  evadeLight();
   until(()=>e.breakable);
   const hp = e.hp;
   tap("[data-mv=shockwave]");
@@ -1258,9 +1271,11 @@ async function boss({name, distance, rig, expectedHeight}) {
   // Skip the attrition between phases. Let beginAttack decide whether to enrage.
   e.hp = Math.min(e.hp, Math.floor(e.maxHp/2));
   const beforeCombo = e.hp;
+  evadeLight();
   until(()=>e.atk > 0);
   check(e.phase === 2 && e.hits.length === dodges+1, "Missing extra phase-two beat");
   const enragedDodges = evadeCast();
+  evadeLight();
   until(()=>e.breakable);
   for (let i=0; i<3; i++) {
     until(()=>G.hs !== "dodge" && (G.hs !== "combo" || G.hitDone) && G.t-G.lastTap >= .4);
@@ -1271,6 +1286,63 @@ async function boss({name, distance, rig, expectedHeight}) {
   check(e.hp < beforeCombo && e.staggers === 2, "Finisher did not interrupt cast");
   until(()=>e.atk > .45 || e.dead); // Capture the next warning after hit flashes clear.
   return {rig:e.rig, ratio, size:e.size, zoom:G.pullback, dodges, enragedDodges, staggers:e.staggers, damage:specialDamage+beforeCombo-e.hp};
+}
+
+// BUG-02: the four giants throw a light attack between their heavy sequences. Guard, HP and damage-taken gear count there
+// and still do nothing against a heavy.
+async function lightAttacks(){
+  const {check}=bot,out={}; // not bot.duel, which hides HP losses
+  const armour=Object.keys(ARMOUR_COMBAT).find(id=>ARMOUR_COMBAT[id].taken<1);
+  check(armour,"No damage-taken armour");await rigLoad(armour);
+  for(const [rig,at] of [["wraith_knight",9000],["dusk_wyrm",13000],["hollow_gaze",14000],["veiled_seraph",15000]]){
+    // Plays attacks one after the other and returns the share of max HP each one took.
+    const play=(points,look,{attacks=4,dodge=false,hurt=false}={})=>{
+      S.lvl=181;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
+      S.look={...RIG_DEFAULT,...look};stats=calc();
+      Object.assign(G,{hs:"home",hx:HX,dodgeT:-9,inv:0,dead:0,dist:at,nextSpawn:Infinity,nextBoss:Infinity,mod:null,moon:null,form:null,shots:[],lift:0,dpsD:0,dpsT:0});
+      const e=makeEnemy(181,true,rig);G.enemies=[e];e.x=HX+Math.min(meleeRange(e),heroReach(e)-2);e.dmg=500;if(hurt)e.hp=Math.floor(e.maxHp*.45);
+      const got=[];
+      for(let i=0;i<attacks;i++){
+        e.cd=0;G.hp=stats.maxHp;updateEnemy(e,1/30,0,null);
+        check(e.atk>0,"No attack "+rig);
+        const a={light:e.light,heavy:!!e.heavy,breakable:e.breakable,beats:e.hits.length,taps:0,results:[]};
+        for(let n=0;n<400&&e.atk;n++){
+          const last=e.result;G.t+=1/30;
+          if(dodge&&!a.taps&&e.hits[0]-e.atk<=.12){dodgeTap();a.taps++}
+          G.dodgeT-=1/30;if(G.hs==="dodge"&&G.dodgeT<=0)G.hs="home";
+          G.inv=Math.max(0,G.inv-1/30);
+          updateEnemy(e,1/30,0,null);
+          if(e.result!==last&&e.result)a.results.push([e.result.outcome,+(e.result.time-(G.t-e.atk)-e.hits[e.result.beat]).toFixed(3)]);
+          check(!G.shots.length,"A light attack launched something");
+        }
+        a.lost=(stats.maxHp-G.hp)/stats.maxHp;got.push(a);G.hs="home";G.inv=0;
+      }
+      return got;
+    };
+    const vit={vit:20},plain=play(vit,{});
+    check(plain.map(a=>a.light).join()==="false,true,false,true"&&plain.every(a=>a.light!==a.heavy),"Attack order "+rig);
+    check(plain.map(a=>a.breakable).join()==="false,false,true,false","Interruptible casts "+rig);
+    const light=a=>a.filter(x=>x.light)[0],heavy=a=>a.filter(x=>x.heavy)[0];
+    check(light(plain).results.length===2&&light(plain).results.every(([o,late])=>o==="hit"&&late<=.05),"Light blows off the beat "+rig+JSON.stringify(light(plain).results));
+    check(Math.abs(light(plain).lost*stats.maxHp-500)<=2,"Two light blows do not share the attack's damage "+rig);
+    check(Math.abs(heavy(plain).lost-HEAVY_PCT)<.01,"Heavy changed "+rig);
+    const guarded=play({...vit,guard:10},{}),worn=play(vit,{armour});
+    for(const [name,b] of Object.entries({guarded,worn})){
+      check(light(b).lost<light(plain).lost*.97,name+" does not help against a light attack "+rig);
+      check(Math.abs(heavy(b).lost-HEAVY_PCT)<.01,name+" softened a heavy "+rig);
+    }
+    check(light(play({vit:5},{})).lost>light(plain).lost,"More HP does not help "+rig);
+    const slipped=light(play(vit,{},{dodge:true}));
+    check(slipped.lost===0&&slipped.taps===1&&slipped.results.every(([o])=>o==="dodge"),"One dodge does not slip both "+rig);
+    check(play(vit,{},{hurt:true}).map(a=>a.light).join()==="false,true,false,true","Phase two order "+rig);
+    // The pose is drawn from the rig, on another limb than the heavy strike, and stops at contact exactly.
+    const c=RIG.chars[rig];
+    check(c.light.name&&["wind","hit"].every(k=>Object.keys(c.light[k]).every(b=>c.bones[b])),"Light pose names an unknown joint "+rig);
+    check(JSON.stringify(RigDetail.light(c,1))===JSON.stringify(c.light.hit),"Contact pose is not exact "+rig);
+    out[rig]={name:c.light.name,light:+light(plain).lost.toFixed(3),guarded:+light(guarded).lost.toFixed(3),worn:+light(worn).lost.toFixed(3),heavy:+heavy(plain).lost.toFixed(3)};
+  }
+  G.enemies=[];
+  return out;
 }
 
 // Drive the same relative URLs used by a GitHub Pages project deployment.
@@ -4198,6 +4270,23 @@ async function gearAudit(){
     return {dist,lvl,looks:{offence:off,defence:def},rows};
   });
 
+  // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
+  // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
+  out.giants=[["wraith_knight",9000,181],["dusk_wyrm",13000,304],["hollow_gaze",14000,319],["veiled_seraph",15000,337]].map(([rig,dist,lvl])=>{
+    const p={};let left=lvl-1;
+    for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
+      for(let more=true;left&&more;){more=false;for(const id of ids)if(left&&(p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;left--;more=true}}
+    const row={rig,dist,lvl};
+    const def=best(dist,defence,["armour","helmet","shield"]),hpGear=best(dist,look=>{S.look={...BARE,...look};return calc().maxHp},["armour","helmet","shield"]);
+    for(const [name,look] of Object.entries({bare:{},defence:def,hpGear})){
+      equip(lvl,p,look);
+      const dps=fight({dist,rig:"ghoul"}).dps*REMEMBERED,f=(o={})=>brief(fight({dist,rig,boss:true,dps,...o}));
+      row[name]={hp:stats.maxHp,guard:round(stats.guard),never:f(),half:f({dodgeOdds:.5})};
+    }
+    check(row.defence.never.hpLost<row.bare.never.hpLost,"Defence gear does not help against "+rig);
+    return row;
+  });
+
   // 4. What one more point buys against everything a loadout adds, on the same offence and defence scores.
   out.worth=stops.map(({dist,lvl},i)=>{
     const p=spread(lvl-1,["str","vit"]),{looks}=out.fights[i],score=(f,q,look)=>{equip(lvl,q);return f(look)};
@@ -4670,6 +4759,7 @@ async function regions(page,base){
 // One per line, so parallel tickets merge cleanly.
 const cases = {
   attackSpeed,
+  lightAttacks,
   perkTrial,
   gearAudit,
   giantSwords,

@@ -123,7 +123,8 @@ const HORROR_CASTS={
   angel:[["guillotine",.88,.82,1.24],["storm",1.5,1.16,.83]]
 };
 function horrorCast(e){
-  const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(e.cycle-1)%2];
+  const turn=lightRig(e)?(e.cycle+1)/2:e.cycle; // every other attack of a giant is a light one
+  const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(turn-1)%2];
   if(e.p.chapter==="W2"){
     e.warnings=e.phase===1?["TAIL SLAP","RETURN"]:e.phase===2?["VENOM"]:gaps.length?["SNAP","SNAP"]:["SLOW SLAP"];
     e.rattles=0;
@@ -156,7 +157,7 @@ function horrorCast(e){
     e.warnings=names[e.horror][(e.cycle-1)%2];
     if(!reducedEffects&&e.warnings[0].includes("FIST"))burst(HX,GY-290,"#edca8a",22);
   }
-  e.breakable=e.cycle%2===0;
+  e.breakable=turn%2===0;
   e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
   e.wind=wind;e.hits=[wind];
   if(!e.colossal&&e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
@@ -164,6 +165,16 @@ function horrorCast(e){
   e.pulses=e.hits.length;
   e.end=e.hits.at(-1)+Math.max(.48,e.p.recovery*e.tempo);
   e.hit=0;e.atk=.0001;e.guarding=false;
+}
+// Between two heavy sequences a giant throws a light attack: two quick ordinary blows that share one attack's damage, so
+// guard, HP and damage-taken gear count (BUG-02). One dodge slips both. The rig's "light" pose names it and moves a limb the heavies do not lead with.
+const LIGHT_GAP=.24;
+const lightRig=e=>!e.colossal&&e.horror?RIG.chars[e.rig].light:null;
+function lightAttack(e){
+  e.light=true;e.move="light";e.ritual=e.heavy=e.breakable=e.guarding=false;e.signature=null;
+  e.wind=e.p.windup*e.tempo;e.hits=[e.wind,e.wind+LIGHT_GAP];
+  e.end=e.hits[1]+e.p.recovery*e.tempo;
+  e.hit=0;e.atk=.0001;
 }
 // The bowing king lifts his gauntlet early between the slam and the real backswing,
 // and the sphinx raises its paw before the real swipe.
@@ -251,6 +262,7 @@ function beginAttack(e){
   e.cycle++;
   e.tempo=e.phase===2 ? .75 : e.style==="frenzy"&&enraged ? .60 : 1;
   if(e.boss&&!practice&&e.hp<=e.maxHp*.2){e.tempo*=.85;if(!e.last){e.last=true;floatText(e.x,GY-140*Math.min(e.size,1.6),"FINAL STAND!","#ff4a3a",true)}} // low-HP enrage (plan step 2): a little faster
+  e.light=false;if(lightRig(e)&&e.cycle%2===0)return lightAttack(e);
   e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
   if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
@@ -336,6 +348,8 @@ function stagePoint(e,bone,point){
   const [x,y]=RigDetail.point(RIG.chars[e.rig],bone,point,{clip:"strike",amp:0,joints:stageJoints(e)}),[gx,gy]=RIG.master.ground,k=foeScale(e);
   return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(e.revealTime==null?e.focusY||0:0)+(y-gy)*k};
 }
+// The light attack's own pose, blended on the shared swing amplitude.
+const lightJoints=(e,pose)=>e.light&&e.atk?RigDetail.light(RIG.chars[e.rig],pose):null;
 const stageContact=e=>stagePoint(e,staged(e).contact[e.colossal[e.phase-1].point],e.contact);
 // ---- Timing contract (GAME-01b) ----
 // Everything runs on e.atk, game-time seconds since the windup began. Drawing reads these values and decides nothing.
@@ -350,7 +364,7 @@ function attackBeat(e){
   return {beat:e.hit,start,at,from:at,until:spatial(e)?Math.min(at+CONTACT_WAIT,e.end):at,windup:clamp((e.atk-start)/(at-start),0,1)};
 }
 // Casts, shots, ground slams, explosions and greater foes keep their own fixed contact at the beat.
-const spatial=e=>!e.ritual&&!e.signature&&!ranged(e)&&!e.p.greater&&e.style!=="slam"&&e.move!=="detonate";
+const spatial=e=>!e.ritual&&!e.signature&&!ranged(e)&&!e.p.greater&&(e.light||e.style!=="slam")&&e.move!=="detonate";
 const heroFront=()=>G.hx+(bodyFront(S.look)??30)*RIG_K;
 // Drawn movement of the body on top of its lane position, in the foe's mirrored local space. Shared with drawEnemy.
 function actorShift(e,pose,t,focused){
@@ -391,7 +405,7 @@ const rigPose=(e,atk,t)=>e.rig==="frost_wyrm"?wyrmPose(e,atk,t):null;
 function strikePoint(e,atk=e.atk){
   if(!RIG.master||!RIG.chars[e.rig])return null;
   const L=enemyLoadout(e),t=G.t-(e.atk-atk),focused=!!e.colossal&&!!e.p.chapter,pose=attackPose(e,atk),[gx,gy]=RIG.master.ground;
-  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",joints:stageJoints(e,atk),pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e,atk,t),only:L.weapon?["weapon"]:null});
+  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",joints:stageJoints(e,atk)||lightJoints(e,pose),pose:focused||e.light?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e,atk,t),only:L.weapon?["weapon"]:null});
   if(!ly)return null;
   const base=new DOMMatrix().translateSelf(e.x+e.ko+(e.step||0),GY+(focused?e.focusY||0:0)).scaleSelf(-e.size,e.size)
     .multiplySelf(actorShift(e,pose,t,focused)).scaleSelf(RIG_K,RIG_K).translateSelf(-gx,-gy);
@@ -498,7 +512,7 @@ function enemyContact(e,touched){
     G.shots.push({x:muzzle.x,y:muzzle.y,style:e.style,dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null,foe:e,attack:e.attack,beat:e.hit-1});
     return;
   }
-  if(e.style==="slam"){
+  if(e.style==="slam"&&!e.light){
     const x=e.x-Math.min(59*e.size,foeFront(e));
     burst(x,GY-3,"#f6cd82",14);G.shake=6;sfx("slam");
     G.shots.push({x,y:GY-3,style:"quake",dmg:e.dmg,src:e.heavy?{heavy:1,boss:e.boss}:null,foe:e,attack:e.attack,beat:e.hit-1});
@@ -512,7 +526,7 @@ function enemyContact(e,touched){
     }else burst(e.x,GY-44,"#ff8b33",24);
     e.dead=.001;e.hp=0;
   }
-  if(touched||e.x-heroX<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
+  if(touched||e.x-heroX<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.light?1/e.hits.length:e.style==="command"&&e.move==="flurry"?.65:1),e);
 }
 function updateEnemy(e,dt,scroll,front){
   e.hurt=Math.max(0,e.hurt-dt);
@@ -690,12 +704,12 @@ function drawEnemy(c,e,t,noBar,ink){
     const joints=stageJoints(e),act=actPose(e),clip=joints||act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:e.blown,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):bud?(k,ctx)=>{
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints:joints||lightJoints(e,pose),detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:e.blown,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):bud?(k,ctx)=>{
       if(k!=="bud")return;
       const [x,y]=rigPt(e.rig,k),[bx,by]=RIG.chars[e.rig].bones[k];
       const center=toWorld.multiply(ctx.getTransform()).transformPoint(new DOMPoint(x-bx,y-by));
       bud.x=center.x;bud.y=center.y;
-    }:null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
+    }:null,t:t+e.seed,pose:focused||joints||e.light&&e.atk?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();

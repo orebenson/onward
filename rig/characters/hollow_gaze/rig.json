@@ -185,6 +185,11 @@
       29
     ]
   },
+  "light": {
+    "name": "HOOK",
+    "wind": {"hook": [-48, -8, -14], "iris": [0, -5, -8], "shell": [-3, -3, -8], "diadem": [-3, -3, -8], "fang": [-8, 0, -8], "siphon": [-6, 0, -8], "tendril": [6, 0, -8], "coil": [-6, 0, -8]},
+    "hit": {"hook": [88, 14, 24], "iris": [0, 6, 21], "shell": [4, 5, 18], "diadem": [4, 5, 18], "fang": [6, 4, 18], "siphon": [14, 0, 18], "tendril": [-14, 4, 18], "coil": [10, 0, 10]}
+  },
   "draw_order": [
     "diadem",
     "siphon",

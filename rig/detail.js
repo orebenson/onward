@@ -225,6 +225,13 @@ const RigDetail=(()=>{
     rest.splice(rest.indexOf(over.before),0,...over.slots);
     return rest;
   }
+  // A giant's light attack (rig.json "light"): joint offsets [degrees, dx, dy] for the full windup and for contact, on
+  // the same swing amplitude as the shared strike (-0.45 pulled back, 0 at rest, 1 contact).
+  function light(c,amp,wind=.45){
+    const out={},key=amp<0?c.light.wind:c.light.hit,u=amp<0?-amp/wind:amp;
+    for(const k in key)out[k]=key[k].map(n=>n*u);
+    return out;
+  }
   // Where a rest-canvas point fixed to a bone lands in a sampled pose, in the
   // same logical units as manifest.points.
   function point(c,k,[x,y],pose){
@@ -297,5 +304,5 @@ const RigDetail=(()=>{
       }
     }
   }
-  return {attach,motion,chain,angle,point,swell,order,sample,blend,solve};
+  return {attach,motion,chain,angle,point,swell,order,sample,blend,solve,light};
 })();
