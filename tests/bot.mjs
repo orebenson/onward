@@ -1,7 +1,7 @@
 // Run with Node 22+, Playwright and Chromium. See tests/README.md.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFile, readFileSync, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, dirname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -1153,6 +1153,43 @@ function saves() {
   check(load().look.weapon === RIG_DEFAULT.weapon, "Bad look not replaced");
   localStorage.removeItem(KEY);
   return {ok:true};
+}
+
+// Loads each save in old-saves.json through a real page load and save, and fails if any progress in it is gone.
+async function oldSaves(page,base){
+  const list = JSON.parse(readFileSync(new URL("old-saves.json",import.meta.url),"utf8"));
+  for (const {release,save} of list) {
+    await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},JSON.stringify(save));
+    await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+    await page.evaluate(({release,old,newest})=>{
+      for(let i=0;i<5;i++)bot.step();
+      save();
+      const now=JSON.parse(localStorage.getItem(KEY)),lost=[];
+      const same=(name,a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))lost.push(`${name} ${JSON.stringify(b)} became ${JSON.stringify(a)}`)};
+      for(const k of ["lvl","xp"])same(k,now[k],old[k]);
+      for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
+      // A reload steps back to just before a boss that still stands (safeDist).
+      const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
+      if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
+      if(!(now.best>=(old.best??old.dist)-1))lost.push(`best ${old.best} became ${now.best}`);
+      // A stat that no longer exists gives its points back.
+      for(const [k,v] of Object.entries(old.stats))if(STAT[k])same("stat "+k,now.stats[k],v);
+      if(free()<0)lost.push("points overspent");
+      for(const map of ["own","fresh","beast"])for(const [k,v] of Object.entries(old[map]||{}))same(map+" "+k,now[map][k],v);
+      for(const [k,v] of Object.entries(old.chapter||{}))same("chapter "+k,now.chapter[k],v);
+      for(const [slot,raw] of Object.entries(old.look||{})){
+        if(!raw)continue;
+        const id=raw.replace(/^\d+_/,""); // the first rig ids were numbered
+        same("worn "+slot,now.look[slot],id);
+        if(locked(slot,id))lost.push(slot+" "+id+" is locked");
+      }
+      for(const k of Object.keys(old.own||{})){const [slot,id]=k.split("|");if(!RIG.manifest.slots[slot]?.includes(id))lost.push(k+" left the game")}
+      if(newest)for(const k of Object.keys(fresh()))if(!(k in old))lost.push(`new field ${k}: add a save that holds it to old-saves.json`);
+      bot.check(!lost.length,release+": "+lost.join("; "));
+    },{release,old:save,newest:save===list.at(-1).save});
+  }
+  return {saves:list.length};
 }
 
 function graveSave() {
@@ -4470,6 +4507,12 @@ function regionEffects(){
     check(key==="burn"?!off&&near(on,.001,.0002):near(on/off,...ratio[key]),key+" "+on+" against "+off);
     out[key]=[from,to];
   }
+  // BUG-06: gate bosses ignore the Blood Moon, mini-bosses do not.
+  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(1,true,rig).maxHp};
+  for(const [at,rig,gate] of [[1000,"gale_chimera",false],[2000,"ogre_brute",true],[4000,"orc_warchief",true]]){
+    const plain=bossHp(at,rig,0),lit=bossHp(at,rig,9);
+    check(gate?lit===plain:lit>plain,rig+" under the moon: "+lit+" against "+plain);
+  }
   return out;
 }
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
@@ -4741,6 +4784,7 @@ const cases = {
   death,
   gear,
   saves,
+  oldSaves,
   dodgeWindow,
   dodgeCue,
   contactClock,
@@ -4832,7 +4876,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","oldSaves","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
