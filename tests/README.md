@@ -27,7 +27,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `REGION_PROFILES=half,perfect` picks heroes. Five more styles run only when named, all of them building: `quarter` dodges a quarter, the others half. `slow` taps twice a second, `power` buys Strength and Critical first, `tank` Vitality, Guard and Leech, `flurry` buys and casts Flurry.
 - `REGION_SEEDS=40` sets the seeds per hero.
 - `REGION_PROFILES=person` adds a human-like hero, off by default: 0.2 to 0.4 s reaction to the attack-bar flash, a quarter of the flashes missed, four taps a second, points spread over the basic stats. Tune first-time difficulty with it.
-- `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
+- `REGION_RAW=/tmp/regions.json` saves every run as it finishes. Each run lists the gear it picked up (`gear`), and `region_report.py` prints how many new pieces each 500 m gave.
 - `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. Past 25 km it hands over to the real World boss chapter, so `REGION_END=35600` tests that on the finished road. The game never reads the table.
 
 All four heroes to 25 km take about 10 minutes, so run it in the background. For the gentle test compare `kill` (seconds to kill an ordinary foe) on both sides of a region boundary.

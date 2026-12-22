@@ -1,12 +1,15 @@
 "use strict";
 
 /* ============ UI: look ============ */
-const RARES={rift_splitter:250,caldera_regent:550,starfall_glaive:850,aether_seraph:1250,sunfire_archon:350,tide_empress:650,astral_oracle:950,ivory_ascendant:1500,obsidian_revenant:1750,gatebreaker:1100,glacier_tomb:1600,noonfall:2100};
+// Every region up to the World boss chapter opens at least one by the mini-boss before its gate boss (REG-21).
+const RARES={rift_splitter:250,astral_oracle:350,gatebreaker:1000,tide_empress:3000,starfall_glaive:5000,sunfire_archon:8000,glacier_tomb:11000,
+  aether_seraph:12000,noonfall:14000,caldera_regent:17000,obsidian_revenant:20000,ivory_ascendant:23000};
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Gear drops from kills. Bodies and their own default kits are free; everything else is earned. Distance only decides when a piece
-// can enter the drop pool: RARES keep their distance (boss drops), the rest open in manifest order, 40 m apart (placeholder pacing).
-const GEAR_DROP=.12,GEAR_PITY=10,GEAR_STEP=40;
+// can enter the drop pool: RARES have their own distance (boss drops). The rest open in manifest order, each slot spread evenly over the
+// 1 km areas of the regions, so every area brings about six pieces (placeholder pacing).
+const GEAR_DROP=.12,GEAR_PITY=10,GEAR_AREAS=25;
 const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
 const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
 const buried=(s,id)=>!gearFree(s,id)&&S.graves.some(g=>g.gear.includes(s+"|"+id)); // owned, but lying in a grave
@@ -60,14 +63,18 @@ const CHAPTER_GEAR={
   "weapon|fault_axe":{world:1,ordinal:3,tier:7,released:true}
 };
 const chapterPiece=(slot,id)=>CHAPTER_GEAR[slot+"|"+id];
-let GATE=null;
+let GATE=null,GEAR_RANK=null; // rank is the place in the slot's order, which sets the rarity
 function gate(s,id){
   if(chapterPiece(s,id))return Infinity;
-  if(!GATE){GATE={};for(const sl of LOOK_OPT){let i=0;for(const g of [...RIG.manifest.slots[sl]||[]].sort())if(!gearFree(sl,g)&&!chapterPiece(sl,g))GATE[sl+"|"+g]=RARES[g]??GEAR_STEP*++i}}
+  if(!GATE){GATE={};GEAR_RANK={};for(const sl of LOOK_OPT){
+    const ids=[...RIG.manifest.slots[sl]||[]].sort().filter(g=>!gearFree(sl,g)&&!chapterPiece(sl,g)),plain=ids.filter(g=>!Object.hasOwn(RARES,g));
+    for(const g of ids)GATE[sl+"|"+g]=RARES[g];
+    plain.forEach((g,i)=>{GATE[sl+"|"+g]=1000*Math.floor(i*GEAR_AREAS/plain.length);GEAR_RANK[sl+"|"+g]=i});
+  }}
   return GATE[s+"|"+id]??0;
 }
 // Gear stats (owner, 2026-12-19): weapon, armour, helmet and shield pieces each have a rarity and 1 to 3 stats from the
-// stat tree's own effects. Rarity follows how deep a piece unlocks (boss rares are Legendary); which stats a piece has
+// stat tree's own effects. Rarity follows the order pieces unlock in (boss rares are Legendary); which stats a piece has
 // is fixed per piece (picked from its slot's pool by a hash of its id), so a piece always means the same thing.
 const RARITY=[{n:"Common",c:"#c9b79a",m:1,k:1},{n:"Rare",c:"#5aaeff",m:1.6,k:2},{n:"Epic",c:"#c07bff",m:2.3,k:2},{n:"Legendary",c:"#ffb43a",m:3.2,k:3},
   {n:"Mythical",c:"#4debd9",m:3.5,k:3},
@@ -86,7 +93,8 @@ function gearStats(slot,id){
   const piece=chapterPiece(slot,id);
   const own=RIG.manifest.gear_stats?.[id]; // authored in equipment/<id>/rig.json "stats": {rarity, fx}; else picked below
   if(!piece&&own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
-  const g=gate(slot,id),r=piece?.tier??(Object.hasOwn(RARES,id)?3:g<=200?0:g<=600?1:2),R=RARITY[r];
+  gate(slot,id); // fills GEAR_RANK
+  const n=GEAR_RANK[key]??0,r=piece?.tier??(Object.hasOwn(RARES,id)?3:n<2?0:n<8?1:2),R=RARITY[r];
   let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
   const left=[...pool],fx={};
   for(let i=0;i<Math.min(R.k,piece?pool.length:left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
