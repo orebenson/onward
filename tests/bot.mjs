@@ -378,7 +378,7 @@ function areas() {
     spawnEncounter(.03);
     for (const e of G.enemies) {
       check(!e.boss && !e.p.chapter, "Boss rig in the field " + e.rig);
-      const name = biomeName(), scripted = opening || vanguard || e.p.greater || G.swarm;
+      const name = biomeName(), scripted = opening || vanguard || e.p.greater || G.swarm || e.rig === AREA_SIGNATURE[name];
       check(scripted || expected(name, G.dist).split(",").includes(e.rig), e.rig + " in " + name);
       (mix[name] ??= {})[e.rig] = (mix[name][e.rig] || 0) + 1;
     }
@@ -387,6 +387,94 @@ function areas() {
   }
   G.enemies = [];
   return {mix};
+}
+
+// Large area foes: both trial cadences through the real spawner to 12 km, then the guards around them, then one real blow each.
+async function signatures() {
+  const {check, step, until} = bot;
+  const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, chosen = SIGNATURE_EVERY;
+  const names = biomes.map(b=>b.name), ids = Object.values(AREA_SIGNATURE);
+  const early = ["ogre_brute","dusk_wyrm","wraith_knight","hollow_gaze"];
+  const isSignature = e => !e.boss && ids.includes(e.rig);
+  check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && new Set(ids).size === ids.length, "Unmapped or repeated signature");
+  check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater && !early.includes(id) &&
+    !Object.values(CHAPTER_RIGS).includes(id)), "Chapter, field or early boss rig as a signature");
+  const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, vanguard:true, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
+    nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
+
+  // Walk 12 km, clearing each wave once it is complete, so only spawn rules decide what appears.
+  const walk = every => {
+    SIGNATURE_EVERY = every;
+    fresh(0, {intro:0, vanguard:false, nextSpawn:18});
+    const at = [], visits = {}, perArea = Object.fromEntries(names.map(n=>[n,0]));
+    let bosses = 0, waves = 0;
+    for (; G.dist<FORESHADOW_FROM; G.dist+=.5) {
+      const name = biomeName(), visit = Math.max(0, Math.floor((G.dist-blend/2)/length));
+      visits[visit] ??= 0;
+      const due = G.dist >= G.nextBoss, before = G.enemies.length;
+      spawnEncounter(.03);
+      if (due && !before) check(G.enemies[0]?.boss, "Boss lost its place at " + G.dist);
+      for (const e of G.enemies.filter(isSignature)) {
+        check(G.enemies.length === 1 && !G.waveLeft && !G.swarm, "Signature in a crowd at " + G.dist);
+        check(e.rig === AREA_SIGNATURE[name], e.rig + " in " + name);
+        check(G.intro >= 3, "Signature during the opening");
+        at.push(G.dist); visits[visit]++; perArea[name]++;
+      }
+      if (G.waveLeft) continue;
+      if (G.enemies.length) waves++;
+      bosses += G.enemies.filter(e=>e.boss).length;
+      G.enemies = [];
+    }
+    check(bosses === 23, "Bosses " + bosses);
+    const counts = Object.values(visits);
+    return {first:at[0], count:at.length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
+      visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[i]), perArea};
+  };
+  const trial = {100:walk(100), 150:walk(150)};
+  SIGNATURE_EVERY = chosen;
+  for (const t of Object.values(trial)) check(t.first >= SIGNATURE_FROM && t.first < length+blend/2, "First stretch missed " + t.first);
+  check(Object.values(trial[chosen].perArea).every(n=>n), "Area without its signature");
+  check(!trial[chosen].emptyFirstLoop.length, "First loop skipped " + trial[chosen].emptyFirstLoop);
+
+  // Boss first, nothing under a Blood Moon, one per stretch, greater foes from 12 km.
+  fresh(499.5); G.dist = 500; spawnEncounter(.03);
+  check(G.enemies.length === 1 && G.enemies[0].boss, "Boss priority");
+  fresh(1610, {moon:30}); check(!spawnSignature(), "Signature under a Blood Moon");
+  G.moon = 0; check(spawnSignature() && !spawnSignature(), "Not once per stretch");
+  fresh(99.5); check(!spawnSignature(), "Too early");
+  fresh(11999); check(spawnSignature(), "Stopped before 12 km");
+  fresh(12020); check(!spawnSignature(), "Crowds the greater foes");
+
+  // Every signature arrives off screen, stops on the lane, and connects with a standing hero.
+  const fights = {};
+  for (const [i, name] of names.entries()) {
+    const id = AREA_SIGNATURE[name];
+    fresh(i*length+blend/2+30, {nextBoss:Infinity});
+    if (G.dist < SIGNATURE_FROM) G.dist = SIGNATURE_FROM;
+    until(()=>G.hs === "home");
+    G.enemies = []; G.nextSpawn = 0; G.waveLeft = 0; G.signatureBand = undefined;
+    spawnEncounter(.03);
+    const e = G.enemies[0];
+    check(G.enemies.length === 1 && e?.rig === id, "Expected " + id + " in " + name);
+    const height = (RIG.master.ground[1]-rigPt(id,"bar")[1])*e.size/(RIG.master.ground[1]-rigPt("samurai","bar")[1]);
+    check(Math.abs(height-SIGNATURE_HEIGHT)<1e-9 && e.size < bossScale(id,e.p), id + " height " + height);
+    check(fieldPoint(e,"core").x > W, id + " popped in");
+    G.nextSpawn = Infinity;
+    const results = [];
+    let seen = 0;
+    for (let n=0; n<30*30 && results.length<4; n++) {
+      G.hp = stats.maxHp;
+      step();
+      if (e.result && e.attack*10+e.result.beat !== seen && e.result.outcome !== "launched") { seen = e.attack*10+e.result.beat; results.push(e.result.outcome); }
+    }
+    check(results.length === 4 && !results.includes("miss"), id + " blows " + results);
+    check(e.x > HX+20 && e.x-HX <= Math.max(heroReach(e),meleeRange(e))+2, id + " stopped at " + e.x);
+    fights[id] = {hp:e.maxHp, dmg:e.dmg, results:results.join()};
+  }
+  G.enemies = []; G.shots = [];
+  fresh(1110, {nextBoss:Infinity}); G.nextSpawn = 0; spawnEncounter(.03); G.nextSpawn = Infinity;
+  until(()=>G.enemies[0].atk > 0);
+  return {chosen, trial, fights};
 }
 
 function statTree() {
@@ -3313,7 +3401,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, signatures, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

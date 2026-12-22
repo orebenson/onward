@@ -677,7 +677,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-04c | GAME-04b | Activate grave creation, backup and recovery together. Verify the 500 m retry, stacked deaths and boss pending state in a real campaign save. A rollback must restore reserved gear. |
 | GAME-04d | GAME-04c | Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
 | GAME-05a | GAME-00 | Complete.  P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
-| GAME-05b | GAME-05a, GAME-01b | P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
+| GAME-05b | GAME-05a, GAME-01b | Complete. See [the trial](#game-05b-large-area-foes-proposed-trial). P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
 | GAME-06b | GAME-06a, GAME-03a | P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
 | GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
@@ -804,6 +804,30 @@ The playthrough reached about 2,200 m. It provides evidence about the opening, i
 **Proposed area studies for P5** · Use existing local silhouettes where possible. Pair the meadow with charging tusks, autumn with branching antlers, blossom with sweeping petals, swamp with a lunging jaw, desert with a burrowing crest, crystal with refracting shell plates, tundra with a frost mane, volcano with a vented carapace, stormcoast with storm wings, sunken with a lantern lure, hellscape with a horned furnace and starfall with an orbiting stone ring. For each, map small, large and boss roles to actual available IDs before authoring missing rigs. Make the large enemy teach a slower version of the area boss's tell. Test recognition with backgrounds hidden and sound muted.
 
 **Open for playtesting** · Stamina layout and costs, Flurry numbers, signature frequency, exact area lineups, perk balance, boss strength, backup selection and marker presentation. Keep normal pressure on the return walk unless later feedback calls for a change. The 500 m setback, persistent stacked graves and early difficulty target are decided.
+
+##### GAME-05b large area foes (proposed trial)
+
+Each area has one large signature foe. It takes one ordinary wave per 100 m stretch from 100 m, always alone. The first arrives in the Meadows right after the opening trio. This is separate from chapter pacing: from 12 km the existing greater foes own the one-per-100 m slot and signature foes stop.
+
+| Area | Signature | Area | Signature |
+|---|---|---|---|
+| Emerald Meadows | Iron Boar | Mire Hollow | Mire King |
+| Blossom Vale | Siege Tortoise | The Sunken Crown | Reef Tyrant |
+| Ember Woods | Amber Stag | Twilight Grotto | Prism Scorpion |
+| Amber Reach | Dune Serpent | Starfall Expanse | Thunder Revenant |
+| Stormbreak Coast | Storm Roc | Cinder Wastes | Cinder Basilisk |
+| Frostpeak | Frost Harrow | The Hollow Sun | Eclipse Devourer |
+
+They are existing boss rigs from 2.5 km onwards at 1.75 times the hero's height, with double an ordinary foe's HP and XP. They have no boss bar, plate, phases, Bestiary entry or boss drop. The trade-off is that players see these silhouettes before the boss version, whose own distance gate is unchanged. No chapter rig, greater foe or any of the first four bosses is used.
+
+Cadence comparison over the real spawner, 0 to 12 km, seed 17 (`signatures` scenario):
+
+| Cadence | First at | Appearances | Share of waves | Longest gap | Area visits with none | First loop skips |
+|---|---|---|---|---|---|---|
+| 100 m | 100.5 m | 119 | 8.4% | 120.5 m | 0 of 100 | none |
+| 150 m | 101.5 m | 80 | 5.5% | 170.5 m | 20 of 100 | Ember Woods, The Sunken Crown |
+
+**Trial choice (Proposed): 100 m.** An area is 120 m long, so 150 m cannot reach every visit. In fresh runs (seeds 17, 23 and 41) the first death without points or gear averaged 315 m before, 292 m at 100 m and 286 m at 150 m. All runs with stat points still reached the 2,200 m limit under all three. Hits taken fell with either cadence because one large foe replaces a pack. GAME-07a owns the difficulty tuning.
 
 ##### GAME-00 baseline
 
@@ -1132,6 +1156,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-05b Each area now sends its own large foe, alone, once per 100 m from 100 m to 12 km (`AREA_SIGNATURE`, `spawnSignature`). It uses existing legacy boss rigs at field size. Compared with 150 m, which skipped 20 of 100 area visits. Mapping, size and cadence are a [Proposed trial](#game-05b-large-area-foes-proposed-trial). Bosses, Blood Moon, the opening and chapters keep priority. Added the `signatures` scenario.
 - GAME-05a Ordinary enemies now come from the current biome's own set of existing rigs (`AREA_FOES` in [enemies.js](../src/game/enemies.js); lineups are a Proposed trial). Unlock distances, wave sizes, spawn gaps, the opening, bosses, field foes and swarms (still one shared list) are unchanged. An area with nothing unlocked uses the whole pool. Added the `areas` scenario.
 - GAME-02 sorts locked moves and stats by the points still needed, shows that cost, and keeps the scroll and the pressed button in place when a list change adds or removes rows (a new unlock no longer jumps to the top).
 - GAME-04b Added grave recovery. Reaching or passing a marker opens every grave there in one save, before a boss at the same crossing locks the lane. The backup stays on and recovered pieces are marked NEW in GEAR. A death past a crossing whose boss is still due is also marked at the crossing. Nothing creates graves in live play until GAME-04c. Passed graveRecovery, including real reloads.
