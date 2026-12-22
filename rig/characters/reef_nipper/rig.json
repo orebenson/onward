@@ -1,7 +1,7 @@
 {
  "id": "reef_nipper",
  "enemy": "small",
- "combat": {"family": "reef_nipper", "held": true, "style": "pounce", "unlock": 13000, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.38, "cooldown": 0.9, "power": 0.9},
+ "combat": {"family": "reef_nipper", "style": "pounce", "unlock": 13000, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.38, "cooldown": 0.9, "power": 0.9},
  "bones": {"tail": [66, 134], "leg_far": [122, 150], "fin_far": [134, 142], "body": [92, 150], "leg_near": [82, 150], "dorsal": [98, 108], "jaw": [146, 136], "head": [134, 126], "kelp": [129, 149], "fin_near": [116, 144]},
  "parts": {
   "tail": {"bone": "tail", "size": [76, 74], "anchor": [60, 52], "rotation": 0},

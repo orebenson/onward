@@ -151,7 +151,7 @@
   ],
   "combat": {
     "family": "abyss_leviathan",
-    "unlock": 18500,
+    "unlock": 16000,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,

@@ -15,12 +15,12 @@
     {"biome": "ossuary", "length": 1000},
     {"biome": "tundra", "length": 1000},
     {"biome": "whalebone", "length": 1000},
-    {"biome": "jotun", "length": 1000}
-  ],
-  "held": [
+    {"biome": "jotun", "length": 1000},
     {"biome": "stormcoast", "length": 1000},
     {"biome": "sunken", "length": 1000},
-    {"biome": "reef", "length": 1000},
+    {"biome": "reef", "length": 1000}
+  ],
+  "held": [
     {"biome": "slagworks", "length": 1000},
     {"biome": "asphodel", "length": 1000},
     {"biome": "pandemonium", "length": 1000}
@@ -39,9 +39,10 @@
     "tundra",
     "whalebone",
     "jotun",
-    "desert",
     "stormcoast",
     "sunken",
+    "reef",
+    "desert",
     "starfall",
     "volcano",
     "hellscape"

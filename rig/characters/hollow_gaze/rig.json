@@ -202,7 +202,7 @@
   ],
   "combat": {
     "family": "hollow_gaze",
-    "unlock": 14000,
+    "unlock": 20000,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

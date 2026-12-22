@@ -464,9 +464,9 @@ async function contactClock() {
 
 // REG-05, 06, 10a and 11a: the wheel, bolt, bomb, lance, coffin lid, spore light and trap do what the art shows. Their stretches of road are checked in areas.
 function regionFoes() {
-  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider","sporecap_hermit","snapvine","crypt_bat","gravedigger","candle_wight","pallbearer","glacier_lynx","tusk_harpooner","hoar_yeti"], out = {};
-  // REG-13a, 14a and 15a: the new foes of regions 6 to 8 hit and dodge like the rest, but wait for their region.
-  const waiting = ["reef_nipper","soot_salamander","slag_slinger","kiln_golem","twinmaw_hound","dirge_moth","pitfork_fiend","gibbet_crawler","gorge_devil"]; ids.push(...waiting);
+  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider","sporecap_hermit","snapvine","crypt_bat","gravedigger","candle_wight","pallbearer","glacier_lynx","tusk_harpooner","hoar_yeti","reef_nipper"], out = {};
+  // REG-14a and 15a: the new foes of regions 7 and 8 hit and dodge like the rest, but wait for their region.
+  const waiting = ["soot_salamander","slag_slinger","kiln_golem","twinmaw_hound","dirge_moth","pitfork_fiend","gibbet_crawler","gorge_devil"]; ids.push(...waiting);
   for (const id of waiting) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   // Finished art can wait for its region: a held rig never rolls, in a region or past it.
   const archer = RIG.manifest.combat.goblin_archer;
@@ -602,7 +602,7 @@ function areas() {
       check(biomeName() === name && biomeAt(d) === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
     }
   }
-  check(names.slice(0,14).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Mire Hollow,Toadstool Deep,Briarheart,Twilight Grotto,Gravemoor,Ossuary Deep,Frostpeak,Whalebone Bay,Jotun Hold,Amber Reach" && road.slice(0,14).join() === "1000,".repeat(13)+"120", "Opening road " + names.slice(0,14) + " " + road.slice(0,14));
+  check(names.slice(0,17).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Mire Hollow,Toadstool Deep,Briarheart,Twilight Grotto,Gravemoor,Ossuary Deep,Frostpeak,Whalebone Bay,Jotun Hold,Stormbreak Coast,The Sunken Crown,Siren Shallows,Amber Reach" && road.slice(0,17).join() === "1000,".repeat(16)+"120", "Opening road " + names.slice(0,17) + " " + road.slice(0,17));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
   const reach = AREA_FOES["Amber Reach"];
   delete AREA_FOES["Amber Reach"];
@@ -654,8 +654,8 @@ async function signatures() {
   const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
     nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
 
-  // Greater foes take the large foe's place from 13 km, so they stand aside past the regions until every area has shown its own.
-  const END = REGIONS.at(-1).end, later = GREATER_FOES.filter(g=>g.from >= END && g.from < CHAPTER_ROAD), theirs = later.map(g=>g.foes);
+  // Greater foes take the large foe's place from 13 km, so they stand aside from there until every area has shown its own.
+  const END = REGIONS.at(-1).end, later = GREATER_FOES.filter(g=>g.from >= 13000 && g.from < CHAPTER_ROAD), theirs = later.map(g=>g.foes);
   const aside = on => later.forEach((g,i)=>{ g.foes = on ? [] : theirs[i]; });
   aside(true);
   // Walk the regions and one loop after them, clearing each wave once it is complete, so only spawn rules decide what appears.
@@ -690,7 +690,7 @@ async function signatures() {
   SIGNATURE_EVERY = chosen;
   for (const t of Object.values(trial)) check(t.first >= SIGNATURE_FROM && t.first < length+blend/2, "First stretch missed " + t.first);
   check(Object.values(trial[chosen].perArea).every(n=>n), "Area without its signature");
-  check(Object.values(trial).every(t=>t.inRegions >= 47 && t.inRegions <= 51), "Regions show one per 200 m: " + Object.values(trial).map(t=>t.inRegions));
+  check(Object.values(trial).every(t=>t.inRegions >= 61 && t.inRegions <= 66), "Regions show one per 200 m: " + Object.values(trial).map(t=>t.inRegions));
   check(!trial[chosen].emptyFirstLoop.length, "First loop skipped " + trial[chosen].emptyFirstLoop);
 
   aside(false);
@@ -850,10 +850,10 @@ async function boundaries() {
     dodgeTap();
     check(G.inv===.4 && G.dodgeT===.4,"Dodge profile");
   }
-  Object.assign(G,{dist:13499,nextBoss:13500});
+  Object.assign(G,{dist:16499,nextBoss:16500});
   spawnEncounter(0);
   check(!G.enemies.length,"Early boss");
-  for (const [distance,id] of [[13500,"eclipse_devourer"],[14000,"hollow_gaze"]]) {
+  for (const [distance,id] of [[16500,"rift_manticore"],[17000,"prism_scorpion"]]) {
     G.dist = distance;
     spawnEncounter(0);
     spawnEncounter(0);
@@ -1125,7 +1125,7 @@ function schedule() {
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
   Object.assign(G,{dist:25500,nextBoss:25500,moonIn:0});
   for(const key of Object.keys(CHAPTER_RIGS))delete CHAPTER_RIGS[key];
-  check(!chapterBoss(25500)&&enemyRig(true)==="eclipse_devourer","Unreleased slot changed rotation");
+  check(!chapterBoss(25500)&&enemyRig(true)==="rift_manticore","Unreleased slot changed rotation");
   // Private browser fixture only. No player-facing selector.
   for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
     const id="test_"+key;
@@ -1158,7 +1158,7 @@ function schedule() {
   G.enemies.length=0;
   G.dist=27100;
   spawnEncounter(0);
-  check(G.enemies.length===1 && G.enemies[0].rig==="eclipse_devourer" && G.nextBoss===27500,"Legacy cursor or backlog");
+  check(G.enemies.length===1 && G.enemies[0].rig==="rift_manticore" && G.nextBoss===27500,"Legacy cursor or backlog");
   return {sequence:sequence.join(" ")};
 }
 
@@ -2495,7 +2495,7 @@ async function foreshadow(){
   check(!G.loot.length&&!$("#look .tier")&&!chapterPrice("armour","titan"),"Early release");
   S.chapter.cleared=1;check(chapterVisible("armour","titan"),"A chapter win hides its gear");S.chapter.cleared=0;
   G.dist=23000;spawnEncounter(.03);
-  check(G.enemies.length===1&&G.enemies[0].rig==="prism_scorpion","Legacy boss priority");
+  check(G.enemies.length===1&&G.enemies[0].rig==="ember_drake","Legacy boss priority");
   G.enemies=[];renderLook();
   check($("#look").querySelectorAll(".offer").length===4,"Offer count");
   const ids=["titan","ancient_titan","runic_ascendant","quarry_blade"];
@@ -2685,7 +2685,7 @@ async function worldOne(){
 
 async function firstBlock(){
   const {check}=bot;
-  const route=["iron_behemoth","eclipse_devourer","stone_giant","the_colossus"],victories=[];
+  const route=["iron_behemoth","rift_manticore","stone_giant","the_colossus"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:25500,dist:25500,moon:0,moonIn:Infinity});
   S.best=25500;
   renderLook();renderBeast();
@@ -3115,7 +3115,7 @@ async function worldTwo(){
 
 async function secondBlock(){
   const {check}=bot;
-  const route=["frost_wyrm","hollow_gaze","infernal_titan","world_serpent"],victories=[];
+  const route=["frost_wyrm","prism_scorpion","infernal_titan","world_serpent"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:27500,dist:27500,moon:0,moonIn:Infinity});
   S.best=27500;S.chapter.cleared=4;S.chapter.last=27000;
   check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
@@ -4588,7 +4588,7 @@ async function gearAudit(){
 
   // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
   // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
-  out.giants=[["wraith_knight",87],["dusk_wyrm",111],["hollow_gaze",122],["veiled_seraph",130]].map(([rig,lvl])=>{
+  out.giants=[["wraith_knight",87],["dusk_wyrm",111],["hollow_gaze",180],["veiled_seraph",186]].map(([rig,lvl])=>{
     const dist=RIG.manifest.combat[rig].unlock,p={};let left=lvl-1;
     for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
       for(let more=true;left&&more;){more=false;for(const id of ids)if(left&&(p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;left--;more=true}}
@@ -4752,7 +4752,7 @@ async function regionBosses(page,base){
     check(legacy.length+ats.length===27,"Boss count "+legacy.length);
     S.best=1;renderBeast();
     const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent.replace(/\u00a0/g," "));
-    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" "+["Bandits · 0.5 km","Bandits · 1 km","Bandits gate · 2 km","Goblin Warcamp · 2.5 km","Goblin Warcamp · 3 km","Goblin Warcamp gate · 4 km","Thornwood · 5 km","Thornwood · 6 km","Thornwood gate · 7 km","Crypt · 8 km","Crypt · 9 km","Crypt gate · 10 km","Frozen North · 11 km","Frozen North · 12 km","Frozen North gate · 13 km"][i],"Bestiary "+cards[i]));
+    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" "+["Bandits · 0.5 km","Bandits · 1 km","Bandits gate · 2 km","Goblin Warcamp · 2.5 km","Goblin Warcamp · 3 km","Goblin Warcamp gate · 4 km","Thornwood · 5 km","Thornwood · 6 km","Thornwood gate · 7 km","Crypt · 8 km","Crypt · 9 km","Crypt gate · 10 km","Frozen North · 11 km","Frozen North · 12 km","Frozen North gate · 13 km","Sunken Coast · 14 km","Sunken Coast · 15 km","Sunken Coast gate · 16 km"][i],"Bestiary "+cards[i]));
     for(const id of legacy)check(cards.includes(id+" Appears at "+combat[id].unlock/1000+" km"),"Old road card "+id);
     const weapon=RIG.manifest.slots.weapon.find(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
     S.chapter=chapterState();S.own["weapon|"+weapon]=1;
@@ -4894,7 +4894,7 @@ function regionStatsCheck(){
     check(seen.size===1,id+" varies: "+[...seen].slice(0,4).join(" | "));
     return [...seen][0];
   };
-  const spans=[[0,500,OPENING.end-.1],[OPENING.end,1500,1999.9],[2000,3000,3999.9],[4000,5500,6999.9],[7000,8500,9999.9],[10000,11500,END-.1]],rows={};
+  const spans=[[0,500,OPENING.end-.1],[OPENING.end,1500,1999.9],[2000,3000,3999.9],[4000,5500,6999.9],[7000,8500,9999.9],[10000,11500,12999.9],[13000,14500,END-.1]],rows={};
   for(const id of small)rows[id]=spans.map(ats=>same(id,ats));
   for(const [id,v] of Object.entries(OPENING.foes))check(rows[id].every(r=>r.startsWith(v.join()+",")),id+" opening values");
   for(const id of REGIONS[0].foes)check(rows[id][1]===rows[id][2]&&rows[id].slice(2).every(r=>r===rows[id][1]),id+" changed after its home region");
@@ -4911,10 +4911,10 @@ function regionStatsCheck(){
   // Past the regions the old formula runs on the shorter distance, still rolls and still follows a strong hero.
   const mean=(at,id)=>{G.dist=at;let t=[0,0,0];for(let i=0;i<200;i++){const e=makeEnemy(lvlHere(),false,id);t=[t[0]+e.maxHp/200,t[1]+e.dmg/200,t[2]+e.xp/200]}return t.map(x=>+x.toPrecision(3))};
   heroes.weak();
-  const last=mean(END-1,"rime_guard"),first=mean(END,"rime_guard"),later=mean(END+1000,"rime_guard");
+  const last=mean(END-1,"salt_imp"),first=mean(END,"salt_imp"),later=mean(END+1000,"salt_imp");
   check(first[0]/last[0]<1.5&&first[0]>last[0]&&later[0]>first[0]*1.2,"Cliff at "+END+": "+last+" to "+first);
   check(lvlHere()===1+Math.floor((END+1000-OLD_SHIFT)/150),"Shift");
-  heroes.maxed();check(mean(END+1000,"rime_guard")[0]>later[0]*2,"Adaptive scaling lost past the regions");
+  heroes.maxed();check(mean(END+1000,"salt_imp")[0]>later[0]*2,"Adaptive scaling lost past the regions");
   for(let at=0;at<END;at+=250){G.dist=at;check(!routeTier(),"Route tier in a region at "+at)}
   // The World boss chapter is fixed again: one row per 2 km for every type, and World bosses are its gates.
   const chapter=[];

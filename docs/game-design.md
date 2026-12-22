@@ -22,7 +22,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 
 ### Regions and fixed enemy stats
 
-**Decided (owner, 2026-12-22).** Fixed stats, areas, enemy pools and bosses are built for the first 13 km, and fixed stats for the World boss chapter. The road between is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
+**Decided (owner, 2026-12-22).** Fixed stats, areas, enemy pools and bosses are built for the first 16 km, and fixed stats for the World boss chapter. The road between is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
 
 - **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling, and no random ±10% on health or damage. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
 - **One forward road.** Near-endless, never replayable levels. Areas may be added or changed freely.
@@ -43,6 +43,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Thornwood (REG-10b, 2026-12-22, same).** Region 3 runs from 4 to 7 km. Elites keep two abilities until its end. Its gate boss is softened as at 4 km, so an ordinary player is never stuck. Goblin Scouts and Archers return as its weak foes.
 - **Crypt (REG-11b, 2026-12-22, same).** Region 4 runs from 7 to 10 km. Elites carry three abilities. It has no area effect. Its gate boss, Wraith Knight, is softened like the 4 and 7 km ones and keeps his four hero heights. Dire Wolf and Thorn Sentinel return as its weak foes. Its large area foes are Prism Scorpion, Blood Harbinger and Bone Colossus.
 - **Frozen North (REG-12b, 2026-12-22, same).** Region 5 runs from 10 to 13 km. Elites keep three abilities. Frostpeak has Chill. Its gate boss, Dusk Wyrm, is softened like the ones before and keeps its five hero heights. Ghoul and Skeleton Guard return as its weak foes. Its large area foes are Frost Harrow, Abyss Leviathan and Ogre Brute.
+- **Sunken Coast (REG-13b, 2026-12-22, same).** Region 6 runs from 13 to 16 km. Elites keep three abilities. It has no area effect. Its gate boss, Abyss Leviathan, is softened like the ones before. Rime Archer and Tusk Harpooner return as its weak foes. Its large foes are the four sea greater enemies.
 - **Crypt art (2026-12-22, recommended option taken, same).** Its new areas are Gravemoor and Ossuary Deep. Its new enemies are the Crypt Bat, Gravedigger, Candle Wight and Pallbearer. Green soulfire marks the region. Names and looks can still change.
 - **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
 - **Sunken Coast (2026-12-22, same).** Its new area is Siren Shallows. Its new foe is the Reef Nipper. Names can still change.
@@ -226,7 +227,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
-- **Boss encounters** stand at 0.5, 1, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 and 13 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). Past 13 km there is one every 500 m, taking turns through the other 12 bosses in unlock order. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Boss encounters** stand at 0.5, 1, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). Past 16 km there is one every 500 m, taking turns through the other 9 bosses in unlock order. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
@@ -264,7 +265,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **HUD/menu:** canvas world on top, with pause, speed, DODGE and ATTACK in one row on its ground; tabbed panel (Stats / Gear) below that.
 
 - **Visual style:** the rig owns character art (see Decided). The world rig uses layered vector art. Combat effects are next.
-- **World prototype:** nineteen biomes in route order: Emerald Meadows, Blossom Vale, Ember Woods, Skullpike Camp, Mire Hollow, Toadstool Deep, Briarheart, Twilight Grotto, Gravemoor, Ossuary Deep, Frostpeak, Whalebone Bay, Jotun Hold, Amber Reach, Stormbreak Coast, The Sunken Crown, Starfall Expanse, Cinder Wastes, The Hollow Sun. Bright valleys give way to storm cliffs and glacial peaks, then drowned towers, floating rock, volcanic ash, and a full eclipse. Each biome has its own palette and mixes swappable silhouettes and weather, including light shafts, petals, rain, auroras and embers. The first ten last 1 km each. Skullpike Camp is a goblin stockade with huts, watchtowers, bonfires and skull totems (REG-07). From 10 km, until later regions are converted, biomes last 120 m and loop every 2,040 m with different scenery placements on each pass. Blends are 40 m. Sky, eclipse and terrain blend at boundaries. Seeded parallax anchors carry the scenery and keep the walking surface level. Preview and export biome rigs from [the studio](../world/).
+- **World prototype:** twenty biomes in route order: Emerald Meadows, Blossom Vale, Ember Woods, Skullpike Camp, Mire Hollow, Toadstool Deep, Briarheart, Twilight Grotto, Gravemoor, Ossuary Deep, Frostpeak, Whalebone Bay, Jotun Hold, Stormbreak Coast, The Sunken Crown, Siren Shallows, Amber Reach, Starfall Expanse, Cinder Wastes, The Hollow Sun. Bright valleys give way to storm cliffs and glacial peaks, then drowned towers, floating rock, volcanic ash, and a full eclipse. Each biome has its own palette and mixes swappable silhouettes and weather, including light shafts, petals, rain, auroras and embers. The first sixteen last 1 km each. Skullpike Camp is a goblin stockade with huts, watchtowers, bonfires and skull totems (REG-07). From 16 km, until later regions are converted, biomes last 120 m and loop every 2,400 m with different scenery placements on each pass. Blends are 40 m. Sky, eclipse and terrain blend at boundaries. Seeded parallax anchors carry the scenery and keep the walking surface level. Preview and export biome rigs from [the studio](../world/).
 
 - **Character art pipeline:** hero and enemies are drawn from rig characters (layered parts from the rig kit in `rig/`, viewable at `/rig/`). The hero comes from the rig (default `samurai`) by a JS port of the studio's bone/layer logic (`rigDraw` in `src/game/rig.js`); the loadout lives in `S.look` and includes the flight armour. Enemies use their own rig profiles. There is no code-drawn fallback: if the rig files have not loaded (or fail to load) no hero or enemies are drawn, while the world, HUD and HP bars keep running. The GEAR tab (code name `look`: `S.look`, `#look`, `renderLook`) lists one scrollable row per rig slot present in `manifest.json` (Weapon, Shield, Helmet, Armour, Body; no accessory row; optional slots have a ✕ none card); picks are saved in `S.look`, thumbnails are drawn lazily and cached, and unknown or failed ids in a saved loadout fall back to the default (or none).
 
@@ -329,7 +330,7 @@ The [Twenty Relics catalogue](../rig/equipment/relics.png) shows the suggested p
 
 The yellow bar fills during attack preparation. A hit or projectile release occurs at full extension. Projectiles travel before damage. Death cancels pending swings. The hero walks toward a distant shooter even while it fires. Practice uses a temporary allocation and does not write the campaign save.
 
-The first 13 km follow the region pools ([regions 1–2](plans/region-rework.md#who-walks-where-in-regions-12), [region 3](plans/region-rework.md#region-3-thornwood-in-the-game), [region 4](plans/region-rework.md#region-4-crypt-in-the-game), [region 5](plans/region-rework.md#region-5-frozen-north-in-the-game)). After them each area draws from its own list.
+The first 16 km follow the region pools ([regions 1–2](plans/region-rework.md#who-walks-where-in-regions-12), [region 3](plans/region-rework.md#region-3-thornwood-in-the-game), [region 4](plans/region-rework.md#region-4-crypt-in-the-game), [region 5](plans/region-rework.md#region-5-frozen-north-in-the-game), [region 6](plans/region-rework.md#region-6-sunken-coast-in-the-game)). After them each area draws from its own list.
 
 | First met | Opponent | Readable behaviour |
 |---|---|---|
@@ -361,12 +362,12 @@ The first 13 km follow the region pools ([regions 1–2](plans/region-rework.md#
 | 10,500 m | Rime Guard | Holds a shield between blows |
 | 11,000 m | Tusk Harpooner | Lifts the point, then charges behind it |
 | 12,000 m | Hoar Yeti | Both fists go up, then down |
-| Past 13 km | Ash Reaver | Speeds up club swings below half health |
-| Past 13 km | Fire Wisp | Hovers, pulses and detonates once |
-| Past 13 km | Sun Knight | Guards behind a shield between sword attacks |
-| Past 13 km | Moon Duelist | Fast paired sabre strikes |
-| Past 13 km | Salt Imp | Coral cudgel chop after a measured wind-up |
-| Past 13 km | Hollow Strider | Lanky field enemy with a long sweeping claw strike |
+| Past 16 km | Ash Reaver | Speeds up club swings below half health |
+| Past 16 km | Fire Wisp | Hovers, pulses and detonates once |
+| Past 16 km | Sun Knight | Guards behind a shield between sword attacks |
+| Past 16 km | Moon Duelist | Fast paired sabre strikes |
+| 13 km | Salt Imp | Coral cudgel chop after a measured wind-up |
+| Past 16 km | Hollow Strider | Lanky field enemy with a long sweeping claw strike |
 
 Hero-built enemies keep the hero’s joint spacing in every encounter. Hats and weapons can change the outline. For height variety, the [Burrhog](../rig/characters/burrhog/rig.json) stands about 0.68× the bare Samurai’s height and the [Briar Warden](../rig/characters/briar_warden/rig.json) stands 1.74×. Its branching canopy and stone fists move separately. The [Hollow Strider](../rig/characters/hollow_strider/rig.json) reaches 1.95× with a narrow ribcage and long arms. Compare its sweeping reach with the Ogre Brute’s planted fists and the Wraith Knight’s armored sword stance.
 
@@ -389,13 +390,13 @@ Each regular boss below switches attacks on its next attack at or below half hea
 | 10,000 m, gate | Wraith Knight, four hero heights | Guillotine double cut | Three-beat Tempest |
 | 11,000 m | Storm Roc | Double peck | Diving strike |
 | 13,000 m, gate | Dusk Wyrm, five hero heights | Meteor Strike | Cataclysm |
-| 14,000 m | Hollow Gaze, five hero heights | Phantom Barrage and Black Hole | Third beat |
-| 14,500 m | Veiled Seraph, six hero heights | Guillotine and Storm | Fourth beat |
-| 15,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
-| 15,500 m | Dune Serpent | Lunging bite | Two bites |
-| 16,000 m | Ember Drake | Pounce | Rapid bites |
+| 14,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
+| 15,000 m | Sky Manta | Wing dive | Paired passes |
 | 17,000 m | Prism Scorpion | Armoured pincer and stinger chop | Paired pincer strikes |
-| 18,000 m | Sky Manta | Wing dive | Paired passes |
+| 18,000 m | Dune Serpent | Lunging bite | Two bites |
+| 18,500 m | Ember Drake | Pounce | Rapid bites |
+| 20,000 m | Hollow Gaze, five hero heights | Phantom Barrage and Black Hole | Third beat |
+| 20,500 m | Veiled Seraph, six hero heights | Guillotine and Storm | Fourth beat |
 
 [Earlier boss lineup](../rig/bosses.png) · [Earlier encounter roster](../rig/enemies.png) · `rig/tools/assemble.py` and `boss_poses.py` build the current lineup and boss poses
 
@@ -417,7 +418,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - **Stat buttons:** an x1 / x5 / MAX toggle sets how many points a tap buys or refunds. Holding +/- repeats after 0.4 s. RESPEC sits in the 3-dot menu (2026-12-21) and leaves an UNDO in its place until the next manual change (undo instead of a confirm dialog, since respec is free by design).
 - **Speed and pause:** x1 / x2 / x3 and pause live in the top-right ⋯ menu (see Game view controls in Decided). Speed is stored under `onward_speed`, apart from the save; pause is not stored.
 - **Early difficulty pass (2026-12-19, proposed, headless bot runs at 30 fps game time).** Change (1) was replaced by [fixed stats](#regions-and-fixed-enemy-stats) in REG-01. Before, a fresh hero who never spent points died four times by 200 m and stalled; one who spent only the starting 3 points on Strength died repeatedly at the 500 m boss. Changes: (1) enemy HP and damage ease in from 0.6x at 0 m to 1x at 700 m (`EASE_LO`, `EASE_END`; replaces the old 15% opening damage cut; Practice unaffected); (2) pairs start at 120 m (was 45) with 50% chance (was 55%), triples at 400 m (was 250); (3) the first death with unspent points spends them on Strength, Vitality and Agility in turn and says so (respec stays free). Results: no-spend hero reaches about 900 m in 5 game-minutes with 2 deaths (was ~190 m, 4 deaths); starting-3-only hero passes the 500 m boss (2 deaths at it, was a wall); a balanced build is unchanged at 0 deaths, ~3.7 km in 15 game-minutes. A build spent only on Luck or Speed still stalls near 350 m and relies on the "Stuck? Rebuild" toast. Needs a hands-on feel check.
-- **Depth scaling and elites (placeholder numbers).** The first 13 km use [fixed stats](#regions-and-fixed-enemy-stats) instead since REG-01, and Practice shows them. Past that, enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites ([what starts where](plans/region-rework.md#what-is-active-in-each-region)): 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning. A Vampiric elite heals 3% of its max HP per landed hit, up to one full bar per fight, so no fight can go on for ever (BUG-03).
+- **Depth scaling and elites (placeholder numbers).** The first 16 km use [fixed stats](#regions-and-fixed-enemy-stats) instead since REG-01, and Practice shows them. Past that, enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites ([what starts where](plans/region-rework.md#what-is-active-in-each-region)): 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning. A Vampiric elite heals 3% of its max HP per landed hit, up to one full bar per fight, so no fight can go on for ever (BUG-03).
 
 ## Open
 
@@ -451,6 +452,6 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See the archived [combat variety proposal](archive/old-plans.md#earlier-combat-variety-proposal) for the weapon move-set idea.
 - [x] **Interactive combat**: resolved 2026-12-19. The owner chose manual combat: an ATTACK button with tap combos, a DODGE button and tap-to-fire special moves in the STATS list (see Decided and Proposed).
-- [ ] **Biomes by distance.** Largely settled 2026-12-22: areas follow [regions](#regions-and-fixed-enemy-stats) in order and carry their own enemies. Drops per area are still open. The first 13 km have long areas, then biomes change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, whether enemies and drops change per biome, and how the world rig's parts support it.
+- [ ] **Biomes by distance.** Largely settled 2026-12-22: areas follow [regions](#regions-and-fixed-enemy-stats) in order and carry their own enemies. Drops per area are still open. The first 16 km have long areas, then biomes change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
 - Monetisation

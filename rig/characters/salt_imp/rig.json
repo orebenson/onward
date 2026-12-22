@@ -283,7 +283,7 @@
   "combat": {
     "family": "humanoid",
     "style": "chop",
-    "unlock": 1280,
+    "unlock": 13000,
     "scale": 1,
     "health": 1.12,
     "speed": 0.95,

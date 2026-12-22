@@ -32,7 +32,12 @@ const REGION_POOLS=[
   {from:11000,foes:["tusk_harpooner","glacier_lynx","frost_seer"],fodder:["ghoul","skeleton_guard"],swarm:["glacier_lynx"]},
   {from:11500,foes:["tusk_harpooner","rime_guard","rime_archer"],fodder:["ghoul","skeleton_guard"],swarm:["glacier_lynx"]},
   {from:12000,foes:["hoar_yeti","rime_guard","frost_seer"],fodder:["ghoul","skeleton_guard"],swarm:["glacier_lynx"]},
-  {from:12500,foes:["hoar_yeti","hoar_yeti","tusk_harpooner","rime_guard"],fodder:["ghoul","skeleton_guard"],swarm:["glacier_lynx"]}];
+  {from:12500,foes:["hoar_yeti","hoar_yeti","tusk_harpooner","rime_guard"],fodder:["ghoul","skeleton_guard"],swarm:["glacier_lynx"]},
+  {from:13000,foes:["reef_nipper","reef_nipper","salt_imp"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
+  {from:13500,foes:["reef_nipper","salt_imp"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
+  {from:14000,foes:["salt_imp","salt_imp","reef_nipper"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
+  {from:15000,foes:["reef_nipper","salt_imp"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
+  {from:15500,foes:["salt_imp","salt_imp","reef_nipper"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]}];
 const FODDER_CHANCE=.35;
 function regionPool(){return G.dist<REGIONS.at(-1).end?REGION_POOLS.findLast(p=>G.dist>=p.from):null}
 // Past the regions, local rigs per biome name. The unlock distances still apply, so later members join on later loops.
@@ -50,6 +55,7 @@ const AREA_FOES={
   "Toadstool Deep":["sporecap_hermit","dire_wolf","thorn_sentinel"],
   "Briarheart":["snapvine","thorn_sentinel","sporecap_hermit"],
   "The Sunken Crown":["skeleton_guard","ghoul","salt_imp"],
+  "Siren Shallows":["reef_nipper","salt_imp"],
   "Twilight Grotto":["goblin_shaman","frost_seer","moon_duelist"],
   "Gravemoor":["gravedigger","candle_wight","ghoul"],
   "Ossuary Deep":["pallbearer","skeleton_guard","candle_wight"],
@@ -60,7 +66,7 @@ const AREA_FOES={
 // regions it may be met before its boss fight (owner, 2026-12-22).
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
-  "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Whalebone Bay":"abyss_leviathan","Jotun Hold":"ogre_brute","Mire Hollow":"mire_king","Toadstool Deep":"tempest_hydra","Briarheart":"gale_chimera","The Sunken Crown":"reef_tyrant",
+  "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Whalebone Bay":"abyss_leviathan","Jotun Hold":"ogre_brute","Mire Hollow":"mire_king","Toadstool Deep":"tempest_hydra","Briarheart":"gale_chimera","The Sunken Crown":"reef_tyrant","Siren Shallows":"sky_manta",
   "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
@@ -177,11 +183,14 @@ const REGIONS=[
     effects:{},affixes:3},
   {name:"Frozen North",end:13000,hp:1700,dmg:88,xp:170,foes:["rime_archer","frost_seer","rime_guard","glacier_lynx","tusk_harpooner","hoar_yeti"],
     bosses:{11000:"storm_roc",12000:"frost_harrow",13000:"dusk_wyrm"},
+    effects:{},affixes:3},
+  {name:"Sunken Coast",end:16000,hp:2900,dmg:112,xp:215,foes:["reef_nipper","salt_imp","reed_hydra","coil_archer","reef_widow","lantern_eel"],
+    bosses:{14000:"reef_tyrant",15000:"sky_manta",16000:"abyss_leviathan"},
     effects:{},affixes:3}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11 and 12 km.
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14 and 15 km.
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
-  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824],13000:[24000,840,7616]}}; // 1, 2, 2.5, 4, 7, 10 and 13 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
+  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824],13000:[24000,840,7616],16000:[20000,550,10492]}}; // 1, 2, 2.5, 4, 7, 10, 13 and 16 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.
@@ -219,7 +228,7 @@ function bossAfter(at){
 }
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
-const OLD_SHIFT=8700;
+const OLD_SHIFT=11000;
 const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:Math.min(G.dist,CHAPTER_ROAD)-OLD_SHIFT; // the chapter has fixed stats, so nothing climbs there
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
