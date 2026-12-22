@@ -65,8 +65,9 @@ function hashId(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(
 // Four starts per bar for the two bars of a boss tune, in beats.
 const RHYTHMS=[[[0,1,2,3],[0,1,2,3]],[[0,1.5,2,3],[0,1.5,2,3]],[[0,.5,1,3],[0,.5,1,2]],[[0,1,1.5,2],[0,1,2,3.5]],[[0,2,3,3.5],[0,2,2.5,3]]];
 // The tune walks by small steps from a note of the home chord, turning back at the edges of one octave.
+// The "a" is chosen: of a few prefixes tried, it leaves the closest two of the 42 bosses the furthest apart (3 of 8 notes).
 function bossTheme(id){
-  let h=hashId(id);const next=n=>{h=Math.imul(h^(h>>>15),2246822519)>>>0;h=(h^(h>>>13))>>>0;return h%n};
+  let h=hashId("a"+id);const next=n=>{h=Math.imul(h^(h>>>15),2246822519)>>>0;h=(h^(h>>>13))>>>0;return h%n};
   const motif=[2*next(3)];
   while(motif.length<8){const d=motif[motif.length-1],step=[-3,-2,-1,1,2,3][next(6)];motif.push(d+step<0||d+step>6?d-step:d+step)}
   return{motif,rhythm:next(RHYTHMS.length),bpmOffset:next(13)-4};
@@ -108,7 +109,7 @@ function bossBar(st,p){
   const half=st.bar%2,away=st.bar%PHRASE>1?p.chords[2]||p.chords[1]:0,chord=away>3?away-7:away;
   const mid=p.root<100?2:1,out=[],{motif,rhythm}=bossTheme(st.boss),final=st.intensity==="final";
   const add=(layer,inst,at,freq,dur,vol,look={})=>out.push({at,layer,inst,freq,dur,vol,wave:look.wave,lp:look.lp});
-  add("drone","drone",0,scaleFreq(p.root*p.drone.oct,p.mode,0),4.5,p.drone.vol*(final?1.3:1),p.drone);
+  add("drone","drone",0,scaleFreq(p.root*p.drone.oct,p.mode,0),4.5,p.drone.vol*(final?.8:1),p.drone);
   if(final)return out;
   const f=(deg,oct)=>scaleFreq(p.root*mid*oct,p.mode,chord+deg);
   for(const d of[0,4])add("organ","organ",0,f(d,1),4,.022,{lp:900}); // no third, so any tune fits over it
@@ -128,10 +129,17 @@ function musicBar(st){
 /* ============ player: turns bars into Web Audio notes ============ */
 const MUSIC_VOL=1.6,LOOKAHEAD=.3; // master level; how far ahead of the audio clock notes are queued (s)
 const MUS={pos:0,next:0,region:null,bpm:60,line:0,lineBpm:60,pending:[],log:[],last:null,ac:null};
-let musicGain=null;
+let musicGain=null,duckGain=null;
 function musicOut(){
-  if(MUS.ac!==AC){MUS.ac=AC;musicGain=AC.createGain();musicGain.connect(AC.destination);MUS.pending.length=0;MUS.next=Math.ceil(MUS.pos/4)}
+  if(MUS.ac!==AC){MUS.ac=AC;musicGain=AC.createGain();duckGain=AC.createGain();musicGain.connect(duckGain).connect(AC.destination);MUS.pending.length=0;MUS.next=Math.ceil(MUS.pos/4)}
   return musicGain;
+}
+// Dips the music for a moment under the loudest sound effects, which leave too little headroom for a boss theme on top.
+const DUCK=new Set(["slam","roar","crit"]);
+function musicDuck(){
+  if(!duckGain||MUS.ac!==AC)return;
+  const t=AC.currentTime,g=duckGain.gain;
+  g.cancelScheduledValues(t);g.setTargetAtTime(.2,t,.004);g.setTargetAtTime(1,t+.25,.15);
 }
 const mPlay=(ev,t)=>INSTRUMENTS[ev.inst](ev.freq,t,ev.dur*60/ev.bpm,ev.vol,ev);
 // Fades out every note already playing or queued; new notes go to a fresh mixer. The reverb rings on.
