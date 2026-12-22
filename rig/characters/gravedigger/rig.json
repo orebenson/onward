@@ -1,0 +1,22 @@
+{
+ "id": "gravedigger",
+ "enemy": "small",
+ "combat": {"family": "gravedigger", "style": "chop", "unlock": 8000, "held": true, "scale": 1.15, "health": 1.05, "speed": 0.88, "windup": 0.74, "recovery": 0.46, "cooldown": 1.05, "power": 1.2},
+ "bones": {"arm_far": [126, 126], "shovel": [156, 126], "hand_far": [156, 126], "foot_far": [124, 158], "foot_near": [82, 158], "coat": [102, 162], "head": [118, 122], "arm_near": [82, 124], "lamp": [66, 152], "hand_near": [66, 146]},
+ "parts": {
+  "arm_far": {"bone": "arm_far", "size": [52, 35], "anchor": [13, 13], "rotation": 0},
+  "shovel": {"bone": "shovel", "size": [61, 186], "anchor": [25, 120], "rotation": 0},
+  "hand_far": {"bone": "hand_far", "size": [32, 30], "anchor": [15, 15], "rotation": 0},
+  "foot_far": {"bone": "foot_far", "size": [50, 42], "anchor": [19, 10], "rotation": 0},
+  "foot_near": {"bone": "foot_near", "size": [50, 42], "anchor": [19, 10], "rotation": 0},
+  "coat": {"bone": "coat", "size": [88, 90], "anchor": [42, 73], "rotation": 0},
+  "head": {"bone": "head", "size": [80, 121], "anchor": [37, 90], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [46, 46], "anchor": [30, 18], "rotation": 0},
+  "lamp": {"bone": "lamp", "size": [34, 43], "anchor": [17, 5], "rotation": 0},
+  "hand_near": {"bone": "hand_near", "size": [29, 25], "anchor": [14, 9], "rotation": 0}
+ },
+ "parents": {"arm_far": "coat", "shovel": "arm_far", "hand_far": "arm_far", "head": "coat", "arm_near": "coat", "lamp": "arm_near", "hand_near": "arm_near"},
+ "draw_order": ["arm_far", "shovel", "hand_far", "foot_far", "foot_near", "coat", "head", "arm_near", "lamp", "hand_near"],
+ "prepare": {"coat": -8, "head": 6, "arm_far": -34, "shovel": -26, "hand_far": 0, "arm_near": 14, "lamp": -6, "hand_near": 0},
+ "motion": {"coat": [1, 3, 13], "head": [-1, -2, -6], "arm_far": [-1.5, -4, 22], "shovel": [0, -2, 40], "hand_far": [0, 0, 0], "arm_near": [1.5, 6, 18], "lamp": [-3, -9, -28], "hand_near": [0, 0, 0], "foot_far": [0, 14, 0], "foot_near": [0, -14, 0]}
+}
