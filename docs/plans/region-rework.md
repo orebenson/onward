@@ -24,13 +24,13 @@
 - Ember Woods holds up better over its 2 km, because its grove mixes three tree shapes.
 - So variety comes from the number of grove and skyline shapes, not from length. New areas should list at least three grove shapes and two skylines.
 - **Proposed fix, not built:** let an area change its part weights and shift its palette halfway, with one landmark near the middle. Try it on Emerald Meadows before REG-07.
-- The large area foe repeats too: Iron Boar about 10 times in the first kilometre and Amber Stag about 20 times in Ember Woods. REG-03 decides the mix.
+- The large area foe repeated too: Iron Boar about 10 times in the first kilometre. REG-03 halved that.
 
 **Skullpike Camp (REG-07)** · Region 2's second area, 3–4 km: a goblin stockade under a smoky, mustard and green sky, against the purple and orange of Ember Woods.
 
 - Five new grove shapes (hide hut, stake wall, watchtower, skull totem, bonfire), a hilltop fort on the skyline and small bones at the road's edge. Any area can reuse them. Drifting embers and dust, plus fast yellow sparks blown forward.
 - It plays the Goblin Warcamp music, so the music does not change at 3 km.
-- Its pool is the four goblin and orc types that are not held, and its large foe is Sunbreaker, the plan's second mini-boss here. Both are placeholders for REG-03.
+- Its large foe is Sunbreaker, the plan's second mini-boss here. REG-03 set its pool.
 - No palette shift or single landmark: that is still [Open question 12](../game-design.md#open).
 - The old loop is one area longer, so scenery past about 5 km moves. Saves store distance only and load as before.
 
@@ -50,13 +50,33 @@
 
 Total 18 new enemies still to draw. *Italics* are today's greater enemies.
 
-- **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. Both carry `combat.held`, so no distance spawns them until REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
-- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. Both are held like region 1's pair. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
+- **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
 - **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
 - **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
+
+### Who walks where in regions 1–2
+
+In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.js)). The mix is proposed, not confirmed.
+
+| From | Full strength | Fodder | Swarms, from 1.5 km | Large foe |
+|---|---|---|---|---|
+| 0 m, Emerald Meadows | Burrhog, Bandit Raider, Briar Warden | none | none | Iron Boar |
+| 1,000 m, Blossom Vale | Bandit Assassin, Bandit Marksman | the opening three | none | Siege Tortoise |
+| 1,500 m | the same, plus Bandit Bruiser half the time | the opening three | Burrhog, Bandit Assassin | Siege Tortoise |
+| 2,000 m, Ember Woods | Goblin Scout, Goblin Archer | Burrhog, Bandit Raider | Goblin Scout | Amber Stag |
+| 2,500 m | the same, plus Goblin Sapper | Burrhog, Bandit Raider | Goblin Scout | Amber Stag |
+| 3,000 m, Skullpike Camp | Goblin Sapper, Goblin Shaman, Orc Warrior, Goblin Outrider | Burrhog, Bandit Raider | Goblin Scout | Sunbreaker |
+| 3,500 m | Goblin Shaman, Goblin Outrider, Orc Warrior half the time | Burrhog, Bandit Raider | Goblin Scout | Sunbreaker |
+
+- **Fodder** is 35% of the followers in a pack, about a fifth of ordinary foes. It never comes alone or as an elite.
+- **Help** called by a boss or a Summoner elite comes from the swarm column. Before 1.5 km that is Burrhog, joined by Bandit Assassin from 1 km.
+- **Large foes** come once per 200 m here and once per 100 m past 4 km, as before.
+- The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
+- The Rime Guard and Rime Archer at 900 m are gone until region 5 (REG-12b). Past 4 km the old area pools are unchanged.
 
 ## Starting stats
 
@@ -85,7 +105,7 @@ Final values, not multiplied by anything, for the forgiving first kilometre:
 | Iron Boar at 500 m | 320 | 14 | 250 |
 
 - **Damage** keeps an ordinary hit near 2% of the hero's max HP, as today.
-- **From 1 km** the opening three are one-hit fodder. Bandit Assassin is then the only full-strength type, so region 1 needs REG-05 for variety.
+- **From 1 km** the opening three are one-hit fodder. Bandit Assassin, Marksman and Bruiser are the full-strength types.
 - **The large area foe** has two sets of values, which bends the fixed stats rule. With the region row it killed the half-dodging hero about five times before 500 m.
 
 ### Gentle test
@@ -144,9 +164,22 @@ REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "
 - **The 1 km wall works,** with Dusk Wyrm in that spot until REG-04. A perfect dodger beats it first time.
 - **Bosses from 1.5 km are easy.** All use the mini-boss numbers, and nearly every run wins first time. The gate numbers wait for REG-04.
 - **The sharpest step is at 1 km.** For the half-dodging hero ordinary foes go from 0.4 s to 2.2 s to kill, back to 1.3 s by 1.5 km.
-- **Until REG-03** other types still appear in the first kilometre. They use a Raider's opening values times their own multipliers, because the full row would stop a new hero. From 1 km they use the region row, so they are the one case that changes inside a region.
-- A type met before its home region uses the row it stands in. A type from an earlier region keeps its own.
+- A type without a home region yet uses the row it stands in. A type from an earlier region keeps its own.
 - Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
+
+**With the REG-03 pools** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp and its Sunbreaker joined.
+
+| Dodges half | Before | Now |
+|---|---:|---:|
+| Level at 2 and 4 km (target 24, 43) | 27.5, 44 | 25, 42.5 |
+| Kill time in the 500 m before and after 1 km | 0.43 s, 2.23 s | 0.49 s, 1.85 s |
+| Kill time in the 500 m before and after 2 km | 1.34 s, 1.33 s | 2.07 s, 1.22 s |
+| Kill time in the 500 m before and after 4 km | 0.96 s, 1.42 s | 1.18 s, 1.48 s (×1.25) |
+| 1 km boss: first-try wins | 5 of 12 | 9 of 12 |
+
+- **The gentle test passes at 2 and 4 km** for all four heroes. The largest step is ×1.25, for the half-dodging hero at 4 km.
+- **The 1 km wall got softer** for the half-dodging hero, though nothing about the boss changed. With 12 seeds that may be chance. The heroes who never dodge or never spend points still lose every first try. REG-04 replaces this boss and must measure it again.
+- **1.5 to 2 km is now the slowest stretch of region 1,** because half its foes are bruisers who block.
 
 ## Bosses
 
