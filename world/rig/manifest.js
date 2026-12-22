@@ -81,6 +81,14 @@ const worldRig = {
     {
       "biome": "pandemonium",
       "length": 1000
+    },
+    {
+      "biome": "sunspire",
+      "length": 1000
+    },
+    {
+      "biome": "orrery",
+      "length": 1000
     }
   ],
   "route": [
@@ -161,7 +169,9 @@ const worldRig = {
         "wreckline",
         "foundry",
         "sleepers",
-        "pandemonium"
+        "pandemonium",
+        "sunpalace",
+        "observatory"
       ]
     },
     "grove": {
@@ -234,7 +244,19 @@ const worldRig = {
         "devilgate",
         "brasstower",
         "spikewheel",
-        "hornedthrone"
+        "hornedthrone",
+        "haloarch",
+        "wingedguard",
+        "sundial",
+        "cloudtree",
+        "suncolumns",
+        "dawnbell",
+        "armillary",
+        "moongate",
+        "stargazer",
+        "starchart",
+        "moonlamp",
+        "skybearer"
       ]
     },
     "edge": {
@@ -254,7 +276,9 @@ const worldRig = {
         "thorns",
         "shells",
         "asphodels",
-        "spikes"
+        "spikes",
+        "laurels",
+        "fallenstars"
       ]
     },
     "body": {
@@ -2387,6 +2411,224 @@ const worldRig = {
         }
       },
       "eclipse": 0.65
+    },
+    "sunspire": {
+      "name": "Sunspire Terraces",
+      "palette": [
+        "3a5a9c",
+        "ffd9a0",
+        "b8808c",
+        "8a5a78",
+        "6a4464",
+        "4a2f4e",
+        "c89a90",
+        "fff1d2",
+        "f4dcb8",
+        "ffc84a",
+        "a87c7c",
+        "5e4058"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "cloud",
+            "rays",
+            "cloud"
+          ],
+          "scale": 1.2,
+          "density": 0.9
+        },
+        "skyline": {
+          "parts": [
+            "sunpalace",
+            "sunpalace",
+            "terrace"
+          ],
+          "scale": 1.12,
+          "density": 0.95
+        },
+        "grove": {
+          "parts": [
+            "haloarch",
+            "wingedguard",
+            "cloudtree",
+            "sundial",
+            "suncolumns"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "laurels",
+            "laurels",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.75
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "pollen"
+          ],
+          "scale": 1,
+          "density": 0.8
+        }
+      },
+      "landmark": "dawnbell",
+      "later": {
+        "palette": [
+          "2a3470",
+          "f0a8c8",
+          "7a7cb4",
+          "5c5a94",
+          "45447a",
+          "2c2c54",
+          "8c9cd0",
+          "f0f6ff",
+          "c8d4f0",
+          "ffc84a",
+          "6c74a4",
+          "34365e"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "cloudtree",
+              "sundial",
+              "suncolumns",
+              "haloarch",
+              "wingedguard"
+            ],
+            "scale": 1.15,
+            "density": 0.92
+          }
+        }
+      },
+      "eclipse": 0.5
+    },
+    "orrery": {
+      "name": "Orrery Heights",
+      "palette": [
+        "0a1c3a",
+        "3f9ab0",
+        "235a72",
+        "1b4460",
+        "14324c",
+        "0b1b30",
+        "2c6c88",
+        "b8f6ff",
+        "3f7f92",
+        "9fe8f0",
+        "20465c",
+        "0b1c2e"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "stars",
+            "aurora",
+            "stars"
+          ],
+          "scale": 1.2,
+          "density": 1
+        },
+        "skyline": {
+          "parts": [
+            "observatory",
+            "observatory",
+            "spire"
+          ],
+          "scale": 1.12,
+          "density": 0.95
+        },
+        "grove": {
+          "parts": [
+            "armillary",
+            "moongate",
+            "stargazer",
+            "starchart",
+            "moonlamp"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "fallenstars",
+            "ice",
+            "fallenstars"
+          ],
+          "scale": 1,
+          "density": 0.75
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks"
+          ],
+          "scale": 0.9,
+          "density": 0.8
+        }
+      },
+      "landmark": "skybearer",
+      "later": {
+        "palette": [
+          "140f38",
+          "b88ad0",
+          "4a3a86",
+          "392c6c",
+          "2a2054",
+          "171034",
+          "5a4a9e",
+          "ffe9b8",
+          "6a56a4",
+          "ffd88a",
+          "382c64",
+          "160f30"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "stargazer",
+              "starchart",
+              "moonlamp",
+              "armillary",
+              "moongate"
+            ],
+            "scale": 1.15,
+            "density": 0.92
+          }
+        }
+      },
+      "eclipse": 0.85
     }
   }
 };
