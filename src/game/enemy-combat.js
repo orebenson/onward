@@ -653,6 +653,9 @@ function drawEnemy(c,e,t,noBar,ink){
   if(e.consumed)return;
   const hop=e.hop>0?Math.sin(Math.PI*e.hop/HOP_T)*22:0;
   const dx=e.x+e.ko+(e.step||0);
+  // Keep the warning centred through the wrist turn and the bud's independent pulse.
+  const bud=e.rig==="thorn_elder"&&e.breakable&&e.bloomed&&G.fx.find(f=>f.k==="bud"&&f.foe===e);
+  const toWorld=bud&&c.getTransform().inverse();
   c.save();
   const focused=e.colossal&&e.p.chapter&&!e.dead;
   if(focused){
@@ -678,7 +681,12 @@ function drawEnemy(c,e,t,noBar,ink){
     const joints=stageJoints(e),act=actPose(e),clip=joints||act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):bud?(k,ctx)=>{
+      if(k!=="bud")return;
+      const [x,y]=rigPt(e.rig,k),[bx,by]=RIG.chars[e.rig].bones[k];
+      const center=toWorld.multiply(ctx.getTransform()).transformPoint(new DOMPoint(x-bx,y-by));
+      bud.x=center.x;bud.y=center.y;
+    }:null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
