@@ -135,7 +135,7 @@ Un-paused and lowered to P3 by the owner on 2026-12-22. Start with ART-12 and AR
 | ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 | ART-12 | P3 | Open | ART-06 | Opus | Rebuild Thorn Elder. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-15 | P3 | Open | ART-06 | Opus | Rebuild Reef Widow. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-07 | P3 | Open | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-07 | P3 | Complete | ART-06 | Opus | Rebuilt [Quarry Guard](../rig/characters/quarry_guard/design.json). Both grips follow the pick, the warning clears its raised head and the tip returns to (190, 182) at contact. Proof in the greater scenario and [phone review](plans/enemy-art.md#quarry-guard-art-07). |
 | ART-08 | P3 | Open | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-09 | P3 | Open | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-10 | P3 | Open | ART-06 | Opus | Rebuild Coil Archer. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
