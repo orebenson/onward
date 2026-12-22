@@ -6,7 +6,7 @@
     "windup": 1.43,
     "greater": 2,
     "style": "pounce",
-    "unlock": 25000,
+    "unlock": 4000,
     "health": 1.5,
     "speed": 1.4,
     "recovery": 0.88,

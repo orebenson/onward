@@ -1,0 +1,201 @@
+{
+  "source": "fcea50d2c8b20986c8cb262539d6a5b27f7656d1e241dfa061d381b13486e61e",
+  "framing": {
+    "scale": 1,
+    "height": 100,
+    "chapter": "W5",
+    "points": {
+      "tentacle": [
+        206,
+        176
+      ],
+      "limb": [
+        176,
+        176
+      ],
+      "eye": [
+        118,
+        100
+      ]
+    },
+    "phases": [
+      [
+        "tentacle",
+        [
+          "anchor_3",
+          "web_3"
+        ],
+        {}
+      ],
+      [
+        "limb",
+        [
+          "anchor_3",
+          "web_3"
+        ],
+        {}
+      ],
+      [
+        "eye",
+        [
+          "mantle",
+          "web_2",
+          "web_3",
+          "limb_near",
+          "limb_near_1",
+          "limb_near_2"
+        ],
+        {}
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "af93d9a6807ec5be709fe0c7fc95b86abb59be57fb0b0b104a3e0f4730d8e053",
+      "result": "pass",
+      "notes": "A serrated dorsal sail balances a pair of forward arches."
+    },
+    "greyscale": {
+      "render": "c2df80c3dbaa4943f776a6d5c938797e5f2449a169dae6c011bcf7b2c0cc8a37",
+      "result": "pass",
+      "notes": "The bright sclera separates the iris from the recessed lids."
+    },
+    "full": {
+      "render": "16072ca66e1f64ec765e0449717179df0adba5ad3db4e45e26cf8f94ec03ee18",
+      "result": "pass",
+      "notes": "Four flared web supports carry the mantle behind two finer arms."
+    },
+    "phone": {
+      "render": "d9ca98bf9289c41c3d839c3ff23ea90e9e318d256d413f421664a9297745d8c1",
+      "result": "pass",
+      "notes": "The gold eye and cyan cup rims survive reduction."
+    },
+    "before-after": {
+      "render": "08de59ccd2289ab92bc290ab05c5e6af769d8cecdb1a8b44a2420bed2904b430",
+      "result": "pass",
+      "notes": "Folded fins replace the plain dome and splayed pads replace hanging hooks."
+    },
+    "phase-1": {
+      "render": "9218cc22c2e85c0fcf4ae3ef1941ce48392d73d1afdb121baa56bce1397461ef",
+      "result": "pass",
+      "notes": "The leading cup has radial ridges over a recessed valve."
+    },
+    "phase-2": {
+      "render": "bc00485c1a09c09176099dd9bfce30ed62aa6876da00d5c6ea132d9bbea79a93",
+      "result": "pass",
+      "notes": "The inner lash shows a second ring against the curling fibres."
+    },
+    "phase-3": {
+      "render": "a7967891af9da6d06a4e943ea776e82127262a733f5bb4eb75dadccf7e94817b",
+      "result": "pass",
+      "notes": "The reflected light sits across a turquoise iris beside a ribbed pupil."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Saw edged fin rises from the back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C3",
+          "what": "Paired narrow arched tentacles stand apart from the four anchors"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Amber sclera recessed under overlapping purple pleats"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Dark joint cups sit between the web and flared pads"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "The near lash overlaps the far elbow with inset bright suckers"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Pale lens leads the darker steps of the lower lid"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Sharp reflected bands follow the flexible mantle ribs"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "A compact white glint catches the glossy iris"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "C2",
+          "what": "Pink radial ridges surround a wet dark valve"
+        },
+        {
+          "view": "phase-2",
+          "cell": "B3",
+          "what": "Second broad valve cuts across longitudinal folds"
+        },
+        {
+          "view": "phase-3",
+          "cell": "A2",
+          "what": "Alternating turquoise iris rays frame a white reflection"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "A vertical dark pupil divides the brightest amber shape"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Layered swimming fins interrupt the old smooth dome"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Alternating cup rims define the two previously plain tips"
+        }
+      ]
+    }
+  }
+}

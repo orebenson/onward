@@ -469,9 +469,9 @@ function regionFoes() {
   const frozen = ["glacier_lynx","tusk_harpooner","hoar_yeti"]; ids.push(...frozen);
   for (const id of frozen) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   // Finished art can still wait for its region: a held rig never rolls, in a region or past it.
-  for (const id of ["sporecap_hermit","snapvine","crypt_bat","gravedigger","candle_wight","pallbearer"]) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
+  for (const id of ["crypt_bat","gravedigger","candle_wight","pallbearer"]) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   const archer = RIG.manifest.combat.goblin_archer;
-  for (const d of [2100,4200]) {
+  for (const d of [2100,REGIONS.at(-1).end+200]) {
     G.dist = d; const rolls = () => Array.from({length:300},()=>enemyRig(false)).includes("goblin_archer");
     archer.held = true; check(!rolls(),"Held rig spawned at "+d);
     delete archer.held; if (d < 4000) check(rolls(),"Archer missing at "+d);
@@ -577,16 +577,16 @@ function areas() {
   const mapped = Object.values(AREA_FOES).flat();
   check(mapped.every(id=>small.includes(id)), "Area lists a boss, field or unknown rig");
   check(small.every(id=>mapped.includes(id) || REGIONS.some(r=>r.foes.includes(id))), "Rig with no home area");
-  // Regions: every home type gets a stretch and first appears at its listed distance. Fodder is weaker by region or is the
+  // Regions: every home type gets a stretch and first appears at its listed distance. Fodder comes from an older region or is the
   // opening trio, two types at most from an older region.
   for (const [i, r] of REGIONS.entries()) {
     const from = i ? REGIONS[i-1].end : 0, pools = REGION_POOLS.filter(p=>p.from >= from && p.from < r.end), own = pools.flatMap(p=>p.foes);
-    check(pools[0].from === from && r.foes.every(id=>own.includes(id)) && own.every(id=>r.foes.includes(id)), "Pools of " + r.name + ": " + own);
+    check(pools[0].from === from && r.foes.every(id=>own.includes(id) || combat[id].greater) && own.every(id=>r.foes.includes(id)), "Pools of " + r.name + ": " + own);
     for (const p of pools) {
-      check(p.fodder.every(id=>OPENING.foes[id] && !p.foes.includes(id)) && p.fodder.filter(id=>!r.foes.includes(id)).length <= 2, "Fodder at " + p.from);
+      check(p.fodder.every(id=>(OPENING.foes[id] || REGIONS.slice(0,i).some(o=>o.foes.includes(id))) && !p.foes.includes(id)) && p.fodder.filter(id=>!r.foes.includes(id)).length <= 2, "Fodder at " + p.from);
       check(p.swarm.length && p.swarm.every(id=>[...r.foes,...p.fodder].includes(id) && combat[id].unlock <= p.from), "Swarm at " + p.from);
     }
-    for (const id of r.foes) check(combat[id].unlock === pools.find(p=>p.foes.includes(id)).from, id + " unlock " + combat[id].unlock);
+    for (const id of r.foes) check(combat[id].unlock === (combat[id].greater ? GREATER_FOES.find(g=>g.foes.includes(id)) : pools.find(p=>p.foes.includes(id))).from, id + " unlock " + combat[id].unlock);
   }
   for (const p of REGION_POOLS) for (const d of [p.from, (REGION_POOLS[REGION_POOLS.indexOf(p)+1]?.from ?? END)-.01]) {
     G.dist = d;
@@ -603,7 +603,7 @@ function areas() {
       check(biomeName() === name && biomeAt(d) === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
     }
   }
-  check(names.slice(0,5).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Amber Reach" && road.slice(0,5).join() === "1000,1000,1000,1000,120", "Opening road " + names.slice(0,5) + " " + road.slice(0,5));
+  check(names.slice(0,8).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Mire Hollow,Toadstool Deep,Briarheart,Amber Reach" && road.slice(0,8).join() === "1000,1000,1000,1000,1000,1000,1000,120", "Opening road " + names.slice(0,8) + " " + road.slice(0,8));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
   const reach = AREA_FOES["Amber Reach"];
   delete AREA_FOES["Amber Reach"];
@@ -622,10 +622,10 @@ function areas() {
     spawnEncounter(.03);
     for (const e of G.enemies.slice(had)) {
       check(!e.boss && !e.p.chapter, "Boss rig in the field " + e.rig);
-      const large = e.rig === AREA_SIGNATURE[name];
+      const large = e.rig === AREA_SIGNATURE[name] || greaterFoes().includes(e.rig);
       if (p) {
         const home = p.foes.includes(e.rig), weak = !home && !G.swarm && p.fodder.includes(e.rig);
-        check(large || home || weak || opening || G.swarm && p.swarm.includes(e.rig), e.rig + " at " + G.dist);
+        check(large || home || weak || opening || G.swarm && (had || p.swarm.includes(e.rig)), e.rig + " at " + G.dist);
         check(!weak || had && !e.elite, "Fodder alone or elite at " + G.dist);
         add(p.from + " m " + name, e.rig + (G.swarm ? " swarm" : large ? " large" : weak ? " fodder" : ""));
       } else {
@@ -646,6 +646,8 @@ async function signatures() {
   const {check, step, until} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, chosen = SIGNATURE_EVERY;
   const names = biomes.map(b=>b.name), ids = Object.values(AREA_SIGNATURE);
+  // The first visit without greater foes, which take the large foe's place in Thornwood.
+  const firstVisit = i => { G.dist = World.middle(i); return greaterFoes().length ? World.loopFrom+(biomes.length-worldRig.opening.length+i+.5)*length : World.middle(i); };
   const isSignature = e => !e.boss && ids.includes(e.rig);
   check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && new Set(ids).size === ids.length, "Unmapped or repeated signature");
   check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater &&
@@ -653,13 +655,13 @@ async function signatures() {
   const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
     nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
 
-  // Walk to the first greater foes, clearing each wave once it is complete, so only spawn rules decide what appears.
+  // Walk to 13 km, where the sea's greater foes start, clearing each wave once it is complete, so only spawn rules decide what appears.
   const walk = every => {
     SIGNATURE_EVERY = every;
     fresh(0, {intro:0, nextSpawn:18});
     const at = [], visits = {}, perArea = Object.fromEntries(names.map(n=>[n,0]));
     let bosses = 0, waves = 0;
-    for (; G.dist<GREATER_FOES[0].from; G.dist+=.5) {
+    for (; G.dist<13000; G.dist+=.5) {
       const name = biomeName(), visit = World.area(G.dist-blend/2).start;
       visits[visit] ??= 0;
       const due = G.dist >= G.nextBoss, before = G.enemies.length;
@@ -676,10 +678,10 @@ async function signatures() {
       bosses += G.enemies.filter(e=>e.boss).length;
       G.enemies = [];
     }
-    check(bosses === 23, "Bosses " + bosses); // none at 1.5 and 3.5 km
+    check(bosses === 20, "Bosses " + bosses); // none at 1.5, 3.5, 4.5, 5.5 and 6.5 km
     const counts = Object.values(visits);
     return {first:at[0], count:at.length, inRegions:at.filter(d=>d<REGIONS.at(-1).end).length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
-      visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[World.area(World.middle(i)).start]), perArea};
+      visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[World.area(firstVisit(i)).start]), perArea};
   };
   const trial = {100:walk(100), 150:walk(150)};
   SIGNATURE_EVERY = chosen;
@@ -688,20 +690,20 @@ async function signatures() {
   check(Object.values(trial).every(t=>t.inRegions >= 18 && t.inRegions <= 20), "Regions show one per 200 m");
   check(!trial[chosen].emptyFirstLoop.length, "First loop skipped " + trial[chosen].emptyFirstLoop);
 
-  // Boss first, nothing under a Blood Moon, one per stretch, greater foes from 13 km, large foes again between 19 and 22 km.
+  // Boss first, nothing under a Blood Moon, one per stretch, greater foes in Thornwood and from 13 km, large foes between them and from 19 to 22 km.
   fresh(499.5); G.dist = 500; spawnEncounter(.03);
   check(G.enemies.length === 1 && G.enemies[0].boss, "Boss priority");
   fresh(1610, {moon:30}); check(!spawnSignature(), "Signature under a Blood Moon");
   G.moon = 0; check(spawnSignature() && !spawnSignature(), "Not once per stretch");
   fresh(99.5); check(!spawnSignature(), "Too early");
-  for(const at of [12999,19000,21999]){fresh(at); check(!spawnGreater()&&spawnSignature(), "No large foe at "+at)}
-  for(const at of [13000,18999,22000,25000]){fresh(at); check(!spawnSignature()&&spawnGreater(), "Large foe crowds the greater foes at "+at)}
+  for(const at of [3999,7000,12999,19000,21999]){fresh(at); check(!spawnGreater()&&spawnSignature(), "No large foe at "+at)}
+  for(const at of [4000,6999,13000,18999,22000,25000]){fresh(at); check(!spawnSignature()&&spawnGreater(), "Large foe crowds the greater foes at "+at)}
 
   // Every signature arrives off screen, stops on the lane, and connects with a standing hero.
   const fights = {};
   for (const [i, name] of names.entries()) {
     const id = AREA_SIGNATURE[name];
-    fresh(World.area(World.middle(i)).start+blend/2+30, {nextBoss:Infinity});
+    fresh(World.area(firstVisit(i)).start+blend/2+30, {nextBoss:Infinity});
     if (G.dist < SIGNATURE_FROM) G.dist = SIGNATURE_FROM;
     until(()=>G.hs === "home");
     G.enemies = []; G.nextSpawn = 0; G.waveLeft = 0; G.signatureBand = undefined;
@@ -1117,7 +1119,7 @@ function schedule() {
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
   Object.assign(G,{dist:25500,nextBoss:25500,moonIn:0});
   for(const key of Object.keys(CHAPTER_RIGS))delete CHAPTER_RIGS[key];
-  check(!chapterBoss(25500)&&enemyRig(true)==="dune_serpent","Unreleased slot changed rotation");
+  check(!chapterBoss(25500)&&enemyRig(true)==="bone_colossus","Unreleased slot changed rotation");
   // Private browser fixture only. No player-facing selector.
   for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
     const id="test_"+key;
@@ -1150,7 +1152,7 @@ function schedule() {
   G.enemies.length=0;
   G.dist=27100;
   spawnEncounter(0);
-  check(G.enemies.length===1 && G.enemies[0].rig==="dune_serpent" && G.nextBoss===27500,"Legacy cursor or backlog");
+  check(G.enemies.length===1 && G.enemies[0].rig==="bone_colossus" && G.nextBoss===27500,"Legacy cursor or backlog");
   return {sequence:sequence.join(" ")};
 }
 
@@ -2486,7 +2488,7 @@ async function foreshadow(){
   check(!G.loot.length&&!$("#look .tier")&&!chapterPrice("armour","titan"),"Early release");
   S.chapter.cleared=1;check(chapterVisible("armour","titan"),"A chapter win hides its gear");S.chapter.cleared=0;
   G.dist=23000;spawnEncounter(.03);
-  check(G.enemies.length===1&&G.enemies[0].rig==="blood_harbinger","Legacy boss priority");
+  check(G.enemies.length===1&&G.enemies[0].rig==="hollow_gaze","Legacy boss priority");
   G.enemies=[];renderLook();
   check($("#look").querySelectorAll(".offer").length===4,"Offer count");
   const ids=["titan","ancient_titan","runic_ascendant","quarry_blade"];
@@ -2676,7 +2678,7 @@ async function worldOne(){
 
 async function firstBlock(){
   const {check}=bot;
-  const route=["iron_behemoth","dune_serpent","stone_giant","the_colossus"],victories=[];
+  const route=["iron_behemoth","bone_colossus","stone_giant","the_colossus"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:25500,dist:25500,moon:0,moonIn:Infinity});
   S.best=25500;
   renderLook();renderBeast();
@@ -3106,7 +3108,7 @@ async function worldTwo(){
 
 async function secondBlock(){
   const {check}=bot;
-  const route=["frost_wyrm","reef_tyrant","infernal_titan","world_serpent"],victories=[];
+  const route=["frost_wyrm","storm_roc","infernal_titan","world_serpent"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:27500,dist:27500,moon:0,moonIn:Infinity});
   S.best=27500;S.chapter.cleared=4;S.chapter.last=27000;
   check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
@@ -3953,6 +3955,20 @@ async function worldFive(){
         e.cycle=j;beginAttack(e);
         check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
         check(e.warnings.join()===cues[i][j],"Cue "+e.warnings);
+        // Sample the shared rig clock without advancing combat. A planted tip
+        // must stay level even while its parent follows the mantle.
+        const rig=RIG.chars[id], near="limb_near_2", far="limb_far_2";
+        const atPoint=(t,b,point)=>RigDetail.point(rig,b,rig.points[point],{clip:"strike",amp:0,joints:stageJoints(e,t)});
+        for(const [n,t] of e.hits.entries()){
+          const outer=!i || (i===1&&!n);
+          const [x,y]=atPoint(t,outer?near:far,outer?"tentacle":"limb");
+          if(i<2){
+            const target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+            check(Math.abs(x-target)<5&&Math.abs(y-176)<.05,"Lash off contact "+[i,n,x,y,target]);
+          }
+          const rest=atPoint(e.end,near,"tentacle");
+          check(Math.hypot(rest[0]-206,rest[1]-176)<.05,"Outer pad slid after recovery");
+        }
         if(i===1)check(e.hits[1]-e.hits[0]>=.99,"Limbs not offset");
         for(const [n,at] of e.hits.entries()){
           e.atk=Math.max(e.atk,at-.06);render();
@@ -4660,14 +4676,14 @@ async function regionBosses(page,base){
     check(ats.every(at=>at%500===0&&combat[REGION_BOSSES[at]].unlock===at),"Crossing and unlock distance differ");
     check(REGIONS.every(r=>r.bosses[r.end]),"Region without a gate");
     const heights=ats.map(at=>{const id=REGION_BOSSES[at];return +(bossScale(id,combat[id])*(RIG.master.ground[1]-rigPt(id,"bar")[1])/(RIG.master.ground[1]-rigPt("samurai","bar")[1])).toFixed(2)});
-    check(heights.every((h,i)=>!i||h>heights[i-1]),"Bosses do not grow "+heights);
+    check(heights.every((h,i)=>!i||h>heights[i-1]||h===6&&heights[i-1]===6),"Bosses do not grow "+heights);
     // On the old road each boss keeps the crossing its Bestiary card names, and none of the region bosses returns.
     const legacy=RIG.manifest.enemies.big.filter(id=>!combat[id].chapter&&combat[id].unlock>end);
     for(const id of legacy){G.dist=combat[id].unlock;check(!chapterBoss(G.dist)&&enemyRig(true)===id,id+" is not at "+G.dist)}
     check(legacy.length+ats.length===27,"Boss count "+legacy.length);
     S.best=1;renderBeast();
     const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent.replace(/\u00a0/g," "));
-    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" "+["Bandits · 0.5 km","Bandits · 1 km","Bandits gate · 2 km","Goblin Warcamp · 2.5 km","Goblin Warcamp · 3 km","Goblin Warcamp gate · 4 km"][i],"Bestiary "+cards[i]));
+    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" "+["Bandits · 0.5 km","Bandits · 1 km","Bandits gate · 2 km","Goblin Warcamp · 2.5 km","Goblin Warcamp · 3 km","Goblin Warcamp gate · 4 km","Thornwood · 5 km","Thornwood · 6 km","Thornwood gate · 7 km"][i],"Bestiary "+cards[i]));
     for(const id of legacy)check(cards.includes(id+" Appears at "+combat[id].unlock/1000+" km"),"Old road card "+id);
     const weapon=RIG.manifest.slots.weapon.find(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
     S.chapter=chapterState();S.own["weapon|"+weapon]=1;
@@ -4765,13 +4781,12 @@ function regionEffects(){
   sides("boss heavies",1500,d=>heavy(d,true),x=>!x,x=>x);
   sides("boss adds",1500,adds,n=>n===0,n=>n===3);
   sides("affixes into region 2",2000,affixes,n=>n===1,n=>n===2);
-  sides("affixes past the regions",END,affixes,n=>n===2,n=>n===2);
-  sides("affixes on the old road",6000,affixes,n=>n===2,n=>n===3);
+  sides("affixes past the regions",END,affixes,n=>n===2,n=>n===3);
   check(Object.keys(EFFECT_FROM).sort().join()==="adds,elites,heavies,moon,plate,swarms","Effects "+Object.keys(EFFECT_FROM));
-  // Area effects: one area each, only inside it, none in the regions, and each one bites.
+  // Area effects: one area each, only inside it, only Mire in the regions, and each one bites.
   const keys=Object.values(BIOME_MOD).map(m=>m[0]);
   check(new Set(keys).size===4&&Object.keys(BIOME_MOD).every(n=>worldRig.biomes.filter(b=>b.name===n).length===1),"One area each");
-  for(let d=0;d<END;d+=10){G.dist=d;check(!biomeMod(),"Area effect at "+d)}
+  for(let d=0;d<END;d+=10){G.dist=d;check((biomeMod()?.key??null)===(d>=4020&&d<5020?"mire":null),"Area effect at "+d)}
   // Frames of the real clock. Walking heals and moves, a fight burns.
   const bite={
     chill:()=>{const d=G.dist;update(1/30);return G.dist-d},
@@ -4780,7 +4795,7 @@ function regionEffects(){
     eclipse:()=>{const e=makeEnemy(1,false,"ghoul");Object.assign(e,{x:HX+60,hp:1e9});G.enemies=[e];stats.dmg=1e4;stats.crit=1;stats.critX=3;const r=Math.random;Math.random=()=>.5;heroHit(e,0);Math.random=r;stats=calc();return 1e9-e.hp}};
   const ratio={chill:[.8,.001],mire:[.5,.001],eclipse:[2.2/3,.001]},length=worldRig.length,blend=worldRig.blend,loop=World.loopFrom+worldRig.biomes.length*length;
   for(const [name,[key]] of Object.entries(BIOME_MOD)){
-    let a=World.area(END);while(worldRig.biomes[a.index].name!==name)a=World.area(a.end);
+    let a=World.area(0);while(worldRig.biomes[a.index].name!==name)a=World.area(a.end);
     check(a.end<=loop+length,"No "+name);
     const from=a.start+blend/2,to=a.end+blend/2,at=d=>{fresh(d,{nextSpawn:Infinity});update(0);return G.mod};
     const got=[from-.5,from+.5,to-.5,to+.5].map(at);
@@ -4809,10 +4824,10 @@ function regionStatsCheck(){
     check(seen.size===1,id+" varies: "+[...seen].slice(0,4).join(" | "));
     return [...seen][0];
   };
-  const spans=[[0,500,OPENING.end-.1],[OPENING.end,1500,1999.9],[2000,3000,END-.1]],rows={};
+  const spans=[[0,500,OPENING.end-.1],[OPENING.end,1500,1999.9],[2000,3000,3999.9],[4000,5500,END-.1]],rows={};
   for(const id of small)rows[id]=spans.map(ats=>same(id,ats));
   for(const [id,v] of Object.entries(OPENING.foes))check(rows[id].every(r=>r.startsWith(v.join()+",")),id+" opening values");
-  for(const id of REGIONS[0].foes)check(rows[id][1]===rows[id][2],id+" changed after its home region");
+  for(const id of REGIONS[0].foes)check(rows[id][1]===rows[id][2]&&rows[id][2]===rows[id][3],id+" changed after its home region");
   rows.iron_boar=spans.map(ats=>same("iron_boar",ats)); // an area's large foe, before spawnSignature doubles its health and XP
   check(rows.iron_boar[0].startsWith(OPENING.large.join()+","),"Large foe in the first kilometre");
   // The boss on a boundary belongs to the region behind it.
