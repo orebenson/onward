@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageStat
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 def hand(template,side):
- return Image.open(root/'references'/'originals'/template/'parts'/('hand_'+side+'.png')).convert('RGBA')
+ return Image.open(root/'references'/'hand_masks'/template/('hand_'+side+'.png')).convert('RGBA')
 def paint(template,side,art):
  ref=hand(template,side)
  mask=inset(ref.getchannel('A')).filter(ImageFilter.GaussianBlur(1.3))

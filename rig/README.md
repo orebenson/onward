@@ -10,7 +10,7 @@ The studio uses the campaign’s `enemyScale` and `bossScale` functions and the 
 
 ## Contents and provenance
 
-- references/originals/<id>/native holds the supplied PNGs, sheet and sheet crop coordinates unchanged. The crop coordinates describe the exploded sheet only.
+- references/hand_masks/<id> holds the hand shapes from the 18 purchased originals. Nothing else from them is kept.
 - parts contains Lanczos 4× versions. Enlarging the originals adds no new detail. Closely cut features can retain sheet artefacts.
 - rig.json holds each character's rest joints, anchors, expression layers and sizes. rig/master.json controls shared conventions. rig/variants.json records measurements from the three original members of each family.
 - references contains the supplied knight, warrior and dwarf previews. Those guided manual placement. Crown, skeleton and goblin poses are inferred from their parts. All joint positions, rotation ranges and motions are authored estimates. No animation data came with the sheets.
@@ -40,13 +40,13 @@ Swap heads, weapons, tunics and equipment by active ID. The recipient controls w
 
 ## Template rules and far-side equipment
 
-Start with samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. The native folder preserves the earlier hand interior source. Use parts for runtime images.
+Start with samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. Use parts for runtime images.
 
     python tools/author.py samurai ronin my_cutouts
     python tools/assemble.py
     python tools/validate.py
 
-Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. The original 18 templates retain their original art. Only characters/ supplies the viewer, lineup and authoring donors. Keep references/originals/ available for source masks and historical comparisons.
+Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. Only characters/ supplies the viewer, lineup and authoring donors. Keep references/hand_masks/, which supplies the source masks.
 
 Choose Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
 

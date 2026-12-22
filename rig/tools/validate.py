@@ -348,7 +348,7 @@ if master['hand_scale']!=0.94:raise SystemExit('Keep approved hand scale 0.94')
 assert master['outline']['target']==RADIUS==14 and master['outline']['interior']==[5,7]
 assert master['far_grip']==[133,161]
 assert master['far_sleeve']==dict(bone='arm_right',size=[24,26],anchor=[8,2],rotation=-12)
-assert {p.parent.name for p in archive.glob('*/rig.json')}==set(list(scales)[:18])
+assert {p.name for p in (root/'references'/'hand_masks').iterdir()}==set(list(scales)[:18])
 assert not set(chars).intersection(list(scales)[:18])
 assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right')<order.index('pauldron_right')<min(order.index(k) for k in ['torso','head','sleeve_left','hand_left','shield'])
 
