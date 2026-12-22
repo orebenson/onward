@@ -3008,6 +3008,21 @@ async function reedFoes(){
       check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
       e.x=HX+heroReach(e)-2+(mode==="miss"?300:0);
       G.enemies=mode==="hit"?[e]:[e,other];
+      if(id==="coil_archer"&&mode==="hit"){
+        const rig=RIG.chars[id];
+        for(const beat of [0,.27,.62,.84,.96,1,1.39,2]){
+          const pose={clip:"strike",beat,pose:0,t:0};
+          const layers=Object.fromEntries(rigLayers(enemyLoadout(e),pose).map(([,v,m])=>[v.bone,m]));
+          const point=(k,[x,y])=>layers[k].transformPoint(new DOMPoint(x-rig.bones[k][0],y-rig.bones[k][1]));
+          for(const [k,{bone,tip}] of Object.entries(rig.tension)){
+            if(k==="arrow")continue;
+            const a=point(k,tip),b=point(bone,tip),n=point(k,rig.bones[k]),hand=point("fingers",rig.bones.fingers);
+            check(Math.hypot(a.x-b.x,a.y-b.y,n.x-hand.x,n.y-hand.y)<.01,"Loose string "+[k,beat]);
+          }
+          check(!!layers.arrow===(beat<1||beat>=1.85),"Arrow release "+beat);
+          for(const x of [16,145])check(point("coils",[x,190]).y===190,"Sliding base "+beat);
+        }
+      }
       beginAttack(e);
       const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
       while(e.atk<e.wind-.08)advance(.02);

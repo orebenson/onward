@@ -193,6 +193,7 @@ function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just th
  let key=src+k;if(!images[key]){images[key]=new Image;images[key].src='data:image/png;base64,'+assets[src][k]}
  let im=images[key];if(!im.naturalWidth){ready=false;continue}
  ctx.save();bone(v.bone)
+ if(c.tension?.[k]){const m=RigDetail.tension(c,k,acted);ctx.transform(m.a,m.b,m.c,m.d,m.e,m.f)}
  if(c.acts){const z=RigDetail.swell(c,v.bone,acted);ctx.scale(z,z)}
  if(k==='mantle'&&chars[src].flight&&motion)ctx.rotate(7*Math.PI/180*(flap??wingBeat(ms/1000,0,0,0,reducedEffects)))
  ctx.rotate((k==='hand_grip'?v.rotation+(c.parts.weapon?.rotation??chars[wid].parts.weapon.rotation):k==='weapon'?(c.parts[k]?.rotation??v.rotation):v.rotation)*Math.PI/180);
