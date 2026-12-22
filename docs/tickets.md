@@ -134,7 +134,7 @@ Un-paused and lowered to P3 by the owner on 2026-12-22. Start with ART-12 and AR
 | ART-05 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 | ART-12 | P3 | Complete | ART-06 | Opus | See [Thorn Elder proof](plans/enemy-art.md#thorn-elder-art-12). Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-15 | P3 | Open | ART-06 | Opus | Rebuild Reef Widow. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-15 | P3 | Complete | ART-06 | Opus | Rebuild Reef Widow. See [contact and phone checks](plans/enemy-art.md#reef-widow-art-15). |
 | ART-07 | P3 | Open | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-08 | P3 | Open | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-09 | P3 | Open | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
