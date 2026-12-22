@@ -151,7 +151,7 @@
   ],
   "combat": {
     "family": "cinder_basilisk",
-    "unlock": 9500,
+    "unlock": 17500,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,
