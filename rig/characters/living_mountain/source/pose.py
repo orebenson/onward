@@ -18,10 +18,10 @@ rig['stage'] = dict(
     enter=[[[0, {'head': [9, 3, 6], 'cliff': [1, 0, 3], 'brow': [0, 1, 7]}], [.6, {'head': [-2], 'crest': [4]}], [1, {}]],
            [[0, {'cliff': [-2, -1, 0]}], [.5, {'cliff': [1], **apart(-1)}], [1, {}]],
            [[0, {'head': [-7, -2, -3], 'chin': [6, 0, 3]}], [.6, {'head': [2], 'chin': [-1]}], [1, {}]]],
-    # He bows, the brow shuts over the eyes and the body settles into one more ridge of the range.
+    # He bows, the brow shuts over the eyes and the head settles into one more ridge of the range.
     collapse=[[0, {}], [.2, {'head': [-6, -1, -2], 'chin': [7, 0, 3], 'crest': [6]}],
-              [.6, {'cliff': [2, 0, 5], 'head': [7, 3, 7], 'chin': [5, 0, 5], 'brow': [0, 1, 6], 'crest': [-7], 'grove': [-6], **apart(2)}],
-              [1, {'cliff': [3, 0, 10], 'head': [11, 5, 14], 'chin': [3, -1, 6], 'brow': [0, 1, 11], 'crest': [-3], 'grove': [-3], 'hand': [4, 0, 0], **apart(3)}]],
+              [.6, {'head': [9, 3, 11], 'chin': [5, 0, 5], 'brow': [0, 1, 6], 'crest': [-7], 'grove': [-6], **apart(2)}],
+              [1, {'head': [14, 5, 21], 'chin': [3, -1, 6], 'brow': [0, 1, 11], 'crest': [-3], 'grove': [-3], 'hand': [4, 0, 0], **apart(3)}]],
     moves={
         # The hand itself is the slab: it is peeled off the road, hangs overhead and drops.
         'FALLING SLAB': [[0, {}],
