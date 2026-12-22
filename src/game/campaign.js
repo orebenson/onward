@@ -71,8 +71,10 @@ function chapterBoss(at){
 // One solitary greater foe per 100 m stretch, after boss priority and
 // before choosing pack size. No extra random draws on earlier routes.
 // They belong to regions (owner, 2026-12-22), never to chapter wins. A stretch without any keeps the area's large foe.
-// Region 3's pair, Root Ox and Thorn Elder, joins at 4 km with its conversion (REG-10b). The chapter brings them all.
+// The chapter brings them all.
 const GREATER_FOES=[
+  {from:4000,foes:["root_ox","thorn_elder"]},
+  {from:7000,foes:[]},
   {from:13000,foes:["reed_hydra","coil_archer","reef_widow","lantern_eel"]},
   {from:16000,foes:["cinder_drake"]},
   {from:19000,foes:[]},

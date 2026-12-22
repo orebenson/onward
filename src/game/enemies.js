@@ -15,7 +15,12 @@ const REGION_POOLS=[
   {from:2000,foes:["goblin_scout","goblin_archer"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
   {from:2500,foes:["goblin_scout","goblin_archer","goblin_sapper"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
   {from:3000,foes:["goblin_sapper","goblin_shaman","orc_warrior","goblin_outrider"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
-  {from:3500,foes:["goblin_shaman","orc_warrior","orc_warrior","goblin_outrider"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]}];
+  {from:3500,foes:["goblin_shaman","orc_warrior","orc_warrior","goblin_outrider"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
+  {from:4000,foes:["dire_wolf","dire_wolf","thorn_sentinel"],fodder:["goblin_scout","goblin_archer"],swarm:["dire_wolf"]},
+  {from:5000,foes:["sporecap_hermit","dire_wolf","thorn_sentinel"],fodder:["goblin_scout","goblin_archer"],swarm:["dire_wolf"]},
+  {from:5500,foes:["sporecap_hermit","thorn_sentinel"],fodder:["goblin_scout","goblin_archer"],swarm:["dire_wolf"]},
+  {from:6000,foes:["snapvine","thorn_sentinel","sporecap_hermit"],fodder:["goblin_scout","goblin_archer"],swarm:["dire_wolf"]},
+  {from:6500,foes:["snapvine","snapvine","thorn_sentinel","sporecap_hermit"],fodder:["goblin_scout","goblin_archer"],swarm:["dire_wolf"]}];
 const FODDER_CHANCE=.35;
 function regionPool(){return G.dist<REGIONS.at(-1).end?REGION_POOLS.findLast(p=>G.dist>=p.from):null}
 // Past the regions, local rigs per biome name. The unlock distances still apply, so later members join on later loops.
@@ -28,6 +33,8 @@ const AREA_FOES={
   "Stormbreak Coast":["goblin_archer","bandit_assassin","salt_imp"],
   "Frostpeak":["dire_wolf","skeleton_guard","rime_guard","rime_archer"],
   "Mire Hollow":["ghoul","goblin_shaman","thorn_sentinel"],
+  "Toadstool Deep":["sporecap_hermit","dire_wolf","thorn_sentinel"],
+  "Briarheart":["snapvine","thorn_sentinel","sporecap_hermit"],
   "The Sunken Crown":["skeleton_guard","ghoul","salt_imp"],
   "Twilight Grotto":["goblin_shaman","frost_seer","moon_duelist"],
   "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
@@ -37,7 +44,7 @@ const AREA_FOES={
 // regions it may be met before its boss fight (owner, 2026-12-22).
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
-  "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
+  "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","Toadstool Deep":"tempest_hydra","Briarheart":"gale_chimera","The Sunken Crown":"reef_tyrant",
   "Twilight Grotto":"prism_scorpion","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
@@ -145,6 +152,9 @@ const REGIONS=[
     effects:{elites:700,plate:1000,moon:1000,swarms:1500,heavies:1500,adds:1500},affixes:1},
   {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"],
     bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"},
+    effects:{},affixes:2},
+  {name:"Thornwood",end:7000,hp:580,dmg:45,xp:90,foes:["dire_wolf","thorn_sentinel","sporecap_hermit","snapvine","root_ox","thorn_elder"],
+    bosses:{5000:"amber_stag",6000:"mire_king",7000:"tempest_hydra"},
     effects:{},affixes:2}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
 // fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3 km.
@@ -187,7 +197,7 @@ function bossAfter(at){
 }
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
-const OLD_SHIFT=2000;
+const OLD_SHIFT=4400;
 const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:Math.min(G.dist,CHAPTER_ROAD)-OLD_SHIFT; // the chapter has fixed stats, so nothing climbs there
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
@@ -202,7 +212,7 @@ const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",
 const AFFIXES=["shielded","hasted","vampiric","warded","summoner","unyielding"];
 const AFFIX_NAME={shielded:"SHIELDED",hasted:"HASTED",vampiric:"VAMPIRIC",warded:"WARDED",summoner:"SUMMONER",unyielding:"UNYIELDING"};
 function addAffixes(e){
-  const n=REGIONS.find(r=>G.dist<r.end)?.affixes??(G.dist>=6000?3:2), // the old road past the regions keeps its own steps; a fourth affix per route tier made elites take 60 to 100 s (bot), so tiers add HP only
+  const n=REGIONS.find(r=>G.dist<r.end)?.affixes??3, // the old road past the regions; a fourth affix per route tier made elites take 60 to 100 s (bot), so tiers add HP only
     pool=AFFIXES.slice();e.affix=[];
   while(e.affix.length<n){const a=pool.splice(rint(0,pool.length-1),1)[0];e.affix.push(a);e[a]=true}
   if(e.shielded)e.armor=(e.armor||0)+Math.round(e.maxHp/(ARMOUR_K*2.2)); // as much again as an armoured foe
@@ -214,7 +224,7 @@ const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit abo
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
-// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). None of the four is in regions 1-2.
+// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, the other three are past the regions.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 // Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist. Each step is a tier that makes

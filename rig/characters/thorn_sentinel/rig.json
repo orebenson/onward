@@ -296,7 +296,7 @@
   "combat": {
     "family": "humanoid",
     "style": "dash",
-    "unlock": 445,
+    "unlock": 4000,
     "scale": 1,
     "health": 1.1,
     "speed": 1,
