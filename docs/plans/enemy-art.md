@@ -292,3 +292,11 @@ A fixed-camera comparison before the final warning adjustment sampled 134 draws 
 The greater scenario checks both ring positions, seven samples of each sole, the lance tip at (187,187) on beat 1, no early damage and one hit on the update crossing the end of windup. Dodge and out-of-range controls passed. Reviewed Gear and Moves at 390×844. The boss pose sheet only covers the big pool, so the phone sequence shows this field enemy.
 
 Seed 17, fixed camera with particles cleared, starter gear and Gatebreaker with Aether Seraph in reduced effects. With assembly running, 60 forced-readback samples per rig gave median and p95 of 52.1 and 154.4 ms before, 67.4 and 199.6 ms after. Repeating after assembly with 120 samples gave 52.9 and 116.4 ms before, 26.4 and 98.5 ms after. Peak sampled JS heap in the repeat was 7,942,980 bytes before and 7,583,908 after. The timings varied under shared CPU load and do not estimate phone performance.
+
+## Coil Archer (ART-10)
+
+[Phone sequence](../../rig/reviews/art-10.png) · The two string layers span from the fingers to the moving horn tips. The shaft rotates with the line from the fingers to the grip. It leaves the rig at the first damage beat, where the reed arrow effect begins. The bottom scutes hold their line throughout the draw and recoil.
+
+At seed 17, reedFoes checked the strings against the live transforms at eight samples from rest to recovery, both ends of the base at y=190 and arrow visibility either side of release. HP stayed unchanged before contact. A step crossing the end of the windup registered a single hit, with no damage on a dodge or miss.
+
+At 390×844 with particles cleared and the camera fixed, 60 readback samples per version covered starter gear and a reduced-effects Gatebreaker with Aether Seraph. Median draw time moved from 49.9 to 37.1 ms and p95 from 127.7 to 206.3 ms. Sampled JS heap peaked at 7,884,513 and 7,734,205 bytes respectively. The tail worsened on a shared CPU during concurrent test runs. These timings include canvas readback.
