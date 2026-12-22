@@ -34,7 +34,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 
 ### Regression cases
 
-- `smoke` equips Sol, Iona and two relic pieces, reloads the campaign, checks Practice save isolation, compares every enemy’s campaign scale with Rig Studio, then opens World Studio.
+- `smoke` checks that every non-chapter enemy names its region and stands in that region's bosses, foes and pools only, then equips Sol, Iona and two relic pieces, reloads the campaign, checks Practice save isolation, compares every enemy’s campaign scale with Rig Studio, then opens World Studio.
 - `nestedJoints` compares every unparented creature pose with its independent formula, then nests the Colossus arms in memory and checks the drawn and sampled strike point, unchanged joints, repeatability and broken parent maps.
 - `closeLayers` gives the Colossus temporary close-up art and phase swaps, then checks fallback, the largest crops, reveal damage, the memory cap and release across 12 retries.
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.

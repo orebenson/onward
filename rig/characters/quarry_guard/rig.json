@@ -1,6 +1,7 @@
 {
   "id": "quarry_guard",
   "combat": {
+    "region": 9,
     "family": "quarry_guard",
     "scale": 4.8,
     "windup": 1.12,

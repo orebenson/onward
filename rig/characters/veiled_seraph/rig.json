@@ -224,6 +224,7 @@
     "glaive"
   ],
   "combat": {
+    "region": 9,
     "family": "veiled_seraph",
     "unlock": 20500,
     "scale": 1.25,

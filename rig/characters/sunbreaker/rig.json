@@ -173,6 +173,7 @@
     "spiked_guard"
   ],
   "combat": {
+    "region": 2,
     "family": "sunbreaker",
     "unlock": 3000,
     "scale": 1.25,

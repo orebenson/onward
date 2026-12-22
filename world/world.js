@@ -81,6 +81,9 @@ const World=(()=>{
     function oval(color,x,y,a,b=a){
       c.fillStyle=color;c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fill();
     }
+    function ring(color,x,y,a,b,line,turn=0){
+      c.strokeStyle=color;c.lineWidth=line;c.beginPath();c.ellipse(x,y,a,b,turn,0,Math.PI*2);c.stroke();
+    }
     function rect(color,x,y,a,b){
       c.fillStyle=color;c.fillRect(x,y,a,b);
     }
@@ -302,6 +305,20 @@ const World=(()=>{
         path(shadow,'M-118 -112 L-114 -92 -102 -100 -108 -86 V-60 L-100 -30 -116 0 H-122 V-84 Z M-66 -142 L-58 -156 -54 -138 -64 -126 -58 -60 -50 0 H-76 L-74 -126 Z M4 -178 L16 -152 30 -166 24 -140 12 -134 18 -58 32 -50 26 0 H4 Z M46 -116 L54 -96 H66 L60 -88 V-56 L56 0 H48 Z M98 -128 L104 -110 116 -116 108 -100 112 -50 128 -40 142 -30 V0 H100 Z');
         path('#'+p[7]+'d8','M-82 -118 H-77 V-104 H-82 Z M-72 -96 H-67 V-82 H-72 Z M-84 -74 H-79 V-60 H-84 Z M-2 -124 H3 V-108 H-2 Z M7 -98 H12 V-84 H7 Z M-3 -76 H2 V-62 H-3 Z M-36 -70 H-29 V-56 H-36 Z M42 -80 H47 V-66 H42 Z M92 -98 H97 V-84 H92 Z M100 -72 H105 V-60 H100 Z M-122 -78 H-117 V-66 H-122 Z');
         path(rim,'M-90 -152 L-82 -140 H-78 L-84 -128 -90 -138 Z M-20 -160 L-8 -149 3 -172 -2 -138 -14 -142 Z M-46 -78 L-32 -96 -36 -76 V-60 H-44 Z');
+      }else if(part==='sunpalace'){
+        // The court itself, a stair of domes standing on nothing but cloud.
+        path(far,'M-142 0 Q-138 -20 -118 -20 Q-112 -34 -96 -32 V-74 H-101 V-80 H-96 Q-95 -100 -78 -104 L-76 -122 -74 -104 Q-57 -100 -56 -80 H-51 V-74 H-56 V-62 H-42 V-112 H-48 V-119 H-41 Q-38 -148 -4 -154 L0 -184 4 -154 Q38 -148 41 -119 H48 V-112 H42 V-62 H56 V-88 H51 V-94 H56 Q57 -114 74 -118 L76 -138 78 -118 Q95 -114 96 -94 H101 V-88 H96 V-34 Q114 -36 120 -20 Q138 -20 142 0 Z');
+        path(shadow,'M4 -154 Q38 -148 41 -119 H48 V-112 H42 V-62 H56 V-30 H14 V-112 H20 Q22 -140 4 -154 Z M78 -118 Q95 -114 96 -94 H101 V-88 H96 V-34 H82 V-88 Q86 -108 78 -118 Z M-74 -104 Q-57 -100 -56 -80 H-51 V-74 H-56 V-30 H-68 V-76 Q-66 -96 -74 -104 Z');
+        path('#'+p[7]+'c4','M-101 -80 H-51 V-75 H-101 Z M-48 -119 H48 V-113 H-48 Z M51 -94 H101 V-89 H51 Z M-2 -156 L0 -184 2 -156 Z M-78 -106 L-76 -122 -74 -106 Z M74 -120 L76 -138 78 -120 Z M-30 -40 V-88 Q-23 -100 -16 -88 V-40 Z M-7 -40 V-92 Q0 -106 7 -92 V-40 Z M16 -40 V-88 Q23 -100 30 -88 V-40 Z M-82 -40 V-58 Q-76 -68 -70 -58 V-40 Z M70 -46 V-68 Q76 -78 82 -68 V-46 Z');
+        path(rim,'M-37 -121 Q-32 -144 -8 -150 Q-24 -138 -26 -121 Z M-92 -82 Q-90 -96 -80 -101 Q-86 -92 -86 -82 Z M60 -96 Q62 -110 72 -115 Q66 -106 66 -96 Z M-128 -8 Q-118 -20 -104 -14 Q-92 -34 -70 -22 Q-44 -42 -18 -24 Q12 -42 38 -24 Q64 -40 86 -22 Q110 -28 126 -8 Q0 6 -128 -8 Z');
+      }else if(part==='observatory'){
+        // Star-watchers' domes on a ridge, slits open, under a planet far too close to be safe.
+        c.save();c.translate(58,-134);c.globalAlpha*=.8;oval(far,0,0,30);path('#'+p[7]+'70','M-26 -14 Q-8 -36 16 -26 Q-10 -20 -18 8 Q-28 0 -26 -14 Z');ring('#'+p[7]+'b0',0,0,50,11,4,-.32);path(far,'M-28 -8 Q0 -14 28 -16 Q30 -30 0 -31 Q-26 -28 -28 -8 Z');c.restore();
+        path(far,'M-142 0 L-126 -22 -112 -26 V-62 H-117 V-69 H-112 Q-108 -100 -76 -102 Q-44 -100 -40 -69 H-35 V-62 H-40 V-34 L-24 -40 V-96 H-28 V-102 H-24 Q-22 -118 -8 -119 Q6 -118 8 -102 H12 V-96 H8 V-42 L34 -32 V-52 H29 V-58 H34 Q38 -84 66 -86 Q94 -84 98 -58 H103 V-52 H98 V-26 L122 -18 142 0 Z');
+        path(shadow,'M-66 -101 Q-44 -98 -40 -69 H-35 V-62 H-40 V-34 L-46 -14 H-62 V-62 H-56 Q-54 -88 -66 -101 Z M-2 -118 Q6 -115 8 -102 H12 V-96 H8 V-42 L4 -14 H-6 V-100 Q-2 -108 -2 -118 Z M76 -85 Q94 -82 98 -58 H103 V-52 H98 V-26 L94 -8 H80 V-54 Q86 -74 76 -85 Z');
+        path('#'+p[7]+'d0','M-92 -71 Q-92 -90 -82 -99 L-74 -101 Q-84 -90 -83 -71 Z M50 -60 Q50 -76 58 -84 L66 -85 Q58 -76 58 -60 Z M-117 -68 H-35 V-64 H-117 Z M-28 -101 H12 V-98 H-28 Z M29 -57 H103 V-54 H29 Z M-14 -84 H-6 V-70 H-14 Z M-14 -58 H-6 V-44 H-14 Z');
+        path('#'+p[7]+'e0','M-84 -88 L-112 -116 -106 -121 -78 -93 Z');
+        path(rim,'M-107 -71 Q-104 -90 -90 -96 Q-98 -86 -98 -71 Z M39 -60 Q42 -76 54 -82 Q46 -72 46 -60 Z M-108 -58 H-102 V-28 H-108 Z');
       }else if(part==='foundry'){
         // Blast furnaces shoulder to shoulder, joined by a covered hoist.
         path(far,'M-142 0 V-30 L-124 -38 V-64 H-116 L-112 -132 H-116 V-140 H-90 V-132 H-94 L-90 -66 -66 -72 V-88 H-58 L-52 -164 H-57 V-173 H-25 V-164 H-30 L-24 -88 H-14 L26 -58 V-70 L42 -84 58 -70 V-52 H66 L72 -118 H67 V-126 H95 V-118 H90 L97 -50 H112 V-34 L142 -22 V0');
@@ -333,7 +350,7 @@ const World=(()=>{
     veil.addColorStop(1,'transparent');
     c.save();c.globalAlpha=.26;rect(veil,0,ground*.47,w,ground*.51);c.restore();
     layer('grove',(part,r,p)=>{
-      const [dark,mid,light]=p.slice(5,8).map(v=>'#'+v);
+      const [dark,mid,light]=p.slice(5,8).map(v=>'#'+v),gold='#ffc84a';
       if(r<.5)c.scale(-1,1);
       switch(part){
         case 'oak':
@@ -727,6 +744,114 @@ const World=(()=>{
           path(light,'M-26 -146 L-6 -138 -10 -132 -22 -136 Z M26 -146 L6 -138 10 -132 22 -136 Z');path('#d8365c','M-12 -28 H12 L20 4 H-20 Z');
           path(light,'M-70 -28 Q-76 -38 -68 -50 Q-60 -38 -66 -28 Z M70 -28 Q64 -38 72 -50 Q80 -38 74 -28 Z');
           break;
+        case 'haloarch':
+          // A gate with its own halo. It is polite about it.
+          for(let i=0;i<9;i++){c.save();c.translate(0,-128);c.rotate((i-4)*.36);path(dark,'M-6 -26 L0 -54 6 -26 Z');path(gold,'M-2.6 -30 L0 -47 2.6 -30 Z');c.restore()}
+          ring(dark,0,-128,26,26,11);ring(gold,0,-128,26,26,5);
+          path(dark,'M-52 4 V-6 H-46 V-74 H-52 V-84 Q-42 -116 0 -118 Q42 -116 52 -84 V-74 H46 V-6 H52 V4 H18 V-6 H24 V-66 Q22 -84 0 -84 Q-22 -84 -24 -66 V-6 H-18 V4 Z');
+          path(mid,'M-47 0 V-3 H-41 V-76 H-46 V-83 Q-36 -110 0 -112 Q36 -110 46 -83 V-76 H41 V-3 H47 V0 H23 V-3 H29 V-68 Q24 -90 0 -90 Q-24 -90 -29 -68 V-3 H-23 V0 Z');
+          path(light,'M-39 -4 V-74 H-34 V-4 Z M31 -4 V-74 H36 V-4 Z M-43 -84 Q-32 -107 0 -109 Q14 -109 24 -105 Q-22 -104 -34 -82 Z');
+          path(gold,'M-49 -80 H-27 V-75 H-49 Z M27 -80 H49 V-75 H27 Z M-48 -9 H-22 V-5 H-48 Z M22 -9 H48 V-5 H22 Z');
+          path(dark,'M-9 -112 L0 -122 9 -112 0 -78 Z');path(gold,'M-5 -111 L0 -117 5 -111 0 -88 Z');
+          break;
+        case 'wingedguard':
+          // Marble, hooded, wings half open. The sword is a promise.
+          path(dark,'M-26 4 V-12 H-20 L-14 -66 Q-34 -58 -50 -32 L-52 -50 -62 -44 -60 -64 -72 -62 -64 -84 -76 -88 Q-60 -122 -12 -100 Q-14 -126 0 -132 Q14 -126 12 -100 Q60 -122 76 -88 L64 -84 72 -62 60 -64 62 -44 52 -50 50 -32 Q34 -58 14 -66 L20 -12 H26 V4 Z');
+          path(mid,'M-68 -88 Q-52 -110 -14 -92 L-16 -72 Q-36 -66 -47 -44 L-47 -58 -56 -53 -53 -70 -64 -69 -56 -86 Z M68 -88 Q52 -110 14 -92 L16 -72 Q36 -66 47 -44 L47 -58 56 -53 53 -70 64 -69 56 -86 Z');
+          path(light,'M-62 -90 Q-46 -104 -16 -90 L-17 -82 Q-42 -92 -62 -90 Z M-48 -72 Q-34 -80 -18 -78 L-18 -72 Q-34 -72 -44 -62 Z M62 -90 Q46 -104 16 -90 L17 -82 Q42 -92 62 -90 Z M48 -72 Q34 -80 18 -78 L18 -72 Q34 -72 44 -62 Z');
+          path(light,'M-15 -12 L-9 -92 Q-10 -118 0 -126 Q10 -118 9 -92 L15 -12 Z');path(mid,'M3 -96 L9 -92 15 -12 H4 Z M-9 -60 L-5 -60 -8 -12 H-13 Z');
+          path(dark,'M-6 -98 Q-7 -114 0 -118 Q7 -114 6 -98 Q0 -92 -6 -98 Z');path(gold,'M-4 -108 H-1 V-105 H-4 Z M1 -108 H4 V-105 H1 Z');
+          path(dark,'M-13 -80 H13 V-72 H5 V-20 L0 -8 -5 -20 V-72 H-13 Z');path(gold,'M-10 -78 H10 V-74 H-10 Z M-2 -72 H2 V-20 L0 -14 -2 -20 Z');
+          path(gold,'M-23 -8 H23 V-3 H-23 Z');ring(dark,0,-139,16,5,6);ring(gold,0,-139,16,5,3);
+          break;
+        case 'sundial':
+          // It has been noon here for some time.
+          path(dark,'M-34 4 L-26 -10 H-16 L-12 -34 H12 L16 -10 H26 L34 4 Z');path(mid,'M-26 0 L-21 -6 H-11 L-7 -34 H7 L11 -6 H21 L26 0 Z');path(light,'M-24 0 L-20 -5 H-10 L-6 -34 H-1 L-4 0 Z');
+          c.save();c.translate(0,-70);c.rotate(-.16);
+          oval(dark,0,0,58,44);oval(gold,0,0,52,38);oval(dark,0,0,45,32);oval(light,0,0,42,29);path(mid,'M42 0 A42 29 0 0 1 -30 20 Q18 22 42 0 Z');
+          for(let i=0;i<12;i++){const a=i*Math.PI/6;c.save();c.translate(Math.cos(a)*34,Math.sin(a)*23);oval(i%3?mid:dark,0,0,i%3?2.4:3.6);c.restore()}
+          path(dark,'M-6 4 L4 -62 14 6 Z');path(gold,'M0 1 L4 -48 6 2 Z');path(dark+'70','M6 4 L36 12 14 7 Z');c.restore();
+          break;
+        case 'cloudtree':
+          // Its leaves are weather. The fruit is not for you.
+          path(dark,'M-20 4 Q-6 -10 -9 -40 L-30 -62 -24 -66 -7 -52 -5 -92 H5 L6 -46 28 -72 34 -66 10 -34 Q8 -10 22 4 Z');path(gold,'M-9 0 Q-1 -14 -4 -42 L-1 -84 H1 L2 -36 Q2 -12 6 0 Z');
+          for(const [x,y,k] of [[-34,-68,.8],[36,-76,.86],[0,-108,1.16]]){
+            c.save();c.translate(x,y);c.scale(k,k);
+            path(dark,'M-38 10 Q-50 -4 -36 -14 Q-34 -32 -16 -30 Q-2 -48 16 -32 Q34 -34 34 -16 Q50 -6 38 10 Q20 18 0 12 Q-20 18 -38 10 Z');path(mid,'M-34 6 Q-43 -4 -31 -11 Q-29 -26 -14 -25 Q-2 -41 14 -27 Q29 -28 29 -13 Q43 -4 34 6 Q18 12 0 7 Q-18 12 -34 6 Z');
+            path(light,'M-31 -2 Q-36 -8 -28 -11 Q-26 -24 -13 -23 Q-2 -38 13 -25 Q25 -26 26 -14 Q12 -20 4 -8 Q-8 -16 -14 -4 Q-24 -10 -31 -2 Z');
+            oval(dark,-16,12,6.4);oval(gold,-16,12,4);oval(dark,18,12,6.4);oval(gold,18,12,4);c.restore();
+          }
+          break;
+        case 'suncolumns':
+          // Three pillars for one small sun. The middle one is only there to help.
+          path(dark,'M-52 4 V-8 H-46 V-70 H-52 V-80 H-20 V-70 H-26 V-8 H-20 V4 Z M20 4 V-8 H26 V-44 L32 -52 38 -46 46 -58 V-8 H52 V4 Z M-20 4 V-8 H-13 V-96 H-20 V-106 H20 V-96 H13 V-8 H20 V4 Z');
+          path(mid,'M-42 -4 V-74 H-30 V-4 Z M30 -4 V-42 L33 -46 38 -40 42 -45 V-4 Z M-9 -4 V-100 H9 V-4 Z');path(light,'M-41 -6 V-70 H-37 V-6 Z M31 -6 V-41 H34 V-6 Z M-8 -6 V-96 H-3 V-6 Z M1 -6 V-96 H4 V-6 Z');
+          path(gold,'M-49 -77 H-23 V-73 H-49 Z M-17 -103 H17 V-99 H-17 Z M-49 -4 H-23 V0 H-49 Z M-17 -4 H17 V0 H-17 Z M23 -4 H49 V0 H23 Z');
+          oval(gold+'38',0,-134,40);c.save();c.translate(0,-134);
+          for(let i=0;i<10;i++){c.rotate(Math.PI/5);path(dark,'M-8 -17 L0 -36 8 -17 Z');path(gold,'M-3.6 -18 L0 -29 3.6 -18 Z')}
+          oval(dark,0,0,20);oval(gold,0,0,16);oval('#fff6cf',-3,-4,9);c.restore();
+          break;
+        case 'dawnbell':
+          // The court's one landmark: the bell that rings the day in, carried by its own wings.
+          oval(gold+'22',0,-98,104,90);
+          path(dark,'M-80 4 V-10 H-70 L-62 -120 H-68 V-132 H-44 V-120 H-48 L-44 -10 H-34 V4 Z M80 4 V-10 H70 L62 -120 H68 V-132 H44 V-120 H48 L44 -10 H34 V4 Z M-66 -128 Q0 -176 66 -128 V-142 Q0 -190 -66 -142 Z');
+          path(mid,'M-74 0 V-6 H-65 L-57 -122 H-53 L-49 -6 H-40 V0 Z M74 0 V-6 H65 L57 -122 H53 L49 -6 H40 V0 Z M-61 -134 Q0 -178 61 -134 V-139 Q0 -184 -61 -139 Z');path(light,'M-64 -6 L-57 -120 H-55 L-58 -6 Z M50 -6 L53 -120 H55 L56 -6 Z');path(gold,'M-66 -130 H-46 V-125 H-66 Z M46 -130 H66 V-125 H46 Z M-77 -8 H-37 V-4 H-77 Z M37 -8 H77 V-4 H37 Z');
+          path(dark,'M-20 -124 Q-54 -152 -104 -142 L-92 -130 -108 -124 -92 -114 -100 -104 -82 -100 -84 -88 -62 -90 Q-40 -92 -18 -104 Z M20 -124 Q54 -152 104 -142 L92 -130 108 -124 92 -114 100 -104 82 -100 84 -88 62 -90 Q40 -92 18 -104 Z');
+          path(light,'M-22 -119 Q-54 -144 -92 -138 L-82 -130 Q-52 -132 -22 -113 Z M-26 -109 Q-56 -126 -95 -123 L-84 -115 Q-56 -116 -28 -105 Z M-32 -102 Q-58 -111 -88 -106 L-76 -101 -77 -95 Q-54 -94 -32 -102 Z M22 -119 Q54 -144 92 -138 L82 -130 Q52 -132 22 -113 Z M26 -109 Q56 -126 95 -123 L84 -115 Q56 -116 28 -105 Z M32 -102 Q58 -111 88 -106 L76 -101 77 -95 Q54 -94 32 -102 Z');
+          path(dark,'M-7 -160 H7 V-134 Q28 -128 30 -96 Q32 -62 48 -46 V-36 H-48 V-46 Q-32 -62 -30 -96 Q-28 -128 -7 -134 Z');path('#d98a2b','M-3 -156 H3 V-129 Q23 -124 25 -94 Q27 -60 42 -45 V-41 H-42 V-45 Q-27 -60 -25 -94 Q-23 -124 -3 -129 Z');path(gold,'M-3 -129 Q8 -126 4 -94 Q2 -60 8 -45 H-41 Q-27 -60 -25 -94 Q-23 -124 -3 -129 Z');path('#fff6cf','M-8 -122 Q-18 -112 -18 -90 Q-19 -66 -28 -52 H-22 Q-13 -68 -12 -92 Q-12 -110 -8 -122 Z');
+          path(dark,'M-28 -78 H28 L29 -72 H-29 Z M-43 -51 H43 V-47 H-43 Z');c.save();c.translate(0,-97);for(let i=0;i<8;i++){c.rotate(Math.PI/4);path(dark,'M-3 -7 L0 -17 3 -7 Z')}oval(dark,0,0,8);oval('#fff6cf',0,0,4.6);c.restore();
+          oval(dark,0,-28,10);oval(gold,-1,-29,6);
+          break;
+        case 'armillary':
+          // Rings inside rings. Whoever reads it aloud loses the afternoon.
+          path(dark,'M-32 4 L-24 -10 -8 -14 -6 -40 H6 L8 -14 24 -10 32 4 Z');path(mid,'M-24 0 L-19 -6 -4 -10 -2 -38 H2 L4 -10 19 -6 24 0 Z');path(gold,'M-22 -7 L-4 -11 4 -11 22 -7 22 -4 H-22 Z');
+          c.save();c.translate(0,-84);oval(light+'18',0,0,46);
+          ring(dark,0,0,46,46,10);ring(gold,0,0,46,46,4);ring(dark,0,0,46,15,9,-.42);ring(light,0,0,46,15,4,-.42);ring(dark,0,0,18,46,9,.3);ring(mid,0,0,18,46,4,.3);
+          c.rotate(.42);path(dark,'M-3.6 -64 H3.6 V64 H-3.6 Z');path(gold,'M-1.4 -60 H1.4 V60 H-1.4 Z');path(dark,'M-9 -54 L0 -76 9 -54 Z');path(gold,'M-4 -57 L0 -68 4 -57 Z');
+          oval(dark,0,0,14);oval(light,0,0,10);path(mid,'M10 0 A10 10 0 0 1 -6 8 Q6 6 10 0 Z');c.restore();
+          break;
+        case 'moongate':
+          // Walk through on the right night and you come out on the moon.
+          path(dark,'M-64 4 V-12 H-48 Q-66 -34 -62 -66 A62 62 0 0 1 62 -66 Q66 -34 48 -12 H64 V4 H22 V-14 Q42 -30 42 -64 A42 42 0 0 0 -42 -64 Q-42 -30 -22 -14 V4 Z');
+          path(mid,'M-57 0 V-7 H-36 Q-60 -32 -56 -66 A56 56 0 0 1 56 -66 Q60 -32 36 -7 H57 V0 H28 V-11 Q48 -30 48 -64 A48 48 0 0 0 -48 -64 Q-48 -30 -28 -11 V0 Z');
+          path(light,'M-54 -58 Q-54 -110 -8 -120 L-7 -115 Q-47 -106 -50 -58 Z M-54 -5 H-34 V-2 H-54 Z M34 -5 H54 V-2 H34 Z');
+          path(light+'24','M0 -106 A42 42 0 0 1 22 -14 V0 H-22 V-14 A42 42 0 0 1 0 -106 Z');
+          for(const a of [-1.15,-.58,.58,1.15]){c.save();c.translate(0,-64);c.rotate(a);path(dark,'M-6 -52 L0 -62 6 -52 0 -43 Z');path(gold,'M-3 -52 L0 -57 3 -52 0 -47 Z');c.restore()}
+          path(dark,'M-20 -130 Q-24 -106 0 -102 Q24 -106 20 -130 Q32 -100 0 -92 Q-32 -100 -20 -130 Z M0 -138 L5 -126 17 -122 5 -118 0 -108 -5 -118 -17 -122 -5 -126 Z');path(gold,'M-21 -119 Q-20 -102 0 -99 Q20 -102 21 -119 Q24 -100 0 -95 Q-24 -100 -21 -119 Z M0 -131 L3 -124 10 -122 3 -120 0 -113 -3 -120 -10 -122 -3 -124 Z');
+          break;
+        case 'stargazer':
+          // A telescope with nobody at it. Something at the other end is still looking.
+          path(dark,'M-34 4 L-6 -56 H6 L36 4 H24 L4 -36 V4 H-6 V-34 L-22 4 Z');path(mid,'M-27 1 L-3 -52 H0 L-20 1 Z M4 -48 L29 1 H25 L2 -42 Z');path(gold,'M-16 -24 H18 V-20 H-16 Z');
+          c.save();c.translate(0,-62);c.rotate(-.62);
+          path(dark,'M-62 -9 H-40 V-14 H-8 V-18 H36 V-23 H66 V23 H36 V18 H-8 V14 H-40 V9 H-62 Z');path(mid,'M-58 -5 H-36 V-10 H-4 V-14 H40 V-18 H60 V18 H40 V14 H-4 V10 H-36 V5 H-58 Z');path(light,'M-57 -4 H-36 V-8 H-4 V-11 H40 V-15 H60 V-8 H40 V-5 H-4 V-3 H-36 V-1 H-57 Z');
+          path(gold,'M-42 -11 H-37 V11 H-42 Z M-10 -15 H-4 V15 H-10 Z M34 -20 H41 V20 H34 Z');oval(dark,64,0,9,24);oval(light,65,0,5.4,19);oval('#ffffff',64,-7,2.4,6);c.restore();
+          oval(dark,0,-60,12);oval(gold,0,-60,8);oval(dark,0,-60,3);
+          break;
+        case 'starchart':
+          // A map of a sky nobody has seen yet.
+          path(dark,'M-44 4 V-8 H-37 L-40 -104 Q-36 -132 0 -138 Q36 -132 40 -104 L37 -8 H44 V4 Z');path(mid,'M-39 0 V-4 H-31 L-34 -103 Q-30 -126 0 -132 Q30 -126 34 -103 L31 -4 H39 V0 Z');path(dark,'M-25 -14 L-28 -100 Q-24 -118 0 -124 Q24 -118 28 -100 L25 -14 Z');path(light,'M-34 -102 Q-30 -125 0 -131 L0 -128 Q-27 -122 -31 -101 L-28 -6 H-31 Z');
+          c.beginPath();for(const [x,y] of [[-17,-34],[-8,-58],[-18,-86],[4,-104],[17,-82],[8,-60],[16,-30]])c.lineTo(x,y);c.moveTo(-8,-58);c.lineTo(8,-60);c.lineWidth=2.4;c.strokeStyle=light+'a0';c.stroke();
+          for(const [x,y,s] of [[-17,-34,1],[-8,-58,.8],[-18,-86,.9],[4,-104,1.4],[17,-82,.9],[8,-60,.8],[16,-30,1.1]]){c.save();c.translate(x,y);c.scale(s,s);path(gold,'M0 -9 L2.4 -2.4 9 0 2.4 2.4 0 9 -2.4 2.4 -9 0 -2.4 -2.4 Z');c.restore()}
+          break;
+        case 'moonlamp':
+          // Someone hung the old moon up here, to save on oil.
+          path(dark,'M-22 4 L-14 -8 H-6 L-8 -110 Q-8 -152 34 -150 Q48 -148 50 -132 H42 Q40 -141 30 -141 Q4 -142 4 -108 L6 -8 H14 L22 4 Z');path(mid,'M-15 0 L-11 -4 H-2 L-4 -110 Q-3 -146 32 -146 Q4 -142 1 -110 L2 -4 H11 L15 0 Z');path(gold,'M-11 -80 H7 V-75 H-11 Z M-10 -30 H8 V-25 H-10 Z');
+          oval(gold+'2c',42,-94,44);path(dark,'M44 -134 H48 V-124 H44 Z M48 -130 A36 36 0 1 0 74 -72 A28 28 0 0 1 48 -130 Z');path(gold,'M37 -122 A30 30 0 1 0 60 -69 A32 32 0 0 1 37 -122 Z');path('#fff6cf','M30 -115 A28 28 0 0 0 36 -70 A34 34 0 0 1 30 -115 Z');
+          for(const [x,y,l] of [[-24,-96,22],[-24,-96,0]])if(l){path(dark,'M-25 -124 L-6 -126 V-120 L-22 -119 V-102 H-25 Z');c.save();c.translate(x,y);path(dark,'M0 -14 L5 -5 14 0 5 5 0 14 -5 5 -14 0 -5 -5 Z');path(gold,'M0 -8 L3 -3 8 0 3 3 0 8 -3 3 -8 0 -3 -3 Z');c.restore()}
+          break;
+        case 'skybearer':
+          // The heights' one landmark: a kneeling titan with the whole orrery on his back, and no relief in sight.
+          oval(light+'1e',0,-140,92,70);
+          path(dark,'M-84 4 V-10 H-60 Q-62 -34 -40 -40 L-30 -44 Q-40 -72 -28 -88 L-46 -106 -52 -132 -40 -138 -30 -114 -14 -100 Q-14 -116 0 -118 Q14 -116 14 -100 L30 -114 40 -138 52 -132 46 -106 28 -88 Q38 -68 30 -46 Q50 -44 50 -20 L48 -10 H84 V4 Z');
+          path(mid,'M-54 -10 Q-54 -30 -36 -34 L-24 -38 Q-34 -70 -22 -88 L-40 -108 -46 -129 -43 -131 -34 -110 -14 -93 H14 L34 -110 43 -131 46 -129 40 -108 22 -88 Q32 -66 24 -42 Q44 -38 44 -20 L42 -10 H16 L18 -26 -8 -28 -16 -10 Z');
+          path(light,'M-43 -128 L-34 -108 -14 -90 2 -88 Q-6 -72 -20 -74 Q-26 -84 -20 -88 L-38 -108 Z M-20 -66 Q-10 -62 -2 -66 L-4 -58 Q-12 -56 -19 -59 Z M-18 -52 Q-10 -49 -4 -52 L-6 -45 Q-12 -43 -17 -46 Z M-49 -14 Q-48 -28 -34 -30 L-12 -34 Q-22 -26 -24 -14 Z M20 -36 Q38 -34 38 -20 L36 -14 H30 Q32 -28 20 -36 Z M43 -128 L37 -110 24 -96 28 -104 Z');
+          path(dark,'M-9 -96 Q-10 -110 0 -112 Q10 -110 9 -96 L6 -80 0 -74 -6 -80 Z');path(light,'M-6 -98 Q-6 -107 0 -108 Q6 -107 6 -98 L0 -94 Z');path(mid,'M-6 -93 L0 -90 6 -93 4 -81 0 -77 -4 -81 Z');path(gold,'M-26 -44 H26 L28 -36 H-26 Z');
+          path(gold,'M-80 -7 H80 V-3 H-80 Z');
+          c.save();c.translate(0,-158);ring(dark,0,0,88,25,10,-.14);ring(gold,0,0,88,25,4.4,-.14);ring(dark,0,0,64,46,8,.36);ring(light,0,0,64,46,3,.36);
+          oval(dark,0,0,35);oval(mid,0,0,30);path(light,'M-26 -14 Q-10 -36 14 -26 Q28 -18 28 -8 Q10 -18 -4 -8 Q-18 0 -28 -2 Z M-24 12 Q-6 2 12 8 L26 6 Q22 20 10 26 Q0 14 -24 12 Z');
+          for(const [x,y,s,hue] of [[-86,12,11,gold],[84,-14,9,'#ff9f7a'],[-46,-46,8,light],[52,44,7,gold]]){oval(dark,x,y,s+3.6);oval(hue,x,y,s);oval('#ffffff90',x-s*.3,y-s*.35,s*.35)}
+          c.restore();
+          break;
         case 'smelter':
           // A banded furnace with its mouth open. The glow is a flat halo, like the bonfire's.
           oval(light+'22',0,-24,56,42);
@@ -1115,6 +1240,13 @@ const World=(()=>{
       }else if(part==='asphodels'){
         path(deep,'M-13 2 L-12 -13 H-10 L-9 2 Z M4 2 L6 -20 H8 L8 2 Z M-3 2 Q-8 -8 -4 -12 L1 2 Z');
         for(const [x,y,r] of [[-11,-15,5],[7,-22,6.4]]){for(let i=0;i<5;i++){const a=i*Math.PI*.4-Math.PI/2;oval('#'+p[7],x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7,r*.5)}oval('#e0527a',x,y,r*.36)}
+      }else if(part==='laurels'){
+        path(deep,'M-18 2 Q-16 -14 -4 -23 L-1 -19 Q-10 -10 -11 2 Z M18 2 Q16 -14 4 -23 L1 -19 Q10 -10 11 2 Z');
+        for(const [x,y] of [[-15,-5],[-11,-13],[-4,-20]])for(const k of [1,-1]){c.save();c.translate(x*k,y);c.rotate(-.7*k);oval('#ffc84a',0,0,3,6);c.restore()}
+        oval('#'+p[7],0,-3,4.6);
+      }else if(part==='fallenstars'){
+        // Small ones land point down and stay lit until morning, which is not coming.
+        c.save();c.rotate(.24);path(deep,'M0 -26 L5 -13 18 -9 6 -4 3 4 H-4 L-6 -4 -18 -9 -5 -13 Z');path('#ffd86a','M0 -20 L3 -10 12 -8 3 -5 0 2 -3 -5 -12 -8 -3 -10 Z');path('#fffbe0','M0 -14 L1.4 -9 0 -5 -1.4 -9 Z');c.restore();
       }else if(part==='spikes'){
         path(deep,'M-19 2 L-16 -14 -11 -4 -5 -24 1 -4 7 -17 12 -3 17 -11 19 2 Z');path('#'+p[7],'M-16 -14 L-13 -7 -17 -6 Z M-5 -24 L-2 -13 -7 -13 Z M7 -17 L10 -9 5 -9 Z');
       }else if(part==='slag'){

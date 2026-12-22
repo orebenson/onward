@@ -164,6 +164,7 @@
     ]
   },
   "combat": {
+    "region": 1,
     "family": "stoneback",
     "style": "slam",
     "unlock": 2000,

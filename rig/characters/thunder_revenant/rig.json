@@ -196,6 +196,7 @@
     "anchor_fist"
   ],
   "combat": {
+    "region": 4,
     "family": "thunder_revenant",
     "unlock": 9000,
     "scale": 1.25,

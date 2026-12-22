@@ -339,6 +339,7 @@
     "chain"
   ],
   "combat": {
+    "region": 4,
     "family": "wraith_knight",
     "unlock": 10000,
     "scale": 1.25,

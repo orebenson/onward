@@ -1,6 +1,7 @@
 {
   "id": "bronze_herald",
   "combat": {
+    "region": 9,
     "family": "bronze_herald",
     "scale": 5.2,
     "windup": 1.55,

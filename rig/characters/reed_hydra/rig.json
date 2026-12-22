@@ -1,6 +1,6 @@
 {
  "id": "reed_hydra",
- "combat": {"family": "reed_hydra", "scale": 5, "windup": 1.25, "greater": 2, "style": "chop", "unlock": 13000, "health": 1.5, "speed": 1.4, "recovery": 0.88, "cooldown": 1.12, "power": 1.35},
+ "combat": {"region": 6, "family": "reed_hydra", "scale": 5, "windup": 1.25, "greater": 2, "style": "chop", "unlock": 13000, "health": 1.5, "speed": 1.4, "recovery": 0.88, "cooldown": 1.12, "power": 1.35},
  "enemy": "small",
  "parts": {
   "stalks": {"bone": "stalks", "size": [210, 110], "anchor": [54, 97], "rotation": 0},

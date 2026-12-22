@@ -219,6 +219,7 @@
     "pauldron": -19
   },
   "combat": {
+    "region": 4,
     "family": "bone_colossus",
     "style": "slam",
     "unlock": 8000,

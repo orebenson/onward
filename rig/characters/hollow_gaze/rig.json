@@ -201,6 +201,7 @@
     "hook"
   ],
   "combat": {
+    "region": 9,
     "family": "hollow_gaze",
     "unlock": 20000,
     "scale": 1.25,

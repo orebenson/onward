@@ -1,6 +1,7 @@
 {
   "id": "thorn_elder",
   "combat": {
+    "region": 3,
     "family": "thorn_elder",
     "scale": 5.2,
     "windup": 1.5,

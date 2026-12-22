@@ -196,6 +196,7 @@
     "snout"
   ],
   "combat": {
+    "region": 3,
     "family": "tempest_hydra",
     "unlock": 7000,
     "scale": 1.25,

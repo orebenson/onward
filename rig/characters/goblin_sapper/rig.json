@@ -1,7 +1,7 @@
 {
  "id": "goblin_sapper",
  "enemy": "small",
- "combat": {"family": "goblin_sapper", "style": "detonate", "unlock": 2500, "scale": 1.1, "health": 0.8, "speed": 1.2, "windup": 1.05, "recovery": 0.3, "cooldown": 0.8, "power": 1.5},
+ "combat": {"region": 2, "family": "goblin_sapper", "style": "detonate", "unlock": 2500, "scale": 1.1, "health": 0.8, "speed": 1.2, "windup": 1.05, "recovery": 0.3, "cooldown": 0.8, "power": 1.5},
  "bones": {"keg": [74, 148], "arm_far": [120, 136], "wrist_far": [143, 102], "foot_far": [126, 160], "foot_near": [82, 160], "torso": [104, 166], "spark": [152, 14], "bomb": [82, 62], "arm_near": [84, 138], "wrist_near": [60, 108], "head": [110, 130]},
  "parts": {
   "keg": {"bone": "keg", "size": [50, 61], "anchor": [42, 35], "rotation": 0},

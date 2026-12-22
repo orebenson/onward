@@ -1,6 +1,7 @@
 {
   "id": "coil_archer",
   "combat": {
+    "region": 6,
     "family": "coil_archer",
     "scale": 5,
     "windup": 1.78,

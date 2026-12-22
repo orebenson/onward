@@ -196,6 +196,7 @@
     "snout"
   ],
   "combat": {
+    "region": 8,
     "family": "rift_manticore",
     "unlock": 16500,
     "scale": 1.25,

@@ -186,6 +186,7 @@
   "id": "dire_wolf",
   "enemy": "small",
   "combat": {
+    "region": 3,
     "family": "quadruped",
     "style": "pounce",
     "unlock": 4000,

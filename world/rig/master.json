@@ -23,7 +23,9 @@
   "held": [
     {"biome": "slagworks", "length": 1000},
     {"biome": "asphodel", "length": 1000},
-    {"biome": "pandemonium", "length": 1000}
+    {"biome": "pandemonium", "length": 1000},
+    {"biome": "sunspire", "length": 1000},
+    {"biome": "orrery", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -103,7 +105,9 @@
         "wreckline",
         "foundry",
         "sleepers",
-        "pandemonium"
+        "pandemonium",
+        "sunpalace",
+        "observatory"
       ]
     },
     "grove": {
@@ -176,7 +180,19 @@
         "devilgate",
         "brasstower",
         "spikewheel",
-        "hornedthrone"
+        "hornedthrone",
+        "haloarch",
+        "wingedguard",
+        "sundial",
+        "cloudtree",
+        "suncolumns",
+        "dawnbell",
+        "armillary",
+        "moongate",
+        "stargazer",
+        "starchart",
+        "moonlamp",
+        "skybearer"
       ]
     },
     "edge": {
@@ -196,7 +212,9 @@
         "thorns",
         "shells",
         "asphodels",
-        "spikes"
+        "spikes",
+        "laurels",
+        "fallenstars"
       ]
     },
     "body": {

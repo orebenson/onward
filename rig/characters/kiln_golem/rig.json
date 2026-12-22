@@ -1,7 +1,7 @@
 {
  "id": "kiln_golem",
  "enemy": "small",
- "combat": {"family": "kiln_golem", "style": "chop", "unlock": 18000, "scale": 1.42, "health": 1.6, "speed": 0.75, "windup": 0.8, "recovery": 0.6, "cooldown": 1.3, "power": 1.4, "held": true},
+ "combat": {"region": 7, "family": "kiln_golem", "style": "chop", "unlock": 18000, "scale": 1.42, "health": 1.6, "speed": 0.75, "windup": 0.8, "recovery": 0.6, "cooldown": 1.3, "power": 1.4, "held": true},
  "bones": {"arm_far": [140, 98], "tongs": [168, 120], "leg_far": [126, 152], "leg_near": [82, 152], "chimney": [84, 66], "body": [104, 152], "grate": [127, 106], "arm_near": [78, 98], "anvil": [48, 128]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [62, 56], "anchor": [18, 18], "rotation": 0},

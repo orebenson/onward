@@ -14,7 +14,7 @@
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, Siren Shallows | 0 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, Slagworks | 0 |
 | 8 | Underworld | 19–22 km | The Hollow Sun, Asphodel Fields, Pandemonium | 0 |
-| 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
+| 9 | Celestial Court | 22–25 km | Starfall Expanse, Sunspire Terraces, Orrery Heights | 0 |
 
 **Repetition risk** · A biome used to last 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
 
@@ -65,6 +65,11 @@
 - Asphodel Fields is the quiet one: tall white flowers of the dead, trees of reaching hands, weeping stone heads and curtained standing stones under lilac hills. Halfway it turns blood pink. Its landmark is a chained three-headed hound.
 - Pandemonium is the devils' city: crooked lit towers, gates carved as mouths, hanging cages, spiked wheels and great scales, violet and gold. Halfway the light turns brimstone green. Its landmark is an empty horned throne.
 
+**Sunspire Terraces and Orrery Heights (REG-16a)** · Region 9's second and third areas, 23–24 km and 24–25 km after Starfall Expanse. They play the Celestial Court music and wait in `held` until REG-16b, like Slagworks. The region has all its enemies already, so none were drawn.
+
+- Sunspire Terraces is the sun's half of the court: pale marble and gold, with halo arches, winged guards, sundials, cloud trees and pillars holding a small sun, under a domed palace. Halfway the marble turns moonlit blue. Its landmark is a great bell carried by its own wings.
+- Orrery Heights is the moon's half: teal night, with armillary spheres, moon gates, telescopes, star charts and hung crescents, under open observatories and a ringed planet. Halfway it turns violet with candle-gold light. Its landmark is a kneeling titan holding up the orrery.
+
 ## Enemies per region
 
 | # | Existing | New art needed |
@@ -106,6 +111,17 @@ No new enemies are left to draw for these rows. *Italics* are today's greater en
 - **Pack shortage.** Region 9 has only two types for packs. Region 6 has Salt Imp and Reef Nipper, so it may still need fodder from older regions.
 - **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
 - **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
+
+### Give a new enemy or boss its region
+
+Owner, 2026-12-22. Do all four for new art, in the same ticket.
+
+1. **Theme fit.** Pick the region whose [theme](#regions) it belongs to by eye, and write its number as `combat.region` in its rig.json.
+2. **Roster slot.** Say what it adds to that row of the table above (pack, shooter, caster, shield, slow heavy, large foe or boss) and add its name to the row.
+3. **Pool or boss schedule.** In a converted region, add an ordinary or large foe to the region's `foes` in `REGIONS` and set `unlock` to its first distance: for an ordinary foe the `from` of its first `REGION_POOLS` stretch, for a large one its `GREATER_FOES` entry. A boss goes in the region's `bosses` at its crossing, with `unlock` equal to it.
+4. **`held` until then.** A region not in `REGIONS` yet lists nothing: set `"held": true`, and the ticket that converts the region removes it and does step 3.
+
+The `smoke` scenario checks every non-chapter enemy: it has a region, a converted region lists it (and no other does), its pools hold only their own region's types (fodder and swarms may be older), and nothing else is listed. It cannot check theme fit, or `held` in an unconverted region, where older art still walks the old road.
 
 ### Who walks where in regions 1–2
 
@@ -498,8 +514,8 @@ Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, afte
 
 Gates and rare distances are in [Gear drops](../game-design.md#gear-drops-proposed-numbers-are-placeholders). `person`, 24 seeds to 16.1 km, against main before the change:
 
-- **New gear.** Every region offers pieces that open there before its gate, on every seed that reached it: 8 at least, 13 to 17.5 at the median. Before, regions 2 to 6 opened nothing new after 2.1 km.
-- **Boss tries.** The median is the same or lower at every boss except the 10 km gate (1 to 2). The 16 km gate needed 4 with the new gear, so it went from 20,000 health and 550 damage to 17,000 and 490, and is back at 2.
+- **New gear.** Every region offers pieces that open there before its gate, on every seed that reached it: 7 at least, 13 to 19 at the median. The old road from 16 to 25 km does too (hero who dodges half, 12 seeds: 16 at least). Before, regions 2 to 6 opened nothing new after 2.1 km.
+- **Boss tries.** The median is the same or lower at every boss except the 10 km gate (1 to 2). The 16 km gate needed 4 with the new gear, so it went from 20,000 health and 550 damage to 17,000 and 490, and now needs 1 to 2 (22 of 24 runs reach it).
 - **Stopped for good.** 2 of 24 runs, as before: one at the 13 km gate and one at 15 km.
 - **Giant swords set the pace.** Their reach roughly doubles kills per kilometre, so when they open matters more than their stats.
 

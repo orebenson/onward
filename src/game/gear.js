@@ -94,7 +94,7 @@ function gearStats(slot,id){
   const own=RIG.manifest.gear_stats?.[id]; // authored in equipment/<id>/rig.json "stats": {rarity, fx}; else picked below
   if(!piece&&own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
   gate(slot,id); // fills GEAR_RANK
-  const n=GEAR_RANK[key]??0,r=piece?.tier??(Object.hasOwn(RARES,id)?3:n<3?0:n<8?1:2),R=RARITY[r];
+  const n=GEAR_RANK[key]??0,r=piece?.tier??(Object.hasOwn(RARES,id)?3:n<2?0:n<8?1:2),R=RARITY[r];
   let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
   const left=[...pool],fx={};
   for(let i=0;i<Math.min(R.k,piece?pool.length:left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}

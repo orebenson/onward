@@ -150,6 +150,7 @@
     "pinion"
   ],
   "combat": {
+    "region": 8,
     "family": "blood_harbinger",
     "unlock": 19000,
     "scale": 1.25,

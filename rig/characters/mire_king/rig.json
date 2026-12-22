@@ -142,6 +142,7 @@
   "id": "mire_king",
   "enemy": "big",
   "combat": {
+    "region": 3,
     "family": "mire_king",
     "style": "pounce",
     "unlock": 6000,
