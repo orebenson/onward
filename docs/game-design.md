@@ -44,6 +44,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Crypt (REG-11b, 2026-12-22, same).** Region 4 runs from 7 to 10 km. Elites carry three abilities. It has no area effect. Its gate boss, Wraith Knight, is softened like the 4 and 7 km ones and keeps his four hero heights. Dire Wolf and Thorn Sentinel return as its weak foes. Its large area foes are Prism Scorpion, Blood Harbinger and Bone Colossus.
 - **Crypt art (2026-12-22, recommended option taken, same).** Its new areas are Gravemoor and Ossuary Deep. Its new enemies are the Crypt Bat, Gravedigger, Candle Wight and Pallbearer. Green soulfire marks the region. Names and looks can still change.
 - **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
+- **Sunken Coast (2026-12-22, same).** Its new area is Siren Shallows. Its new foe is the Reef Nipper. Names can still change.
 - **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.
