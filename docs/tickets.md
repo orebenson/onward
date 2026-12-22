@@ -89,6 +89,7 @@ How agents build the game. Scope agreed with the owner on 2026-12-22.
 | REG-20 | P2 | Open | REG-16b, REG-17 | Sonnet | Delete the old scaling: level roll, ease, depth curves, route tiers, adaptive scaling, the shift and the T2 tag. Proof: none of the names remain and all scenarios pass. |
 | REG-21 | P2 | Open | REG-09 | Opus | Gear pacing. All ordinary gear can drop by about 2.1 km and there are 27 bosses per 25 km instead of 50. Spread gates and drops over the regions. Proof: every region offers new gear before its gate on most seeds. |
 | REG-22 | P2 | Open | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km, the World boss chapter and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded in the [region plan](plans/region-rework.md). |
+| REG-23 | P2 | Open | None | Sonnet | Region rules for new enemies (owner, 2026-12-22). Write into the [rig guide](../rig/AGENTS.md) and [region plan](plans/region-rework.md#enemies-per-region) how a new enemy or boss gets its region: theme fit, roster slot, pool or boss schedule, and `held` until the region is converted. Extend an existing check so an enemy with no region, or in the wrong region's pool, fails. Proof: the check passes on main and fails on a deliberately misplaced enemy. |
 
 ## Bug queue
 
