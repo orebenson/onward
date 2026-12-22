@@ -4,7 +4,7 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 **Newer decisions win over the text below** (owner, 2026-12-22):
 
-- The chapter follows region 9. Every chapter distance below moves 11 km further, so 14.5 km becomes 25.5 km and the finale 41.5 km. REG-17 makes the move.
+- The chapter follows region 9. REG-17 moved it 11 km further: 25.5 km for the first boss, 41.5 km for the finale. The [live route](#live-route-through-r5) has the new distances. Add 11 km to any other below.
 - Enemy stats are [fixed](../game-design.md#regions-and-fixed-enemy-stats). Ignore depth, adaptive and per-cycle scaling.
 - Ranks (REG-18) replace R10. The World bosses return in every rank.
 - Greater enemies belong to regions and no longer wait for chapter wins. That includes G5.
@@ -30,50 +30,50 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
-| 12 km | Frost Harrow retains priority. The next eligible ordinary wave introduces the Quarry foes. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
-| 14 km | Hollow Gaze | Legacy rotation preserved. |
-| 14.5 km | Iron Behemoth | 1 mark. Quarry Blow can be learned with Sunder 3. |
-| 15 km | Veiled Seraph | 1 mark total. The legacy cursor advances once. |
-| 15.5 km | Stone Giant | 2 marks total. |
-| 16 km | The Colossus | 5 marks total before spending. Guaranteed unowned regular armour if available, separate Primordial Giant roll. Giant’s Palm can be learned with Shockwave 3. |
+| 23 km | An ordinary boss, as every 500 m from 4.5 km. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
+| 25 km | Veiled Seraph | Ordinary boss. It closes region 9. |
+| 25.5 km | Iron Behemoth | 1 mark. Quarry Blow can be learned with Sunder 3. |
+| 26 km | Dune Serpent, ordinary | 1 mark total. The ordinary bosses move on by one. |
+| 26.5 km | Stone Giant | 2 marks total. |
+| 27 km | The Colossus | 5 marks total before spending. Guaranteed unowned regular armour if available, separate Primordial Giant roll. Giant’s Palm can be learned with Shockwave 3. |
 
-The firstBlock fixture advances to each crossing and checks an actual rendered basic strike on each new rig. It reduces remaining HP for the killing blow. It forces a regular Worldbreaker reward, purchases Titan for four marks, then equips Worldbreaker and checks the saved look. This measures progression and contact, not natural clear times. Veteran saves start at the next eligible crossing. After the fourth win, Reed Hydra, Coil Archer and Root Ox enter the field. Feathercoil, Scaleguard, Gale Viper and Scale Knife enter eligible drops and mark offers. Distance alone cannot open the second family.
-
-| Next crossing | Encounter | Progress after the win |
-|---|---|---|
-| 16.5 km | Frost Wyrm | 6 marks total before spending. Ice Mantle opens with Bulwark 4. |
-| 17 km | Dune Serpent | 6 marks. One legacy encounter consumed. |
-| 17.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
-| 18 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
-
-The secondBlock fixture begins at four clears with an empty purse, dies and retries at Frost Wyrm, then follows the same accelerated method. It receives Sky Leviathan, buys Feathercoil, equips Sky Leviathan and verifies the saved look. After the eighth win, Thorn Elder, Crown Sentinel and Bronze Herald enter the field. Rootbound, Mosswing, Fault Knight and Bark Maul enter eligible drops and mark offers.
+The firstBlock fixture advances to each crossing and checks an actual rendered basic strike on each new rig. It reduces remaining HP for the killing blow. It forces a regular Worldbreaker reward, purchases Titan for four marks, then equips Worldbreaker and checks the saved look. This measures progression and contact, not natural clear times. Veteran saves start at the next eligible crossing. After the fourth win, Feathercoil, Scaleguard, Gale Viper and Scale Knife enter eligible drops and mark offers. Distance alone cannot open the second family.
 
 | Next crossing | Encounter | Progress after the win |
 |---|---|---|
-| 18.5 km | Abyssal Spider | 1 mark from an empty purse. A landed needle webs stamina recovery for 1.6 s. Root Choir opens with Recovery 4 and Thread Cutter with Whirlwind 3 from nine clears. |
-| 19 km | Legacy boss | 1 mark. One legacy encounter consumed. |
-| 19.5 km | Mountain Troll | 2 marks. |
-| 20 km | Living Mountain | 5 marks. Guaranteed unowned regular armour if available, separate Living Fortress roll. |
+| 27.5 km | Frost Wyrm | 6 marks total before spending. Ice Mantle opens with Bulwark 4. |
+| 28 km | Reef Tyrant, ordinary | 6 marks. |
+| 28.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
+| 29 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
 
-The thirdBlock fixture begins at eight clears with an empty purse, dies and retries at the Abyssal Spider, then follows the same accelerated method. It equips the guaranteed armour, buys a second mountain piece and verifies the saved look, then checks the 20.5 km handoff. After the twelfth win, Crown Guard, Bannerlord, Thousand Blades and Guard Sword enter eligible drops and mark offers. The mountain foes stay in the field until G4 ships with R5.
-
-| Next crossing | Encounter | Progress after the win |
-|---|---|---|
-| 20.5 km | Thunder Golem | 1 mark from an empty purse. |
-| 21 km | Legacy boss | 1 mark. One legacy encounter consumed. |
-| 21.5 km | Drowned Idol | 2 marks. |
-| 22 km | Eternal King | 5 marks. Guaranteed unowned regular armour if available, separate Last Dynasty roll. Royal Guard opens with Shield Charge 3. |
-
-The fourthBlock fixture repeats the method from twelve clears. After the sixteenth win, Reef Widow, Lantern Eel and Astral Ram enter the field. Deepwatch, Voidwalker, Leviathan and Reef Hook open for offers and eligible drops.
+The secondBlock fixture begins at four clears with an empty purse, dies and retries at Frost Wyrm, then follows the same accelerated method. It receives Sky Leviathan, buys Feathercoil, equips Sky Leviathan and verifies the saved look. After the eighth win, Rootbound, Mosswing, Fault Knight and Bark Maul enter eligible drops and mark offers.
 
 | Next crossing | Encounter | Progress after the win |
 |---|---|---|
-| 22.5 km | Solar Sphinx | 17 clears. Dawn Shield opens with Guard 8. |
-| 23 km | Legacy rotation | 18 clears. |
-| 23.5 km | Hollow Moon | 19 clears. |
-| 24 km | Abyssal One | 20 clears. Deep Current opens with Serpent Wake 3. |
+| 29.5 km | Abyssal Spider | 1 mark from an empty purse. A landed needle webs stamina recovery for 1.6 s. Root Choir opens with Recovery 4 and Thread Cutter with Whirlwind 3 from nine clears. |
+| 30 km | Legacy boss | 1 mark. One legacy encounter consumed. |
+| 30.5 km | Mountain Troll | 2 marks. |
+| 31 km | Living Mountain | 5 marks. Guaranteed unowned regular armour if available, separate Living Fortress roll. |
 
-The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 24.5 km until R6. The signature guarantee across repeats now belongs to REG-18.
+The thirdBlock fixture begins at eight clears with an empty purse, dies and retries at the Abyssal Spider, then follows the same accelerated method. It equips the guaranteed armour, buys a second mountain piece and verifies the saved look, then checks the 31.5 km handoff. After the twelfth win, Crown Guard, Bannerlord, Thousand Blades and Guard Sword enter eligible drops and mark offers.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 31.5 km | Thunder Golem | 1 mark from an empty purse. |
+| 32 km | Legacy boss | 1 mark. One legacy encounter consumed. |
+| 32.5 km | Drowned Idol | 2 marks. |
+| 33 km | Eternal King | 5 marks. Guaranteed unowned regular armour if available, separate Last Dynasty roll. Royal Guard opens with Shield Charge 3. |
+
+The fourthBlock fixture repeats the method from twelve clears. After the sixteenth win, Deepwatch, Voidwalker, Leviathan and Reef Hook open for offers and eligible drops.
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 33.5 km | Solar Sphinx | 17 clears. Dawn Shield opens with Guard 8. |
+| 34 km | Legacy rotation | 18 clears. |
+| 34.5 km | Hollow Moon | 19 clears. |
+| 35 km | Abyssal One | 20 clears. Deep Current opens with Serpent Wake 3. |
+
+The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 35.5 km until R6. The signature guarantee across repeats now belongs to REG-18.
 
 ## Foundation and first playable encounter
 

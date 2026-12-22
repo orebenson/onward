@@ -28,7 +28,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `REGION_SEEDS=40` sets the seeds per hero.
 - `REGION_PROFILES=person` adds a human-like hero, off by default: 0.2 to 0.4 s reaction to the attack-bar flash, a quarter of the flashes missed, four taps a second, points spread over the basic stats. Tune first-time difficulty with it.
 - `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
-- `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.
+- `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. Past 25 km it hands over to the real World boss chapter, so `REGION_END=35600` tests that on the finished road. The game never reads the table.
 
 All four heroes to 25 km take about 10 minutes, so run it in the background. For the gentle test compare `kill` (seconds to kill an ordinary foe) on both sides of a region boundary.
 
@@ -40,13 +40,13 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
 - `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.
 - `areas` checks the length and order of the opening areas, the region pools (home types, fodder, swarms and first distances), the pool and music on both sides of every boundary over the opening road and two loops and the general-pool fallback. Then it walks the first 4 km ten times through the real spawner, fails on any other region's type and logs the mix per stretch.
-- `signatures` walks 12 km through the real spawner at one large area foe per 200 m in the regions, then per 100 m and per 150 m, logs both, then checks the opening, boss priority, Blood Moon, spacing, the 12 km handover to greater foes and that each foe's blows connect.
+- `signatures` walks 13 km through the real spawner at one large area foe per 200 m in the regions, then per 100 m and per 150 m, logs both, then checks the opening, boss priority, Blood Moon, spacing, the handover to greater foes at 13 km and back between 19 and 22 km and that each foe's blows connect.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
 - `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `dodgeCue` fights every foe and chapter phase and taps the dodge 0, 0.1, 0.2 and 0.3 s into the attack-bar flash. No blow may land.
-- `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km and that the old scaling still runs after it. `smoke` compares the fixed stats in Practice with Rig Studio.
+- `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km that the old scaling still runs after it and that the World boss chapter is fixed again. `smoke` compares the fixed stats in Practice with Rig Studio.
 - `regionEffects` checks both sides of the start of elites, their ability count, the boss plate, Blood Moon, swarms, heavies and boss adds, then that Chill, Mire, Burn and Eclipse each act in their one area only.
 - `regionBosses` checks the boss schedule, sizes and Bestiary distances, then meets each region boss through a campaign save: a reload during the fight, a death, the grave, a reload, the retry, the win and the next crossing, with no boss at 1.5 and 3.5 km.
 - `regionFoes` checks that a rig marked held never spawns, that the Bandit Bruiser's wheel blocks between blows only, that a Goblin Sapper killed in time never explodes, and one hit and one dodge each for the marksman, bruiser, sapper and outrider.
@@ -71,12 +71,12 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `quarryWeapons` checks W1 tips, swings, plate wear and campaign exclusion.
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.
-- `foreshadow` checks the 12 km threshold, field rotation, gear visibility and independent grounded drops.
+- `foreshadow` checks the 23 km threshold, that greater foes follow distance and not chapter wins, gear visibility and independent grounded drops.
 - `behemoth` checks Iron Behemoth, Stone Giant, Frost Wyrm, Infernal Titan, Abyssal Spider, Mountain Troll, Thunder Golem and Drowned Idol joints, the two hammer impacts, interrupt and repeat XP.
 - `quarryBlow` checks the L1 milestone, Sunder prerequisite, single hit on plate break, cooldown, no target and respec.
 - `giantPalm` verifies W1, Shockwave, one hit per living enemy, one form activation, empty casts and respec.
 - `worldOne` checks all four Colossus joint handoffs, both attack sequences, overkill, grounded and airborne play.
-- `firstBlock` runs the live 14.5–16 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
+- `firstBlock` runs the live 25.5–27 km crossing sequence, checks real swing contacts, rewards, purchase, equipment, reload and the fallback.
 - `serpentWeapons` checks opening cost, shield, reach, delayed sting, return cut and cancellation when the first target dies.
 - `threadCutter` checks the L5 and Whirlwind gates, two arcs per foe at rank 1 and 5, a single stagger credit, an empty cast and respec.
 - `rootChoir` checks the W3 and Recovery gates, three healing pulses, the max HP clamp, recast refresh, death and respec.
@@ -104,10 +104,10 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `iceMantle` checks the clear gate, respec, cooldown, expiry, dodge, heavy bypass and single absorption.
 - `reedFoes` checks neck alternation, delayed arrow, pawing, misses, dodges and recovery.
 - `worldTwo` checks one actor, stable contact, venom cancellation, dodge beats, staggers and reveal with and without flight.
-- `secondBlock` plays the Serpent crossings, death retry, grounded attacks, field foes, gates, guarantee and the 18.5 km handoff.
-- `thirdBlock` plays the Mountain crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 20.5 km handoff.
-- `fifthBlock` plays the 22.5–24 km crossings from sixteen clears: entry gates, abyss field foes, a death retry, four victories, the W5 guarantee, a purchase, move gates and the fallback after the block.
-- `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, field foes, gates, guarantee, purchase and the 22.5 km handoff.
+- `secondBlock` plays the Serpent crossings, death retry, grounded attacks, gates, guarantee and the 29.5 km handoff.
+- `thirdBlock` plays the Mountain crossings, death retry, grounded attacks, gates, guarantee, purchase and the 31.5 km handoff.
+- `fifthBlock` plays the 33.5–35 km crossings from sixteen clears: entry gates, a death retry, four victories, the W5 guarantee, a purchase, move gates and the fallback after the block.
+- `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, gates, guarantee, purchase and the 33.5 km handoff.
 - `giantSwords` checks the three oversized swords: tip length against the hero, class rules, boss-only drop gates, save restore and tip contact on live swings.
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
@@ -123,7 +123,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `musicFixes` checks that music tempo ignores game speed, that a one-frame boss corpse still gets the victory bells at once, and that audio exceptions never reach the game loop.
 - `musicRender` renders every region palette in every music state (explore, fight, boss, phase2, final, kill) offline. It fails on silence, invalid samples, clipping or a peak of 0.8 or more, and reports loudness, longest quiet gap, voices and CPU cost. It then plays all 42 bosses with busy sound effects on top, and checks clipping, that the heartbeat stands out in the final stand and that the kill bells are on time. The [method](../docs/plans/dungeon-music.md#baseline-mus-01) is in the music plan. `MUSIC_CLIPS=/tmp/onward-clips node tests/bot.mjs musicRender` also saves one WAV per combination there, and one whole boss fight per region. Explore and fight clips run for 12 bars, until the music repeats. The folder must be outside any git checkout.
 - `musicInstruments` plays each dungeon instrument alone at three pitches and checks level, clicks, invalid samples, that the note and its reverb end, and that finished notes leave the audio graph. It also checks one reverb per audio context, no use of Math.random and that the music mute cuts notes and reverb at once, even with no game frame running. `MUSIC_CLIPS` saves its clips too.
-- `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
+- `chapterSave` checks migration, an old save with a boss still due at 16 km, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `oldSaves` loads every save in [old-saves.json](old-saves.json), each written in the shape of an earlier release, through a real page load and save. It fails if level, XP, stats, gear, distance, graves, chapter progress or Bestiary kills are lost, or if a new save field has no example there. Add an entry for a new release; never edit an old one to make it pass. It then loads two unreadable saves and checks each is kept under `onward_v1_broken` after autosaves and reloads.
 - `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
