@@ -371,6 +371,7 @@ function actorShift(e,pose,t,focused){
   const M=new DOMMatrix(),s=e.size,flight=e.p.airborne||e.p.family==="flying";
   if(flight)M.translateSelf(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
   if(e.move==="pounce"||e.move==="dash")M.translateSelf((e.rig==="astral_ram"?RAM_RUSH/e.size*Math.max(0,pose):0)+14*pose,e.rig==="root_ox"||e.rig==="astral_ram"?0:-Math.max(0,pose)*10);
+  M.translateSelf(0,-leapNow(e)/s);
   if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
   if(!focused&&e.style==="slam")M.translateSelf(0,Math.min(0,pose)*12);
   if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);M.translateSelf(0,-58).scaleSelf(pulse,pulse).translateSelf(0,58)}
@@ -415,7 +416,7 @@ function strikePoint(e,atk=e.atk){
     const B=base.multiply(M),[ax,ay]=v.anchor,[w,h]=v.size;
     for(const [x,y] of L.weapon?[weaponEnd(v)]:[[-ax,-ay],[w-ax,-ay],[-ax,h-ay],[w-ax,h-ay]]){
       const p=B.transformPoint(new DOMPoint(x,y));
-      if(!best||p.x<best.x)best={x:p.x,y:p.y};
+      if(!best||p.x<best.x)best={x:p.x,y:p.y,mid:B.transformPoint(new DOMPoint(w/2-ax,h/2-ay)).y};
     }
   }
   return best;
@@ -439,15 +440,32 @@ function sampleContact(e,from){
   const {at,until}=attackBeat(e);
   // A blow due mid-dodge resolves at once as dodged: waiting could land it after the hero hops back.
   if(G.hs==="dodge"||!spatial(e))return {at,fixed:true};
-  const front=heroFront()+limbCredit(e),end=Math.min(e.atk,until);
-  let p;
-  for(let t=clamp(from,at,end);;t=Math.min(end,t+CONTACT_STEP)){
-    p=strikePoint(e,t);
-    if(!p)return {at,fixed:true}; // art not loaded: judge by lane reach
-    if(p.x<=front)return {at:t,...p,touched:true};
-    if(t>=end)break;
+  const end=Math.min(e.atk,until),p=firstTouch(e,clamp(from,at,end),end);
+  if(!p)return {at,fixed:true}; // art not loaded: judge by lane reach
+  return p.touched||e.atk>=until?p:null;
+}
+// The strike point when it first touches the hero between two attack times, or untouched at the end of them.
+function firstTouch(e,t,end){
+  const front=heroFront()+limbCredit(e);
+  for(;;t=Math.min(end,t+CONTACT_STEP)){
+    const p=strikePoint(e,t);
+    if(!p)return null;
+    const touched=p.x<=front;
+    if(touched||t>=end)return {at:t,...p,touched};
   }
-  return e.atk>=until?{at:until,...p,touched:false}:null;
+}
+// A flying hero hovers above the blows of most foes, so a melee foe leaps to him for its swing. The leap is only vertical and
+// contact is judged on the lane, so it never changes when or whether a blow lands. It lands again if the swing is cut short.
+const LEAP_T=.18,LEAP_TO=70; // seconds up or down; px above the ground, the shins of a hovering hero
+const liftTo=y=>G.lift*Math.max(0,LEAP_TO-(GY-y)); // how far a blow at y has to rise to reach him
+const leapNow=e=>e.leap?e.leapY*Math.sin(e.leap*Math.PI/2):0;
+function updateLeap(e,dt){
+  const swing=e.atk>0&&e.hit<e.hits.length&&spatial(e)&&e.atk>=e.wind-LEAP_T;
+  if(swing&&!e.leap){
+    const {at,until}=attackBeat(e),p=firstTouch(e,at,until);
+    e.leapY=p?liftTo(enemyLoadout(e).weapon?p.y:Math.max(p.y,p.mid)):0; // a limb is only known by its box, so go by the lower of its corner and its middle
+  }
+  e.leap=clamp((e.leap||0)+(swing?dt:-dt)/LEAP_T,0,1);
 }
 // The single place a beat turns into an outcome.
 function settle(e,mark,strike){
@@ -471,12 +489,19 @@ function fieldPoint(e,key){
   const [x,y]=rigPt(e.rig,key),[gx,gy]=RIG.master.ground,k=foeScale(e);
   return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
 }
+// How far from the hero a greater foe's strike still lands. A breath carries past its mark, and the ram's rush carries it a
+// body length past its stance, so stepping back alone does not clear it.
+function greaterReach(e){
+  const strike=e.p.greater&&rigPt(e.rig,"strike");
+  return strike?(strike[0]-RIG.master.ground[0])*foeScale(e)+(rigPt(e.rig,"mouth")?114:0)+(e.rig==="astral_ram"?RAM_RUSH:0)+(bodyFront(S.look)??30)*RIG_K:Infinity;
+}
 function enemyContact(e,touched){
   // Mid-dodge, reach is judged from where the hop began, so backing away still earns the dodge and a true miss does not.
   const heroX=G.hs==="dodge"?G.dodgeX??G.hx:G.hx;
   if(e.p.greater){
     e.breakable=false;
     const end=fieldPoint(e,"strike"),mouth=rigPt(e.rig,"mouth");
+    end.y-=liftTo(end.y);
     if(e.rig==="coil_archer"){
       G.fx.push({k:"reedArrow",...fieldPoint(e,"nock"),end,t:0});
       sfx("swing");
@@ -489,8 +514,7 @@ function enemyContact(e,touched){
       impact(end.x,end.y,2);
       sfx(e.rig==="quarry_guard"||e.rig==="bronze_herald"?"slam":"swing");
     }
-    // The ram's rush carries it a body length past its stance, so stepping back alone does not clear it.
-    if(end.x-(mouth?114:0)-(e.rig==="astral_ram"?RAM_RUSH:0)<=heroX+(bodyFront(S.look)??30)*RIG_K&&heroX<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
+    if(e.x+e.ko+(e.step||0)-heroX<=greaterReach(e)&&heroX<e.x)hitHero(e.dmg*(e.rig==="coil_archer"&&S.look.armour==="scaleguard"?.8:1),e);
     return;
   }
   if(e.signature){
@@ -537,8 +561,9 @@ function updateEnemy(e,dt,scroll,front){
   if(e.dead>0){e.dead+=dt;return}
   if(e.afterHits?.length){tickAfterHits(e,dt);if(e.dead)return}
   if(e.colossal)updateColossal(e);
+  updateLeap(e,dt);
   const changing=!e.colossal&&e.p.secondMove&&e.hp<=e.maxHp*.5;
-  const close=e.colossal?heroReach(e)-2:Math.min(meleeRange(e),heroReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
+  const close=e.colossal?heroReach(e)-2:Math.min(meleeRange(e),heroReach(e)-2,greaterReach(e)-2); // a foe that out-reaches the hero still comes into the hero's reach, or the hero could never hit it
   const stop=ranged(e)&&!changing?(e.p.standoff??(e.style==="spell"?260:280)):close;
   // Hold the file on the hero's right even when a faster follower reaches the front.
   // Melee piles onto the hero (owner, 2026-12-19): followers stand almost on the front foe's spot, all overlapping, a few
@@ -670,8 +695,9 @@ function drawShots(c){
     const {x,y}=shot;
     c.strokeStyle="#1e192b";c.lineWidth=2;
     if(shot.style==="quake"){
-      c.fillStyle="#ffb832";c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-22);
-      c.lineTo(x+6,y-6);c.lineTo(x+16,y-13);c.lineTo(x+20,y);c.closePath();
+      const k=1+2.6*G.lift*clamp(1-(x-G.hx)/70,0,1); // the wave rears up at a flying hero's feet
+      c.fillStyle="#ffb832";c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-22*k);
+      c.lineTo(x+6,y-6*k);c.lineTo(x+16,y-13*k);c.lineTo(x+20,y);c.closePath();
     }else if(shot.style==="arrow"){
       c.strokeStyle="#6b4424";c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+30,y);c.stroke(); // shaft, fletching, head: readable in flight
       c.fillStyle="#e8412c";c.fillRect(x+24,y-4,7,3);c.fillRect(x+24,y+1,7,3);c.strokeStyle="#1e192b";c.lineWidth=2;
@@ -728,7 +754,7 @@ function drawEnemy(c,e,t,noBar,ink){
   c.restore();
   c.filter="none";c.restore();
   if(focused||noBar||e.dead>0||G.scene?.targets?.includes(e))return;
-  const ex=e.colossal?W*.7:dx,bw=e.boss||e.p.greater?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0));
+  const ex=e.colossal?W*.7:dx,bw=e.boss||e.p.greater?96:34*Math.max(1,s*.8),top=rigPt(e.rig,"bar"),by=Math.max((practice?55:42)*VIEW_W/W*(1+G.pullback)-GY*G.pullback,(top?GY-(RIG.master.ground[1]-top[1])*RIG_K*rs-14:GY-(e.boss?146:127)*rs-12)-(e.p.airborne||e.p.family==="flying"?22:0)-leapNow(e));
   c.save();
   if(e.boss||e.p.greater){
     const k=1+G.pullback;

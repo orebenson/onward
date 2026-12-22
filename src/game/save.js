@@ -47,7 +47,13 @@ function graveState(raw,own){
   return out;
 }
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState(),graves:[],graveId:0,backup:{}}}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
+// A save that cannot be read moves aside before the new hero's autosave overwrites it. An earlier copy is never replaced.
+function keepBroken(text){
+  let key=KEY+"_broken",n=1;
+  while(![null,text].includes(localStorage.getItem(key)))key=KEY+"_broken"+ ++n;
+  localStorage.setItem(key,text);
+}
+function load(){let text=null;try{text=localStorage.getItem(KEY);const j=JSON.parse(text);if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
@@ -55,7 +61,9 @@ function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)
   j.graves=graveState(j.graves,j.own);
   j.graveId=Math.max(Number.isSafeInteger(j.graveId)?j.graveId:0,0,...j.graves.map(g=>g.id)); // last id issued, never reused
   if(!j.backup||typeof j.backup!=="object")j.backup={}; // piece ids are checked against the manifest when it is worn
-  return Object.assign(fresh(),j)}}catch(e){}return fresh()}
+  return Object.assign(fresh(),j)}}catch(e){}
+  if(text!==null)try{keepBroken(text)}catch(e){}
+  return fresh()}
 let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared
 function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();

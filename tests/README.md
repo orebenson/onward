@@ -111,6 +111,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
+- `flyingHits` gives a hovering hero each giant sword and checks that every foe's blow lands, touches him rather than passing under his feet, and lands at the same time and place as on the ground.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
 - `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key and that the campaign save is untouched.
@@ -123,7 +124,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `musicInstruments` plays each dungeon instrument alone at three pitches and checks level, clicks, invalid samples, that the note and its reverb end, and that finished notes leave the audio graph. It also checks one reverb per audio context, no use of Math.random and that the music mute cuts notes and reverb at once, even with no game frame running. `MUSIC_CLIPS` saves its clips too.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
-- `oldSaves` loads every save in [old-saves.json](old-saves.json), each written in the shape of an earlier release, through a real page load and save. It fails if level, XP, stats, gear, distance, graves, chapter progress or Bestiary kills are lost, or if a new save field has no example there. Add an entry for a new release; never edit an old one to make it pass.
+- `oldSaves` loads every save in [old-saves.json](old-saves.json), each written in the shape of an earlier release, through a real page load and save. It fails if level, XP, stats, gear, distance, graves, chapter progress or Bestiary kills are lost, or if a new save field has no example there. Add an entry for a new release; never edit an old one to make it pass. It then loads two unreadable saves and checks each is kept under `onward_v1_broken` after autosaves and reloads.
 - `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
 - `graveMarker` checks the grave marker shows the nearest distance and stacked count, and clears on recovery.
 - `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation. It then plays a chapter boss death and a stacked field death from a campaign save, reloading after each, and checks the pending boss, the 500 m retry and that gear is wearable without graves.
