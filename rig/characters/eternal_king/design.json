@@ -1,5 +1,5 @@
 {
-  "source": "b8977d199466bf44e2133e2fc043eef23ce07273a076caf1e7915c9474af989d",
+  "source": "e1479e7606afe9b1414ce3b00954ec5f8b4f6502b69d1e919ef21fc0ddb1b0e3",
   "framing": {
     "scale": 1,
     "height": 100,
@@ -87,7 +87,7 @@
       "notes": "A milled gold bezel holds a cut ruby sealed with a small crown."
     },
     "phase-3": {
-      "render": "312d2091a6d18966f1d348512ee866e0660af12dca49161fd5ad840e66138927",
+      "render": "1dcc1ea649b205182a287e0e1bd23345d63db322fa92b6fd12c08a382ffee068",
       "result": "pass",
       "notes": "Two veined crown leaves with rubies jut forward from the plated fist."
     }

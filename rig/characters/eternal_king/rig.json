@@ -260,7 +260,7 @@
     "crown_a": {
       "bone": "signet",
       "size": [
-        36,
+        38,
         24
       ],
       "anchor": [
@@ -272,7 +272,7 @@
     "crown_b": {
       "bone": "knuckle",
       "size": [
-        36,
+        38,
         22
       ],
       "anchor": [

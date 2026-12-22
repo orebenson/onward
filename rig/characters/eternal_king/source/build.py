@@ -159,11 +159,18 @@ p = joint('knuckle', 170, 134, 'hand')
 block(p, [158, 130, 172, 129, 187, 131, 184, 141, 162, 142], steel, 3, 2.6, 3)
 
 FIST = lambda x, y: (174-y*.72, 122+x*.8)
+
+def split_ink():
+    # Inked on both layers, so no gold shows through where the halves meet.
+    crack = ' L'.join('{:.2f} {:.2f}'.format(*FIST(*q)) for q in [(1, -40), (-.5, -30), (2.5, -14), (0, 0), (2, 12)])
+    return f'<path d="M{crack}" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/>'
+
+
 for name, slot, lo, hi in (('crown_a', 'signet', -26, 1.4), ('crown_b', 'knuckle', -1, 26)):
     p = joint(name, *next(q.pivot for q in parts if q.name == slot), slot=slot)
     p.out.append(f'<clipPath id="{name}"><path d="{poly([FIST(lo, -48), FIST(hi, -48), FIST(hi-1.5, -30), FIST(hi+1.5, -14), FIST(hi-1, 0), FIST(hi+1, 14), FIST(lo, 14)]) if slot == 'signet' else poly([FIST(hi, -48), FIST(lo+2, -48), FIST(lo+.5, -30), FIST(lo+3.5, -14), FIST(lo+1, 0), FIST(lo+3, 14), FIST(hi, 14)])}"/></clipPath><g clip-path="url(#{name})">')
     crown(p, FIST)
-    p.out.append('</g>')
+    p.out.append(split_ink()+'</g>')
 
 DRAW = ['blades', 'throne', 'arm_far', 'elbow_far', 'sword', 'grip', 'boot_far', 'robe', 'boot_near', 'skirt', 'ermine',
         'head', 'beard', 'crown', 'arm_near', 'elbow_near', 'hand', 'signet', 'knuckle']
@@ -235,8 +242,7 @@ def fine(p):
             stroke([FIST(-22, y), FIST(22, y)], gold[0], .5)
         for x in range(-21, 23, 3):         # beaded band
             p.cel(ell(*FIST(x, 2.4), 1.1, 1.1), gold, .5, .4, .5)
-        crack = ' L'.join('{:.2f} {:.2f}'.format(*FIST(*q)) for q in [(1, -40), (-.5, -30), (2.5, -14), (0, 0), (2, 12)])
-        p.out.append(f'<path d="M{crack}" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/></g>')
+        p.out.append(split_ink()+'</g>')
 
 
 if __name__ == '__main__':
