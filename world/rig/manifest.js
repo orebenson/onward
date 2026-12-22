@@ -55,9 +55,7 @@ const worldRig = {
     {
       "biome": "jotun",
       "length": 1000
-    }
-  ],
-  "held": [
+    },
     {
       "biome": "stormcoast",
       "length": 1000
@@ -69,7 +67,9 @@ const worldRig = {
     {
       "biome": "reef",
       "length": 1000
-    },
+    }
+  ],
+  "held": [
     {
       "biome": "slagworks",
       "length": 1000
@@ -97,9 +97,10 @@ const worldRig = {
     "tundra",
     "whalebone",
     "jotun",
-    "desert",
     "stormcoast",
     "sunken",
+    "reef",
+    "desert",
     "starfall",
     "volcano",
     "hellscape"
@@ -1490,80 +1491,6 @@ const worldRig = {
       "eclipse": 0.35
     },
     {
-      "name": "Amber Reach",
-      "palette": [
-        "412c65",
-        "ffb864",
-        "d78862",
-        "9e5360",
-        "6e3548",
-        "492f46",
-        "a06a55",
-        "f6b16f",
-        "ffcc79",
-        "ba6f45",
-        "976047",
-        "482c3f"
-      ],
-      "slots": {
-        "clouds": {
-          "parts": [
-            "mist",
-            "rays"
-          ],
-          "scale": 1.3,
-          "density": 0.8
-        },
-        "skyline": {
-          "parts": [
-            "cliff",
-            "mesa",
-            "mesa"
-          ],
-          "scale": 1.26,
-          "density": 1
-        },
-        "grove": {
-          "parts": [
-            "monolith",
-            "cactus",
-            "monolith"
-          ],
-          "scale": 1.05,
-          "density": 0.85
-        },
-        "edge": {
-          "parts": [
-            "pebbles",
-            "grass"
-          ],
-          "scale": 1,
-          "density": 0.75
-        },
-        "body": {
-          "parts": [
-            "sandstone"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "surface": {
-          "parts": [
-            "sand"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "weather": {
-          "parts": [
-            "dust"
-          ],
-          "scale": 1.2,
-          "density": 0.82
-        }
-      }
-    },
-    {
       "name": "Stormbreak Coast",
       "palette": [
         "172139",
@@ -1711,6 +1638,200 @@ const worldRig = {
         }
       },
       "eclipse": 0.38
+    },
+    {
+      "name": "Siren Shallows",
+      "palette": [
+        "2f63b0",
+        "ffc9b0",
+        "e58fa6",
+        "b06a9c",
+        "2f8fa0",
+        "2b2452",
+        "6a5f9e",
+        "ffe3c4",
+        "ffeccb",
+        "e8b98a",
+        "a8708a",
+        "3a2a56"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "cloud",
+            "mist",
+            "cloud"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "wreckline",
+            "wreckline",
+            "cliff"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "fancoral",
+            "galleon",
+            "tubecoral",
+            "fancoral",
+            "anchor",
+            "tubecoral"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "shells",
+            "pebbles",
+            "shells",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "sandstone"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "pollen"
+          ],
+          "scale": 1.05,
+          "density": 0.7
+        }
+      },
+      "landmark": "pearlclam",
+      "later": {
+        "palette": [
+          "1a1c5c",
+          "5fd6d2",
+          "5f7cc0",
+          "4c4f9c",
+          "24608c",
+          "1a1746",
+          "4a4a90",
+          "a8fff0",
+          "d6d2f2",
+          "9a8fcc",
+          "5f5496",
+          "241c4e"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "tubecoral",
+              "fancoral",
+              "anchor",
+              "tubecoral",
+              "galleon",
+              "fancoral"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          },
+          "weather": {
+            "parts": [
+              "fireflies",
+              "pollen"
+            ],
+            "scale": 1.05,
+            "density": 0.8
+          }
+        }
+      },
+      "eclipse": 0.3
+    },
+    {
+      "name": "Amber Reach",
+      "palette": [
+        "412c65",
+        "ffb864",
+        "d78862",
+        "9e5360",
+        "6e3548",
+        "492f46",
+        "a06a55",
+        "f6b16f",
+        "ffcc79",
+        "ba6f45",
+        "976047",
+        "482c3f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "rays"
+          ],
+          "scale": 1.3,
+          "density": 0.8
+        },
+        "skyline": {
+          "parts": [
+            "cliff",
+            "mesa",
+            "mesa"
+          ],
+          "scale": 1.26,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "monolith",
+            "cactus",
+            "monolith"
+          ],
+          "scale": 1.05,
+          "density": 0.85
+        },
+        "edge": {
+          "parts": [
+            "pebbles",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.75
+        },
+        "body": {
+          "parts": [
+            "sandstone"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "dust"
+          ],
+          "scale": 1.2,
+          "density": 0.82
+        }
+      }
     },
     {
       "name": "Starfall Expanse",
@@ -1939,126 +2060,6 @@ const worldRig = {
     }
   ],
   "waiting": {
-    "reef": {
-      "name": "Siren Shallows",
-      "palette": [
-        "2f63b0",
-        "ffc9b0",
-        "e58fa6",
-        "b06a9c",
-        "2f8fa0",
-        "2b2452",
-        "6a5f9e",
-        "ffe3c4",
-        "ffeccb",
-        "e8b98a",
-        "a8708a",
-        "3a2a56"
-      ],
-      "slots": {
-        "clouds": {
-          "parts": [
-            "cloud",
-            "mist",
-            "cloud"
-          ],
-          "scale": 1.2,
-          "density": 0.85
-        },
-        "skyline": {
-          "parts": [
-            "wreckline",
-            "wreckline",
-            "cliff"
-          ],
-          "scale": 1.12,
-          "density": 0.92
-        },
-        "grove": {
-          "parts": [
-            "fancoral",
-            "galleon",
-            "tubecoral",
-            "fancoral",
-            "anchor",
-            "tubecoral"
-          ],
-          "scale": 1.15,
-          "density": 0.94
-        },
-        "edge": {
-          "parts": [
-            "shells",
-            "pebbles",
-            "shells",
-            "grass"
-          ],
-          "scale": 1,
-          "density": 0.72
-        },
-        "body": {
-          "parts": [
-            "sandstone"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "surface": {
-          "parts": [
-            "sand"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "weather": {
-          "parts": [
-            "pollen"
-          ],
-          "scale": 1.05,
-          "density": 0.7
-        }
-      },
-      "landmark": "pearlclam",
-      "later": {
-        "palette": [
-          "1a1c5c",
-          "5fd6d2",
-          "5f7cc0",
-          "4c4f9c",
-          "24608c",
-          "1a1746",
-          "4a4a90",
-          "a8fff0",
-          "d6d2f2",
-          "9a8fcc",
-          "5f5496",
-          "241c4e"
-        ],
-        "slots": {
-          "grove": {
-            "parts": [
-              "tubecoral",
-              "fancoral",
-              "anchor",
-              "tubecoral",
-              "galleon",
-              "fancoral"
-            ],
-            "scale": 1.15,
-            "density": 0.94
-          },
-          "weather": {
-            "parts": [
-              "fireflies",
-              "pollen"
-            ],
-            "scale": 1.05,
-            "density": 0.8
-          }
-        }
-      },
-      "eclipse": 0.3
-    },
     "slagworks": {
       "name": "Slagworks",
       "palette": [

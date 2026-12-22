@@ -20,7 +20,7 @@
  "combat": {
   "abyss_leviathan": {
    "family": "abyss_leviathan",
-   "unlock": 18500,
+   "unlock": 16000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -359,7 +359,7 @@
   "dune_serpent": {
    "family": "dune_serpent",
    "style": "dash",
-   "unlock": 15500,
+   "unlock": 18000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -389,7 +389,7 @@
   },
   "eclipse_devourer": {
    "family": "eclipse_devourer",
-   "unlock": 13500,
+   "unlock": 19500,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -406,7 +406,7 @@
   "ember_drake": {
    "family": "ember_drake",
    "style": "pounce",
-   "unlock": 16000,
+   "unlock": 18500,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -640,7 +640,7 @@
   },
   "hollow_gaze": {
    "family": "hollow_gaze",
-   "unlock": 14000,
+   "unlock": 20000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -916,7 +916,6 @@
   },
   "reef_nipper": {
    "family": "reef_nipper",
-   "held": true,
    "style": "pounce",
    "unlock": 13000,
    "scale": 0.95,
@@ -930,7 +929,7 @@
   "reef_tyrant": {
    "family": "reef_tyrant",
    "style": "flurry",
-   "unlock": 15000,
+   "unlock": 14000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -1011,7 +1010,7 @@
   "salt_imp": {
    "family": "humanoid",
    "style": "chop",
-   "unlock": 1280,
+   "unlock": 13000,
    "scale": 1,
    "health": 1.12,
    "speed": 0.95,
@@ -1050,7 +1049,7 @@
   "sky_manta": {
    "family": "sky_manta",
    "style": "pounce",
-   "unlock": 18000,
+   "unlock": 15000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -1299,7 +1298,7 @@
   },
   "veiled_seraph": {
    "family": "veiled_seraph",
-   "unlock": 14500,
+   "unlock": 20500,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,

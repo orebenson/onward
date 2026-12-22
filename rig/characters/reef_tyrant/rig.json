@@ -129,7 +129,7 @@
   "combat": {
     "family": "reef_tyrant",
     "style": "flurry",
-    "unlock": 15000,
+    "unlock": 14000,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,
