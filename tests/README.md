@@ -109,6 +109,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.
 - `armourMotion` checks mixed-kit flight, sealed helmets, rejected taps, strike and dodge motion, landing and grounded finishers.
 - `colossal` stages a stationary Ogre Brute with four contact phases, interrupt, reveal, pause, speed and reduced effects.
+- `flyingHits` gives a hovering hero each giant sword and checks that every foe's blow lands, touches him rather than passing under his feet, and lands at the same time and place as on the ground.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
 - `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key and that the campaign save is untouched.

@@ -979,6 +979,38 @@ async function colossal() {
   return {views};
 }
 
+// Blows must touch a hovering hero who holds a giant sword, and land exactly when they would on the ground.
+async function flyingHits() {
+  const {check} = bot, ids = Object.values(RIG.manifest.enemies).flat().filter(id=>!RIG.manifest.combat[id].chapter);
+  const armour = "abyssal", swords = ["gatebreaker","glacier_tomb","noonfall"];
+  for (const id of [armour,...swords]) await rigLoad(id);
+  const blow = (id,air) => {
+    RIG.chars[armour].flight = air;
+    Object.assign(G,{t:0,dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e9,stamina:120,inv:0,hs:"home",hx:HX,lift:+air,dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lastTap:-9,dead:0});
+    const e = makeEnemy(1,RIG.manifest.enemies.big.includes(id),id);
+    e.hp = e.maxHp = 1e9; e.x = HX+600; e.seed = 1; G.enemies = [e];
+    while (e.x > HX+600-1 || e.moving) update(1/60);
+    e.cd = 0; G.t = 5; e.result = null;
+    for (let i=0;i<900 && (!e.result || e.result.outcome === "launched");i++) update(1/60);
+    return {...e.result,greater:!!e.p.greater,lift:heroLift(),lands:()=>{for(let i=0;i<240;i++){e.cd=9;update(1/60)}return !e.leap}};
+  };
+  let touched = 0;
+  for (const sword of swords) {
+    S.look.armour = armour; S.look.weapon = sword;
+    for (const id of ids) {
+      const low = blow(id,false), high = blow(id,true);
+      check(low.outcome === "hit" && high.outcome === "hit","A giant sword kept the blow away "+[sword,id,low.outcome,high.outcome]);
+      if (high.x == null || G.enemies[0].style === "arrow" || G.enemies[0].style === "spell" || G.enemies[0].style === "slam") continue;
+      touched++;
+      check(GY-high.y >= high.lift-12,"Passed under the hero "+[sword,id,GY-high.y,high.lift]);
+      check(Math.abs(low.time-high.time) < .001 && Math.abs(low.x-high.x) < .5,"Leap moved the blow "+[sword,id,low.time-high.time,low.x-high.x]);
+      check(high.lands(),"Never landed "+id);
+    }
+  }
+  RIG.chars[armour].flight = true;
+  return {foes:ids.length,touched};
+}
+
 async function contacts() {
   const {check}=bot;
   await rigLoad("thorn_lance");
@@ -4822,6 +4854,7 @@ const cases = {
   armourMotion,
   colossal,
   contacts,
+  flyingHits,
   schedule,
   chapterSave,
   boundaries,

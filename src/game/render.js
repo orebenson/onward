@@ -61,7 +61,7 @@ function render(){
   }
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
-  for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
+  for(const e of [...G.enemies].sort(pileOrder))if(!leapNow(e))drawEnemy(c,e,G.t,false,ink);
   if(G.reveal?.p.chapter==="W5")drawDrain(c,G.reveal);
   for(const e of G.enemies)if(e.colossal&&e.p.chapter&&!e.dead)drawChapterTell(c,e);
   // hero
@@ -160,6 +160,7 @@ function render(){
       if(weaponTrail.length>8)weaponTrail.shift();
     }:null});
   c.filter="none";c.restore();
+  for(const e of [...G.enemies].sort(pileOrder))if(leapNow(e))drawEnemy(c,e,G.t,false,ink); // in front, or a giant sword would hide the blow
   if(!ink)drawWeaponTrail(c);
   drawShots(c);drawFx(c);
   // particles & floats
