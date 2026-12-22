@@ -148,17 +148,17 @@ rig['acts'] = dict(
                         crest=[0,-6,-4,0,-6,-3,4,8,-3,0],
                         standard=[0,8,10,9,15,3,6,-6,-4,0],
                         gauntlet=[0,8,10,9,17,7,-10,-6,4,0],
-                        elbow=[0,-16,-21,-19,-16,-4,9,8,-4,0],
+                        elbow=[0,-16,-21,-19,-16,-4,9,7,-4,0],
                         strap_91=[0,6,8,7,10,8,-4,-6,2,0],
                         strap_111=[0,4,6,7,9,10,-3,-4,2,0],
-                        lance=[0,6,8,10,14,5,-6,-6,1,0])),
+                        lance=[0,6,8,10,14,5,-6,-8,1,0])),
     stagger=dict(at=[0,.2,.65,1],swell={},
                  turn=dict(breast=[0,-6,2,0],helm=[0,-8,4,0],crest=[0,12,-6,0],
                            gauntlet=[0,8,-2,0],elbow=[0,-5,2,0],lance=[0,6,-3,0])),
     defeat=dict(at=[0,.3,.7,1],swell={},
                 turn=dict(breast=[0,-5,-17,-26],helm=[0,-5,10,22],
-                          crest=[0,12,-8,-18],gauntlet=[0,8,25,34],elbow=[0,0,-4,-7],
-                          lance=[0,4,19,39],standard=[0,8,18,24])))
+                          crest=[0,12,-8,-18],gauntlet=[0,8,25,34],elbow=[0,-4,-15,-23],
+                          lance=[0,4,13,24],standard=[0,8,18,24])))
 bash=rig['acts']['bash']
 rig['prepare']={k:v[4] for k,v in bash['turn'].items()}
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')

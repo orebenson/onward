@@ -3389,7 +3389,20 @@ async function mountainFoes(){
       if(id==="crown_sentinel")check(e.feinted&&attackPose(e)>0&&G.hp===stats.maxHp,"Feint");
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
-      if(id==="bronze_herald")check(!e.guarding,"Shield held into the bash");
+      if(id==="bronze_herald"){
+        check(!e.guarding,"Shield held into the bash");
+        const rig=RIG.chars[id],pose=beat=>({clip:"strike",beat,amp:0});
+        const [x,y]=RigDetail.point(rig,"lance",[179,181],pose(1)),[sx,sy]=rigPt(id,"strike");
+        check(Math.hypot(x-sx,y-sy)<.5,"Shield rim missed its field impact");
+        for(const beat of [0,.34,.55,.76,1,1.14,1.45,2]){
+          for(const [boot,left] of [["boot_far",99],["boot_near",36]]){
+            for(const toe of [left,left+52]){
+              const [u,v]=RigDetail.point(rig,boot,[toe,190],pose(beat));
+              check(Math.hypot(u-toe,v-190)<.01,"Sliding Herald sole "+[boot,beat]);
+            }
+          }
+        }
+      }
       if(mode==="dodge")dodgeTap();
       updateFx(1);render();advance(.1);render();
       check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);
