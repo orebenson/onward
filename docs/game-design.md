@@ -39,6 +39,8 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Blood Moon (owner, 2026-12-22).** It keeps its tougher enemies (health ×1.3, damage ×1.2), a temporary exception to fixed stats.
 - **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
+- **Area variety (2026-12-22, recommended option taken: the owner asked not to be questioned).** New long areas shift their palette and scenery halfway and have one landmark in the middle. Thornwood's new areas are the first. Older areas stay as they are.
+- **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.
 - **Elite abilities (owner, 2026-12-22).** Elites carry two abilities from 2 km.
@@ -405,8 +407,6 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
-- [ ] **12. Area variety.** A 1 km area [looks repetitive](plans/region-rework.md#region-rework-plan). May each long area shift its palette and part weights halfway, with one landmark? REG-02 recommends yes, tried on Emerald Meadows before new areas are drawn.
-- [ ] **13. Darkness pace.** Now full daylight to 1 km, 26% dark at 4 km and 91% at 25 km. It was 87% at 4 km. Is that the right pace? REG-02 recommends keeping it until regions 1–2 are played.
 - [ ] **14. Name of the second goblin area.** REG-07 calls it Skullpike Camp. Keep it?
 
 **Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))

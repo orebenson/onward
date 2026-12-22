@@ -422,7 +422,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","snapvine","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -462,10 +462,11 @@ async function contactClock() {
   return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
 }
 
-// REG-05 and 06: the wheel, bolt, bomb and lance do what the art shows. Their stretches of road are checked in areas.
+// REG-05, 06 and 10a: the wheel, bolt, bomb, lance, spore light and trap do what the art shows. Their stretches of road are checked in areas.
 function regionFoes() {
-  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider"], out = {};
+  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider","sporecap_hermit","snapvine"], out = {};
   // Finished art can still wait for its region: a held rig never rolls, in a region or past it.
+  for (const id of ["sporecap_hermit","snapvine"]) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   const archer = RIG.manifest.combat.goblin_archer;
   for (const d of [2100,4200]) {
     G.dist = d; const rolls = () => Array.from({length:300},()=>enemyRig(false)).includes("goblin_archer");
@@ -558,6 +559,8 @@ function darkness() {
 function areas() {
   const {check} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, far = World.loopFrom + biomes.length*length*2;
+  // Finished areas wait for their region: packed, but never on the road.
+  for (const [id,b] of Object.entries(worldRig.waiting)) check(!worldRig.route.includes(id) && !biomes.includes(b) && !worldRig.opening.some(a=>a.biome === id), "Waiting area on the road " + id);
   const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d), END = REGIONS.at(-1).end;
   const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
@@ -1939,7 +1942,7 @@ function mute() {
 function musicLogic() {
   const {check} = bot;
   const names = worldRig.biomes.map(b=>b.name);
-  for (const n of names) check(Object.hasOwn(AREA_REGION, n), "No region music for " + n);
+  for (const n of [...names, ...Object.values(worldRig.waiting).map(b=>b.name)]) check(Object.hasOwn(AREA_REGION, n), "No region music for " + n);
   const regions = Object.keys(PALETTES);
   check(regions.length===9 && regions.every(r=>names.some(n=>regionOf(n)===r)), "Nine palettes, each used by an area");
   for (const n of ["No Such Place", "", undefined, null, "constructor", "__proto__"]) check(regionOf(n)==="Bandits", "Unknown area must fall back, got " + regionOf(n));
