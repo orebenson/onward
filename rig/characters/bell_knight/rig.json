@@ -414,6 +414,14 @@
           -3,
           0
         ]
+      },
+      "over": {
+        "slots": [
+          "clapper"
+        ],
+        "before": "gauntlet",
+        "from": 0.36,
+        "until": 0.68
       }
     },
     "stagger": {

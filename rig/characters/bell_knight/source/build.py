@@ -152,6 +152,7 @@ rig['acts'] = dict(
     idle=dict(lag=dict(helm=.6, clapper=1.3, fist=.8), breath=dict(breast=.009),
               track=dict(helm=.16)),
     thrust=dict(rests='lance', track={}, swell={},
+                over={'slots':['clapper'],'before':'gauntlet','from':.36,'until':.68},
                 at=[0,.15,.3,.53,.7,.86,1,1.16,1.52,2],
                 turn=dict(breast=[0,-1,-2,-4,-6,-5,0,0,-2,0],
                           helm=[0,-4,1,9,5,2,0,5,-2,0],
