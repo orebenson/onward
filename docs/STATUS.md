@@ -42,7 +42,7 @@ None.
 
 - **Owner's top want (2026-12-22):** the region rework, then the other queues.
 - **Nothing is paused (owner, 2026-12-22).** Creature art is P3 and the endgame P4, except region art, which stays P2 with the regions that need it.
-- **REG-00 is done.** Its [table](plans/region-rework.md#starting-stats) is a proposal. REG-01 ships it only after the owner answers questions 2, 3, 5 and 11.
+- **REG-00 is done.** Its [table](plans/region-rework.md#starting-stats) is a proposal. The owner approved its step, XP pace, early wall and weaker early large foe on 2026-12-22.
 - Unlimited endgame is [decided](game-design.md#unlimited-endgame) and has no ticket yet.
 
 ## Questions for the owner
@@ -51,13 +51,10 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 
 | Question | Blocks |
 |---|---|
-| Region step size and hero XP pace (2, 3). Recommended: ×1.7 health per region, 15 to 35 levels each | REG-01 values |
-| Early wall (5). Recommended: yes, the 1 km mini-boss | REG-01 values |
-| Weaker large area foe in the first kilometre (11). Recommended: yes | REG-01 values |
 | Early giant, large area foes (6, 7) | REG-03 and REG-04 |
 | Area modifiers, Blood Moon, percentage hits (9, 10) | REG-08 |
 | Which bigger creature workflow changes to make. Recommended: two agents per creature, then a shared capture tool and one pose player ([options](plans/enemy-art.md#what-the-pilots-cost-flow-01)) | Nothing. Best settled before the next creature ticket (ART-12) |
-| Reference track and opening mood | MUS-03. Final listening is MUS-05 |
+| Reference track: what you like about it | Nothing. Final listening is MUS-05 |
 
 ## Known issues
 
