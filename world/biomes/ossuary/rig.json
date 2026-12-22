@@ -1,0 +1,84 @@
+{
+  "name": "Ossuary Deep",
+  "palette": [
+    "2b1636",
+    "e39a6c",
+    "93587a",
+    "663c61",
+    "432949",
+    "26182f",
+    "5f4664",
+    "ffb054",
+    "b79d8c",
+    "6f5365",
+    "5d4a5c",
+    "1f1428"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "smoke",
+        "rays"
+      ],
+      "scale": 1.15,
+      "density": 0.7
+    },
+    "skyline": {
+      "parts": [
+        "catacomb",
+        "catacomb",
+        "cathedral"
+      ],
+      "scale": 1.12,
+      "density": 0.95
+    },
+    "grove": {
+      "parts": [
+        "skullwall",
+        "skullwall",
+        "skullwall",
+        "ribarch",
+        "coffin",
+        "coffin",
+        "candelabra",
+        "candelabra",
+        "ruin"
+      ],
+      "scale": 1.12,
+      "density": 0.95
+    },
+    "edge": {
+      "parts": [
+        "bones",
+        "bones",
+        "candles",
+        "pebbles"
+      ],
+      "scale": 1,
+      "density": 0.6
+    },
+    "body": {
+      "parts": [
+        "basalt"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "sand"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "dust",
+        "embers"
+      ],
+      "scale": 0.9,
+      "density": 0.65
+    }
+  },
+  "eclipse": 0.6
+}

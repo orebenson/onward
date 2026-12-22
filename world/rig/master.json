@@ -19,6 +19,8 @@
     "swamp",
     "sunken",
     "crystal",
+    "gravemoor",
+    "ossuary",
     "starfall",
     "volcano",
     "hellscape"
@@ -69,7 +71,9 @@
         "citadel",
         "glacier",
         "island",
-        "warfort"
+        "warfort",
+        "cathedral",
+        "catacomb"
       ]
     },
     "grove": {
@@ -93,7 +97,15 @@
         "palisade",
         "watchtower",
         "totem",
-        "bonfire"
+        "bonfire",
+        "headstones",
+        "mausoleum",
+        "gravefence",
+        "mourner",
+        "ribarch",
+        "skullwall",
+        "coffin",
+        "candelabra"
       ]
     },
     "edge": {
@@ -107,7 +119,8 @@
         "ice",
         "slag",
         "footprint",
-        "bones"
+        "bones",
+        "candles"
       ]
     },
     "body": {

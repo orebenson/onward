@@ -2235,7 +2235,7 @@ async function musicInstruments() {
   }
 }
 
-// Runs through all 13 areas faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
+// Runs through every area faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
 function musicWalk() {
   const {check} = bot, out = {};
   G.dead = 0;
@@ -2244,7 +2244,7 @@ function musicWalk() {
     const secs = Math.max(loop/speed, 120);
     let wrong = 0;
     for (let t=0;t<secs;t+=1/30) {
-      G.dist = World.loopFrom + t*speed; // past the long opening areas, where all 13 follow each other quickly
+      G.dist = World.loopFrom + t*speed; // past the long opening areas, where all areas follow each other quickly
       G.enemies = t%7<3 ? [{x:G.hx+100, dead:0, hp:10, maxHp:10}] : [];
       const from = MUS.pos, was = MUS.bpm;
       AC.currentTime += 1/30; musicUpdate(1/30);
