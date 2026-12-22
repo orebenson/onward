@@ -4144,7 +4144,10 @@ async function regionRun({odds,build,end,stuck,minutes}){
   for(;frame<30*60*minutes&&G.dist<end&&since<stuck;frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
-      seen.add(e);e.plain=common(e)&&!e.fodder;
+      seen.add(e);
+      const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
+      e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
+      e.plain=common(e)&&!e.fodder;
       if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);

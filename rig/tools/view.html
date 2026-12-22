@@ -383,8 +383,10 @@ function battleReset(){
  Object.assign(B,{id:foe.value,f,big,sc,framed,front,ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
   hx:null,fx:null,lift:0,ly:0,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
   H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
- // enemy numbers use the game's formulas (makeEnemy): HP 16+9*level, damage 3+0.9*level, bosses 3.5x HP and 1.3x damage
- B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round((16+B.lvl*9)*f.health*(big?3.5:1))
+ // Enemy numbers match Practice (makeEnemy): the type's fixed region stats, or the old level formula while its region is not built.
+ const fixed=regionStats(foe.value,f,practiceAt(foe.value,f,big),big?'boss':'')
+ foeLvl.disabled=!!fixed;B.fDmg=fixed?.[1]
+ B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round(fixed?fixed[0]:(16+B.lvl*9)*f.health*(big?3.5:1))
 }
 // One attack cycle: wind-up pulls back (amp < 0), the swing snaps to full extension (amp 1), then recovery.
 function cycle(a,dt,wind,swing,rec,cooldown,go){
@@ -434,7 +436,7 @@ function battle(ms){
  const hAmp=preview?preview.amp:cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,B.labelY-12*AW/535,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
-  const d=Math.max(1,Math.round(Math.round((3+B.lvl*.9)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
+  const d=Math.max(1,Math.round(Math.round(B.fDmg??(3+B.lvl*.7)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
   if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+d,'#ff6a5a')}
  }
  for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+s.d,'#ff6a5a')}}}
@@ -668,7 +670,7 @@ let studioGamePaths=[]
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
   code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
-   scales:span('const HORRORS=',l=>l==='}')+'\n'+span('function enemyScale(',l=>l==='}'),
+   scales:span('const HORRORS=',l=>l==='}')+'\n'+span('function enemyScale(',l=>l==='}')+'\n'+span('const REGIONS=',l=>l.startsWith('function practiceAt(')),
    moves:[span('const foeScale=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
     span('const IMPACT_FRAMES=',l=>l.startsWith('function hitstop(')),span('function burst(',l=>l.endsWith('})}')),
