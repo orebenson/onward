@@ -516,13 +516,14 @@ async function boundaries() {
 
 function death() {
   const {check, zero} = bot;
-  G.nextSpawn = 400;
+  G.nextSpawn = 400; G.nextBoss = 1000;
   G.dist = 650; G.dead = 0;
   S.stats = zero(); S.lvl = 1; renderStats();
   die();
-  check(G.dead > 0 && G.dist === 600 && G.nextBoss === 1000, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.dead > 0 && G.dist === 150 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
+  check(!S.graves.length && !S.graveId, "Starter kit left a grave");
   G.dist = 20; G.dead = 0;
   die();
   check(G.dist === 0, "Distance went below zero");
@@ -755,8 +756,10 @@ function chapterSave() {
   check(beginChapterSlot(31500) && !beginChapterSlot(31500),"Duplicate crossing");
   S=load();
   check(S.chapter.pending===31500 && chapterProgress().slot===0,"Pending lost on reload");
+  G.nextBoss=nextBossAt(G.dist);
   die();
   check(G.nextBoss===31500 && S.chapter.pending===31500,"Death skipped slot");
+  check(G.dist===31000 && load().dist===31000,"Retry distance");
   G.dead=0;
   G.dist=31500;
   check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
@@ -805,10 +808,13 @@ function graveSave() {
   }
   localStorage.setItem(KEY,JSON.stringify({stats:{},own,graves:[good,{...good,gear:["weapon|"+w2]},{id:5,dist:9,gear:["weapon|"+w1]}]}));s=load();
   check(JSON.stringify(s.graves)===JSON.stringify([good])&&s.graveId===4,"Duplicate id or piece kept");
-  // Death stays as it was.
+  // A live death buries the worn piece and saves the retry.
   S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
   G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
-  check(!S.graves.length&&S.look.weapon===w1&&G.dist===650,"Grave loss is live");
+  s=load();
+  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===200&&G.dist===200,"Live death");
+  check($("#toast").textContent.includes("700 m"),"Toast hides the grave");
+  S.graves=[];S.graveId=0;
   G.dead=0;G.nextBoss=Infinity;
   // Swapping out a piece records it as the backup.
   S.chapter.marks=99;S.best=50000;S.chapter.cleared=33;
@@ -990,11 +996,66 @@ async function graveRecovery(page, base) {
     S.fresh={};save();
   },setup);
   await load("");
-  return page.evaluate(()=>{
+  await page.evaluate(()=>{
     bot.step();
     bot.check(!S.graves.length&&!Object.keys(S.fresh).length&&S.graveId>0,"Second reload repeated the pickup");
-    return {issued:S.graveId};
   });
+  // Live deaths in a campaign save: the game spawns the foes and their blows kill the hero, with a real reload after each.
+  await page.evaluate(({key,w1,w2,wing})=>{
+    S.look=lookSanitize({...S.look,weapon:w2,armour:wing});S.backup={weapon:w1};S.best=14499;S.chapter=chapterState();
+    S.dist=G.dist=14499;save();
+    localStorage.setItem("test_save",localStorage.getItem(key));resetting=true;
+  },setup);
+  const reload = async ()=>{ // the page writes on close, so the copy goes back over it
+    await page.evaluate(key=>localStorage.setItem(key,localStorage.test_save),setup.key);
+    await load("");
+  };
+  await reload();
+  const first = await page.evaluate(({w1,w2,wing})=>{
+    const {check,until} = bot;
+    G.nextSpawn=Infinity;
+    until(()=>G.enemies.some(e=>e.boss)&&S.chapter.pending===14500);
+    G.hp=1;until(()=>G.dead>0,30);
+    const text=localStorage.getItem(KEY),s=JSON.parse(text);
+    check(JSON.stringify(s.graves.map(g=>[g.dist,g.gear]))===JSON.stringify([[14500,["weapon|"+w2,"armour|"+wing]]]),"Boss death "+JSON.stringify(s.graves));
+    check(s.dist===14000&&G.dist===14000&&s.chapter.pending===14500&&!s.chapter.cleared&&G.nextBoss===14500,"Boss retry state");
+    check(s.look.weapon===w1&&!s.look.armour&&$("#toast").textContent.includes("14500 m"),"Backup or toast");
+    until(()=>!G.dead&&G.hs==="home");check(G.hp===stats.maxHp&&S.look.weapon===w1,"Respawn");
+    localStorage.test_save=localStorage.getItem(KEY);resetting=true;
+    return s.graves[0].id;
+  },setup);
+  await reload();
+  const second = await page.evaluate(({first,w1,w2,wing,own})=>{
+    const {check,until} = bot;
+    check(S.graves.length===1&&S.chapter.pending===14500&&G.nextBoss===14500&&G.dist<14100,"Reload after a boss death");
+    G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},60);
+    const s=load(),[old,next]=s.graves,at=next?.dist;
+    check(s.graves.length===2&&old.id===first&&old.dist===14500&&next.id===first+1&&next.gear.join()==="weapon|"+w1,"Stacked death "+JSON.stringify(s.graves));
+    check(at>14000&&at<14500&&s.dist===at-500&&s.look.weapon==="samurai"&&s.chapter.pending===14500,"Stacked retry");
+    // A build without graves only reads ownership, so every reserved piece is wearable again.
+    const live=S;
+    S=JSON.parse(localStorage.getItem(KEY));S.graves=[];
+    const back=lookSanitize({...S.look,weapon:w2,armour:wing});
+    check(back.weapon===w2&&back.armour===wing&&lookSanitize({weapon:w1}).weapon===w1&&JSON.stringify(S.own)===own,"Rollback");
+    S=live;until(()=>!G.dead);
+    localStorage.test_save=localStorage.getItem(KEY);resetting=true;
+    return at;
+  },{...setup,first});
+  await reload();
+  return page.evaluate(({second,w1,w2,wing,own})=>{
+    const {check,until} = bot;
+    check(S.graves.length===2&&G.dist<second-400,"Reload after stacked deaths");
+    G.nextSpawn=Infinity;
+    until(()=>S.graves.length===1,60);
+    check(G.dist>=second&&G.dist<second+3&&S.fresh["weapon|"+w1]&&!S.fresh["weapon|"+w2],"Near grave first");
+    let locked=false;const spawn=spawnEncounter;
+    spawnEncounter=dt=>{if(G.dist>=14500&&S.graves.length)locked=true;spawn(dt)};
+    until(()=>G.enemies.some(e=>e.boss),60);spawnEncounter=spawn;
+    const s=load();
+    check(!locked&&!s.graves.length&&s.fresh["weapon|"+w2]&&s.fresh["armour|"+wing]&&s.look.weapon==="samurai","Boss grave");
+    check(s.chapter.pending===14500&&!s.chapter.cleared&&JSON.stringify(s.own)===own,"Boss state after recovery");
+    return {issued:S.graveId,second};
+  },{...setup,second});
 }
 
 async function smoke(page, base) {

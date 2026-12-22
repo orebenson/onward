@@ -216,19 +216,21 @@ function lookFix(){
   if(JSON.stringify(S.look)!==a){save();renderLook()}
 }
 // Moves the worn gear into a grave and the hero back 500 m in one save. Free kit pieces stay on, so a starter-only hero leaves
-// no grave. Each emptied slot takes the last piece swapped out of it, else the starter gear. Not called in live play yet
-// (GAME-04c). Call it before the lane is cleared: a death to a boss, or to a foe
+// no grave. Each emptied slot takes the last piece swapped out of it, else the starter gear. Returns the new grave, if any.
+// Call it before the lane is cleared: a death to a boss, or to a foe
 // just past a crossing whose boss is still due, is marked at the crossing, which the hero reaches before the boss.
 function buryGear(){
   if(practice)return;
   const at=Math.min(G.dist,G.enemies.some(e=>e.boss)?S.chapter.pending||Math.floor(G.dist/500)*500:G.nextBoss);
   const slots=LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s]));
+  let grave;
   if(slots.length){
-    S.graves.push({id:++S.graveId,dist:at,gear:slots.map(s=>s+"|"+S.look[s])});
+    S.graves.push(grave={id:++S.graveId,dist:at,gear:slots.map(s=>s+"|"+S.look[s])});
     S.look=lookSanitize({...S.look,...Object.fromEntries(slots.map(s=>[s,S.backup[s]||undefined]))});
   }
   S.dist=G.dist=Math.max(0,at-500);
   save();renderLook();
+  return grave;
 }
 // Opens every grave the hero has reached, in one save. Dropping the grave is what returns the gear, so nothing can be paid
 // twice. The backup stays on; recovered pieces are marked NEW in GEAR so the player chooses when to put them back on.
