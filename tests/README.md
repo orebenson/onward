@@ -52,7 +52,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `regionFoes` checks that a rig marked held never spawns, that the three foes of the Frozen North are held, that the Bandit Bruiser's wheel blocks between blows only, that a Goblin Sapper killed in time never explodes, that the Pallbearer's lid is down between blows only, and one hit and one dodge each for the marksman, bruiser, sapper, outrider and the foes of regions 3 to 5.
 - `vampiric` puts a Vampiric, Shielded and Warded elite against a weak hero who never dodges or dies, and checks it heals one full bar at most and falls, while the same fight without the limit does not end.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
-- `darkness` checks the world darkness curve, that the opening areas stay light, and samples rendered sky brightness in the first meadow and the ones nearest 8, 14 and 25 km.
+- `darkness` checks the world darkness curve, that the opening areas stay light, and samples rendered sky brightness in the first meadow and three on the loop past the regions.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
 - `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.

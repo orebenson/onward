@@ -537,9 +537,9 @@ function darkness() {
   const {check, step, until} = bot;
   G.nextSpawn = G.nextBoss = Infinity;
   until(()=>G.hs === "home");
-  // The first meadow, then the ones nearest 8, 14 and 25 km.
+  // The first meadow, then three on the loop past the regions, about 6 and 8 km apart.
   const {length, biomes, opening} = worldRig, lap = length*biomes.length, again = World.loopFrom + (biomes.length-opening.length+.5)*length;
-  const depths = [World.middle(0), ...[8000,14000,25000].map(m=>again + Math.round((m-again)/lap)*lap)];
+  const depths = [World.middle(0), ...[0,3,7].map(n=>again + n*lap)];
   check(depths.every(m=>World.biome(m) === biomes[0]), "Not a meadow " + depths);
   const levels = depths.map(m => World.dread(m));
   check(World.dread(1000) === 0 && World.dread(2000) < .15 && World.dread(4000) < .3, "The opening areas are too dark");
@@ -1425,8 +1425,8 @@ function graveSave() {
   return {issued:S.graveId};
 }
 
-async function boss({name, distance, rig, expectedHeight}) {
-  const {check, step, until, tap} = bot;
+async function boss({name, rig, expectedHeight}) {
+  const {check, step, until, tap} = bot, distance = RIG.manifest.combat[rig].unlock;
   Object.assign(S.stats, {str:10, vit:12, guard:6, bulwark:4, shockwave:1});
   S.lvl = 31;
   summon = () => {}; // the half-health adds land their own blows between the boss's beats
@@ -1499,7 +1499,8 @@ async function lightAttacks(){
   const {check}=bot,out={}; // not bot.duel, which hides HP losses
   const armour=Object.keys(ARMOUR_COMBAT).find(id=>ARMOUR_COMBAT[id].taken<1);
   check(armour,"No damage-taken armour");await rigLoad(armour);
-  for(const [rig,at] of [["wraith_knight",9000],["dusk_wyrm",13000],["hollow_gaze",14000],["veiled_seraph",14500]]){
+  for(const rig of ["wraith_knight","dusk_wyrm","hollow_gaze","veiled_seraph"]){
+    const at=RIG.manifest.combat[rig].unlock;
     // Plays attacks one after the other and returns the share of max HP each one took.
     const play=(points,look,{attacks=4,dodge=false,hurt=false}={})=>{
       S.lvl=181;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
@@ -1755,10 +1756,10 @@ async function smoke(page, base) {
 }
 
 const bosses = {
-  dragon: {distance:13000, rig:"dusk_wyrm", expectedHeight:5},
-  knight: {distance:9000, rig:"wraith_knight", expectedHeight:4},
-  eye: {distance:14000, rig:"hollow_gaze", expectedHeight:5},
-  angel: {distance:14500, rig:"veiled_seraph", expectedHeight:6}
+  dragon: {rig:"dusk_wyrm", expectedHeight:5},
+  knight: {rig:"wraith_knight", expectedHeight:4},
+  eye: {rig:"hollow_gaze", expectedHeight:5},
+  angel: {rig:"veiled_seraph", expectedHeight:6}
 };
 async function rarities(){
   const {check}=bot;
@@ -3708,7 +3709,20 @@ async function mountainFoes(){
       if(id==="crown_sentinel")check(e.feinted&&attackPose(e)>0&&G.hp===stats.maxHp,"Feint");
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
-      if(id==="bronze_herald")check(!e.guarding,"Shield held into the bash");
+      if(id==="bronze_herald"){
+        check(!e.guarding,"Shield held into the bash");
+        const rig=RIG.chars[id],pose=beat=>({clip:"strike",beat,amp:0});
+        const [x,y]=RigDetail.point(rig,"lance",[179,181],pose(1)),[sx,sy]=rigPt(id,"strike");
+        check(Math.hypot(x-sx,y-sy)<.5,"Shield rim missed its field impact");
+        for(const beat of [0,.34,.55,.76,1,1.14,1.45,2]){
+          for(const [boot,left] of [["boot_far",99],["boot_near",36]]){
+            for(const toe of [left,left+52]){
+              const [u,v]=RigDetail.point(rig,boot,[toe,190],pose(beat));
+              check(Math.hypot(u-toe,v-190)<.01,"Sliding Herald sole "+[boot,beat]);
+            }
+          }
+        }
+      }
       if(mode==="dodge")dodgeTap();
       updateFx(1);render();advance(.1);render();
       check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);
@@ -4533,8 +4547,8 @@ async function gearAudit(){
 
   // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
   // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
-  out.giants=[["wraith_knight",9000,181],["dusk_wyrm",13000,304],["hollow_gaze",14000,319],["veiled_seraph",14500,337]].map(([rig,dist,lvl])=>{
-    const p={};let left=lvl-1;
+  out.giants=[["wraith_knight",87],["dusk_wyrm",304],["hollow_gaze",319],["veiled_seraph",337]].map(([rig,lvl])=>{
+    const dist=RIG.manifest.combat[rig].unlock,p={};let left=lvl-1;
     for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
       for(let more=true;left&&more;){more=false;for(const id of ids)if(left&&(p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;left--;more=true}}
     const row={rig,dist,lvl};
