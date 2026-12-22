@@ -613,6 +613,199 @@ function drawFx(c){
   c.restore();
 }
 
+/* ---- Frost Wyrm ---- */
+// Joint angles in degrees on top of the rest art. "+part" swells that cutout. Every pose is read from the cast
+// clock or the stagger clock, so the drawing follows the beat and never decides it.
+const WYRM={
+  coil:{},
+  gather:{tail:-2,tail_mid:-3,tail_tip:-4,fan_top:26,fan_low:-40,fan_mid:3,flank:-3,breast:-5,neck:-3,throat:-6},
+  cocked:{tail:-3,tail_mid:-5,tail_tip:-10,fan_top:-12,fan_low:16,fan_mid:-4,flank:-5,breast:-8,neck:-4,throat:-8,jaw:6},
+  rake:{tail:1,tail_mid:2,tail_tip:14,fan_top:30,fan_low:0,fan_mid:14,flank:3,breast:5,neck:3,throat:4,jaw:10},
+  drag:{tail:1,tail_mid:3,tail_tip:11,fan_top:15,fan_low:10,fan_mid:9,flank:2,breast:3},
+  low:{throat:3,skull:-3,jaw:-9,jaw_far:-5},
+  inhale:{breast:-4,neck:-1.5,skull:-3,jaw:-11,jaw_far:-7,shelf:4,gular:7,spines:7,"+gular":.2,"+breast":.07},
+  brim:{breast:-5,neck:-1.5,skull:-7,jaw:2,jaw_far:3,shelf:-3,gular:9,spines:10,"+gular":.28,"+breast":.09},
+  exhale:{breast:3,throat:-2,skull:-5,jaw:11,jaw_far:8,shelf:-5,gular:-6,spines:-6,"+gular":-.14,"+breast":-.06},
+  surge:{breast:5,neck:.5,throat:-4,skull:-8,jaw:15,jaw_far:11,shelf:-7,gular:-8,spines:-9,"+gular":-.18,"+breast":-.08},
+  reel:{breast:-4,neck:-1,throat:1,skull:-9,jaw:13,jaw_far:7,shelf:6,gular:12,spines:9,tail:-2,tail_mid:-4,tail_tip:-12,fan_top:-15,fan_low:21,fan_mid:7,"+gular":-.1},
+  howl:{breast:-9,neck:-5,throat:-7,skull:-13,jaw:15,jaw_far:9,shelf:6,gular:12,spines:9,tail:-7,tail_mid:-9,tail_tip:-15,fan_top:-15,fan_low:21},
+  fall:{breast:10,neck:7,throat:15,skull:-7,jaw:-6,jaw_far:-3,shelf:7,gular:-10,spines:-13,tail:4,tail_mid:7,tail_tip:9,fan_top:28,fan_low:-6,fan_mid:22,"+breast":-.08}
+};
+const mixPose=(a,b,k)=>{const o={};for(const j in {...a,...b})o[j]=(a[j]||0)+((b[j]||0)-(a[j]||0))*k;return o};
+// Rows of [time, pose, easing power]. No power means ease in and out.
+function posePath(rows,q){
+  let i=1;while(i<rows.length-1&&q>rows[i][0])i++;
+  const [from,a]=rows[i-1],[to,b,pow]=rows[i],k=clamp((q-from)/(to-from),0,1);
+  return mixPose(a,b,pow?k**pow:k*k*(3-2*k));
+}
+const wyrmShed=(e,t=G.t)=>e.broken&&!e.atk?t-e.broken.t:9; // seconds since a stagger broke the cast
+function wyrmPose(e,atk=e.atk,t=G.t){
+  const calm=reducedEffects?.3:1,s=t+e.seed,breath=e.phase>1,rest=breath?WYRM.low:WYRM.coil,b=e.hits?.length||0;
+  const wave=n=>Math.sin(s*1.9-n)*calm;
+  let p,live=1;
+  if(e.revealTime!=null){
+    // The neck gives way joint by joint, then the skull settles on the coil.
+    const q=e.revealTime;live=clamp(1-q*2,0,1);
+    p=posePath([[0,rest],[.28,WYRM.howl],[.85,WYRM.fall,2.4],[.98,mixPose(WYRM.fall,WYRM.howl,.08)],[1.1,WYRM.fall]],q);
+  }else if(atk>0&&b){
+    let i=0;while(i<b&&atk>=e.hits[i])i++;
+    if(i<b){
+      const from=e.hits[i-1]||0,q=(atk-from)/(e.hits[i]-from);
+      p=posePath(!breath?[[0,rest],[.5,WYRM.gather],[.62,WYRM.gather],[.8,WYRM.cocked],[1,WYRM.rake,2.4]]
+        :!i?[[0,rest],[.55,WYRM.inhale],[.84,WYRM.brim],[1,WYRM.exhale,2]]
+        :[[0,WYRM.exhale],[.16,WYRM.exhale],[.55,WYRM.inhale],[.84,WYRM.brim],[1,WYRM.surge,2]],q);
+      live=.35;
+      // Strain just before release.
+      if(!reducedEffects&&q>.55&&q<.86){const z=Math.sin(t*61)*(q-.5)*2.2;p.tail_tip=(p.tail_tip||0)+(breath?0:z);p.skull=(p.skull||0)+(breath?z:0)}
+    }else{
+      const q=(atk-e.hits[b-1])/(e.end-e.hits[b-1]);live=q;
+      p=posePath(breath?[[0,WYRM.surge],[.3,WYRM.exhale],[1,rest]]:[[0,WYRM.rake],[.28,WYRM.drag],[.62,mixPose(rest,WYRM.gather,.2)],[1,rest]],q);
+    }
+  }else{
+    const a=wyrmShed(e,t);p=rest;
+    if(a<1.4){
+      const k=a<.1?a/.1:Math.exp(-(a-.1)*3.2)*Math.cos((a-.1)*(reducedEffects?1.5:8));
+      p=mixPose(rest,WYRM.reel,k*(1-clamp((a-1.1)/.3,0,1)));
+    }
+  }
+  const add=(j,v)=>{p[j]=(p[j]||0)+v*live};
+  p={...p};
+  // Breathing travels from the coil to both ends. The crops magnify it, so a degree is plenty.
+  add("loop",.2*wave(0));add("breast",.35*wave(.3));add("neck",.35*wave(.8));add("throat",.4*wave(1.3));add("spines",2*wave(1.6));
+  add("skull",-.7*wave(1.7));add("jaw",1.8*wave(2.2));add("jaw_far",1.3*wave(2.3));add("gular",2*wave(2));add("shelf",.6*wave(1.9));
+  add("tail",.3*wave(.6));add("tail_mid",.6*wave(1.2));add("tail_tip",1.3*wave(1.8));
+  add("fan_top",4*wave(2.4));add("fan_low",-4*wave(2.5));add("fan_mid",1.4*wave(2.6));add("+gular",.05*wave(2));add("+breast",.02*wave(.2));
+  const flinch=e.hurt>0&&e.revealTime==null?e.hurt/.15*calm:0;
+  if(flinch){p[breath?"skull":"tail_tip"]=(p[breath?"skull":"tail_tip"]||0)-3*Math.min(1,flinch);p.jaw=(p.jaw||0)+4*Math.min(1,flinch)}
+  const flex={};for(const j in p)if(j[0]==="+")flex[j.slice(1)]=[1+p[j],1+p[j]];
+  return {joints:p,flex};
+}
+// Frost gathered by the current cast, 0 to 1. A stagger or the release empties it.
+function wyrmFrost(e){
+  if(!e.atk||!e.hits)return 0;
+  if(e.hit<e.hits.length)return clamp(castProgress(e)/.84,e.hit?.35:0,1);
+  return clamp(1-(e.atk-e.hits.at(-1))/.3,0,1);
+}
+// Hoar crystals: bone, rest-canvas root, length, angle, and the charge at which each one grows. Low on the throat first.
+const WYRM_HOAR=[
+  ["gular",153,71,9,150,.06],["gular",161,81,11,118,.14],["gular",170,87,10,96,.24],["gular",179,88,8,74,.34],["gular",164,70,8,60,.3],["gular",174,77,9,50,.42],["gular",184,83,7,40,.5],
+  ["jaw",170,73,8,112,.5],["jaw",180,81,9,104,.58],["jaw",190,88,8,96,.66],["jaw",200,92,7,70,.74],
+  ["skull",174,62,5,92,.7],["skull",188,61,6,88,.78],["skull",200,61,5,86,.84],["skull",215,63,6,78,.9],
+  ["tail_tip",186,162,9,-120,.1],["tail_tip",194,157,10,-104,.22],["fan_mid",211,142,9,-70,.34],["fan_mid",217,148,9,-28,.46],["fan_top",206,132,9,-128,.55],["fan_top",213,120,10,-60,.66],["fan_mid",224,126,9,-20,.74],["fan_low",221,160,7,20,.8]
+];
+// Wedges thrown off when the neck hits the coil in defeat.
+const WYRM_RUIN=[["neck",24,60,22,-160],["neck",30,34,26,-140],["spines",46,8,28,-125],["spines",66,-14,26,-105],["throat",100,-18,24,-85],["throat",122,-4,22,-70],["crest",134,4,24,-60],["breast",40,104,20,-170],["shelf",176,14,18,-50],["flank",196,128,18,-40]];
+// A cluster of three clear spindles, rooted at the origin and pointing along x.
+function hoarCrystal(c,n,w){
+  c.lineJoin="round";c.strokeStyle="#171029";c.lineWidth=Math.min(.5,w*.3);
+  for(const [a,k] of [[-.62,.55],[.7,.48],[0,1]]){
+    const L=n*k,h=w*(.45+.55*k),p=(...v)=>{c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i]*L,v[i+1]*h);c.closePath()};
+    c.save();c.rotate(a);
+    p(-.12,0,.14,-.9,.62,-1,1,0,.56,1,.1,.8);c.fillStyle="#8fdcff";c.fill();c.stroke();
+    p(-.06,-.05,.16,-.72,.6,-.8,.92,-.05,.5,-.12);c.fillStyle="#f4fdff";c.fill();
+    p(.02,.2,.46,.18,.86,.12,.54,.8,.14,.62);c.fillStyle="#3f8fe0";c.fill();
+    p(.2,.28,.44,.26,.4,.6);c.fillStyle="#c6fff4";c.fill();
+    c.restore();
+  }
+}
+// Runs inside rigDraw right after a cutout is drawn, in that bone's own space, so later parts still cover it.
+function wyrmPart(e,bone,c){
+  const [bx,by]=RIG.chars[e.rig].bones[bone],k=e.revealTime!=null?0:wyrmFrost(e),shed=wyrmShed(e);
+  c.save();
+  if(bone==="maw"||bone==="gular"){
+    // Light rises through the pouch and fills the gullet.
+    const [x,y,r]=bone==="maw"?[176,62,30]:[170,76,24],a=clamp(bone==="maw"?k*1.6-.6:k*1.5,0,1);
+    if(a>0){
+      const g=c.createRadialGradient(x-bx,y-by,0,x-bx,y-by,r);
+      g.addColorStop(0,"rgba(214,255,250,"+.95*a+")");g.addColorStop(.35,"rgba(60,236,226,"+.7*a+")");g.addColorStop(1,"rgba(30,150,220,0)");
+      c.fillStyle=g;c.beginPath();c.arc(x-bx,y-by,r,0,TAU);c.fill();
+    }
+  }
+  if(bone==="skull"){
+    // Blink in idle, squeeze shut on a stagger or a hit, stay shut in defeat.
+    const s=(G.t+e.seed)%4.3,shut=e.revealTime!=null?clamp(e.revealTime*2.5,0,1):e.hurt>0||shed<.45?.85:e.atk?0:s<.16?Math.sin(s/.16*Math.PI):0;
+    if(shut>.05){
+      c.fillStyle="#2461b4";c.strokeStyle="#171029";c.lineWidth=1;
+      c.beginPath();c.moveTo(174.6-bx,43-by);c.quadraticCurveTo(184-bx,40.6-by,192.6-bx,46.4-by);
+      c.quadraticCurveTo(186-bx,42.6+8.6*shut-by,175.6-bx,43.4+6.4*shut-by);c.closePath();c.fill();c.stroke();
+    }
+  }
+  for(const [i,[on,x,y,n,deg,at]] of WYRM_HOAR.entries()){
+    if(on!==bone||(e.phase>1)===(i>14))continue;
+    const grown=shed<.9?(e.broken.frost>at?1:0):clamp((k-at)/.12,0,1);
+    if(!grown||reducedEffects&&shed<.9)continue;
+    c.save();
+    if(shed<.9){ // shaken loose: thrown out along its own axis, then it drops
+      const a=deg*Math.PI/180,v=26+i%5*7;
+      c.globalAlpha=clamp((.9-shed)/.3,0,1);
+      c.translate(x-bx+Math.cos(a)*v*shed,y-by+Math.sin(a)*v*shed*.6-10*shed+85*shed*shed);c.rotate(a+shed*(i%2?7:-6));
+    }else{c.translate(x-bx,y-by);c.rotate(deg*Math.PI/180)}
+    hoarCrystal(c,n*grown,2.1*grown+.3);c.restore();
+  }
+  const ruin=(e.revealTime??0)-.82;
+  if(ruin>0&&ruin<.9&&!reducedEffects)for(const [i,[on,x,y,n,deg]] of WYRM_RUIN.entries())if(on===bone){
+    const a=deg*Math.PI/180,v=60+i%4*18;
+    c.save();c.globalAlpha=clamp((.9-ruin)/.35,0,1);
+    c.translate(x-bx+Math.cos(a)*v*ruin,y-by+Math.sin(a)*v*ruin+130*ruin*ruin);c.rotate(a+ruin*(i%2?6:-5));hoarCrystal(c,n,5.5);c.restore();
+  }
+  c.restore();
+}
+// World position of a rest-canvas point on a posed joint.
+function wyrmPoint(e,bone,at){
+  const [x,y]=RigDetail.point(RIG.chars[e.rig],bone,at,wyrmPose(e)),k=foeScale(e),[gx,gy]=RIG.master.ground;
+  return {x:e.x+e.ko-(x-gx)*k,y:GY+(e.focusY||0)+(y-gy)*k};
+}
+function drawTailRake(c,e,q,drop){
+  if(drop<=0)return;
+  const fade=e.hit?clamp(q,0,1):drop;
+  c.save();c.globalAlpha=.8*fade;c.lineCap="round";
+  // Wind torn off the blade tips, closing at the hero's feet.
+  for(let i=0;i<3;i++){
+    const r=150+i*34;
+    c.strokeStyle=["#e9fbff","#8fdcff","#3f8fe0"][i];c.lineWidth=(9-i*2)*fade;
+    c.beginPath();c.arc(HX+138,GY-6,r,Math.PI,Math.PI+.95*fade);c.stroke();
+  }
+  // Ice gouged from the lane. Fixed offsets keep replays identical.
+  if(!reducedEffects)for(let i=0;i<11;i++){
+    const a=-.25-i*.26,v=(e.hit?1.5-q:.5)*(46+i%4*22);
+    c.save();c.translate(HX+20+Math.cos(a)*v,GY-6+Math.sin(a)*v*.9);c.rotate(a+i);c.scale(2.2,2.2);hoarCrystal(c,5+i%3*2,1.8);c.restore();
+  }
+  c.restore();
+}
+function drawFrostBreath(c,e,move,q,drop){
+  const m=wyrmPoint(e,"maw",[172,66]),surge=move==="FROST SURGE",tx=HX-(surge?74:44),ty=GY-46;
+  c.save();c.lineCap="round";
+  if(drop<=0){
+    // Air drawn into the open jaw while the throat fills.
+    if(!reducedEffects)for(let i=0;i<7;i++){
+      const u=(q*2.6+i/7)%1,a=2.2+i*.42,r=150*(1-u)+14;
+      c.globalAlpha=.75*Math.sin(Math.PI*u)*clamp(q*3,0,1);c.strokeStyle=i%2?"#c6fff4":"#8fdcff";c.lineWidth=5*u+1;
+      c.beginPath();c.moveTo(m.x+Math.cos(a)*r,m.y+Math.sin(a)*r*.7);c.quadraticCurveTo(m.x+Math.cos(a+.3)*r*.7,m.y+Math.sin(a+.3)*r*.5,m.x+Math.cos(a+.45)*r*.42,m.y+Math.sin(a+.45)*r*.3);c.stroke();
+    }
+    c.restore();return;
+  }
+  // A cone in three layers with a torn front. It reaches the hero exactly as the ring closes.
+  const dx=tx-m.x,dy=ty-m.y,L=Math.hypot(dx,dy),n=9,spread=surge?150:112;
+  c.translate(m.x,m.y);c.rotate(Math.atan2(dy,dx));
+  for(const [w,len,col,o] of [[1,1,"#3f8fe0",.42],[.74,.98,"#8fdcff",.6],[.46,.95,"#c6fff4",.7],[.2,.9,"#fff",.95]]){
+    const reach=L*len*drop,edge=i=>{const f=i/n;return w*(14+spread*f**1.15)*(1+(reducedEffects?0:.16*Math.sin(i*2.4+G.t*31+w*5)))*Math.min(1,drop*1.4)};
+    c.globalAlpha=o*clamp(drop*2,0,1);c.fillStyle=col;c.beginPath();c.moveTo(0,-9*w);
+    for(let i=1;i<=n;i++)c.lineTo(reach*i/n,-edge(i));
+    for(let i=0;i<=4;i++){const y=(i/4*2-1)*edge(n);c.lineTo(reach+(i%2?-12:16)*w,y);}
+    for(let i=n;i>=1;i--)c.lineTo(reach*i/n,edge(i));
+    c.lineTo(0,9*w);c.closePath();c.fill();
+  }
+  c.globalAlpha=clamp(drop*2,0,1);
+  if(!reducedEffects)for(let i=0;i<8;i++){const f=(i/8+G.t*2.3)%1;c.save();c.translate(L*drop*f,(i%2?1:-1)*(6+spread*.62*f)*((i%3)/2));c.rotate(i+G.t*9);c.scale(2.6,2.6);hoarCrystal(c,7+i%3*3,2.2);c.restore()}
+  c.restore();
+  // Rime spikes burst from the lane under the blast.
+  const up=clamp((drop-.55)/.45,0,1);
+  if(up>0)for(let i=-3;i<=3;i++){
+    c.save();c.translate(HX+i*(surge?27:21)+6,GY);c.rotate(-Math.PI/2+i*.17);c.scale(4,4);
+    hoarCrystal(c,up*(surge?23:16)*(1-Math.abs(i)*.15)*(i%2?.72:1),3.2);c.restore();
+  }
+}
+
 // The closing ring and the descending rig part share the damage clock.
 function drawChapterTell(c,e){
   const phase=e.colossal[e.phase-1],p=partImpact(e);
@@ -891,17 +1084,10 @@ function drawWorldStrike(c,e,move,q){
       c.drawImage(RIG.imgs[e.rig+"/heel_far"],-v.size[0]/2,-v.size[1],...v.size);
     }
   }else if(move==="TAIL RAKE"){
-    const v=RIG.chars[e.rig].parts.tail;
-    c.translate(HX+420*(1-drop),GY-55);
-    c.scale(-6,6);
-    c.drawImage(RIG.imgs[e.rig+"/tail"],-v.size[0],-v.size[1]*.72,...v.size);
+    drawTailRake(c,e,q,drop); // the rig's own tail lands the blow
   }else if(move.startsWith("FROST")){
     // The frost belongs to the active beat. A stagger removes it immediately.
-    for(const side of [-1,0,1]){
-      c.strokeStyle=side?"#52bbff":"#ceffff";c.lineWidth=5+drop*22;
-      c.beginPath();c.moveTo(p.x,p.y);
-      c.lineTo(p.x+(HX-p.x)*q,GY-48+side*q*46);c.stroke();
-    }
+    drawFrostBreath(c,e,move,q,drop);
   }else if(move==="QUAKE"||move==="CORE"){
     const pulse=move==="CORE";
     c.strokeStyle=pulse?"#ffd15a":"#dd9768";c.lineWidth=10;

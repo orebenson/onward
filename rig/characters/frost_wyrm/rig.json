@@ -17,115 +17,535 @@
   },
   "enemy": "big",
   "parts": {
-    "spines": {
-      "bone": "spines",
+    "back": {
+      "bone": "back",
       "size": [
-        116,
-        131
+        167,
+        89
       ],
       "anchor": [
-        74,
-        109
+        92,
+        67
       ],
       "rotation": 0
     },
     "breast": {
       "bone": "breast",
       "size": [
-        128,
-        126
+        100,
+        114
       ],
       "anchor": [
-        62,
-        75
+        65,
+        69
+      ],
+      "rotation": 0
+    },
+    "neck": {
+      "bone": "neck",
+      "size": [
+        90,
+        131
+      ],
+      "anchor": [
+        46,
+        97
+      ],
+      "rotation": 0
+    },
+    "spines": {
+      "bone": "spines",
+      "size": [
+        128,
+        113
+      ],
+      "anchor": [
+        50,
+        65
+      ],
+      "rotation": 0
+    },
+    "throat": {
+      "bone": "throat",
+      "size": [
+        126,
+        100
+      ],
+      "anchor": [
+        25,
+        44
+      ],
+      "rotation": 0
+    },
+    "gular": {
+      "bone": "gular",
+      "size": [
+        51,
+        39
+      ],
+      "anchor": [
+        15,
+        9
+      ],
+      "rotation": 0
+    },
+    "jaw_far": {
+      "bone": "jaw_far",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        5,
+        14
       ],
       "rotation": 0
     },
     "jaw": {
       "bone": "jaw",
       "size": [
-        171,
-        116
+        62,
+        52
       ],
       "anchor": [
+        11,
+        11
+      ],
+      "rotation": 0
+    },
+    "maw": {
+      "bone": "maw",
+      "size": [
         64,
-        62
+        34
+      ],
+      "anchor": [
+        10,
+        11
+      ],
+      "rotation": 0
+    },
+    "skull": {
+      "bone": "skull",
+      "size": [
+        99,
+        57
+      ],
+      "anchor": [
+        19,
+        27
+      ],
+      "rotation": 0
+    },
+    "crest": {
+      "bone": "crest",
+      "size": [
+        83,
+        49
+      ],
+      "anchor": [
+        42,
+        41
+      ],
+      "rotation": 0
+    },
+    "shelf": {
+      "bone": "shelf",
+      "size": [
+        89,
+        41
+      ],
+      "anchor": [
+        33,
+        25
+      ],
+      "rotation": 0
+    },
+    "loop": {
+      "bone": "loop",
+      "size": [
+        166,
+        63
+      ],
+      "anchor": [
+        60,
+        44
+      ],
+      "rotation": 0
+    },
+    "coil": {
+      "bone": "coil",
+      "size": [
+        182,
+        66
+      ],
+      "anchor": [
+        108,
+        50
+      ],
+      "rotation": 0
+    },
+    "flank": {
+      "bone": "flank",
+      "size": [
+        66,
+        86
+      ],
+      "anchor": [
+        21,
+        67
       ],
       "rotation": 0
     },
     "tail": {
       "bone": "tail",
       "size": [
-        196,
-        73
+        71,
+        34
       ],
       "anchor": [
-        50,
+        20,
+        19
+      ],
+      "rotation": 0
+    },
+    "tail_mid": {
+      "bone": "tail_mid",
+      "size": [
+        61,
+        32
+      ],
+      "anchor": [
+        9,
+        21
+      ],
+      "rotation": 0
+    },
+    "tail_tip": {
+      "bone": "tail_tip",
+      "size": [
+        48,
         42
+      ],
+      "anchor": [
+        4,
+        32
+      ],
+      "rotation": 0
+    },
+    "fan_top": {
+      "bone": "fan_top",
+      "size": [
+        42,
+        64
+      ],
+      "anchor": [
+        16,
+        60
+      ],
+      "rotation": 0
+    },
+    "fan_low": {
+      "bone": "fan_low",
+      "size": [
+        33,
+        34
+      ],
+      "anchor": [
+        4,
+        14
+      ],
+      "rotation": 0
+    },
+    "fan_mid": {
+      "bone": "fan_mid",
+      "size": [
+        53,
+        69
+      ],
+      "anchor": [
+        16,
+        49
+      ],
+      "rotation": 0
+    },
+    "fan_worn": {
+      "bone": "fan_mid",
+      "size": [
+        42,
+        45
+      ],
+      "anchor": [
+        16,
+        25
+      ],
+      "rotation": 0
+    },
+    "cuff": {
+      "bone": "cuff",
+      "size": [
+        34,
+        33
+      ],
+      "anchor": [
+        17,
+        21
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "spines": [
-      84,
-      113
+    "back": [
+      108,
+      140
     ],
     "breast": [
       80,
-      130
+      136
+    ],
+    "neck": [
+      47,
+      84
+    ],
+    "spines": [
+      34,
+      34
+    ],
+    "throat": [
+      69,
+      3
+    ],
+    "gular": [
+      158,
+      62
+    ],
+    "jaw_far": [
+      158,
+      57
     ],
     "jaw": [
+      158,
+      57
+    ],
+    "maw": [
+      158,
+      54
+    ],
+    "skull": [
+      148,
+      48
+    ],
+    "crest": [
+      136,
+      21
+    ],
+    "shelf": [
+      156,
+      34
+    ],
+    "loop": [
+      80,
+      150
+    ],
+    "coil": [
       110,
-      81
+      174
+    ],
+    "flank": [
+      176,
+      164
     ],
     "tail": [
-      76,
-      158
+      106,
+      175
+    ],
+    "tail_mid": [
+      140,
+      179
+    ],
+    "tail_tip": [
+      172,
+      173
+    ],
+    "fan_top": [
+      206,
+      149
+    ],
+    "fan_low": [
+      210,
+      151
+    ],
+    "fan_mid": [
+      208,
+      150
+    ],
+    "cuff": [
+      104,
+      176
     ]
   },
   "draw_order": [
-    "spines",
+    "back",
     "breast",
+    "spines",
+    "neck",
+    "throat",
+    "gular",
+    "jaw_far",
+    "maw",
     "jaw",
-    "tail"
+    "crest",
+    "skull",
+    "shelf",
+    "loop",
+    "coil",
+    "flank",
+    "tail_tip",
+    "tail_mid",
+    "tail",
+    "fan_low",
+    "fan_top",
+    "fan_mid",
+    "cuff"
   ],
   "motion": {
-    "spines": [
-      3,
-      -6,
-      -9
+    "back": [
+      0,
+      0,
+      0
+    ],
+    "coil": [
+      0,
+      0,
+      0
+    ],
+    "loop": [
+      0.5,
+      1,
+      -1
+    ],
+    "flank": [
+      -0.6,
+      1,
+      2
+    ],
+    "cuff": [
+      0.4,
+      1,
+      1
     ],
     "breast": [
+      -1.2,
+      2,
+      5
+    ],
+    "neck": [
+      1.4,
       -2,
+      4
+    ],
+    "spines": [
+      -1.6,
       3,
-      8
+      -4
+    ],
+    "throat": [
+      1.6,
+      -2,
+      6
+    ],
+    "skull": [
+      -1.4,
+      2,
+      -9
+    ],
+    "crest": [
+      0.4,
+      1,
+      3
+    ],
+    "shelf": [
+      0.6,
+      1,
+      2
+    ],
+    "maw": [
+      0.5,
+      1,
+      3
+    ],
+    "gular": [
+      1.5,
+      2,
+      -5
+    ],
+    "jaw_far": [
+      1.6,
+      3,
+      11
     ],
     "jaw": [
-      3,
-      -6,
-      19
+      2,
+      4,
+      14
     ],
     "tail": [
-      1,
+      -1,
+      3,
+      2
+    ],
+    "tail_mid": [
+      -1.8,
+      4,
+      4
+    ],
+    "tail_tip": [
+      -2.6,
       5,
-      -8
+      22
+    ],
+    "fan_low": [
+      -2,
+      3,
+      6
+    ],
+    "fan_top": [
+      3,
+      5,
+      28
+    ],
+    "fan_mid": [
+      2,
+      4,
+      16
     ]
   },
   "prepare": {
-    "spines": 13,
-    "breast": -7,
-    "jaw": -19,
-    "tail": 11
+    "breast": -9,
+    "neck": -3,
+    "throat": -10,
+    "skull": -9,
+    "jaw": -9,
+    "jaw_far": -6,
+    "shelf": 3,
+    "spines": 5,
+    "gular": 5,
+    "flank": -3,
+    "tail": -9,
+    "tail_mid": -13,
+    "tail_tip": -17,
+    "fan_top": 14,
+    "fan_mid": 0,
+    "fan_low": -24
   },
   "points": {
     "tail": [
-      218,
-      170
+      225,
+      163
     ],
     "jaw": [
-      213,
-      81
+      204,
+      90
     ]
   },
   "colossal": [
@@ -139,7 +559,78 @@
       "at": 0.5,
       "point": "jaw",
       "pattern": "frost",
-      "label": "FROST BREATH"
+      "label": "FROST BREATH",
+      "swap": {
+        "fan_mid": "fan_worn"
+      },
+      "omit": [
+        "tail",
+        "tail_mid",
+        "tail_tip",
+        "fan_low",
+        "fan_top",
+        "fan_mid"
+      ]
     }
-  ]
+  ],
+  "close": {
+    "gular": {
+      "scale": 18
+    },
+    "jaw_far": {
+      "scale": 18
+    },
+    "jaw": {
+      "scale": 18
+    },
+    "maw": {
+      "scale": 18
+    },
+    "skull": {
+      "scale": 18
+    },
+    "shelf": {
+      "scale": 18
+    },
+    "flank": {
+      "scale": 18
+    },
+    "tail_mid": {
+      "scale": 18
+    },
+    "tail_tip": {
+      "scale": 18
+    },
+    "fan_top": {
+      "scale": 18
+    },
+    "fan_low": {
+      "scale": 18
+    },
+    "fan_mid": {
+      "scale": 18
+    }
+  },
+  "parents": {
+    "loop": "coil",
+    "flank": "coil",
+    "cuff": "coil",
+    "tail": "coil",
+    "tail_mid": "tail",
+    "tail_tip": "tail_mid",
+    "fan_low": "tail_tip",
+    "fan_top": "tail_tip",
+    "fan_mid": "tail_tip",
+    "breast": "loop",
+    "neck": "breast",
+    "spines": "neck",
+    "throat": "neck",
+    "skull": "throat",
+    "crest": "shelf",
+    "shelf": "skull",
+    "maw": "skull",
+    "jaw_far": "skull",
+    "jaw": "skull",
+    "gular": "skull"
+  }
 }

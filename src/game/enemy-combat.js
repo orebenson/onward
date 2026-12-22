@@ -185,6 +185,7 @@ function castProgress(e,t=e.atk){
   return e.hit>=e.hits.length?0:(t-start)/(e.hits[e.hit]-start);
 }
 function breakCast(e){
+  if(e.rig==="frost_wyrm")e.broken={t:G.t,frost:wyrmFrost(e)}; // drawing only: the frost a stagger sheds
   e.atk=0;e.signature=null;e.breakable=false;e.staggers=(e.staggers||0)+1;
   e.cd=e.cdMax=1.5;
   floatText(HX,GY-160,"STAGGER","#7dffda",true);sfx("block");
@@ -342,10 +343,12 @@ function actPose(e,atk=e.atk){
     stagger:flinch<1?flinch:undefined,fall:e.dead>0?Math.min(1,e.dead/.6):undefined,
     aim:clamp(sight(e.x,G.hx,GY-heroLift()-45)-sight(HX+heroReach(e)-2,HX,GY-45),-16,16)};
 }
+// A rebuilt chapter creature drives its own joints, also while the camera holds one part. Shared by drawing and contact.
+const rigPose=(e,atk,t)=>e.rig==="frost_wyrm"?wyrmPose(e,atk,t):null;
 function strikePoint(e,atk=e.atk){
   if(!RIG.master||!RIG.chars[e.rig])return null;
   const L=enemyLoadout(e),t=G.t-(e.atk-atk),focused=!!e.colossal&&!!e.p.chapter,pose=attackPose(e,atk),[gx,gy]=RIG.master.ground;
-  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,only:L.weapon?["weapon"]:null});
+  const ly=rigLayers(L,{...actPose(e,atk),clip:"strike",pose:focused?0:pose,style:e.style,t:t+e.seed,detailed:foeDetailed(e),restBone:e.restNeck,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e,atk,t),only:L.weapon?["weapon"]:null});
   if(!ly)return null;
   const base=new DOMMatrix().translateSelf(e.x+e.ko+(e.step||0),GY+(focused?e.focusY||0:0)).scaleSelf(-e.size,e.size)
     .multiplySelf(actorShift(e,pose,t,focused)).scaleSelf(RIG_K,RIG_K).translateSelf(-gx,-gy);
@@ -639,8 +642,8 @@ function drawEnemy(c,e,t,noBar,ink){
     const act=actPose(e),clip=act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
-      filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused?0:clip==="strike"?pose:undefined,style:e.style,
+      filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
   c.filter="none";c.restore();
