@@ -593,7 +593,6 @@ async function signatures() {
 
   // Every signature arrives off screen, stops on the lane, and connects with a standing hero.
   const fights = {};
-  stats.maxHp = 1e6; // contact is the question here, and from 4 km one blow would kill a new hero
   for (const [i, name] of names.entries()) {
     const id = AREA_SIGNATURE[name];
     fresh(World.area(World.middle(i)).start+blend/2+30, {nextBoss:Infinity});
@@ -610,7 +609,7 @@ async function signatures() {
     const results = [];
     let seen = 0;
     for (let n=0; n<30*30 && results.length<4; n++) {
-      G.hp = stats.maxHp;
+      G.hp = stats.maxHp = 1e6; // contact is the question here, and from 4 km one blow would kill a new hero
       step();
       if (e.result && e.attack*10+e.result.beat !== seen && e.result.outcome !== "launched") { seen = e.attack*10+e.result.beat; results.push(e.result.outcome); }
     }
