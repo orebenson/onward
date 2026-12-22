@@ -502,7 +502,13 @@ function enemyContact(e,touched){
     return;
   }
   sfx("swing");
-  if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
+  if(e.move==="detonate"){
+    if(e.rig==="goblin_sapper"){ // the bomb goes off in front of him, so it is gone when he is thrown back
+      const x=e.x-foeFront(e)*.8,y=GY-50*e.size;
+      impact(x,y,3);burst(x,y,"#ff8b33",18);burst(x,y,"#4a4558",10);sfx("slam");e.blown=["bomb","spark"];
+    }else burst(e.x,GY-44,"#ff8b33",24);
+    e.dead=.001;e.hp=0;
+  }
   if(touched||e.x-heroX<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
 }
 function updateEnemy(e,dt,scroll,front){
@@ -678,7 +684,7 @@ function drawEnemy(c,e,t,noBar,ink){
     const joints=stageJoints(e),act=actPose(e),clip=joints||act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:e.blown,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):null,t:t+e.seed,pose:focused||joints?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();

@@ -37,16 +37,16 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `closeLayers` gives the Colossus temporary close-up art and phase swaps, then checks fallback, the largest crops, reveal damage, the memory cap and release across 12 retries.
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
 - `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.
-- `areas` checks each biome's enemy pool on both sides of every boundary over two loops, the general-pool fallback, and logs what the spawner puts on the field per area.
+- `areas` checks the length and order of the opening areas, each biome's enemy pool and music on both sides of every boundary over the opening road and two loops, the general-pool fallback, and logs what the spawner puts on the field per area.
 - `signatures` walks 12 km through the real spawner at one large area foe per 100 m and per 150 m, logs both, then checks the opening, boss priority, Blood Moon, spacing, the 12 km handover to greater foes and that each foe's blows connect.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
 - `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km and that the old scaling still runs after it. `smoke` compares the fixed stats in Practice with Rig Studio.
-- `banditFoes` checks that the Bandit Marksman and Bruiser stay out of every spawn roll until their region exists, that the wheel blocks between blows only, and one hit and one dodge each.
+- `heldFoes` checks that the Bandit Marksman, Bandit Bruiser, Goblin Sapper and Goblin Outrider stay out of every spawn roll until their region exists, that the wheel blocks between blows only, that a sapper killed in time never explodes, and one hit and one dodge each.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
-- `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
+- `darkness` checks the world darkness curve, that the opening areas stay light, and samples rendered sky brightness in the first meadow and the ones nearest 8, 14 and 25 km.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
@@ -108,11 +108,12 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
 - `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key and that the campaign save is untouched.
-- `musicLogic` checks the 12 biome palettes, biome looping, stable boss themes and the intensity states.
-- `musicBars` checks the layers, note events and tempo for every intensity and biome.
-- `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line changes, suspended or muted contexts and odd boss ids.
+- `musicLogic` checks that all 12 areas resolve to one of the nine region palettes, the fallback for unknown areas, related keys, biome looping, stable boss themes and the intensity states.
+- `musicBars` checks the layers, note events and tempo for every intensity and region, and that a fight only adds slow war drums to the explore music.
+- `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line and phrase changes, suspended or muted contexts and odd boss ids.
+- `musicWalk` runs through all 12 areas at 18.5, 60 and 400 m/s with fights on the way. The region may only change at the start of a four-bar phrase and the tempo only on a bar line.
 - `musicFixes` checks that music tempo ignores game speed, that a one-frame boss corpse still gets the victory bar, and that audio exceptions never reach the game loop.
-- `musicRender` renders every area palette in every music state (explore, fight, boss, phase2, final, kill) offline. It fails on silence, invalid samples, clipping or a peak of 0.8 or more (except the five combinations already that loud at MUS-01, listed in `KNOWN_LOUD` and reported in `overLimit`), and reports loudness, longest quiet gap, voices and CPU cost. The [method](../docs/plans/dungeon-music.md#baseline-mus-01) is in the music plan. `MUSIC_CLIPS=/tmp/onward-clips node tests/bot.mjs musicRender` also saves one WAV per combination there. The folder must be outside any git checkout.
+- `musicRender` renders every region palette in every music state (explore, fight, boss, phase2, final, kill) offline. It fails on silence, invalid samples, clipping or a peak of 0.8 or more, and reports loudness, longest quiet gap, voices and CPU cost. The [method](../docs/plans/dungeon-music.md#baseline-mus-01) is in the music plan. `MUSIC_CLIPS=/tmp/onward-clips node tests/bot.mjs musicRender` also saves one WAV per combination there. Explore and fight clips run for 12 bars, until the music repeats. The folder must be outside any git checkout.
 - `musicInstruments` plays each dungeon instrument alone at three pitches and checks level, clicks, invalid samples, that the note and its reverb end, and that finished notes leave the audio graph. It also checks one reverb per audio context, no use of Math.random and that the music mute cuts notes and reverb at once, even with no game frame running. `MUSIC_CLIPS` saves its clips too.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.

@@ -26,10 +26,7 @@ const AREA_SIGNATURE={
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
   "Twilight Grotto":"prism_scorpion","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
-function biomeName(){ // the biome under the hero, on the same boundary as the world's colour blend
-  if(typeof worldRig==="undefined")return null;
-  return worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length]?.name;
-}
+const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
 function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
@@ -120,7 +117,7 @@ const ranged=e=>e.style==="arrow"||e.style==="spell";
 // regions, as fodder. A type met before its home, or without one yet, takes the row it stands in.
 const REGIONS=[
   {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"]},
-  {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior"]}];
+  {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"]}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
 // fodder. `large` is the area's large foe (owner: weaker here only). `other` is for types that REG-03 moves out of this
 // kilometre: a Raider's values times their own multipliers, because a level 5 hero cannot fight a full region row.
@@ -168,8 +165,8 @@ function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP
 const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
-// Biome modifiers (difficulty plan step 7): from the route's second pass, four biomes punish one way of stacking, so where a
-// build is weak changes with the scenery. The biome follows the world rig's route (120 m each, looping).
+// Biome modifiers (difficulty plan step 7): four biomes punish one way of stacking, so where a
+// build is weak changes with the scenery. None of the four is on the road before 4 km.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 const BIOME_MOD_FROM=1440;

@@ -1,7 +1,24 @@
 // Local coordinates for every part start at its bottom-centre anchor.
 const World=(()=>{
-  const {length,blend,layers,biomes}=worldRig;
-  const wrap=i=>biomes[Math.max(0,i)%biomes.length];
+  const {length,blend,layers,biomes,route,opening}=worldRig;
+  // The road opens with areas of their own length. After them the route carries on in order and loops, one length per biome.
+  let loopFrom=0;
+  const roads=opening.map(a=>({index:route.indexOf(a.biome),start:loopFrom,end:loopFrom+=a.length}));
+  const loopFirst=roads.length?roads[roads.length-1].index+1:0;
+  // The one place that turns metres into an area. Boundaries are the middle of the colour blend.
+  function area(m){
+    if(!(m>0))m=0; // NaN too
+    if(m<loopFrom)return roads.find(a=>m<a.end);
+    const n=Math.floor((m-loopFrom)/length),start=loopFrom+n*length;
+    return {index:(loopFirst+n)%biomes.length,start,end:start+length};
+  }
+  // The biome the hero is in: it changes once the colours have finished blending.
+  const biome=m=>biomes[area(m-blend/2).index];
+  // The middle of a biome's first area, where its palette is unblended.
+  function middle(index){
+    const a=roads.find(a=>a.index===index)||area(loopFrom+(index-loopFirst+biomes.length)%biomes.length*length);
+    return (a.start+a.end)/2;
+  }
   const paths=new Map();
   function noise(n,seed){
     let h=Math.imul(n,0x9e3779b1)^seed;
@@ -11,9 +28,9 @@ const World=(()=>{
   }
   function transition(m){
     // Start the route in the middle of the first palette, with no wrap at zero.
-    const i=Math.max(0,Math.floor((m-blend/2)/length));
-    const u=Math.max(0,m+blend/2-(i+1)*length)/blend;
-    return [wrap(i),wrap(i+1),u*u*(3-2*u)];
+    const from=area(m-blend/2),next=area(m+blend/2);
+    const u=next.start>from.start?(m+blend/2-next.start)/blend:0;
+    return [biomes[from.index],biomes[next.index],u*u*(3-2*u)];
   }
   function palette(from,next,t){
     return from.palette.map((color,j)=>{
@@ -24,8 +41,9 @@ const World=(()=>{
     });
   }
   // Use absolute distance so the first meadow stays bright but later visits never reset to daylight.
+  // Paced for a 25 km road: full daylight for the first area, half dark near 8 km, nine tenths by the end.
   function dread(m,pullback=0){
-    const depth=1-Math.exp(-Math.max(0,m-180)/1850);
+    const depth=1-Math.exp(-Math.max(0,m-1000)/10000);
     return depth+(1-depth)*.72*Math.min(1,pullback);
   }
   function draw(c,w,h,ground,m,time,opt={}){
@@ -65,7 +83,7 @@ const World=(()=>{
         const anchor=(i+(solid?0:.42*r))*step;
         // The material changes as the boundary travels across the screen.
         const at=(anchor-w/2)/(6*speed);
-        const rig=cloudRig??wrap(Math.floor(at/length)),slot=rig.slots[key];
+        const rig=cloudRig??biomes[area(at).index],slot=rig.slots[key];
         const trail=key==="edge"&&m>=12000&&i%9===0;
         if(!trail&&noise(n+1,seed)>=slot.density)continue;
         // Keep landmarks at least four cells apart, even at biome joins.
@@ -403,5 +421,5 @@ const World=(()=>{
       });
     }
   }
-  return {draw,dread};
+  return {draw,dread,area,biome,middle,loopFrom};
 })();
