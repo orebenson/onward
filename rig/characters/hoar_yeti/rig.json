@@ -1,0 +1,22 @@
+{
+ "id": "hoar_yeti",
+ "enemy": "small",
+ "combat": {"family": "hoar_yeti", "held": true, "style": "chop", "unlock": 12000, "scale": 1.55, "health": 1.6, "speed": 0.75, "windup": 0.8, "recovery": 0.6, "cooldown": 1.3, "power": 1.4},
+ "bones": {"arm_far": [136, 94], "fist_far": [163, 124], "leg_far": [122, 150], "leg_near": [82, 150], "body": [98, 152], "jaw": [134, 104], "head": [126, 88], "arm_near": [74, 92], "fist_near": [54, 126], "shield": [74, 90]},
+ "parts": {
+  "arm_far": {"bone": "arm_far", "size": [66, 68], "anchor": [19, 19], "rotation": 0},
+  "fist_far": {"bone": "fist_far", "size": [52, 69], "anchor": [16, 5], "rotation": 0},
+  "leg_far": {"bone": "leg_far", "size": [52, 56], "anchor": [23, 16], "rotation": 0},
+  "leg_near": {"bone": "leg_near", "size": [52, 56], "anchor": [21, 16], "rotation": 0},
+  "body": {"bone": "body", "size": [128, 156], "anchor": [72, 128], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [51, 38], "anchor": [12, 8], "rotation": 0},
+  "head": {"bone": "head", "size": [108, 92], "anchor": [45, 62], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [61, 72], "anchor": [42, 19], "rotation": 0},
+  "fist_near": {"bone": "fist_near", "size": [52, 69], "anchor": [13, 7], "rotation": 0},
+  "shield": {"bone": "shield", "size": [78, 82], "anchor": [52, 52], "rotation": 0}
+ },
+ "parents": {"arm_far": "body", "fist_far": "arm_far", "jaw": "head", "head": "body", "arm_near": "body", "fist_near": "arm_near", "shield": "arm_near"},
+ "draw_order": ["arm_far", "fist_far", "leg_far", "leg_near", "body", "jaw", "head", "arm_near", "fist_near", "shield"],
+ "prepare": {"body": -10, "arm_far": -104, "fist_far": -26, "arm_near": -128, "fist_near": -34, "shield": 60, "head": -6, "jaw": 18, "leg_far": 0, "leg_near": 0},
+ "motion": {"body": [1, 3, 16], "arm_far": [-1.5, -10, -24], "fist_far": [1.5, -6, -10], "arm_near": [1.5, 12, -52], "fist_near": [-1.5, -10, -14], "shield": [0, -4, 36], "head": [-1, -2, -10], "jaw": [1.5, 3, 16], "leg_far": [0, 14, 0], "leg_near": [0, -14, 0]}
+}
