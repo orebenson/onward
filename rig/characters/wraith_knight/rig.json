@@ -317,6 +317,11 @@
       6
     ]
   },
+  "light": {
+    "name": "KICK",
+    "wind": {"far_greave": [34, -12, -12], "cuirass": [3, 3, 0], "tassets": [2, 2, 0], "helm": [3, 4, 0], "crown": [3, 4, 0], "plume": [3, 4, 0], "spaulder": [3, 4, 0], "vambrace": [-6, 3, 0], "chain": [3, 3, 0], "cloak": [-3, 2, 0]},
+    "hit": {"far_greave": [-38, 30, -16], "cuirass": [-5, -5, 0], "tassets": [-6, -2, 0], "helm": [-6, -8, 0], "crown": [-6, -8, 0], "plume": [-6, -8, 0], "spaulder": [-6, -7, 0], "vambrace": [14, -6, 0], "chain": [-5, -5, 0], "cloak": [10, -4, 0], "runeblade": [-22, -6, -4], "gauntlet": [-22, -6, -4], "far_arm": [-6, -5, 0]}
+  },
   "draw_order": [
     "cloak",
     "plume",

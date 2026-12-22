@@ -38,7 +38,7 @@
    "family": "abyssal_one",
    "chapter": "W5",
    "height": 100,
-   "unlock": 24000,
+   "unlock": 35000,
    "scale": 1,
    "style": "slam",
    "health": 1.7,
@@ -53,7 +53,7 @@
    "family": "abyssal_spider",
    "chapter": "L5",
    "height": 30,
-   "unlock": 18500,
+   "unlock": 29500,
    "scale": 1,
    "style": "slam",
    "health": 1.36,
@@ -97,7 +97,7 @@
    "windup": 1.43,
    "greater": 4,
    "style": "pounce",
-   "unlock": 22500,
+   "unlock": 22000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -158,7 +158,7 @@
    "windup": 1.27,
    "greater": 1,
    "style": "chop",
-   "unlock": 12000,
+   "unlock": 22000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -215,7 +215,7 @@
    "windup": 1.55,
    "greater": 3,
    "style": "chop",
-   "unlock": 18000,
+   "unlock": 22000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -233,6 +233,19 @@
    "recovery": 0.46,
    "cooldown": 1.18,
    "power": 0.65
+  },
+  "candle_wight": {
+   "family": "candle_wight",
+   "style": "spell",
+   "unlock": 8000,
+   "held": true,
+   "scale": 1.15,
+   "health": 0.85,
+   "speed": 0.85,
+   "windup": 0.85,
+   "recovery": 0.44,
+   "cooldown": 1.3,
+   "power": 1.3
   },
   "cinder_basilisk": {
    "family": "cinder_basilisk",
@@ -256,7 +269,7 @@
    "windup": 1.44,
    "greater": 1,
    "style": "chop",
-   "unlock": 12000,
+   "unlock": 16000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -269,7 +282,7 @@
    "windup": 1.78,
    "greater": 2,
    "style": "chop",
-   "unlock": 16000,
+   "unlock": 13000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -282,12 +295,26 @@
    "windup": 1.7,
    "greater": 3,
    "style": "chop",
-   "unlock": 18000,
+   "unlock": 22000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
    "cooldown": 1.12,
    "power": 1.35
+  },
+  "crypt_bat": {
+   "family": "crypt_bat",
+   "style": "pounce",
+   "unlock": 7000,
+   "held": true,
+   "scale": 0.95,
+   "health": 0.8,
+   "speed": 1.4,
+   "windup": 0.5,
+   "recovery": 0.34,
+   "cooldown": 0.85,
+   "power": 0.9,
+   "airborne": true
   },
   "dire_wolf": {
    "family": "quadruped",
@@ -306,7 +333,7 @@
    "family": "drowned_idol",
    "chapter": "L8",
    "height": 44,
-   "unlock": 21500,
+   "unlock": 32500,
    "scale": 1,
    "style": "slam",
    "health": 1.5,
@@ -383,7 +410,7 @@
    "family": "eternal_king",
    "chapter": "W4",
    "height": 100,
-   "unlock": 22000,
+   "unlock": 33000,
    "scale": 1,
    "style": "slam",
    "health": 1.65,
@@ -438,7 +465,7 @@
    "family": "frost_wyrm",
    "chapter": "L3",
    "height": 32,
-   "unlock": 16500,
+   "unlock": 27500,
    "scale": 1,
    "style": "slam",
    "health": 1.27,
@@ -476,6 +503,19 @@
    "recovery": 0.34,
    "cooldown": 0.82,
    "power": 1
+  },
+  "glacier_lynx": {
+   "family": "glacier_lynx",
+   "held": true,
+   "style": "pounce",
+   "unlock": 10000,
+   "scale": 1.08,
+   "health": 0.95,
+   "speed": 1.45,
+   "windup": 0.5,
+   "recovery": 0.42,
+   "cooldown": 1.0,
+   "power": 1.0
   },
   "goblin_archer": {
    "family": "small",
@@ -537,6 +577,32 @@
    "cooldown": 1.16,
    "power": 1.36
   },
+  "gravedigger": {
+   "family": "gravedigger",
+   "style": "chop",
+   "unlock": 8000,
+   "held": true,
+   "scale": 1.15,
+   "health": 1.05,
+   "speed": 0.88,
+   "windup": 0.74,
+   "recovery": 0.46,
+   "cooldown": 1.05,
+   "power": 1.2
+  },
+  "hoar_yeti": {
+   "family": "hoar_yeti",
+   "held": true,
+   "style": "chop",
+   "unlock": 12000,
+   "scale": 1.55,
+   "health": 1.6,
+   "speed": 0.75,
+   "windup": 0.8,
+   "recovery": 0.6,
+   "cooldown": 1.3,
+   "power": 1.4
+  },
   "hollow_gaze": {
    "family": "hollow_gaze",
    "unlock": 14000,
@@ -557,7 +623,7 @@
    "family": "hollow_moon",
    "chapter": "L10",
    "height": 44,
-   "unlock": 23500,
+   "unlock": 34500,
    "scale": 1,
    "style": "slam",
    "health": 1.5,
@@ -585,7 +651,7 @@
    "family": "infernal_titan",
    "chapter": "L4",
    "height": 39,
-   "unlock": 17500,
+   "unlock": 28500,
    "scale": 1,
    "style": "slam",
    "health": 1.32,
@@ -600,7 +666,7 @@
    "family": "iron_behemoth",
    "chapter": "L1",
    "height": 24,
-   "unlock": 14500,
+   "unlock": 25500,
    "scale": 1,
    "style": "slam",
    "health": 1.25,
@@ -632,7 +698,7 @@
    "windup": 1.25,
    "greater": 4,
    "style": "chop",
-   "unlock": 22500,
+   "unlock": 13000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -643,7 +709,7 @@
    "family": "living_mountain",
    "chapter": "W3",
    "height": 90,
-   "unlock": 20000,
+   "unlock": 31000,
    "scale": 1,
    "style": "slam",
    "health": 1.6,
@@ -685,7 +751,7 @@
    "family": "mountain_troll",
    "chapter": "L6",
    "height": 36,
-   "unlock": 19500,
+   "unlock": 30500,
    "scale": 1,
    "style": "slam",
    "health": 1.4,
@@ -734,6 +800,19 @@
    "cooldown": 1,
    "power": 1.5
   },
+  "pallbearer": {
+   "family": "pallbearer",
+   "style": "block",
+   "unlock": 9000,
+   "held": true,
+   "scale": 1.3,
+   "health": 1.3,
+   "speed": 0.78,
+   "windup": 0.78,
+   "recovery": 0.5,
+   "cooldown": 1.15,
+   "power": 1.25
+  },
   "prism_scorpion": {
    "family": "prism_scorpion",
    "style": "chop",
@@ -755,7 +834,7 @@
    "windup": 1.12,
    "greater": 1,
    "style": "chop",
-   "unlock": 12000,
+   "unlock": 22000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -768,7 +847,7 @@
    "windup": 1.25,
    "greater": 2,
    "style": "chop",
-   "unlock": 16000,
+   "unlock": 13000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -796,7 +875,7 @@
    "windup": 1.78,
    "greater": 4,
    "style": "chop",
-   "unlock": 22500,
+   "unlock": 13000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -849,7 +928,7 @@
    "windup": 1.43,
    "greater": 2,
    "style": "pounce",
-   "unlock": 16000,
+   "unlock": 25000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -910,11 +989,24 @@
    "secondMove": "flurry",
    "airborne": true
   },
+  "snapvine": {
+   "family": "snapvine",
+   "style": "frenzy",
+   "unlock": 6000,
+   "held": true,
+   "scale": 1.2,
+   "health": 1.25,
+   "speed": 0.85,
+   "windup": 0.66,
+   "recovery": 0.5,
+   "cooldown": 1.1,
+   "power": 1.2
+  },
   "solar_sphinx": {
    "family": "solar_sphinx",
    "chapter": "L9",
    "height": 44,
-   "unlock": 22500,
+   "unlock": 33500,
    "scale": 1,
    "style": "slam",
    "health": 1.45,
@@ -925,11 +1017,24 @@
    "cooldown": 1.25,
    "frontExtent": 110
   },
+  "sporecap_hermit": {
+   "family": "sporecap_hermit",
+   "style": "spell",
+   "unlock": 5000,
+   "held": true,
+   "scale": 1.15,
+   "health": 1.0,
+   "speed": 0.8,
+   "windup": 0.9,
+   "recovery": 0.45,
+   "cooldown": 1.25,
+   "power": 1.3
+  },
   "stone_giant": {
    "family": "stone_giant",
    "chapter": "L2",
    "height": 28,
-   "unlock": 15500,
+   "unlock": 26500,
    "scale": 1,
    "style": "slam",
    "health": 1.36,
@@ -1003,7 +1108,7 @@
    "family": "the_colossus",
    "chapter": "W1",
    "height": 64,
-   "unlock": 16000,
+   "unlock": 27000,
    "scale": 1,
    "style": "slam",
    "health": 2,
@@ -1020,7 +1125,7 @@
    "windup": 1.5,
    "greater": 3,
    "style": "chop",
-   "unlock": 18000,
+   "unlock": 25000,
    "health": 1.5,
    "speed": 1.4,
    "recovery": 0.88,
@@ -1043,7 +1148,7 @@
    "family": "thunder_golem",
    "chapter": "L7",
    "height": 40,
-   "unlock": 20500,
+   "unlock": 31500,
    "scale": 1,
    "style": "slam",
    "health": 1.45,
@@ -1070,9 +1175,22 @@
    "signature": "storm",
    "airborne": false
   },
+  "tusk_harpooner": {
+   "family": "tusk_harpooner",
+   "held": true,
+   "style": "dash",
+   "unlock": 11000,
+   "scale": 1.25,
+   "health": 1.3,
+   "speed": 0.95,
+   "windup": 0.66,
+   "recovery": 0.5,
+   "cooldown": 1.15,
+   "power": 1.2
+  },
   "veiled_seraph": {
    "family": "veiled_seraph",
-   "unlock": 15000,
+   "unlock": 14500,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -1090,7 +1208,7 @@
    "family": "world_serpent",
    "chapter": "W2",
    "height": 82,
-   "unlock": 18000,
+   "unlock": 29000,
    "scale": 1,
    "style": "slam",
    "health": 1.55,
@@ -1898,13 +2016,13 @@
   },
   "bell_knight": {
    "body": [
-    27.2,
+    7.2,
     6.2,
-    212.8,
+    206.8,
     189.8
    ],
    "bar": [
-    120.0,
+    107.0,
     6.2
    ],
    "hit": [
@@ -1912,12 +2030,12 @@
     178
    ],
    "core": [
-    120.0,
+    107.0,
     98.0
    ],
    "feet": [
-    48.0,
-    164.0,
+    36.2,
+    188.8,
     189.8
    ],
    "bell": [
@@ -1927,6 +2045,10 @@
    "strike": [
     187,
     187
+   ],
+   "look": [
+    130,
+    51
    ]
   },
   "blood_harbinger": {
@@ -2070,6 +2192,31 @@
     190.0
    ]
   },
+  "candle_wight": {
+   "body": [
+    48.5,
+    -23.2,
+    186.5,
+    190.0
+   ],
+   "bar": [
+    117.5,
+    -23.2
+   ],
+   "hit": [
+    186.5,
+    83.4
+   ],
+   "core": [
+    117.5,
+    83.4
+   ],
+   "feet": [
+    48.5,
+    163.5,
+    190.0
+   ]
+  },
   "cinder_basilisk": {
    "body": [
     1.2,
@@ -2134,27 +2281,27 @@
   },
   "coil_archer": {
    "body": [
-    10.0,
-    12.2,
-    216.8,
-    188.8
+    6.0,
+    4.2,
+    215.8,
+    190.0
    ],
    "bar": [
-    113.4,
-    12.2
+    110.9,
+    4.2
    ],
    "hit": [
     151,
     177
    ],
    "core": [
-    113.4,
-    100.5
+    110.9,
+    97.1
    ],
    "feet": [
-    47.5,
-    176.5,
-    188.8
+    13.5,
+    150.2,
+    190.0
    ],
    "strike": [
     190,
@@ -2163,6 +2310,10 @@
    "nock": [
     208,
     167
+   ],
+   "look": [
+    110,
+    54
    ]
   },
   "crescent_samurai": {
@@ -2217,6 +2368,31 @@
    "strike": [
     190,
     182
+   ]
+  },
+  "crypt_bat": {
+   "body": [
+    -15.8,
+    -19.8,
+    219.8,
+    178.5
+   ],
+   "bar": [
+    102.0,
+    -19.8
+   ],
+   "hit": [
+    219.8,
+    79.3
+   ],
+   "core": [
+    102.0,
+    79.3
+   ],
+   "feet": [
+    92.8,
+    117.2,
+    178.5
    ]
   },
   "dire_wolf": {
@@ -2608,6 +2784,31 @@
     190.0
    ]
   },
+  "glacier_lynx": {
+   "body": [
+    4.5,
+    26.5,
+    219.5,
+    190.0
+   ],
+   "bar": [
+    112.0,
+    26.5
+   ],
+   "hit": [
+    219.5,
+    108.2
+   ],
+   "core": [
+    112.0,
+    108.2
+   ],
+   "feet": [
+    39.2,
+    179.0,
+    190.0
+   ]
+  },
   "goblin_archer": {
    "body": [
     43.2,
@@ -2730,6 +2931,56 @@
    "feet": [
     83.5,
     125.8,
+    190.0
+   ]
+  },
+  "gravedigger": {
+   "body": [
+    49.5,
+    6.5,
+    191.8,
+    190.0
+   ],
+   "bar": [
+    120.7,
+    6.5
+   ],
+   "hit": [
+    191.8,
+    98.2
+   ],
+   "core": [
+    120.7,
+    98.2
+   ],
+   "feet": [
+    51.2,
+    158.5,
+    190.0
+   ]
+  },
+  "hoar_yeti": {
+   "body": [
+    22.5,
+    24.5,
+    198.2,
+    190.0
+   ],
+   "bar": [
+    110.3,
+    24.5
+   ],
+   "hit": [
+    198.2,
+    107.2
+   ],
+   "core": [
+    110.3,
+    107.2
+   ],
+   "feet": [
+    61.5,
+    174.5,
     190.0
    ]
   },
@@ -3225,6 +3476,31 @@
     190.0
    ]
   },
+  "pallbearer": {
+   "body": [
+    48.2,
+    -36.8,
+    212.5,
+    190.0
+   ],
+   "bar": [
+    130.3,
+    -36.8
+   ],
+   "hit": [
+    212.5,
+    76.6
+   ],
+   "core": [
+    130.3,
+    76.6
+   ],
+   "feet": [
+    65.2,
+    160.8,
+    190.0
+   ]
+  },
   "prism_scorpion": {
    "body": [
     16.0,
@@ -3627,6 +3903,31 @@
     151.0
    ]
   },
+  "snapvine": {
+   "body": [
+    -5.8,
+    -18.2,
+    210.0,
+    190.0
+   ],
+   "bar": [
+    102.1,
+    -18.2
+   ],
+   "hit": [
+    210.0,
+    85.9
+   ],
+   "core": [
+    102.1,
+    85.9
+   ],
+   "feet": [
+    15.8,
+    156.2,
+    190.0
+   ]
+  },
   "sol": {
    "body": [
     45.0,
@@ -3711,6 +4012,31 @@
    "feet": [
     82.8,
     126.2,
+    190.0
+   ]
+  },
+  "sporecap_hermit": {
+   "body": [
+    22.2,
+    -20.8,
+    215.8,
+    190.0
+   ],
+   "bar": [
+    119.0,
+    -20.8
+   ],
+   "hit": [
+    215.8,
+    84.6
+   ],
+   "core": [
+    119.0,
+    84.6
+   ],
+   "feet": [
+    67.2,
+    155.0,
     190.0
    ]
   },
@@ -4034,6 +4360,31 @@
    "low": [
     216.8,
     154.5
+   ]
+  },
+  "tusk_harpooner": {
+   "body": [
+    1.5,
+    32.2,
+    225.0,
+    190.0
+   ],
+   "bar": [
+    113.2,
+    32.2
+   ],
+   "hit": [
+    225.0,
+    111.1
+   ],
+   "core": [
+    113.2,
+    111.1
+   ],
+   "feet": [
+    53.5,
+    158.0,
+    190.0
    ]
   },
   "veiled_seraph": {
@@ -4591,22 +4942,28 @@
    "briar_warden",
    "bronze_herald",
    "burrhog",
+   "candle_wight",
    "cinder_drake",
    "coil_archer",
    "crown_sentinel",
+   "crypt_bat",
    "dire_wolf",
    "fire_wisp",
    "frost_seer",
    "ghoul",
+   "glacier_lynx",
    "goblin_archer",
    "goblin_outrider",
    "goblin_sapper",
    "goblin_scout",
    "goblin_shaman",
+   "gravedigger",
+   "hoar_yeti",
    "hollow_strider",
    "lantern_eel",
    "moon_duelist",
    "orc_warrior",
+   "pallbearer",
    "quarry_guard",
    "reed_hydra",
    "reef_widow",
@@ -4615,9 +4972,12 @@
    "root_ox",
    "salt_imp",
    "skeleton_guard",
+   "snapvine",
+   "sporecap_hermit",
    "sun_knight",
    "thorn_elder",
-   "thorn_sentinel"
+   "thorn_sentinel",
+   "tusk_harpooner"
   ],
   "big": [
    "abyss_leviathan",

@@ -146,6 +146,10 @@ A parented creature can replace the wind-up and strike columns with an optional 
 
 Poses only draw. Hits still come from the `strike` point and the attack timing, so pin `points` when new art would move them.
 
+### Light attack pose
+
+The four giants (Dusk Wyrm, Wraith Knight, Hollow Gaze, Veiled Seraph) carry a `light` map beside `prepare` and `motion`. `name` is the on-screen label. `wind` and `hit` give `[degrees, dx, dy]` per bone at full wind-up and at contact, blended by `RigDetail.light`. Lead with a limb the heavy strike does not, and move joined parts together so no gap opens. Simulate in Rig Studio takes turns between the heavy strike and this one.
+
 ### Close-up layers and phase swaps
 
 A creature with `colossal` phases can change parts between phases and carry sharper art for its crops. Both are optional.

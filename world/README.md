@@ -19,6 +19,12 @@ Both use the same canvas renderer and packed manifest.
 
 Only `World.area(m)` turns metres into an area, for enemies, music, effects and scenery alike. `World.biome(m)` is the biome the hero is in, which changes once the blend has finished. `World.middle(index)` is the middle of a biome's first area. Never work out an area from `length` anywhere else.
 
+**Waiting areas.** `held` in rig/master.json lists finished areas, in road order, whose region is not converted yet. They are packed but no one meets them. Open the studio or the game with `?held` to put them after the opening (Thornwood: 4–7 km, Crypt: 7–10 km). To release one, move its line to `opening` and its ID to `route`.
+
+**Long areas.** Two optional rig fields apply only to areas of 500 m or more. `later` holds a `palette` and `slots` that take over halfway, blended like a boundary. `landmark` names one grove part that stands alone in the middle.
+
+A hero's grave is a tombstone drawn by the same renderer, not a layer part. The game passes the screen x of each one in `graves` to `World.draw`. Tick Grave in the studio to preview it in any biome.
+
 ## Shared conventions
 
 The camera travels six logical pixels per metre. Layer speed is a fraction of camera speed. Step is spacing in logical pixels. Lift is a fraction of ground height above the walking line. Each motif draws around a local base at (0, 0). Keep new shapes inside their layer's overscan in world.js. Add a new motif to that layer's parts list and drawing function together.
