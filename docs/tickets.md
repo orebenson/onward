@@ -42,6 +42,14 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 
 - None.
 
+## Workflow queue
+
+How agents build the game. Scope agreed with the owner on 2026-12-22.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. Art stays paused: no creature is drawn or changed, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
+
 ## Region rework queue
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [region rework plan](plans/region-rework.md#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-ticket), updates any bot scenario it changes and loads an old save. Art tickets are blocked while art and new creatures are paused.
@@ -81,6 +89,15 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 | REG-21 | P2 | Open | REG-09 | Opus | Gear pacing. All ordinary gear can drop by about 2.1 km and there are 27 bosses per 25 km instead of 50. Spread gates and drops over the regions. Proof: every region offers new gear before its gate on most seeds. |
 | REG-22 | P2 | Open | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded in the [region plan](plans/region-rework.md). |
 
+## Bug queue
+
+Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats land, so they are balanced once.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| BUG-01 | P1 | Open | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Agree the feel with the owner before tuning. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
+| BUG-02 | P1 | Open | REG-04, REG-08 | Opus | Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph. Today every blow there is a heavy that takes a share of max HP and ignores guard. Settle Open question 10 first. Proof: `gearAudit` shows defence gear losing a smaller share of HP to them. |
+
 ## Dungeon music queue
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [dungeon music plan](plans/dungeon-music.md#dungeon-music-plan). They need no art or REG ticket and can start any time. The builder cannot hear audio, so every PR must pass these checks:
@@ -91,7 +108,7 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| MUS-01 | P2 | Open | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table in the [music plan](plans/dungeon-music.md). |
+| MUS-01 | P2 | Complete | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table in the [music plan](plans/dungeon-music.md). |
 | MUS-02 | P2 | Open | MUS-01 | Opus | Instruments: drone, pad, organ, bell, lute, war drum and the shared reverb. Not used in play yet. Proof: each renders cleanly alone. One reverb per audio context, and voices are released. |
 | MUS-03 | P2 | Open | MUS-02 | Opus | Nine palettes, the area map and four-bar palette changes. Explore and fight states use the new sound. Proof: all 12 areas resolve to a palette, unknown names fall back safely, and a fast walk through all 12 never lurches mid-phrase. |
 | MUS-04 | P2 | Open | MUS-03 | Opus | Boss, phase 2, final stand and kill states. Proof: each boss keeps a stable, distinct theme, the heartbeat stays audible and boss peaks do not clip with sound effects on. |
@@ -101,7 +118,7 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 
 Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creature briefs and generation checks: [enemy art plan](plans/enemy-art.md). Keep hit timing, difficulty, rewards, controls, save fields and unlocks unchanged. Drawing reads the [timing contract](engineering.md#timing-contract) and decides nothing.
 
-**Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The remaining close-up creatures are frozen poses with moving cut-outs. Read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
+**Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The remaining close-up creatures are frozen poses with moving cut-outs. Read the [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
@@ -113,7 +130,7 @@ Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creatur
 | ART-03 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
 | ART-04 | P2 | Complete | ART-00c, ART-02 | Opus | See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
-| ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
+| ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 | ART-07 | P2 | Paused | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-08 | P2 | Paused | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-09 | P2 | Paused | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |

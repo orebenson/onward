@@ -6,9 +6,11 @@ Onward is a portrait, mobile-first canvas RPG with no build step. This file is t
 
 Run this when the owner says "resume work on onward" or anything similar. Everything needed is in this repo and on GitHub, never in an old chat.
 
+Start tickets only when the owner asks for work to resume or names one. In a conversation about ideas, workflow or tidying up, do just that and leave the queue alone. If the owner says stop, stop subagents, push their work with a handoff note and wait.
+
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
 2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
-3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/backup/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
+3. **Pick.** A ready P0 ticket comes first. Then finish interrupted work. Read its handoff note with `git log -5 origin/feature/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
 4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
 5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
 6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
@@ -16,9 +18,9 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
 
 ## Ticket cycle
 
-1. **Claim.** Branch from `origin/main` and push `backup/<ticket>` (for example `backup/reg-00`) before the first edit, with an empty claim commit.
+1. **Claim.** Branch from `origin/main` and push `feature/<ticket>` (for example `feature/reg-00`) before the first edit, with an empty claim commit.
 2. **Build** the one outcome in the ticket row. Follow [how to take one ticket](docs/tickets.md#how-to-take-one-ticket).
-3. **Checkpoint** after every step, and before any long test run or subagent wait. Commit even when broken, push to `backup/<ticket>`, and end the commit message with a handoff note:
+3. **Checkpoint** after every step, and before any long test run or subagent wait. Commit even when broken, push to `feature/<ticket>`, and end the commit message with a handoff note:
    ```
    Done: what works
    Left: what remains
@@ -27,18 +29,18 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
    ```
 4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
 5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
-6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `backup/<ticket>` and merge it. GitHub then deletes the branch. If your environment dictates another PR branch, use that and still checkpoint to `backup/<ticket>`.
+6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
 
 An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
-To resume a backup branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Backup branches are unverified work.
+To resume a ticket branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Unmerged branches are unverified work.
 
 ## New ideas and bugs
 
 Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
 
-1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once, so an interruption cannot lose it.
+1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once (from `feature/idea-<name>`, since a ticket's own branch name means work has started), so an interruption cannot lose it.
 2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
 3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
    - what the player sees and feels, and why the owner wants it
@@ -96,7 +98,8 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 ### Git
 
 - Merge as you go, one PR per ticket.
-- Push to `backup/<ticket>` normally. The owner allows force-pushing a `backup/` branch when necessary, and no other branch. If a force push is blocked, continue on `backup/<ticket>-2`.
+- Every ticket uses one branch, `feature/<ticket>` in lower case, for checkpoints and its PR. Work without a ticket uses `feature/<short-name>`. The owner approves pushing these. Push normally, never force.
+- Every branch ends in a merged PR, which deletes it. If a ticket is retired or dropped partway, revert what should not ship, mark the row Retired and merge the rest (measurements, notes, tests) the same way.
 - Rebuild generated files (`rig/index.html`, manifests, the STATUS block) after a merge. Never resolve them by picking a side.
 - Cloud agents may be refused when deleting remote branches. List leftovers in STATUS for the owner.
 
