@@ -142,7 +142,7 @@ function regionStats(id,p,at,kind){
 function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))?.end??Infinity)-1}
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
-const OLD_SHIFT=1500;
+const OLD_SHIFT=2000;
 const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:G.dist-OLD_SHIFT;
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
