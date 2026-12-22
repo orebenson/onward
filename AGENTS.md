@@ -29,18 +29,21 @@ Start tickets only when the owner asks for work to resume or names one. In a con
    ```
 4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
 5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
-6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
+6. **Merge** latest main (`python3 tools/merge_main.py` settles the usual conflicts), rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
 
 An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
 To resume a ticket branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Unmerged branches are unverified work.
 
-## Improvement suggestions
+## Improve the process as you go
 
-Only when the owner asks. Never offer them on your own after a ticket: waiting for an answer holds up the queue.
+Owner, 2026-12-22: the dev process should keep improving itself.
 
-When asked, give up to three, most valuable first, from what really happened: wasted tokens or time, unclear or wrong docs, rework, or game and code improvements. One line each with the change and what it saves or improves. Then ask before acting. A small docs or workflow change gets its own PR, anything larger becomes a ticket, and a game idea goes through the [Q&A](#new-ideas-and-bugs). Drop what the owner declines.
+- **Watch.** Check subagents' pushed branches and reports while they run. Note repeated work, recurring blockers, slow steps and wasted tokens.
+- **Ask them.** End every subagent brief with: report any friction you hit that a script, doc line or test change would prevent.
+- **Fix it.** When something costs time twice, automate it or document it in a small PR of its own, without waiting to be asked. Keep the fix smaller than what it saves, never weaken a check, and tell the owner in one line.
+- **Scope.** This covers the workflow, tools and docs only. Game ideas still go through the [Q&A](#new-ideas-and-bugs); anything large becomes a ticket.
 
 ## New ideas and bugs
 
@@ -64,6 +67,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 
 ## Subagents
 
+- Run at most two at once (owner, 2026-12-22), for example one region and one art ticket.
 - Use them for tickets that do not depend on each other. Give each its own git worktree, ticket branch and scratch folder.
 - Use the model in the ticket's Model column. When writing a ticket, choose Opus (or the strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes. If you are a weaker model than the ticket names, hand it to a subagent on the right one.
 - Give each subagent the ticket ID, this file, its branch and the proof it must return. Each one claims and checkpoints like any agent.
