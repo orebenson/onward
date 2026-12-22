@@ -458,7 +458,7 @@
    "windup": 0.89,
    "recovery": 0.56,
    "cooldown": 1.24,
-   "power": 1.48,
+   "power": 1.7,
    "frontExtent": 132,
    "style": "pounce",
    "secondMove": "flurry",

@@ -239,7 +239,7 @@ function recoverGraves(){
   if(practice||!found.length)return;
   S.graves=S.graves.filter(g=>g.dist>G.dist);
   for(const g of found)for(const k of g.gear)S.fresh[k]=1;
-  S.dist=G.dist;save();renderLook();
+  S.dist=safeDist();save();renderLook();
   toast("Gear recovered! Put it back on in GEAR","#ffdc92");G.toastT=4;sfx("crit");
 }
 const lookIcons={};let lookIO=null;

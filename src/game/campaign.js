@@ -115,6 +115,7 @@ function spawnEncounter(dt){
     if(rig&&G.moon>0)return;
     const boss=makeEnemy(lvlHere()+1,true,rig||undefined);
     if(!boss)return;
+    boss.crossing=G.nextBoss;
     if(rig){
       if(!S.chapter.pending&&!beginChapterSlot(G.nextBoss))return;
       boss.chapterAt=G.nextBoss;
@@ -256,5 +257,5 @@ function update(dt){
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);G.dodgeFlash=Math.max(0,(G.dodgeFlash||0)-dt);
   updateFx(dt);
-  S.dist=G.dist;
+  S.dist=safeDist();
 }

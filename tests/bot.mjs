@@ -4207,6 +4207,78 @@ async function perkTrial(){
   out.tooltips=Object.values(PERK).map(p=>p.note);
   return out;
 }
+// REG-04: every region boss through a campaign save: where it stands, a reload in the fight, a death, the grave, the retry and the win.
+async function regionBosses(page,base){
+  const ready=()=>page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000});
+  const reload=async()=>{ // keeps the save as it is now; the page would write once more on close
+    await page.evaluate(()=>{localStorage.test_save=localStorage.getItem(KEY);resetting=true});
+    await page.evaluate(()=>localStorage.setItem(KEY,localStorage.test_save));
+    await page.goto(base);await ready();
+  };
+  const plan=await page.evaluate(()=>{
+    const {check}=bot,combat=RIG.manifest.combat,ats=Object.keys(REGION_BOSSES).map(Number),end=REGIONS.at(-1).end;
+    check(ats.every(at=>at%500===0&&combat[REGION_BOSSES[at]].unlock===at),"Crossing and unlock distance differ");
+    check(REGIONS.every(r=>r.bosses[r.end]),"Region without a gate");
+    const heights=ats.map(at=>{const id=REGION_BOSSES[at];return +(bossScale(id,combat[id])*(RIG.master.ground[1]-rigPt(id,"bar")[1])/(RIG.master.ground[1]-rigPt("samurai","bar")[1])).toFixed(2)});
+    check(heights.every((h,i)=>!i||h>heights[i-1]),"Bosses do not grow "+heights);
+    // On the old road each boss keeps the crossing its Bestiary card names, and none of the region bosses returns.
+    const legacy=RIG.manifest.enemies.big.filter(id=>!combat[id].chapter&&combat[id].unlock>end);
+    for(const id of legacy){G.dist=combat[id].unlock;S.chapter=chapterState({cleared:G.dist===15000?1:0});check((chapterBoss(G.dist)||enemyRig(true))===id,id+" is not at "+G.dist)}
+    check(legacy.length+ats.length===27,"Boss count "+legacy.length);
+    S.best=1;renderBeast();
+    const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent);
+    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" Appears at "+at/1000+" km","Bestiary "+cards[i]));
+    const weapon=RIG.manifest.slots.weapon.find(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
+    S.chapter=chapterState();S.own["weapon|"+weapon]=1;
+    return {ats,heights,weapon,bosses:REGION_BOSSES};
+  });
+  const out={};
+  for(const [i,at] of plan.ats.entries()){
+    const arg={at,rig:plan.bosses[at],weapon:plan.weapon,next:plan.ats[i+1]??at+500};
+    await page.evaluate(async({at,weapon})=>{await rigLoad(weapon);S.graves=[];S.fresh={};S.look=lookSanitize({...S.look,weapon});S.best=S.dist=G.dist=at-3;save()},arg);
+    await reload();
+    out[at]=await page.evaluate(({at,rig})=>{
+      const {check,until,step}=bot;
+      check(G.nextBoss===at,"Next boss "+G.nextBoss+" before "+at);
+      G.nextSpawn=Infinity;until(()=>G.enemies.length,30);
+      const e=G.enemies[0];check(e.boss&&e.rig===rig&&G.enemies.length===1,"Boss at "+at+": "+e.rig);
+      const stood=G.dist;const safe=()=>G.hp=stats.maxHp=1e6;until(()=>safe()&&e.atk>0);for(let i=0;i<30;i++){safe();step()}
+      check(!G.dead&&!G.walk&&G.dist-stood<60,"Walked past "+rig);
+      G.dist+=60;step();save(); // lunges carry a long fight forward
+      check(load().dist<at,"Save passes a living boss "+load().dist);
+      return [rig,e.maxHp,e.dmg,e.xp].join(" ");
+    },arg);
+    await reload();
+    await page.evaluate(({at,rig,weapon})=>{
+      const {check,until}=bot;
+      check(G.nextBoss===at,"Reload skipped "+rig);
+      G.nextSpawn=Infinity;until(()=>G.enemies[0]?.boss,30);
+      check(G.enemies[0].rig===rig,"Another boss after a reload");
+      G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},40);
+      const s=load();
+      check(s.dist===at-500&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
+    },arg);
+    await reload();
+    await page.evaluate(({at,rig,weapon,next})=>{
+      const {check,until}=bot;
+      check(G.dist<at-490&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
+      G.nextSpawn=Infinity;G.dist=at-3;until(()=>G.enemies[0]?.boss,30);
+      check(!S.graves.length&&S.fresh["weapon|"+weapon]&&G.enemies[0].rig===rig,"Grave at "+rig);
+      const e=G.enemies[0],n=S.beast[rig]|0;Math.random=()=>.97;e.plate=0;e.hp=1;heroHit(e,2);
+      check(e.dead&&S.beast[rig]===n+1,"Win over "+rig);
+      G.enemies=[];until(()=>G.dist>at+1,30);
+      check(G.nextBoss===next&&S.dist===G.dist,"After "+rig+": "+G.nextBoss);
+      if(next-at>500){ // a multiple of 500 m without a boss
+        G.dist=at+499.5;G.nextMile=at+500;G.nextSpawn=Infinity;until(()=>G.dist>at+502,30);
+        check(!G.enemies.length&&$("#toast").textContent===at+500+" m","Boss or no milestone at "+(at+500)+": "+G.enemies.length+" "+$("#toast").textContent);
+      }
+      save();
+    },arg);
+    await reload();
+    await page.evaluate(({rig,next})=>bot.check(G.nextBoss===next,rig+" returned after its defeat"),arg);
+  }
+  return {heights:plan.heights,...out};
+}
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
 function regionStatsCheck(){
   const {check}=bot,m=RIG.manifest,small=m.enemies.small.filter(id=>!m.combat[id].greater),END=REGIONS.at(-1).end;
@@ -4478,6 +4550,7 @@ const cases = {
   dodgeWindow,
   contactClock,
   regionStats:regionStatsCheck,
+  regionBosses,
   regionFoes,
   smoke,
   moveOrder,
@@ -4562,7 +4635,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","graveRecovery","regions"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
