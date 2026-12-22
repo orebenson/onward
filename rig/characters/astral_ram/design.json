@@ -1,0 +1,155 @@
+{
+  "source": "750100b70497ffa0b0377978d8b310679e3438e8506fcc8a4d8802625850bf86",
+  "framing": {
+    "scale": 5.6,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        159,
+        177
+      ],
+      "strike": [
+        191,
+        181
+      ],
+      "paw": [
+        140,
+        185
+      ],
+      "horns": [
+        150,
+        84
+      ],
+      "look": [
+        179,
+        92
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "0012e98daa52e45faa7b0fd2f31e34a83b20fcaa09f60741b121e7c68c83e7e6",
+      "result": "pass",
+      "notes": "Four cloven hooves sit below the ram\u2019s arched haunches and curling horn."
+    },
+    "greyscale": {
+      "render": "a4398146a7e9562e8ae82a0de5ac41aa989c86efe90d75277e7a8d486a3e7a69",
+      "result": "pass",
+      "notes": "Dark gaps between horn ridges survive without their gold colour."
+    },
+    "full": {
+      "render": "49d2708df554a538c597cce568c2bf1d241987d7279cd7e21806ccaa1529c34f",
+      "result": "pass",
+      "notes": "Scalloped locks wrap the shoulder beneath a segmented spiral."
+    },
+    "phone": {
+      "render": "f9ffc9aec2cb6eb3de1a446c72e7aa3d48c81b044ba5606b87f6d25524afb4c1",
+      "result": "pass",
+      "notes": "The lowered eye, cyan forehead star and split nose face the charge."
+    },
+    "before-after": {
+      "render": "13fa72806a1ab31bf99b7ca18784c3a67c09a7887c55782acc57caec9e4ab25f",
+      "result": "pass",
+      "notes": "The old triangular horn gives way to a curled sheath with a recessed inlay."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "An arcing second horn encloses a narrow gap"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C1",
+          "what": "Four separate flared soles under bent hocks"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Gold sheaths wrap around a deeply set star"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Layered lilac locks overlap the haunch behind the horn"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Ankle cuffs wrap above a cloven hoof with two reflected highlights"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Bright curling segments sit forward of the shadowed horn socket and the darker distant arc"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Fleece bunches into hooked overlapping locks with soft hooked shadows"
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Thin edge glints trace the cut rims of the horn segments"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "The forehead setting sits over the inset eye behind the broad muzzle"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "A sloped cheek leads the eye to the dark projecting nose"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Interlocking segments replace the old yellow triangle"
+        },
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "The rear now has two jointed hocks and distinct cuffed split hooves"
+        }
+      ]
+    }
+  }
+}

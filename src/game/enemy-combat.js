@@ -370,7 +370,12 @@ const heroFront=()=>G.hx+(bodyFront(S.look)??30)*RIG_K;
 function actorShift(e,pose,t,focused){
   const M=new DOMMatrix(),s=e.size,flight=e.p.airborne||e.p.family==="flying";
   if(flight)M.translateSelf(0,(e.boss?-8:-15)+Math.sin(t*5+e.seed)*5);
-  if(e.move==="pounce"||e.move==="dash")M.translateSelf((e.rig==="astral_ram"?RAM_RUSH/e.size*Math.max(0,pose):0)+14*pose,e.rig==="root_ox"||e.rig==="astral_ram"?0:-Math.max(0,pose)*10);
+  if(e.rig==="astral_ram"&&e.move==="pounce"){
+    // Four planted hooves through compression. Only the airborne bound moves
+    // forward, landing flat at the same rush distance on the contact frame.
+    const bound=Math.max(0,pose);
+    M.translateSelf((RAM_RUSH/e.size+14)*bound,-9*Math.sin(Math.PI*bound));
+  }else if(e.move==="pounce"||e.move==="dash")M.translateSelf(14*pose,e.rig==="root_ox"?0:-Math.max(0,pose)*10);
   M.translateSelf(0,-leapNow(e)/s);
   if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
   if(!focused&&e.style==="slam")M.translateSelf(0,Math.min(0,pose)*12);
