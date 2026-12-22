@@ -265,7 +265,6 @@ function choirPulse(){
   choir.t=.6;if(--choir.left<=0)G.choir=null;
 }
 const healGain=()=>S.look.armour==="mosswing"?1.25:S.look.armour==="undying_king"&&G.hp<stats.maxHp*.35?1.5:1;
-const BOSS_ADDS_FROM=1500; // plan step 5: past the heavies gate, a boss calls its swarm once when it enters phase 2
 function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
   if(e.plate<=0){
@@ -277,6 +276,7 @@ function plateHit(e,d,wear=1){
   }
   return Math.max(1,Math.round(d*Math.min(1,PLATE_TAKEN+stats.pierce)));
 }
+// Called by a Summoner elite, and once by a boss when it enters phase 2 (plan step 5).
 function summon(e){
   const ids=swarmRigs();
   if(!ids.length)return;
@@ -471,7 +471,7 @@ function updateFx(dt){
   G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);
   G.counterT=Math.max(0,(G.counterT||0)-dt);if(!G.reveal){moonUpdate(dt);lootUpdate(dt)}musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
   G.streakT=Math.max(0,(G.streakT||0)-dt);
-  for(const e of G.enemies)if(e.boss&&!e.colossal&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&G.dist>=BOSS_ADDS_FROM)summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
+  for(const e of G.enemies)if(e.boss&&!e.colossal&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&effectOn("adds"))summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   for(const e of G.enemies)if(e.boss&&e.p2&&e.dead<=0&&!reducedEffects&&(e.ember=(e.ember||0)-dt)<=0){e.ember=.07;burst(e.x+rnd(-30,30)*e.size,GY-rnd(10,90)*Math.min(e.size,1.6),"#ff7a2a",1)} // ember aura
   if(G.bossCard&&(G.bossCard.t+=dt)>=BOSS_INTRO)G.bossCard=null;
   for(const f of G.floats){f.t+=dt;f.y-=28*dt}G.floats=G.floats.filter(f=>f.t<1);

@@ -23,9 +23,9 @@ function die(){
 }
 
 const MAX_LIVE=6; // was 4: room for a full pile plus shooters
-// Swarms (difficulty plan step 3): from 1.5 km some waves are eight weak copies of one quick foe. Each hit can only kill
+// Swarms (difficulty plan step 3): some waves are eight weak copies of one quick foe. Each hit can only kill
 // one, so single-target builds feel slow here and area specials shine; a stacked hero still mows them down.
-// Blood Moon: past MOON_FROM metres a timer counts down in game seconds (first one MOON_FIRST s after crossing the line,
+// Blood Moon: once regions switch it on, a timer counts down in game seconds (first one MOON_FIRST s after that metre,
 // then a random MOON_GAP after each moon sets). It waits while a boss is alive, never runs in Practice and is not saved.
 function moonUpdate(dt){
   G.moonA=(G.moonA||0)+((G.moon?1:0)-(G.moonA||0))*Math.min(1,dt*1.5);
@@ -34,12 +34,12 @@ function moonUpdate(dt){
     if((G.moon-=dt)<=0){G.moon=0;G.moonIn=rnd(...MOON_GAP);toast("The blood moon sets","#ffb3b3");G.toastT=2.5}
     return;
   }
-  if(G.dist<MOON_FROM)return;
+  if(!effectOn("moon"))return;
   if(G.moonIn==null)G.moonIn=MOON_FIRST;
   if(G.enemies.some(e=>e.boss)||G.dist>=G.nextBoss&&chapterBoss(G.nextBoss))return;
   if((G.moonIn-=dt)<=0){G.moon=MOON_LEN;sfx("roar");toast("BLOOD MOON RISES! Drops x2","#ff5a5a");G.toastT=3.5;if(!reducedEffects)G.shake=Math.max(G.shake,6)}
 }
-const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
+const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
 const swarmRigs=()=>(regionPool()?.swarm||SWARM_RIGS).filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
 // Introduce each silhouette alone before random packs start forming.
 const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
@@ -141,7 +141,7 @@ function spawnEncounter(dt){
     if(spawnGreater()||spawnSignature())return;
     const roll=Math.random();
     G.swarm=null;
-    const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&swarmRigs();
+    const sw=effectOn("swarms")&&Math.random()<SWARM_CHANCE&&swarmRigs();
     if(sw?.length){G.swarm=pick(sw);G.waveLeft=SWARM_N;G.waveDelay=0;toast("SWARM","#ffcf7a")}
     else G.waveLeft=G.dist>=800&&roll<.12?6:G.dist>=450&&roll<.22?5:G.dist>=300&&roll<.4?4:G.dist>=150&&roll<.6?3:G.dist>=40&&roll<.85?2:1;
     G.waveDelay=0;
@@ -150,7 +150,7 @@ function spawnEncounter(dt){
   if(G.waveDelay>0||live.length>=(G.swarm?SWARM_N:MAX_LIVE))return;
   const previous=live.at(-1);
   const fodder=!G.swarm&&live.length>0&&regionPool()?.fodder.filter(id=>RIG.chars[id]),weak=fodder?.length>0&&Math.random()<FODDER_CHANCE;
-  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):weak?makeEnemy(lvlHere(),false,pick(fodder)):makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
+  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):weak?makeEnemy(lvlHere(),false,pick(fodder)):makeEnemy(lvlHere(),false,undefined,effectOn("elites")&&Math.random()<.12);
   if(!foe)return;
   if(G.swarm)swarmify(foe);
   if(previous){
