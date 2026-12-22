@@ -42,6 +42,14 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 
 - None.
 
+## Workflow queue
+
+How agents build the game. Scope agreed with the owner on 2026-12-22.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. Art stays paused: no creature is drawn or changed, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
+
 ## Region rework queue
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [region rework plan](plans/region-rework.md#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-ticket), updates any bot scenario it changes and loads an old save. Art tickets are blocked while art and new creatures are paused.
@@ -110,7 +118,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creature briefs and generation checks: [enemy art plan](plans/enemy-art.md). Keep hit timing, difficulty, rewards, controls, save fields and unlocks unchanged. Drawing reads the [timing contract](engineering.md#timing-contract) and decides nothing.
 
-**Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The remaining close-up creatures are frozen poses with moving cut-outs. Read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
+**Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The remaining close-up creatures are frozen poses with moving cut-outs. Read the [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
@@ -122,7 +130,7 @@ Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creatur
 | ART-03 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
 | ART-04 | P2 | Complete | ART-00c, ART-02 | Opus | See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
-| ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
+| ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 | ART-07 | P2 | Paused | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-08 | P2 | Paused | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
 | ART-09 | P2 | Paused | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |

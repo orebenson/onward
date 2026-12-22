@@ -6,9 +6,11 @@ Onward is a portrait, mobile-first canvas RPG with no build step. This file is t
 
 Run this when the owner says "resume work on onward" or anything similar. Everything needed is in this repo and on GitHub, never in an old chat.
 
+Start tickets only when the owner asks for work to resume or names one. In a conversation about ideas, workflow or tidying up, do just that and leave the queue alone. If the owner says stop, stop subagents, push their work with a handoff note and wait.
+
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
 2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
-3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/feature/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
+3. **Pick.** A ready P0 ticket comes first. Then finish interrupted work. Read its handoff note with `git log -5 origin/feature/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
 4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
 5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
 6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
@@ -38,7 +40,7 @@ To resume a ticket branch, check it for conflict markers, merge latest main, the
 
 Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
 
-1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once, so an interruption cannot lose it.
+1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once (from `feature/idea-<name>`, since a ticket's own branch name means work has started), so an interruption cannot lose it.
 2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
 3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
    - what the player sees and feels, and why the owner wants it
