@@ -385,6 +385,10 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
 - [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
 
+**Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))
+
+- [ ] **Which bigger savings to make before art resumes?** Ranked options: one pose player, two agents per creature, a shared capture tool, a shared drawing kit, and no longer committing the built Rig Studio page.
+
 **Everything else**
 
 - Endgame tuning after playtests — confirm chapter gates, power budgets, purchase prices, signature guarantee interval and endless difficulty curve against E01 and R11. Scope and controls are decided.

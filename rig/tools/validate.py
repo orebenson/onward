@@ -53,6 +53,7 @@ def test_gate(frozen):
      noise=Image.new('L',size);noise.putdata([rng.choice((0,255)) for _ in range(size[0]*size[1])])
      noise=noise.resize(big.size,Image.Resampling.BICUBIC if smooth else Image.Resampling.NEAREST)
      im=Image.blend(big.convert('RGB'),noise.convert('RGB'),strength).convert('RGBA');im.putalpha(big.getchannel('A'))
+     assert all('most in ' in e for e in rejected(im) if 'coherence' in e or 'gradient' in e)
      assert rejected(im) or rejected(im,'phone'),f'{id} rescued by noise {grain} {smooth} {strength}'
  # Work on scratch rigs. The live art and build outputs stay untouched.
  keep=copy.deepcopy(dict(chars));home=assemble.root
@@ -101,6 +102,11 @@ def test_gate(frozen):
    failures,_=check_designs();assert len(failures)==2 and 'no recorded image inspection' in failures[0],failures
    # The generated template is blank, so copying it unread never passes.
    out=assemble.root/'draft';inspect_large('frost_wyrm',out)
+   assert (out/'frost_wyrm/sheet.png').is_file() and 'sheet' not in load(out/'frost_wyrm/design.json')['views']
+   # Joint faults show in the draft report.
+   wyrm['parents']={'jaw':'tail'};inspect_large('frost_wyrm',out)
+   assert 'rig: jaw pivot disconnected from tail' in load(out/'frost_wyrm/report.json')['issues']
+   wyrm.pop('parents');inspect_large('frost_wyrm',out)
    path=folder/'design.json';shutil.copy(out/'frost_wyrm/design.json',path)
    assert check_designs()[0]
    def accepted():
