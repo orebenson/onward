@@ -676,7 +676,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-04b | GAME-04a | P4b recovery transaction. Implement and test automatic crossing pickup, simultaneous graves, duplicate suppression and reload in fixtures before allowing loss in live play. |
 | GAME-04c | GAME-04b | Activate grave creation, backup and recovery together. Verify the 500 m retry, stacked deaths and boss pending state in a real campaign save. A rollback must restore reserved gear. |
 | GAME-04d | GAME-04c | Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
-| GAME-05a | GAME-00 | P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
+| GAME-05a | GAME-00 | Complete.  P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
 | GAME-05b | GAME-05a, GAME-01b | P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
 | GAME-06b | GAME-06a, GAME-03a | P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
@@ -1132,6 +1132,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-05a Ordinary enemies now come from the current biome's own set of existing rigs (`AREA_FOES` in [enemies.js](../src/game/enemies.js); lineups are a Proposed trial). Unlock distances, wave sizes, spawn gaps, the opening, bosses, field foes and swarms (still one shared list) are unchanged. An area with nothing unlocked uses the whole pool. Added the `areas` scenario.
 - ART-06 compared the three pilots against R5 at 390×844 and recorded pose, contrast, memory and renderer CPU measurements in the rig guide. Shared shape helpers now live in [vec.py](../rig/tools/vec.py). A disposable Hydra rebuild reproduced the same SVG hash, parsed rig and pixels for all 21 parts. No shipped art or combat changes.
 - ART-03 rebuilt [The Colossus](../rig/characters/the_colossus/rig.json). The foot, knuckles, jaw and hanging heart move on the combat clock. The same joint transforms place the warning, strike and spark. Damaged parts persist into the collapse. The four close views held 36.2, 47.5, 45.2 and 34.1 MiB in closeLayers. At 390×844, worldOne checked joint continuity and contact. Samurai, Thorn Lance, Gatebreaker, Glacier Tomb and Noonfall dealt damage in every phase on foot and in flight with both effects settings. At maximum reach a giant blade can still miss one of its alternating openers.
 - Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.

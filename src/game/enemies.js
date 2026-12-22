@@ -5,14 +5,36 @@ function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
 // Ranged stop distances are independent of hero reach. Only the physical silhouette adds reach.
 // Distance gates apply to the rig, not the level roll. Alternate ordinary and command bosses.
 const enemyName=id=>id.replaceAll("_"," ").toUpperCase();
+// Local rigs per biome name. The unlock distances still apply, so later members join on later loops.
+const AREA_FOES={
+  "Emerald Meadows":["burrhog","bandit_raider","briar_warden","ghoul"],
+  "Blossom Vale":["briar_warden","goblin_scout","thorn_sentinel"],
+  "Ember Woods":["orc_warrior","bandit_raider","goblin_archer"],
+  "Amber Reach":["bandit_assassin","burrhog","salt_imp"],
+  "Stormbreak Coast":["goblin_archer","bandit_assassin","salt_imp"],
+  "Frostpeak":["dire_wolf","skeleton_guard","rime_guard","rime_archer"],
+  "Mire Hollow":["ghoul","goblin_shaman","thorn_sentinel"],
+  "The Sunken Crown":["skeleton_guard","ghoul","salt_imp"],
+  "Twilight Grotto":["goblin_shaman","frost_seer","moon_duelist"],
+  "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
+  "Cinder Wastes":["ash_reaver","fire_wisp","orc_warrior"],
+  "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"]};
+function biomeName(){ // the biome under the hero, on the same boundary as the world's colour blend
+  if(typeof worldRig==="undefined")return null;
+  return worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length]?.name;
+}
 function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
   const reserved=boss?Object.values(CHAPTER_RIGS):[];
   const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
   if(!pool.length)return null;
-  if(boss)pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
-  return boss?pool[Math.floor(G.dist/500-1)%pool.length]:pick(pool);
+  if(boss){
+    pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
+    return pool[Math.floor(G.dist/500-1)%pool.length];
+  }
+  const local=pool.filter(id=>AREA_FOES[biomeName()]?.includes(id));
+  return pick(local.length?local:pool); // an unmapped area or one with nothing unlocked keeps the whole pool
 }
 function enemyLoadout(e){
   const id=e.rig,p=RIG.chars[id].parts;
@@ -121,9 +143,9 @@ const BIOME_MOD_FROM=1440;
 const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
 const routeTier=()=>practice||G.dist<TIER_FIRST?0:1+Math.floor((G.dist-TIER_FIRST)/TIER_LEN);
 function biomeMod(){
-  if(practice||G.dist<BIOME_MOD_FROM||typeof worldRig==="undefined")return null;
-  const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length];
-  return BIOME_MOD[b?.name]?{key:BIOME_MOD[b.name][0],text:b.name.toUpperCase()+" · "+BIOME_MOD[b.name][1]}:null;
+  if(practice||G.dist<BIOME_MOD_FROM)return null;
+  const name=biomeName();
+  return BIOME_MOD[name]?{key:BIOME_MOD[name][0],text:name.toUpperCase()+" · "+BIOME_MOD[name][1]}:null;
 }
 // Blood Moon (owner, 2026-12-20: trigger on a combo of distance and a timer): see moonUpdate in campaign.js.
 const MOON_FROM=1000,MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
