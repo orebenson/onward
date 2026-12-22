@@ -40,8 +40,8 @@ def strut(name, a, b, parent, color, w):
 for i, (hip, knee, toe) in enumerate([
     ((63, 128), (21, 106), (2, 188)),
     ((107, 133), (135, 124), (155, 185)),
-    ((68, 133), (47, 120), (33, 189)),
-    ((97, 135), (102, 145), (119, 189)),
+    ((68, 133), (47, 120), (33, 188)),
+    ((97, 135), (102, 145), (119, 188)),
 ]):
     arm = strut('hip'+str(i), hip, knee, None, shell, 18)
     p = joint('leg'+str(i), knee, arm.name)

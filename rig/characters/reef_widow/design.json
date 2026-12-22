@@ -1,5 +1,5 @@
 {
- "source": "506c49278a86ed8b943266a14250ba19e87212fd26abb169713cf77e84394218",
+ "source": "b3dd271f49b5e827bd1bd16662e926c88e95639552f9757395236f9c5fa1b44a",
  "framing": {
   "scale": 5.3,
   "height": null,
@@ -22,27 +22,27 @@
  },
  "views": {
   "silhouette": {
-   "render": "7680f911462ad289c829332e6776b8f5d065536636cfdcd04882b7d3bd5c6ba3",
+   "render": "9e42521a1cf368c27a8022c4cc4691977750d80ae070a5c3e07ac25031ba2791",
    "result": "pass",
    "notes": "Four separate spikes plant under a deep shell. An arch isolates the hook inside edge."
   },
   "greyscale": {
-   "render": "f0755fce7f2668d492c878a9b39f20d75667813e56c37b65ce5d65881360dfa2",
+   "render": "38b2640e9498eae1b9ef51b25b7095ce542a3a2acfe03067c007b7f389a38fbb",
    "result": "pass",
    "notes": "Pale enamel and the bright slanted eye stand apart from the plates. Rib shadows separate the belly."
   },
   "full": {
-   "render": "3b1caaa60904d4e9ba83e0a57582ce52c0fbaea4b856092a021752b9080acc11",
+   "render": "7cb5b93920091b84863f8ec65baad084d2fdf447ff6a78464fce626f57bae4bf",
    "result": "pass",
    "notes": "Three coral tubes project above a shingled mantle. The segmented arm folds over the face."
   },
   "phone": {
-   "render": "7c357b5131f96ddee9e5d5c0d301feba1a79c9ad884f2a7b42b9ef9c30889e37",
+   "render": "78f37c39e51264e8e166b177112f030602bb7449f1f656c562da56491d41fa66",
    "result": "pass",
    "notes": "The glowing eye and three inner teeth of the curved hook survive the reduction."
   },
   "before-after": {
-   "render": "491785d607c0a934ad401513aaff26e8c09db74fd26adaee8b097c8f0123039e",
+   "render": "e15cae57833fde879fb9df5088c27d85b7cfb6746c32011ff7fc68d68f91b696",
    "result": "pass",
    "notes": "The coiled archer base gives way to stilt legs and the straight bow becomes a hinged scythe."
   }
