@@ -28,8 +28,12 @@ canvas{display:block;width:100%}
 #dodge:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
 #atk{position:relative;overflow:hidden;flex:1;margin:0;height:40px;padding:0 6px;border:2px solid #271108;background:linear-gradient(#e0763a,#9b3d17);color:#fff0c8;font:400 17px "Russo One",system-ui,sans-serif;letter-spacing:1px;text-shadow:0 2px #4a1606;box-shadow:0 3px 0 #4a1606;touch-action:manipulation;user-select:none}
 #atk b{display:block;font-weight:400;line-height:22px}
-#stamina{display:block;background:linear-gradient(90deg,transparent calc(100% - 2px),#271108 0) 1px 0/var(--segment) 100%,linear-gradient(#a6fba3,#39c77a) 0 0/var(--fill) 100% no-repeat,#281912;height:8px;border:1px solid #271108}
-#atk.tired{background:#633526;color:#ffcca6}
+#stamina{display:block;position:relative;background:linear-gradient(90deg,transparent calc(100% - 2px),#271108 0) 1px 0/var(--segment) 100%,linear-gradient(var(--hi,#a6fba3),var(--lo,#39c77a)) 0 0/var(--fill) 100% no-repeat,#281912;height:8px;border:1px solid #271108}
+#stamina:after{content:"";position:absolute;left:var(--need);top:-2px;bottom:-1px;width:3px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px #271108}
+#atk.tired{background:#633526;color:#ffcca6;--hi:#ffc06a;--lo:#c8641f}
+#atk.free #stamina{background:linear-gradient(#fff2a8,#f2b52a)} /* solid even on an empty bar: nothing is spent */
+#atk.free #stamina:after{display:none}
+#dodge.resting{filter:brightness(.6)}
 #atk:active{transform:translateY(2px) scale(.985);box-shadow:none;filter:brightness(1.25)}
 #atk.no{animation:nope .25s}
 @keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}

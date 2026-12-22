@@ -53,7 +53,7 @@ function fullscreenFx(){
     c.restore();
   }
 }
-const staminaBar=$("#stamina"),attackButton=$("#atk");
+const staminaBar=$("#stamina"),attackButton=$("#atk"),dodgeButton=$("#dodge");
 staminaBar.style.setProperty("--segment",100*ATTACK_COST/STAMINA_MAX+"%");
 function moveUi(){
   const points=Math.floor(G.stamina),cost=attackCost();
@@ -61,9 +61,12 @@ function moveUi(){
     staminaBar.dataset.cost=cost;
     staminaBar.dataset.points=points;
     staminaBar.style.setProperty("--fill",100*points/STAMINA_MAX+"%");
+    staminaBar.style.setProperty("--need",100*cost/STAMINA_MAX+"%"); // the next swing's threshold; discounts move it
+    attackButton.classList.toggle("free",!cost);
     attackButton.classList.toggle("tired",points<cost);
     attackButton.setAttribute("aria-label","Attack, stamina "+points+" of "+STAMINA_MAX+", costs "+cost);
   }
+  dodgeButton.classList.toggle("resting",G.dodgeT>-DODGE_REST); // same test dodgeTap() refuses on
  // shadow sweeps off a move row as it recharges; only touches rows that are on screen
   for(const r of document.querySelectorAll("#stats [data-mv]")){
     const id=r.dataset.mv,left=G.cd[id]||0,f=left>0?left/moveCd(id):0,k=f.toFixed(2),c=r.firstChild,t=c.nextSibling;
