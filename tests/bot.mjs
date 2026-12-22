@@ -1275,29 +1275,36 @@ async function saveJourney(page,base){
       graves:[{id:2,dist:dist+300,gear:["armour|rootbound"]}],graveId:2,backup:{weapon:"starfall_glaive"}};
     await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},JSON.stringify(old));
     await reload();
-    const died = await page.evaluate(old=>{
-      const {check,until}=bot,at=old.dist+" m: ",pending=old.chapter.pending;
+    const died = await page.evaluate(async old=>{
+      const {check}=bot,at=old.dist+" m: ",pending=old.chapter.pending;
+      // Blows are judged from the drawn weapon, so wait for each foe's art as the game does in real time.
+      const until=async (done,seconds)=>{
+        for(let i=0;i<seconds*30&&!done();i++){bot.step();await Promise.all(G.enemies.map(e=>rigLoad(e.rig)))}
+        check(done(),at+"timed out waiting for "+done);
+      };
+      await Promise.all(["rift_splitter","aether_seraph","starfall_glaive"].map(id=>rigLoad(id)));
       const start=pending?pending-1:old.dist; // a reload steps back to just before a boss that still stands
       check(S.lvl===old.lvl&&S.xp===old.xp&&Object.entries(old.stats).every(([k,v])=>S.stats[k]===v),at+"level or stats");
       check(Math.abs(S.dist-old.dist)<.01&&S.best===old.best,at+"distance "+S.dist);
       check(S.look.weapon==="rift_splitter"&&S.look.armour==="aether_seraph"&&JSON.stringify(S.graves)===JSON.stringify(old.graves),at+"gear or grave");
       check(JSON.stringify(S.chapter)===JSON.stringify(chapterState(old.chapter))&&S.chapter.pending===pending&&S.chapter.cleared===old.chapter.cleared,at+"chapter "+JSON.stringify(S.chapter));
-      // Win the next fight. A pending boss stays up, so only its first wound counts.
-      const total=()=>{let n=S.xp;for(let l=1;l<S.lvl;l++)n+=xpNeed(l);return n},had=total(),from=G.t;
+      // Win the next fight. A pending boss stays up, so only its first wound counts. Balance is not under test:
+      // once a real blow lands on another foe, the next one kills it.
+      const total=()=>{let n=S.xp;for(let l=1;l<S.lvl;l++)n+=xpNeed(l);return n},had=total();
       let boss;
-      until(()=>{
+      await until(()=>{
         G.hp=1e9;attackTap();
         boss=G.enemies.find(e=>e.boss);
+        if(!pending)for(const e of G.enemies)if(e.hp<e.maxHp)e.hp=Math.min(e.hp,1);
         return pending?boss&&boss.hp<boss.maxHp:total()>had;
-      },300);
+      },120);
       if(pending)check(boss.crossing===pending&&S.chapter.pending===pending,at+"wrong pending boss");
-      const fight=+(G.t-from).toFixed(1);
       save();
       const before=load(),worn=["weapon|rift_splitter","armour|aether_seraph"];
       check(before.lvl>=old.lvl&&before.dist>=start-.01,at+"fight lost progress");
       check(Object.keys(old.own).every(k=>before.own[k]),at+"fight lost gear");
       // Die to a real blow.
-      until(()=>{if(G.hp>1)G.hp=1;return G.dead>0},120);
+      await until(()=>{if(G.hp>1)G.hp=1;return G.dead>0},120);
       const s=load(),grave=s.graves.at(-1);
       check(s.graves.length===2&&s.graves[0].id===2&&grave.id===3&&grave.gear.join()===worn.join(),at+"graves "+JSON.stringify(s.graves));
       check(Math.abs(s.dist-(grave.dist-SETBACK))<.01&&(!pending||grave.dist===pending),at+"retry at "+s.dist);
@@ -1305,7 +1312,7 @@ async function saveJourney(page,base){
       check(s.lvl>=before.lvl&&Object.entries(old.stats).every(([k,v])=>s.stats[k]>=v),at+"death lost level or stats");
       check(JSON.stringify(s.chapter)===JSON.stringify(before.chapter)&&s.chapter.cleared===old.chapter.cleared,at+"death changed the chapter");
       resetting=true;
-      return {fight,text:localStorage.getItem(KEY)};
+      return localStorage.getItem(KEY);
     },old);
     await reload();
     const won = await page.evaluate(({old,text})=>{
@@ -1326,12 +1333,12 @@ async function saveJourney(page,base){
       check(now.chapter.cleared===old.chapter.cleared+1&&!now.chapter.pending&&now.chapter.last===pending,at+"win "+JSON.stringify(now.chapter));
       check(now.beast[rig]===(old.beast[rig]||0)+1,at+"Bestiary");
       return rig;
-    },{old,text:died.text});
+    },{old,text:died});
     if(old.chapter.pending){
       await reload();
       await page.evaluate(({pending,cleared})=>bot.check(S.chapter.cleared===cleared+1&&!S.chapter.pending&&G.nextBoss>pending,"Beaten boss came back"),old.chapter);
     }
-    report.push({dist,fight:died.fight,...(won&&{boss:won})});
+    report.push({dist,...(won&&{boss:won})});
   }
   return report;
 }
