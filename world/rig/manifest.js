@@ -45,6 +45,18 @@ const worldRig = {
     {
       "biome": "ossuary",
       "length": 1000
+    },
+    {
+      "biome": "tundra",
+      "length": 1000
+    },
+    {
+      "biome": "whalebone",
+      "length": 1000
+    },
+    {
+      "biome": "jotun",
+      "length": 1000
     }
   ],
   "route": [
@@ -112,7 +124,9 @@ const worldRig = {
         "cathedral",
         "catacomb",
         "capridge",
-        "thorncrown"
+        "thorncrown",
+        "iceberg",
+        "jotunfort"
       ]
     },
     "grove": {
@@ -153,7 +167,17 @@ const worldRig = {
         "bramble",
         "giantrose",
         "briargate",
-        "hearttree"
+        "hearttree",
+        "whaleribs",
+        "longship",
+        "floe",
+        "fishrack",
+        "leviathanskull",
+        "stavehall",
+        "runestone",
+        "coldfire",
+        "jotunhead",
+        "jotunking"
       ]
     },
     "edge": {
@@ -1630,6 +1654,231 @@ const worldRig = {
         }
       },
       "eclipse": 0.6
+    },
+    "whalebone": {
+      "name": "Whalebone Bay",
+      "palette": [
+        "4a4d92",
+        "ffc4a6",
+        "a992bd",
+        "8d88b4",
+        "60719b",
+        "3b3558",
+        "7f6b8b",
+        "ffdccf",
+        "fff3ec",
+        "a4b9d9",
+        "576993",
+        "2a2c50"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "cloud",
+            "mist"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "iceberg",
+            "iceberg",
+            "glacier"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "longship",
+            "whaleribs",
+            "whaleribs",
+            "floe",
+            "floe",
+            "fishrack"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "bones",
+            "pebbles",
+            "ice"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "snow"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "flakes"
+          ],
+          "scale": 1.05,
+          "density": 0.8
+        }
+      },
+      "landmark": "leviathanskull",
+      "later": {
+        "palette": [
+          "2c3478",
+          "f2949c",
+          "7c74ae",
+          "646a9c",
+          "485a88",
+          "2a2a50",
+          "5c628f",
+          "d6e4ff",
+          "edf4ff",
+          "86a8d2",
+          "4a5c8a",
+          "22264a"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "whaleribs",
+              "longship",
+              "floe",
+              "pine",
+              "floe",
+              "monolith"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.25
+    },
+    "jotun": {
+      "name": "Jotun Hold",
+      "palette": [
+        "11174a",
+        "57cdb0",
+        "47699f",
+        "375488",
+        "2a3f6f",
+        "171b42",
+        "40538c",
+        "b4f7e0",
+        "dcf3f7",
+        "6da6c2",
+        "41528a",
+        "1a1f44"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "aurora",
+            "stars",
+            "aurora"
+          ],
+          "scale": 1.2,
+          "density": 0.9
+        },
+        "skyline": {
+          "parts": [
+            "jotunfort",
+            "jotunfort",
+            "peak"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "stavehall",
+            "runestone",
+            "pine",
+            "jotunhead",
+            "coldfire",
+            "pine"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "pebbles",
+            "bones",
+            "ice"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "snow"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "flakes",
+            "sparks"
+          ],
+          "scale": 1.05,
+          "density": 0.85
+        }
+      },
+      "landmark": "jotunking",
+      "later": {
+        "palette": [
+          "1c1250",
+          "b48be6",
+          "5c5aa4",
+          "4a4a8c",
+          "373a70",
+          "1d1846",
+          "4f4b8e",
+          "e0ccff",
+          "eae8fb",
+          "8d95cf",
+          "4b4c86",
+          "1e1a44"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "runestone",
+              "jotunhead",
+              "coldfire",
+              "stavehall",
+              "monolith",
+              "coldfire"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.35
     }
   }
 };

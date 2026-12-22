@@ -504,6 +504,19 @@
    "cooldown": 0.82,
    "power": 1
   },
+  "glacier_lynx": {
+   "family": "glacier_lynx",
+   "held": true,
+   "style": "pounce",
+   "unlock": 10000,
+   "scale": 1.08,
+   "health": 0.95,
+   "speed": 1.45,
+   "windup": 0.5,
+   "recovery": 0.42,
+   "cooldown": 1.0,
+   "power": 1.0
+  },
   "goblin_archer": {
    "family": "small",
    "style": "arrow",
@@ -576,6 +589,19 @@
    "recovery": 0.46,
    "cooldown": 1.05,
    "power": 1.2
+  },
+  "hoar_yeti": {
+   "family": "hoar_yeti",
+   "held": true,
+   "style": "chop",
+   "unlock": 12000,
+   "scale": 1.55,
+   "health": 1.6,
+   "speed": 0.75,
+   "windup": 0.8,
+   "recovery": 0.6,
+   "cooldown": 1.3,
+   "power": 1.4
   },
   "hollow_gaze": {
    "family": "hollow_gaze",
@@ -1148,6 +1174,19 @@
    "secondMove": "slam",
    "signature": "storm",
    "airborne": false
+  },
+  "tusk_harpooner": {
+   "family": "tusk_harpooner",
+   "held": true,
+   "style": "dash",
+   "unlock": 11000,
+   "scale": 1.25,
+   "health": 1.3,
+   "speed": 0.95,
+   "windup": 0.66,
+   "recovery": 0.5,
+   "cooldown": 1.15,
+   "power": 1.2
   },
   "veiled_seraph": {
    "family": "veiled_seraph",
@@ -2733,6 +2772,31 @@
     190.0
    ]
   },
+  "glacier_lynx": {
+   "body": [
+    4.5,
+    26.5,
+    219.5,
+    190.0
+   ],
+   "bar": [
+    112.0,
+    26.5
+   ],
+   "hit": [
+    219.5,
+    108.2
+   ],
+   "core": [
+    112.0,
+    108.2
+   ],
+   "feet": [
+    39.2,
+    179.0,
+    190.0
+   ]
+  },
   "goblin_archer": {
    "body": [
     43.2,
@@ -2880,6 +2944,31 @@
    "feet": [
     51.2,
     158.5,
+    190.0
+   ]
+  },
+  "hoar_yeti": {
+   "body": [
+    22.5,
+    24.5,
+    198.2,
+    190.0
+   ],
+   "bar": [
+    110.3,
+    24.5
+   ],
+   "hit": [
+    198.2,
+    107.2
+   ],
+   "core": [
+    110.3,
+    107.2
+   ],
+   "feet": [
+    61.5,
+    174.5,
     190.0
    ]
   },
@@ -4261,6 +4350,31 @@
     154.5
    ]
   },
+  "tusk_harpooner": {
+   "body": [
+    1.5,
+    32.2,
+    225.0,
+    190.0
+   ],
+   "bar": [
+    113.2,
+    32.2
+   ],
+   "hit": [
+    225.0,
+    111.1
+   ],
+   "core": [
+    113.2,
+    111.1
+   ],
+   "feet": [
+    53.5,
+    158.0,
+    190.0
+   ]
+  },
   "veiled_seraph": {
    "body": [
     2.2,
@@ -4825,12 +4939,14 @@
    "fire_wisp",
    "frost_seer",
    "ghoul",
+   "glacier_lynx",
    "goblin_archer",
    "goblin_outrider",
    "goblin_sapper",
    "goblin_scout",
    "goblin_shaman",
    "gravedigger",
+   "hoar_yeti",
    "hollow_strider",
    "lantern_eel",
    "moon_duelist",
@@ -4848,7 +4964,8 @@
    "sporecap_hermit",
    "sun_knight",
    "thorn_elder",
-   "thorn_sentinel"
+   "thorn_sentinel",
+   "tusk_harpooner"
   ],
   "big": [
    "abyss_leviathan",
