@@ -6,6 +6,8 @@ Onward is a portrait, mobile-first canvas RPG with no build step. This file is t
 
 Run this when the owner says "resume work on onward" or anything similar. Everything needed is in this repo and on GitHub, never in an old chat.
 
+Start tickets only when the owner asks for work to resume or names one. In a conversation about ideas, workflow or tidying up, do just that and leave the queue alone. If the owner says stop, stop subagents, push their work with a handoff note and wait.
+
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
 2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
 3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/feature/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
