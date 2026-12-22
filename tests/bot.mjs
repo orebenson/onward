@@ -3643,7 +3643,21 @@ async function abyssFoes(){
         const tip=RigDetail.point(rig,"hook",[176,181],{clip:"strike",amp:1,beat:1});
         check(Math.hypot(tip[0]-end[0],tip[1]-end[1])<.1,"Hook missed the fixed G4 contact");
       }
-      if(id==="astral_ram")check(e.lowered,"Horns not lowered");
+      if(id==="astral_ram"){
+        check(e.lowered,"Horns not lowered");
+        const rig=RIG.chars[id], pose={clip:"strike",amp:1,beat:1};
+        const [x,y]=RigDetail.point(rig,"head",[215,120],pose);
+        const end=rigPt(id,"strike"), shift=actorShift(e,1,G.t,false);
+        check(Math.hypot((x-end[0])*foeScale(e)+shift.e*e.size-RAM_RUSH,
+                         (y-end[1])*foeScale(e)+shift.f*e.size)<1,"Ram muzzle missed rush contact");
+        for(const beat of [0,.34,.68,1,2]){
+          for(const foot of ["hind","back","fore","front"]){
+            const base=[rig.bones[foot][0],190];
+            const [u,v]=RigDetail.point(rig,foot,base,{...pose,beat});
+            check(Math.hypot(u-base[0],v-190)<.01,foot+" shifted at "+beat);
+          }
+        }
+      }
       while(e.atk<e.wind*.65)advance(.02);
       if(id==="reef_widow")check(e.coils===2,"Second coil");
       if(id==="lantern_eel")check(e.flashed&&G.fx.some(f=>f.k==="flash"),"No flash");
@@ -3695,7 +3709,20 @@ async function mountainFoes(){
       if(id==="crown_sentinel")check(e.feinted&&attackPose(e)>0&&G.hp===stats.maxHp,"Feint");
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
-      if(id==="bronze_herald")check(!e.guarding,"Shield held into the bash");
+      if(id==="bronze_herald"){
+        check(!e.guarding,"Shield held into the bash");
+        const rig=RIG.chars[id],pose=beat=>({clip:"strike",beat,amp:0});
+        const [x,y]=RigDetail.point(rig,"lance",[179,181],pose(1)),[sx,sy]=rigPt(id,"strike");
+        check(Math.hypot(x-sx,y-sy)<.5,"Shield rim missed its field impact");
+        for(const beat of [0,.34,.55,.76,1,1.14,1.45,2]){
+          for(const [boot,left] of [["boot_far",99],["boot_near",36]]){
+            for(const toe of [left,left+52]){
+              const [u,v]=RigDetail.point(rig,boot,[toe,190],pose(beat));
+              check(Math.hypot(u-toe,v-190)<.01,"Sliding Herald sole "+[boot,beat]);
+            }
+          }
+        }
+      }
       if(mode==="dodge")dodgeTap();
       updateFx(1);render();advance(.1);render();
       check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);

@@ -321,11 +321,11 @@ anatomy={
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'east','west','bole','bough','palm','bud','inner','outer','inner_finger','outer_finger','crown'},
  'crown_sentinel':{'boot_far','boot_near','helm','breast','gauntlet','pick'},
- 'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
+ 'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance','crest','standard','elbow','strap_91','strap_111'},
  'reed_hydra':{'roots','reed_far','far1','far2','far3','far4','skull_far','jaw_far','sac_far','reed_near','near1','near2','skull_near','jaw_near','sac_near'},
  'lantern_eel':{'reed_far','roots','reed_near','reeds'},
  'reef_widow':{'mantle','face','shoulder','wrist','hook','hip0','hip1','hip2','hip3','leg0','leg1','leg2','leg3'},
- 'astral_ram':{'hind','fore','hump','head'},
+ 'astral_ram':{'hind','fore','back','front','hind_hock','fore_hock','back_hock','front_hock','ear','tail','hump','head','neck','jaw','horn','far_horn','ruff'},
  'coil_archer':{'coils','torso','hood','bow','draw','elbow','fingers','upper','lower','arrow','cord_upper','cord_lower'},
  'root_ox':{'hind','fore','hump','head'},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','elbow','arm_far','pick','grip_near','grip_far'},
@@ -403,7 +403,7 @@ for id,c in chars.items():
    im=Image.open(parts_dir(id)/(key+'.png'))
    check(im.mode=='RGBA' and im.getbbox() and im.size==tuple(n*S for n in v['size']),key+' cutout')
    check(len(c['motion'].get(v['bone'],[]))==3 and v['bone']==alternates.get(key,key),key+' clip binding')
-   if key.startswith(('fore','hind','foot_','boot_')) and v['bone'] in c['bones']:
+   if key.startswith(('fore','hind','foot_','boot_')) and not key.endswith(('_hock','_thigh')) and v['bone'] in c['bones']:
     check(c['bones'][v['bone']][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
   if c['enemy']=='big':
    check(len(required)>=4,'boss requires at least four anatomical parts')

@@ -15,15 +15,27 @@
   },
   "enemy": "small",
   "parts": {
+    "standard": {
+      "bone": "standard",
+      "size": [
+        72,
+        102
+      ],
+      "anchor": [
+        69,
+        12
+      ],
+      "rotation": 0
+    },
     "boot_far": {
       "bone": "boot_far",
       "size": [
         64,
-        62
+        73
       ],
       "anchor": [
-        27,
-        16
+        26,
+        27
       ],
       "rotation": 0
     },
@@ -31,136 +43,237 @@
       "bone": "boot_near",
       "size": [
         64,
-        62
+        73
       ],
       "anchor": [
-        27,
-        16
+        26,
+        27
       ],
       "rotation": 0
     },
     "breast": {
       "bone": "breast",
       "size": [
-        126,
-        105
+        105,
+        108
       ],
       "anchor": [
-        59,
-        72
+        51,
+        84
       ],
       "rotation": 0
     },
     "helm": {
       "bone": "helm",
       "size": [
-        101,
-        87
+        85,
+        78
       ],
       "anchor": [
-        47,
-        69
+        35,
+        53
       ],
       "rotation": 0
     },
-    "lance": {
-      "bone": "lance",
+    "crest": {
+      "bone": "crest",
       "size": [
-        90,
-        90
+        113,
+        51
       ],
       "anchor": [
-        30,
-        45
+        90,
+        29
       ],
       "rotation": 0
     },
     "gauntlet": {
       "bone": "gauntlet",
       "size": [
-        74,
-        109
+        89,
+        98
       ],
       "anchor": [
-        36,
-        30
+        55,
+        37
+      ],
+      "rotation": 0
+    },
+    "elbow": {
+      "bone": "elbow",
+      "size": [
+        106,
+        58
+      ],
+      "anchor": [
+        20,
+        31
+      ],
+      "rotation": 0
+    },
+    "strap_91": {
+      "bone": "strap_91",
+      "size": [
+        29,
+        50
+      ],
+      "anchor": [
+        13,
+        21
+      ],
+      "rotation": 0
+    },
+    "strap_111": {
+      "bone": "strap_111",
+      "size": [
+        29,
+        50
+      ],
+      "anchor": [
+        13,
+        21
+      ],
+      "rotation": 0
+    },
+    "lance": {
+      "bone": "lance",
+      "size": [
+        104,
+        130
+      ],
+      "anchor": [
+        26,
+        65
       ],
       "rotation": 0
     }
   },
   "bones": {
+    "standard": [
+      76,
+      71
+    ],
     "boot_far": [
-      128,
+      119,
       144
     ],
     "boot_near": [
-      73,
+      56,
       144
     ],
     "breast": [
-      100,
-      127
+      95,
+      130
     ],
     "helm": [
-      117,
-      75
+      104,
+      69
     ],
-    "lance": [
-      143,
-      113
+    "crest": [
+      99,
+      31
     ],
     "gauntlet": [
-      63,
-      86
+      68,
+      82
+    ],
+    "elbow": [
+      69,
+      126
+    ],
+    "strap_91": [
+      91,
+      120
+    ],
+    "strap_111": [
+      111,
+      120
+    ],
+    "lance": [
+      138,
+      117
     ]
   },
   "draw_order": [
+    "standard",
     "boot_far",
     "boot_near",
     "breast",
     "helm",
-    "lance",
-    "gauntlet"
+    "crest",
+    "gauntlet",
+    "elbow",
+    "strap_91",
+    "strap_111",
+    "lance"
   ],
   "motion": {
-    "boot_far": [
-      0,
-      -12,
-      0
-    ],
-    "boot_near": [
-      0,
-      12,
-      0
-    ],
-    "breast": [
-      1,
-      4,
-      3
-    ],
-    "helm": [
+    "standard": [
       2,
       5,
       6
     ],
-    "lance": [
+    "boot_far": [
+      0,
+      0,
+      0
+    ],
+    "boot_near": [
+      0,
+      0,
+      0
+    ],
+    "breast": [
+      0.6,
       2,
-      5,
-      2
+      8
+    ],
+    "helm": [
+      1,
+      1,
+      -5
+    ],
+    "crest": [
+      2,
+      3,
+      4
     ],
     "gauntlet": [
-      3,
-      -10,
+      -1,
+      2,
       -10
+    ],
+    "elbow": [
+      0.6,
+      -2,
+      9
+    ],
+    "strap_91": [
+      0,
+      0,
+      0
+    ],
+    "strap_111": [
+      0,
+      0,
+      0
+    ],
+    "lance": [
+      -0.5,
+      -1,
+      -6
     ]
   },
   "prepare": {
-    "boot_far": 0,
-    "boot_near": 0,
-    "breast": -4,
-    "helm": -8,
-    "lance": -32,
-    "gauntlet": 14
+    "breast": -8,
+    "helm": 9,
+    "crest": -6,
+    "standard": 15,
+    "gauntlet": 17,
+    "elbow": -16,
+    "strap_91": 10,
+    "strap_111": 9,
+    "lance": 14
   },
   "points": {
     "hit": [
@@ -170,6 +283,264 @@
     "strike": [
       187,
       187
+    ],
+    "look": [
+      116,
+      55
+    ],
+    "bar": [
+      109,
+      -14
     ]
+  },
+  "parents": {
+    "standard": "breast",
+    "helm": "breast",
+    "crest": "helm",
+    "gauntlet": "breast",
+    "elbow": "gauntlet",
+    "strap_91": "elbow",
+    "strap_111": "elbow",
+    "lance": "elbow"
+  },
+  "acts": {
+    "idle": {
+      "lag": {
+        "crest": 0.7,
+        "standard": 0.9,
+        "elbow": 0.45
+      },
+      "breath": {},
+      "track": {
+        "helm": 0.3
+      }
+    },
+    "bash": {
+      "rests": "lance",
+      "track": {},
+      "swell": {},
+      "at": [
+        0,
+        0.2,
+        0.45,
+        0.55,
+        0.76,
+        0.9,
+        1,
+        1.14,
+        1.45,
+        2
+      ],
+      "turn": {
+        "breast": [
+          0,
+          -3,
+          -4,
+          -4,
+          -8,
+          -3,
+          8,
+          6,
+          -1,
+          0
+        ],
+        "helm": [
+          0,
+          6,
+          7,
+          7,
+          9,
+          6,
+          -5,
+          -5,
+          2,
+          0
+        ],
+        "crest": [
+          0,
+          -6,
+          -4,
+          0,
+          -6,
+          -3,
+          4,
+          8,
+          -3,
+          0
+        ],
+        "standard": [
+          0,
+          8,
+          10,
+          9,
+          15,
+          3,
+          6,
+          -6,
+          -4,
+          0
+        ],
+        "gauntlet": [
+          0,
+          8,
+          10,
+          9,
+          17,
+          7,
+          -10,
+          -6,
+          4,
+          0
+        ],
+        "elbow": [
+          0,
+          -16,
+          -21,
+          -19,
+          -16,
+          -4,
+          9,
+          7,
+          -4,
+          0
+        ],
+        "strap_91": [
+          0,
+          6,
+          8,
+          7,
+          10,
+          8,
+          -4,
+          -6,
+          2,
+          0
+        ],
+        "strap_111": [
+          0,
+          4,
+          6,
+          7,
+          9,
+          10,
+          -3,
+          -4,
+          2,
+          0
+        ],
+        "lance": [
+          0,
+          6,
+          8,
+          10,
+          14,
+          5,
+          -6,
+          -8,
+          1,
+          0
+        ]
+      }
+    },
+    "stagger": {
+      "at": [
+        0,
+        0.2,
+        0.65,
+        1
+      ],
+      "swell": {},
+      "turn": {
+        "breast": [
+          0,
+          -6,
+          2,
+          0
+        ],
+        "helm": [
+          0,
+          -8,
+          4,
+          0
+        ],
+        "crest": [
+          0,
+          12,
+          -6,
+          0
+        ],
+        "gauntlet": [
+          0,
+          8,
+          -2,
+          0
+        ],
+        "elbow": [
+          0,
+          -5,
+          2,
+          0
+        ],
+        "lance": [
+          0,
+          6,
+          -3,
+          0
+        ]
+      }
+    },
+    "defeat": {
+      "at": [
+        0,
+        0.3,
+        0.7,
+        1
+      ],
+      "swell": {},
+      "turn": {
+        "breast": [
+          0,
+          -5,
+          -17,
+          -26
+        ],
+        "helm": [
+          0,
+          -5,
+          10,
+          22
+        ],
+        "crest": [
+          0,
+          12,
+          -8,
+          -18
+        ],
+        "gauntlet": [
+          0,
+          8,
+          25,
+          34
+        ],
+        "elbow": [
+          0,
+          -4,
+          -15,
+          -23
+        ],
+        "lance": [
+          0,
+          4,
+          13,
+          24
+        ],
+        "standard": [
+          0,
+          8,
+          18,
+          24
+        ]
+      }
+    }
   }
 }
