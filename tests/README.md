@@ -17,7 +17,18 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 
 Run `SEED=17 node tests/bot.mjs runBasic runDodge runStats runGear runBoth` explicitly. These longer scenarios stop at the first death or 2,200 m. Each starts a new page, spends no time or resources outside play, attacks in range at five taps per second, and uses no specials. All except runBasic attempt a dodge within 120 ms of a scheduled beat. RunStats spends earned points alternating Strength and Vitality. RunGear equips a drop when its slot is empty or rarity increases. RunBoth does both.
 
+`runDodgeAll` and `runDodgeHalf` spend nothing, like runDodge, but also dodge arrows, spells and ground waves as they arrive. The half profile dodges each attack with 50% odds. runDodge hops when a wave launches, so the Ogre Brute always hits it.
+
 Read `distance` as the distance before respawn and `firstDeath` as absent for a survivor. Hits and avoided beats count enemy contacts, excluding spatial misses, which `misses` counts by rig (`+rank` for a foe behind the front one). Stalls count attempts while under the displayed stamina cost. Boss times are simulation seconds from encounter start to defeat, with `elapsed` for interrupted fights. The area mix counts each spawned actor once. The scenario uses the same simulation and transform sampling as the other bots. It calls render on every frame to preserve the visual random draws interleaved with combat rolls. For speed it skips canvas paint calls except with `SHOTS` or `FULL_RENDER=1`. Keep seed, renderer settings and browser constant for comparisons. Use the accelerated route scenarios separately to verify later progression.
+
+`regions` plays whole campaigns on 12 fixed seeds per hero, ignoring `SEED`, and reports level, damage, HP, kills per km, XP, time to kill and boss tries every 500 m. The heroes are `mash` (never dodges), `half`, `perfect` and `bare` (half, no points or gear until a death spends them). A run ends at the goal, after 12 deaths without progress or after six simulated hours. Settings:
+
+- `REGION_END=25000` sets the goal in metres, 14,500 by default.
+- `REGION_PROFILES=half,perfect` picks heroes.
+- `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
+- `REGION_TRIAL=1` plays the proposed region table instead of today's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.
+
+All four heroes to 25 km take about 10 minutes, so run it in the background. For the gentle test compare `kill` (seconds to kill an ordinary foe) on both sides of a region boundary.
 
 ### Regression cases
 
