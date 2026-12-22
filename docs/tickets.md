@@ -40,7 +40,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-and-bugs) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- None.
+- 2026-12-22: "Create a high priority ticket for looking into how to optimise the various workflows when using agents to develop the game"
 
 ## Region rework queue
 
