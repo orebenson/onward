@@ -23,7 +23,7 @@ async function rigInit(){
     const en=Object.values(RIG.manifest.enemies||{}).flat();
     await Promise.allSettled([...new Set([...Object.values(RIG_DEFAULT),...en].filter(Boolean))].map(rigLoad)); // allSettled: a failed enemy only drops that enemy
     const full=G.hp>=stats.maxHp;gearOn=true;lookFix();renderLook();if(full)G.hp=stats.maxHp;RIG.ready=true;showChapterLoot(); // worn gear can raise max HP once the manifest is known
-  }catch(e){RIG.ready=false;console.warn("rig unavailable, nothing drawn",e)}
+  }catch(e){RIG.ready=false;RIG.broken=true;console.warn("rig unavailable, nothing drawn",e)}
 }
 // High-detail layers for the exposed part of one colossal creature (rig.json "close"). Decoded only for the current and
 // next phase, within master.close_budget_mb, and released with the encounter. Anything missing falls back to parts/.
