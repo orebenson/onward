@@ -1772,6 +1772,7 @@ async function musicInstruments() {
     return {x, ms};
   };
   const peakOf = (x, a=0, b=x.length/RATE) => { let p = 0; for (let i=Math.round(a*RATE);i<Math.min(x.length,Math.round(b*RATE));i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  const bend = (x, a, b) => { let m = 0; for (let i=Math.round(a*RATE);i<b*RATE;i++) m = Math.max(m, Math.abs(x[i+1]-2*x[i]+x[i-1])); return m; };
   // Level of one frequency, for checking what a phone speaker can still play.
   const level = (x, hz, a, b) => { let re = 0, im = 0; const n = Math.round((b-a)*RATE), at = Math.round(a*RATE);
     for (let i=0;i<n;i++) { const w = .5-.5*Math.cos(2*Math.PI*i/n), p = 2*Math.PI*hz*i/RATE; re += w*x[at+i]*Math.cos(p); im += w*x[at+i]*Math.sin(p); } return 4*Math.hypot(re,im)/n; };
@@ -1783,10 +1784,10 @@ async function musicInstruments() {
       INSTRUMENTS[name](hz, .5, HOLD, VOL);
       const stop = Math.max(...log.sources.map(v => v.stop));
       const {x, ms} = await finish(log);
-      let sum = 0, jump = 0, invalid = 0;
-      for (let i=0;i<x.length;i++) { if (!Number.isFinite(x[i])) invalid++; else { sum += x[i]*x[i]; if (i) jump = Math.max(jump, Math.abs(x[i]-x[i-1])); } }
+      let sum = 0, invalid = 0;
+      for (let i=0;i<x.length;i++) { if (!Number.isFinite(x[i])) invalid++; else sum += x[i]*x[i]; }
       const peak = peakOf(x), after = peakOf(x, stop, stop+.3), end = peakOf(x, stop+REVERB+.1);
-      (out[name] ??= {})[hz] = {peak:+peak.toFixed(3), rms:+Math.sqrt(sum/x.length).toFixed(3), jump:+jump.toFixed(4), secs:+(stop-.5).toFixed(2),
+      (out[name] ??= {})[hz] = {peak:+peak.toFixed(3), rms:+Math.sqrt(sum/x.length).toFixed(3), secs:+(stop-.5).toFixed(2),
         voices:log.sources.length, tail:+after.toFixed(4), renderMs:+(ms/9).toFixed(2)};
       if (invalid) bad.push("Invalid samples: " + at);
       if (peakOf(x, 0, .5)) bad.push("Sound before the note: " + at);
@@ -1794,8 +1795,9 @@ async function musicInstruments() {
       if (peak >= PEAK_LIMIT || peak > VOL*MUSIC_VOL*1.5) bad.push("Too loud: " + at + " " + peak.toFixed(3));
       if (end > .0005) bad.push("Still sounding after the reverb: " + at + " " + end);
       if (name !== "drum" && !after) bad.push("No reverb tail: " + at);
-      // The steepest step a note of this level can take is its highest partial at full swing. A click is far steeper.
-      if (name !== "drum" && jump > 2*Math.PI*LOFI/RATE*peak) bad.push("Click: " + at + " " + jump);
+      // A click is a sudden bend in the wave. Where each voice stops, the wave must bend no more than just before.
+      for (const v of log.sources) { const near = bend(x, v.stop-.005, v.stop+.005), was = bend(x, v.stop-.1, v.stop-.03);
+        if (near > was*1.5 + 1e-5) bad.push("Click: " + at + " " + near.toExponential(1) + " after " + was.toExponential(1)); }
       if (log.reverbs !== 1) bad.push("Reverbs: " + log.reverbs);
       if (!log.sources.every(v => v.ended)) bad.push("Voice never ended: " + at);
       if ([...log.live].some(n => !fixed.has(n)) || log.live.size !== fixed.size) bad.push("Nodes left connected: " + at + " " + (log.live.size-fixed.size));
