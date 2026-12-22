@@ -41,7 +41,7 @@ const PALETTES={
     tune:{inst:"bell",oct:4,vol:.05,phrases:[[[0,4],[1,2],[2,0],[12,4]],[[5,5],[9,3],[14,6]]]}}
 };
 // Which region's music each area of the route plays. A new area needs a line here.
-const AREA_REGION={"Emerald Meadows":"Bandits","Blossom Vale":"Bandits","Ember Woods":"Goblin Warcamp","Skullpike Camp":"Goblin Warcamp","Mire Hollow":"Thornwood",
+const AREA_REGION={"Emerald Meadows":"Bandits","Blossom Vale":"Bandits","Ember Woods":"Goblin Warcamp","Skullpike Camp":"Goblin Warcamp","Mire Hollow":"Thornwood","Toadstool Deep":"Thornwood","Briarheart":"Thornwood",
   "Twilight Grotto":"Crypt","Gravemoor":"Crypt","Ossuary Deep":"Crypt","Frostpeak":"Frozen North","Stormbreak Coast":"Sunken Coast","The Sunken Crown":"Sunken Coast",
   "Amber Reach":"Cinder Wastes","Cinder Wastes":"Cinder Wastes","The Hollow Sun":"Underworld","Starfall Expanse":"Celestial Court"};
 const regionOf=area=>PALETTES[AREA_REGION[area]]?AREA_REGION[area]:"Bandits";

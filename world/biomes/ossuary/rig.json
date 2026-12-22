@@ -37,7 +37,6 @@
         "skullwall",
         "skullwall",
         "skullwall",
-        "ribarch",
         "coffin",
         "coffin",
         "candelabra",
@@ -78,6 +77,37 @@
       ],
       "scale": 0.9,
       "density": 0.65
+    }
+  },
+  "landmark": "ribarch",
+  "later": {
+    "palette": [
+      "142b3a",
+      "7fb58f",
+      "4f7f84",
+      "3c6272",
+      "2d4757",
+      "1b2030",
+      "4b5f72",
+      "a6f27c",
+      "a3a78f",
+      "5e6a66",
+      "4c5364",
+      "191d2c"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "coffin",
+          "coffin",
+          "skullwall",
+          "candelabra",
+          "skullwall",
+          "mourner"
+        ],
+        "scale": 1.12,
+        "density": 0.95
+      }
     }
   },
   "eclipse": 0.6

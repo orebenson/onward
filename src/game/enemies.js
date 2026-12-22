@@ -30,8 +30,6 @@ const AREA_FOES={
   "Mire Hollow":["ghoul","goblin_shaman","thorn_sentinel"],
   "The Sunken Crown":["skeleton_guard","ghoul","salt_imp"],
   "Twilight Grotto":["goblin_shaman","frost_seer","moon_duelist"],
-  "Gravemoor":["ghoul","skeleton_guard","dire_wolf"],
-  "Ossuary Deep":["ghoul","skeleton_guard","frost_seer"],
   "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
   "Cinder Wastes":["ash_reaver","fire_wisp","orc_warrior"],
   "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"]};
@@ -40,7 +38,7 @@ const AREA_FOES={
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
-  "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
+  "Twilight Grotto":"prism_scorpion","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
 function enemyRig(boss){
