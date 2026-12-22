@@ -7,7 +7,7 @@
 | # | Region | Road | Areas | New areas |
 |---|---|---|---|---:|
 | 1 | Bandits | 0–2 km | Emerald Meadows, Blossom Vale | 0 |
-| 2 | Goblin Warcamp | 2–4 km | Ember Woods, new | 1 |
+| 2 | Goblin Warcamp | 2–4 km | Ember Woods, Skullpike Camp | 0 |
 | 3 | Thornwood | 4–7 km | Mire Hollow, new ×2 | 2 |
 | 4 | Crypt | 7–10 km | Twilight Grotto, new ×2 | 2 |
 | 5 | Frozen North | 10–13 km | Frostpeak, new ×2 | 2 |
@@ -25,6 +25,14 @@
 - So variety comes from the number of grove and skyline shapes, not from length. New areas should list at least three grove shapes and two skylines.
 - **Proposed fix, not built:** let an area change its part weights and shift its palette halfway, with one landmark near the middle. Try it on Emerald Meadows before REG-07.
 - The large area foe repeats too: Iron Boar about 10 times in the first kilometre and Amber Stag about 20 times in Ember Woods. REG-03 decides the mix.
+
+**Skullpike Camp (REG-07)** · Region 2's second area, 3–4 km: a goblin stockade under a smoky, mustard and green sky, against the purple and orange of Ember Woods.
+
+- Five new grove shapes (hide hut, stake wall, watchtower, skull totem, bonfire), a hilltop fort on the skyline and small bones at the road's edge. Any area can reuse them. Drifting embers and dust, plus fast yellow sparks blown forward.
+- It plays the Goblin Warcamp music, so the music does not change at 3 km.
+- Its pool is the four goblin and orc types that are not held, and its large foe is Sunbreaker, the plan's second mini-boss here. Both are placeholders for REG-03.
+- No palette shift or single landmark: that is still [Open question 12](../game-design.md#open).
+- The old loop is one area longer, so scenery past about 5 km moves. Saves store distance only and load as before.
 
 ## Enemies per region
 

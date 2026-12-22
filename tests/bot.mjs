@@ -525,7 +525,7 @@ function areas() {
       check(biomeName() === name && biomeAt(d) === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
     }
   }
-  check(names.slice(0,4).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Amber Reach" && road.slice(0,4).join() === "1000,1000,2000,120", "Opening road " + names.slice(0,4) + " " + road.slice(0,4));
+  check(names.slice(0,5).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Amber Reach" && road.slice(0,5).join() === "1000,1000,1000,1000,120", "Opening road " + names.slice(0,5) + " " + road.slice(0,5));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
   const reach = AREA_FOES["Amber Reach"];
   delete AREA_FOES["Amber Reach"];
@@ -1934,7 +1934,7 @@ async function musicInstruments() {
   }
 }
 
-// Runs through all 12 areas faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
+// Runs through all 13 areas faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
 function musicWalk() {
   const {check} = bot, out = {};
   G.dead = 0;
@@ -1943,7 +1943,7 @@ function musicWalk() {
     const secs = Math.max(loop/speed, 120);
     let wrong = 0;
     for (let t=0;t<secs;t+=1/30) {
-      G.dist = World.loopFrom + t*speed; // past the long opening areas, where all 12 follow each other quickly
+      G.dist = World.loopFrom + t*speed; // past the long opening areas, where all 13 follow each other quickly
       G.enemies = t%7<3 ? [{x:G.hx+100, dead:0, hp:10, maxHp:10}] : [];
       const from = MUS.pos, was = MUS.bpm;
       AC.currentTime += 1/30; musicUpdate(1/30);
