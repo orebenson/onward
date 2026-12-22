@@ -59,6 +59,18 @@ const worldRig = {
   ],
   "held": [
     {
+      "biome": "stormcoast",
+      "length": 1000
+    },
+    {
+      "biome": "sunken",
+      "length": 1000
+    },
+    {
+      "biome": "reef",
+      "length": 1000
+    },
+    {
       "biome": "slagworks",
       "length": 1000
     }
@@ -137,6 +149,7 @@ const worldRig = {
         "thorncrown",
         "iceberg",
         "jotunfort",
+        "wreckline",
         "foundry"
       ]
     },
@@ -189,6 +202,11 @@ const worldRig = {
         "coldfire",
         "jotunhead",
         "jotunking",
+        "fancoral",
+        "tubecoral",
+        "galleon",
+        "anchor",
+        "pearlclam",
         "smelter",
         "pourgantry",
         "anvilstone",
@@ -211,7 +229,8 @@ const worldRig = {
         "bones",
         "candles",
         "shrooms",
-        "thorns"
+        "thorns",
+        "shells"
       ]
     },
     "body": {
@@ -1897,6 +1916,126 @@ const worldRig = {
     }
   ],
   "waiting": {
+    "reef": {
+      "name": "Siren Shallows",
+      "palette": [
+        "2f63b0",
+        "ffc9b0",
+        "e58fa6",
+        "b06a9c",
+        "2f8fa0",
+        "2b2452",
+        "6a5f9e",
+        "ffe3c4",
+        "ffeccb",
+        "e8b98a",
+        "a8708a",
+        "3a2a56"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "cloud",
+            "mist",
+            "cloud"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "wreckline",
+            "wreckline",
+            "cliff"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "fancoral",
+            "galleon",
+            "tubecoral",
+            "fancoral",
+            "anchor",
+            "tubecoral"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "shells",
+            "pebbles",
+            "shells",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "sandstone"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "pollen"
+          ],
+          "scale": 1.05,
+          "density": 0.7
+        }
+      },
+      "landmark": "pearlclam",
+      "later": {
+        "palette": [
+          "1a1c5c",
+          "5fd6d2",
+          "5f7cc0",
+          "4c4f9c",
+          "24608c",
+          "1a1746",
+          "4a4a90",
+          "a8fff0",
+          "d6d2f2",
+          "9a8fcc",
+          "5f5496",
+          "241c4e"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "tubecoral",
+              "fancoral",
+              "anchor",
+              "tubecoral",
+              "galleon",
+              "fancoral"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          },
+          "weather": {
+            "parts": [
+              "fireflies",
+              "pollen"
+            ],
+            "scale": 1.05,
+            "density": 0.8
+          }
+        }
+      },
+      "eclipse": 0.3
+    },
     "slagworks": {
       "name": "Slagworks",
       "palette": [

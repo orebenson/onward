@@ -18,6 +18,9 @@
     {"biome": "jotun", "length": 1000}
   ],
   "held": [
+    {"biome": "stormcoast", "length": 1000},
+    {"biome": "sunken", "length": 1000},
+    {"biome": "reef", "length": 1000},
     {"biome": "slagworks", "length": 1000}
   ],
   "route": [
@@ -94,6 +97,7 @@
         "thorncrown",
         "iceberg",
         "jotunfort",
+        "wreckline",
         "foundry"
       ]
     },
@@ -146,6 +150,11 @@
         "coldfire",
         "jotunhead",
         "jotunking",
+        "fancoral",
+        "tubecoral",
+        "galleon",
+        "anchor",
+        "pearlclam",
         "smelter",
         "pourgantry",
         "anvilstone",
@@ -168,7 +177,8 @@
         "bones",
         "candles",
         "shrooms",
-        "thorns"
+        "thorns",
+        "shells"
       ]
     },
     "body": {

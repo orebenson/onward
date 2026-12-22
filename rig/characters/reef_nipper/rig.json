@@ -1,0 +1,22 @@
+{
+ "id": "reef_nipper",
+ "enemy": "small",
+ "combat": {"family": "reef_nipper", "held": true, "style": "pounce", "unlock": 13000, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.38, "cooldown": 0.9, "power": 0.9},
+ "bones": {"tail": [66, 134], "leg_far": [122, 150], "fin_far": [134, 142], "body": [92, 150], "leg_near": [82, 150], "dorsal": [98, 108], "jaw": [146, 136], "head": [134, 126], "kelp": [129, 149], "fin_near": [116, 144]},
+ "parts": {
+  "tail": {"bone": "tail", "size": [76, 74], "anchor": [60, 52], "rotation": 0},
+  "leg_far": {"bone": "leg_far", "size": [45, 56], "anchor": [18, 16], "rotation": 0},
+  "fin_far": {"bone": "fin_far", "size": [42, 36], "anchor": [10, 8], "rotation": 0},
+  "body": {"bone": "body", "size": [91, 74], "anchor": [30, 54], "rotation": 0},
+  "leg_near": {"bone": "leg_near", "size": [45, 56], "anchor": [20, 16], "rotation": 0},
+  "dorsal": {"bone": "dorsal", "size": [64, 66], "anchor": [42, 56], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [67, 33], "anchor": [13, 8], "rotation": 0},
+  "head": {"bone": "head", "size": [105, 73], "anchor": [20, 52], "rotation": 0},
+  "kelp": {"bone": "kelp", "size": [36, 30], "anchor": [13, 9], "rotation": 0},
+  "fin_near": {"bone": "fin_near", "size": [34, 41], "anchor": [22, 12], "rotation": 0}
+ },
+ "parents": {"tail": "body", "leg_far": "body", "fin_far": "body", "leg_near": "body", "dorsal": "body", "jaw": "head", "head": "body", "kelp": "body", "fin_near": "body"},
+ "draw_order": ["tail", "leg_far", "fin_far", "body", "leg_near", "dorsal", "jaw", "head", "kelp", "fin_near"],
+ "prepare": {"tail": -16, "leg_far": 10, "fin_far": -34, "body": -15, "dorsal": -6, "leg_near": 14, "jaw": 26, "head": -9, "kelp": 10, "fin_near": -40},
+ "motion": {"tail": [7, 13, 20], "leg_far": [0, 30, -34], "fin_far": [6, 14, 46], "body": [1, 3, 9], "dorsal": [1, 2, 5], "leg_near": [0, -30, 30], "jaw": [2, 5, -24], "head": [-1, -2, 5], "kelp": [3, 7, -14], "fin_near": [-6, -14, 52]}
+}
