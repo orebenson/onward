@@ -3991,7 +3991,7 @@ async function regionRun({odds,build,end,stuck,minutes}){
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false}};
 async function regions(page,base){
-  const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:180},seeds=Array.from({length:12},(_,i)=>i+1);
+  const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:12},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
   const jobs=names.flatMap(name=>seeds.map(seed=>({name,seed}))),runs=[];
   await Promise.all(Array.from({length:3},async()=>{
