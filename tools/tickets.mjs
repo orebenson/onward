@@ -1,12 +1,20 @@
 // Works out the ticket order and progress from docs/tickets.md, so nobody counts or ranks by hand.
 // node tools/tickets.mjs          print progress, next tickets and interrupted work
 // node tools/tickets.mjs --write  also refresh the generated block in docs/STATUS.md
+// node tools/tickets.mjs --done ART-28  mark a row Complete, then do the same as --write
 import {readFileSync, writeFileSync} from 'node:fs';
 import {execSync} from 'node:child_process';
 
 const at = p => new URL('../docs/' + p, import.meta.url);
 const STATES = ['Open', 'Paused', 'Owner', 'Complete', 'Retired'];
 const tickets = new Map(), errors = [];
+const finishing = process.argv.includes('--done') && process.argv.at(-1);
+if (finishing) {
+  const text = readFileSync(at('tickets.md'), 'utf8');
+  const next = text.replace(new RegExp(`^(\\| ${finishing} \\| P\\d \\| )Open(?= \\|)`, 'm'), '$1Complete');
+  if (next === text) throw Error(`No open row for ${finishing}`);
+  writeFileSync(at('tickets.md'), next);
+}
 let queue = '';
 for (const line of readFileSync(at('tickets.md'), 'utf8').split('\n')) {
   if (line.startsWith('## ')) queue = line.slice(3);
@@ -78,7 +86,7 @@ try {
 } catch { console.log('\nCould not read git branches.'); }
 
 if (errors.length) { console.error('\nProblems in docs/tickets.md\n' + errors.join('\n')); process.exit(1); }
-if (process.argv.includes('--write')) {
+if (finishing || process.argv.includes('--write')) {
   const s = readFileSync(at('STATUS.md'), 'utf8');
   const next = s.replace(/(<!-- tickets:start[^>]*-->\n)[\s\S]*?(<!-- tickets:end -->)/, (_, a, b) => a + out.join('\n') + '\n' + b);
   if (!/<!-- tickets:start/.test(s)) throw Error('STATUS.md has lost its tickets markers');

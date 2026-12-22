@@ -528,7 +528,7 @@ def manifest():
 def build():
  # Check before the first write so a rejected design leaves the last passing build in place.
  failures,_=check_designs()
- if failures:raise SystemExit('\n'.join(failures))
+ if failures:raise SystemExit('\n'.join(failures)+'\nManifest not written. The game and Studio still use the last passing build.')
  staged=manifest()
  base={id:render(id,offset=True) for id in chars}
  (root/'rig/manifest.json').write_text(json.dumps(staged,indent=1)+'\n')

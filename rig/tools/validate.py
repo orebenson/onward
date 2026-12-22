@@ -306,17 +306,13 @@ assert order.index('weapon')<order.index('hand_right')<order.index('sleeve_right
 anatomy={
  'world_serpent':{'tail','neck','crown','coil','fang','skull'},
  'living_mountain':{'ridge','cliff','eyes','fault','chin','thumb'},
- 'eternal_king':{'throne','blades','robe','skirt','ermine','head','beard','crown','arm_far','elbow_far','sword','grip','boot_far','boot_near','arm_near','elbow_near','hand','signet','knuckle'},
- 'abyssal_one':{'mantle','anchor_0','web_0','anchor_1','web_1','anchor_2','web_2','anchor_3','web_3','eye','hood','lid','limb_far','limb_far_1','limb_far_2','limb_near','limb_near_1','limb_near_2'},
  'hollow_moon':{'plinth','arm_far','crescent','lens','arm_near','shard'},
  'solar_sphinx':{'sun','tail','haunch','body','foreleg','head'},
- 'drowned_idol':{'base','leg','thigh','arm_far','elbow_far','fist','body','head','jaw','mask','water','crown','arm_near','elbow_near','anchor','grip','link_0','link_1'},
  'thunder_golem':{'leg_far','arm_far','leg_near','torso','head','arm_near'},
  'mountain_troll':{'leg_far','arm_far','leg_near','belly','head','arm_near'},
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'back','coil','flank','loop','breast','neck','throat','spines','skull','shelf','crest','maw','gular','jaw_far','jaw','tail','tail_mid','tail_tip','fan_low','fan_top','fan_mid','cuff'},
- 'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near','thigh_far','shin_far','thigh_near','shin_near','pelvis','core','cage','door','skull','brow','ulna_far','ulna_near','digit_a','digit_b','digit_c','digit_d','thumb','fingers_near'},
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'east','west','bole','bough','palm','bud','inner','outer','inner_finger','outer_finger','crown'},
@@ -376,6 +372,8 @@ anatomy={
  'tempest_hydra':set(['stride', 'brace', 'breast', 'hood', 'upper_jaw', 'fangs', 'jaw', 'snout']),
  'eclipse_devourer':set(['crags', 'foot_far', 'foot_near', 'chest', 'jaw', 'croak', 'crown', 'pincer', 'claw']),
 }
+# A staged boss declares its joints in its own rig, so it needs no row here.
+anatomy.update({c['combat']['family']:set(c['bones']) for c in chars.values() if c.get('stage')})
 for id,c in chars.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)

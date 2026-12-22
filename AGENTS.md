@@ -42,8 +42,23 @@ Owner, 2026-12-22: the dev process should keep improving itself.
 
 - **Watch.** Check subagents' pushed branches and reports while they run. Note repeated work, recurring blockers, slow steps and wasted tokens.
 - **Ask them.** End every subagent brief with: report any friction you hit that a script, doc line or test change would prevent.
+- **Commit it.** A script anyone would want again goes in the repo (`tools/`, `rig/tools/` or `tests/`), never only in a scratch folder, with one line in [tools](#shared-tools) or the nearest README. Do it in the ticket that wrote it or a small PR before finishing.
 - **Fix it.** When something costs time twice, automate it or document it in a small PR of its own, without waiting to be asked. Keep the fix smaller than what it saves, never weaken a check, and tell the owner in one line.
 - **Scope.** This covers the workflow, tools and docs only. Game ideas still go through the [Q&A](#new-ideas-and-bugs); anything large becomes a ticket.
+
+### Shared tools
+
+Check these before writing a new script.
+
+| Command | Does |
+|---|---|
+| `python3 tools/merge_main.py` | Merges main and settles the usual conflicts |
+| `node tools/test_all.mjs --changed [scenario...]` | Runs the few tests a diff needs; no arguments runs the full suite in parallel |
+| `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
+| `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
+| `tools/land.sh "Title" "Body"` | Opens a ready PR from the pushed branch and merges it |
+| `python tools/draft.py <id> <folder>` (from `rig/`) | Builds and inspects a creature; `--record` saves your notes for the design gate |
+| `node rig/tools/capture.mjs <id> <out.png>` | Phone sheet of an enemy or boss fighting in the game |
 
 ## New ideas and bugs
 
