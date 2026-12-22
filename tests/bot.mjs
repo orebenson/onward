@@ -5031,7 +5031,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   const mark=()=>marks.push({at:marks.length*BAND,lvl:S.lvl,dmg:+stats.dmg.toFixed(1),hp:Math.round(stats.maxHp),min:+(G.t/60).toFixed(2),gear:LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s])).length});
   // "Common" is one ordinary foe: no boss, elite, swarm copy, or large or greater foe.
   const big=new Set(RIG.manifest.enemies.big),common=e=>!e.boss&&!e.elite&&!e.p.greater&&!big.has(e.rig)&&!G.swarm;
-  const kill=killEnemy,fall=die,contact=hitHero,gain=addXp;
+  const kill=killEnemy,fall=die,contact=hitHero,gain=addXp,award=awardGear,gear=[];
+  awardGear=(slot,id)=>{if(locked(slot,id))gear.push({at:Math.floor(G.dist),slot,id,gate:gate(slot,id),r:gearStats(slot,id).r,boss:Object.hasOwn(RARES,id)});award(slot,id)};
   let killer=null,meter=null;
   addXp=n=>{band().xp+=n;gain(n)};
   hitHero=(amount,src)=>{const hp=G.hp;killer=src?.rig??meter?.rig??null;contact(amount,src);if(G.hp<hp){band().hits++;band().lost+=(hp-G.hp)/stats.maxHp}};
@@ -5068,7 +5069,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     while(G.dist>=marks.length*BAND)mark();
   }
   for(const f of bosses){delete f.start;delete f.foe}
-  return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls};
+  return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
