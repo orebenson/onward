@@ -93,7 +93,7 @@ In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../
 | Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all |
 | Chill, Mire, Burn, Eclipse | none | none | Frostpeak, Mire Hollow, Cinder Wastes, The Hollow Sun |
 
-- **The one change in play:** elites carry two abilities from 2 km, not 3 km, so the count is the same across a region.
+- **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
 - **The 4 km gate** stops about a third of heroes who never dodge: 17 of 48 runs gave up there, before and after this change.
 - **Area effects** belong to one named area each: Mire Hollow in region 3 (Mire), Frostpeak in 5 (Chill), Cinder Wastes in 7 (Burn) and The Hollow Sun in 8 (Eclipse). The other areas of those regions have none. Like the area name, they switch 20 m after the boundary.
@@ -125,6 +125,7 @@ Final values, not multiplied by anything, for the forgiving first kilometre:
 | Briar Warden | 30 | 3 | 20 |
 | Large area foe, first 1 km only (health and XP double as today) | 16 | 2 | 15 |
 | Iron Boar at 500 m | 320 | 14 | 250 |
+| Gale Chimera at 1 km (BUG-09) | 450 | 14 | 1,220 |
 
 - **Damage** keeps an ordinary hit near 2% of the hero's max HP, as today.
 - **From 1 km** the opening three are one-hit fodder. Bandit Assassin, Marksman and Bruiser are the full-strength types.
@@ -227,6 +228,8 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 
 All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight (owner approved, 2026-12-22).
 
+**Giants** · Wraith Knight, Dusk Wyrm, Hollow Gaze and Veiled Seraph use their damage only for the light attack between heavies (BUG-02). On the old road it is 5× an ordinary foe's (`bossMight`) and other bosses' 1.3×. A region uses its own mini-boss or gate damage instead, so tune those four when their regions are built.
+
 **Gate test** · Over at least 12 seeds, an on-curve hero loses the first try in most runs and the median win comes on try 2–5, with respec, gear or levels between tries. A strong, dodging player may win first time.
 
 ### Boss schedule in regions 1–2
@@ -236,7 +239,7 @@ In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/ene
 | At | Boss | Height | Health | Damage | XP | First-try wins, dodges half | Median try |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 500 m | Iron Boar | 2.0 | 320 | 14 | 250 | 12 of 12 | 1 |
-| 1 km | Gale Chimera | 2.4 | 1,220 | 45 | 1,220 | 5 of 12 | 2 |
+| 1 km | Gale Chimera | 2.4 | 450 | 14 | 1,220 | 12 of 12 | 1 |
 | 2 km, gate | Ogre Brute | 3.0 | 4,000 | 266 | 1,600 | 0 of 12 | 4 |
 | 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
 | 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
@@ -251,7 +254,17 @@ Same runs, first-try wins and median try of the other heroes:
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
 - **Both gates pass the gate test** for the hero on the curve, the one who dodges half.
-- **1 km was still too soft with Gale Chimera's old power** (1.48): 16 first-try wins in 36 runs. At 1.7 it is 12 in 36, so two runs in three need another try.
+- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The other rows and heroes above are from before that. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
+
+| 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
+|---|---:|---:|
+| First-try wins | 0 | 9 |
+| Won by the second try | 0 | 11 |
+| Never won in 12 tries | 6 | 0 |
+| Boss health left after a lost first try, median | 81% | 16% |
+| Seconds to win | 35 | 27 |
+
+- **The 2 km gate is now the wall for that person.** 10 of 12 gave up after 12 deaths and first tries left the boss about 94% of its health. Never dodging fails there in 4 of 12. Dodging half wins on try 6.5 at the median, up from 4. Not changed here.
 - **The mini-bosses at 2.5 and 3 km are easy.** Nearly every hero wins first time.
 - **The 4 km gate is a hard wall for a hero who never dodges.** Two of 12 runs gave up there.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.

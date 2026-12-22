@@ -176,6 +176,10 @@ function render(){
   hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
   // Screen-space text stays legible as the camera widens.
   for(const e of G.enemies){
+    if(e.light&&e.atk&&!e.dead&&e.hit<e.hits.length){
+      c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";c.fillStyle="#ffb09a";
+      const label=lightRig(e).name+"  ·  LIGHT HIT";c.strokeText(label,10,76);c.fillText(label,10,76);c.restore();
+    }
     if(!e.ritual||!e.atk||e.dead||e.hit>=e.hits.length)continue;
     const left=e.hits[e.hit]-e.atk,now=left<=.25;
     const cue=now?"DODGE NOW":e.breakable?"FINISHER OR SPECIAL":"DODGE";
