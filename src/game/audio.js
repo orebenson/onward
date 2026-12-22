@@ -9,19 +9,12 @@ function readMutes(getStore){try{const st=getStore(),old=st.getItem("onward_mute
   return{sfx:f("onward_mute_sfx"),music:f("onward_mute_music")}}catch(e){return{sfx:false,music:false}}}
 let{sfx:sfxMuted,music:musicMuted}=readMutes(()=>localStorage);
 const anySound=()=>!sfxMuted||!musicMuted;
-// iPhone (Safari and above all a home-screen app): Web Audio starts in the "ambient" session, which the silent switch
-// mutes, and it may only start or resume inside a touchend/click (pointerdown and touchstart do not count). It is also
-// "interrupted" after the app goes to the background. So: ask for the "playback" session, keep a silent looping
-// <audio> element playing (older iOS uses that to pick the playback session), and resume on every such gesture.
-let silentEl=null;
-function silentWav(){const n=800,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((ch,i)=>b.setUint8(o+i,ch.charCodeAt(0)));
-  w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
-  b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
-  return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+// The player's own music (Spotify) must keep playing. iPhone: only the "ambient" session mixes with other apps, and the
+// silent switch mutes it; "playback" ignores the switch but stops them. Never play an <audio> or <video> element: it takes
+// the phone's audio from other apps on iPhone and Android, Web Audio alone does not. iPhone starts or resumes sound only
+// inside a touchend/click (not pointerdown or touchstart) and interrupts it in the background, so resume on every gesture.
 function audioOn(){
-  try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
-  if(anySound()){if(!silentEl){silentEl=new Audio(silentWav());silentEl.loop=true;silentEl.setAttribute("playsinline","")}
-    if(silentEl.paused)silentEl.play().catch(()=>{})}
+  try{if(navigator.audioSession&&navigator.audioSession.type!=="ambient")navigator.audioSession.type="ambient"}catch(e){}
   if(AC){if(AC.state!=="running")AC.resume().catch(()=>{});return}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   AC=new A();NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
@@ -30,7 +23,6 @@ function audioOn(){
   if(AC.state!=="running")AC.resume().catch(()=>{});
 }
 for(const ev of["pointerdown","touchstart","touchend","pointerup","click","keydown"])window.addEventListener(ev,audioOn,{passive:true,capture:true});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)silentEl?.pause()}); // never keep the session busy in the background
 function tone(f0,f1,dur,type,vol,at=0){
   const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();
   o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
@@ -78,7 +70,7 @@ function musicTick(dt){
 }
 const sfxBtn=$("#sfxMute"),musicBtn=$("#musicMute");
 function muteShow(){sfxBtn.textContent=sfxMuted?"\u{1F507} SFX OFF":"\u{1F50A} SFX ON";musicBtn.textContent=musicMuted?"\u{1F507} MUSIC OFF":"\u{1F3B5} MUSIC ON"}
-function muteSet(key,off){try{localStorage.setItem(key,off?"1":"0")}catch(e){}muteShow();if(!anySound())silentEl?.pause();else audioOn()} // own keys: never touch the campaign save
+function muteSet(key,off){try{localStorage.setItem(key,off?"1":"0")}catch(e){}muteShow();if(anySound())audioOn()} // own keys: never touch the campaign save
 sfxBtn.onclick=()=>{sfxMuted=!sfxMuted;muteSet("onward_mute_sfx",sfxMuted)};
 // Cut the music here too: while the game is paused nothing else would, and held notes and reverb ring for seconds.
 musicBtn.onclick=()=>{musicMuted=!musicMuted;if(musicMuted&&musicGain)musicGain.gain.value=0;muteSet("onward_mute_music",musicMuted)};

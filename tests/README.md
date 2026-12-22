@@ -114,7 +114,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `flyingHits` gives a hovering hero each giant sword and checks that every foe's blow lands, touches him rather than passing under his feet, and lands at the same time and place as on the ground.
 - `contacts` checks sword and lance reach, armour plates, area damage and a five-hit barrage across a boss part handoff.
 - `schedule` exercises two automatic chapter cycles and a simulated release, including death and reload.
-- `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key and that the campaign save is untouched.
+- `mute` checks the separate music and SFX mutes, the legacy `onward_mute` key that the campaign save is untouched, and that game sound asks to mix with other apps and plays no media element.
 - `musicLogic` checks that all 13 areas resolve to one of the nine region palettes, the fallback for unknown areas, related keys, biome looping, a different and stable tune for each boss, and the intensity states.
 - `musicBars` checks the layers, note events and tempo for every intensity and region, that a fight only adds slow war drums to the explore music, and that every boss keeps its own tune, in key, in both phases.
 - `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line and phrase changes, one key per boss fight, suspended or muted contexts and odd boss ids.
