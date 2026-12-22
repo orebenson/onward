@@ -1,6 +1,6 @@
 # Onward: start here
 
-Onward is a portrait, mobile-first canvas RPG with no build step. This file is the entry point for every agent. `CLAUDE.md` only imports it.
+Onward is a portrait, mobile-first canvas RPG with no build step. This file is the entry point for every agent. `CLAUDE.md` only imports it. The rules work with any AI tool. `.claude/` only adds optional Claude Code shortcuts for them: a lean `ticket` agent and automatic compaction at 200,000 tokens.
 
 ## Resume work
 
@@ -9,17 +9,30 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
 Start tickets only when the owner asks for work to resume or names one. In a conversation about ideas, workflow or tidying up, do just that and leave the queue alone. If the owner says stop, stop subagents, push their work with a handoff note and wait.
 
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
-2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
+2. **Read** [docs/leading.md](docs/leading.md) and [docs/STATUS.md](docs/STATUS.md), and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
 3. **Pick.** A ready P0 ticket comes first. Then finish interrupted work. Read its handoff note with `git log -5 origin/feature/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
 4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
 5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
 6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
 7. **Loop** through the ticket cycle below until the owner says stop or every ready ticket is blocked on the owner.
 
+## Token budget
+
+Owner, 2026-12-22: ship more tickets per usage limit. These rules hold for every agent and tool. An agent pays for its whole context at every step, so a small context and few steps matter most.
+
+- **One ticket per context.** Finish, hand back and stop. A new ticket gets a new agent or session.
+- **Hand over at about 150,000 tokens.** If a ticket is not nearly done by then, push a checkpoint with its handoff note and let a new agent finish it.
+- **Read the part, not the file.** `node tools/brief.mjs <ticket>` prints the row and the sections it links to. `node tools/brief.mjs <file>` lists headings with sizes, and `<file>#<heading>` prints one. Never print `docs/game-design.md`, `docs/tickets.md`, a plan or `tests/bot.mjs` whole.
+- **Keep output short.** Send logs to a file and print only failures and a summary. Limit searches with `head` and `cut -c1-200`.
+- **Batch.** Put independent commands in one step, and fix every known fault in one edit before rerunning.
+- **Never sit silent for over 4 minutes.** The model's cache expires after about 5, and the next step then pays for the whole context again: one such wait re-sent 200,000 tokens. Run long jobs in the background and wait with `tools/wait.sh <pid> <log>`, repeating while it exits 2.
+- **Few images.** One contact sheet per check, at most about 1,000 px on its long side. Look again only after a change that could alter it.
+- **Do not repeat a passed check.** After merging main, rerun only what the merge touched.
+
 ## Ticket cycle
 
 1. **Claim.** Branch from `origin/main` and push `feature/<ticket>` (for example `feature/reg-00`) before the first edit, with an empty claim commit.
-2. **Build** the one outcome in the ticket row. Follow [how to take one ticket](docs/tickets.md#how-to-take-one-ticket).
+2. **Build** the one outcome in the ticket row (`node tools/brief.mjs <ticket>`). Follow [how to take one ticket](docs/tickets.md#how-to-take-one-ticket).
 3. **Checkpoint** after every step, and before any long test run or subagent wait. Commit even when broken, push to `feature/<ticket>`, and end the commit message with a handoff note:
    ```
    Done: what works
@@ -36,22 +49,14 @@ An interruption can then cost one step at most. When the owner decides something
 
 To resume a ticket branch, check it for conflict markers, merge latest main, then rerun the ticket's checks. Unmerged branches are unverified work.
 
-## Improve the process as you go
-
-Owner, 2026-12-22: the dev process should keep improving itself.
-
-- **Watch.** Check subagents' pushed branches and reports while they run. Note repeated work, recurring blockers, slow steps and wasted tokens.
-- **Ask them.** End every subagent brief with: report any friction you hit that a script, doc line or test change would prevent.
-- **Commit it.** A script anyone would want again goes in the repo (`tools/`, `rig/tools/` or `tests/`), never only in a scratch folder, with one line in [tools](#shared-tools) or the nearest README. Do it in the ticket that wrote it or a small PR before finishing.
-- **Fix it.** When something costs time twice, automate it or document it in a small PR of its own, without waiting to be asked. Keep the fix smaller than what it saves, never weaken a check, and tell the owner in one line.
-- **Scope.** This covers the workflow, tools and docs only. Game ideas still go through the [Q&A](#new-ideas-and-bugs); anything large becomes a ticket.
-
-### Shared tools
+## Shared tools
 
 Check these before writing a new script.
 
 | Command | Does |
 |---|---|
+| `node tools/brief.mjs <ticket or file#heading>` | Prints one ticket with its linked sections, or one section of a doc |
+| `tools/wait.sh <pid> <log>` | Waits for a background job without letting the cache expire |
 | `python3 tools/merge_main.py` | Merges main and settles the usual conflicts |
 | `node tools/test_all.mjs --changed [scenario...]` | Runs the few tests a diff needs; no arguments runs the full suite in parallel |
 | `node tools/stage.mjs <folder> 8300:ghoul,crypt_bat 10000:boss` | Phone screenshots of any foes or region boss at any metre |
@@ -64,32 +69,11 @@ Check these before writing a new script.
 
 ## New ideas and bugs
 
-Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
-
-1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once (from `feature/idea-<name>`, since a ticket's own branch name means work has started), so an interruption cannot lose it.
-2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
-3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
-   - what the player sees and feels, and why the owner wants it
-   - the smallest version worth shipping, and what is left out
-   - conflicts with existing decisions and which side wins
-   - how to tell it is done
-   - how much the owner wants it: do next (P0), soon (P1), no rush (P2), nice to have (P3) or after everything else (P4)
-4. **Confirm.** Play back the result in a few lines. Record decisions in Decided and leftovers in Open.
-5. **Create tickets.** Split it into rows that are each one PR and playable or testable alone, with priority, requirements, model and proof. A large feature also gets a plan in `docs/plans/`. Clear the inbox entry, run `node tools/tickets.mjs --write` and merge the docs.
-6. **Tell the owner** the new IDs and where they landed in the order. Then return to the ticket you were on, unless the idea is P0.
-
-If the owner is away or skips the questions, leave the idea in the inbox and carry on with other work.
-
-**Bugs** and small changes with only one sensible reading skip the questions. Reproduce a bug if you can, add a `BUG-` row with a proposed priority and tell the owner. Fix it straight away only if it is P0 or part of your current ticket. When the owner reorders something, change its row and merge that the same way.
+When the owner suggests a feature or change, even in passing, or reports a bug, follow [docs/new-ideas.md](docs/new-ideas.md): save it to the [inbox](docs/tickets.md#inbox) at once, settle it with questions, then create tickets.
 
 ## Subagents
 
-- Run at most two at once (owner, 2026-12-22), for example one region and one art ticket.
-- Give each subagent one ticket (two if closely related), then start a fresh one. A long context is resent every step, so it costs more than a new agent reading the docs. Reuse an agent only for follow-ups on its own work.
-- Use them for tickets that do not depend on each other. Give each its own git worktree, ticket branch and scratch folder.
-- Use the model in the ticket's Model column. When writing a ticket, choose Opus (or the strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes. If you are a weaker model than the ticket names, hand it to a subagent on the right one.
-- Give each subagent the ticket ID, this file, its branch and the proof it must return. Each one claims and checkpoints like any agent.
-- The lead merges one PR at a time and reruns the ticket script. Check a subagent's evidence before merging.
+Whoever hands out tickets follows [docs/leading.md](docs/leading.md): one new agent per ticket, one at a time, with a short brief. It also covers [improving the process](docs/leading.md#improve-the-process-as-you-go).
 
 ## Where things are
 
@@ -97,6 +81,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 |---|---|
 | What to do next, open questions, known issues | [docs/STATUS.md](docs/STATUS.md) |
 | Tickets, priority rules and the inbox | [docs/tickets.md](docs/tickets.md) |
+| Handing out tickets, subagents, improving the process | [docs/leading.md](docs/leading.md) |
 | Any design decision | [docs/game-design.md](docs/game-design.md) |
 | The plan behind a ticket | [REG](docs/plans/region-rework.md), [MUS](docs/plans/dungeon-music.md), [ART](docs/plans/enemy-art.md), [endgame](docs/plans/endgame-expansion.md) |
 | Changing `src/game/`, enemies, hits or gear | [docs/engineering.md](docs/engineering.md) |
@@ -125,7 +110,7 @@ Speed comes before coverage (owner, 2026-12-22): bugs that slip through are fixe
 - Balance runs: 12 seeds and only the bot heroes the ticket needs. Add more only if the result is borderline.
 - Screenshot only a visual change, one sheet, and look at it.
 - Say plainly what was not tested.
-- The full suite (`node tools/test_all.mjs`) runs once on main after a batch of merges, in the background. Each real failure becomes a `BUG-` row.
+- The lead runs the full suite (`node tools/test_all.mjs`) once on main after a batch of merges, in the background. Each real failure becomes a `BUG-` row.
 
 ### Git
 

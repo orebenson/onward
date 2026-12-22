@@ -39,7 +39,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 ## Inbox
 
-Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-and-bugs) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
+Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
 - None.
 
@@ -150,7 +150,7 @@ Un-paused and lowered to P3 by the owner on 2026-12-22. After ART-75, take the e
 | ART-05 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 | ART-75 | P2 | Complete | ART-06 | Opus | [Audit and captures](plans/flat-bottoms.md). Flat bottoms (owner: all enemies need flat bottoms so they sit properly on the flat ground; some have curved bottoms). Analyse every existing enemy and boss at game framing, then add tickets in this queue for the ones to fix, grouped so each is one PR. Also add a ticket to write the flat-bottom rule into the rig guides (with a check if practical). No art changes in this ticket. Proof: a list of every enemy marked pass or fail, with captures of the failures, and the new ticket rows. |
-| ART-76 | P2 | Open | ART-75 | Opus | Document [flat-bottom proof](plans/flat-bottoms.md#rework-proof) in the rig guides. Test whether a planted-span check can distinguish a pad from a tangent, gap or slope. Add it if reliable, otherwise document the manual overlay test with passing and failing examples. |
+| ART-76 | P2 | Open | ART-75 | Sonnet | Document [flat-bottom proof](plans/flat-bottoms.md#rework-proof) in the rig guides. Test whether a planted-span check can distinguish a pad from a tangent, gap or slope. Add it if reliable, otherwise document the manual overlay test with passing and failing examples. |
 | ART-30 | P3 | Complete | ART-06 | Opus | Rebuilt [Abyssal One](plans/enemy-art.md#abyssal-one-art-30). Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-17 | P3 | Complete | ART-06 | Opus | Rebuilt [Astral Ram](plans/enemy-art.md#astral-ram-art-17). Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-08 | P3 | Complete | ART-06 | Opus | Rebuilt [Bell Knight](plans/enemy-art.md#bell-knight-art-08). Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
@@ -180,7 +180,7 @@ Un-paused and lowered to P3 by the owner on 2026-12-22. After ART-75, take the e
 | ART-25 | P3 | Open | ART-06 | Opus | Rebuild Solar Sphinx. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-26 | P3 | Open | ART-06 | Opus | Rebuild Hollow Moon. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-27 | P3 | Open | ART-06 | Opus | Rebuild World Serpent. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
-| ART-31 | P3 | Open | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Opus | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-31 | P3 | Open | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Sonnet | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 
@@ -272,6 +272,6 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 | R8 | P4 | Open | R7, W8, A8, K8, S12 | Opus | Put the eighth World block on the road, about 39.5 to 41 km. Proof: an `eighthBlock` scenario. |
 | R9 | P4 | Open | R8, W9 | Opus | Story ending at about 41.5 km. Records completion once, gives its reward and lets the road continue into the next rank. Proof: interrupted reveal and returning veteran. |
 | R10 | P4 | Retired | R9 | Opus | Endless cycles. Replaced by ranks (REG-18), owner 2026-12-22. |
-| R11 | P4 | Open | R9, REG-18 | Opus | Release audit of the finished chapter, including its return in the next rank. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
+| R11 | P4 | Open | R9, REG-18 | Sonnet | Release audit of the finished chapter, including its return in the next rank. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
 
 ART-32 to 39 and ART-41 to 48 were dropped and stay dropped.
