@@ -63,15 +63,15 @@ out.push('', '**Waiting for the owner**', '', ...(owner.length ? list(owner) : [
 out.push('', '**After those** · ' + (later.slice(0, 8).map(t => t.id).join(', ') || 'None') + '.');
 console.log(out.join('\n'));
 
-// Interrupted work is a pushed backup branch whose ticket is unfinished.
+// Interrupted work is a pushed ticket branch. backup/ is the prefix used before 2026-12-22 whose ticket is unfinished.
 try {
-  const refs = execSync("git for-each-ref --format='%(refname:lstrip=4)|%(committerdate:relative)|%(contents:subject)' refs/remotes/origin/backup", {encoding: 'utf8'});
+  const refs = execSync("git for-each-ref --format='%(refname:lstrip=3)|%(committerdate:relative)|%(contents:subject)' refs/remotes/origin/feature refs/remotes/origin/backup", {encoding: 'utf8'});
   const held = refs.split('\n').filter(Boolean).map(r => r.split('|')).filter(([name]) => {
-    const key = name.toLowerCase().replace(/^([a-z]+-\d+[a-z]?)-\d+$/, '$1');
+    const key = name.toLowerCase().replace(/^\w+\//, '').replace(/^([a-z]+-\d+[a-z]?)-\d+$/, '$1');
     return all.some(t => live(t) && t.id.toLowerCase() === key);
   });
   console.log('\nInterrupted or claimed work (after git fetch origin --prune)\n');
-  console.log(held.length ? held.map(([n, when, subject]) => `- backup/${n}, last push ${when}: ${subject}`).join('\n') : 'None.');
+  console.log(held.length ? held.map(([n, when, subject]) => `- ${n}, last push ${when}: ${subject}`).join('\n') : 'None.');
 } catch { console.log('\nCould not read git branches.'); }
 
 if (errors.length) { console.error('\nProblems in docs/tickets.md\n' + errors.join('\n')); process.exit(1); }
