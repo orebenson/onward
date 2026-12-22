@@ -141,4 +141,30 @@ with sync_playwright() as driver:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0,0,0]
     browser.close()
+
+# The two rim contacts follow the existing bell cues. Only the lance
+# lands a damaging blow, at beat 1 on the shared combat clock.
+rig['motion'].update(boot_near=[0,10,0], boot_far=[0,-10,0], breast=[.7,2,0],
+                     helm=[1,3,0], clapper=[7,16,0], arm_far=[1.5,5,0],
+                     lance=[1,3,0], gauntlet=[-2,-6,0], fist=[2,3,0])
+rig['prepare'] = dict(breast=-6, helm=5, arm_far=-24, lance=-12, gauntlet=10)
+rig['acts'] = dict(
+    idle=dict(lag=dict(helm=.6, clapper=1.3, fist=.8), breath=dict(breast=.009),
+              track=dict(helm=.16)),
+    thrust=dict(rests='lance', track={}, swell={},
+                at=[0,.15,.3,.53,.7,.86,1,1.16,1.52,2],
+                turn=dict(breast=[0,-1,-2,-4,-6,-5,0,0,-2,0],
+                          helm=[0,-4,1,9,5,2,0,5,-2,0],
+                          clapper=[0,34,9,-37,4,19,0,-16,7,0],
+                          arm_far=[0,-2,-6,-15,-24,-12,0,1,-3,0],
+                          lance=[0,-2,-6,-8,-12,-13,0,1,-5,0],
+                          gauntlet=[0,2,4,7,10,7,0,-6,3,0],
+                          fist=[0,-3,-7,-12,-15,-7,0,9,-3,0])),
+    stagger=dict(at=[0,.25,.7,1], swell={},
+                 turn=dict(breast=[0,-9,2,0],helm=[0,-14,4,0],
+                           clapper=[0,30,-20,0],lance=[0,-12,4,0])),
+    defeat=dict(at=[0,.21,.63,1], swell={},
+                turn=dict(breast=[0,-8,-20,-33],helm=[0,-14,5,24],
+                          gauntlet=[0,20,27,36],clapper=[0,33,-28,19],
+                          arm_far=[0,-14,-18,3],lance=[0,-15,0,20])))
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')
