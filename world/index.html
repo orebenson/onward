@@ -84,7 +84,9 @@ biomes.forEach((b,i)=>$('biome').add(new Option(b.name,i)));
 for(const name in layers)$('layer').add(new Option(name,name));
 $('layer').value='grove';
 $('seed').value=worldRig.seed;
-$('scrub').max=span*biomes.length;
+// One pass: the opening areas, then every biome of the loop.
+const lap=span*biomes.length,road=World.loopFrom+lap;
+$('scrub').max=road;
 function controls(){
   const k=$('layer').value,s=slot();
   $('visible').checked=!hidden[k];
@@ -129,8 +131,8 @@ function seek(value){play(false);m=Math.max(0,Math.min(1e12,value))}
 $('play').onclick=()=>play(!playing);
 $('scrub').oninput=e=>seek(+e.target.value);
 $('meters').onchange=e=>seek(+e.target.value);
-$('biome').onchange=()=>{seek((index()+.5)*span);controls()};
-$('boundary').onclick=()=>seek((index()+1)*span);
+$('biome').onchange=()=>{seek(World.middle(index()));controls()};
+$('boundary').onclick=()=>seek(World.area(World.middle(index())).end);
 $('shuffle').onclick=()=>$('seed').value=Math.floor(Math.random()*1e6);
 $('visible').onchange=e=>hidden[$('layer').value]=!e.target.checked;
 $('layer').onchange=controls;
@@ -144,8 +146,8 @@ function frame(now){
   const dt=Math.min(.1,(now-last)/1000);last=now;
   if(playing){time+=dt;m+=70*dt/6}
   if(document.activeElement!==$('meters'))$('meters').value=Math.floor(m);
-  $('scrub').value=m%(span*biomes.length);
-  $('location').textContent=biomes[Math.floor(m/span)%biomes.length].name;
+  $('scrub').value=m<road?m:World.loopFrom+(m-World.loopFrom)%lap;
+  $('location').textContent=biomes[World.area(m).index].name;
   World.draw(ctx,360,390,312,m,time,{seed:+$('seed').value,hidden,anchors:$('anchors').checked});
   if($('hero').checked&&samurai.naturalWidth)ctx.drawImage(samurai,95-104*.75,312-190*.75,224*.75,208*.75);
   requestAnimationFrame(frame);

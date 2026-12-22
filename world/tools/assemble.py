@@ -6,6 +6,7 @@ root = Path(__file__).resolve().parents[1]
 master = json.loads((root/'rig/master.json').read_text())
 assert 0 < master['blend'] < master['length']
 assert len(set(master['route'])) == len(master['route']) > 1
+assert all(a['biome'] in master['route'] and a['length'] > master['blend'] for a in master['opening'])
 rigs = []
 for name in master['route']:
     rig = json.loads((root/'biomes'/name/'rig.json').read_text())

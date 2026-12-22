@@ -442,9 +442,12 @@ function darkness() {
   const {check, step, until} = bot;
   G.nextSpawn = G.nextBoss = Infinity;
   until(()=>G.hs === "home");
-  const lap = worldRig.length * worldRig.biomes.length;
-  const depths = [0,1,2,3].map(i=>worldRig.length/2 + i*lap);
+  // The first meadow, then the ones nearest 8, 14 and 25 km.
+  const {length, biomes, opening} = worldRig, lap = length*biomes.length, again = World.loopFrom + (biomes.length-opening.length+.5)*length;
+  const depths = [World.middle(0), ...[8000,14000,25000].map(m=>again + Math.round((m-again)/lap)*lap)];
+  check(depths.every(m=>World.biome(m) === biomes[0]), "Not a meadow " + depths);
   const levels = depths.map(m => World.dread(m));
+  check(World.dread(1000) === 0 && World.dread(2000) < .15 && World.dread(4000) < .3, "The opening areas are too dark");
   check(levels.every((v,i)=>v>=0 && v<=1 && (!i || v>levels[i-1])), "Darkness curve " + levels);
   const sky = depths.map(m=>{
     G.dist = m;
@@ -457,7 +460,7 @@ function darkness() {
     return Math.round(4*light/pixels.length);
   });
   check(sky.at(-1) < .8*sky[0], "Meadow sky did not darken " + sky);
-  return {levels, sky};
+  return {depths, levels, sky};
 }
 
 function escort() {
@@ -480,7 +483,7 @@ function escort() {
 // Ordinary rolls follow the biome: every area and boundary over two loops, then the real spawner.
 function areas() {
   const {check} = bot;
-  const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat;
+  const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, far = World.loopFrom + biomes.length*length*2;
   // Held rigs wait for their region. The rolls below prove that no distance spawns them.
   const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d);
@@ -493,15 +496,19 @@ function areas() {
   const mapped = Object.values(AREA_FOES).flat();
   check(mapped.every(id=>small.includes(id)), "Area lists a boss, field or unknown rig");
   check(small.every(id=>mapped.includes(id)), "Rig with no home area");
-  for (let i=0; i<biomes.length*2; i++) {
-    const name = biomes[i%biomes.length].name;
-    const from = i ? i*length+blend/2 : 0, to = (i+1)*length+blend/2;
+  const names = [], road = [];
+  for (let m=0; m<far;) {
+    const a = World.area(m), {name} = biomes[a.index], from = m ? m+blend/2 : 0, to = a.end+blend/2;
+    check(a.start === m && a.end > m, "Gap in the road at " + m);
+    m = a.end; names.push(name); road.push(a.end-a.start);
     check(unlocked(from).some(id=>AREA_FOES[name].includes(id)), name + " starts with an empty pool");
     for (const d of [from+.01, to-.01]) {
       G.dist = d;
-      check(biomeName() === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
+      check(biomeName() === name && biomeAt(d) === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
     }
   }
+  check(names.slice(0,4).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Amber Reach" && road.slice(0,4).join() === "1000,1000,2000,120", "Opening road " + names.slice(0,4) + " " + road.slice(0,4));
+  check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
   const meadow = AREA_FOES["Emerald Meadows"];
   delete AREA_FOES["Emerald Meadows"];
   G.dist = 100;
@@ -511,7 +518,7 @@ function areas() {
   // Log what the spawner actually puts on the field, chapter bosses and field foes aside.
   const mix = {};
   Object.assign(G, {intro:0, vanguard:false, nextSpawn:0, nextBoss:Infinity, waveLeft:0, moon:0});
-  for (G.dist=0; G.dist<biomes.length*length*2; G.dist+=4) {
+  for (G.dist=0; G.dist<far; G.dist+=4) {
     const opening = G.intro < 3 && G.dist < 120, vanguard = !G.vanguard && G.dist >= 900;
     G.enemies = [];
     spawnEncounter(.03);
@@ -548,7 +555,7 @@ async function signatures() {
     const at = [], visits = {}, perArea = Object.fromEntries(names.map(n=>[n,0]));
     let bosses = 0, waves = 0;
     for (; G.dist<FORESHADOW_FROM; G.dist+=.5) {
-      const name = biomeName(), visit = Math.max(0, Math.floor((G.dist-blend/2)/length));
+      const name = biomeName(), visit = World.area(G.dist-blend/2).start;
       visits[visit] ??= 0;
       const due = G.dist >= G.nextBoss, before = G.enemies.length;
       spawnEncounter(.03);
@@ -567,7 +574,7 @@ async function signatures() {
     check(bosses === 23, "Bosses " + bosses);
     const counts = Object.values(visits);
     return {first:at[0], count:at.length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
-      visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[i]), perArea};
+      visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[World.area(World.middle(i)).start]), perArea};
   };
   const trial = {100:walk(100), 150:walk(150)};
   SIGNATURE_EVERY = chosen;
@@ -586,9 +593,10 @@ async function signatures() {
 
   // Every signature arrives off screen, stops on the lane, and connects with a standing hero.
   const fights = {};
+  stats.maxHp = 1e6; // contact is the question here, and from 4 km one blow would kill a new hero
   for (const [i, name] of names.entries()) {
     const id = AREA_SIGNATURE[name];
-    fresh(i*length+blend/2+30, {nextBoss:Infinity});
+    fresh(World.area(World.middle(i)).start+blend/2+30, {nextBoss:Infinity});
     if (G.dist < SIGNATURE_FROM) G.dist = SIGNATURE_FROM;
     until(()=>G.hs === "home");
     G.enemies = []; G.nextSpawn = 0; G.waveLeft = 0; G.signatureBand = undefined;
@@ -1568,7 +1576,7 @@ function musicLogic() {
     const p = PALETTES[n];
     check(p && p.root>0 && p.bpm>0 && p.mode.length>=4, "Missing palette for " + n);
   }
-  check(biomeAt(0)===names[0] && biomeAt(worldRig.length*names.length+worldRig.blend)===names[0], "Biome should loop");
+  check(biomeAt(0)===names[0] && names.every((n,i)=>biomeAt(World.middle(i))===n && biomeAt(World.loopFrom+worldRig.length*(names.length*5+i+.5))===names[(i+worldRig.opening.length)%names.length]), "Biome should loop");
   for (const d of [-5, NaN, undefined, 1e7]) check(PALETTES[biomeAt(d)], "biomeAt must always give a palette, got " + d);
   const ids = RIG.manifest.enemies.big;
   const motifs = new Set(ids.map(id=>bossTheme(id).motif.join()));
@@ -1645,7 +1653,7 @@ function musicPlay() {
   const after = MUS.log.slice(before);
   check(after.length && after.every(b => b.beat % 4 === 0) && after[after.length-1].intensity === "fight", "Fight bar on a bar line");
   // Biome change lands on a bar line too.
-  G.dist = worldRig.length + worldRig.blend/2 + 1;
+  G.dist = World.middle(1);
   run(8);
   check(MUS.log[MUS.log.length-1].biome === worldRig.biomes[1].name, "Biome change not picked up");
   // A boss that vanishes (death, reload) must drop back to fight or explore.
@@ -1722,7 +1730,7 @@ async function musicRender() {
   let clips = 0;
   try {
     for (const [index, {name}] of worldRig.biomes.entries()) {
-      const dist = index*worldRig.length + worldRig.blend/2 + 1;
+      const dist = World.middle(index);
       check(biomeAt(dist) === name, "Palette not reachable: " + name);
       seen.add(name); out[name] = {};
       for (const intensity of states) {
@@ -3839,7 +3847,7 @@ async function freshRun({name,fast}){
     for(const e of G.enemies){
       if(observed.has(e))continue;
       observed.add(e);
-      const area=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length].name;
+      const area=biomeName();
       const mix=out.areas[area]??={};
       mix[e.rig]=(mix[e.rig]||0)+1;
       if(e.boss)out.bosses.push({rig:e.rig,start:G.t});
