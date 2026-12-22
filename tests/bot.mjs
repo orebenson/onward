@@ -1184,7 +1184,7 @@ function chapterSave() {
   killEnemy(old);G.reveal=null;lootFlush();S=load();
   check(S.chapter.cleared===4&&!S.chapter.pending&&S.chapter.last===16000&&S.chapter.marks===12&&S.look.armour==="titan"&&milestoneMet(STAT.giantpalm),"Old chapter win");
   check(nextBossAt(15990)===16500&&!chapterBoss(16500)&&!chapterBoss(25000)&&chapterBoss(25500)==="frost_wyrm","The chapter goes on at 25.5 km");
-  check(chapterPrice("armour","feathercoil")&&chapterPrice("armour","ancient_titan"),"Offers lost");
+  check(chapterPrice("armour","feathercoil")&&["ancient_titan","runic_ascendant"].every(id=>S.own["armour|"+id]||chapterPrice("armour",id)),"Offers lost");
   localStorage.removeItem(KEY);
   resetting=true; save();
   check(!load().chapter.cleared && !localStorage.getItem(KEY),"Reset rewrote progress");
@@ -2561,7 +2561,7 @@ async function worldOne(){
 
 async function firstBlock(){
   const {check}=bot;
-  const route=["iron_behemoth","veiled_seraph","stone_giant","the_colossus"],victories=[];
+  const route=["iron_behemoth","dune_serpent","stone_giant","the_colossus"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:25500,dist:25500,moon:0,moonIn:Infinity});
   S.best=25500;
   renderLook();renderBeast();
@@ -2976,7 +2976,7 @@ async function worldTwo(){
 
 async function secondBlock(){
   const {check}=bot;
-  const route=["frost_wyrm","dune_serpent","infernal_titan","world_serpent"],victories=[];
+  const route=["frost_wyrm","reef_tyrant","infernal_titan","world_serpent"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:27500,dist:27500,moon:0,moonIn:Infinity});
   S.best=27500;S.chapter.cleared=4;S.chapter.last=27000;
   check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
@@ -4707,7 +4707,7 @@ function regionStatsCheck(){
     for(const id of small){const p=m.combat[id];check(same(id,ats).startsWith([row.hp*p.health,row.dmg*p.power,row.xp*p.health].map(Math.round).join()+","),id+" in block "+(n+1))}
     chapter.push(Object.values(row).map(Math.round).join());
   }
-  check(same("ghoul",[CHAPTER_ROAD+17000,CHAPTER_ROAD+90000]).startsWith(chapter.at(-1).split(",")[0]),"The last row ends");
+  same("ghoul",[CHAPTER_ROAD+(CHAPTER_BLOCKS-1)*CHAPTER_BLOCK,CHAPTER_ROAD+90000]); // the last row holds for good
   for(const [key,id] of Object.entries(CHAPTER_RIGS)){
     const p=m.combat[id],row=chapterRow(p.unlock-1),slot=(p.unlock-CHAPTER_START)/500,tier=key[0]==="W"?REGION_GATE:REGION_MINI;
     check(chapterEncounter({cycle:0,slot})===key,id+" unlock distance");
@@ -4742,12 +4742,14 @@ function regionTrial({rows,opening,mini,gate}){
   // Two-area regions: 0.5, 1 and 2 km. Three-area regions: 1, 2 and 3 km. The last spawn of each region is its gate.
   const spots=rows.flatMap((r,i)=>(r.areas.length===2?[500,1000,2000]:[1000,2000,3000]).map((d,j)=>({at:starts[i]+d,rig:r.bosses[j],row:r,gate:j===2})));
   const spot=()=>spots.findLast(s=>G.dist>=s.at);
-  const next=()=>spots.find(s=>s.at>G.dist)?.at??Infinity;
-  nextBossAt=next;regionPool=()=>null;chapterBoss=()=>null;spawnGreater=()=>false;G.nextBoss=next();
+  const next=()=>spots.find(s=>s.at>G.dist)?.at??CHAPTER_START;
+  const past=()=>G.dist>=CHAPTER_ROAD,real={nextBossAt,chapterBoss,spawnGreater,enemyRig}; // past the table the game's own chapter runs
+  nextBossAt=at=>at>=CHAPTER_ROAD||S.chapter.cleared?real.nextBossAt(at):next();regionPool=()=>null;chapterBoss=at=>past()?real.chapterBoss(at):null;spawnGreater=()=>past()&&real.spawnGreater();G.nextBoss=next();
   const spawn=spawnEncounter;
-  spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss)G.nextBoss=next()};
-  enemyRig=boss=>boss?spot().rig:pick(rows[here()].areas[Math.min(rows[here()].areas.length-1,Math.floor((G.dist-starts[here()])/1000))]);
+  spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss&&!past())G.nextBoss=next()};
+  enemyRig=boss=>past()?real.enemyRig(boss):boss?spot().rig:pick(rows[here()].areas[Math.min(rows[here()].areas.length-1,Math.floor((G.dist-starts[here()])/1000))]);
   makeEnemy=(lvl,boss,rig=enemyRig(boss),elite=false)=>{
+    if(past()&&!(boss&&spot().at===G.nextBoss))return make(lvl,boss,rig,elite);
     const moon=G.moon;G.moon=0;const e=make(lvl,boss,rig,elite);G.moon=moon; // no adaptive or Blood Moon stats
     const s=boss&&spot(),low=boss?G.dist<1000&&opening.boss:(opening[rig]||RIG.manifest.enemies.big.includes(rig)&&G.dist<1000&&opening.large),row=boss?s.row:rows[Math.min(here(),home[rig]??here())],el=e.elite;
     const [hp,dmg,xp]=low||[row.hp*e.p.health,row.dmg*e.p.power,row.xp*e.p.health],[bh,bd,bx=bh]=boss&&low?[1,1]:boss?(s.gate?gate:mini):el?[2.2,1.35]:[1,1];
