@@ -67,6 +67,7 @@ const SPECIAL_INK={
   dawnshield:"#ffb86a",
   royalguard:"#ffd24a",
   icemantle:"#9fefff",
+  flurry:"#ffe96a",
   rootchoir:"#8fe36a",
   threadcutter:"#ffe0f4",
   serpentwake:"#5bffba",
@@ -234,6 +235,11 @@ function drawScene(c,scene=G.scene){
     case "royalguard":
       c.translate((G.hx??HX)-x+30,GY-y-48);
       for(let i=0;i<3;i++){c.beginPath();c.moveTo(0,-40*spread-i*8);c.lineTo(26*spread+i*6,-28*spread);c.lineTo(22*spread+i*6,10*spread);c.lineTo(0,38*spread+i*8);c.lineTo(-22*spread-i*6,10*spread);c.lineTo(-26*spread-i*6,-28*spread);c.closePath();trace(6-i*2)}
+      break;
+    case "flurry":
+      // Quick crossing cuts burst out from the hero.
+      c.translate((G.hx??HX)-x+30,GY-y-50);
+      for(let i=0;i<6;i++)cut(-.9+i*.36,50+110*spread,9*(1-p));
       break;
     case "icemantle":
       c.translate((G.hx??HX)-x,GY-y-45);

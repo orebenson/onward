@@ -7,7 +7,7 @@ function addXp(n){
 }
 function die(){
   const from=G.dist;
-  G.form=G.choir=G.royal=G.dawn=null;G.iceT=G.webT=G.trenchT=0;lootFlush();const grave=buryGear();G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
+  G.form=G.choir=G.royal=G.dawn=G.flurry=null;G.iceT=G.webT=G.trenchT=0;lootFlush();const grave=buryGear();G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
   const zone=Math.floor(from/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
   G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=nextBossAt(G.dist);
@@ -179,6 +179,8 @@ function update(dt){
     return;
   }
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
+  // The cooldown waits for the window to end, so landed hits cannot charge the next Flurry during this one.
+  if(G.flurry){G.cd.flurry=moveCd("flurry");if((G.flurry.t-=dt)<=0)G.flurry=null}
   if(G.toastT>0){G.toastT-=dt;if(G.toastT<=0)$("#toast").style.opacity=0}
   if(G.dead>0){G.lift=0;G.meteorCast=null;G.dead=Math.max(0,G.dead-dt);if(G.dead===0){G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.hs="enter";G.hx=-50}
     G.walk=false;updateFx(dt);return}
