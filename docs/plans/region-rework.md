@@ -240,7 +240,7 @@ In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/ene
 |---|---|---:|---:|---:|---:|---:|---:|
 | 500 m | Iron Boar | 2.0 | 320 | 14 | 250 | 12 of 12 | 1 |
 | 1 km | Gale Chimera | 2.4 | 450 | 14 | 1,220 | 12 of 12 | 1 |
-| 2 km, gate | Ogre Brute | 3.0 | 4,000 | 266 | 1,600 | 0 of 12 | 4 |
+| 2 km, gate | Ogre Brute | 3.0 | 1,600 | 80 | 1,600 | 11 of 12 | 1 |
 | 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
 | 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
 | 4 km, gate | Orc Warchief | 5.0 | 7,616 | 389 | 2,464 | 4 of 12 | 2.5 |
@@ -253,7 +253,7 @@ Same runs, first-try wins and median try of the other heroes:
 | Never dodges | 11, 1 | 0, 6.5 | 0, 3 | 11, 1 | 12, 1 | 0, 9.5 (2 never won) |
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
-- **Both gates pass the gate test** for the hero on the curve, the one who dodges half.
+- **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km.
 - **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The other rows and heroes above are from before that. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
 
 | 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
@@ -264,7 +264,18 @@ Same runs, first-try wins and median try of the other heroes:
 | Boss health left after a lost first try, median | 81% | 16% |
 | Seconds to win | 35 | 27 |
 
-- **The 2 km gate is now the wall for that person.** 10 of 12 gave up after 12 deaths and first tries left the boss about 94% of its health. Never dodging fails there in 4 of 12. Dodging half wins on try 6.5 at the median, up from 4. Not changed here.
+- **The 2 km gate was softened next (BUG-15, 2026-12-22).** It had become the wall for that person. Same `person` hero, XP unchanged. The gate stays harder than 1 km, where 28 of 36 win first time and 34 by the third try:
+
+| 2 km gate, person | 4,000 health, 266 damage, 12 seeds | 1,600 health, 80 damage, 36 seeds |
+|---|---:|---:|
+| First-try wins | 0 | 10 |
+| Won by the third try | 0 | 28 |
+| Never won in 12 tries | 10 | 0 |
+| Boss health left after a lost first try, median | 94% | 62% |
+| Seconds to win | 44 | 25 |
+
+- **A steadier dodger now passes 2 km first time.** Dodging half wins 11 of 12 first tries, so the gate test no longer holds there. Never dodging wins 8 of 12.
+- **The 4 km gate is now the wall for that person.** 5 of the 11 who reached it gave up after 12 deaths, and one of 12 gave up at 2.5 km. Not changed here.
 - **The mini-bosses at 2.5 and 3 km are easy.** Nearly every hero wins first time.
 - **The 4 km gate is a hard wall for a hero who never dodges.** Two of 12 runs gave up there.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
