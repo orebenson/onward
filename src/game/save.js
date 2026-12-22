@@ -36,12 +36,25 @@ function finishChapterSlot(at){
   S.chapter.cleared++;
   return true;
 }
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState()}}
+// Graves only reserve gear: S.own keeps every piece, so a dropped grave entry (or a build without graves) gives it back.
+function graveState(raw,own){
+  const held=new Set(),out=[];
+  for(const g of Array.isArray(raw)?raw:[]){
+    if(!Number.isSafeInteger(g?.id)||g.id<1||out.some(o=>o.id===g.id)||!Number.isFinite(g.dist)||g.dist<0||!Array.isArray(g.gear))continue;
+    const gear=g.gear.filter(k=>typeof k==="string"&&own[k]&&!held.has(k)&&held.add(k));
+    if(gear.length)out.push({id:g.id,dist:g.dist,gear});
+  }
+  return out;
+}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState(),graves:[],graveId:0,backup:{}}}
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
   j.chapter=chapterState(j.chapter);
+  j.graves=graveState(j.graves,j.own);
+  j.graveId=Math.max(Number.isSafeInteger(j.graveId)?j.graveId:0,0,...j.graves.map(g=>g.id)); // last id issued, never reused
+  if(!j.backup||typeof j.backup!=="object")j.backup={}; // piece ids are checked against the manifest when it is worn
   return Object.assign(fresh(),j)}}catch(e){}return fresh()}
 let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared
 function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}

@@ -470,7 +470,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 14 of 79 active tickets (18%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 5 of 18 (GAME-00, 01a, 01b, 02, 05a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 15 of 79 active tickets (19%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 6 of 18 (GAME-00, 01a, 01b, 02, 04a, 05a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -672,7 +672,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-02 | GAME-00 | Complete.  P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
 | GAME-03a | GAME-01a | P3 Flurry. Ship the learned move using the shared attack-cost calculation. Test activation at zero stamina, expiry and discounts. Keep damage and dodge unchanged. |
 | GAME-03b | GAME-03a | P3 stamina readability. Compare a threshold and readiness indicator on phone, including exhausted, discounted and free swings. Leave costs unchanged pending evidence. |
-| GAME-04a | GAME-00 | P4a save schema. Add grave IDs, gear reservations and backup validation with old-save and round-trip fixtures. Leave death behaviour inactive. |
+| GAME-04a | GAME-00 | Complete.  P4a save schema. Add grave IDs, gear reservations and backup validation with old-save and round-trip fixtures. Leave death behaviour inactive. |
 | GAME-04b | GAME-04a | P4b recovery transaction. Implement and test automatic crossing pickup, simultaneous graves, duplicate suppression and reload in fixtures before allowing loss in live play. |
 | GAME-04c | GAME-04b | Activate grave creation, backup and recovery together. Verify the 500 m retry, stacked deaths and boss pending state in a real campaign save. A rollback must restore reserved gear. |
 | GAME-04d | GAME-04c | Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
@@ -1134,6 +1134,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 ## Change log
 - GAME-05a Ordinary enemies now come from the current biome's own set of existing rigs (`AREA_FOES` in [enemies.js](../src/game/enemies.js); lineups are a Proposed trial). Unlock distances, wave sizes, spawn gaps, the opening, bosses, field foes and swarms (still one shared list) are unchanged. An area with nothing unlocked uses the whole pool. Added the `areas` scenario.
 - GAME-02 sorts locked moves and stats by the points still needed, shows that cost, and keeps the scroll and the pressed button in place when a list change adds or removes rows (a new unlock no longer jumps to the top).
+- GAME-04a Added the inactive grave save. `S.graves` holds `{id, dist, gear:["slot|piece"]}`, `S.graveId` the last id issued and `S.backup` the last piece swapped out per slot. Graves only reserve gear and ownership never changes, so older builds still see every piece. Reserved gear cannot be worn, bought or dropped. Free kit pieces stay on, so a starter-only death leaves no grave. A boss death is marked at its crossing. Live death still costs 50 m. Passed graveSave.
 - ART-06 compared the three pilots against R5 at 390×844 and recorded pose, contrast, memory and renderer CPU measurements in the rig guide. Shared shape helpers now live in [vec.py](../rig/tools/vec.py). A disposable Hydra rebuild reproduced the same SVG hash, parsed rig and pixels for all 21 parts. No shipped art or combat changes.
 - ART-03 rebuilt [The Colossus](../rig/characters/the_colossus/rig.json). The foot, knuckles, jaw and hanging heart move on the combat clock. The same joint transforms place the warning, strike and spark. Damaged parts persist into the collapse. The four close views held 36.2, 47.5, 45.2 and 34.1 MiB in closeLayers. At 390×844, worldOne checked joint continuity and contact. Samurai, Thorn Lance, Gatebreaker, Glacier Tomb and Noonfall dealt damage in every phase on foot and in flight with both effects settings. At maximum reach a giant blade can still miss one of its alternating openers.
 - Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.

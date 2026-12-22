@@ -9,6 +9,7 @@ const LOOK_OPT=["weapon","shield","helmet","armour"];
 const GEAR_DROP=.12,GEAR_PITY=10,GEAR_STEP=40;
 const gearFree=(s,id)=>s==="body"||RIG.manifest.slots.body.includes(id);
 const locked=(s,id)=>!gearFree(s,id)&&!S.own[s+"|"+id];
+const buried=(s,id)=>!gearFree(s,id)&&S.graves.some(g=>g.gear.includes(s+"|"+id)); // owned, but lying in a grave
 // Independent piece IDs. A family is registered before its block is released.
 // Each entry specifies world (1..8), ordinal within its slot, tier and release status.
 const CHAPTER_GEAR={
@@ -202,7 +203,7 @@ function lookSanitize(L){
   const man=RIG.manifest.slots,o={};
   for(const s in RIG_DEFAULT){
     if(s==="accessory"){o[s]=null;continue} // no accessory picker: clear any earlier saved pick
-    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(s,id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
+    const ok=id=>typeof id==="string"&&!!man[s]&&man[s].includes(id)&&!locked(s,id)&&!buried(s,id)&&!RIG.failed[id],raw=L&&typeof L==="object"?L[s]:undefined;
     const v=typeof raw==="string"?raw.replace(/^\d+_/,""):raw;
     o[s]=v===null&&LOOK_OPT.includes(s)?null:ok(v)?v:ok(RIG_DEFAULT[s])?RIG_DEFAULT[s]:null;
   }
@@ -213,6 +214,20 @@ function lookFix(){
   if(!RIG.manifest)return;
   const a=JSON.stringify(S.look);S.look=lookSanitize(S.look);
   if(JSON.stringify(S.look)!==a){save();renderLook()}
+}
+// Moves the worn gear into a grave and the hero back 500 m in one save. Free kit pieces stay on, so a starter-only hero leaves
+// no grave. Each emptied slot takes the last piece swapped out of it, else the starter gear. Not called in live play yet
+// (GAME-04c). Call it before the lane is cleared: a boss death is marked at the crossing, which the hero reaches before the boss.
+function buryGear(){
+  if(practice)return;
+  const at=G.enemies.some(e=>e.boss)?Math.min(G.dist,S.chapter.pending||Math.floor(G.dist/500)*500):G.dist;
+  const slots=LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s]));
+  if(slots.length){
+    S.graves.push({id:++S.graveId,dist:at,gear:slots.map(s=>s+"|"+S.look[s])});
+    S.look=lookSanitize({...S.look,...Object.fromEntries(slots.map(s=>[s,S.backup[s]||undefined]))});
+  }
+  S.dist=G.dist=Math.max(0,at-500);
+  save();renderLook();
 }
 const lookIcons={};let lookIO=null;
 // Thumbnail loadout: each card shows only the part it changes (body = whole character with head but no weapon/shield, weapon, shield, helmet, armour);
@@ -270,7 +285,7 @@ function renderLook(){
     ids.sort((a,b)=>locked(slot,a)-locked(slot,b)||gate(slot,a)-gate(slot,b)); // owned first, then locked by distance
     const best=S.best||0;
     for(const id of ids){
-      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
+      const rare=Object.hasOwn(RARES,id),lk=locked(slot,id),gv=buried(slot,id),g=gate(slot,id),gs=gearStats(slot,id);
       const piece=chapterPiece(slot,id);
       const tier=piece?RARITY[gs.r].n:"";
       const cost=piece?chapterPrice(slot,id):0;
@@ -280,7 +295,7 @@ function renderLook(){
         continue;
       }
       // a locked card hides its name and design; the label says what it takes (distance, then a boss or a plain drop)
-      h+=`<button class="card ${tier} ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${tier?`<b class="tier">${tier}</b>`:""}${lk?`<small>${piece?"W"+piece.world:g>best?g+" m":rare?"BOSS":"DROP"}</small>`:rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
+      h+=`<button class="card ${tier} ${rare?"rare":""} ${lk?"lk":""} ${gs?"st":""} ${S.fresh[slot+"|"+id]?"nw":""} ${cur===id?"on":""}" ${lk||gv?"disabled":""} data-slot="${slot}" data-id="${id}"${gs?` style="--rc:${RARITY[gs.r].c}"`:""}${!lk&&profiles?.[id]?.note?` title="${profiles[id].note}"`:""}><img data-slot="${slot}" data-id="${id}" alt="${lk?"locked":id.replaceAll('_',' ')}">${tier?`<b class="tier">${tier}</b>`:""}${lk?`<small>${piece?"W"+piece.world:g>best?g+" m":rare?"BOSS":"DROP"}</small>`:gv?"<small>GRAVE</small>":rare?`<small>${slot==="armour"&&RIG.manifest.flight.includes(id)?"★ FLIGHT":"★ RARE"}</small>`:gs&&cur!==id?cmpLabel(gs,worn):""}</button>`;
     }
     h+="</div>";
     if(!practice&&ids.some(id=>chapterPiece(slot,id)))h+=`<p class="gear-note">Balance · ${S.chapter.marks} marks. Tap an offer to review.</p>`;
@@ -301,7 +316,8 @@ $("#look").addEventListener("click",e=>{
     return;
   }
   delete S.fresh[b.dataset.slot+"|"+b.dataset.id]; // seeing and tapping a piece clears its NEW
-  if(S.look[b.dataset.slot]!== (b.dataset.id||null))G.form=null;
+  const old=S.look[b.dataset.slot];
+  if(old!==(b.dataset.id||null)){G.form=null;if(old&&LOOK_OPT.includes(b.dataset.slot))S.backup[b.dataset.slot]=old}
   S.look[b.dataset.slot]=b.dataset.id||null;if(b.dataset.slot==="body")S.look.head=S.look.body;save();renderLook();
 });
 
