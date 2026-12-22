@@ -18,6 +18,9 @@
     {"biome": "jotun", "length": 1000}
   ],
   "held": [
+    {"biome": "stormcoast", "length": 1000},
+    {"biome": "sunken", "length": 1000},
+    {"biome": "reef", "length": 1000},
     {"biome": "slagworks", "length": 1000},
     {"biome": "asphodel", "length": 1000},
     {"biome": "pandemonium", "length": 1000}
@@ -96,6 +99,7 @@
         "thorncrown",
         "iceberg",
         "jotunfort",
+        "wreckline",
         "foundry",
         "sleepers",
         "pandemonium"
@@ -150,6 +154,11 @@
         "coldfire",
         "jotunhead",
         "jotunking",
+        "fancoral",
+        "tubecoral",
+        "galleon",
+        "anchor",
+        "pearlclam",
         "smelter",
         "pourgantry",
         "anvilstone",
@@ -184,6 +193,7 @@
         "candles",
         "shrooms",
         "thorns",
+        "shells",
         "asphodels",
         "spikes"
       ]

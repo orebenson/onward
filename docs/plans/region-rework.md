@@ -11,7 +11,7 @@
 | 3 | Thornwood | 4–7 km | Mire Hollow, Toadstool Deep, Briarheart | 0 |
 | 4 | Crypt | 7–10 km | Twilight Grotto, Gravemoor, Ossuary Deep | 0 |
 | 5 | Frozen North | 10–13 km | Frostpeak, Whalebone Bay, Jotun Hold | 0 |
-| 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
+| 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, Siren Shallows | 0 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, Slagworks | 0 |
 | 8 | Underworld | 19–22 km | The Hollow Sun, Asphodel Fields, Pandemonium | 0 |
 | 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
@@ -51,6 +51,10 @@
 - Whalebone Bay is a frozen bay at dawn: whale ribs, longships caught in the ice, pressure ridges and fish racks, with icebergs behind. The light turns to dusk halfway. Its landmark is a whale's skull with a lantern in the eye.
 - Jotun Hold lies under a green aurora that turns violet halfway: stave halls, rune stones, blue fires and a toppled giant's head. Its landmark is a stone king leaning on his sword.
 
+**Siren Shallows (REG-13a)** · Region 6's third area, 15–16 km after The Sunken Crown. It plays the Sunken Coast music and waits in `held` until REG-13b.
+
+- A coral reef at sunset, warm against the two dark blue areas before it: sea fans, tube coral, anchors and broken galleons, with wrecks and sea arches behind and shells along the road. Halfway it turns to glowing night blue. Its landmark is a giant clam holding a pearl.
+
 **Slagworks (REG-14a)** · Region 7's third area, 18–19 km after Cinder Wastes. It plays the Cinder Wastes music and waits in `held` until REG-14b. Walk it with [`?held`](../../world/README.md#the-road).
 
 - A foundry at night: blast furnaces, a crane pouring melt, giant anvils, chains and heaps of cooled glass. Slate blue against molten amber, so it stands apart from the red of Cinder Wastes.
@@ -70,12 +74,12 @@
 | 3 | Thorn Sentinel, Dire Wolf, Sporecap Hermit, Snapvine, *Thorn Elder*, *Root Ox* | 0 |
 | 4 | Ghoul, Skeleton Guard, Crypt Bat, Gravedigger, Candle Wight, Pallbearer | 0 |
 | 5 | Rime Guard, Rime Archer, Frost Seer, Glacier Lynx, Tusk Harpooner, Hoar Yeti | 0 |
-| 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
+| 6 | Salt Imp, Reef Nipper, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 0 |
 | 7 | Ash Reaver, Fire Wisp, Soot Salamander, Slag Slinger, Kiln Golem, *Cinder Drake* | 0 |
 | 8 | Twinmaw Hound, Dirge Moth, Pitfork Fiend, Gibbet Crawler, Gorge Devil, Hollow Strider | 0 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-One new enemy still to draw. *Italics* are today's greater enemies.
+No new enemies are left to draw for these rows. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
@@ -86,6 +90,7 @@ One new enemy still to draw. *Italics* are today's greater enemies.
   - `candle_wight`: the caster. It draws its censer back and flings soulfire.
   - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
 - **Region 5's new three (REG-12a).** The Glacier Lynx is the fast pack foe: it sinks back, then springs with claws and ice sabres. The Tusk Harpooner lifts his point, then charges behind it. The Hoar Yeti is the slow heavy: both ice fists go up over the horns, then down. In play since REG-12b with the multipliers they were drawn with. See them at `?practice=glacier_lynx`, `?practice=tusk_harpooner` and `?practice=hoar_yeti`.
+- **Region 6's new foe (REG-13a).** The Reef Nipper is the region's second pack enemy, at 0.8 health as [the test asks](#gentle-test): a land shark pup that rears with its jaws wide, then lunges and bites. Held until REG-13b. See it at `?practice=reef_nipper`.
 - **Region 7's new three (REG-14a).** All held until REG-14b, with placeholder multipliers. See them at `?practice=<id>`.
   - `soot_salamander`: the fast pack foe. It rears with the jaw open, then whips forward and bites.
   - `slag_slinger`: the shooter. A mole smelter tips his ladle back, then throws the melt.
@@ -98,7 +103,7 @@ One new enemy still to draw. *Italics* are today's greater enemies.
   - `gorge_devil`: the slow heavy. His stomach mouth opens as the cleaver goes up behind his horns.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
-- **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
+- **Pack shortage.** Region 9 has only two types for packs. Region 6 has Salt Imp and Reef Nipper, so it may still need fodder from older regions.
 - **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
 - **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
 

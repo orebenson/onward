@@ -338,6 +338,7 @@ anatomy={
  'glacier_lynx':{'tail','hind_far','fore_far','body','hind','ridge','fore','ruff','jaw','head'},
  'tusk_harpooner':{'arm_far','float','foot_far','foot_near','body','fish','hood','harpoon','tusks','head','arm_near'},
  'hoar_yeti':{'arm_far','fist_far','leg_far','leg_near','body','jaw','head','arm_near','fist_near','shield'},
+ 'reef_nipper':{'tail','leg_far','fin_far','body','leg_near','dorsal','jaw','head','kelp','fin_near'},
  'soot_salamander':{'tail','hind_far','fore_far','body','hind','coals','fore','gills','jaw','head'},
  'slag_slinger':{'crucible','arm_far','foot_far','foot_near','body','head','ladle','arm_near'},
  'kiln_golem':{'arm_far','tongs','leg_far','leg_near','chimney','body','grate','arm_near','anvil'},

@@ -914,6 +914,19 @@
    "cooldown": 1.12,
    "power": 1.35
   },
+  "reef_nipper": {
+   "family": "reef_nipper",
+   "held": true,
+   "style": "pounce",
+   "unlock": 13000,
+   "scale": 0.95,
+   "health": 0.8,
+   "speed": 1.4,
+   "windup": 0.5,
+   "recovery": 0.38,
+   "cooldown": 0.9,
+   "power": 0.9
+  },
   "reef_tyrant": {
    "family": "reef_tyrant",
    "style": "flurry",
@@ -3821,6 +3834,31 @@
     66
    ]
   },
+  "reef_nipper": {
+   "body": [
+    6.2,
+    52.2,
+    218.8,
+    190.0
+   ],
+   "bar": [
+    112.5,
+    52.2
+   ],
+   "hit": [
+    218.8,
+    121.1
+   ],
+   "core": [
+    112.5,
+    121.1
+   ],
+   "feet": [
+    68.8,
+    148.8,
+    190.0
+   ]
+  },
   "reef_tyrant": {
    "body": [
     10.2,
@@ -5271,6 +5309,7 @@
    "pitfork_fiend",
    "quarry_guard",
    "reed_hydra",
+   "reef_nipper",
    "reef_widow",
    "rime_archer",
    "rime_guard",
