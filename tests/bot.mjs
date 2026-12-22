@@ -367,7 +367,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -407,9 +407,9 @@ async function contactClock() {
   return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
 }
 
-// REG-05: the two bandits wait for their region, then the bruiser's wheel and the marksman's bolt do what the art shows.
-function banditFoes() {
-  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser"], out = {};
+// REG-05 and 06: finished foes wait for their region, then the wheel, bolt, bomb and lance do what the art shows.
+function heldFoes() {
+  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider"], out = {};
   for (const id of ids) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   for (const d of [0,700,1500,4000,12000,24000]) {
     G.dist = d;
@@ -427,11 +427,18 @@ function banditFoes() {
   e.cd = 1; updateEnemy(e,.01,0,null); check(e.guarding,"Wheel down at rest"); out.blocked = hit();
   beginAttack(e); check(!e.guarding,"Wheel up in the wind-up"); out.open = hit(); Math.random = roll;
   check(out.blocked < out.open*.5,"Wheel did not block "+JSON.stringify(out));
-  // One hit, one dodge, for the club and the bolt.
+  // The sapper dies with his bomb. Killed while the fuse burns, he never sets it off.
+  const s = reset("goblin_sapper"); beginAttack(s);
+  while (s.atk < s.wind-.1) update(1/120);
+  s.hp = 1; G.exchange = null; heroHit(s,0);
+  for (let i=0;i<240;i++) update(1/120);
+  check(s.dead && !s.blown && G.hp === stats.maxHp,"Dead sapper still exploded "+JSON.stringify(s.result));
+  // One hit, one dodge, for each attack.
   for (const id of ids) for (const dodge of [false,true]) {
     const f = reset(id); beginAttack(f);
     const land = () => ranged(f) ? G.shots.some(s=>s.x<=G.hx+20) : f.atk >= attackBeat(f)?.at-.1;
     for (let i=0;i<720 && (!f.result || f.result.outcome === "launched");i++) { if (dodge && G.hs === "home" && land()) dodgeTap(); update(1/120); }
+    check(!!f.dead === (id === "goblin_sapper") && !!f.blown === !!f.dead,"Bomb and sapper "+id);
     check(f.result?.outcome === (dodge?"dodge":"hit") && (G.hp < stats.maxHp) === !dodge,id+" "+dodge+" "+JSON.stringify(f.result));
     out[id+(dodge?" dodge":" hit")] = +f.result.time.toFixed(2);
   }
@@ -4281,7 +4288,7 @@ const cases = {
   saves,
   dodgeWindow,
   contactClock,
-  banditFoes,
+  heldFoes,
   smoke,
   moveOrder,
   graveSave,

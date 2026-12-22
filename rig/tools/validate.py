@@ -331,7 +331,7 @@ anatomy={
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','pick'},
  'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
  'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
- 'goblin_sapper':{'keg','arm_far','hand_far','foot_far','foot_near','torso','spark','bomb','arm_near','hand_near','head'},
+ 'goblin_sapper':{'keg','arm_far','wrist_far','foot_far','foot_near','torso','spark','bomb','arm_near','wrist_near','head'},
  'goblin_outrider':{'tail','hind_far','fore_far','body','hind','fore','saddle','jaw','brock','cape','arm_far','rider','leg','plume','goblin','lance','arm_near'},
  'briar_warden':{'antler_far','antler','foot_far','foot_near','hammer_arm','trunk','mask','canopy','robin','knuckle_arm','moss'},
  'burrhog':{'hind_far','fore_far','belly','quills','hind','fore','snout','ear','sprig'},

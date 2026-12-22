@@ -2,22 +2,22 @@
  "id": "goblin_sapper",
  "enemy": "small",
  "combat": {"family": "goblin_sapper", "style": "detonate", "unlock": 2100, "held": true, "scale": 1.1, "health": 0.8, "speed": 1.2, "windup": 1.05, "recovery": 0.3, "cooldown": 0.8, "power": 1.5},
- "bones": {"keg": [74, 148], "arm_far": [120, 136], "hand_far": [143, 102], "foot_far": [126, 160], "foot_near": [82, 160], "torso": [104, 166], "spark": [152, 14], "bomb": [82, 62], "arm_near": [84, 138], "hand_near": [60, 108], "head": [110, 130]},
+ "bones": {"keg": [74, 148], "arm_far": [120, 136], "wrist_far": [143, 102], "foot_far": [126, 160], "foot_near": [82, 160], "torso": [104, 166], "spark": [152, 14], "bomb": [82, 62], "arm_near": [84, 138], "wrist_near": [60, 108], "head": [110, 130]},
  "parts": {
   "keg": {"bone": "keg", "size": [50, 61], "anchor": [42, 35], "rotation": 0},
   "arm_far": {"bone": "arm_far", "size": [42, 53], "anchor": [11, 42], "rotation": 0},
-  "hand_far": {"bone": "hand_far", "size": [27, 61], "anchor": [19, 53], "rotation": 0},
+  "wrist_far": {"bone": "wrist_far", "size": [27, 61], "anchor": [19, 53], "rotation": 0},
   "foot_far": {"bone": "foot_far", "size": [45, 40], "anchor": [15, 10], "rotation": 0},
   "foot_near": {"bone": "foot_near", "size": [45, 40], "anchor": [19, 10], "rotation": 0},
   "torso": {"bone": "torso", "size": [68, 57], "anchor": [34, 46], "rotation": 0},
   "spark": {"bone": "spark", "size": [38, 38], "anchor": [17, 16], "rotation": 0},
   "bomb": {"bone": "bomb", "size": [87, 76], "anchor": [12, 60], "rotation": 0},
   "arm_near": {"bone": "arm_near", "size": [49, 53], "anchor": [33, 39], "rotation": 0},
-  "hand_near": {"bone": "hand_near", "size": [44, 70], "anchor": [9, 61], "rotation": 0},
+  "wrist_near": {"bone": "wrist_near", "size": [44, 70], "anchor": [9, 61], "rotation": 0},
   "head": {"bone": "head", "size": [151, 81], "anchor": [84, 76], "rotation": 0}
  },
- "parents": {"keg": "torso", "arm_far": "torso", "hand_far": "arm_far", "spark": "bomb", "bomb": "hand_near", "arm_near": "torso", "hand_near": "arm_near", "head": "torso"},
- "draw_order": ["keg", "arm_far", "hand_far", "foot_far", "foot_near", "torso", "spark", "bomb", "arm_near", "hand_near", "head"],
- "prepare": {"torso": -12, "keg": 4, "head": 6, "arm_near": -14, "hand_near": -8, "bomb": 6, "spark": 30, "arm_far": -14, "hand_far": -8},
- "motion": {"torso": [1, 3, 16], "keg": [-1.5, -5, -10], "head": [-1, -3, -10], "arm_near": [-1.5, -3, 50], "hand_near": [1.5, 4, 14], "bomb": [-1, -3, -50], "spark": [14, 20, -40], "arm_far": [-1.5, -3, 40], "hand_far": [1.5, 4, 10], "foot_far": [0, 16, 0], "foot_near": [0, -16, 0]}
+ "parents": {"keg": "torso", "arm_far": "torso", "wrist_far": "arm_far", "spark": "bomb", "bomb": "wrist_near", "arm_near": "torso", "wrist_near": "arm_near", "head": "torso"},
+ "draw_order": ["keg", "arm_far", "wrist_far", "foot_far", "foot_near", "torso", "spark", "bomb", "arm_near", "wrist_near", "head"],
+ "prepare": {"torso": -12, "keg": 4, "head": 6, "arm_near": -14, "wrist_near": -8, "bomb": 6, "spark": 30, "arm_far": -14, "wrist_far": -8},
+ "motion": {"torso": [1, 3, 16], "keg": [-1.5, -5, -10], "head": [-1, -3, -10], "arm_near": [-1.5, -3, 50], "wrist_near": [1.5, 4, 14], "bomb": [-1, -3, -50], "spark": [14, 20, -40], "arm_far": [-1.5, -3, 40], "wrist_far": [1.5, 4, 10], "foot_far": [0, 16, 0], "foot_near": [0, -16, 0]}
 }

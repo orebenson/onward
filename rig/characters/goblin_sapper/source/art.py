@@ -31,7 +31,7 @@ foot('foot_far',128,(126,160),True);foot('foot_near',80,(82,160),False)
 # ---- far arm, mostly behind the head
 p=new('arm_far',(120,136),'torso');FS=('#3c6426','#6fa336','#a3d15a')
 p.cel(tube([(120,136),(136,118),(143,102)],[17,14,12]),FS,(2.4,2),(1.4,1.2),3.2)
-p=new('hand_far',(143,102),'arm_far')
+p=new('wrist_far',(143,102),'arm_far')
 p.cel(tube([(143,102),(142,84),(136,66)],[12,12,11]),FS,(2.4,2),(1.4,1.2),3.2)
 p.cel(cat([(126,66),(130,54),(140,51),(147,58),(146,68),(137,74)]),FS,(2.6,2.4),(1.8,1.6),3.2)
 
@@ -46,7 +46,7 @@ for x,y in ((92,155),(103,157),(114,156)):
 
 # ---- the bomb: two cast halves, a bolted seam, a painted grin, and a brass fuse cap
 BX,BY,R=106,42,34
-p=new('bomb',(82,62),'hand_near')
+p=new('bomb',(82,62),'wrist_near')
 rope=[(127,16),(135,7),(147,8),(153,15)]
 p.ln(rope,INK,7.4);p.ln(rope,LINEN[1],3.8)
 p.cel(circle(BX,BY,R),IRON,(9,8),(4,3.6),3.6,S([(86,30),(91,21),(99,16)],IRON[2],5))
@@ -65,7 +65,7 @@ p.cel(star(154,17,17,8,8,8),('#e2542a','#ff9b2f','#ffd257'),(1.6,1.6),(1.2,1.2),
 p=new('arm_near',(84,138),'torso')
 p.cel(tube([(84,138),(70,126),(60,108)],[19,15,13]),SKIN,(2.8,2),(1.8,1.6),3.4)
 p.cel(cat([(74,146),(70,132),(78,124),(92,125),(98,136),(92,147),(82,150)]),LINEN,(3,3),(2,1.8),3.2)
-p=new('hand_near',(60,108),'arm_near')
+p=new('wrist_near',(60,108),'arm_near')
 p.cel(tube([(60,108),(65,88),(76,66)],[13,14,12]),SKIN,(2.8,2),(1.8,1.6),3.4)
 p.cel(tube([(63.4,94),(70.6,77)],[18.5,18],False),HIDE,(2.6,2),(1.8,1.4),3);p.ln([(57,83),(76,91)],BRASS[1],2.6)
 p.cel(cat([(66,70),(68,56),(78,49),(90,53),(93,63),(86,72),(75,76)]),SKIN,(3,3),(2,1.8),3.4,S([(79,59),(90,60)],SKIN[0],2.2))
@@ -88,4 +88,4 @@ for x,y,r in ((144,94,11.5),(116,96,15.5)):
     p.cel(circle(x,y,r),BRASS,(3,3),(2,2),3.4);p.fill(circle(x,y,r-3.6),INK);p.fill(circle(x,y,r-5.2),'#fff6dc')
     p.fill(cat([(x-r+5,y-r*.42),(x,y-r+4.4),(x+r-5,y-r*.42),(x,y-r*.3)]),'#f7b955')
 p.fill(circle(120,98,4),INK);p.fill(circle(121.4,96.4,1.3),'#fff');p.fill(circle(146.6,96,3),INK)
-ORDER=['keg','arm_far','hand_far','foot_far','foot_near','torso','spark','bomb','arm_near','hand_near','head']
+ORDER=['keg','arm_far','wrist_far','foot_far','foot_near','torso','spark','bomb','arm_near','wrist_near','head']

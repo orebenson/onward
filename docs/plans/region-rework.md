@@ -23,7 +23,7 @@
 | # | Existing | New art needed |
 |---|---|---:|
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
-| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior | 2 |
+| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
 | 3 | Thorn Sentinel, Dire Wolf, *Thorn Elder*, *Root Ox* | 2 |
 | 4 | Ghoul, Skeleton Guard | 4 |
 | 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
@@ -32,9 +32,10 @@
 | 8 | Hollow Strider | 5 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-Total 20 new enemies still to draw. *Italics* are today's greater enemies.
+Total 18 new enemies still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. Both carry `combat.held`, so no distance spawns them until REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. Both are held like region 1's pair. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
