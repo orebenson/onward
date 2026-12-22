@@ -15,11 +15,11 @@ Both use the same canvas renderer and packed manifest.
 
 ## The road
 
-`opening` in rig/master.json lists the first areas in order, each with its own length: Emerald Meadows 0–1 km, Blossom Vale 1–2 km, Ember Woods 2–3 km, Skullpike Camp 3–4 km, Mire Hollow 4–5 km, Toadstool Deep 5–6 km, Briarheart 6–7 km, Twilight Grotto 7–8 km, Gravemoor 8–9 km, Ossuary Deep 9–10 km. After them the route carries on from the next biome and loops, `length` metres each. Neighbouring areas blend over `blend` metres.
+`opening` in rig/master.json lists the first areas in order, each with its own length: Emerald Meadows 0–1 km, Blossom Vale 1–2 km, Ember Woods 2–3 km, Skullpike Camp 3–4 km, Mire Hollow 4–5 km, Toadstool Deep 5–6 km, Briarheart 6–7 km, Twilight Grotto 7–8 km, Gravemoor 8–9 km, Ossuary Deep 9–10 km, Frostpeak 10–11 km, Whalebone Bay 11–12 km, Jotun Hold 12–13 km. After them the route carries on from the next biome and loops, `length` metres each. Neighbouring areas blend over `blend` metres.
 
 Only `World.area(m)` turns metres into an area, for enemies, music, effects and scenery alike. `World.biome(m)` is the biome the hero is in, which changes once the blend has finished. `World.middle(index)` is the middle of a biome's first area. Never work out an area from `length` anywhere else.
 
-**Waiting areas.** `held` in rig/master.json lists finished areas, in road order, whose region is not converted yet. They are packed but no one meets them. Open the studio or the game with `?held` to put them after the opening (Frozen North 10–13 km, Sunken Coast 13–16 km). To release one, move its line to `opening` and its ID to `route`.
+**Waiting areas.** `held` in rig/master.json lists finished areas, in road order, whose region is not converted yet. They are packed but no one meets them. Open the studio or the game with `?held` to put them after the opening. Sunken Coast waits now (13–16 km). To release one, move its line to `opening` and its ID to `route`.
 
 **Long areas.** Two optional rig fields apply only to areas of 500 m or more. `later` holds a `palette` and `slots` that take over halfway, blended like a boundary. `landmark` names one grove part that stands alone in the middle.
 

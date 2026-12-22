@@ -197,7 +197,7 @@
   ],
   "combat": {
     "family": "rift_manticore",
-    "unlock": 10500,
+    "unlock": 16500,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,

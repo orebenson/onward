@@ -1,7 +1,7 @@
 {
  "id": "tusk_harpooner",
  "enemy": "small",
- "combat": {"family": "tusk_harpooner", "held": true, "style": "dash", "unlock": 11000, "scale": 1.25, "health": 1.3, "speed": 0.95, "windup": 0.66, "recovery": 0.5, "cooldown": 1.15, "power": 1.2},
+ "combat": {"family": "tusk_harpooner", "style": "dash", "unlock": 11000, "scale": 1.25, "health": 1.3, "speed": 0.95, "windup": 0.66, "recovery": 0.5, "cooldown": 1.15, "power": 1.2},
  "bones": {"arm_far": [132, 104], "float": [162, 134], "foot_far": [124, 156], "foot_near": [82, 156], "body": [98, 156], "fish": [66, 146], "hood": [92, 92], "harpoon": [84, 132], "tusks": [134, 86], "head": [100, 88], "arm_near": [72, 104]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [57, 53], "anchor": [18, 16], "rotation": 0},
