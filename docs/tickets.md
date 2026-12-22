@@ -39,7 +39,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 ## Inbox
 
-Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-and-bugs) yet. Agent suggestions the owner has not answered yet also wait here, marked as such. Newest last. Remove an entry when its tickets exist or the owner drops it.
+Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-and-bugs) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
 - None.
 
