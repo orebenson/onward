@@ -337,6 +337,8 @@ anatomy={
  'gravedigger':{'arm_far','shovel','hand_far','foot_far','foot_near','coat','head','arm_near','lamp','hand_near'},
  'candle_wight':{'arm_far','censer','hand_far','hem','robe','flames','head','arm_near','hand_near'},
  'pallbearer':{'arm_far','hammer','hand_far','foot_far','foot_near','torso','head','arm_near','lid','hand_near'},
+ 'sporecap_hermit':{'staff','lantern','arm_far','foot_far','foot_near','pouch','torso','head','beard','sprout','cap','arm_near'},
+ 'snapvine':{'root_far_back','root_far_front','leaf_far','leaf_back','root_near_back','root_near_front','bulb','neck','nape','crest','jaw','tongue','head','leaf_near'},
  'briar_warden':{'antler_far','antler','foot_far','foot_near','hammer_arm','trunk','mask','canopy','robin','knuckle_arm','moss'},
  'burrhog':{'hind_far','fore_far','belly','quills','hind','fore','snout','ear','sprig'},
  'hollow_strider':{'shroud','leg_far','arm_far','spine','leg_near','ribcage','arm_near','mask','mandible'},
