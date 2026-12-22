@@ -15,7 +15,7 @@ Both use the same canvas renderer and packed manifest.
 
 ## The road
 
-`opening` in rig/master.json lists the first areas in order, each with its own length: Emerald Meadows 0–1 km, Blossom Vale 1–2 km, Ember Woods 2–4 km. After them the route carries on from the next biome and loops, `length` metres each. Neighbouring areas blend over `blend` metres.
+`opening` in rig/master.json lists the first areas in order, each with its own length: Emerald Meadows 0–1 km, Blossom Vale 1–2 km, Ember Woods 2–3 km, Skullpike Camp 3–4 km. After them the route carries on from the next biome and loops, `length` metres each. Neighbouring areas blend over `blend` metres.
 
 Only `World.area(m)` turns metres into an area, for enemies, music, effects and scenery alike. `World.biome(m)` is the biome the hero is in, which changes once the blend has finished. `World.middle(index)` is the middle of a biome's first area. Never work out an area from `length` anywhere else.
 
@@ -29,4 +29,4 @@ Palette order is sky, horizon, peaks, ridge, bank, scenery shade, midtone, highl
 
 Before shipping, inspect both sides of every boundary, including the last to first. Compare repeated visits with the same seed and time. Check the game at 390 × 844 during walking and combat.
 
-Atmosphere follows absolute distance. Compare the meadow at 500, 8020, 13780 and 25300 m using the studio's metre input. The first 1,000 m retain daylight. The sky is half dark near 8 km and nine tenths dark at 25 km. As night sets in, the route's eclipse setting becomes a minimum and an eye appears inside the corona. The game passes camera pullback to `World.draw` for additional dimming during large encounters. The studio shows the resting sky. Use `World.dread(metres, pullback)` to inspect the lighting strength from 0 to 1.
+Atmosphere follows absolute distance. Compare the meadow at 500, 8260, 14500 and 25420 m using the studio's metre input. The first 1,000 m retain daylight. The sky is half dark near 8 km and nine tenths dark at 25 km. As night sets in, the route's eclipse setting becomes a minimum and an eye appears inside the corona. The game passes camera pullback to `World.draw` for additional dimming during large encounters. The studio shows the resting sky. Use `World.dread(metres, pullback)` to inspect the lighting strength from 0 to 1.
