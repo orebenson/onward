@@ -433,7 +433,7 @@ function battle(ms){
  if(hMoving&&B.H.ph==='idle')B.hx+=90*(1+.3*B.lift)*dt
  if(fMoving)B.fx=Math.max(B.hx+heroReach,B.fx-60*(f.speed||1)*dt)
  const near=B.fx-B.hx<=heroReach+4,fHits=B.ranged||B.fx-B.hx<=heroReach+4
- const hAmp=preview?preview.amp:cycle(B.H,dt*.9/B.st.atkInt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
+ const hAmp=preview?preview.amp:cycle(B.H,dt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,B.labelY-12*AW/535,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
   const d=Math.max(1,Math.round(Math.round(B.fDmg??(3+B.lvl*.7)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
@@ -569,7 +569,7 @@ function applyStats(){
  for(const st of STATS){const ok=unlockedNow(st);if(!ok&&enforce){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('dim',!ok&&enforce);rows[st.id].title=ok||!st.req?'':'Needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', ')}
  const c=calc(),spent=STATS.reduce((a,x)=>a+S.stats[x.id],0),free=3+S.lvl-1-spent,pc=v=>+(v*100).toFixed(1)+'%'
  get('free').textContent=free;get('free').classList.toggle('over',free<0)
- const t=[['Damage',c.dmg],['Max HP',c.maxHp],['Attack every',c.atkInt.toFixed(2)+'s'],['Crit',pc(c.crit)+' ×'+c.critX.toFixed(2)],['Damage taken','-'+pc(c.guard)],['Leech',pc(c.leech)],['Regen /0.5s',pc(c.regen)],['Walk','×'+c.walk.toFixed(2)],['XP','×'+c.xp.toFixed(2)],['Move chance',pc(c.moveChance)]]
+ const t=[['Damage',c.dmg],['Max HP',c.maxHp],['Swing',c.atkInt.toFixed(2)+'s'],['Crit',pc(c.crit)+' ×'+c.critX.toFixed(2)],['Damage taken','-'+pc(c.guard)],['Leech',pc(c.leech)],['Regen /0.5s',pc(c.regen)],['Walk','×'+c.walk.toFixed(2)],['XP','×'+c.xp.toFixed(2)],['Move chance',pc(c.moveChance)]]
  get('derived').innerHTML=t.map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('')+`<span class=wide>Moves<b>${Object.entries(c.moves).map(([k,v])=>STAT[k].name+' '+v).join(', ')||'none'}</b></span>`
  return c
 }

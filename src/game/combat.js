@@ -1,7 +1,6 @@
 "use strict";
 
 // Hold ground between exchanges while a target is in range. Return to HX for travel.
-// One cycle takes at least 3 attack intervals, so damage per second stays what Agility gives.
 const DASH=640,BACK=420;
 // The choreography changes the picture. Every exchange still attempts two hits and a finisher.
 function chooseExchange(tgt){
@@ -41,8 +40,7 @@ function heroCombat(tgt,dt){
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
   if(G.hs==="home"&&G.hx!==HX)G.hx+=clamp(HX-G.hx,-BACK*dt,BACK*dt);
   if(G.hs==="combo"){
-    const per=(G.exchangeInterval??stats.atkInt)*.8,sd=Math.min(.28,per);
-    const fin=G.combo===2,d=sd*(fin?1.3:1);
+    const fin=G.combo===2,d=(G.exchangeInterval??stats.atkInt)*(fin?1.3:1);
     const from=G.swT;
     G.swT+=dt;G.atkAnim=Math.max(.01,Math.min(1,G.swT/d));
     if(live)G.hx+=(Math.min(tgt.x-20,G.plant+(fin?12:6)*Math.sin(Math.PI*G.atkAnim))-G.hx)*Math.min(1,dt*18); // every swing steps into the target, the finisher further
@@ -60,13 +58,14 @@ function heroCombat(tgt,dt){
       if(tip?touched:G.swT>=d*.36){G.hitDone=true;if(live&&(tip||tgt.x-G.hx<=heroReach(tgt,G.exchangeWeapon)))heroHit(tgt,G.combo)}
       else if(tip&&G.swT>=d*.75){G.hitDone=true;whiff()}
     }
-    if(G.swT>=d+(fin?.1:.06)){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
+    if(G.swT>=d+(fin?.1:.06)*swingPace()){G.hs="home";G.atkAnim=0} // pacing now comes from the player's taps, so the swing ends with its animation
   }
 }
 // Each accepted ATTACK spends one segment, even on a miss. Nothing queues. A tap is taken once the
-// previous swing's blow has landed (and 0.12 s after the last tap, so nobody out-taps the animation). Taps within 0.7 s
+// previous swing's blow has landed (and TAP_GAP after the last tap, so nobody out-taps the animation). Taps within 0.7 s
 // of each other chain into a 3-swing string, the third being the heavy finisher; a longer pause starts a fresh string.
-// Agility sets how fast each swing plays, so it also sets how fast taps are taken.
+// Attack intervals scale the whole swing and the tap gap (owner, 2026-12-22), so they also set how fast taps are taken.
+const swingPace=()=>(G.exchangeInterval??stats.atkInt)/stats.atkInt; // 1 = a plain swing, below 1 is faster
 const LUNGE_T=.15,LUNGE_V=380; // out-of-reach tap: a 57 px dash, so tapping closes on a foe (a kiting archer can't stall)
 const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are no longer paced by a cooldown
 // DODGE: a quick hop back and forward again. Every hit is ignored for as long as the hop shows, and it cancels a swing.
@@ -90,7 +89,7 @@ function attackCost(){
 }
 function attackTap(){
   if(G.reveal||G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
-  if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP)return;
+  if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP*swingPace())return;
   if(G.stamina!=null){ // Rig Studio rehearses a single exchange without a stamina pool.
     const cost=attackCost();
     if(G.stamina<cost)return;
@@ -111,10 +110,10 @@ const BLEND_T=.09;
 // The swing's body transform and weapon pose at progress a (0..1). Render draws it and heroTip measures it.
 function heroSwing(a=G.atkAnim){
   const stroke=G.exchange?.[G.combo],swing=stroke?Math.sin(Math.PI*a):0,k=G.combo===2?1.5:1;
-  const d=Math.min(.28,(G.exchangeInterval??stats.atkInt)*.8)*(G.combo===2?1.3:1);
+  const d=(G.exchangeInterval??stats.atkInt)*(G.combo===2?1.3:1);
   // A chained tap restarts the swing mid-motion; ease from where the blade is instead of snapping back to the wind-up
   // (owner, 2026-12-19: double taps looked broken). BLEND_T is short so the new swing still starts at once.
-  const bq=G.blendPose!=null?clamp(Math.min(G.swT,a*d)/BLEND_T,0,1):1;
+  const bq=G.blendPose!=null?clamp(Math.min(G.swT,a*d)/(BLEND_T*swingPace()),0,1):1;
   // anticipation then follow-through, stronger on the finisher; pivot on the feet
   let sx=1,sy=1,r=0;
   if(a<.36){const q=a/.36;sx=1+.07*q*k;sy=1-.07*q*k;r=-.1*q*k}else if(a<.62){const q=1-(a-.36)/.26;sx=1-.09*q*k;sy=1+.09*q*k;r=.14*q*k}
