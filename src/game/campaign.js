@@ -15,7 +15,7 @@ function die(){
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
     for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
     stats=calc();G.hp=stats.maxHp;renderStats();save();
-    toast(grave?"Gear left at "+Math.floor(grave.dist)+" m. Points spent: see STATS":"You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
+    toast(grave?"Gear left at "+Math.floor(grave.dist)+" m. Points spent: see STATS":"You fell! Points spent: see STATS","#ff8a7a");G.toastT=4;n=-1;
   }else
   toast(grave?"You fell! Gear left at "+Math.floor(grave.dist)+" m":n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -"+Math.round(from-G.dist)+" m","#ff8a7a");
   if(grave)G.toastT=4;

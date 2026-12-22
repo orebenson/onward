@@ -137,6 +137,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
+- **Grave edge marker** (GAME-04d, fixture only, off in normal play): a small tag on the right edge under the HUD, "GRAVE 223 m ×2 ▶", giving the distance still to walk to the nearest grave and, with two or more, how many graves wait. It draws only when a fixture sets `G.graveMarker`.
 - **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `src/game/stats.js` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps and anything no longer unlocked is refunded.
 - **Stat effects** are per-level numbers in each row's `fx`. A row's description shows what it gives at its current level (MAX counts one bonus level) and, at level 0, what one level gives, so the number grows as the stat is raised (owner, 2026-12-19). Effects: damage, damage %, max HP, max HP %, finisher damage, damage per hit in a string, tap chain window, finisher cooldown skip, crit chance (max 75%), crit damage, damage taken (max 60%), heal from damage, regen, walk speed, XP, special cooldown. Luck gives 1% shorter special cooldown and +0.5% crit per level.
 - **Speed base stat** (owner request, 2026-12-18): +3% walk speed per point, cap 20. It raises the world scroll, distance gained and walk animation pace, and stacks with Stride and Windwalker. Base walk speed is 110 world units/s (owner, 2026-12-19: was 70 and felt like a stroll), `WALK` in code.
@@ -471,7 +472,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 19 of 79 active tickets (24%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 10 of 18 (GAME-00, 01a, 01b, 02, 03a, 04a, 04b, 04c, 05a, 06a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 20 of 79 active tickets (25%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 11 of 18 (GAME-00, 01a, 01b, 02, 03a, 04a, 04b, 04c, 04d, 05a, 06a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -678,7 +679,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-04a | GAME-00 | Complete.  P4a save schema. Add grave IDs, gear reservations and backup validation with old-save and round-trip fixtures. Leave death behaviour inactive. |
 | GAME-04b | GAME-04a | Complete.  P4b recovery transaction. Implement and test automatic crossing pickup, simultaneous graves, duplicate suppression and reload in fixtures before allowing loss in live play. |
 | GAME-04c | GAME-04b | Complete.  Activate grave creation, backup and recovery together. Verify the 500 m retry, stacked deaths and boss pending state in a real campaign save. A rollback must restore reserved gear. |
-| GAME-04d | GAME-04c | Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
+| GAME-04d | GAME-04c | Complete.  Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
 | GAME-05a | GAME-00 | Complete.  P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
 | GAME-05b | GAME-05a, GAME-01b | P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | Complete.  P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
@@ -1193,6 +1194,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-04d Added the fixture-only grave edge marker (Proposed) and shortened the auto-spend death message, which was clipped on a 390 px phone, to "You fell! Points spent: see STATS". Passed graveMarker, graveRecovery, death and smoke.
 - GAME-06a Audited gear and stats with the new `gearAudit` scenario. Found that attack intervals have no effect, defence cannot reduce horror boss damage, adaptive scaling returns most offence gains and many pieces are exact twins. See the [equipment audit](#game-06a-equipment-audit). No balance changes.
 - GAME-04c Death now buries the worn gear and sends the hero back 500 m instead of 50 m. The death message names the grave's distance. Passed graveRecovery with real boss and field deaths, stacked graves, a pending chapter boss and a reload after each. A build from before GAME-04a opened the same save and could wear the buried gear.
 - GAME-05a Ordinary enemies now come from the current biome's own set of existing rigs (`AREA_FOES` in [enemies.js](../src/game/enemies.js); lineups are a Proposed trial). Unlock distances, wave sizes, spawn gaps, the opening, bosses, field foes and swarms (still one shared list) are unchanged. An area with nothing unlocked uses the whole pool. Added the `areas` scenario.
