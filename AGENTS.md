@@ -31,10 +31,30 @@ Start tickets only when the owner asks for work to resume or names one. In a con
 5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
 6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
+8. **Suggest improvements** from what the ticket taught you. See [lessons](#lessons-after-each-ticket).
 
 An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
 To resume a ticket branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Unmerged branches are unverified work.
+
+## Lessons after each ticket
+
+Once a ticket is merged, send the owner up to three suggestions, most valuable first. Look back over the ticket for:
+
+- wasted tokens or time, such as needless reading, repeated runs, slow tests or the wrong model
+- docs that were unclear, wrong, contradictory or missing
+- mistakes and rework, and what would have prevented them
+- improvements to the game or its code that you noticed
+
+Give each one line: what happened in this ticket, the change you propose and what it should save or improve. Base it on something that really happened. If nothing is worth changing, say nothing.
+
+**Always ask before acting**, even on a small wording fix. Offer the suggestions as choices the owner can tap, with the question tool. Then:
+
+- **Approved:** make a small docs or workflow change straight away in its own PR. Anything larger becomes a ticket, and a game idea goes through the [Q&A](#new-ideas-and-bugs).
+- **Declined:** drop it and do not raise it again.
+- **No answer yet:** add it to the [inbox](docs/tickets.md#inbox) marked "Agent suggestion", and carry on with the next ticket.
+
+Subagents include their lessons in their report. The lead picks the best three.
 
 ## New ideas and bugs
 
@@ -47,7 +67,7 @@ Do this automatically whenever the owner suggests a feature, change or design id
    - the smallest version worth shipping, and what is left out
    - conflicts with existing decisions and which side wins
    - how to tell it is done
-   - how much the owner wants it: do next (P0), soon (P1), no rush (P2) or nice to have (P3)
+   - how much the owner wants it: do next (P0), soon (P1), no rush (P2), nice to have (P3) or after everything else (P4)
 4. **Confirm.** Play back the result in a few lines. Record decisions in Decided and leftovers in Open.
 5. **Create tickets.** Split it into rows that are each one PR and playable or testable alone, with priority, requirements, model and proof. A large feature also gets a plan in `docs/plans/`. Clear the inbox entry, run `node tools/tickets.mjs --write` and merge the docs.
 6. **Tell the owner** the new IDs and where they landed in the order. Then return to the ticket you were on, unless the idea is P0.
@@ -70,7 +90,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 | What to do next, open questions, known issues | [docs/STATUS.md](docs/STATUS.md) |
 | Tickets, priority rules and the inbox | [docs/tickets.md](docs/tickets.md) |
 | Any design decision | [docs/game-design.md](docs/game-design.md) |
-| The plan behind a ticket | [REG](docs/plans/region-rework.md), [MUS](docs/plans/dungeon-music.md), [ART](docs/plans/enemy-art.md), [deferred endgame](docs/plans/endgame-expansion.md) |
+| The plan behind a ticket | [REG](docs/plans/region-rework.md), [MUS](docs/plans/dungeon-music.md), [ART](docs/plans/enemy-art.md), [endgame](docs/plans/endgame-expansion.md) |
 | Changing `src/game/`, enemies, hits or gear | [docs/engineering.md](docs/engineering.md) |
 | Drawing or animating a character, enemy or gear | [rig/AGENTS.md](rig/AGENTS.md), then [rig/OUTLINE.md](rig/OUTLINE.md) |
 | Rig Studio and rig tools | [rig/README.md](rig/README.md) |
@@ -105,7 +125,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 
 ### Progress
 
-Progress is completed active tickets on main divided by all active tickets. Retired and deferred tickets do not count, paused ones do. The script calculates it.
+Progress is completed active tickets on main divided by all active tickets. Retired tickets do not count, paused ones do. The script calculates it.
 
 ## Rigs are mandatory for visuals
 

@@ -1,9 +1,9 @@
 // Run with Node 22+, Playwright and Chromium. See tests/README.md.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile, existsSync, realpathSync } from "node:fs";
+import { readFile, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { resolve, extname } from "node:path";
+import { resolve, extname, dirname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const seed = Number(process.env.SEED ?? 17);
@@ -1626,34 +1626,114 @@ function musicPlay() {
   return {starts: starts.length};
 }
 
-// Renders each intensity through a real OfflineAudioContext, so silence, NaN or clipping shows up without anyone listening.
+// Renders every area palette in every state through a real OfflineAudioContext, so silence, NaN or clipping shows up without
+// anyone listening, and records the cost. The method is in docs/plans/dungeon-music.md, so later music tickets can repeat it.
 async function musicRender() {
   const {check} = bot;
-  const out = {};
-  const savedAC = AC, savedNoise = NOISE;
-  for (const intensity of ["explore","fight","boss","phase2","final"]) {
-    const secs = 14, ctx = new OfflineAudioContext(1, 22050*secs, 22050);
+  // RATE and REPEATS are part of the method: changing either makes numbers incomparable with the recorded baseline.
+  const RATE = 44100, REPEATS = 5, PEAK_LIMIT = .8, QUIET = .001;
+  const states = ["explore","fight","boss","phase2","final","kill"];
+  // The sound as measured by MUS-01 already breaks the queue's peak limit here. Listed, not fixed, because MUS-01 changes no
+  // sound. They are still reported in overLimit, and any other combination over the limit fails. Remove entries as they are fixed.
+  const KNOWN_LOUD = ["Blossom Vale phase2","Ember Woods boss","Ember Woods phase2","Starfall Expanse phase2","The Hollow Sun boss"];
+  const boss = RIG.manifest.enemies.big[2];
+  // The bot freezes performance.now, but event timestamps still come from the real clock.
+  const clock = () => new Event("t").timeStamp;
+  const saved = {AC, NOISE, musicMuted, random:Math.random, enemies:G.enemies, dist:G.dist, dead:G.dead};
+  const reset = () => Object.assign(MUS, {ac:null, pos:0, next:0, pending:[], log:[], last:null, killPending:false});
+  async function render(dist, intensity, secs) {
+    // A private generator, so drum noise and therefore the numbers do not depend on what ran before.
+    let r = 17; Math.random = () => ((r = (Math.imul(r,1664525) + 1013904223) >>> 0) / 2**32);
+    const ctx = new OfflineAudioContext(1, Math.round(RATE*secs), RATE);
     let now = 0;
     Object.defineProperty(ctx, "currentTime", {get:()=>now});
     Object.defineProperty(ctx, "state", {get:()=>"running"});
-    AC = ctx; NOISE = ctx.createBuffer(1, 22050, 22050);
+    const voices = [];
+    for (const make of ["createOscillator","createBufferSource"]) {
+      const real = ctx[make].bind(ctx);
+      ctx[make] = () => {
+        const n = real(), v = {}, start = n.start.bind(n), stop = n.stop.bind(n);
+        n.start = (t, ...a) => { v.start = t; voices.push(v); start(t, ...a); };
+        n.stop = t => { v.stop = t; stop(t); };
+        return n;
+      };
+    }
+    AC = ctx; NOISE = ctx.createBuffer(1, RATE, RATE);
     const d = NOISE.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
-    musicMuted = false; MUS.ac = null; MUS.pos = 0; MUS.next = 0;
+    reset(); musicMuted = false;
     const foe = {x:G.hx+100, dead:0, hp:10, maxHp:10};
     G.enemies = intensity==="explore" ? [] : intensity==="fight" ? [foe]
-      : [{...foe, boss:true, rig:RIG.manifest.enemies.big[2], p2:intensity==="phase2", hp:intensity==="final"?1:10}];
-    G.dist = 10; G.dead = 0;
-    for (let i=0;i<secs*30;i++) { musicUpdate(1/30); now += 1/30; }
-    const buf = await ctx.startRendering(), x = buf.getChannelData(0);
-    let peak = 0, sum = 0;
-    for (const v of x) { check(Number.isFinite(v), "NaN in " + intensity); peak = Math.max(peak, Math.abs(v)); sum += v*v; }
-    const rms = Math.sqrt(sum/x.length);
-    check(peak > .01, "Silent: " + intensity);
-    check(peak <= 1, "Clipping: " + intensity + " " + peak.toFixed(2));
-    out[intensity] = {peak:+peak.toFixed(3), rms:+rms.toFixed(3)};
+      : [{...foe, boss:true, rig:boss, p2:intensity==="phase2", hp:intensity==="final"?1:10, dead:intensity==="kill"?.5:0}];
+    G.dist = dist; G.dead = 0;
+    let t0 = clock();
+    musicUpdate(0);
+    while (now < secs) { now += 1/30; musicUpdate(1/30); }
+    const updateMs = clock() - t0;
+    t0 = clock();
+    const buf = await ctx.startRendering();
+    // The look-ahead also queues the next bar, which falls outside the clip.
+    return {x:buf.getChannelData(0), renderMs:clock() - t0, updateMs, voices:voices.filter(v => v.start < secs - .01)};
   }
-  AC = savedAC; NOISE = savedNoise;
-  return out;
+  // 16-bit mono WAV as base64, the only form that crosses back to the runner cheaply.
+  function wav(x) {
+    const b = new DataView(new ArrayBuffer(44 + x.length*2));
+    const text = (at, s) => [...s].forEach((c,i) => b.setUint8(at+i, c.charCodeAt(0)));
+    text(0,"RIFF"); b.setUint32(4, 36 + x.length*2, true); text(8,"WAVEfmt "); b.setUint32(16,16,true);
+    b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,RATE,true); b.setUint32(28,RATE*2,true);
+    b.setUint16(32,2,true); b.setUint16(34,16,true); text(36,"data"); b.setUint32(40, x.length*2, true);
+    for (let i=0;i<x.length;i++) b.setInt16(44+i*2, Math.max(-1,Math.min(1,x[i]))*32767, true);
+    const u = new Uint8Array(b.buffer); let s = "";
+    for (let i=0;i<u.length;i+=32768) s += String.fromCharCode(...u.subarray(i, i+32768));
+    return btoa(s);
+  }
+  const out = {}, seen = new Set(), bad = [], overLimit = [];
+  let clips = 0;
+  try {
+    for (const [index, {name}] of worldRig.biomes.entries()) {
+      const dist = index*worldRig.length + worldRig.blend/2 + 1;
+      check(biomeAt(dist) === name, "Palette not reachable: " + name);
+      seen.add(name); out[name] = {};
+      for (const intensity of states) {
+        const bossy = intensity==="boss" || intensity==="phase2" || intensity==="final";
+        const bpm = musicBpm({intensity, biome:name, boss:bossy?boss:null});
+        // Four bars are one whole chord progression. The kill cue is a single bar.
+        const secs = (intensity==="kill"?4:16)*60/bpm;
+        const runs = [];
+        for (let i=0;i<REPEATS;i++) runs.push(await render(dist, intensity, secs));
+        const median = key => runs.map(r=>r[key]).sort((a,b)=>a-b)[REPEATS>>1];
+        const {x, voices} = runs[0];
+        let peak = 0, sum = 0, invalid = 0, clipped = 0, quiet = 0, gap = 0;
+        for (const v of x) {
+          if (!Number.isFinite(v)) { invalid++; continue; }
+          const a = Math.abs(v); peak = Math.max(peak, a); sum += v*v;
+          if (a >= 1) clipped++;
+          quiet = a < QUIET ? quiet+1 : 0; gap = Math.max(gap, quiet);
+        }
+        // Stops free their slot before starts at the same instant.
+        const edges = voices.flatMap(v => [[v.start,1],[v.stop,-1]]).sort((a,b) => a[0]-b[0] || a[1]-b[1]);
+        let live = 0, most = 0;
+        for (const [,d] of edges) most = Math.max(most, live += d);
+        out[name][intensity] = {peak:+peak.toFixed(3), rms:+Math.sqrt(sum/x.length).toFixed(3), invalid, clipped,
+          gap:+(gap/RATE).toFixed(2), secs:+secs.toFixed(2), voices:voices.length, most,
+          renderMs:+(median("renderMs")/secs).toFixed(2), updateMs:+(median("updateMs")/secs).toFixed(2)};
+        const at = name + " " + intensity;
+        if (invalid) bad.push("Invalid samples: " + at);
+        if (peak <= .01) bad.push("Silent: " + at);
+        if (clipped) bad.push("Clipping: " + at);
+        if (peak >= PEAK_LIMIT) {
+          overLimit.push(at + " " + peak.toFixed(3));
+          if (!KNOWN_LOUD.includes(at)) bad.push("Peak " + peak.toFixed(3) + " over the limit: " + at);
+        }
+        if (window.saveClip) { await window.saveClip(name.toLowerCase().replace(/\W+/g,"-") + "-" + intensity + ".wav", wav(x)); clips++; }
+      }
+    }
+  } finally {
+    ({AC, NOISE, musicMuted} = saved); Math.random = saved.random;
+    Object.assign(G, {enemies:saved.enemies, dist:saved.dist, dead:saved.dead}); reset();
+  }
+  check(Object.keys(PALETTES).every(n => seen.has(n)), "A palette was never rendered");
+  check(!bad.length, bad.join("; "));
+  return {rate:RATE, repeats:REPEATS, boss, clips, overLimit, results:out};
 }
 
 // Fixes from the branch review: game speed, a short-lived boss corpse and exceptions in the audio path.
@@ -3915,6 +3995,21 @@ const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(c
 for(const name of ["runBasic","runDodge","runStats","runGear","runBoth"])cases[name]=freshRun;
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
 if (!Number.isSafeInteger(seed)) throw Error("SEED must be an integer");
+// Audio clips are large and must never be committed, so refuse any folder inside a git checkout (symlinks resolved).
+function clipFolder(path) {
+  if (!path) return;
+  let real = resolve(path);
+  const missing = [];
+  while (!existsSync(real)) { missing.unshift(real.slice(dirname(real).length)); real = dirname(real); }
+  real = realpathSync(real) + missing.join("");
+  for (let at = real; ; at = dirname(at)) {
+    if (existsSync(resolve(at, ".git"))) throw Error("MUSIC_CLIPS must be outside the repo: " + real);
+    if (at === dirname(at)) break;
+  }
+  mkdirSync(real, {recursive:true});
+  return real;
+}
+const clips = clipFolder(process.env.MUSIC_CLIPS);
 const executablePath = process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
 const browser = await chromium.launch({executablePath, args:["--disable-accelerated-2d-canvas","--disable-audio-output"]});
 const types = {".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".png":"image/png", ".json":"application/json"};
@@ -3952,6 +4047,7 @@ try {
     let metrics;
     try {
       await page.addInitScript(install, seed);
+      if (name === "musicRender" && clips) await page.exposeFunction("saveClip", (file, data) => writeFileSync(resolve(clips, file), data, "base64"));
       await page.goto(base, {waitUntil:"domcontentloaded", timeout:60000});
       await page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000, polling:100});
       const failed = await page.evaluate(()=>Object.keys(RIG.failed));

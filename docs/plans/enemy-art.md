@@ -128,7 +128,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 ## Legacy enemy audit
 
-**Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after all other active tickets and above every deferred item.
+**Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after the art queue and before the endgame queue.
 
 **Decided · bosses and mini bosses only (owner, 2026-12-21).** Human-sized enemies are fine as they are. ART-32 to 39 and ART-41 to 48 are dropped and their ids are not reused. ART-40 and ART-49 to 71 remain (24 tickets).
 
@@ -222,7 +222,7 @@ Study of 2026-12-22 from the build session's own records, commits and PRs. The s
 
 - **Measured:** calls, minutes, new and re-read context. New context is what the model processed for the first time, re-read is what it carried into each later call.
 - **Estimated:** output, from how much the context grew after each call less the tool results and images it received. Step boundaries were set by hand from the timeline.
-- **Share of cost** is estimated. It weights re-read context at 0.1, new context at 1.25 and output at 5. Those weights reproduce the session's recorded Opus cost across all its tickets to within 1%.
+- **Share of cost** is estimated. It weights re-read context at 0.1, new context at 1.25 and output at 5. Those weights reproduce the session's own recorded cost for this work to within 1%.
 - **By creature:** Colossus 737k new and 16.0M re-read tokens in 40 minutes, unfinished. Hydra 502k and 14.5M in 34. Wyrm 606k and 11.3M in 40.
 
 **What drove it**
@@ -230,7 +230,7 @@ Study of 2026-12-22 from the build session's own records, commits and PRs. The s
 - **A big context, many small steps.** Agents held about 208k to 256k tokens before drawing anything, and 273k on average while redrawing. Every small edit paid for all of it again. All three ran out of room and restarted from a summary, the Colossus twice.
 - **Redraws.** The Hydra took 22 calls and the Colossus 18 to pass the numbers, the Wyrm 12. The causes were noise (low coherence) and blotched fills (high gradient). The Colossus shrank its close-up detail into the body art. The Hydra crossed roots and stacked round pads. The report gave no location for either fault, so two agents wrote their own heat map and the Hydra agent tried a blind search.
 - **Hidden faults.** Disconnected joints and mismatched close art showed only in the full validator. The Colossus had them in its first draft at 23:32 and in the draft marked clear at 23:42. It fixed them from 23:47 in seven calls. The Wyrm needed four.
-- **Needless reading.** Each agent read about 97k characters of guides and plans, most of it for humanoids or finished work, and 190k of code and tests, all before drawing. Fourteen outputs were cut for length and mostly fetched again.
+- **Needless reading.** Each agent read about 97k characters of guides and plans, most of it for humanoids or finished work, and 190k of code and tests, all before drawing. Fourteen outputs were cut for length, and at least two agents fetched the missing parts again.
 - **Repeated tools.** Each agent wrote its own rasteriser, contact sheets and game capture scripts.
 - **Reruns.** The Wyrm ran the full bot suite twice and began a third. One seven minute wait made the model process 119k tokens again. A shared scratch folder cost it one rewritten file. Separate folders are already the rule.
 
@@ -257,4 +257,4 @@ The before and after outputs are measured on those drafts in a disposable copy. 
 | 4 | **Shared drawing kit and builder.** Merge the Hydra, Wyrm and Colossus helpers and builders into one, with shapes already known to pass. | 2–4%, more if it also cuts redraws | One small to medium ticket. Must rebuild the three pilots pixel for pixel |
 | 5 | **Stop committing `rig/index.html`** (31 MB, rebuilt by every art ticket). | under 1% | Mainly fewer merge conflicts and a smaller repo. The hosted Rig Studio link needs another way to be built |
 
-Recommended: 2 now, since it is free, then 3 and 1 before the art queue resumes. Doing similar creatures in one long session is not recommended, because context size is the main cost.
+Recommended: 2 now, since it is free, then 3 and 1 before the next creature ticket. Doing similar creatures in one long session is not recommended, because context size is the main cost.
