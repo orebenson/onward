@@ -57,6 +57,10 @@ Check these before writing a new script.
 | `node tools/stage.mjs <folder> 8300:ghoul,crypt_bat 10000:boss` | Phone screenshots of any foes or region boss at any metre |
 | `python3 tools/region_report.py <raw.json> [from metre]` | Kill times, levels, deaths and boss tries from a `regions` bot run (`REGION_RAW`) |
 | `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
+| `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
+| `tools/land.sh "Title" "Body"` | Opens a ready PR from the pushed branch and merges it |
+| `python tools/draft.py <id> <folder>` (from `rig/`) | Builds and inspects a creature; `--record` saves your notes for the design gate |
+| `node rig/tools/capture.mjs <id> <out.png>` | Phone sheet of an enemy or boss fighting in the game |
 
 ## New ideas and bugs
 

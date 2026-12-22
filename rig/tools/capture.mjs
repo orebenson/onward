@@ -1,0 +1,72 @@
+// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss]
+// Chapter bosses show every phase, warning, hurt flash and defeat. Others show one attack, stagger and defeat.
+// It plays the real game through a temporary copy of the bot runner, so it needs whatever tests/bot.mjs needs, plus Pillow.
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {tmpdir} from "node:os";
+import {join, resolve} from "node:path";
+
+const argv = process.argv.slice(2), boss = argv.includes("--boss"), [id, out, metres] = argv.filter(a => a !== "--boss");
+if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss]");
+const root = new URL("../../", import.meta.url), rig = JSON.parse(readFileSync(new URL(`rig/characters/${id}/rig.json`, root)));
+
+async function capture(a) {
+  const frames = [];
+  Object.assign(G, {dist: a.dist, hp: stats.maxHp, hs: "home", dodgeT: -9, hx: HX, inv: 9, walk: false, nextSpawn: Infinity, fx: [], shake: 0});
+  const draw = () => (bot.draw || render)(), camera = () => {for (let i = 0; i < 10; i++) updateFx(.5)};
+  const snap = label => {
+    Object.assign(G, {fx: [], parts: [], floats: [], shake: 0, bossCard: null, impactFrame: null, flash: 0});draw();
+    const o = document.createElement("canvas"), b = o.getContext("2d");
+    o.width = 390;o.height = 390 * cv.height / cv.width;b.drawImage(cv, 0, 0, o.width, o.height);
+    b.fillStyle = "#fff";b.font = "14px sans-serif";b.fillText(label, 8, o.height - 8);frames.push(o.toDataURL());
+  };
+  const until = (e, at) => {while (e.atk && e.atk < at - 1e-6) {
+    const dt = Math.min(.01, at - e.atk);G.t += dt;G.inv = 9;updateEnemy(e, dt, 0, null);G.hp = stats.maxHp}};
+  const phases = a.chapter && RIG.chars[a.id].colossal;
+  if (!phases) {
+    const make = () => {const e = makeEnemy(1, a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];return e};
+    let e = make();
+    camera();snap("idle");beginAttack(e);
+    for (const k of [.34, .68, .93, 1, 1.3, 1.8]) {until(e, k <= 1 ? e.wind * k : e.wind + (e.end - e.wind) * (k - 1));snap(`attack ${k}`)}
+    e = make();e.hurt = .16;draw();G.t += .13;e.hurt = 0;snap("stagger");
+    e = make();e.hp = 0;e.dead = .45;snap("defeat");
+    return frames;
+  }
+  const e = makeEnemy(10, true, a.id);G.enemies = [e];startColossal(e, phases);
+  for (let p = 1; p <= phases.length; p++) {
+    while (e.phase < p) {e.hp = phases[e.phase].at * e.maxHp;updateColossal(e)}
+    camera();e.hurt = 0;
+    for (let i = 0; i < 30; i++) {draw();await new Promise(r => setTimeout(r, 60))} // close layers load in the background
+    beginAttack(e);if (p === 1) snap("P1 rest");
+    for (let n = 0; n < e.hits.length; n++) for (const k of [.4, .85, 1]) {
+      const from = e.hits[n - 1] || 0;
+      until(e, from + (e.hits[n] - from) * k + (k === 1 ? .012 : 0));e.hurt = 0;snap(`P${p} ${e.warnings?.[n] || n + 1} ${k}`);
+    }
+    until(e, e.hits.at(-1) + (e.end - e.hits.at(-1)) * .45);snap(`P${p} recovery`);until(e, Infinity);
+  }
+  e.hurt = .12;snap("hurt");e.hurt = 0;e.hp = 0;killEnemy(e);
+  for (const u of [.05, .35, .7, .97]) {G.reveal = e;e.revealTime = u * 1.8;camera();snap(`defeat ${u}`)}
+  return frames;
+}
+
+const dir = mkdtempSync(join(tmpdir(), "onward-capture-"));
+try {
+  let bot = readFileSync(new URL("tests/bot.mjs", root), "utf8");
+  const put = (from, to) => {
+    if (!bot.includes(from)) throw Error("tests/bot.mjs changed, update capture.mjs: " + from);
+    bot = bot.replace(from, () => to);
+  };
+  const args = {id, boss, chapter: rig.combat.chapter || null, dist: +(metres || rig.combat.unlock || 1000)};
+  put("for (const name of Object.keys(bosses))", `${capture}\ncases.capture=capture;bosses.capture=${JSON.stringify(args)};\nfor (const name of [])`);
+  put('new URL("../", import.meta.url)', `new URL(${JSON.stringify(root.href)})`);
+  put("console.log(JSON.stringify({name, seed", `if(metrics)writeFileSync(${JSON.stringify(join(dir, "frames.json"))},JSON.stringify(metrics));metrics=0;console.log(JSON.stringify({name, seed`);
+  writeFileSync(join(dir, "bot.mjs"), bot);
+  execFileSync("node", [join(dir, "bot.mjs"), "capture"], {stdio: "inherit", env: {...process.env, FULL_RENDER: "1"}});
+  execFileSync("python3", ["-c", `
+import base64,io,json,sys
+from PIL import Image
+f=[Image.open(io.BytesIO(base64.b64decode(x.split(',')[1]))).convert('RGB') for x in json.load(open(sys.argv[1]))]
+W,H=f[0].size;w=Image.new('RGB',(3*(W+4),-(-len(f)//3)*(H+4)),'#24243a')
+for i,x in enumerate(f):w.paste(x,(i%3*(W+4)+2,i//3*(H+4)+2))
+w.save(sys.argv[2],optimize=True)`, join(dir, "frames.json"), resolve(out)], {stdio: "inherit"});
+} finally {rmSync(dir, {recursive: true, force: true})}
