@@ -9,9 +9,15 @@ Both use the same canvas renderer and packed manifest.
 1. Choose a biome in the studio. The selector controls which rig you edit. The distance control moves the camera independently, so you can edit either side of a transition.
 2. Pick a layer. Click parts to include or remove them. A repeated ID gives that part more weight. At least one part must remain. Gates are restricted to every fourth cell to keep landmarks apart.
 3. Check the route at different seeds and pause at transitions. The samurai is a static scale reference. The studio saves edited rigs locally. The seed, layer visibility and guides are preview controls.
-4. Export the selected rig. Replace its file in biomes/<id>/rig.json or create another directory and add its ID to the route in rig/master.json.
+4. Export the selected rig. Replace its file in biomes/<id>/rig.json or create another directory and add its ID to the route in rig/master.json. To give it a stretch of its own near the start, add it to `opening` there with a length in metres.
 5. From this directory run `python3 tools/assemble.py`. It validates the configurations and updates rig/manifest.js. Include the manifest with the source edits. The game itself needs no build or external libraries.
 6. Reload both views and compare at the same distance with the default seed. Reset a local draft to see the newly packed version.
+
+## The road
+
+`opening` in rig/master.json lists the first areas in order, each with its own length: Emerald Meadows 0–1 km, Blossom Vale 1–2 km, Ember Woods 2–4 km. After them the route carries on from the next biome and loops, `length` metres each. Neighbouring areas blend over `blend` metres.
+
+Only `World.area(m)` turns metres into an area, for enemies, music, effects and scenery alike. `World.biome(m)` is the biome the hero is in, which changes once the blend has finished. `World.middle(index)` is the middle of a biome's first area. Never work out an area from `length` anywhere else.
 
 ## Shared conventions
 
@@ -23,4 +29,4 @@ Palette order is sky, horizon, peaks, ridge, bank, scenery shade, midtone, highl
 
 Before shipping, inspect both sides of every boundary, including the last to first. Compare repeated visits with the same seed and time. Check the game at 390 × 844 during walking and combat.
 
-Atmosphere follows absolute distance. Compare the meadow at 60, 1500, 2940 and 4380 m using the studio's metre input. The first 180 m retain daylight. As night sets in, the route's eclipse setting becomes a minimum and an eye appears inside the corona. The game passes camera pullback to `World.draw` for additional dimming during large encounters. The studio shows the resting sky. Use `World.dread(metres, pullback)` to inspect the lighting strength from 0 to 1.
+Atmosphere follows absolute distance. Compare the meadow at 500, 8020, 13780 and 25300 m using the studio's metre input. The first 1,000 m retain daylight. The sky is half dark near 8 km and nine tenths dark at 25 km. As night sets in, the route's eclipse setting becomes a minimum and an eye appears inside the corona. The game passes camera pullback to `World.draw` for additional dimming during large encounters. The studio shows the resting sky. Use `World.dread(metres, pullback)` to inspect the lighting strength from 0 to 1.
