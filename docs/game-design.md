@@ -24,7 +24,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 **Decided (owner, 2026-12-22), not built.** Plan and tickets: [region rework plan](#region-rework-plan) and [REG queue](#region-rework-queue).
 
-- **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
+- **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling, and no random ±10% on health or damage. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
 - **One forward road.** Near-endless, never replayable levels. Areas may be added or changed freely.
 - **Regions.** A region is 2–3 areas of about 1 km each, one tier and one clear faction, with about 6 normal enemy types. Stats stay the same across a region. Later areas bring tougher types and new mixes. A few weak older enemies may return as one-hit fodder.
 - **Bosses are the walls.** Normal enemies step up gently between regions. Each region has themed mini-bosses and a gate boss that takes a few tries (2–5) through respec, gear or a few levels.
@@ -106,7 +106,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - Gear is earned, not given (owner, 2026-12-18): weapons, shields, helmets and armour drop from kills, with distance deciding what can drop. Locked gear shows as a silhouette with a hint. The sandbox (Rig Studio) still shows everything, for development.
 
 ### Randomisation
-- Enemy attributes and equipment stats are randomly generated where practical.
+- Equipment stats are randomly generated where practical. Each enemy type's health and damage are fixed, with no random ±10% (owner, 2026-12-22).
 
 ### UI
 - Game view controls (owner, 2026-12-18): the combat view carries no button rows. One icon-only three-dot (⋯) button at the right end of the health-bar row, beside the distance readout, opens a small dropdown holding speed (x1/x2/x3), pause, sound, Sandbox and Get latest (the last two are alpha links). The game view stays clear for fighting and special-move effects. The ground band is thin so the fight gets the height: about 12% of the combat view (was 20%), tunable.
@@ -450,7 +450,7 @@ For a normal enemy with health and power multipliers of 1. Each type keeps its o
 These are placeholders. REG-00 must settle three problems:
 
 - **The today column is not gentle.** Region 2 has 9 times region 1's health. The smoothed column steps ×2.5 health, ×1.9 damage and ×1.9 XP each time, but makes regions 2–8 softer than today.
-- **The numbers leave out** adaptive scaling, route tiers (×1.5 health at 7 km, ×2.25 at 13.5 km, ×3.4 at 20 km) and the random ±10%.
+- **The numbers leave out** adaptive scaling, and route tiers (×1.5 health at 7 km, ×2.25 at 13.5 km, ×3.4 at 20 km).
 - **Region 1 is too wide for one row.** Today health runs from 11 at the start to 103 at 1 km and 368 at 2 km. A fresh hero has 5 damage and 40 HP, so 100 health and 9 damage would break the [forgiving opening](#combat-and-the-opening). The three opening types need their own low fixed stats, near 10–40 health, 2–4 damage and 4–15 XP. Later types in the region rise towards the row.
 
 **Gentle, as a test** · Entering a new region, its first common enemies take at most 1.5 times as long to kill as the last common enemies of the previous region, for a hero who fought all the way there.
@@ -644,19 +644,19 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
-**New direction (owner, 2026-12-22): fixed enemy stats and regions.** Read the [decisions](#regions-and-fixed-enemy-stats), [plan](#region-rework-plan) and [REG queue](#region-rework-queue). Nothing is built. Do not start REG-00 or continue GAME-07a until the owner answers the [first two region questions](#open), because GAME-07a, 07b, 08 and 09 tune the scaling being removed.
+**New direction (owner, 2026-12-22): fixed enemy stats and regions.** Read the [decisions](#regions-and-fixed-enemy-stats), [plan](#region-rework-plan) and [REG queue](#region-rework-queue). Nothing is built. The owner retired GAME-07a, 07b, 08 and 09, which tuned the scaling being removed. REG-00 can start.
 
 **Art is paused (owner, 2026-12-22).** Work gameplay (GAME and REG) and music (MUS) tickets only. The [MUS queue](#dungeon-music-queue) waits on nothing, so it can start now. ART-12 then ART-15 are next when art resumes; read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 23 of 114 active tickets (20%).** The drop from 23 of 79 (29%) is only the 35 new tickets (30 REG, 5 MUS), 0 done. If the owner retires GAME-07a, 07b, 08 and 09, it becomes 23 of 110 (21%). Region rework 0 of 30. Music 0 of 5. Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 14 of 18 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 05b, 06a, 06b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 23 of 110 active tickets (21%).** 35 new tickets (30 REG, 5 MUS) were added and GAME-07a, 07b, 08 and 09 retired on 2026-12-22. Region rework 0 of 30. Music 0 of 5. Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 14 of 14 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 05b, 06a, 06b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| GAME-07a | None on GitHub (checked 2026-12-22) | On hold, proposed superseded by REG |
+| None | | |
 
 **Known issues.** From GAME-06a: attack-interval bonuses do nothing (0.28 s swing floor) and defence does nothing against the four horror bosses. The 500 m setback equals the boss spacing, so below 14.5 km most deaths should replay a boss (read in code, not played). Merged `backup/game-*` branches remain because the proxy refuses branch deletes. Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). The staged Colossus uses the live rig for strikes. Unmigrated effect strikes still draw ordinary images. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed). Profile Frost Wyrm phase 1 and Colossus phase 4 on a phone. They took 7.5 and 9.9 ms more CPU time per frame respectively than R5 in cloud Chromium.
 
@@ -669,8 +669,8 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 2. Done: three art pilots and ART-06 comparison.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords: done (not counted as a ticket). Owner decided to keep their long reach.
-5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d. Remaining: 07a–07b, 08 (on hold, see above).
-6. ART-31, then GAME-09 (on hold with GAME-07a).
+5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d. GAME-07a, 07b and 08 are retired.
+6. ART-31. GAME-09 is retired.
 7. Unlimited endgame (decided, no ticket yet).
 8. [Legacy art queue](#legacy-art-queue), ART-40, ART-49 to 71 and ART-72 to 74. Last of the active work, above all deferred items.
 
@@ -679,7 +679,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - One ticket per PR. Merge as you go, after its checks pass.
 - After each merge, update this section and give the owner the percentage.
 - Use Opus for timing, saves, balance and art. Use Sonnet for small, well-specified changes.
-- GAME-07a must account for GAME-01a: a perfect dodger now gets much further.
+- REG-00 must account for GAME-01a: a perfect dodger now gets much further.
 
 **Proposed execution details.** Completion is recorded per ticket. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
 
@@ -762,7 +762,7 @@ After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-ar
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Future expansion content never blocks ART-31 or GAME-09. |
+| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. |
 
 ###### Intricacy checks in the generation pipeline
 
@@ -861,11 +861,11 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-05b | GAME-05a, GAME-01b | Complete. See [the trial](#game-05b-large-area-foes-proposed-trial). P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | Complete.  P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
 | GAME-06b | GAME-06a, GAME-03a | Complete.  P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
-| GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | **Proposed superseded** by the [REG queue](#region-rework-queue), awaiting owner confirmation. P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
-| GAME-07b | GAME-07a | **Proposed superseded** by the [REG queue](#region-rework-queue), awaiting owner confirmation. P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
-| GAME-08 | GAME-02, GAME-04d, GAME-06b, GAME-07b | **Proposed superseded** by the [REG queue](#region-rework-queue), awaiting owner confirmation. Replay the full P0 matrix, old saves and R1–R5 progression. Document results, remaining open decisions and regressions. No dependency on the art queue finishing. |
+| GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
+| GAME-07b | GAME-07a | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
+| GAME-08 | GAME-02, GAME-04d, GAME-06b, GAME-07b | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). Replay the full P0 matrix, old saves and R1–R5 progression. Document results, remaining open decisions and regressions. No dependency on the art queue finishing. |
 
-**Final joint check** · **Proposed superseded** with GAME-07a, 07b and 08, awaiting owner confirmation. REG-22 would cover its balance part and the art check would need a new home. GAME-09 belongs to B after ART-31 and GAME-08. Repeat matched grounded and flying runs on merged main, compare hit frames and equipment outcomes against GAME-08, and check that decorative layers never affect damage. Record any regressions as separate fixes. Resume the original R6 sequence independently of the later R11 release audit.
+**Final joint check** · **GAME-09 retired (owner, 2026-12-22).** REG-22 covers its balance checks and ART-31 takes over the check that decorative layers never affect damage. Notes elsewhere that defer tuning to GAME-07a now belong to REG-00. Resume the original R6 sequence independently of the later R11 release audit.
 
 ##### Region rework queue
 
@@ -873,7 +873,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 | ID | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|
-| REG-00 | Owner answers on GAME-07a–09 and rolls | Opus | Balance table and harness. Add a `regions` scenario that logs hero level, damage, HP, kills per km, XP and time to kill every 500 m on today's game. Settle all nine rows, the opening types and XP. No tuning in play. Proof: report from 12 seeds, plus a table that passes the gentle test on paper. |
+| REG-00 | None | Opus | Balance table and harness. Add a `regions` scenario that logs hero level, damage, HP, kills per km, XP and time to kill every 500 m on today's game. Settle all nine rows, the opening types and XP. No tuning in play. Proof: report from 12 seeds, plus a table that passes the gentle test on paper. |
 | REG-01 | REG-00 | Opus | Fixed stats and XP for the first 4 km. `makeEnemy` reads the region row times the type's multipliers. No level, ease, depth, tier or adaptive factor there. Add the shift for old content. Match Practice and the Rig Studio preview, which copies the old formula. Proof: the same type has equal stats at both ends of a region and with a weak or maxed hero. No cliff at 4 km. |
 | REG-02 | REG-00 | Opus | Areas with their own length, at 1 km for regions 1–2. Replace the four copies of the area formula (enemies, music, effects, world) with one lookup. Stretch the darkness curve, now 63% dark by 2 km. Ember Woods fills 2–4 km until REG-07. Proof: `areas` and `darkness` pass, with screenshots every 250 m through one area and a note on repetition. |
 | REG-03 | REG-01, REG-02 | Opus | Enemy pools, mixes and fodder for regions 1–2, with tougher types in later areas. Keep the opening trio and a large signature foe. Remove the 900 m vanguard, which returns with region 5 (REG-12b). Proof: a spawn log per area shows only the region's types and fodder. |
@@ -1121,7 +1121,7 @@ Crit and cooldown gear is dead weight on a maxed hero. None of these caps is rea
 
 **Other recommendations, proposed**
 - Make attack interval real or remove it from the tooltips. This decides whether Jade Sabre and Storm Maul are trade-offs.
-- Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in GAME-07a.
+- Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in REG-00.
 - Label regen as "while walking", and tell the player that heavies ignore guard.
 - Consider a lower adaptive exponent, or leaving gear damage out of the remembered value, so a new weapon is felt past 1,500 m.
 
@@ -1460,18 +1460,16 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 **Region rework** (see the [plan](#region-rework-plan))
 
-- [ ] **1. Retire GAME-07a, 07b, 08 and 09?** They tune and check the old scaling. Needed before REG-00. They stay on the board until the owner confirms.
-- [ ] **2. Random ±10% health and damage.** "Fixed stats" suggests dropping it, but [Randomisation](#randomisation) says enemy attributes vary where practical. Needed before REG-00.
-- [ ] **3. Chapters against regions.** Fifteen chapter bosses are live every 500 m from 14.5 km, with foreshadowing from 12 km. That now falls inside regions 5–9. Greater enemies, marks, chapter gear and eight specials also depend on chapter wins. Options: (a) move the chapter to after region 9, (b) make chapter bosses the gates or mini-bosses of regions 6–9, (c) keep both on the same road. Also decide whether the planned R10 endless cycles give way to ranks.
-- [ ] **4. Which step between regions?** The smoothed table (×2.5 health) or something gentler. It makes regions 2–8 softer than today.
-- [ ] **5. Hero XP pace.** Owner not sure. Is the proposed rising XP per region right, and how many levels should a region give?
-- [ ] **6. Art pause.** The full plan needs 22 new enemies and 13 new areas, but art and new creatures are paused. Should REG-05 to 07 wait, or be an exception? Regions 1–2 can be tested with existing art. The large creature redraws also compete for the same time.
-- [ ] **7. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall?
-- [ ] **8. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
-- [ ] **9. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
-- [ ] **10. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
-- [ ] **11. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
-- [ ] **12. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
+- [ ] **1. Chapters against regions.** Fifteen chapter bosses are live every 500 m from 14.5 km, with foreshadowing from 12 km. That now falls inside regions 5–9. Greater enemies, marks, chapter gear and eight specials also depend on chapter wins. Options: (a) move the chapter to after region 9, (b) make chapter bosses the gates or mini-bosses of regions 6–9, (c) keep both on the same road. Also decide whether the planned R10 endless cycles give way to ranks.
+- [ ] **2. Which step between regions?** The smoothed table (×2.5 health) or something gentler. It makes regions 2–8 softer than today.
+- [ ] **3. Hero XP pace.** Owner not sure. Is the proposed rising XP per region right, and how many levels should a region give?
+- [ ] **4. Art pause.** The full plan needs 22 new enemies and 13 new areas, but art and new creatures are paused. Should REG-05 to 07 wait, or be an exception? Regions 1–2 can be tested with existing art. The large creature redraws also compete for the same time.
+- [ ] **5. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall?
+- [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
+- [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
+- [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
+- [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
+- [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
 
 **Everything else**
 
@@ -1492,6 +1490,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- 2026-12-22 Owner retired GAME-07a, 07b, 08 and 09 and dropped the random ±10% on enemy health and damage.
 - 2026-12-22 Planned dark dungeon synth music, documentation only. Added the owner's [decisions](#dungeon-music), a proposed [plan](#dungeon-music-plan) with nine region palettes and five [MUS tickets](#dungeon-music-queue).
 - 2026-12-22 Planned the difficulty rework, documentation only. Recorded the owner's decisions on [fixed enemy stats and regions](#regions-and-fixed-enemy-stats), added the proposed [region plan](#region-rework-plan), 30 [REG tickets](#region-rework-queue) and 12 open questions. Marked adaptive scaling and route tiers as superseded, and GAME-07a, 07b, 08 and 09 as proposed superseded.
 - GAME-06b Compared two trial armour perks, Second Breath and Brace, with the new `perkTrial` scenario. Added two armour hooks (`finStamina`, `heavyTaken`) that no shipped piece uses, so normal play is unchanged. See [GAME-06b trial perks](#game-06b-trial-perks).
