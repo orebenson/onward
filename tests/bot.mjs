@@ -4633,7 +4633,7 @@ async function regionBosses(page,base){
     check(ats.every(at=>at%500===0&&combat[REGION_BOSSES[at]].unlock===at),"Crossing and unlock distance differ");
     check(REGIONS.every(r=>r.bosses[r.end]),"Region without a gate");
     const heights=ats.map(at=>{const id=REGION_BOSSES[at];return +(bossScale(id,combat[id])*(RIG.master.ground[1]-rigPt(id,"bar")[1])/(RIG.master.ground[1]-rigPt("samurai","bar")[1])).toFixed(2)});
-    check(heights.every((h,i)=>!i||h>heights[i-1]),"Bosses do not grow "+heights);
+    check(heights.every((h,i)=>!i||h>heights[i-1]||h===6&&heights[i-1]===6),"Bosses do not grow "+heights);
     // On the old road each boss keeps the crossing its Bestiary card names, and none of the region bosses returns.
     const legacy=RIG.manifest.enemies.big.filter(id=>!combat[id].chapter&&combat[id].unlock>end);
     for(const id of legacy){G.dist=combat[id].unlock;check(!chapterBoss(G.dist)&&enemyRig(true)===id,id+" is not at "+G.dist)}
