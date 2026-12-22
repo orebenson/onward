@@ -466,7 +466,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
-**ART-03 resumed.** Main integrated on `backup/art-03`. Forearm close scale reduced to 18, draft diagnostics clear. Finish inspection record, resolve staged pose compatibility with Frost Wyrm, regenerate Studio and manifests, run validation and bots including worldOne and firstBlock, review live crops, then ART-06. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+**ART-03 resumed.** Main integrated on `backup/art-03`. Forearm close scale reduced to 18, draft diagnostics clear. Separate Frost Wyrm angles from staged joint transforms in both drawing and contact. Finish inspection record, regenerate Studio and manifests, run validation and bots including worldOne and firstBlock, review live crops, then ART-06. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
