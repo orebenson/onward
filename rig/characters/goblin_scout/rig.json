@@ -296,7 +296,7 @@
   "combat": {
     "family": "small",
     "style": "dash",
-    "unlock": 160,
+    "unlock": 2000,
     "scale": 1,
     "health": 0.75,
     "speed": 1.55,

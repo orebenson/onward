@@ -278,7 +278,7 @@ function plateHit(e,d,wear=1){
   return Math.max(1,Math.round(d*Math.min(1,PLATE_TAKEN+stats.pierce)));
 }
 function summon(e){
-  const ids=SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
+  const ids=swarmRigs();
   if(!ids.length)return;
   floatText(e.x,GY-110,"SUMMON","#d9b8ff",true);burst(e.x,GY-40,"#c58cff",18);
   for(let i=0;i<3;i++){const m=makeEnemy(lvlHere(),false,pick(ids));if(!m)continue;swarmify(m);m.x=e.x+40+i*30;m.waveFollower=true;G.enemies.push(m)}

@@ -107,7 +107,7 @@
   "bandit_assassin": {
    "family": "humanoid",
    "style": "flurry",
-   "unlock": 380,
+   "unlock": 1000,
    "scale": 1,
    "health": 0.9,
    "speed": 1.26,
@@ -119,8 +119,7 @@
   "bandit_bruiser": {
    "family": "bandit_bruiser",
    "style": "block",
-   "unlock": 700,
-   "held": true,
+   "unlock": 1500,
    "scale": 1.3,
    "health": 1.35,
    "speed": 0.82,
@@ -132,8 +131,7 @@
   "bandit_marksman": {
    "family": "humanoid",
    "style": "arrow",
-   "unlock": 520,
-   "held": true,
+   "unlock": 1000,
    "scale": 1,
    "health": 0.85,
    "speed": 0.95,
@@ -482,7 +480,7 @@
   "goblin_archer": {
    "family": "small",
    "style": "arrow",
-   "unlock": 540,
+   "unlock": 2000,
    "scale": 1,
    "health": 0.82,
    "speed": 1,
@@ -494,8 +492,7 @@
   "goblin_outrider": {
    "family": "goblin_outrider",
    "style": "pounce",
-   "unlock": 2600,
-   "held": true,
+   "unlock": 3000,
    "scale": 1.2,
    "health": 1.25,
    "speed": 1.5,
@@ -507,8 +504,7 @@
   "goblin_sapper": {
    "family": "goblin_sapper",
    "style": "detonate",
-   "unlock": 2100,
-   "held": true,
+   "unlock": 2500,
    "scale": 1.1,
    "health": 0.8,
    "speed": 1.2,
@@ -520,7 +516,7 @@
   "goblin_scout": {
    "family": "small",
    "style": "dash",
-   "unlock": 160,
+   "unlock": 2000,
    "scale": 1,
    "health": 0.75,
    "speed": 1.55,
@@ -532,7 +528,7 @@
   "goblin_shaman": {
    "family": "small",
    "style": "spell",
-   "unlock": 720,
+   "unlock": 3000,
    "scale": 1,
    "health": 0.9,
    "speed": 0.93,
@@ -729,7 +725,7 @@
   "orc_warrior": {
    "family": "heavy",
    "style": "chop",
-   "unlock": 230,
+   "unlock": 3000,
    "scale": 1,
    "health": 1.32,
    "speed": 0.87,

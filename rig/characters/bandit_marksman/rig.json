@@ -368,8 +368,7 @@
   "combat": {
     "family": "humanoid",
     "style": "arrow",
-    "unlock": 520,
-    "held": true,
+    "unlock": 1000,
     "scale": 1,
     "health": 0.85,
     "speed": 0.95,
