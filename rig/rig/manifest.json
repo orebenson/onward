@@ -85,7 +85,7 @@
    "region": 7,
    "family": "humanoid",
    "style": "frenzy",
-   "unlock": 675,
+   "unlock": 17000,
    "scale": 1,
    "health": 1.23,
    "speed": 0.88,
@@ -177,7 +177,7 @@
   "blood_harbinger": {
    "region": 8,
    "family": "blood_harbinger",
-   "unlock": 19000,
+   "unlock": 20500,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -264,7 +264,7 @@
   "cinder_basilisk": {
    "region": 7,
    "family": "cinder_basilisk",
-   "unlock": 17500,
+   "unlock": 18000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -382,7 +382,7 @@
    "region": 7,
    "family": "dune_serpent",
    "style": "dash",
-   "unlock": 18000,
+   "unlock": 17000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -414,7 +414,7 @@
   "eclipse_devourer": {
    "region": 8,
    "family": "eclipse_devourer",
-   "unlock": 19500,
+   "unlock": 21000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -432,7 +432,7 @@
    "region": 7,
    "family": "ember_drake",
    "style": "pounce",
-   "unlock": 18500,
+   "unlock": 19000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -463,7 +463,7 @@
    "region": 7,
    "family": "flying",
    "style": "detonate",
-   "unlock": 830,
+   "unlock": 16000,
    "scale": 0.73,
    "health": 0.65,
    "speed": 1.28,
@@ -682,7 +682,7 @@
   "hollow_gaze": {
    "region": 9,
    "family": "hollow_gaze",
-   "unlock": 20000,
+   "unlock": 21500,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -782,8 +782,7 @@
    "windup": 0.8,
    "recovery": 0.6,
    "cooldown": 1.3,
-   "power": 1.4,
-   "held": true
+   "power": 1.4
   },
   "lantern_eel": {
    "region": 6,
@@ -930,7 +929,7 @@
    "region": 9,
    "family": "prism_scorpion",
    "style": "chop",
-   "unlock": 17000,
+   "unlock": 20000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -1016,7 +1015,7 @@
   "rift_manticore": {
    "region": 8,
    "family": "rift_manticore",
-   "unlock": 16500,
+   "unlock": 19500,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -1139,8 +1138,7 @@
    "windup": 0.85,
    "recovery": 0.46,
    "cooldown": 1.3,
-   "power": 1.3,
-   "held": true
+   "power": 1.3
   },
   "snapvine": {
    "region": 3,
@@ -1181,8 +1179,7 @@
    "windup": 0.5,
    "recovery": 0.42,
    "cooldown": 1.0,
-   "power": 1.0,
-   "held": true
+   "power": 1.0
   },
   "sporecap_hermit": {
    "region": 3,
@@ -1379,7 +1376,7 @@
   "veiled_seraph": {
    "region": 9,
    "family": "veiled_seraph",
-   "unlock": 20500,
+   "unlock": 22000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,

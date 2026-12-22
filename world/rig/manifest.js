@@ -67,13 +67,21 @@ const worldRig = {
     {
       "biome": "reef",
       "length": 1000
-    }
-  ],
-  "held": [
+    },
+    {
+      "biome": "desert",
+      "length": 1000
+    },
+    {
+      "biome": "volcano",
+      "length": 1000
+    },
     {
       "biome": "slagworks",
       "length": 1000
-    },
+    }
+  ],
+  "held": [
     {
       "biome": "asphodel",
       "length": 1000
@@ -109,8 +117,9 @@ const worldRig = {
     "sunken",
     "reef",
     "desert",
-    "starfall",
     "volcano",
+    "slagworks",
+    "starfall",
     "hellscape"
   ],
   "layers": {
@@ -1858,82 +1867,6 @@ const worldRig = {
       }
     },
     {
-      "name": "Starfall Expanse",
-      "palette": [
-        "120d33",
-        "8959a8",
-        "7c65b1",
-        "4b3d80",
-        "30264d",
-        "211831",
-        "5c3c76",
-        "edafff",
-        "c2a2e6",
-        "77548c",
-        "46395e",
-        "20152f"
-      ],
-      "slots": {
-        "clouds": {
-          "parts": [
-            "stars",
-            "stars",
-            "aurora"
-          ],
-          "scale": 1.22,
-          "density": 1
-        },
-        "skyline": {
-          "parts": [
-            "island",
-            "island",
-            "spire"
-          ],
-          "scale": 1.26,
-          "density": 1
-        },
-        "grove": {
-          "parts": [
-            "monolith",
-            "spiregate",
-            "shard"
-          ],
-          "scale": 1.13,
-          "density": 0.9
-        },
-        "edge": {
-          "parts": [
-            "ice",
-            "pebbles"
-          ],
-          "scale": 1,
-          "density": 0.73
-        },
-        "body": {
-          "parts": [
-            "basalt"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "surface": {
-          "parts": [
-            "moss"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "weather": {
-          "parts": [
-            "sparks"
-          ],
-          "scale": 0.86,
-          "density": 0.74
-        }
-      },
-      "eclipse": 0.76
-    },
-    {
       "name": "Cinder Wastes",
       "palette": [
         "281123",
@@ -2009,82 +1942,6 @@ const worldRig = {
       "eclipse": 0.62
     },
     {
-      "name": "The Hollow Sun",
-      "palette": [
-        "19091f",
-        "f84c41",
-        "93405a",
-        "62223e",
-        "3e142b",
-        "170a1c",
-        "552337",
-        "ff9a5d",
-        "593143",
-        "c74c3f",
-        "45263c",
-        "130a1a"
-      ],
-      "slots": {
-        "clouds": {
-          "parts": [
-            "smoke"
-          ],
-          "scale": 1.35,
-          "density": 0.77
-        },
-        "skyline": {
-          "parts": [
-            "fang",
-            "caldera",
-            "fang"
-          ],
-          "scale": 1.25,
-          "density": 1
-        },
-        "grove": {
-          "parts": [
-            "arch",
-            "deadwood",
-            "arch",
-            "ruin"
-          ],
-          "scale": 1.16,
-          "density": 0.91
-        },
-        "edge": {
-          "parts": [
-            "slag"
-          ],
-          "scale": 1.15,
-          "density": 0.65
-        },
-        "body": {
-          "parts": [
-            "fissured"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "surface": {
-          "parts": [
-            "crust"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "weather": {
-          "parts": [
-            "embers"
-          ],
-          "scale": 1.19,
-          "density": 1
-        }
-      },
-      "eclipse": 1
-    }
-  ],
-  "waiting": {
-    "slagworks": {
       "name": "Slagworks",
       "palette": [
         "1b2740",
@@ -2194,6 +2051,158 @@ const worldRig = {
       },
       "eclipse": 0.4
     },
+    {
+      "name": "Starfall Expanse",
+      "palette": [
+        "120d33",
+        "8959a8",
+        "7c65b1",
+        "4b3d80",
+        "30264d",
+        "211831",
+        "5c3c76",
+        "edafff",
+        "c2a2e6",
+        "77548c",
+        "46395e",
+        "20152f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "stars",
+            "stars",
+            "aurora"
+          ],
+          "scale": 1.22,
+          "density": 1
+        },
+        "skyline": {
+          "parts": [
+            "island",
+            "island",
+            "spire"
+          ],
+          "scale": 1.26,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "monolith",
+            "spiregate",
+            "shard"
+          ],
+          "scale": 1.13,
+          "density": 0.9
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.73
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks"
+          ],
+          "scale": 0.86,
+          "density": 0.74
+        }
+      },
+      "eclipse": 0.76
+    },
+    {
+      "name": "The Hollow Sun",
+      "palette": [
+        "19091f",
+        "f84c41",
+        "93405a",
+        "62223e",
+        "3e142b",
+        "170a1c",
+        "552337",
+        "ff9a5d",
+        "593143",
+        "c74c3f",
+        "45263c",
+        "130a1a"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke"
+          ],
+          "scale": 1.35,
+          "density": 0.77
+        },
+        "skyline": {
+          "parts": [
+            "fang",
+            "caldera",
+            "fang"
+          ],
+          "scale": 1.25,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "arch",
+            "deadwood",
+            "arch",
+            "ruin"
+          ],
+          "scale": 1.16,
+          "density": 0.91
+        },
+        "edge": {
+          "parts": [
+            "slag"
+          ],
+          "scale": 1.15,
+          "density": 0.65
+        },
+        "body": {
+          "parts": [
+            "fissured"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1.19,
+          "density": 1
+        }
+      },
+      "eclipse": 1
+    }
+  ],
+  "waiting": {
     "asphodel": {
       "name": "Asphodel Fields",
       "palette": [

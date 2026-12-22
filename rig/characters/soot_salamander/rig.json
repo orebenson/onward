@@ -1,7 +1,7 @@
 {
  "id": "soot_salamander",
  "enemy": "small",
- "combat": {"region": 7, "family": "soot_salamander", "style": "pounce", "unlock": 16000, "scale": 1.12, "health": 0.95, "speed": 1.4, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0, "held": true},
+ "combat": {"region": 7, "family": "soot_salamander", "style": "pounce", "unlock": 16000, "scale": 1.12, "health": 0.95, "speed": 1.4, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0},
  "bones": {"tail": [56, 144], "hind_far": [92, 150], "fore_far": [140, 150], "body": [80, 148], "hind": [64, 150], "coals": [98, 118], "fore": [122, 150], "gills": [150, 122], "jaw": [156, 134], "head": [148, 118]},
  "parts": {
   "tail": {"bone": "tail", "size": [81, 130], "anchor": [55, 108], "rotation": 0},
