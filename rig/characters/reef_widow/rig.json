@@ -15,130 +15,300 @@
   },
   "enemy": "small",
   "parts": {
-    "coils": {
-      "bone": "coils",
+    "hip0": {
+      "bone": "hip0",
       "size": [
-        165,
-        77
+        62,
+        42
       ],
       "anchor": [
-        83,
-        48
+        51,
+        31
       ],
       "rotation": 0
     },
-    "torso": {
-      "bone": "torso",
+    "leg0": {
+      "bone": "leg0",
       "size": [
-        91,
-        81
+        35,
+        95
       ],
       "anchor": [
-        47,
+        21,
+        11
+      ],
+      "rotation": 0
+    },
+    "hip1": {
+      "bone": "hip1",
+      "size": [
+        48,
+        30
+      ],
+      "anchor": [
+        11,
+        19
+      ],
+      "rotation": 0
+    },
+    "leg1": {
+      "bone": "leg1",
+      "size": [
+        36,
         76
       ],
-      "rotation": 0
-    },
-    "hood": {
-      "bone": "hood",
-      "size": [
-        127,
-        98
-      ],
       "anchor": [
-        68,
-        78
+        11,
+        13
       ],
       "rotation": 0
     },
-    "bow": {
-      "bone": "bow",
+    "hip2": {
+      "bone": "hip2",
       "size": [
-        105,
-        153
+        41,
+        33
       ],
       "anchor": [
-        58,
-        78
+        30,
+        22
       ],
       "rotation": 0
     },
-    "draw": {
-      "bone": "draw",
+    "leg2": {
+      "bone": "leg2",
       "size": [
-        90,
-        38
+        30,
+        82
       ],
       "anchor": [
-        22,
-        15
+        16,
+        11
+      ],
+      "rotation": 0
+    },
+    "hip3": {
+      "bone": "hip3",
+      "size": [
+        27,
+        30
+      ],
+      "anchor": [
+        11,
+        11
+      ],
+      "rotation": 0
+    },
+    "leg3": {
+      "bone": "leg3",
+      "size": [
+        34,
+        59
+      ],
+      "anchor": [
+        12,
+        13
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "mantle",
+      "size": [
+        121,
+        135
+      ],
+      "anchor": [
+        74,
+        103
+      ],
+      "rotation": 0
+    },
+    "face": {
+      "bone": "face",
+      "size": [
+        84,
+        93
+      ],
+      "anchor": [
+        41,
+        42
+      ],
+      "rotation": 0
+    },
+    "shoulder": {
+      "bone": "shoulder",
+      "size": [
+        41,
+        73
+      ],
+      "anchor": [
+        14,
+        59
+      ],
+      "rotation": 0
+    },
+    "wrist": {
+      "bone": "wrist",
+      "size": [
+        83,
+        44
+      ],
+      "anchor": [
+        13,
+        13
+      ],
+      "rotation": 0
+    },
+    "hook": {
+      "bone": "hook",
+      "size": [
+        63,
+        155
+      ],
+      "anchor": [
+        25,
+        28
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "coils": [
-      93,
-      160
+    "hip0": [
+      63,
+      128
     ],
-    "torso": [
+    "leg0": [
+      21,
+      106
+    ],
+    "hip1": [
+      107,
+      133
+    ],
+    "leg1": [
+      135,
+      124
+    ],
+    "hip2": [
+      68,
+      133
+    ],
+    "leg2": [
+      47,
+      120
+    ],
+    "hip3": [
       97,
-      141
+      135
     ],
-    "hood": [
+    "leg3": [
       102,
-      90
+      145
     ],
-    "bow": [
-      170,
-      113
+    "mantle": [
+      85,
+      127
     ],
-    "draw": [
-      74,
-      110
+    "face": [
+      109,
+      106
+    ],
+    "shoulder": [
+      98,
+      83
+    ],
+    "wrist": [
+      114,
+      35
+    ],
+    "hook": [
+      174,
+      56
     ]
   },
   "draw_order": [
-    "coils",
-    "torso",
-    "hood",
-    "bow",
-    "draw"
+    "hip0",
+    "leg0",
+    "hip1",
+    "leg1",
+    "hip2",
+    "leg2",
+    "hip3",
+    "leg3",
+    "mantle",
+    "face",
+    "shoulder",
+    "wrist",
+    "hook"
   ],
   "motion": {
-    "coils": [
-      1,
-      2,
-      3
+    "hip0": [
+      0,
+      0,
+      0
     ],
-    "torso": [
-      2,
-      -4,
-      6
+    "leg0": [
+      0,
+      0,
+      0
     ],
-    "hood": [
-      -3,
-      5,
-      10
+    "hip1": [
+      0,
+      0,
+      0
     ],
-    "bow": [
-      3,
-      5,
-      9
+    "leg1": [
+      0,
+      0,
+      0
     ],
-    "draw": [
-      2,
-      -8,
-      14
+    "hip2": [
+      0,
+      0,
+      0
+    ],
+    "leg2": [
+      0,
+      0,
+      0
+    ],
+    "hip3": [
+      0,
+      0,
+      0
+    ],
+    "leg3": [
+      0,
+      0,
+      0
+    ],
+    "mantle": [
+      0,
+      0,
+      0
+    ],
+    "face": [
+      0,
+      0,
+      0
+    ],
+    "shoulder": [
+      0,
+      0,
+      0
+    ],
+    "wrist": [
+      0,
+      0,
+      0
+    ],
+    "hook": [
+      0,
+      0,
+      0
     ]
   },
-  "prepare": {
-    "coils": -2,
-    "torso": -8,
-    "hood": -8,
-    "bow": -12,
-    "draw": -24
-  },
+  "prepare": {},
   "points": {
     "hit": [
       151,
@@ -148,5 +318,15 @@
       190,
       181
     ]
+  },
+  "parents": {
+    "leg0": "hip0",
+    "leg1": "hip1",
+    "leg2": "hip2",
+    "leg3": "hip3",
+    "face": "mantle",
+    "shoulder": "mantle",
+    "wrist": "shoulder",
+    "hook": "wrist"
   }
 }
