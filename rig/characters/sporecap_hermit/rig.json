@@ -1,0 +1,24 @@
+{
+ "id": "sporecap_hermit",
+ "enemy": "small",
+ "combat": {"family": "sporecap_hermit", "style": "spell", "unlock": 5000, "held": true, "scale": 1.15, "health": 1.0, "speed": 0.8, "windup": 0.9, "recovery": 0.45, "cooldown": 1.25, "power": 1.3},
+ "bones": {"staff": [156, 138], "lantern": [199, 76], "arm_far": [128, 136], "foot_far": [118, 168], "foot_near": [84, 168], "pouch": [70, 150], "torso": [100, 168], "head": [100, 120], "beard": [110, 118], "sprout": [74, 21], "cap": [102, 81], "arm_near": [76, 130]},
+ "parts": {
+  "staff": {"bone": "staff", "size": [72, 140], "anchor": [20, 89], "rotation": 0},
+  "lantern": {"bone": "lantern", "size": [34, 48], "anchor": [17, 5], "rotation": 0},
+  "arm_far": {"bone": "arm_far", "size": [53, 28], "anchor": [13, 13], "rotation": 0},
+  "foot_far": {"bone": "foot_far", "size": [48, 30], "anchor": [18, 8], "rotation": 0},
+  "foot_near": {"bone": "foot_near", "size": [48, 30], "anchor": [18, 8], "rotation": 0},
+  "pouch": {"bone": "pouch", "size": [37, 40], "anchor": [27, 9], "rotation": 0},
+  "torso": {"bone": "torso", "size": [87, 75], "anchor": [42, 62], "rotation": 0},
+  "head": {"bone": "head", "size": [70, 57], "anchor": [30, 48], "rotation": 0},
+  "beard": {"bone": "beard", "size": [66, 48], "anchor": [32, 8], "rotation": 0},
+  "sprout": {"bone": "sprout", "size": [47, 54], "anchor": [33, 42], "rotation": 0},
+  "cap": {"bone": "cap", "size": [166, 86], "anchor": [80, 80], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [42, 52], "anchor": [28, 16], "rotation": 0}
+ },
+ "parents": {"staff": "arm_far", "lantern": "staff", "arm_far": "torso", "pouch": "torso", "head": "torso", "beard": "head", "sprout": "cap", "cap": "head", "arm_near": "torso"},
+ "draw_order": ["staff", "lantern", "arm_far", "foot_far", "foot_near", "pouch", "torso", "head", "beard", "sprout", "cap", "arm_near"],
+ "prepare": {"torso": -7, "head": -5, "beard": 8, "cap": -3, "sprout": -9, "pouch": 6, "arm_far": -34, "staff": 16, "lantern": 20, "arm_near": -22, "foot_far": 0, "foot_near": 0},
+ "motion": {"torso": [0.8, 2.5, 14], "head": [-0.8, -2, -4], "beard": [1.6, 4, -10], "cap": [1, 2, 7], "sprout": [-2.5, -6, 12], "pouch": [-2, -6, -12], "arm_far": [-2, -4, 30], "staff": [1, 3, 14], "lantern": [5, 10, -40], "arm_near": [1.5, 8, 34], "foot_far": [0, 11, 0], "foot_near": [0, -11, 0]}
+}

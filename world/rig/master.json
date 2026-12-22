@@ -8,6 +8,11 @@
     {"biome": "autumn", "length": 1000},
     {"biome": "warcamp", "length": 1000}
   ],
+  "held": [
+    {"biome": "swamp", "length": 1000},
+    {"biome": "toadstool", "length": 1000},
+    {"biome": "briarheart", "length": 1000}
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -69,7 +74,9 @@
         "citadel",
         "glacier",
         "island",
-        "warfort"
+        "warfort",
+        "capridge",
+        "thorncrown"
       ]
     },
     "grove": {
@@ -93,7 +100,16 @@
         "palisade",
         "watchtower",
         "totem",
-        "bonfire"
+        "bonfire",
+        "toadstool",
+        "lampcap",
+        "rootarch",
+        "shelfstump",
+        "witchcap",
+        "bramble",
+        "giantrose",
+        "briargate",
+        "hearttree"
       ]
     },
     "edge": {
@@ -107,7 +123,9 @@
         "ice",
         "slag",
         "footprint",
-        "bones"
+        "bones",
+        "shrooms",
+        "thorns"
       ]
     },
     "body": {

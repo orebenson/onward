@@ -1,0 +1,111 @@
+{
+  "name": "Briarheart",
+  "palette": [
+    "40233f",
+    "f0a07c",
+    "98647a",
+    "704a63",
+    "50364c",
+    "2b1b2e",
+    "58764a",
+    "e4495f",
+    "7c8a4c",
+    "4a5236",
+    "6b5160",
+    "2a1b29"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "smoke",
+        "cloud"
+      ],
+      "scale": 1.2,
+      "density": 0.85
+    },
+    "skyline": {
+      "parts": [
+        "thorncrown",
+        "thorncrown",
+        "fang"
+      ],
+      "scale": 1.12,
+      "density": 0.92
+    },
+    "grove": {
+      "parts": [
+        "bramble",
+        "bramble",
+        "giantrose",
+        "briargate",
+        "deadwood"
+      ],
+      "scale": 1.15,
+      "density": 0.94
+    },
+    "edge": {
+      "parts": [
+        "thorns",
+        "grass",
+        "pebbles",
+        "thorns"
+      ],
+      "scale": 1,
+      "density": 0.72
+    },
+    "body": {
+      "parts": [
+        "soil"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "sod"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "petals",
+        "leaves"
+      ],
+      "scale": 1.1,
+      "density": 0.9
+    }
+  },
+  "landmark": "hearttree",
+  "later": {
+    "palette": [
+      "2b1c46",
+      "e58fa4",
+      "80618c",
+      "5f4a73",
+      "453757",
+      "251a33",
+      "66627e",
+      "ffc4d2",
+      "6f7a68",
+      "434a4b",
+      "5e5270",
+      "221930"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "giantrose",
+          "bramble",
+          "briargate",
+          "bramble",
+          "shelfstump"
+        ],
+        "scale": 1.15,
+        "density": 0.94
+      }
+    }
+  },
+  "eclipse": 0.25
+}
