@@ -595,11 +595,10 @@ async function signatures() {
   const {check, step, until} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, chosen = SIGNATURE_EVERY;
   const names = biomes.map(b=>b.name), ids = Object.values(AREA_SIGNATURE);
-  const early = ["ogre_brute","dusk_wyrm","wraith_knight","hollow_gaze"];
   const isSignature = e => !e.boss && ids.includes(e.rig);
   check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && new Set(ids).size === ids.length, "Unmapped or repeated signature");
-  check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater && !early.includes(id) &&
-    !Object.values(CHAPTER_RIGS).includes(id)), "Chapter, field or early boss rig as a signature");
+  check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater &&
+    !Object.values(CHAPTER_RIGS).includes(id)), "Chapter or field rig as a signature");
   const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
     nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
 
@@ -626,7 +625,7 @@ async function signatures() {
       bosses += G.enemies.filter(e=>e.boss).length;
       G.enemies = [];
     }
-    check(bosses === 23, "Bosses " + bosses);
+    check(bosses === 21, "Bosses " + bosses); // none at 1.5 and 3.5 km
     const counts = Object.values(visits);
     return {first:at[0], count:at.length, inRegions:at.filter(d=>d<REGIONS.at(-1).end).length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
       visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[World.area(World.middle(i)).start]), perArea};
@@ -795,7 +794,7 @@ async function boundaries() {
   Object.assign(G,{dist:13499,nextBoss:13500});
   spawnEncounter(0);
   check(!G.enemies.length,"Early boss");
-  for (const [distance,id] of [[13500,"eclipse_devourer"],[14000,"ogre_brute"]]) {
+  for (const [distance,id] of [[13500,"eclipse_devourer"],[14000,"hollow_gaze"]]) {
     G.dist = distance;
     spawnEncounter(0);
     spawnEncounter(0);
@@ -1030,7 +1029,7 @@ function schedule() {
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
   Object.assign(G,{dist:14500,nextBoss:14500,moonIn:0});
   for(const key of Object.keys(CHAPTER_RIGS))delete CHAPTER_RIGS[key];
-  check(!chapterBoss(14500)&&enemyRig(true)==="dusk_wyrm","Unreleased slot changed rotation");
+  check(!chapterBoss(14500)&&enemyRig(true)==="veiled_seraph","Unreleased slot changed rotation");
   // Private browser fixture only. No player-facing selector.
   for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
     const id="test_"+key;
@@ -1063,7 +1062,7 @@ function schedule() {
   G.enemies.length=0;
   G.dist=16100;
   spawnEncounter(0);
-  check(G.enemies.length===1 && G.enemies[0].rig==="dusk_wyrm" && G.nextBoss===16500,"Legacy cursor or backlog");
+  check(G.enemies.length===1 && G.enemies[0].rig==="veiled_seraph" && G.nextBoss===16500,"Legacy cursor or backlog");
   return {sequence:sequence.join(" ")};
 }
 
@@ -1172,10 +1171,10 @@ function graveSave() {
   check(s.graves.flatMap(g=>g.gear).every(k=>s.own[k]),"Rollback loses gear");
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
-  G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1507;buryGear();G.enemies=[];
-  check(S.graves[2].dist===1500&&G.dist===1000&&nextBossAt(G.dist)===1500,"Boss crossing");
-  S.look.weapon=w3;S.graves=[];G.dist=1503;G.nextBoss=1500;buryGear();
-  check(S.graves[0].dist===1500,"Grave behind a boss still due");
+  G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
+  check(S.graves[2].dist===1000&&G.dist===500&&nextBossAt(G.dist)===1000,"Boss crossing");
+  S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
+  check(S.graves[0].dist===1000,"Grave behind a boss still due");
   S.chapter.pending=0;
   return {issued:S.graveId};
 }
@@ -1187,6 +1186,7 @@ async function boss({name, distance, rig, expectedHeight}) {
   summon = () => {}; // the half-health adds land their own blows between the boss's beats
   renderStats();
   G.hp = stats.maxHp;
+  if (distance > CHAPTER_START) S.chapter = chapterState({cleared:1, last:CHAPTER_START}); // past the first chapter boss
   G.dist = distance - 1;
   G.nextBoss = distance;
   G.nextSpawn = distance + 20;
@@ -1441,10 +1441,10 @@ async function smoke(page, base) {
 }
 
 const bosses = {
-  dragon: {distance:1000, rig:"dusk_wyrm", expectedHeight:5},
-  knight: {distance:1500, rig:"wraith_knight", expectedHeight:4},
-  eye: {distance:2000, rig:"hollow_gaze", expectedHeight:5},
-  angel: {distance:3000, rig:"veiled_seraph", expectedHeight:6}
+  dragon: {distance:13000, rig:"dusk_wyrm", expectedHeight:5},
+  knight: {distance:9000, rig:"wraith_knight", expectedHeight:4},
+  eye: {distance:14000, rig:"hollow_gaze", expectedHeight:5},
+  angel: {distance:15000, rig:"veiled_seraph", expectedHeight:6}
 };
 async function rarities(){
   const {check}=bot;
@@ -2330,7 +2330,7 @@ async function worldOne(){
 
 async function firstBlock(){
   const {check}=bot;
-  const route=["iron_behemoth","dusk_wyrm","stone_giant","the_colossus"],victories=[];
+  const route=["iron_behemoth","veiled_seraph","stone_giant","the_colossus"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:14500,dist:14500,moon:0,moonIn:Infinity});
   S.best=14500;
   renderLook();renderBeast();
@@ -2745,7 +2745,7 @@ async function worldTwo(){
 
 async function secondBlock(){
   const {check}=bot;
-  const route=["frost_wyrm","wraith_knight","infernal_titan","world_serpent"],victories=[];
+  const route=["frost_wyrm","dune_serpent","infernal_titan","world_serpent"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:16500,dist:16500,moon:0,moonIn:Infinity});
   S.best=16500;S.chapter.cleared=4;S.chapter.last=16000;
   check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
@@ -4235,6 +4235,78 @@ async function perkTrial(){
   out.tooltips=Object.values(PERK).map(p=>p.note);
   return out;
 }
+// REG-04: every region boss through a campaign save: where it stands, a reload in the fight, a death, the grave, the retry and the win.
+async function regionBosses(page,base){
+  const ready=()=>page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000});
+  const reload=async()=>{ // keeps the save as it is now; the page would write once more on close
+    await page.evaluate(()=>{localStorage.test_save=localStorage.getItem(KEY);resetting=true});
+    await page.evaluate(()=>localStorage.setItem(KEY,localStorage.test_save));
+    await page.goto(base);await ready();
+  };
+  const plan=await page.evaluate(()=>{
+    const {check}=bot,combat=RIG.manifest.combat,ats=Object.keys(REGION_BOSSES).map(Number),end=REGIONS.at(-1).end;
+    check(ats.every(at=>at%500===0&&combat[REGION_BOSSES[at]].unlock===at),"Crossing and unlock distance differ");
+    check(REGIONS.every(r=>r.bosses[r.end]),"Region without a gate");
+    const heights=ats.map(at=>{const id=REGION_BOSSES[at];return +(bossScale(id,combat[id])*(RIG.master.ground[1]-rigPt(id,"bar")[1])/(RIG.master.ground[1]-rigPt("samurai","bar")[1])).toFixed(2)});
+    check(heights.every((h,i)=>!i||h>heights[i-1]),"Bosses do not grow "+heights);
+    // On the old road each boss keeps the crossing its Bestiary card names, and none of the region bosses returns.
+    const legacy=RIG.manifest.enemies.big.filter(id=>!combat[id].chapter&&combat[id].unlock>end);
+    for(const id of legacy){G.dist=combat[id].unlock;S.chapter=chapterState({cleared:G.dist===15000?1:0});check((chapterBoss(G.dist)||enemyRig(true))===id,id+" is not at "+G.dist)}
+    check(legacy.length+ats.length===27,"Boss count "+legacy.length);
+    S.best=1;renderBeast();
+    const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent);
+    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" Appears at "+at/1000+" km","Bestiary "+cards[i]));
+    const weapon=RIG.manifest.slots.weapon.find(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
+    S.chapter=chapterState();S.own["weapon|"+weapon]=1;
+    return {ats,heights,weapon,bosses:REGION_BOSSES};
+  });
+  const out={};
+  for(const [i,at] of plan.ats.entries()){
+    const arg={at,rig:plan.bosses[at],weapon:plan.weapon,next:plan.ats[i+1]??at+500};
+    await page.evaluate(async({at,weapon})=>{await rigLoad(weapon);S.graves=[];S.fresh={};S.look=lookSanitize({...S.look,weapon});S.best=S.dist=G.dist=at-3;save()},arg);
+    await reload();
+    out[at]=await page.evaluate(({at,rig})=>{
+      const {check,until,step}=bot;
+      check(G.nextBoss===at,"Next boss "+G.nextBoss+" before "+at);
+      G.nextSpawn=Infinity;until(()=>G.enemies.length,30);
+      const e=G.enemies[0];check(e.boss&&e.rig===rig&&G.enemies.length===1,"Boss at "+at+": "+e.rig);
+      const stood=G.dist;const safe=()=>G.hp=stats.maxHp=1e6;until(()=>safe()&&e.atk>0);for(let i=0;i<30;i++){safe();step()}
+      check(!G.dead&&!G.walk&&G.dist-stood<60,"Walked past "+rig);
+      G.dist+=60;step();save(); // lunges carry a long fight forward
+      check(load().dist<at,"Save passes a living boss "+load().dist);
+      return [rig,e.maxHp,e.dmg,e.xp].join(" ");
+    },arg);
+    await reload();
+    await page.evaluate(({at,rig,weapon})=>{
+      const {check,until}=bot;
+      check(G.nextBoss===at,"Reload skipped "+rig);
+      G.nextSpawn=Infinity;until(()=>G.enemies[0]?.boss,30);
+      check(G.enemies[0].rig===rig,"Another boss after a reload");
+      G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},40);
+      const s=load();
+      check(s.dist===at-500&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
+    },arg);
+    await reload();
+    await page.evaluate(({at,rig,weapon,next})=>{
+      const {check,until}=bot;
+      check(G.dist<at-490&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
+      G.nextSpawn=Infinity;G.dist=at-3;until(()=>G.enemies[0]?.boss,30);
+      check(!S.graves.length&&S.fresh["weapon|"+weapon]&&G.enemies[0].rig===rig,"Grave at "+rig);
+      const e=G.enemies[0],n=S.beast[rig]|0;Math.random=()=>.97;e.plate=0;e.hp=1;heroHit(e,2);
+      check(e.dead&&S.beast[rig]===n+1,"Win over "+rig);
+      G.enemies=[];until(()=>G.dist>at+1,30);
+      check(G.nextBoss===next&&S.dist===G.dist,"After "+rig+": "+G.nextBoss);
+      if(next-at>500){ // a multiple of 500 m without a boss
+        G.dist=at+499.5;G.nextMile=at+500;G.nextSpawn=Infinity;until(()=>G.dist>at+502,30);
+        check(!G.enemies.length&&$("#toast").textContent===at+500+" m","Boss or no milestone at "+(at+500)+": "+G.enemies.length+" "+$("#toast").textContent);
+      }
+      save();
+    },arg);
+    await reload();
+    await page.evaluate(({rig,next})=>bot.check(G.nextBoss===next,rig+" returned after its defeat"),arg);
+  }
+  return {heights:plan.heights,...out};
+}
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
 function regionStatsCheck(){
   const {check}=bot,m=RIG.manifest,small=m.enemies.small.filter(id=>!m.combat[id].greater),END=REGIONS.at(-1).end;
@@ -4254,9 +4326,10 @@ function regionStatsCheck(){
   rows.iron_boar=spans.map(ats=>same("iron_boar",ats)); // an area's large foe, before spawnSignature doubles its health and XP
   check(rows.iron_boar[0].startsWith(OPENING.large.join()+","),"Large foe in the first kilometre");
   // The boss on a boundary belongs to the region behind it.
-  const bosses=Object.fromEntries([[500,"ogre_brute"],[1000,"dusk_wyrm"],[2000,"hollow_gaze"],[2500,"siege_tortoise"],[4000,"sky_manta"]].map(([at,id])=>[id,same(id,[at,at+3],true)]));
-  check(bosses.ogre_brute.startsWith(OPENING.boss.join()+","),"First boss");
-  check(+bosses.hollow_gaze.split(",")[0]===Math.round(200*1.12*5)&&+bosses.sky_manta.split(",")[0]===Math.round(340*1.21*5),"Boss row");
+  const bosses=Object.fromEntries(Object.entries(REGION_BOSSES).map(([at,id])=>[id,same(id,[+at,+at+3],true)]));
+  check(bosses.iron_boar.startsWith(OPENING.boss.join()+","),"First boss");
+  const hp=id=>+bosses[id].split(",")[0];
+  check(hp("gale_chimera")===Math.round(200*1.22*REGION_MINI[0])&&hp("ogre_brute")===200*REGION_GATE[0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
   G.dist=1500;
   const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
   check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
@@ -4368,7 +4441,7 @@ async function regionRun({odds,build,end,stuck,minutes}){
       const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
       e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
       e.plain=common(e)&&!e.fodder;
-      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate};bosses.push(fight)}
+      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist)===REGION_GATE};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
@@ -4505,6 +4578,7 @@ const cases = {
   dodgeWindow,
   contactClock,
   regionStats:regionStatsCheck,
+  regionBosses,
   regionFoes,
   vampiric,
   smoke,
@@ -4590,7 +4664,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","graveRecovery","regions"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());

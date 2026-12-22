@@ -63,9 +63,7 @@ function chapterBoss(at){
   if(progress.slot<32&&!CHAPTER_RIGS["W"+(1+Math.floor(progress.slot/4))])return null;
   if(key==="legacy"){
     // Replacing three out of four crossings must not consume three old bosses.
-    const pool=beastBosses().filter(id=>!Object.values(CHAPTER_RIGS).includes(id)&&RIG.manifest.combat[id].unlock<=at);
-    const skipped=25*progress.cycle+3*Math.floor(progress.slot/4)+1;
-    return pool[(at/500-1-skipped)%pool.length]||null;
+    return roadBoss(at,25*progress.cycle+3*Math.floor(progress.slot/4)+1);
   }
   const id=CHAPTER_RIGS[key];
   return id&&RIG.chars[id]?id:null;
@@ -117,6 +115,7 @@ function spawnEncounter(dt){
     if(rig&&G.moon>0)return;
     const boss=makeEnemy(lvlHere()+1,true,rig||undefined);
     if(!boss)return;
+    boss.crossing=G.nextBoss;
     if(rig){
       if(!S.chapter.pending&&!beginChapterSlot(G.nextBoss))return;
       boss.chapterAt=G.nextBoss;
@@ -125,7 +124,7 @@ function spawnEncounter(dt){
       if(phases)startColossal(boss,phases);
     }
     G.enemies.push(boss);bossIntro(boss);
-    G.nextBoss=rig?Math.max(G.nextBoss+500,(Math.floor(G.dist/500)+1)*500):G.nextBoss+500;G.nextSpawn=G.dist+20;
+    G.nextBoss=rig?Math.max(G.nextBoss+500,(Math.floor(G.dist/500)+1)*500):bossAfter(G.nextBoss);G.nextSpawn=G.dist+20;
     return;
   }
 
@@ -220,7 +219,7 @@ function update(dt){
     const tier=routeTier();if(tier>(G.tier||0)){if(G.tier!==undefined){toast("ROUTE TIER "+(tier+1)+": foes grow stronger","#ff9f6a");G.toastT=3.5}}G.tier=tier;
     if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
     if(G.dist>=G.nextMile){const m=G.nextMile;G.nextMile=(Math.floor(G.dist/100)+1)*100;
-      if(!rec&&m%500){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
+      if(!rec&&bossAfter(m-1)!==m){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
   }
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1)*healGain())}}
@@ -258,5 +257,5 @@ function update(dt){
   G.enemies=G.enemies.filter(e=>e.dead<.6);
   G.hurt=Math.max(0,G.hurt-dt);G.shake=Math.max(0,G.shake-dt*20);G.dodgeFlash=Math.max(0,(G.dodgeFlash||0)-dt);
   updateFx(dt);
-  S.dist=G.dist;
+  S.dist=safeDist();
 }

@@ -22,7 +22,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 ### Regions and fixed enemy stats
 
-**Decided (owner, 2026-12-22).** Fixed stats are built for the first 4 km (REG-01), the rest is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
+**Decided (owner, 2026-12-22).** Fixed stats, areas, enemy pools and bosses are built for the first 4 km, the rest is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
 
 - **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling, and no random ±10% on health or damage. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
 - **One forward road.** Near-endless, never replayable levels. Areas may be added or changed freely.
@@ -37,6 +37,8 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Build order.** Regions 1–2 come first.
 - **Step and XP pace (owner, 2026-12-22).** ×1.7 health per region and 15 to 35 levels per region, as in the [starting stats](plans/region-rework.md#starting-stats). About level 210 at 25 km, so levelling is slower than today.
 - **Early wall (owner, 2026-12-22).** The 1 km mini-boss usually needs a second try.
+- **Moved bosses (owner, 2026-12-22).** Ogre Brute is region 1's gate boss at 2 km. Dusk Wyrm moves from 1 km to about 13 km, so the early giant fight goes.
+- **Large area foes stay (owner, 2026-12-22).** They are boss models at field size, even where the player meets one before its boss fight.
 - **Early large foe (owner, 2026-12-22).** The large area foe in the first kilometre has its own weaker values, an exception to one stat line per type.
 
 ### Dungeon music
@@ -200,7 +202,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **XP/level:** kills give XP; level-up heals fully.
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
-- **Boss encounters** occur every 500 m, rotating through 27 bosses in unlock order and restarting with Ogre Brute at 14,000 m. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Boss encounters** stand at 0.5, 1, 2, 2.5, 3 and 4 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). Past 4 km there is one every 500 m, taking turns through the other 21 bosses in unlock order. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
 - **Stamina tuning.** Six segments hold 120 points. Accepted attacks spend 20, including misses and lunges. After 0.4 s without a swing, 44 points return per second. Respawning or starting a practice round refills the bar.
 - **Flurry numbers (placeholders).** Flurry opens at Strength 2 and Vitality 2, five points in all, so a new hero can learn it from level 3. Attacks cost no stamina for 3 s, plus 0.5 s per rank up to 5 s. The cooldown is 14 s, plus 2 s per rank up to 22 s, before cooldown stats. It starts when the window ends. Damage, swing speed and dodge are unchanged. Like every special, casting it interrupts a breakable boss cast.
 - **Stamina readability (GAME-03b trial).** A white mark on the ATTACK bar shows what the next swing costs, so it moves with weapon and armour discounts and between openers and chained swings. When the hero cannot pay, the button dims and the bar turns amber. During Flurry the bar is solid gold with no mark, even if stamina is empty. DODGE dims while it is hopping or resting. Compared at 390×844: the mark alone does not show Flurry and dimming alone does not show how far the next swing is, so both are kept. Costs and recovery are unchanged.
@@ -303,12 +305,9 @@ The first 4 km follow the [region pools](plans/region-rework.md#who-walks-where-
 | Start | Burrhog | Short meadow creature with leaf quills and a dash |
 | Start | Bandit Raider | Quick single cut |
 | Start | Briar Warden | Tall, branching woodland guardian with a heavy stone fist |
-| 500 m | Ogre Brute | Stoneback with two independently moving fists. Raises the striking arm and plants it to launch a ground wave |
 | 1,000 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
 | 1,000 m | Bandit Marksman | Slow crossbow shot from range |
-| 1,000 m | Dusk Wyrm | Five hero heights. Meteor Strike then Cataclysm |
 | 1,500 m | Bandit Bruiser | Blocks behind a cart wheel between club blows |
-| 1,500 m | Wraith Knight | Four hero heights. Guillotine double cut and a three-beat Tempest |
 | 2,000 m | Goblin Scout | Brief backward lean, then dash |
 | 2,000 m | Goblin Archer | Stops early and shoots fast arrows |
 | 2,500 m | Goblin Sapper | Long fuse, then a bomb that takes him with it |
@@ -331,26 +330,32 @@ The first 4 km follow the [region pools](plans/region-rework.md#who-walks-where-
 
 Hero-built enemies keep the hero’s joint spacing in every encounter. Hats and weapons can change the outline. For height variety, the [Burrhog](../rig/characters/burrhog/rig.json) stands about 0.68× the bare Samurai’s height and the [Briar Warden](../rig/characters/briar_warden/rig.json) stands 1.74×. Its branching canopy and stone fists move separately. The [Hollow Strider](../rig/characters/hollow_strider/rig.json) reaches 1.95× with a narrow ribcage and long arms. Compare its sweeping reach with the Ogre Brute’s planted fists and the Wraith Knight’s armored sword stance.
 
-### Large enemy rotation after the Wraith Knight
+### Boss line-up
 
 Each regular boss below switches attacks on its next attack at or below half health. The second phase shortens preparation, recovery and cooldown by 25%.
 
 | Distance | Boss | Opening attack | Second phase |
 |---|---|---|---|
-| 2,000 m | Hollow Gaze | Phantom Barrage and Black Hole | Third beat |
+| 500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
+| 1,000 m | Gale Chimera | Pounce | Paired strikes |
+| 2,000 m, gate | Ogre Brute | Raises one fist and plants it to launch a ground wave | Does not switch |
 | 2,500 m | Siege Tortoise | Rolling shell charge | Ground wave |
-| 3,000 m | Veiled Seraph | Guillotine and Storm | Fourth beat |
-| 3,500 m | Orc Warchief | Axe swing | Quick double cuts |
-| 4,000 m | Sky Manta | Wing dive | Paired passes |
+| 3,000 m | Sunbreaker | Guards, then strikes | Overhead chop |
+| 4,000 m, gate | Orc Warchief | Axe swing | Quick double cuts |
 | 4,500 m | Dune Serpent | Lunging bite | Two bites |
 | 5,000 m | Reef Tyrant | Twin pincers | Heavy claw strike |
 | 5,500 m | Bone Colossus | Gauntlet slam and ground wave | Two quick punches |
 | 6,000 m | Ember Drake | Pounce | Rapid bites |
-| 6,500 m | Iron Boar | Tusk charge | Rapid tusk strikes |
+| 6,500 m | Tempest Hydra | Two bites | Ground wave |
 | 7,000 m | Amber Stag | Armoured beetle charge | Paired mandible strikes |
 | 7,500 m | Mire King | Leap | Ground wave |
 | 8,000 m | Storm Roc | Double peck | Diving strike |
 | 8,500 m | Prism Scorpion | Armoured pincer and stinger chop | Paired pincer strikes |
+| 9,000 m | Wraith Knight, four hero heights | Guillotine double cut | Three-beat Tempest |
+| 11,000 m | Sky Manta | Wing dive | Paired passes |
+| 13,000 m | Dusk Wyrm, five hero heights | Meteor Strike | Cataclysm |
+| 14,000 m | Hollow Gaze, five hero heights | Phantom Barrage and Black Hole | Third beat |
+| 15,000 m | Veiled Seraph, six hero heights | Guillotine and Storm | Fourth beat |
 
 [Earlier boss lineup](../rig/bosses.png) · [Earlier encounter roster](../rig/enemies.png) · `rig/tools/assemble.py` and `boss_poses.py` build the current lineup and boss poses
 
@@ -385,8 +390,6 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
-- [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
-- [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy? REG-03 kept them in regions 1–2, which have none, but only once per 200 m instead of 100 m. In Skullpike Camp the large foe is Sunbreaker, also this region's planned second mini-boss.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
 - [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health. REG-00 recommends Blood Moon for drops and XP only, and keeping swarm copies as their own fixed values. It has no data on area modifiers.
 - [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks? REG-00 recommends keeping them: from region 4 the trial's gates stopped being a threat, so nothing that rewards dodging should go.

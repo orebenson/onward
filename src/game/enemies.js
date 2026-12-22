@@ -33,8 +33,8 @@ const AREA_FOES={
   "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
   "Cinder Wastes":["ash_reaver","fire_wisp","orc_warrior"],
   "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"]};
-// One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig, nor one of
-// the first four bosses, so nothing spoils a chapter or the approach to 2 km. Unlock distances still gate the boss version.
+// One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig. In the
+// regions it may be met before its boss fight (owner, 2026-12-22).
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
@@ -44,17 +44,22 @@ const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; //
 function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
-  const reserved=boss?Object.values(CHAPTER_RIGS):[];
-  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock<=G.dist); // held: finished art waiting for its region
-  if(!pool.length)return null;
   if(boss){
-    pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
-    return pool[Math.floor(G.dist/500-1)%pool.length];
+    const due=Object.entries(REGION_BOSSES).findLast(([at])=>at<=G.dist)?.[1];
+    return G.dist<REGIONS.at(-1).end+500&&RIG.chars[due]?due:roadBoss(Math.floor(G.dist/500)*500);
   }
+  const pool=m.enemies.small.filter(id=>!m.combat[id].greater&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock<=G.dist); // held: finished art waiting for its region
+  if(!pool.length)return null;
   const here=regionPool()?.foes.filter(id=>RIG.chars[id]&&!m.combat[id].held);
   if(here?.length)return pick(here);
   const local=pool.filter(id=>AREA_FOES[biomeName()]?.includes(id));
   return pick(local.length?local:pool); // an unmapped area or one with nothing unlocked keeps the whole pool
+}
+// Past the regions the other bosses take turns at every 500 m, in unlock order. `skipped` crossings went to a chapter boss.
+function roadBoss(at,skipped=0){
+  const m=RIG.manifest,end=REGIONS.at(-1).end,pool=m.enemies.big.filter(id=>!Object.values(CHAPTER_RIGS).includes(id)&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock>end)
+    .sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
+  return pool[Math.max(0,(at-end)/500-1-skipped)%pool.length]||null;
 }
 function enemyLoadout(e){
   const id=e.rig,p=RIG.chars[id].parts;
@@ -130,17 +135,22 @@ const HOP_T=.4,HOP_V=300,HOP_REST=2.6,HOP_MAX=2; // shooter retreat hop: duratio
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Regions (owner, 2026-12-22): every type has one fixed health, damage and XP, whatever the hero's level or the metre it
 // stands on. A row is for a type with multipliers of 1. `foes` are the types at home there: they keep that row in later
-// regions, as fodder. A type without a home yet takes the row it stands in.
+// regions, as fodder. A type without a home yet takes the row it stands in. `bosses` are the only boss crossings there, always
+// on a multiple of 500 m. The one at the region's end is its gate. Each rig's unlock distance repeats its crossing.
 const REGIONS=[
-  {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"]},
-  {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"]}];
+  {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"],
+    bosses:{500:"iron_boar",1000:"gale_chimera",2000:"ogre_brute"}},
+  {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"],
+    bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"}}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
 // fodder. `large` is the area's large foe (owner: weaker here only).
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],boss:[320,14,250]};
-const REGION_BOSS=[5,2.2,25]; // times the row and the boss's own multipliers
+// Mini-boss and gate boss, times the row and the boss's own multipliers.
+const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
+const regionBoss=at=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)?REGION_GATE:REGION_MINI;
 // Fixed [health, damage, XP] of a type at a distance, or null past the last region. kind is "boss", "large" or nothing.
 function regionStats(id,p,at,kind){
-  const boss=kind==="boss",early=at<OPENING.end;
+  const boss=kind==="boss",early=at<OPENING.end,tier=boss?regionBoss(at):[1,1,1];
   if(boss)at=Math.floor(at/500)*500-1; // the boss on a boundary closes the region behind it
   const here=REGIONS.findIndex(r=>at<r.end);
   if(here<0)return null;
@@ -148,10 +158,17 @@ function regionStats(id,p,at,kind){
   const times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
   if(early&&kind)return boss?OPENING.boss:OPENING.large;
   const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
-  return times([row.hp,row.dmg,row.xp],boss?REGION_BOSS:[1,1,1]);
+  return times([row.hp,row.dmg,row.xp],tier);
 }
 // Where Practice and Rig Studio meet a type: its home region, or a boss's own crossing. Infinity means it has no fixed stats yet.
 function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))?.end??Infinity)-1}
+const REGION_BOSSES=Object.assign({},...REGIONS.map(r=>r.bosses));
+// The next boss crossing after a distance, chapters aside.
+function bossAfter(at){
+  let next=Math.max(500,(Math.floor(at/500)+1)*500);
+  while(next<=REGIONS.at(-1).end&&!REGION_BOSSES[next])next+=500;
+  return next;
+}
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
 const OLD_SHIFT=2000;
@@ -216,8 +233,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
-  const fixed=regionStats(rig,p,practice?practiceAt(rig,p,boss):G.dist,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
-  const bulk=boss?(fixed?REGION_BOSS[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
+  const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
+  const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
   const moon=G.moon?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
   let hp,dmg,xp;
   if(fixed){ // nothing but an elite and the Blood Moon changes these
