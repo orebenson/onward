@@ -872,7 +872,7 @@ function graveMarker() {
   let drawn = [];
   const fill = CanvasRenderingContext2D.prototype.fillText;
   CanvasRenderingContext2D.prototype.fillText = function(text, ...rest) {
-    if (String(text).startsWith("GRAVE")) drawn.push(text);
+    if (String(text).startsWith("🪦 GRAVE")) drawn.push(text);
     return fill.call(this, text, ...rest);
   };
   const shown = () => { drawn = []; (bot.draw || render)(); return drawn.join(); }; // the runner throttles render
@@ -880,18 +880,25 @@ function graveMarker() {
   until(() => G.hs === "home");
   G.dist = 600;
   S.graves = [{id:1,dist:900,gear:[]},{id:2,dist:700,gear:[]}]; S.graveId = 2;
-  check(shown() === "GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  check(shown() === "🪦 GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  // The tombstones stand on the road at their own distance, six pixels per metre ahead of the hero.
+  const draw = World.draw;
+  let stones;
+  World.draw = (...a) => { stones = a[6].graves; draw(...a); };
+  G.dist = 690; G.pullback = G.pan = 0; shown();
+  check(stones.length === 2 && Math.abs(stones[1] - (HX+VIEW_MARGIN+60)) < .01 && Math.abs(stones[0] - stones[1] - 1200) < .01, "Tombstones at " + stones);
   G.dist = 700; step();
-  check(shown() === "GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
+  check(shown() === "🪦 GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
   G.dist = 900; step();
-  check(!S.graves.length && shown() === "", "Marker left after recovery");
+  check(!S.graves.length && shown() === "" && !stones.length, "Marker or tombstone left after recovery");
+  World.draw = draw;
   // Leave a fight on screen for the screenshot.
   G.toastT = 0; $("#toast").style.opacity = 0;
   S.graves = [{id:3,dist:2150,gear:[]},{id:4,dist:2400,gear:[]}];
   G.dist = 1900; G.enemies.push(makeEnemy(lvlHere(), false, "hollow_strider"));
   until(() => G.enemies[0].atk);
   const marker = shown();
-  check(marker === "GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
+  check(marker === "🪦 GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
   return {marker};
 }
 
@@ -1819,12 +1826,20 @@ function mute() {
   check(m.sfx && !m.music, "New keys override the legacy key");
   check(sfxMuted && musicMuted, "Page should start muted under the legacy key");
   const save = localStorage.getItem("onward_v1");
+  // Other apps' music keeps playing only in the ambient session and with no media element.
+  const session = {type:"auto"}, play = HTMLMediaElement.prototype.play;
+  let played = 0;
+  Object.defineProperty(navigator, "audioSession", {value:session, configurable:true});
+  HTMLMediaElement.prototype.play = function() { played++; return play.call(this); };
   document.querySelector("#musicMute").click();
   check(!musicMuted && sfxMuted && localStorage.getItem("onward_mute_music")==="0", "Music toggle should only change music");
   document.querySelector("#sfxMute").click();
   check(!sfxMuted && localStorage.getItem("onward_mute_sfx")==="0", "SFX toggle should only change sfx");
+  HTMLMediaElement.prototype.play = play;
+  delete navigator.audioSession;
+  check(AC && session.type==="ambient" && !played, "Game sound must mix with other apps");
   check(localStorage.getItem("onward_v1")===save, "Mutes must not touch the campaign save");
-  return {sfxMuted, musicMuted};
+  return {sfxMuted, musicMuted, session:session.type, played};
 }
 
 function musicLogic() {

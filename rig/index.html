@@ -1851,6 +1851,41 @@ const World=(()=>{
         rect('#ffffff85',-8,1,4+14*r,2);
       });
     }
+    // Graves are route props on the walking line. The caller gives each x, since only it knows where the hero stands.
+    for(const x of opt.graves||[]){
+      if(x<-60||x>w+60)continue;
+      c.save();c.translate(x,ground);
+      const ink='#22132e';
+      oval('#1b0e2640',2,3,44,6);
+      // Planted sword, tilted behind the stone: this is where the gear lies.
+      c.save();c.translate(29,-3);c.rotate(.2);
+      path(ink,'M-6 4 V-37 H-14 V-46 H-5 V-58 Q0 -65 5 -58 V-46 H14 V-37 H6 V4 Z');
+      path('#dfe9f2','M-3 4 V-38 H0 V4 Z');path('#93a5bb','M0 4 V-38 H3 V4 Z');
+      path('#f0b93f','M-11 -43 H11 V-40 H-11 Z');path('#8a4a35','M-2.5 -46 V-56 H2.5 V-46 Z');
+      oval('#ffd968',0,-59,3);
+      c.restore();
+      // Slab: ink, shaded side, face, then the lit rim.
+      path(ink,'M-29 4 L-30 -48 Q-29 -76 -3 -77 Q26 -77 27 -48 L28 4 Z');
+      path('#6d6a86','M-25 2 L-26 -48 Q-25 -72 -3 -73 Q22 -73 23 -48 L24 2 Z');
+      path('#a9a9bd','M-25 2 L-26 -48 Q-25 -72 -5 -73 Q15 -72 15 -48 L16 2 Z');
+      path('#dcdce6','M-25 -20 L-26 -48 Q-25 -72 -5 -73 Q3 -73 8 -68 Q-20 -72 -21 -46 L-21 -20 Z');
+      // Carved skull, with a lit lower edge so it reads as cut into the stone.
+      path('#d2d2de','M-17 -45 Q-17 -57 -5 -57 Q7 -57 7 -45 Q7 -38 2 -36 V-29 H-12 V-36 Q-17 -38 -17 -45 Z');
+      path('#4d4766','M-17 -47 Q-17 -59 -5 -59 Q7 -59 7 -47 Q7 -40 2 -38 V-31 H-12 V-38 Q-17 -40 -17 -47 Z');
+      oval('#c3c3d2',-10,-47,3.2,3.6);oval('#c3c3d2',0,-47,3.2,3.6);
+      path('#c3c3d2','M-5 -43 L-3 -39 H-7 Z M-8.5 -36 H-6.5 V-31 H-8.5 Z M-3.5 -36 H-1.5 V-31 H-3.5 Z');
+      // Chipped corner and crack.
+      path(ink,'M23 -57 L15 -53 18 -48 11 -40 14 -39 21 -47 18 -52 24 -53 Z');
+      path('#7c7994','M-20 -24 H9 V-21 H-20 Z');
+      // Moss on the shoulder, then turned earth over the foot.
+      path('#5f9a45','M-27 -46 Q-28 -58 -21 -65 Q-15 -65 -17 -58 Q-20 -57 -19 -51 Q-23 -51 -22 -44 Z');
+      path('#93c85a','M-26 -52 Q-25 -60 -20 -64 Q-17 -63 -19 -60 Q-23 -58 -23 -52 Z');
+      path(ink,'M-43 6 Q-40 -7 -28 -9 Q-20 -18 -7 -14 Q4 -20 15 -13 Q28 -15 33 -6 Q43 -4 45 6 Z');
+      path('#6b4231','M-38 4 Q-36 -4 -26 -5 Q-18 -14 -7 -10 Q4 -16 14 -9 Q26 -11 30 -3 Q39 -1 40 4 Z');
+      path('#9a6544','M-34 0 Q-32 -4 -24 -5 Q-17 -13 -7 -9 Q4 -15 13 -8 Q3 -10 -5 -5 Q-16 -8 -21 -1 Z');
+      oval('#c9b79c',-14,0,4,2.4);oval('#c9b79c',20,-2,3.2,2);
+      c.restore();
+    }
   }
   return {draw,dread,area,biome,middle,loopFrom};
 })();
