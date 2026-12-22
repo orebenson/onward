@@ -644,7 +644,7 @@ const shotSpeed=shot=>shot.style==="arrow"?290:190;
 function blowDue(e){
   let due=null;
   for(const s of G.shots)if(s.foe===e&&s.style!=="ink"){const left=Math.max(0,(s.x-(G.hs==="dodge"?G.dodgeX:G.hx))/shotSpeed(s));if(due==null||left<due)due=left}
-  const launches=!e.signature&&!e.p.greater&&(ranged(e)||e.style==="slam");
+  const launches=!e.signature&&!e.p.greater&&(ranged(e)||e.style==="slam"&&!e.light);
   if(e.atk&&!launches&&e.hit<e.hits.length){const left=Math.max(0,e.hits[e.hit]-e.atk);if(due==null||left<due)due=left}
   return due;
 }
