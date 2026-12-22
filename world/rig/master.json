@@ -18,10 +18,12 @@
     {"biome": "jotun", "length": 1000},
     {"biome": "stormcoast", "length": 1000},
     {"biome": "sunken", "length": 1000},
-    {"biome": "reef", "length": 1000}
+    {"biome": "reef", "length": 1000},
+    {"biome": "desert", "length": 1000},
+    {"biome": "volcano", "length": 1000},
+    {"biome": "slagworks", "length": 1000}
   ],
   "held": [
-    {"biome": "slagworks", "length": 1000},
     {"biome": "asphodel", "length": 1000},
     {"biome": "pandemonium", "length": 1000},
     {"biome": "sunspire", "length": 1000},
@@ -45,8 +47,9 @@
     "sunken",
     "reef",
     "desert",
-    "starfall",
     "volcano",
+    "slagworks",
+    "starfall",
     "hellscape"
   ],
   "layers": {

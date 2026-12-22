@@ -198,7 +198,7 @@
   "combat": {
     "region": 8,
     "family": "rift_manticore",
-    "unlock": 16500,
+    "unlock": 19500,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,

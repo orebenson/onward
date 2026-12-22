@@ -37,7 +37,13 @@ const REGION_POOLS=[
   {from:13500,foes:["reef_nipper","salt_imp"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
   {from:14000,foes:["salt_imp","salt_imp","reef_nipper"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
   {from:15000,foes:["reef_nipper","salt_imp"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
-  {from:15500,foes:["salt_imp","salt_imp","reef_nipper"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]}];
+  {from:15500,foes:["salt_imp","salt_imp","reef_nipper"],fodder:["rime_archer","tusk_harpooner"],swarm:["reef_nipper"]},
+  {from:16000,foes:["soot_salamander","fire_wisp"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]},
+  {from:16500,foes:["soot_salamander","soot_salamander","fire_wisp"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]},
+  {from:17000,foes:["slag_slinger","ash_reaver","soot_salamander"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]},
+  {from:17500,foes:["ash_reaver","slag_slinger","fire_wisp"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]},
+  {from:18000,foes:["kiln_golem","ash_reaver","soot_salamander"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]},
+  {from:18500,foes:["kiln_golem","kiln_golem","ash_reaver","slag_slinger"],fodder:["salt_imp","reef_nipper"],swarm:["soot_salamander"]}];
 const FODDER_CHANCE=.35;
 function regionPool(){return G.dist<REGIONS.at(-1).end?REGION_POOLS.findLast(p=>G.dist>=p.from):null}
 // Past the regions, local rigs per biome name. The unlock distances still apply, so later members join on later loops.
@@ -61,13 +67,14 @@ const AREA_FOES={
   "Ossuary Deep":["pallbearer","skeleton_guard","candle_wight"],
   "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
   "Cinder Wastes":["ash_reaver","fire_wisp","orc_warrior"],
+  "Slagworks":["kiln_golem","slag_slinger","soot_salamander"],
   "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"]};
 // One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig. In the
 // regions it may be met before its boss fight (owner, 2026-12-22).
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Whalebone Bay":"abyss_leviathan","Jotun Hold":"ogre_brute","Mire Hollow":"mire_king","Toadstool Deep":"tempest_hydra","Briarheart":"gale_chimera","The Sunken Crown":"reef_tyrant","Siren Shallows":"sky_manta",
-  "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
+  "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","Slagworks":"ember_drake","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
 function enemyRig(boss){
@@ -186,9 +193,12 @@ const REGIONS=[
     effects:{},affixes:3},
   {name:"Sunken Coast",end:16000,hp:2900,dmg:112,xp:215,foes:["reef_nipper","salt_imp","reed_hydra","coil_archer","reef_widow","lantern_eel"],
     bosses:{14000:"reef_tyrant",15000:"sky_manta",16000:"abyss_leviathan"},
+    effects:{},affixes:3},
+  {name:"Cinder Wastes",end:19000,hp:4900,dmg:140,xp:270,foes:["soot_salamander","fire_wisp","slag_slinger","ash_reaver","kiln_golem","cinder_drake"],
+    bosses:{17000:"dune_serpent",18000:"cinder_basilisk",19000:"ember_drake"},
     effects:{},affixes:3}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14 and 15 km.
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18 and 19 km.
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
   bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824],13000:[24000,840,7616],16000:[17000,490,10492]}}; // 1, 2, 2.5, 4, 7, 10, 13 and 16 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
@@ -228,7 +238,7 @@ function bossAfter(at){
 }
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
-const OLD_SHIFT=11000;
+const OLD_SHIFT=12800;
 const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:Math.min(G.dist,CHAPTER_ROAD)-OLD_SHIFT; // the chapter has fixed stats, so nothing climbs there
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
@@ -255,7 +265,7 @@ const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit abo
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
-// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, the other three are past the regions. The Crypt has none.
+// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, Chill region 5's, Burn region 7's, and Eclipse is past the regions. The Crypt has none.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 // Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist, never inside a region. Each step is a tier that makes
