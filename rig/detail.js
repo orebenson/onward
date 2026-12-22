@@ -217,13 +217,33 @@ const RigDetail=(()=>{
   }
   // Size of a part about its own pivot, for breathing membranes. Children keep their size.
   const swell=(c,k,o)=>c.acts?keyedPose(c,k,o,"swell"):1;
+  // Map the authored string from its nock to the moving bow tip.
+  // A rigid shaft uses the same aim correction but keeps its own length.
+  function tension(c,k,o){
+    const link=c.tension?.[k];
+    if(!link)return null;
+    const [x,y]=c.bones[k],a=point(c,k,[x,y],o),b=point(c,link.bone,link.tip,o);
+    const [dx,dy]=[link.tip[0]-x,link.tip[1]-y],rest=Math.atan2(dy,dx);
+    const rotation=chain(c,k).reduce((r,[,,b])=>r+angle(c,b,o),0);
+    const aim=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI-rotation;
+    const stretch=link.rigid?1:Math.hypot(b[0]-a[0],b[1]-a[1])/Math.hypot(dx,dy);
+    return new DOMMatrix().rotate(aim).scale(stretch,1).rotate(-rest*180/Math.PI);
+  }
   // A crossing neck passes in front for part of its act.
   function order(c,o){
     const now=c.acts&&acting(c,o),over=now?.act.over;
+    if(now?.act.release&&now.beat>=1&&now.beat<1.85)return c.draw_order.filter(k=>k!==now.act.release);
     if(!over||now.beat<over.from||now.beat>over.until||o.fall!=null)return c.draw_order;
     const rest=c.draw_order.filter(k=>!over.slots.includes(k));
     rest.splice(rest.indexOf(over.before),0,...over.slots);
     return rest;
+  }
+  // A giant's light attack (rig.json "light"): joint offsets [degrees, dx, dy] for the full windup and for contact, on
+  // the same swing amplitude as the shared strike (-0.45 pulled back, 0 at rest, 1 contact).
+  function light(c,amp,wind=.45){
+    const out={},key=amp<0?c.light.wind:c.light.hit,u=amp<0?-amp/wind:amp;
+    for(const k in key)out[k]=key[k].map(n=>n*u);
+    return out;
   }
   // Where a rest-canvas point fixed to a bone lands in a sampled pose, in the
   // same logical units as manifest.points.
@@ -297,5 +317,5 @@ const RigDetail=(()=>{
       }
     }
   }
-  return {attach,motion,chain,angle,point,swell,order,sample,blend,solve};
+  return {attach,motion,chain,angle,point,swell,tension,order,sample,blend,solve,light};
 })();

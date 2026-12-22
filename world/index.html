@@ -34,7 +34,7 @@ p{color:#aabdc5;font-size:13px}
 <canvas width="720" height="780" aria-label="Live world preview"></canvas>
 <div class="row"><button id="play">Play</button><strong id="location"></strong><label><input type="number" id="meters" min="0" value="0"> m</label></div>
 <input id="scrub" type="range" min="0" step=".1" aria-label="Route distance">
-<div class="row"><label><input id="hero" type="checkbox" checked>Samurai</label><label><input id="anchors" type="checkbox">Anchors</label><button id="boundary">Transition →</button></div>
+<div class="row"><label><input id="hero" type="checkbox" checked>Samurai</label><label><input id="anchors" type="checkbox">Anchors</label><label><input id="grave" type="checkbox">Grave</label><button id="boundary">Transition →</button></div>
 <div class="row"><label>Seed <input id="seed" type="number"></label><button id="shuffle">Randomise</button></div>
 </div>
 <aside>
@@ -148,7 +148,7 @@ function frame(now){
   if(document.activeElement!==$('meters'))$('meters').value=Math.floor(m);
   $('scrub').value=m<road?m:World.loopFrom+(m-World.loopFrom)%lap;
   $('location').textContent=biomes[World.area(m).index].name;
-  World.draw(ctx,360,390,312,m,time,{seed:+$('seed').value,hidden,anchors:$('anchors').checked});
+  World.draw(ctx,360,390,312,m,time,{seed:+$('seed').value,hidden,anchors:$('anchors').checked,graves:$('grave').checked?[250]:[]});
   if($('hero').checked&&samurai.naturalWidth)ctx.drawImage(samurai,95-104*.75,312-190*.75,224*.75,208*.75);
   requestAnimationFrame(frame);
 }

@@ -1,0 +1,151 @@
+{
+  "source": "21ba7f6e5dd41ddfb31c21da9072f7ff1ff0ed6181097477ad3fb36b65d22df7",
+  "framing": {
+    "scale": 5,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        151,
+        177
+      ],
+      "strike": [
+        190,
+        181
+      ],
+      "nock": [
+        208,
+        167
+      ],
+      "look": [
+        110,
+        54
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "f732db044f5c6a5e81eb46d6c6ce3d4d365689377173b45d50e77f381bb66daf",
+      "result": "pass",
+      "notes": "Single helmet and open bow curve separate this from the hydra."
+    },
+    "greyscale": {
+      "render": "c9e661957022c736b7af74e262018c8efb5f9de8cb3d967f5c11a5398d06b760",
+      "result": "pass",
+      "notes": "The broad light scutes carry the darkest stack of coils."
+    },
+    "full": {
+      "render": "1f51e66385de2bed276ef43d7e1c5a7200eb4681b9f53b7e5330305abd986e25",
+      "result": "pass",
+      "notes": "Copper forearm plates frame the fingers on the string."
+    },
+    "phone": {
+      "render": "492e914f4d1761fc51ec7ad0add06e9a72787d1351dadb4ec01c2716c164fc50",
+      "result": "pass",
+      "notes": "Slit eye and stepped hood stay distinct at small scale."
+    },
+    "before-after": {
+      "render": "2aeaaae64d760f8c8870a22d70292ff0313b3b9428751547c1377aeb93778ce7",
+      "result": "pass",
+      "notes": "The single green mound is now three overlapping loops with a level base."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "A pointed crest tops a single stepped hood"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "The bow arc cuts a large opening beside the arm"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "A slit of turquoise sits under the helmet lip"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Overlapping belly scutes turn down to a flat edge"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "The green fingers wrap over both turquoise string ends"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "A dark draw hand crosses the bright chest chevrons"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Bright angular bevels on the rigid copper cuffs"
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Veins divide the green flexible hood frill"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "A dark lined pale arrowhead projects beyond the lower limb"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "A long warm bow edge frames the narrow blue string"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Separated lower plates replace a single rounded belly"
+        },
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Fang and visor divide the former featureless snout"
+        }
+      ]
+    }
+  }
+}

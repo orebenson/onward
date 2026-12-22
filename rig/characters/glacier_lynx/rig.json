@@ -1,0 +1,22 @@
+{
+ "id": "glacier_lynx",
+ "enemy": "small",
+ "combat": {"family": "glacier_lynx", "held": true, "style": "pounce", "unlock": 10000, "scale": 1.08, "health": 0.95, "speed": 1.45, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0},
+ "bones": {"tail": [54, 134], "hind_far": [88, 150], "fore_far": [148, 150], "body": [70, 146], "hind": [62, 148], "ridge": [84, 118], "fore": [126, 148], "ruff": [140, 122], "jaw": [160, 126], "head": [150, 114]},
+ "parts": {
+  "tail": {"bone": "tail", "size": [65, 107], "anchor": [50, 96], "rotation": 0},
+  "hind_far": {"bone": "hind_far", "size": [49, 60], "anchor": [21, 20], "rotation": 0},
+  "fore_far": {"bone": "fore_far", "size": [47, 59], "anchor": [15, 19], "rotation": 0},
+  "body": {"bone": "body", "size": [124, 66], "anchor": [29, 40], "rotation": 0},
+  "hind": {"bone": "hind", "size": [49, 60], "anchor": [27, 18], "rotation": 0},
+  "ridge": {"bone": "ridge", "size": [70, 58], "anchor": [44, 46], "rotation": 0},
+  "fore": {"bone": "fore", "size": [47, 59], "anchor": [21, 17], "rotation": 0},
+  "ruff": {"bone": "ruff", "size": [87, 120], "anchor": [56, 74], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [55, 26], "anchor": [10, 8], "rotation": 0},
+  "head": {"bone": "head", "size": [92, 126], "anchor": [22, 88], "rotation": 0}
+ },
+ "parents": {"tail": "body", "hind_far": "body", "fore_far": "body", "hind": "body", "ridge": "body", "fore": "body", "ruff": "body", "jaw": "head", "head": "ruff"},
+ "draw_order": ["tail", "hind_far", "fore_far", "body", "hind", "ridge", "fore", "ruff", "jaw", "head"],
+ "prepare": {"tail": 22, "hind_far": 14, "fore_far": -22, "body": -11, "hind": 12, "ridge": -4, "fore": -8, "ruff": 4, "jaw": 18, "head": 8},
+ "motion": {"tail": [6, 12, -30], "hind_far": [0, 24, 30], "fore_far": [0, -24, -52], "body": [0.8, 2.5, 4], "hind": [0, -24, 38], "ridge": [0.4, 1, 4], "fore": [0, 24, -42], "ruff": [1, -3, -2], "jaw": [1.5, 3, 20], "head": [1, -2, -2]}
+}

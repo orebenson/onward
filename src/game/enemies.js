@@ -147,20 +147,31 @@ const REGIONS=[
     bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"},
     effects:{},affixes:2}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only).
-const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],boss:[320,14,250]};
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3 km.
+const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
+  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464]}}; // 1, 2, 2.5 and 4 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
-const regionBoss=at=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)?REGION_GATE:REGION_MINI;
-// Fixed [health, damage, XP] of a type at a distance, or null past the last region. kind is "boss", "large" or nothing.
+// The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.
+// Every foe there takes the chapter's row, wherever its home is, as in a later rank. World bosses are the gates.
+const CHAPTER_ROAD=25000; // here and not in save.js, because Rig Studio reads this file only
+const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=9;
+function chapterRow(at){
+  const n=Math.min(CHAPTER_BLOCKS-1,Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK));
+  return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n]));
+}
+const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
+const regionBoss=(at,p)=>inChapter(at)?p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI:REGIONS.some(r=>r.end===Math.floor(at/500)*500)?REGION_GATE:REGION_MINI;
+// Fixed [health, damage, XP] of a type at a distance, or null on the old road between the last region and the chapter. kind is "boss", "large" or nothing.
 function regionStats(id,p,at,kind){
-  const boss=kind==="boss",early=at<OPENING.end,tier=boss?regionBoss(at):[1,1,1];
+  const boss=kind==="boss",early=at<OPENING.end,tier=boss?regionBoss(at,p):[1,1,1];
+  if(boss&&OPENING.bosses[Math.floor(at/500)*500])return OPENING.bosses[Math.floor(at/500)*500];
   if(boss)at=Math.floor(at/500)*500-1; // the boss on a boundary closes the region behind it
-  const here=REGIONS.findIndex(r=>at<r.end);
+  const here=REGIONS.findIndex(r=>at<r.end),times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
+  if(inChapter(at)){const row=chapterRow(at);return times([row.hp,row.dmg,row.xp],tier)}
   if(here<0)return null;
   if(!boss&&OPENING.foes[id])return OPENING.foes[id];
-  const times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
-  if(early&&kind)return boss?OPENING.boss:OPENING.large;
+  if(early&&kind)return boss?OPENING.bosses[500]:OPENING.large;
   const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
   return times([row.hp,row.dmg,row.xp],tier);
 }
@@ -177,7 +188,7 @@ function bossAfter(at){
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
 const OLD_SHIFT=2000;
-const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:G.dist-OLD_SHIFT;
+const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:Math.min(G.dist,CHAPTER_ROAD)-OLD_SHIFT; // the chapter has fixed stats, so nothing climbs there
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
 const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(Math.max(0,d-500)/3000,1.3);
@@ -222,6 +233,8 @@ const HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
+// Past the regions: what a boss adds to an ordinary foe's damage. Only a giant's light attacks use its damage, its heavies take a share of max HP.
+const bossMight=id=>HORRORS[id]?5:1.3;
 function bossScale(id,p){
   const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
   const ratio=p.height??({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
@@ -238,8 +251,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
   const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
-  const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
-  const gate=boss&&fixed&&regionBoss(at)===REGION_GATE; // gate bosses are exempt from the Blood Moon (owner, 2026-12-22)
+  const bulk=boss?(fixed?regionBoss(at,p)[0]:3.5):el?2.2:1,might=boss?(fixed?1:bossMight(rig)):el?1.35:1;
+  const gate=boss&&fixed&&regionBoss(at,p)===REGION_GATE; // gate bosses are exempt from the Blood Moon (owner, 2026-12-22)
   const moon=G.moon&&!gate?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
   let hp,dmg,xp;
   if(fixed){ // nothing but an elite and the Blood Moon changes these

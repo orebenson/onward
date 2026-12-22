@@ -6,7 +6,7 @@
     "windup": 1.43,
     "greater": 4,
     "style": "pounce",
-    "unlock": 22500,
+    "unlock": 22000,
     "health": 1.5,
     "speed": 1.4,
     "recovery": 0.88,
@@ -511,6 +511,10 @@
     "horns": [
       150,
       84
+    ],
+    "look": [
+      179,
+      92
     ]
   },
   "parents": {

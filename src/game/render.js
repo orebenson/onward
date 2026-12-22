@@ -33,7 +33,8 @@ function render(){
   if(shake>0)c.translate(rnd(-1,1)*shake,rnd(-1,1)*shake);
   const wide=VIEW_W*(1+G.pullback);
   c.save();c.translate((W-wide)/2+G.pan,-GY*G.pullback);
-  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t,{pullback:G.pullback});
+  World.draw(c,wide,H*wide/W,GY*(1+G.pullback),G.dist,G.t,{pullback:G.pullback,
+    graves:practice?[]:S.graves.map(g=>HX+(g.dist-G.dist)*6-(W-wide)/2-G.pan)}); // six pixels per metre, so the hero stands on it as it opens
   c.restore();
   for(const l of G.lines){c.globalAlpha=.18*clamp((l.l-l.t)/(l.l*.3),0,1);c.fillStyle="#fff";c.fillRect(l.x,l.y,l.len,2)}
   c.globalAlpha=1;drawAmbient(c);drawMoon(c);drawArena(c,G.enemies.find(e=>e.boss&&e.dead<=0));
@@ -61,7 +62,7 @@ function render(){
   }
   drawScene(c);
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
-  for(const e of [...G.enemies].sort(pileOrder))drawEnemy(c,e,G.t,false,ink);
+  for(const e of [...G.enemies].sort(pileOrder))if(!leapNow(e))drawEnemy(c,e,G.t,false,ink);
   if(G.reveal?.p.chapter==="W5")drawDrain(c,G.reveal);
   for(const e of G.enemies)if(e.colossal&&e.p.chapter&&!e.dead)drawChapterTell(c,e);
   // hero
@@ -160,6 +161,7 @@ function render(){
       if(weaponTrail.length>8)weaponTrail.shift();
     }:null});
   c.filter="none";c.restore();
+  for(const e of [...G.enemies].sort(pileOrder))if(leapNow(e))drawEnemy(c,e,G.t,false,ink); // in front, or a giant sword would hide the blow
   if(!ink)drawWeaponTrail(c);
   drawShots(c);drawFx(c);
   // particles & floats
@@ -176,6 +178,10 @@ function render(){
   hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
   // Screen-space text stays legible as the camera widens.
   for(const e of G.enemies){
+    if(e.light&&e.atk&&!e.dead&&e.hit<e.hits.length){
+      c.save();c.textAlign="left";c.font="13px 'Russo One',sans-serif";c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";c.fillStyle="#ffb09a";
+      const label=lightRig(e).name+"  ·  LIGHT HIT";c.strokeText(label,10,76);c.fillText(label,10,76);c.restore();
+    }
     if(!e.ritual||!e.atk||e.dead||e.hit>=e.hits.length)continue;
     const left=e.hits[e.hit]-e.atk,now=left<=.25;
     const cue=now?"DODGE NOW":e.breakable?"FINISHER OR SPECIAL":"DODGE";
@@ -209,7 +215,7 @@ function hud(c){
     c.fillStyle="#fff4cc";c.fillText(label,W/2,43);c.restore();
   }
   if(S.graves.length&&!practice){ // how far is still to walk to the nearest grave
-    const n=S.graves.length,t="GRAVE "+Math.ceil(Math.min(...S.graves.map(g=>g.dist))-G.dist)+" m"+(n>1?" ×"+n:"")+" ▶";
+    const n=S.graves.length,t="🪦 GRAVE "+Math.ceil(Math.min(...S.graves.map(g=>g.dist))-G.dist)+" m"+(n>1?" ×"+n:"")+" ▶";
     c.font="400 11px 'Russo One',sans-serif";const tw=c.measureText(t).width+12;
     c.fillStyle="#000a";c.fillRect(W-8-tw,48,tw,16);c.fillStyle="#ffdc92";c.fillText(t,W-8-tw/2,56.5); // right edge, ahead of the hero; above the toast and boss cues
   }

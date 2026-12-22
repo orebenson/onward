@@ -93,6 +93,7 @@ function rigLayers(L,o){
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==shown&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
+      if(c.tension?.[k])M.multiplySelf(RigDetail.tension(c,k,at));
       if(o.flex?.[v.bone])M.scaleSelf(...o.flex[v.bone]);
       if(c.acts)M.scaleSelf(RigDetail.swell(c,v.bone,at));
       if(k==="mantle"&&src==="primordial_giant"&&o.orbit)

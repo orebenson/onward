@@ -325,14 +325,23 @@ anatomy={
  'reed_hydra':{'roots','reed_far','far1','far2','far3','far4','skull_far','jaw_far','sac_far','reed_near','near1','near2','skull_near','jaw_near','sac_near'},
  'lantern_eel':{'reed_far','roots','reed_near','reeds'},
  'reef_widow':{'mantle','face','shoulder','wrist','hook','hip0','hip1','hip2','hip3','leg0','leg1','leg2','leg3'},
- 'astral_ram':{'hind','fore','back','front','hind_hock','fore_hock','hump','head','neck','jaw','horn','far_horn','ruff'},
- 'coil_archer':{'coils','torso','hood','bow','draw'},
+ 'astral_ram':{'hind','fore','back','front','hind_hock','fore_hock','back_hock','front_hock','ear','tail','hump','head','neck','jaw','horn','far_horn','ruff'},
+ 'coil_archer':{'coils','torso','hood','bow','draw','elbow','fingers','upper','lower','arrow','cord_upper','cord_lower'},
  'root_ox':{'hind','fore','hump','head'},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','elbow','arm_far','pick','grip_near','grip_far'},
- 'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
+ 'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance','grip','clapper','arm_far','fist','visor'},
  'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
  'goblin_sapper':{'keg','arm_far','wrist_far','foot_far','foot_near','torso','spark','bomb','arm_near','wrist_near','head'},
  'goblin_outrider':{'tail','hind_far','fore_far','body','hind','fore','saddle','jaw','brock','cape','arm_far','rider','leg','plume','goblin','lance','arm_near'},
+ 'crypt_bat':{'wing_far','foot','lantern','body','jaw','head','wing'},
+ 'gravedigger':{'arm_far','shovel','hand_far','foot_far','foot_near','coat','head','arm_near','lamp','hand_near'},
+ 'candle_wight':{'arm_far','censer','hand_far','hem','robe','flames','head','arm_near','hand_near'},
+ 'pallbearer':{'arm_far','hammer','hand_far','foot_far','foot_near','torso','head','arm_near','lid','hand_near'},
+ 'sporecap_hermit':{'staff','lantern','arm_far','foot_far','foot_near','pouch','torso','head','beard','sprout','cap','arm_near'},
+ 'snapvine':{'root_far_back','root_far_front','leaf_far','leaf_back','root_near_back','root_near_front','bulb','neck','nape','crest','jaw','tongue','head','leaf_near'},
+ 'glacier_lynx':{'tail','hind_far','fore_far','body','hind','ridge','fore','ruff','jaw','head'},
+ 'tusk_harpooner':{'arm_far','float','foot_far','foot_near','body','fish','hood','harpoon','tusks','head','arm_near'},
+ 'hoar_yeti':{'arm_far','fist_far','leg_far','leg_near','body','jaw','head','arm_near','fist_near','shield'},
  'briar_warden':{'antler_far','antler','foot_far','foot_near','hammer_arm','trunk','mask','canopy','robin','knuckle_arm','moss'},
  'burrhog':{'hind_far','fore_far','belly','quills','hind','fore','snout','ear','sprig'},
  'hollow_strider':{'shroud','leg_far','arm_far','spine','leg_near','ribcage','arm_near','mask','mandible'},
@@ -394,7 +403,7 @@ for id,c in chars.items():
    im=Image.open(parts_dir(id)/(key+'.png'))
    check(im.mode=='RGBA' and im.getbbox() and im.size==tuple(n*S for n in v['size']),key+' cutout')
    check(len(c['motion'].get(v['bone'],[]))==3 and v['bone']==alternates.get(key,key),key+' clip binding')
-   if key.startswith(('fore','hind','foot_','boot_')) and v['bone'] in c['bones']:
+   if key.startswith(('fore','hind','foot_','boot_')) and not key.endswith(('_hock','_thigh')) and v['bone'] in c['bones']:
     check(c['bones'][v['bone']][1]+v['size'][1]-v['anchor'][1]==master['ground'][1],key+' foot ground')
   if c['enemy']=='big':
    check(len(required)>=4,'boss requires at least four anatomical parts')
