@@ -558,6 +558,8 @@ function darkness() {
 function areas() {
   const {check} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, far = World.loopFrom + biomes.length*length*2;
+  // Finished areas wait for their region: packed, but never on the road.
+  for (const [id,b] of Object.entries(worldRig.waiting)) check(!worldRig.route.includes(id) && !biomes.includes(b) && !worldRig.opening.some(a=>a.biome === id), "Waiting area on the road " + id);
   const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d), END = REGIONS.at(-1).end;
   const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
@@ -1845,7 +1847,7 @@ function mute() {
 function musicLogic() {
   const {check} = bot;
   const names = worldRig.biomes.map(b=>b.name);
-  for (const n of names) check(Object.hasOwn(AREA_REGION, n), "No region music for " + n);
+  for (const n of [...names, ...Object.values(worldRig.waiting).map(b=>b.name)]) check(Object.hasOwn(AREA_REGION, n), "No region music for " + n);
   const regions = Object.keys(PALETTES);
   check(regions.length===9 && regions.every(r=>names.some(n=>regionOf(n)===r)), "Nine palettes, each used by an area");
   for (const n of ["No Such Place", "", undefined, null, "constructor", "__proto__"]) check(regionOf(n)==="Bandits", "Unknown area must fall back, got " + regionOf(n));

@@ -21,6 +21,20 @@ const worldRig = {
       "length": 1000
     }
   ],
+  "held": [
+    {
+      "biome": "swamp",
+      "length": 1000
+    },
+    {
+      "biome": "toadstool",
+      "length": 1000
+    },
+    {
+      "biome": "briarheart",
+      "length": 1000
+    }
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -82,7 +96,9 @@ const worldRig = {
         "citadel",
         "glacier",
         "island",
-        "warfort"
+        "warfort",
+        "capridge",
+        "thorncrown"
       ]
     },
     "grove": {
@@ -106,7 +122,16 @@ const worldRig = {
         "palisade",
         "watchtower",
         "totem",
-        "bonfire"
+        "bonfire",
+        "toadstool",
+        "lampcap",
+        "rootarch",
+        "shelfstump",
+        "witchcap",
+        "bramble",
+        "giantrose",
+        "briargate",
+        "hearttree"
       ]
     },
     "edge": {
@@ -120,7 +145,9 @@ const worldRig = {
         "ice",
         "slag",
         "footprint",
-        "bones"
+        "bones",
+        "shrooms",
+        "thorns"
       ]
     },
     "body": {
@@ -1126,5 +1153,229 @@ const worldRig = {
       },
       "eclipse": 1
     }
-  ]
+  ],
+  "waiting": {
+    "toadstool": {
+      "name": "Toadstool Deep",
+      "palette": [
+        "1d2c55",
+        "9fd6b4",
+        "5b8290",
+        "465f80",
+        "38486c",
+        "2a2145",
+        "b5435c",
+        "ffb47c",
+        "62a07c",
+        "3b6459",
+        "4f4b6b",
+        "241e39"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "rays",
+            "mist"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "capridge",
+            "capridge",
+            "terrace"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "toadstool",
+            "toadstool",
+            "lampcap",
+            "rootarch",
+            "shelfstump"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "shrooms",
+            "grass",
+            "pebbles",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "soil"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "fireflies",
+            "pollen"
+          ],
+          "scale": 1.1,
+          "density": 0.9
+        }
+      },
+      "landmark": "witchcap",
+      "later": {
+        "palette": [
+          "1c2150",
+          "a8c4ea",
+          "5f73a6",
+          "4a5488",
+          "393f70",
+          "231f48",
+          "5d55b8",
+          "8ff0d6",
+          "579a96",
+          "355f6b",
+          "48486f",
+          "201c3a"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "lampcap",
+              "lampcap",
+              "toadstool",
+              "rootarch",
+              "willow"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.25
+    },
+    "briarheart": {
+      "name": "Briarheart",
+      "palette": [
+        "40233f",
+        "f0a07c",
+        "98647a",
+        "704a63",
+        "50364c",
+        "2b1b2e",
+        "58764a",
+        "e4495f",
+        "7c8a4c",
+        "4a5236",
+        "6b5160",
+        "2a1b29"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "smoke",
+            "cloud"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "thorncrown",
+            "thorncrown",
+            "fang"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "bramble",
+            "bramble",
+            "giantrose",
+            "briargate",
+            "deadwood"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "thorns",
+            "grass",
+            "pebbles",
+            "thorns"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "soil"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sod"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "petals",
+            "leaves"
+          ],
+          "scale": 1.1,
+          "density": 0.9
+        }
+      },
+      "landmark": "hearttree",
+      "later": {
+        "palette": [
+          "2b1c46",
+          "e58fa4",
+          "80618c",
+          "5f4a73",
+          "453757",
+          "251a33",
+          "66627e",
+          "ffc4d2",
+          "6f7a68",
+          "434a4b",
+          "5e5270",
+          "221930"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "giantrose",
+              "bramble",
+              "briargate",
+              "bramble",
+              "shelfstump"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.25
+    }
+  }
 };

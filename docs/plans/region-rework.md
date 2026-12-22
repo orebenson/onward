@@ -31,7 +31,7 @@
 - Five new grove shapes (hide hut, stake wall, watchtower, skull totem, bonfire), a hilltop fort on the skyline and small bones at the road's edge. Any area can reuse them. Drifting embers and dust, plus fast yellow sparks blown forward.
 - It plays the Goblin Warcamp music, so the music does not change at 3 km.
 - Its large foe is Sunbreaker, the plan's second mini-boss here. REG-03 set its pool.
-- No palette shift or single landmark: that is still [Open question 12](../game-design.md#open).
+- No palette shift or single landmark: the first areas to have them are Thornwood's (REG-10a).
 - The old loop is one area longer, so scenery past about 5 km moves. Saves store distance only and load as before.
 
 ## Enemies per region
