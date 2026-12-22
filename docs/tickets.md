@@ -42,6 +42,14 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 
 - None.
 
+## Workflow queue
+
+How agents build the game. Scope agreed with the owner on 2026-12-22.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. Art stays paused: no creature is drawn or changed, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
+
 ## Region rework queue
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [region rework plan](plans/region-rework.md#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-ticket), updates any bot scenario it changes and loads an old save. Art tickets are blocked while art and new creatures are paused.
