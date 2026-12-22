@@ -376,8 +376,8 @@ const AMBIENT={"Emerald Meadows":["#e8ff7a",4,-6,12,1.6,1],"Blossom Vale":["#ffb
   "Mire Hollow":["#8cff9a",3,-8,10,2,1],"The Sunken Crown":["#aef0ff",2,-30,12,2.2,0],"Twilight Grotto":["#c7a0ff",0,-10,12,1.8,1],
   "Starfall Expanse":["#fff6b0",-60,50,8,1.4,1],"Cinder Wastes":["#bdb5b0",-18,14,16,1.5,0],"The Hollow Sun":["#ffe08a",0,-14,12,1.8,1]};
 function drawAmbient(c){
-  if(reducedEffects||typeof worldRig==="undefined")return;
-  const b=worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length],cfg=AMBIENT[b?.name];if(!cfg)return;
+  if(reducedEffects)return;
+  const cfg=AMBIENT[biomeName()];if(!cfg)return;
   const [col,vx,vy,n,r,glow]=cfg,w=VIEW_W,h=H*VIEW_W/W,x0=-VIEW_MARGIN;
   c.save();const k=1+G.pullback;c.translate(W/2+G.pan,GY);c.scale(k,k);c.translate(-W/2,-GY); // undo frameLane: fill the screen
   c.fillStyle=col;if(glow)c.globalCompositeOperation="lighter";
