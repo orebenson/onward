@@ -135,16 +135,16 @@ rig['draw_order'].insert(2, 'arm_far')
 rig['motion'].update(breast=[1,3,0], helm=[2,3,0], boot_far=[0,-10,0],
                      boot_near=[0,10,0], gauntlet=[2,3,0], elbow=[-2,-4,0],
                      pick=[1,2,0])
-rig['prepare'] = dict(breast=-8, helm=6, gauntlet=-31, elbow=20, pick=-46, arm_far=-104)
+rig['prepare'] = dict(breast=-8, helm=6, gauntlet=-24, elbow=17, pick=-37, arm_far=-86)
 rig['acts'] = dict(
     idle=dict(lag=dict(helm=.5), breath=dict(breast=.015), track=dict(helm=.25)),
     chop=dict(rests='pick', track={}, swell={}, at=[0,.2,.47,.72,.88,1,1.1,1.4,2],
               turn=dict(breast=[0,-3,-7,-8,-4,0,2,1,0],
                         helm=[0,2,4,6,8,6,3,-3,0],
-                        gauntlet=[0,-11,-26,-31,-23,0,1,-4,0],
-                        elbow=[0,5,16,20,14,0,-2,4,0],
-                        pick=[0,2,-19,-46,-31,0,-4,-9,0],
-                        arm_far=[0,-14,-59,-104,-79,0,-5,-16,0])),
+                        gauntlet=[0,-11,-20,-24,-19,0,1,-4,0],
+                        elbow=[0,5,13,17,13,0,-2,4,0],
+                        pick=[0,2,-17,-37,-25,0,-4,-9,0],
+                        arm_far=[0,-14,-55,-86,-65,0,-5,-16,0])),
     stagger=dict(at=[0,.23,.66,1], swell={},
                  turn=dict(breast=[0,-11,2,0], helm=[0,-14,3,0],
                            gauntlet=[0,12,-3,0], pick=[0,-20,1,0])),
