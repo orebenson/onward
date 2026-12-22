@@ -1,5 +1,7 @@
 # Enemy art plan
 
+Making one? Start with the [creature route](../../rig/AGENTS.md#creature-route), which names the few parts of this file to read.
+
 Tickets: [art queue](../tickets.md#art-queue) and [legacy art queue](../tickets.md#legacy-art-queue).
 
 ## Full enemy and boss art rework
@@ -197,3 +199,62 @@ Reproduce with seed 17 and the [bot harness](../../tests/bot.mjs). Hold a starte
 For the CPU sample, use Chromium software Canvas at the same viewport, five warmup draws and 30 measured draws cycling through 62–81% of windup with a one-pixel readback per draw. Divide the change in Chromium Performance.ThreadTime by 30. This measures renderer thread work on the cloud host. Handset frame rate remains unverified. Profile the Wyrm tail (+7.5 ms) and Colossus heart (+9.9 ms) on device before using their costs as a target.
 
 Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from 12,220,976 to 13,609,536 bytes. Estimated decoded ordinary RGBA grew from 237.24 to 242.90 MiB. Additional peak close art was zero for Hydra, 45.56 MiB for Wyrm and 47.46 MiB for Colossus against a 48 MiB cap.
+
+## What the pilots cost (FLOW-01)
+
+Study of 2026-12-22 from the build session's own records, commits and PRs. The session record covers ART-03 (up to its unfinished handoff), ART-04 and ART-05 completely: 196 model calls and 396 tool uses. ART-03 was finished and ART-06 done in another tool that left no record. Their commits and PRs span about 11 and 3 minutes. Their tokens are unknown and not included.
+
+**Average per creature, by step**
+
+| Step | Calls | Minutes | New context, k tokens | Re-read context, k tokens | Output, k tokens | Share of cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Read guides, code and tests | 7 | 4.2 | 157 | 778 | 23 | 13% |
+| Drawing kit and first draft | 3 | 3.6 | 59 | 682 | 29 | 9% |
+| Redraw until the gate's numbers pass | 17 | 7.9 | 69 | 4,735 | 32 | 24% |
+| Pose data and game code | 6 | 3.3 | 64 | 1,526 | 27 | 12% |
+| Fix joints and close art after animating | 2 | 1.4 | 9 | 620 | 3 | 3% |
+| Look at motion in game and fix | 10 | 4.9 | 59 | 2,600 | 36 | 17% |
+| Inspect images, record the gate | 4 | 2.0 | 13 | 499 | 3 | 3% |
+| Tests, docs, merging main | 14 | 10.9 | 57 | 2,442 | 19 | 14% |
+| Context full, summarised and reloaded | 1.3 | in the steps above | 88 | 63 | 1 | 4% |
+| Context reprocessed after a 7 minute wait | 0.3 | in the steps above | 40 | 16 | 0.2 | 2% |
+| **Total** | **65** | **38** | **615** | **13,962** | **173** | **100%** |
+
+- **Measured:** calls, minutes, new and re-read context. New context is what the model processed for the first time, re-read is what it carried into each later call.
+- **Estimated:** output, from how much the context grew after each call less the tool results and images it received. Step boundaries were set by hand from the timeline.
+- **Share of cost** is estimated. It weights re-read context at 0.1, new context at 1.25 and output at 5. Those weights reproduce the session's own recorded cost for this work to within 1%.
+- **By creature:** Colossus 737k new and 16.0M re-read tokens in 40 minutes, unfinished. Hydra 502k and 14.5M in 34. Wyrm 606k and 11.3M in 40.
+
+**What drove it**
+
+- **A big context, many small steps.** Agents held about 208k to 256k tokens before drawing anything, and 273k on average while redrawing. Every small edit paid for all of it again. All three ran out of room and restarted from a summary, the Colossus twice.
+- **Redraws.** The Hydra took 22 calls and the Colossus 18 to pass the numbers, the Wyrm 12. The causes were noise (low coherence) and blotched fills (high gradient). The Colossus shrank its close-up detail into the body art. The Hydra crossed roots and stacked round pads. The report gave no location for either fault, so two agents wrote their own heat map and the Hydra agent tried a blind search.
+- **Hidden faults.** Disconnected joints and mismatched close art showed only in the full validator. The Colossus had them in its first draft at 23:32 and in the draft marked clear at 23:42. It fixed them from 23:47 in seven calls. The Wyrm needed four.
+- **Needless reading.** Each agent read about 97k characters of guides and plans, most of it for humanoids or finished work, and 190k of code and tests, all before drawing. Fourteen outputs were cut for length, and at least two agents fetched the missing parts again.
+- **Repeated tools.** Each agent wrote its own rasteriser, contact sheets and game capture scripts.
+- **Reruns.** The Wyrm ran the full bot suite twice and began a third. One seven minute wait made the model process 119k tokens again. A shared scratch folder cost it one rewritten file. Separate folders are already the rule.
+
+**Fixed in this ticket**
+
+| Fix | Before | After | Estimated saving per creature |
+|---|---|---|---:|
+| Joint and close art checks run on every draft | Colossus draft of 23:42 ([206d193](https://github.com/orebenson/onward/commit/206d193)): "diagnostics clear" | Same draft: 2 disconnected pivots and 6 mismatched close layers named | 4% |
+| Noise and blotches are located | First Colossus draft ([ca8127c](https://github.com/orebenson/onward/commit/ca8127c)): "coherence 37.8 below 65, reads as texture or noise" | Same draft: adds "most in B2 and C1", with the marks painted on `sheet.png` | 5–8% |
+| One draft sheet | 10 separate images for a four phase creature, or a hand-written script | `sheet.png` with stills, marks and crops. The gate still needs each image opened | with the row above |
+| [Creature route](../../rig/AGENTS.md#creature-route) | About 97k characters of guides, then 190k of code, before drawing | About 25k characters of guides. Code waits until the still passes | 10–14% |
+| Drawing rules from the pilots' redraws | Not written down | Spacing, line weight and separate body art in the route | not estimated |
+| Test order and short waits | Full suite up to three times | Once, after merging main | 2–4% |
+
+The before and after outputs are measured on those drafts in a disposable copy. The savings are estimates from the shares above, overlap, and are untested until the next creature is built. Together expect roughly 20 to 30%.
+
+**Bigger options for the owner, best first.** Savings are estimates of one creature's cost and do not add up exactly. Nothing here is started.
+
+| Rank | Option | Expected saving | Cost and risk |
+|---:|---|---:|---|
+| 1 | **One pose player.** The three pilots move in three ways: Hydra by data (`acts`), Colossus by its own stage tables, Wyrm by code in effects.js. Extend `acts` to cover phases and effects, so a new creature needs data and no game code. | 10–15% | One medium ticket. Touches live boss drawing, so needs the full suite and before and after captures of all three |
+| 2 | **Two agents per creature.** One draws and records the gate, then a fresh one animates and tests. The second skips the drawing history and the summary restarts. | about 10% | No code, only a workflow rule. The handoff note must be good |
+| 3 | **Shared capture tool.** One command that writes a 390×844 contact sheet of any creature's wind-up, contact, recovery, stagger, phases and defeat. | 4–6% | One small ticket. Also makes review evidence consistent |
+| 4 | **Shared drawing kit and builder.** Merge the Hydra, Wyrm and Colossus helpers and builders into one, with shapes already known to pass. | 2–4%, more if it also cuts redraws | One small to medium ticket. Must rebuild the three pilots pixel for pixel |
+| 5 | **Stop committing `rig/index.html`** (31 MB, rebuilt by every art ticket). | under 1% | Mainly fewer merge conflicts and a smaller repo. The hosted Rig Studio link needs another way to be built |
+
+Recommended: 2 now, since it is free, then 3 and 1 before the next creature ticket. Doing similar creatures in one long session is not recommended, because context size is the main cost.

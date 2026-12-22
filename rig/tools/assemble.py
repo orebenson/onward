@@ -173,24 +173,27 @@ def drawing_metrics(im):
  # Cel shaded fills are flat between edges. Soft tonal drift there is texture.
  fill=span.histogram(mask)[:40]
  gradient=round(100*sum(fill[6:])/max(1,sum(fill)),1)
- cells={}
+ cells={};scatter={};soft={}
+ loose=ImageChops.subtract(edge,line);drift=ImageChops.darker(span.point(lambda p:255 if 6<=p<40 else 0),mask)
  if mask.getbbox():
   l,t,r,b=mask.getbbox();n=mask.histogram()[255]
   for j in range(3):
    for i in range(3):
     rect=(l+(r-l)*i//3,t+(b-t)*j//3,l+(r-l)*(i+1)//3,t+(b-t)*(j+1)//3);m=mask.crop(rect)
     if m.histogram()[255]>=max(20,n*.035):cells['ABC'[j]+str(i+1)]=share(near.crop(rect),m)
- return dict(line=share(line,mask),coverage=share(near,mask),coverage_cells=cells,weakest=min(cells.values(),default=0),coherence=share(line,edge),gradient=gradient)
+    for found,marks in ((scatter,loose),(soft,drift)):found['ABC'[j]+str(i+1)]=marks.crop(rect).histogram()[255]
+ return dict(line=share(line,mask),coverage=share(near,mask),coverage_cells=cells,weakest=min(cells.values(),default=0),coherence=share(line,edge),gradient=gradient,scatter_cells=scatter,soft_cells=soft)
 
 def limit_issues(name,metrics,limits):
  out=[]
+ most=lambda cells:', most in '+' and '.join(sorted(cells,key=cells.get,reverse=True)[:2]) if cells else ''
  for key,low in limits.items():
   if key=='gradient':
-   if metrics[key]>low:out.append(f'{name}: gradient {metrics[key]} above {low}, fills are blotched instead of flat')
+   if metrics[key]>low:out.append(f'{name}: gradient {metrics[key]} above {low}, fills are blotched instead of flat'+most(metrics['soft_cells']))
   elif metrics[key]<low:
    cells=metrics['coverage_cells']
    where=' in '+min(cells,key=cells.get) if cells else ''
-   out.append(f'{name}: {key} {metrics[key]} below {low}, blankest{where}' if key!='coherence' else f'{name}: coherence {metrics[key]} below {low}, reads as texture or noise')
+   out.append(f'{name}: {key} {metrics[key]} below {low}, blankest{where}' if key!='coherence' else f'{name}: coherence {metrics[key]} below {low}, reads as texture or noise'+most(metrics['scatter_cells']))
  return out
 
 def design_gain(now,old):
@@ -373,6 +376,81 @@ def inspect_design(id,im,pool,hero_height,out=None,old=None):
   issues+=limit_issues(name,views[name],DESIGN_LIMITS['crop'])
  return report
 
+def joint_issues(id):
+ # A parented pivot must sit on opaque art of both parts at rest, so the
+ # joint stays covered however the parent turns.
+ c=chars[id];parents=c.get('parents',{});out=[]
+ if not parents:return out
+ if not c.get('motion'):return ['parents need a creature rig']
+ for k in parents:
+  try:chain(c,k)
+  except ValueError as e:out.append(str(e))
+ if out:return sorted(set(out))
+ for k,p in parents.items():
+  if p is None:out.append(k+' has an empty parent');continue
+  x,y=c['bones'][k]
+  for part in (k,p):
+   im,ox,oy=render(id,only=part,offset=True)
+   xy=(round(x*S+ox),round(y*S+oy))
+   if not (0<=xy[0]<im.width and 0<=xy[1]<im.height) or im.getpixel(xy)[3]<128:out.append(k+' pivot disconnected from '+part)
+ return out
+
+def close_issues(id):
+ # Phase swaps and close layers. Close art may only sharpen the ordinary part:
+ # the outline, pivot and measured contact points must not move when it loads.
+ c=chars[id];close=c.get('close',{});phases=c.get('colossal',[]);out=[]
+ for i,phase in enumerate(phases,1):
+  for slot,part in phase.get('swap',{}).items():
+   if slot not in c['draw_order']:out.append('phase '+str(i)+' swaps unknown slot '+slot)
+   elif part not in c['parts'] or part in c['draw_order']:out.append('phase '+str(i)+' needs a separate part '+part)
+ folder=parts_dir(id).parent/'close'
+ for p in sorted(folder.glob('*')):
+  if p.stem not in close:out.append('undeclared close layer '+p.name)
+ if close and not phases:out.append('close layers need colossal phases')
+ for name,layer in close.items():
+  part=c['parts'].get(layer.get('over',name));path=folder/(name+'.png')
+  if not part or name in c['parts'] and 'over' in layer:out.append(name+' close layer has no part');continue
+  if not path.exists():out.append(name+' close layer missing');continue
+  if name not in c['parts'] and not {'size','anchor'}<=set(layer):out.append(name+' close layer needs size and anchor');continue
+  if name in c['parts'] and set(layer)!={'scale'}:out.append(name+' replacement takes only a scale');continue
+  im=Image.open(path);size=layer.get('size',part['size']);scale=layer.get('scale',0)
+  if scale<=S or im.mode!='RGBA' or im.size!=tuple(n*scale for n in size):out.append(name+' close layer dimensions');continue
+  # Compare on the ordinary part's own pixels.
+  from PIL import ImageChops
+  base=silhouette(Image.open(parts_dir(id)/(layer.get('over',name)+'.png')).convert('RGBA'))
+  art=silhouette(im.resize(tuple(round(n*S) for n in size),Image.Resampling.LANCZOS))
+  top=Image.new('L',base.size);ax,ay=layer.get('anchor',part['anchor'])
+  top.paste(art,tuple(round((a-b)*S) for a,b in zip(part['anchor'],(ax,ay))))
+  both=ImageChops.darker(base,top).histogram()[255]
+  whole=(art if 'over' in layer else ImageChops.lighter(base,top)).histogram()[255]
+  if both<.97*max(1,whole):out.append(name+' close layer changes the silhouette')
+ # The game holds the current and next phase together. Mirrors closeWanted in rig.js.
+ for i in range(len(phases) if not out else 0):
+  names={k for p in phases[i:i+2] for slot in c['draw_order'] if slot not in p.get('omit',[]) for k,v in close.items() if v.get('over',k)==p.get('swap',{}).get(slot,slot)}
+  need=sum(math.prod(close[k].get('size') or c['parts'][k]['size'])*close[k]['scale']**2*4 for k in names)
+  if need>master['close_budget_mb']*2**20:out.append('phase '+str(i+1)+' close layers need '+str(round(need/2**20))+' MB')
+ return out
+
+def marked(im):
+ # Where a draft loses the gate. Green edges count as drawing, red ones scatter, amber fill is not flat.
+ from PIL import ImageChops
+ mask,span,edge,line=boundaries(im);out=im.convert('L').point(lambda p:60+p//3).convert('RGB')
+ soft=ImageChops.darker(span.point(lambda p:255 if 6<=p<40 else 0),mask)
+ for colour,m in (('#d9a520',soft),('#e8202a',edge),('#20c040',line)):out.paste(colour,(0,0),m)
+ out.putalpha(im.getchannel('A'));return out
+
+def draft_sheet(dest,phases):
+ # One image to judge a draft by. The gate still needs every separate view opened.
+ full,phone=[Image.open(dest/(n+'.png')).convert('RGBA') for n in ('full','phone')]
+ big=[f.resize((f.width*k,f.height*k),Image.Resampling.NEAREST) for f,k in ((full,2),(phone,4),(marked(full),2),(marked(phone),4))]
+ rows=[big[:2],big[2:]]
+ crops=[Image.open(dest/(n+'.png')).convert('RGBA') for n in phases if (dest/(n+'.png')).is_file()]
+ rows+=[crops[i:i+2] for i in range(0,len(crops),2)]
+ rows=[row([(f,0,0) for f in r]) for r in rows]
+ sheet=Image.new('RGB',(max(r.width for r in rows),sum(r.height for r in rows)),'#77a3a1');y=0
+ for r in rows:sheet.paste(r,(0,y));y+=r.height
+ sheet.save(dest/'sheet.png')
+
 def inspect_large(selected,out):
  frozen=design_baseline();large=[id for id in chars if gated(id,frozen)]
  if selected!='all' and selected not in large:raise SystemExit('Expected large creature ID or all')
@@ -386,6 +464,9 @@ def inspect_large(selected,out):
   if report.get('nearest'):required.append('donor-'+report['nearest'])
   for view in required:
    if not (dest/(view+'.png')).is_file():report['issues'].append(view+': missing evidence')
+  # The validator rejects these too. Reported here so a draft is fixed before animating.
+  report['issues']+=['rig: '+e for e in joint_issues(id)+close_issues(id)]
+  if {'full','phone'}<=set(report['renders']):draft_sheet(dest,[n for n in report['renders'] if n.startswith('phase-')])
   (dest/'report.json').write_text(json.dumps(report,indent=2)+'\n')
   # The agent fills this in after looking at each image, then copies it to the rig folder.
   tests={**DESIGN_TESTS,**({'gain':2} if 'gain' in report else {})}
