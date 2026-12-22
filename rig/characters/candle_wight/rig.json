@@ -2,14 +2,14 @@
  "id": "candle_wight",
  "enemy": "small",
  "combat": {"family": "candle_wight", "style": "spell", "unlock": 8000, "held": true, "scale": 1.15, "health": 0.85, "speed": 0.85, "windup": 0.85, "recovery": 0.44, "cooldown": 1.3, "power": 1.3},
- "bones": {"arm_far": [122, 104], "censer": [162, 80], "hand_far": [161, 81], "hem": [102, 140], "robe": [102, 142], "flames": [108, 34], "head": [106, 96], "arm_near": [84, 102], "hand_near": [62, 132]},
+ "bones": {"arm_far": [122, 104], "censer": [162, 80], "hand_far": [161, 81], "hem": [102, 140], "robe": [102, 142], "flames": [109, 17], "head": [106, 96], "arm_near": [84, 102], "hand_near": [62, 132]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [52, 53], "anchor": [9, 27], "rotation": 0},
   "censer": {"bone": "censer", "size": [42, 82], "anchor": [17, 3], "rotation": 0},
   "hand_far": {"bone": "hand_far", "size": [24, 24], "anchor": [11, 12], "rotation": 0},
   "hem": {"bone": "hem", "size": [116, 62], "anchor": [54, 12], "rotation": 0},
   "robe": {"bone": "robe", "size": [68, 104], "anchor": [33, 60], "rotation": 0},
-  "flames": {"bone": "flames", "size": [66, 65], "anchor": [32, 58], "rotation": 0},
+  "flames": {"bone": "flames", "size": [66, 65], "anchor": [33, 41], "rotation": 0},
   "head": {"bone": "head", "size": [78, 102], "anchor": [32, 84], "rotation": 0},
   "arm_near": {"bone": "arm_near", "size": [47, 58], "anchor": [31, 12], "rotation": 0},
   "hand_near": {"bone": "hand_near", "size": [27, 36], "anchor": [13, 10], "rotation": 0}
