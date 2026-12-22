@@ -300,3 +300,9 @@ Seed 17, fixed camera with particles cleared, starter gear and Gatebreaker with 
 At seed 17, reedFoes checked the strings against the live transforms at eight samples from rest to recovery, both ends of the base at y=190 and arrow visibility either side of release. HP stayed unchanged before contact. A step crossing the end of the windup registered a single hit, with no damage on a dodge or miss.
 
 At 390×844 with particles cleared and the camera fixed, 60 readback samples per version covered starter gear and a reduced-effects Gatebreaker with Aether Seraph. Median draw time moved from 49.9 to 37.1 ms and p95 from 127.7 to 206.3 ms. Sampled JS heap peaked at 7,884,513 and 7,734,205 bytes respectively. The tail worsened on a shared CPU during concurrent test runs. These timings include canvas readback.
+
+## Bronze Herald (ART-14)
+
+[Phone sequence](../../rig/reviews/art-14.png) · Rest, the guard, the draw back, the drive, contact, two stages of recovery, then a hit and the defeat. A sun shield with a dished rim hangs from a hinged forearm by two separate straps. The arm lifts it for the guard and slams the rim down on the damage beat while both boots stay planted.
+
+The mountainFoes scenario checks that the rim lands within half a unit of the unchanged impact point and that both ends of each sole hold y=190 at eight moments. The guard still blocks early hits, and the hit, dodge and out-of-range cases passed. Frame cost was not measured.
