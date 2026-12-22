@@ -106,6 +106,7 @@ p.ln([(172,56),(177,58)],'#ffd881',3)
 
 def animate(rig):
     rig['points']['look'] = [106,105]
+    rig["points"]["bar"] = [106,-17]  # Leave the loaded forearm clear of the two HUD bars.
     rig['motion'].update(mantle=[1,2,0],face=[-2,-3,0],shoulder=[2,3,0],
                          wrist=[-2,-4,0],hook=[1,2,0])
     lag = dict(face=.3, shoulder=.2, wrist=.45, hook=.68)
@@ -121,9 +122,9 @@ def animate(rig):
         reap=dict(rests='mantle',track={},at=[0,.15,.35,.5,.74,.89,1,1.19,1.55,2],
                   turn=dict(mantle=[0,-3,-3,-5,-6,-3,0,2,0,0],
                             face=[0,2,5,6,9,8,4,3,-4,0],
-                            shoulder=[0,-14,-10,-14,-9,8,18,13,-6,0],
-                            wrist=[0,8,5,-6,-14,-23,-24.85,-22,3,0],
-                            hook=[0,3,1,6,-9,-11,7.83,5,-5,0]),
+                            shoulder=[0,-14,-10,-14,-9,8,18,10,-6,0],
+                            wrist=[0,8,5,-6,-14,-23,-24.85,-13,3,0],
+                            hook=[0,3,1,6,-9,-11,7.83,9,-5,0]),
                   swell={}),
         stagger=dict(at=[0,.27,.64,1],turn=dict(mantle=[0,-9,3,0],face=[0,-12,3,0],
                      shoulder=[0,-10,6,0],hook=[0,12,-3,0]),swell={}),
