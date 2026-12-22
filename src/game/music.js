@@ -149,3 +149,69 @@ function musicUpdate(dt){
     mPlay(e,AC.currentTime+Math.max(0,(e.beat-MUS.pos)*60/musicBpmNow),timbre);
   }
 }
+
+/* ============ dungeon instruments and the shared reverb (MUS-02, nothing in play uses them until MUS-03) ============ */
+const REVERB=2,WET=.5,LOFI=3200; // reverb tail (s), its level against the direct sound, overall low-pass (Hz)
+// Levels of the harmonics 1, 2, 3... inside one oscillator, so a rich note costs no extra voices. The drone's 2nd and 4th are
+// the octaves that phone speakers can still play when the low note itself is lost.
+const TONES={drone:[1,.45,.12,.3],pad:[1,.4,.25,.12,.08],organ:[1,.7,.45,.4,0,.2,0,.15],lute:[1,.6,.45,.3,.22,.15,.1,.07]};
+let room=null;
+// Fading, darkening noise. Its own generator, because Math.random also decides combat rolls.
+function reverbNoise(){
+  const n=Math.round(AC.sampleRate*REVERB),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+  let r=17,low=0;
+  for(let i=0;i<n;i++){const k=i/n;r=(Math.imul(r,1664525)+1013904223)>>>0;low+=(r/2147483648-1-low)*(.6-.5*k);d[i]=low*Math.exp(-6.9*k)*(1-k)}
+  return b;
+}
+// One set per audio context. Everything ends in musicOut(), before the music volume, so muting cuts the tail too.
+function musicRoom(){
+  const out=musicOut();
+  if(room?.out===out)return room;
+  const bus=AC.createBiquadFilter(),thin=AC.createBiquadFilter(),verb=AC.createConvolver(),wet=AC.createGain(),waves={};
+  bus.type="lowpass";bus.frequency.value=LOFI;bus.Q.value=0;
+  thin.type="highpass";thin.frequency.value=140;thin.Q.value=0; // low notes would only muddy the tail
+  verb.buffer=reverbNoise();wet.gain.value=WET;
+  bus.connect(out);bus.connect(thin).connect(verb).connect(wet).connect(out);
+  for(const k in TONES)waves[k]=AC.createPeriodicWave(new Float32Array(TONES[k].length+1),new Float32Array([0,...TONES[k]]));
+  return room={out,bus,waves};
+}
+// Slow tape-like pitch drift in cents. A function of time, so notes sounding together drift together.
+const drift=t=>4*Math.sin(t*.9)+2*Math.sin(t*2.3);
+// One note: `tones` ([wave,Hz,cents], or none for a noise burst) share a filter and an envelope. It rises over `attack`, holds
+// until `hold` seconds, then fades over `fall`. `vol` is about the peak of the direct sound however many tones there are.
+function dVoice(t,vol,{tones=[],attack,hold=0,fall,lp,lpTo,bend}){
+  const{bus,waves}=musicRoom(),g=AC.createGain(),f=lp&&AC.createBiquadFilter(),held=t+Math.max(attack,hold),end=held+fall;
+  const src=tones.map(([wave,hz,cents=0])=>{
+    const o=AC.createOscillator();if(waves[wave])o.setPeriodicWave(waves[wave]);else o.type=wave;
+    if(bend){o.frequency.setValueAtTime(hz*bend,t);o.frequency.exponentialRampToValueAtTime(hz,t+.14)}else o.frequency.setValueAtTime(hz,t);
+    o.detune.automationRate="k-rate"; // the drift is slow; working it out for every sample costs real CPU
+    o.detune.setValueAtTime(cents+drift(t),t);o.detune.linearRampToValueAtTime(cents+drift(end),end);
+    return o;
+  });
+  if(!src.length){const n=AC.createBufferSource();n.buffer=NOISE;n.loop=true;src.push(n)}
+  const top=vol/src.length;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+attack);g.gain.setValueAtTime(top,held);
+  g.gain.exponentialRampToValueAtTime(top*.001,end);g.gain.linearRampToValueAtTime(0,end+.02);
+  if(f){f.type="lowpass";f.Q.value=0;f.frequency.setValueAtTime(lp,t);if(lpTo)f.frequency.exponentialRampToValueAtTime(lpTo,end);f.connect(g)}
+  g.connect(bus);
+  for(const n of src){n.connect(f||g);n.start(t);n.stop(end+.03)}
+  // The bus outlives every note, so take finished notes off it instead of leaving that to the browser's clean-up.
+  src[0].onended=()=>{for(const n of[...src,f,g])n&&n.disconnect()};
+}
+// Each takes the pitch in Hz, the start on the audio clock, the length in seconds and the level. Plucks and drums ring for
+// their own time, so they ignore the length.
+const INSTRUMENTS={
+  drone:(hz,t,dur,vol)=>dVoice(t,vol,{tones:[["drone",hz,-4],["drone",hz,4]],attack:1.2,hold:dur,fall:2,lp:700}),
+  pad:(hz,t,dur,vol)=>dVoice(t,vol,{tones:[["pad",hz,-7],["pad",hz,7]],attack:.9,hold:dur,fall:1.8,lp:1100}),
+  organ:(hz,t,dur,vol)=>dVoice(t,vol,{tones:[["organ",hz,-3],["organ",hz,3]],attack:.05,hold:dur,fall:.4,lp:2200}),
+  // A real bell's partials are not whole multiples, and the higher ones die first.
+  bell(hz,t,dur,vol){for(const[k,share,ring]of[[.5,.2,2.6],[1,.4,2.2],[1.2,.15,1.5],[2,.17,1],[2.74,.08,.5]])
+    dVoice(t,vol*share,{tones:[["sine",hz*k]],attack:.004,fall:ring})},
+  lute:(hz,t,dur,vol)=>dVoice(t,vol,{tones:[["lute",hz]],attack:.004,fall:1.3,lp:Math.min(5000,hz*9),lpTo:hz*1.5}),
+  // Skin, a higher overtone that phones can play, and the thud of the beater. `hz` is the pitch the skin settles on.
+  drum(hz,t,dur,vol){
+    dVoice(t,vol*.65,{tones:[["sine",hz]],attack:.004,fall:.9,bend:2});
+    dVoice(t,vol*.2,{tones:[["sine",hz*2.3]],attack:.004,fall:.35,bend:1.5});
+    dVoice(t,vol*.3,{attack:.003,fall:.12,lp:420});
+  }
+};
