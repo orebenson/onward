@@ -83,6 +83,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 ## Subagents
 
 - Run at most two at once (owner, 2026-12-22), for example one region and one art ticket.
+- Give each subagent one ticket (two if closely related), then start a fresh one. A long context is resent every step, so it costs more than a new agent reading the docs. Reuse an agent only for follow-ups on its own work.
 - Use them for tickets that do not depend on each other. Give each its own git worktree, ticket branch and scratch folder.
 - Use the model in the ticket's Model column. When writing a ticket, choose Opus (or the strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes. If you are a weaker model than the ticket names, hand it to a subagent on the right one.
 - Give each subagent the ticket ID, this file, its branch and the proof it must return. Each one claims and checkpoints like any agent.
