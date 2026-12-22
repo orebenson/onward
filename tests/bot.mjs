@@ -941,6 +941,14 @@ function gear() {
   check(common.length === 1 && !Object.hasOwn(RARES, common[0]), "Normal drop was a rare " + common);
   const st = gearStats(slot, id);
   check(st && Object.keys(st.fx).length >= 1, "Gear has no stats");
+  // REG-21: every region up to the chapter opens ordinary gear in each area, and a boss piece by the mini-boss before its gate boss.
+  const ends=[...REGIONS.map(r=>r.end),19000,22000,CHAPTER_ROAD].sort((a,b)=>a-b).filter((x,i,a)=>x!==a[i-1]);
+  const gates=LOOK_OPT.flatMap(s=>slots[s].filter(g=>!gearFree(s,g)&&!chapterPiece(s,g)).map(g=>[gate(s,g),Object.hasOwn(RARES,g)]));
+  ends.forEach((end,i)=>{
+    const from=ends[i-1]||0;
+    for(let at=from;at<end;at+=1000)check(gates.some(([g,rare])=>!rare&&g>=at&&g<at+1000),"No new gear from "+at+" m");
+    check(gates.some(([g,rare])=>rare&&g>=from&&g<=end-1000),"No new boss gear before the gate at "+end+" m");
+  });
   return {piece:id, boss:got[0], common:common[0]};
 }
 

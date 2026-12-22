@@ -22,7 +22,8 @@ for name in sorted({r["name"] for r in runs}):
         total = lambda k: sum(b[k] for b in bands)
         n = total("n") or 1
         line = (f"{i * 500:6} m  lvl {median(levels) if levels else 0:5}  kill {total('aim') / n:.2f}  "
-                f"deaths {total('deaths') / len(bands):.2f}  foe {total('foeHp') / n:.0f}/{total('foeDmg') / n:.0f}")
+                f"deaths {total('deaths') / len(bands):.2f}  foe {total('foeHp') / n:.0f}/{total('foeDmg') / n:.0f}  "
+                f"new gear {median(sum(i * 500 <= g['at'] < i * 500 + 500 for g in r.get('gear', [])) for r in group):.0f}")
         fights = [f for f in ([b for b in r["bosses"] if b["at"] == i * 500] for r in group) if f]
         if fights:
             tries = [next((k + 1 for k, b in enumerate(f) if b.get("won")), 99) for f in fights]

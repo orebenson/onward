@@ -2,8 +2,8 @@
 
 /* ============ UI: look ============ */
 // Every region up to the World boss chapter opens one or two, at the latest with the mini-boss before its gate boss (REG-21).
-const RARES={rift_splitter:250,astral_oracle:350,gatebreaker:1000,caldera_regent:2500,tide_empress:3000,starfall_glaive:5000,sunfire_archon:8000,
-  aether_seraph:12000,ivory_ascendant:14000,glacier_tomb:17000,obsidian_revenant:20000,noonfall:23000};
+const RARES={rift_splitter:250,astral_oracle:350,gatebreaker:1000,tide_empress:3000,starfall_glaive:5000,sunfire_archon:8000,glacier_tomb:11000,
+  aether_seraph:12000,noonfall:14000,caldera_regent:17000,obsidian_revenant:20000,ivory_ascendant:23000};
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];
 const LOOK_OPT=["weapon","shield","helmet","armour"];
 // Gear drops from kills. Bodies and their own default kits are free; everything else is earned. Distance only decides when a piece
@@ -94,7 +94,7 @@ function gearStats(slot,id){
   const own=RIG.manifest.gear_stats?.[id]; // authored in equipment/<id>/rig.json "stats": {rarity, fx}; else picked below
   if(!piece&&own){const r=Math.max(0,RARITY.findIndex(q=>q.n===own.rarity));return gearCache[key]={r,fx:{...own.fx}}}
   gate(slot,id); // fills GEAR_RANK
-  const n=GEAR_RANK[key]??0,r=piece?.tier??(Object.hasOwn(RARES,id)?3:n<5?0:n<15?1:2),R=RARITY[r];
+  const n=GEAR_RANK[key]??0,r=piece?.tier??(Object.hasOwn(RARES,id)?3:n<3?0:n<8?1:2),R=RARITY[r];
   let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
   const left=[...pool],fx={};
   for(let i=0;i<Math.min(R.k,piece?pool.length:left.length);i++){const[k,v]=left.splice(h%left.length,1)[0];h=Math.floor(h/7)+13*i;fx[k]=v*R.m}
