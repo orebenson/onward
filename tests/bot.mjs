@@ -1,7 +1,7 @@
 // Run with Node 22+, Playwright and Chromium. See tests/README.md.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile, existsSync, realpathSync } from "node:fs";
+import { readFile, existsSync, realpathSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -3822,6 +3822,118 @@ async function perkTrial(){
   out.tooltips=Object.values(PERK).map(p=>p.note);
   return out;
 }
+// REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
+// Real play: no injected XP, HP, kills or distance, and deaths use the game's own setback.
+async function regionRun({odds,build,end,stuck,minutes}){
+  const {check}=bot,BAND=500;
+  render=()=>{}; // contactClock proves outcomes do not depend on drawing
+  check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
+  // Own random stream, so the bot's choices never shift the game's rolls. One choice per attack.
+  let policy=17;const picks=new Map();
+  const willDodge=key=>{
+    if(!picks.has(key)){policy=(Math.imul(policy,1664525)+1013904223)>>>0;picks.set(key,policy/2**32<odds)}
+    return picks.get(key);
+  };
+  // Blows are dodged within 120 ms of contact, arrows, spells and ground waves as they arrive.
+  const due=()=>G.enemies.some(f=>{
+    const left=f.dead||!f.atk?0:f.hits[f.hit]-f.atk,launches=!f.ritual&&!f.signature&&(ranged(f)||f.move==="slam");
+    return left>0&&left<=.12&&!launches&&willDodge(f.seed+"|"+f.attack);
+  })||G.shots.some(q=>(q.x-G.hx)/(q.style==="arrow"?290:190)<=.15&&willDodge(q.foe?.seed+"|"+q.attack+"|shot"));
+  const spend=()=>{
+    while(free()){
+      const id=S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
+        :["luck","crit","guard","fury","bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye","colossus","bastion","overlord"]
+          .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n));
+      if(!id||!step(id,1))break;
+    }
+  };
+  const rarity=(slot,id)=>gearStats(slot,id)?.r??-1;
+  const wear=async()=>{
+    for(const slot of LOOK_OPT){
+      const best=Object.keys(S.own).map(k=>k.split("|")).filter(([s,id])=>s===slot&&!buried(s,id)&&rarity(s,id)>rarity(slot,S.look[slot]))
+        .sort((a,b)=>rarity(slot,b[1])-rarity(slot,a[1]))[0]?.[1];
+      if(!best)continue;
+      await rigLoad(best);
+      $('#look button[data-slot="'+slot+'"][data-id="'+best+'"]').click();
+      check(S.look[slot]===best,"Equip "+best);
+    }
+  };
+  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(G.dist/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0};
+  const mark=()=>marks.push({at:marks.length*BAND,lvl:S.lvl,dmg:+stats.dmg.toFixed(1),hp:Math.round(stats.maxHp),min:+(G.t/60).toFixed(2),gear:LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s])).length});
+  // "Common" is one ordinary foe: no boss, elite, swarm copy, or large or greater foe.
+  const big=new Set(RIG.manifest.enemies.big),common=e=>!e.boss&&!e.elite&&!e.p.greater&&!big.has(e.rig)&&!G.swarm;
+  const kill=killEnemy,fall=die,contact=hitHero,gain=addXp;
+  let killer=null,meter=null;
+  addXp=n=>{band().xp+=n;gain(n)};
+  hitHero=(amount,src)=>{const hp=G.hp;killer=src?.rig??meter?.rig??null;contact(amount,src);if(G.hp<hp){band().hits++;band().lost+=(hp-G.hp)/stats.maxHp}};
+  killEnemy=e=>{
+    const b=band();kill(e);if(!e.dead)return;b.kills++;
+    if(e.plain){b.n++;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
+  };
+  die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),boss:G.enemies.find(e=>e.boss)?.rig,lvl:S.lvl});fall()};
+  const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
+  mark();
+  let frame=0;
+  for(;frame<30*60*minutes&&G.dist<end&&since<stuck;frame++){
+    if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
+    for(const e of G.enemies)if(!seen.has(e)){
+      seen.add(e);e.plain=common(e);
+      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg};bosses.push(fight)}
+    }
+    const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
+    if(!G.dead){
+      band().sec+=1/30;
+      if(near)e.aim=(e.aim||0)+1/30;
+      if(due())dodgeTap();
+      if(near&&frame%6===0&&G.hs!=="dodge")attackTap();
+    }
+    bot.step();
+    if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
+    if(fight&&fight.won===undefined&&!G.enemies.some(e=>e.boss&&!e.dead)){fight.won=1;fight.sec=+(G.t-fight.start).toFixed(1)}
+    if(G.dist>best)best=G.dist;
+    if(best>reset+50){reset=best;since=0} // only real progress ends a losing streak
+    while(G.dist>=marks.length*BAND)mark();
+  }
+  for(const f of bosses)delete f.start;
+  return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls};
+}
+// Every profile spends points and wears gear except bare. DODGE odds are per attack.
+const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false}};
+async function regions(page,base){
+  const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:180},seeds=Array.from({length:12},(_,i)=>i+1);
+  const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
+  const jobs=names.flatMap(name=>seeds.map(seed=>({name,seed}))),runs=[];
+  await Promise.all(Array.from({length:3},async()=>{
+    for(let job;job=jobs.shift();){
+      // A separate context per run: localStorage is shared between the pages of one.
+      const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true}),tab=await context.newPage();
+      const errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+      await tab.addInitScript(install,job.seed*7919+17);
+      await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+      await tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+      const run=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits});
+      if(errors.length)throw Error(job.name+" seed "+job.seed+": "+errors[0]);
+      runs.push({...job,...run});
+      console.error(`${job.name} seed ${job.seed}: ${run.stop} at ${run.best} m, level ${run.lvl}, ${run.falls.length} deaths, ${run.min} min`);
+      if(process.env.REGION_RAW)writeFileSync(process.env.REGION_RAW,JSON.stringify(runs));
+      await context.close();
+    }
+  }));
+  const mid=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null},round=x=>x===null?null:+x.toPrecision(3);
+  return Object.fromEntries(names.map(name=>{
+    const all=runs.filter(r=>r.name===name),far=Math.max(...all.map(r=>r.marks.length));
+    const rows=Array.from({length:far},(_,i)=>{
+      const here=all.filter(r=>r.marks[i]),b=here.map(r=>r.bands[i]).filter(Boolean),sum=k=>b.reduce((a,x)=>a+x[k],0);
+      const boss=all.map(r=>r.bosses.filter(f=>f.at===i*500)).filter(f=>f.length);
+      return {m:i*500,runs:here.length,lvl:mid(here.map(r=>r.marks[i].lvl)),dmg:mid(here.map(r=>r.marks[i].dmg)),hp:mid(here.map(r=>r.marks[i].hp)),min:round(mid(here.map(r=>r.marks[i].min))),
+        // Totals below cover the 500 m after the mark, replays included.
+        killsPerKm:round(sum("kills")/Math.max(1,b.length)*2),xpPerRun:round(sum("xp")/Math.max(1,b.length)),deaths:round(sum("deaths")/Math.max(1,b.length)),ttk:round(sum("ttk")/sum("n")),
+        foeHp:round(sum("foeHp")/sum("n")),foeDmg:round(sum("foeDmg")/sum("n")),foeXp:round(sum("foeXp")/sum("n")),hitShare:round(sum("dmgShare")/sum("n")),
+        boss:boss.length?{runs:boss.length,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
+    });
+    return [name,{best:all.map(r=>r.best).sort((a,b)=>a-b),deaths:mid(all.map(r=>r.falls.length)),level:mid(all.map(r=>r.lvl)),stops:all.map(r=>r.stop).join(" "),rows}];
+  }));
+}
 // One per line, so parallel tickets merge cleanly.
 const cases = {
   perkTrial,
@@ -3913,6 +4025,7 @@ for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
 for(const name of ["runBasic","runDodge","runStats","runGear","runBoth"])cases[name]=freshRun;
+cases.regions=regions;
 for (const name of selected) if (!Object.hasOwn(cases,name)) throw Error("Available scenarios: " + Object.keys(cases));
 if (!Number.isSafeInteger(seed)) throw Error("SEED must be an integer");
 const executablePath = process.env.CHROMIUM || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
@@ -3966,7 +4079,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (name === "smoke" || name === "graveRecovery") metrics = await cases[name](page,base);
+      if (["smoke","graveRecovery","regions"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
