@@ -2488,7 +2488,7 @@ async function foreshadow(){
   check(!G.loot.length&&!$("#look .tier")&&!chapterPrice("armour","titan"),"Early release");
   S.chapter.cleared=1;check(chapterVisible("armour","titan"),"A chapter win hides its gear");S.chapter.cleared=0;
   G.dist=23000;spawnEncounter(.03);
-  check(G.enemies.length===1&&G.enemies[0].rig==="blood_harbinger","Legacy boss priority");
+  check(G.enemies.length===1&&G.enemies[0].rig==="hollow_gaze","Legacy boss priority");
   G.enemies=[];renderLook();
   check($("#look").querySelectorAll(".offer").length===4,"Offer count");
   const ids=["titan","ancient_titan","runic_ascendant","quarry_blade"];
