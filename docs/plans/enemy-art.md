@@ -306,3 +306,10 @@ At 390×844 with particles cleared and the camera fixed, 60 readback samples per
 [Phone sequence](../../rig/reviews/art-14.png) · Rest, the guard, the draw back, the drive, contact, two stages of recovery, then a hit and the defeat. A sun shield with a dished rim hangs from a hinged forearm by two separate straps. The arm lifts it for the guard and slams the rim down on the damage beat while both boots stay planted.
 
 The mountainFoes scenario checks that the rim lands within half a unit of the unchanged impact point and that both ends of each sole hold y=190 at eight moments. The guard still blocks early hits, and the hit, dodge and out-of-range cases passed. Frame cost was not measured.
+
+
+## Abyssal One (ART-30)
+
+[Phone sequence](../../rig/reviews/art-30.png) · One row per phase, with the last image showing the full reveal. Two chained lashes of three joints end in ribbed suckers, four webbed anchors carry the mantle, and layered lids surround the eye. The effects no longer draw a second, enlarged limb over the rig.
+
+The worldFive scenario samples the rig on the live attack clock. Each lash tip lands within 5 rig units of the hero at its own damage beat, with its pad level on y=176, and returns to the same spot after recovery. Hit times, warnings and the one-second gap between the two limbs are unchanged.

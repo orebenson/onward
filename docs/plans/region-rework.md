@@ -40,7 +40,7 @@
 - **Ossuary Deep:** burial tiers in plum and candle amber. Skull walls, open coffins, candelabra. Halfway the fires turn to green soulfire. Landmark: a giant ribcage.
 - Both play the Crypt music. REG-11b still needs their pools, large foes and lengths on the road.
 
-**Thornwood's new areas (REG-10a)** · Drawn and held off the road until REG-10b moves them there, after Mire Hollow. Walk them with [`?held`](../../world/README.md#the-road).
+**Thornwood's new areas (REG-10a)** · On the road since REG-10b, after Mire Hollow.
 
 - **Toadstool Deep, 5–6 km.** Giant mushrooms, lamp caps, mossy root arches and hollow stumps. Red caps turn violet and mint halfway. Landmark: a toadstool house with lit windows.
 - **Briarheart, 6–7 km.** Thorn brambles, giant roses and ruins held up by canes. Red roses turn pale halfway. Landmark: a thorned tree with a cracked heart.
@@ -69,7 +69,7 @@ Total 9 new enemies still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
-- **Region 3's new pair (REG-10a).** The hermit is its caster: a toadstool elder who raises a spore lantern, then sweeps it down and the spell leaves the light. The snapvine is its bruiser: a walking flytrap whose neck coils back with the trap open, then whips forward. It bites faster when hurt. Both are held until REG-10b, with placeholder multipliers. See them at `?practice=sporecap_hermit` and `?practice=snapvine`.
+- **Region 3's new pair (REG-10a).** The hermit is its caster: a toadstool elder who raises a spore lantern, then sweeps it down and the spell leaves the light. The snapvine is its bruiser: a walking flytrap whose neck coils back with the trap open, then whips forward. It bites faster when hurt. In play since REG-10b. See them at `?practice=sporecap_hermit` and `?practice=snapvine`.
 - **Region 4's new four (REG-11a).** All held until REG-11b, which sets their real numbers. Suggested order: bat first, digger and wight in Gravemoor, pallbearer last. See them at `?practice=<id>`.
   - `crypt_bat`: the quick one. It hovers, rears, then dives behind its skull mask. Light and frail, meant for packs and swarms.
   - `gravedigger`: plain melee. He hauls the shovel back over his hood, then brings it down.
@@ -100,22 +100,22 @@ In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.
 - **Help** called by a boss or a Summoner elite comes from the swarm column. Before 1.5 km that is Burrhog, joined by Bandit Assassin from 1 km.
 - **Large foes** come once per 200 m here and once per 100 m past 4 km, as before.
 - The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
-- The Rime Guard and Rime Archer at 900 m are gone until region 5 (REG-12b). Past 4 km the old area pools are unchanged.
+- The Rime Guard and Rime Archer at 900 m are gone until region 5 (REG-12b). [Region 3](#region-3-thornwood-in-the-game) has its own table. Past it the old area pools are unchanged.
 
 ### What is active in each region
 
 In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). An effect starts at its metre and stays on for the rest of the road. The starting metres are the ones the game had before, still proposed.
 
-| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | Old road, from 4 km |
-|---|---|---|---|
-| Elites, 12% of full-strength spawns | from 700 m | all | all |
-| Abilities per elite | 1 | 2 | 2, then 3 from 6 km |
-| Boss plate | from 1 km, its boss included | all | all |
-| Blood Moon, first after 90 s | from 1 km | all | all |
-| Swarms, 15% of waves | from 1.5 km | all | all |
+| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | Old road, from 7 km |
+|---|---|---|---|---|
+| Elites, 12% of full-strength spawns | from 700 m | all | all | all |
+| Abilities per elite | 1 | 2 | 2 | 3 |
+| Boss plate | from 1 km, its boss included | all | all | all |
+| Blood Moon, first after 90 s | from 1 km | all | all | all |
+| Swarms, 15% of waves | from 1.5 km | all | all | all |
 | Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all |
 | Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all |
-| Chill, Mire, Burn, Eclipse | none | none | Frostpeak, Mire Hollow, Cinder Wastes, The Hollow Sun |
+| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | Chill in Frostpeak, Burn in Cinder Wastes, Eclipse in The Hollow Sun |
 
 - **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
@@ -124,9 +124,36 @@ In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../
 - **Blood Moon** can still be up after a death sets the hero back below 1 km. It then runs out as usual.
 - The Bestiary names the region and gate of each region boss.
 
+### Region 3, Thornwood, in the game
+
+Since REG-10b. The mix is the agent's choice, not confirmed. Effects are [above](#what-is-active-in-each-region).
+
+| From | Full strength | Swarms |
+|---|---|---|
+| 4,000 m, Mire Hollow | Dire Wolf two times in three, Thorn Sentinel | Dire Wolf |
+| 5,000 m, Toadstool Deep | Sporecap Hermit, Dire Wolf, Thorn Sentinel | Dire Wolf |
+| 5,500 m | Sporecap Hermit, Thorn Sentinel | Dire Wolf |
+| 6,000 m, Briarheart | Snapvine, Thorn Sentinel, Sporecap Hermit | Dire Wolf |
+| 6,500 m | Snapvine half the time, Thorn Sentinel, Sporecap Hermit | Dire Wolf |
+
+- **Fodder** is Goblin Scout and Goblin Archer, with their region 2 stats.
+- **Root Ox and Thorn Elder** take turns once per 100 m, instead of a large area foe.
+
+| At | Boss | Health | Damage | XP | First-try wins, `person` | By the third | Median try |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 5 km | Amber Stag | 3,509 | 156 | 2,723 | 31 of 36 | 36 | 1 |
+| 6 km | Mire King | 3,509 | 156 | 2,723 | 33 of 36 | 36 | 1 |
+| 7 km, gate | Tempest Hydra | 9,000 | 460 | 4,392 | 21 of 36 | 29 | 1 |
+
+- **The gate was softened** as at 4 km. The formula gives 14,152 health and 799 damage, which stopped 4 of 12 human-like runs for good. 10,000 and 560 still stopped 4 of 36. Now none stop. A well-levelled hero often wins first time and an under-levelled one needs several tries, so the median misses the 2 to 5 of the gate test. The 4 km gate stays harder: 12 of 36 first tries.
+- **Other heroes at the gate, 12 seeds, first try then by the third:** dodges half 8, 11. Dodges everything 12, 12. No points or gear 5, 8. `tank` and `power` 11, 12. Never dodges 4, 8, and 3 of the 12 never win.
+- **Both mini-bosses are easy**, like those of region 2.
+- **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after: at 4 km 2.41 and 2.43 (`person`), 1.31 and 1.36 (dodges half). At 7 km 1.93 and 1.83, 1.34 and 1.44. The largest step at 7 km is ×1.41, for `power`. The old road climbs faster after that: 2.75 and 2.22 from 7.5 km.
+- **Level at 7 km** is 61 for the hero who dodges half and 73 for `person` (target 73).
+
 ## Starting stats
 
-**Regions 1 and 2 are in the game since REG-01** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
+**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
 | # | Region | Health | Damage | XP | Hero level at its end |
 |---|---|---:|---:|---:|---:|
@@ -331,7 +358,7 @@ Same runs, first-try wins and median try of the other heroes:
 - **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
 - **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
-- **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
+- **Past the regions** the other 18 bosses keep one crossing each, from 7.5 to 16 km, then take turns. REG-10b moved Bone Colossus to 7.5 km and Reef Tyrant, Dune Serpent and Ember Drake to 15, 15.5 and 16 km, because their old places are now inside region 3. Region bosses do not come back later.
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
@@ -376,7 +403,7 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 
 - **Each row** is ×1.4 health, ×1.14 damage and ×1.16 XP over the last, about the pace per kilometre of the regions. The first is one gentle step above region 9.
 - **World bosses** use the gate multipliers, all other bosses there the mini-boss ones. The plate is extra.
-- **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder join region 3 with REG-10b.
+- **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder live in region 3, 4 to 7 km.
 - **Until regions 3–9 are converted there is a drop at 25 km.** The old scaling climbs up to there, so ordinary foes just before it have many times the health of those just after.
 
 **Tested on the finished road** · `REGION_TRIAL=1 REGION_END=35600`: the proposed table to 25 km, then the real chapter. The `half` hero, four seeds, all reach 35.6 km:
@@ -396,10 +423,10 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
 - Beyond the named ranks, repeat the last name with a number.
 
-## While only regions 1–2 are converted
+## While only regions 1–3 are converted
 
-- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 7 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. The first Chill, Burn and Eclipse stretches are past 7 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 4 km.
-- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
+- The first 7 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 7 km.
+- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 4,400 m: at 7 km they read 2.6 km. It was 2,000 m while the regions ended at 4 km. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

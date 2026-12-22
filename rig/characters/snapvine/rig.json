@@ -1,7 +1,7 @@
 {
  "id": "snapvine",
  "enemy": "small",
- "combat": {"family": "snapvine", "style": "frenzy", "unlock": 6000, "held": true, "scale": 1.2, "health": 1.25, "speed": 0.85, "windup": 0.66, "recovery": 0.5, "cooldown": 1.1, "power": 1.2},
+ "combat": {"family": "snapvine", "style": "frenzy", "unlock": 6000, "scale": 1.2, "health": 1.25, "speed": 0.85, "windup": 0.66, "recovery": 0.5, "cooldown": 1.1, "power": 1.2},
  "bones": {"root_far_back": [64, 158], "root_far_front": [100, 158], "leaf_far": [96, 128], "leaf_back": [60, 132], "root_near_back": [60, 160], "root_near_front": [94, 161], "bulb": [80, 156], "neck": [80, 106], "nape": [53, 64], "crest": [96, 24], "jaw": [104, 69], "tongue": [116, 70], "head": [100, 52], "leaf_near": [64, 126]},
  "parts": {
   "root_far_back": {"bone": "root_far_back", "size": [62, 46], "anchor": [49, 14], "rotation": 0},

@@ -188,7 +188,7 @@
   "combat": {
     "family": "quadruped",
     "style": "pounce",
-    "unlock": 620,
+    "unlock": 4000,
     "scale": 0.87,
     "health": 0.98,
     "speed": 1.45,
