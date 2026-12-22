@@ -20,127 +20,407 @@
     "mantle": {
       "bone": "mantle",
       "size": [
-        170,
-        144
+        165,
+        140
       ],
       "anchor": [
-        90,
-        80
+        88,
+        119
       ],
       "rotation": 0
     },
-    "skirt": {
-      "bone": "skirt",
+    "anchor_0": {
+      "bone": "anchor_0",
       "size": [
-        134,
+        40,
         55
       ],
       "anchor": [
-        76,
-        36
+        20,
+        20
       ],
       "rotation": 0
     },
-    "limb_far": {
-      "bone": "limb_far",
+    "web_0": {
+      "bone": "web_0",
       "size": [
         59,
-        75
+        77
       ],
       "anchor": [
-        12,
-        30
+        15,
+        37
+      ],
+      "rotation": 0
+    },
+    "anchor_1": {
+      "bone": "anchor_1",
+      "size": [
+        40,
+        55
+      ],
+      "anchor": [
+        20,
+        20
+      ],
+      "rotation": 0
+    },
+    "web_1": {
+      "bone": "web_1",
+      "size": [
+        59,
+        77
+      ],
+      "anchor": [
+        15,
+        37
+      ],
+      "rotation": 0
+    },
+    "anchor_2": {
+      "bone": "anchor_2",
+      "size": [
+        40,
+        55
+      ],
+      "anchor": [
+        20,
+        20
+      ],
+      "rotation": 0
+    },
+    "web_2": {
+      "bone": "web_2",
+      "size": [
+        67,
+        77
+      ],
+      "anchor": [
+        23,
+        37
+      ],
+      "rotation": 0
+    },
+    "anchor_3": {
+      "bone": "anchor_3",
+      "size": [
+        40,
+        55
+      ],
+      "anchor": [
+        20,
+        20
+      ],
+      "rotation": 0
+    },
+    "web_3": {
+      "bone": "web_3",
+      "size": [
+        67,
+        77
+      ],
+      "anchor": [
+        23,
+        37
       ],
       "rotation": 0
     },
     "eye": {
       "bone": "eye",
       "size": [
-        87,
-        54
+        102,
+        88
       ],
       "anchor": [
-        42,
-        30
+        51,
+        49
+      ],
+      "rotation": 0
+    },
+    "hood": {
+      "bone": "hood",
+      "size": [
+        106,
+        46
+      ],
+      "anchor": [
+        14,
+        54
+      ],
+      "rotation": 0
+    },
+    "lid": {
+      "bone": "lid",
+      "size": [
+        106,
+        46
+      ],
+      "anchor": [
+        14,
+        -8
+      ],
+      "rotation": 0
+    },
+    "limb_far": {
+      "bone": "limb_far",
+      "size": [
+        56,
+        49
+      ],
+      "anchor": [
+        18,
+        31
+      ],
+      "rotation": 0
+    },
+    "limb_far_1": {
+      "bone": "limb_far_1",
+      "size": [
+        50,
+        42
+      ],
+      "anchor": [
+        15,
+        15
+      ],
+      "rotation": 0
+    },
+    "limb_far_2": {
+      "bone": "limb_far_2",
+      "size": [
+        32,
+        72
+      ],
+      "anchor": [
+        18,
+        12
       ],
       "rotation": 0
     },
     "limb_near": {
       "bone": "limb_near",
       "size": [
-        92,
-        93
+        61,
+        80
       ],
       "anchor": [
-        14,
-        40
+        18,
+        62
+      ],
+      "rotation": 0
+    },
+    "limb_near_1": {
+      "bone": "limb_near_1",
+      "size": [
+        60,
+        47
+      ],
+      "anchor": [
+        15,
+        15
+      ],
+      "rotation": 0
+    },
+    "limb_near_2": {
+      "bone": "limb_near_2",
+      "size": [
+        31,
+        90
+      ],
+      "anchor": [
+        13,
+        12
       ],
       "rotation": 0
     }
   },
   "bones": {
     "mantle": [
-      100,
-      90
+      96,
+      134
     ],
-    "skirt": [
-      90,
-      166
+    "anchor_0": [
+      25,
+      155
     ],
-    "limb_far": [
-      150,
-      140
+    "web_0": [
+      25,
+      125
+    ],
+    "anchor_1": [
+      65,
+      155
+    ],
+    "web_1": [
+      65,
+      125
+    ],
+    "anchor_2": [
+      105,
+      155
+    ],
+    "web_2": [
+      105,
+      125
+    ],
+    "anchor_3": [
+      145,
+      155
+    ],
+    "web_3": [
+      145,
+      125
     ],
     "eye": [
       118,
-      96
+      100
+    ],
+    "hood": [
+      79,
+      98
+    ],
+    "lid": [
+      79,
+      98
+    ],
+    "limb_far": [
+      134,
+      131
+    ],
+    "limb_far_1": [
+      157,
+      115
+    ],
+    "limb_far_2": [
+      180,
+      130
     ],
     "limb_near": [
-      144,
-      132
+      141,
+      139
+    ],
+    "limb_near_1": [
+      169,
+      92
+    ],
+    "limb_near_2": [
+      202,
+      112
     ]
   },
   "draw_order": [
     "mantle",
-    "skirt",
-    "limb_far",
+    "anchor_0",
+    "web_0",
+    "anchor_1",
+    "web_1",
+    "anchor_2",
+    "web_2",
+    "anchor_3",
+    "web_3",
     "eye",
-    "limb_near"
+    "hood",
+    "lid",
+    "limb_far",
+    "limb_far_1",
+    "limb_far_2",
+    "limb_near",
+    "limb_near_1",
+    "limb_near_2"
   ],
   "motion": {
     "mantle": [
-      1,
-      2,
-      3
+      0,
+      0,
+      0
     ],
-    "skirt": [
-      2,
-      4,
-      4
+    "anchor_0": [
+      0,
+      0,
+      0
     ],
-    "limb_far": [
-      2,
-      5,
-      10
+    "web_0": [
+      0,
+      0,
+      0
+    ],
+    "anchor_1": [
+      0,
+      0,
+      0
+    ],
+    "web_1": [
+      0,
+      0,
+      0
+    ],
+    "anchor_2": [
+      0,
+      0,
+      0
+    ],
+    "web_2": [
+      0,
+      0,
+      0
+    ],
+    "anchor_3": [
+      0,
+      0,
+      0
+    ],
+    "web_3": [
+      0,
+      0,
+      0
     ],
     "eye": [
-      1,
-      2,
-      4
+      0,
+      0,
+      0
+    ],
+    "hood": [
+      0,
+      0,
+      0
+    ],
+    "lid": [
+      0,
+      0,
+      0
+    ],
+    "limb_far": [
+      0,
+      0,
+      0
+    ],
+    "limb_far_1": [
+      0,
+      0,
+      0
+    ],
+    "limb_far_2": [
+      0,
+      0,
+      0
     ],
     "limb_near": [
-      2,
-      -6,
-      -14
+      0,
+      0,
+      0
+    ],
+    "limb_near_1": [
+      0,
+      0,
+      0
+    ],
+    "limb_near_2": [
+      0,
+      0,
+      0
     ]
   },
-  "prepare": {
-    "mantle": -2,
-    "skirt": 0,
-    "limb_far": -10,
-    "eye": -3,
-    "limb_near": 14
-  },
+  "prepare": {},
   "points": {
     "tentacle": [
       206,
@@ -174,5 +454,20 @@
       "pattern": "whirl",
       "label": "SURFACED EYE"
     }
-  ]
+  ],
+  "parents": {
+    "web_0": "mantle",
+    "web_1": "mantle",
+    "web_2": "mantle",
+    "web_3": "mantle",
+    "eye": "mantle",
+    "hood": "eye",
+    "lid": "eye",
+    "limb_far": "mantle",
+    "limb_far_1": "limb_far",
+    "limb_far_2": "limb_far_1",
+    "limb_near": "mantle",
+    "limb_near_1": "limb_near",
+    "limb_near_2": "limb_near_1"
+  }
 }
