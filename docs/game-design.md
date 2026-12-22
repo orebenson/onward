@@ -35,6 +35,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
+- **Old saves (REG-19, agent decision, owner asked not to be consulted).** An old hero stays at the distance, level and gear they saved, in the converted world, with no reset or refund. Graves open where they lie. A chapter boss already pending keeps its saved distance until it is beaten, even after the chapter moves.
 - **Blood Moon (owner, 2026-12-22).** It keeps its tougher enemies (health ×1.3, damage ×1.2), a temporary exception to fixed stats.
 - **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
