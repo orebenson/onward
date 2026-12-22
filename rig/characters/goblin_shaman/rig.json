@@ -296,7 +296,7 @@
   "combat": {
     "family": "small",
     "style": "spell",
-    "unlock": 720,
+    "unlock": 3000,
     "scale": 1,
     "health": 0.9,
     "speed": 0.93,

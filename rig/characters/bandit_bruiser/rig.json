@@ -1,7 +1,7 @@
 {
  "id": "bandit_bruiser",
  "enemy": "small",
- "combat": {"family": "bandit_bruiser", "style": "block", "unlock": 700, "held": true, "scale": 1.3, "health": 1.35, "speed": 0.82, "windup": 0.72, "recovery": 0.5, "cooldown": 1.15, "power": 1.25},
+ "combat": {"family": "bandit_bruiser", "style": "block", "unlock": 1500, "scale": 1.3, "health": 1.35, "speed": 0.82, "windup": 0.72, "recovery": 0.5, "cooldown": 1.15, "power": 1.25},
  "bones": {"sack": [62, 108], "arm_far": [136, 102], "club": [168, 96], "hand_far": [160, 122], "boot_far": [133, 160], "boot_near": [82, 160], "torso": [102, 150], "scarf": [98, 94], "beard": [124, 96], "head": [112, 94], "pot": [112, 72], "arm_near": [72, 106], "lid": [70, 104], "wheel": [112, 148], "vambrace_near": [64, 136]},
  "parts": {
   "sack": {"bone": "sack", "size": [74, 120], "anchor": [56, 76], "rotation": 0},

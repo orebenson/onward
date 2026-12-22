@@ -344,7 +344,7 @@
   "combat": {
     "family": "heavy",
     "style": "chop",
-    "unlock": 230,
+    "unlock": 3000,
     "scale": 1,
     "health": 1.32,
     "speed": 0.87,

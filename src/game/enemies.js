@@ -5,12 +5,25 @@ function ecol(e,l=0,s=60){return `hsl(${e.hue} ${s}% ${clamp(55+l,5,95)}%)`}
 // Ranged stop distances are independent of hero reach. Only the physical silhouette adds reach.
 // Distance gates apply to the rig, not the level roll. Alternate ordinary and command bosses.
 const enemyName=id=>id.replaceAll("_"," ").toUpperCase();
-// Local rigs per biome name. The unlock distances still apply, so later members join on later loops.
+// Who walks each stretch of the regions (REG-03), from its first metre to the next entry: later stretches bring tougher
+// types and new mixes. An id listed twice comes up twice as often. `fodder` are weak foes that only follow a full-strength
+// one in a pack, never alone and never elite. `swarm` is who comes in swarms, and when a boss or an elite calls for help.
+const REGION_POOLS=[
+  {from:0,foes:["burrhog","bandit_raider","briar_warden"],fodder:[],swarm:["burrhog"]},
+  {from:1000,foes:["bandit_assassin","bandit_marksman"],fodder:["burrhog","bandit_raider","briar_warden"],swarm:["burrhog","bandit_assassin"]},
+  {from:1500,foes:["bandit_assassin","bandit_marksman","bandit_bruiser","bandit_bruiser"],fodder:["burrhog","bandit_raider","briar_warden"],swarm:["burrhog","bandit_assassin"]},
+  {from:2000,foes:["goblin_scout","goblin_archer"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
+  {from:2500,foes:["goblin_scout","goblin_archer","goblin_sapper"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
+  {from:3000,foes:["goblin_sapper","goblin_shaman","orc_warrior","goblin_outrider"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]},
+  {from:3500,foes:["goblin_shaman","orc_warrior","orc_warrior","goblin_outrider"],fodder:["burrhog","bandit_raider"],swarm:["goblin_scout"]}];
+const FODDER_CHANCE=.35;
+function regionPool(){return G.dist<REGIONS.at(-1).end?REGION_POOLS.findLast(p=>G.dist>=p.from):null}
+// Past the regions, local rigs per biome name. The unlock distances still apply, so later members join on later loops.
 const AREA_FOES={
   "Emerald Meadows":["burrhog","bandit_raider","briar_warden","ghoul"],
   "Blossom Vale":["briar_warden","goblin_scout","thorn_sentinel"],
   "Ember Woods":["orc_warrior","bandit_raider","goblin_archer"],
-  "Skullpike Camp":["goblin_scout","goblin_archer","goblin_shaman","orc_warrior"],
+  "Skullpike Camp":["goblin_sapper","goblin_shaman","orc_warrior","goblin_outrider"],
   "Amber Reach":["bandit_assassin","burrhog","salt_imp"],
   "Stormbreak Coast":["goblin_archer","bandit_assassin","salt_imp"],
   "Frostpeak":["dire_wolf","skeleton_guard","rime_guard","rime_archer"],
@@ -32,12 +45,14 @@ function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
   const reserved=boss?Object.values(CHAPTER_RIGS):[];
-  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock<=G.dist); // held: finished art waiting for its region (REG-03)
+  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock<=G.dist); // held: finished art waiting for its region
   if(!pool.length)return null;
   if(boss){
     pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
     return pool[Math.floor(G.dist/500-1)%pool.length];
   }
+  const here=regionPool()?.foes.filter(id=>RIG.chars[id]&&!m.combat[id].held);
+  if(here?.length)return pick(here);
   const local=pool.filter(id=>AREA_FOES[biomeName()]?.includes(id));
   return pick(local.length?local:pool); // an unmapped area or one with nothing unlocked keeps the whole pool
 }
@@ -115,14 +130,13 @@ const HOP_T=.4,HOP_V=300,HOP_REST=2.6,HOP_MAX=2; // shooter retreat hop: duratio
 const ranged=e=>e.style==="arrow"||e.style==="spell";
 // Regions (owner, 2026-12-22): every type has one fixed health, damage and XP, whatever the hero's level or the metre it
 // stands on. A row is for a type with multipliers of 1. `foes` are the types at home there: they keep that row in later
-// regions, as fodder. A type met before its home, or without one yet, takes the row it stands in.
+// regions, as fodder. A type without a home yet takes the row it stands in.
 const REGIONS=[
   {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"]},
   {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"]}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only). `other` is for types that REG-03 moves out of this
-// kilometre: a Raider's values times their own multipliers, because a level 5 hero cannot fight a full region row.
-const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},other:[16,2,12],large:[16,2,15],boss:[320,14,250]};
+// fodder. `large` is the area's large foe (owner: weaker here only).
+const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],boss:[320,14,250]};
 const REGION_BOSS=[5,2.2,25]; // times the row and the boss's own multipliers
 // Fixed [health, damage, XP] of a type at a distance, or null past the last region. kind is "boss", "large" or nothing.
 function regionStats(id,p,at,kind){
@@ -132,7 +146,7 @@ function regionStats(id,p,at,kind){
   if(here<0)return null;
   if(!boss&&OPENING.foes[id])return OPENING.foes[id];
   const times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
-  if(early)return boss?OPENING.boss:kind==="large"?OPENING.large:times(OPENING.other,[1,1,1]);
+  if(early&&kind)return boss?OPENING.boss:OPENING.large;
   const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
   return times([row.hp,row.dmg,row.xp],boss?REGION_BOSS:[1,1,1]);
 }

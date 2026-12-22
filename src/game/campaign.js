@@ -40,6 +40,7 @@ function moonUpdate(dt){
   if((G.moonIn-=dt)<=0){G.moon=MOON_LEN;sfx("roar");toast("BLOOD MOON RISES! Drops x2","#ff5a5a");G.toastT=3.5;if(!reducedEffects)G.shake=Math.max(G.shake,6)}
 }
 const SWARM_RIGS=["goblin_scout","ghoul","dire_wolf","fire_wisp"],SWARM_FROM=1500,SWARM_CHANCE=.15,SWARM_N=8,SWARM_HP=.3,SWARM_DMG=.45;
+const swarmRigs=()=>(regionPool()?.swarm||SWARM_RIGS).filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
 // Introduce each silhouette alone before random packs start forming.
 const OPENING_FOES=["burrhog","bandit_raider","briar_warden"];
 // Register complete blocks in order at release. Missing entries leave the
@@ -90,11 +91,12 @@ function spawnGreater(){
 }
 // The area's large foe takes one ordinary wave per stretch, alone, from the end of the opening until greater foes take over.
 const SIGNATURE_FROM=100;
-let SIGNATURE_EVERY=100; // shorter than any area, so each one holds the start of a stretch; the signatures bot also tries 150
+let SIGNATURE_EVERY=100; // shorter than any area past the regions, so each one holds the start of a stretch; the signatures bot also tries 150
+const SIGNATURE_REGION=200; // a region's areas are long enough that every 100 m showed the same beast 10 to 20 times
 function spawnSignature(){
   const id=AREA_SIGNATURE[biomeName()];
   if(G.dist<SIGNATURE_FROM||G.dist>=FORESHADOW_FROM||G.moon>0||!RIG.chars[id])return false;
-  const band=Math.floor((G.dist-SIGNATURE_FROM)/SIGNATURE_EVERY);
+  const band=Math.floor((G.dist-SIGNATURE_FROM)/(regionPool()?SIGNATURE_REGION:SIGNATURE_EVERY));
   if(G.signatureBand===band)return false;
   G.signatureBand=band;
   G.swarm=null;
@@ -128,15 +130,6 @@ function spawnEncounter(dt){
   }
 
   const live=G.enemies.filter(e=>!e.dead);
-  // The dragon's vanguard replaces one ordinary wave. Let the preceding wave clear first.
-  if(!G.vanguard&&G.dist>=900&&G.dist<980&&!G.waveLeft&&!live.length&&
-      RIG.chars.rime_guard&&RIG.chars.rime_archer){
-    const guard=makeEnemy(lvlHere(),false,"rime_guard"),archer=makeEnemy(lvlHere(),false,"rime_archer");
-    archer.x=guard.x+80;
-    G.enemies.push(guard,archer);
-    G.vanguard=true;G.nextSpawn=G.dist+20;
-    return;
-  }
   if(!G.waveLeft){
     if(G.dist<G.nextSpawn||live.length)return;
     const opening=G.intro!==null&&G.dist<120&&OPENING_FOES[G.intro];
@@ -149,7 +142,7 @@ function spawnEncounter(dt){
     if(spawnGreater()||spawnSignature())return;
     const roll=Math.random();
     G.swarm=null;
-    const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
+    const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&swarmRigs();
     if(sw?.length){G.swarm=pick(sw);G.waveLeft=SWARM_N;G.waveDelay=0;toast("SWARM","#ffcf7a")}
     else G.waveLeft=G.dist>=800&&roll<.12?6:G.dist>=450&&roll<.22?5:G.dist>=300&&roll<.4?4:G.dist>=150&&roll<.6?3:G.dist>=40&&roll<.85?2:1;
     G.waveDelay=0;
@@ -157,7 +150,8 @@ function spawnEncounter(dt){
   G.waveDelay-=dt;
   if(G.waveDelay>0||live.length>=(G.swarm?SWARM_N:MAX_LIVE))return;
   const previous=live.at(-1);
-  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
+  const fodder=!G.swarm&&live.length>0&&regionPool()?.fodder.filter(id=>RIG.chars[id]),weak=fodder?.length>0&&Math.random()<FODDER_CHANCE;
+  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):weak?makeEnemy(lvlHere(),false,pick(fodder)):makeEnemy(lvlHere(),false,undefined,G.dist>=700&&Math.random()<.12);
   if(!foe)return;
   if(G.swarm)swarmify(foe);
   if(previous){

@@ -1,7 +1,7 @@
 {
  "id": "goblin_outrider",
  "enemy": "small",
- "combat": {"family": "goblin_outrider", "style": "pounce", "unlock": 2600, "held": true, "scale": 1.2, "health": 1.25, "speed": 1.5, "windup": 0.62, "recovery": 0.45, "cooldown": 1.1, "power": 1.2},
+ "combat": {"family": "goblin_outrider", "style": "pounce", "unlock": 3000, "scale": 1.2, "health": 1.25, "speed": 1.5, "windup": 0.62, "recovery": 0.45, "cooldown": 1.1, "power": 1.2},
  "points": {"hit": [212, 138], "core": [100, 128]},
  "bones": {"tail": [46, 142], "hind_far": [90, 154], "fore_far": [152, 152], "body": [66, 150], "hind": [60, 154], "fore": [126, 154], "saddle": [94, 130], "jaw": [152, 154], "brock": [146, 138], "cape": [88, 86], "arm_far": [112, 92], "rider": [96, 112], "leg": [94, 116], "plume": [98, 30], "goblin": [100, 84], "lance": [98, 112], "arm_near": [86, 92]},
  "parts": {
