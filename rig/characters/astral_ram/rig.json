@@ -15,107 +15,476 @@
   },
   "enemy": "small",
   "parts": {
-    "hind": {
-      "bone": "hind",
+    "back": {
+      "bone": "back",
       "size": [
-        53,
-        80
+        36,
+        40
       ],
       "anchor": [
-        25,
-        17
+        17,
+        7
       ],
       "rotation": 0
     },
-    "fore": {
-      "bone": "fore",
+    "back_hock": {
+      "bone": "back_hock",
       "size": [
-        53,
-        80
+        40,
+        71
       ],
       "anchor": [
-        25,
-        14
+        28,
+        66
+      ],
+      "rotation": 0
+    },
+    "back_thigh": {
+      "bone": "back_thigh",
+      "size": [
+        53,
+        60
+      ],
+      "anchor": [
+        27,
+        38
+      ],
+      "rotation": 0
+    },
+    "front": {
+      "bone": "front",
+      "size": [
+        36,
+        40
+      ],
+      "anchor": [
+        17,
+        7
+      ],
+      "rotation": 0
+    },
+    "front_hock": {
+      "bone": "front_hock",
+      "size": [
+        42,
+        71
+      ],
+      "anchor": [
+        30,
+        66
+      ],
+      "rotation": 0
+    },
+    "front_thigh": {
+      "bone": "front_thigh",
+      "size": [
+        53,
+        60
+      ],
+      "anchor": [
+        27,
+        38
       ],
       "rotation": 0
     },
     "hump": {
       "bone": "hump",
       "size": [
-        159,
-        142
+        149,
+        100
       ],
       "anchor": [
-        93,
-        115
+        67,
+        68
+      ],
+      "rotation": 0
+    },
+    "tail": {
+      "bone": "tail",
+      "size": [
+        39,
+        57
+      ],
+      "anchor": [
+        26,
+        44
+      ],
+      "rotation": 0
+    },
+    "hind": {
+      "bone": "hind",
+      "size": [
+        43,
+        40
+      ],
+      "anchor": [
+        20,
+        7
+      ],
+      "rotation": 0
+    },
+    "hind_hock": {
+      "bone": "hind_hock",
+      "size": [
+        57,
+        71
+      ],
+      "anchor": [
+        19,
+        66
+      ],
+      "rotation": 0
+    },
+    "hind_thigh": {
+      "bone": "hind_thigh",
+      "size": [
+        53,
+        60
+      ],
+      "anchor": [
+        27,
+        38
+      ],
+      "rotation": 0
+    },
+    "fore": {
+      "bone": "fore",
+      "size": [
+        43,
+        40
+      ],
+      "anchor": [
+        20,
+        7
+      ],
+      "rotation": 0
+    },
+    "fore_hock": {
+      "bone": "fore_hock",
+      "size": [
+        44,
+        71
+      ],
+      "anchor": [
+        19,
+        66
+      ],
+      "rotation": 0
+    },
+    "fore_thigh": {
+      "bone": "fore_thigh",
+      "size": [
+        53,
+        60
+      ],
+      "anchor": [
+        27,
+        38
+      ],
+      "rotation": 0
+    },
+    "ruff": {
+      "bone": "ruff",
+      "size": [
+        136,
+        126
+      ],
+      "anchor": [
+        75,
+        68
+      ],
+      "rotation": 0
+    },
+    "neck": {
+      "bone": "neck",
+      "size": [
+        111,
+        85
+      ],
+      "anchor": [
+        35,
+        46
+      ],
+      "rotation": 0
+    },
+    "far_horn": {
+      "bone": "far_horn",
+      "size": [
+        64,
+        74
+      ],
+      "anchor": [
+        11,
+        41
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        62,
+        58
+      ],
+      "anchor": [
+        19,
+        13
       ],
       "rotation": 0
     },
     "head": {
       "bone": "head",
       "size": [
-        132,
-        144
+        102,
+        90
       ],
       "anchor": [
-        61,
-        87
+        30,
+        35
+      ],
+      "rotation": 0
+    },
+    "ear": {
+      "bone": "ear",
+      "size": [
+        63,
+        34
+      ],
+      "anchor": [
+        50,
+        20
+      ],
+      "rotation": 0
+    },
+    "horn": {
+      "bone": "horn",
+      "size": [
+        112,
+        105
+      ],
+      "anchor": [
+        74,
+        63
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "hind": [
-      52,
-      127
+    "back": [
+      65,
+      157
     ],
-    "fore": [
-      130,
-      124
+    "back_hock": [
+      65,
+      157
+    ],
+    "back_thigh": [
+      56,
+      119
+    ],
+    "front": [
+      157,
+      157
+    ],
+    "front_hock": [
+      157,
+      157
+    ],
+    "front_thigh": [
+      146,
+      119
     ],
     "hump": [
-      100,
-      123
+      82,
+      107
+    ],
+    "tail": [
+      27,
+      84
+    ],
+    "hind": [
+      24,
+      157
+    ],
+    "hind_hock": [
+      24,
+      157
+    ],
+    "hind_thigh": [
+      43,
+      119
+    ],
+    "fore": [
+      113,
+      157
+    ],
+    "fore_hock": [
+      113,
+      157
+    ],
+    "fore_thigh": [
+      119,
+      119
+    ],
+    "ruff": [
+      82,
+      88
+    ],
+    "neck": [
+      112,
+      86
+    ],
+    "far_horn": [
+      158,
+      61
+    ],
+    "jaw": [
+      160,
+      107
     ],
     "head": [
-      141,
-      100
+      145,
+      84
+    ],
+    "ear": [
+      121,
+      78
+    ],
+    "horn": [
+      133,
+      73
     ]
   },
   "draw_order": [
-    "hind",
-    "fore",
+    "back",
+    "back_hock",
+    "back_thigh",
+    "front",
+    "front_hock",
+    "front_thigh",
     "hump",
-    "head"
+    "tail",
+    "hind",
+    "hind_hock",
+    "hind_thigh",
+    "fore",
+    "fore_hock",
+    "fore_thigh",
+    "ruff",
+    "neck",
+    "far_horn",
+    "jaw",
+    "head",
+    "ear",
+    "horn"
   ],
   "motion": {
+    "back": [
+      0,
+      0,
+      0
+    ],
+    "back_hock": [
+      0,
+      0,
+      0
+    ],
+    "back_thigh": [
+      0,
+      0,
+      0
+    ],
+    "front": [
+      0,
+      0,
+      0
+    ],
+    "front_hock": [
+      0,
+      0,
+      0
+    ],
+    "front_thigh": [
+      0,
+      0,
+      0
+    ],
+    "hump": [
+      0,
+      0,
+      0
+    ],
+    "tail": [
+      0,
+      0,
+      0
+    ],
     "hind": [
       0,
-      10,
-      7
+      0,
+      0
+    ],
+    "hind_hock": [
+      0,
+      0,
+      0
+    ],
+    "hind_thigh": [
+      0,
+      0,
+      0
     ],
     "fore": [
       0,
-      -10,
-      9
+      0,
+      0
     ],
-    "hump": [
-      2,
-      4,
-      8
+    "fore_hock": [
+      0,
+      0,
+      0
+    ],
+    "fore_thigh": [
+      0,
+      0,
+      0
+    ],
+    "ruff": [
+      0,
+      0,
+      0
+    ],
+    "neck": [
+      0,
+      0,
+      0
+    ],
+    "far_horn": [
+      0,
+      0,
+      0
+    ],
+    "jaw": [
+      0,
+      0,
+      0
     ],
     "head": [
-      3,
-      7,
-      28
+      0,
+      0,
+      0
+    ],
+    "ear": [
+      0,
+      0,
+      0
+    ],
+    "horn": [
+      0,
+      0,
+      0
     ]
   },
-  "prepare": {
-    "hind": 4,
-    "fore": 22,
-    "hump": -6,
-    "head": -14
-  },
+  "prepare": {},
   "points": {
     "hit": [
       159,
@@ -133,5 +502,23 @@
       150,
       84
     ]
+  },
+  "parents": {
+    "back_hock": "back",
+    "back_thigh": "back_hock",
+    "front_hock": "front",
+    "front_thigh": "front_hock",
+    "tail": "hump",
+    "hind_hock": "hind",
+    "hind_thigh": "hind_hock",
+    "fore_hock": "fore",
+    "fore_thigh": "fore_hock",
+    "ruff": "hump",
+    "neck": "hump",
+    "far_horn": "neck",
+    "jaw": "neck",
+    "head": "neck",
+    "ear": "neck",
+    "horn": "head"
   }
 }
