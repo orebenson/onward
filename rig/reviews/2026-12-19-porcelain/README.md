@@ -23,7 +23,7 @@ The [San Diego Zoo scorpion anatomy reference](https://animals.sandiegozoo.org/a
 
 - [Vesper four-way comparison](../../characters/vesper_cartographer/comparison.png), [Salt Imp four-way comparison](../../characters/salt_imp/comparison.png): shared baseline and donor scale. Armed uses its own weapon; unarmed and unequipped are the same because the humanoids carry no detachable armour or helmet.
 - [All six heroes, full new gear, open/closed/wide and walk/strike extrema](cross-hero-gear.png); [individual gear swaps](single-equipment.png); [new humanoids, base/armed/katana/short weapon](humanoids-motion.png). Offline frames use the repository assembler with the master bone hierarchy applied and rounded to a logical pixel; panels are drawn at 390/440 × 0.75 px per logical unit. The review canvas expands to retain the full downward swing. Full rear wind-up conceals the weapon behind the body by design; both fists and shoulder joints remain attached. The full kit's shield stays in front, and the helmet leaves all eyes visible. Armour, boots and mantle can be inspected in the individual swaps.
-- [Boss four poses](../../boss-poses.png): inspect final row (rest, wind-up, half swing, contact). Check the raised stinger, moving pincers and planted feet. Corrected initial below-ground render and reduced leg swing to avoid deep platform penetration.
+- Boss four poses (build with `python tools/boss_poses.py`): inspect final row (rest, wind-up, half swing, contact). Check the raised stinger, moving pincers and planted feet. Corrected initial below-ground render and reduced leg swing to avoid deep platform penetration.
 
 ## Outline screening
 
