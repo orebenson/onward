@@ -121,20 +121,21 @@ The last hero gets points anyway: the first death spends them automatically.
 
 ### First 4 km in the game
 
-REG-01, 12 seeds each to 6 km, same heroes as above. Pools and boss order are still today's, so REG-03 and REG-04 must measure again.
+REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "Before" is main without REG-01 and REG-02. Pools and boss order are still today's, so REG-03 and REG-04 must measure again.
 
 | | Before | Now |
 |---|---:|---:|
-| Level at 2 and 4 km, dodges half | 33, 74 | 26.5, 45.5 |
-| Kill time into region 2 (last 500 m, first 500 m), dodges half | none | 1.41 s, 1.78 s (×1.26) |
-| Kill time across 4 km, dodges half | 2.52 s, 3.11 s | 1.16 s, 1.59 s (×1.37) |
-| Same, dodges all and never dodges | ×1.28, ×0.94 | ×1.51, ×1.21 |
+| Level at 2 and 4 km, dodges half | 33, 74 | 27.5, 44 |
+| Kill time into region 2 (last 500 m, first 500 m), dodges half | 1.52 s, 1.60 s | 1.34 s, 1.33 s (×0.99) |
+| Same, dodges all and never dodges | ×0.94, ×1.14 | ×1.09, ×1.21 |
+| Kill time across 4 km, dodges half | 2.52 s, 3.11 s | 0.96 s, 1.42 s (×1.48) |
+| Same, dodges all and never dodges | ×1.28, ×0.94 | ×1.52, ×1.30 |
 | 1 km boss, dodges half: first-try wins, median try | 10 of 12, 1 | 5 of 12, 2 |
-| 1 km boss, never dodges | 10 of 12, 1 | 0 of 12, 7.5 |
+| 1 km boss, never dodges | 10 of 12, 1 | 0 of 12, 6.5 |
 
 - **The 1 km wall works,** with Dusk Wyrm in that spot until REG-04. A perfect dodger beats it first time.
 - **Bosses from 1.5 km are easy.** All use the mini-boss numbers, and nearly every run wins first time. The gate numbers wait for REG-04.
-- **The sharpest step is at 1 km.** Ordinary foes go from 0.4 s to 3.2 s to kill for the half-dodging hero, back to 1.4 s after the boss there.
+- **The sharpest step is at 1 km.** For the half-dodging hero ordinary foes go from 0.4 s to 2.2 s to kill, back to 1.3 s by 1.5 km.
 - **Until REG-03** other types still appear in the first kilometre. They use a Raider's opening values times their own multipliers, because the full row would stop a new hero. From 1 km they use the region row, so they are the one case that changes inside a region.
 - A type met before its home region uses the row it stands in. A type from an earlier region keeps its own.
 - Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
@@ -177,5 +178,5 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
 - The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
-- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at 1.6 to 1.9 times the kill time. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
+- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.
