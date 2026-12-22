@@ -26,8 +26,8 @@ rig['stage'] = dict(
         # The hand itself is the slab: it is peeled off the road, hangs overhead and drops.
         'FALLING SLAB': [[0, {}],
             [.3, {'hand': [4, 1, -2], 'cliff': [1], 'head': [3]}],
-            [.7, {'hand': [-9, -5, -29], 'cliff': [-2, -1, 0], 'head': [-6], 'crest': [5], 'grove': [4]}],
-            [.88, {'hand': [-11, -5, -32], 'cliff': [-3, -1, 0], 'head': [-7], 'crest': [6], 'grove': [5]}],
+            [.7, {'hand': [-7, -4, -14], 'cliff': [-2, -1, 0], 'head': [-6], 'crest': [5], 'grove': [4]}],
+            [.88, {'hand': [-9, -4, -16], 'cliff': [-3, -1, 0], 'head': [-7], 'crest': [6], 'grove': [5]}],
             [1, {'hand': hit, 'cliff': [2, 1, 1], 'head': [6], 'chin': [-3], 'crest': [-8], 'grove': [-7]}],
             [1.25, {'hand': hit, 'cliff': [2, 1, 1], 'head': [5], 'crest': [5], 'grove': [4]}], [2, {}]],
         'FISSURE': [[0, {}],
@@ -43,8 +43,8 @@ rig['stage'] = dict(
             [1.3, {'cliff': hit, 'head': [-5], 'fault': [0, 0, 0, .06], **apart(2)}], [2, {}]],
         # Two chin drops: the second starts from the first, lower and quicker.
         'ROCK': [[0, {}],
-            [.5, {'head': [-8, -2, -12], 'chin': [3, 0, 1], 'crest': [6]}],
-            [.85, {'head': [-13, -3, -24], 'chin': [5, 0, 2], 'crest': [8]}],
+            [.5, {'head': [-6, -2, -7], 'chin': [3, 0, 1], 'crest': [6]}],
+            [.85, {'head': [-9, -3, -13], 'chin': [5, 0, 2], 'crest': [8]}],
             [1, {'head': hit, 'crest': [-9], 'grove': [-6], 'brow': [0, 0, 2]}],
             [1.3, {'head': [2, 0, 1, 0, 1], 'crest': [4]}], [2, {}]]})
 path.write_text(json.dumps(rig, indent=2)+'\n')

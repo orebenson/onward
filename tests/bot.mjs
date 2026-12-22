@@ -4154,6 +4154,7 @@ async function worldThree(){
         check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
         if(i===1)check(e.warnings[0]===(j?"FISSURE":"ERUPTION"),"Fault cue");
         // Hand, fault and chin reach the hero on their own beats, the planted fist holds and everything settles back.
+        reducedEffects=true;e.hurt=0; // breathing and the last flinch would blur the measurement
         const rig=RIG.chars[id],bone=rig.stage.contact[phase.point],at=rig.points[phase.point];
         const drawn=(t,b,q)=>RigDetail.point(rig,b,q,{clip:"strike",amp:0,joints:stageJoints(e,t)});
         for(const t of e.hits){
@@ -4163,6 +4164,7 @@ async function worldThree(){
         }
         const back=drawn(e.end,bone,at);
         check(Math.hypot(back[0]-at[0],back[1]-at[1])<.05,"Slid after recovery "+bone);
+        reducedEffects=reduced;
         for(const at of e.hits){
           e.atk=at-.06;render();
           if(j&&e.breakable){heroHit(e,2);check(!e.atk,"Interrupt");break}
