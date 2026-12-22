@@ -74,7 +74,7 @@ function hitHero(amount,src){
     floatText(G.hx,GY-heroLift()-96,"GUARD "+soak,"#ffcf6a");
     if(dmg<=0){burst(G.hx+16,GY-heroLift()-40,"#ffcf6a",8);sfx("block");return}
   }
-  G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff6a5a");
+  G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.2;G.shake=Math.max(G.shake,Math.min(8,3+dmg/stats.maxHp*25));floatText(G.hx,GY-heroLift()-(src?.boss?105:70),"-"+dmg,"#ff6a5a",!!src?.boss); // a boss covers the hero: its number is large and above the head
   burst(G.hx+10,GY-heroLift()-35,"#ff6a5a",5);sfx("hurt");
   if(!G.hp)die();
 }
