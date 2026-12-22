@@ -334,6 +334,37 @@ Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, afte
 - **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
 - **Runs repeat exactly.** Four runs played twice came out identical.
 
+## World boss chapter, from 25 km
+
+In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.js)). The numbers are proposed. Fifteen chapter bosses stand between 25.5 and 35 km, with one ordinary boss in each 2 km block. The [live route](endgame-expansion.md#live-route-through-r5) lists every crossing.
+
+| Road | World boss at its end | Health | Damage | XP | World boss health / damage |
+|---|---|---:|---:|---:|---|
+| 25–27 km | Colossus | 20,000 | 235 | 490 | 800,000 / 5,358 |
+| 27–29 km | World Serpent | 28,000 | 268 | 568 | 868,000 / 5,465 |
+| 29–31 km | Living Mountain | 39,200 | 305 | 659 | 1,254,400 / 6,230 |
+| 31–33 km | Eternal King | 54,880 | 348 | 765 | 1,811,040 / 7,311 |
+| 33–35 km | Abyssal One | 76,832 | 397 | 887 | 2,612,288 / 8,573 |
+| 35–37 km | W6 | 107,565 | 452 | 1,029 | not built |
+| 37–39 km | W7 | 150,591 | 516 | 1,194 | not built |
+| 39–41 km | W8 | 210,827 | 588 | 1,385 | not built |
+| from 41 km | W9, then every foe after it | 295,158 | 670 | 1,606 | not built |
+
+- **Each row** is ×1.4 health, ×1.14 damage and ×1.16 XP over the last, about the pace per kilometre of the regions. The first is one gentle step above region 9.
+- **World bosses** use the gate multipliers, all other bosses there the mini-boss ones. The plate is extra.
+- **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder join region 3 with REG-10b.
+- **Until regions 3–9 are converted there is a drop at 25 km.** The old scaling climbs up to there, so ordinary foes just before it have many times the health of those just after.
+
+**Tested on the finished road** · `REGION_TRIAL=1 REGION_END=35600`: the proposed table to 25 km, then the real chapter. The `half` hero, four seeds, all reach 35.6 km:
+
+| | 25 km | 27 km | 29 km | 31 km | 33 km | 35 km |
+|---|---:|---:|---:|---:|---:|---:|
+| Level | 261 | 270 | 282 | 291 | 304 | 320 |
+| Seconds to kill an ordinary foe, next 500 m | 0.8 | 0.6 | 0.7 | 1.0 | 1.5 | 2.0 |
+
+- **The steps are gentle, but the bosses are not walls.** Nobody died after 25 km. World bosses took up to about 80 s. The hero arrives about 50 levels above the plan and already wins the later region gates first time, so REG-22 should judge the chapter after those regions are tuned.
+- The `mash` and `person` heroes stop before 5 km in the trial, which still has the first bosses from before they were softened. They say nothing about the chapter.
+
 ## Ranks
 
 - After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.
@@ -345,6 +376,6 @@ Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, afte
 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
+- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 4 km.
 - Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.
