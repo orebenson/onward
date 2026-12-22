@@ -106,7 +106,7 @@
   "combat": {
     "family": "sky_manta",
     "style": "pounce",
-    "unlock": 11000,
+    "unlock": 18000,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

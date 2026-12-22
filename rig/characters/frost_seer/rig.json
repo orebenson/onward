@@ -296,7 +296,7 @@
   "combat": {
     "family": "humanoid",
     "style": "spell",
-    "unlock": 910,
+    "unlock": 10000,
     "scale": 1,
     "health": 0.88,
     "speed": 0.9,

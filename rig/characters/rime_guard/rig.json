@@ -320,7 +320,7 @@
   "combat": {
     "family": "humanoid",
     "style": "block",
-    "unlock": 850,
+    "unlock": 10500,
     "scale": 1,
     "health": 1.15,
     "speed": 0.87,

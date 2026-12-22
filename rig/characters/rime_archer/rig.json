@@ -308,7 +308,7 @@
   "combat": {
     "family": "small",
     "style": "arrow",
-    "unlock": 940,
+    "unlock": 10000,
     "scale": 1,
     "health": 0.89,
     "speed": 1,
