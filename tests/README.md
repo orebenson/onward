@@ -122,7 +122,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
-- `graveMarker` turns on the fixture-only grave marker (`G.graveMarker`) and checks it is absent without the flag, shows the nearest distance and stacked count, and clears on recovery.
+- `graveMarker` checks the grave marker shows the nearest distance and stacked count, and clears on recovery.
 - `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation. It then plays a chapter boss death and a stacked field death from a campaign save, reloading after each, and checks the pending boss, the 500 m retry and that gear is wearable without graves.
 - `dragon` (13,000 m, 5×), `knight` (9,000 m, 4×), `eye` (14,000 m, 5×), `angel` (15,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, slips the light attack that follows each sequence, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
 
