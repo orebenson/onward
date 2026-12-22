@@ -339,6 +339,56 @@ function escort() {
   return {distance, front:guard.rig, rear:archer.rig};
 }
 
+// Ordinary rolls follow the biome: every area and boundary over two loops, then the real spawner.
+function areas() {
+  const {check} = bot;
+  const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat;
+  const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter);
+  const unlocked = d => small.filter(id=>combat[id].unlock <= d);
+  const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
+  const expected = (name, d) => {
+    const local = unlocked(d).filter(id=>AREA_FOES[name].includes(id));
+    return (local.length ? local : unlocked(d)).sort().join();
+  };
+  check(biomes.every(b=>AREA_FOES[b.name]) && Object.keys(AREA_FOES).length === biomes.length, "Unmapped biome");
+  const mapped = Object.values(AREA_FOES).flat();
+  check(mapped.every(id=>small.includes(id)), "Area lists a boss, field or unknown rig");
+  check(small.every(id=>mapped.includes(id)), "Rig with no home area");
+  for (let i=0; i<biomes.length*2; i++) {
+    const name = biomes[i%biomes.length].name;
+    const from = i ? i*length+blend/2 : 0, to = (i+1)*length+blend/2;
+    check(unlocked(from).some(id=>AREA_FOES[name].includes(id)), name + " starts with an empty pool");
+    for (const d of [from+.01, to-.01]) {
+      G.dist = d;
+      check(biomeName() === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
+    }
+  }
+  const meadow = AREA_FOES["Emerald Meadows"];
+  delete AREA_FOES["Emerald Meadows"];
+  G.dist = 100;
+  check(roll() === unlocked(100).sort().join(), "Unmapped area lost the general pool");
+  AREA_FOES["Emerald Meadows"] = meadow;
+
+  // Log what the spawner actually puts on the field, chapter bosses and field foes aside.
+  const mix = {};
+  Object.assign(G, {intro:0, vanguard:false, nextSpawn:0, nextBoss:Infinity, waveLeft:0, moon:0});
+  for (G.dist=0; G.dist<biomes.length*length*2; G.dist+=4) {
+    const opening = G.intro < 3 && G.dist < 120, vanguard = !G.vanguard && G.dist >= 900;
+    G.enemies = [];
+    spawnEncounter(.03);
+    for (const e of G.enemies) {
+      check(!e.boss && !e.p.chapter, "Boss rig in the field " + e.rig);
+      const name = biomeName(), scripted = opening || vanguard || e.p.greater || G.swarm;
+      check(scripted || expected(name, G.dist).split(",").includes(e.rig), e.rig + " in " + name);
+      (mix[name] ??= {})[e.rig] = (mix[name][e.rig] || 0) + 1;
+    }
+    G.waveLeft = 0;
+    G.nextSpawn = G.dist;
+  }
+  G.enemies = [];
+  return {mix};
+}
+
 function statTree() {
   const {check, zero} = bot, press = (id, d) => $(`#stats [data-s=${id}][data-d="${d}"]`).click();
   S.lvl = 1; S.xp = 0; S.stats = zero(); S.order = [];
@@ -3072,7 +3122,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
