@@ -3915,6 +3915,46 @@ async function perkTrial(){
 }
 // REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
 // Real play: no injected XP, HP, kills or distance, and deaths use the game's own setback.
+// REG-00: the proposed region table, for the paper check and REGION_TRIAL=1. The game never reads it. The plan is in docs/plans/region-rework.md.
+// Rows are health, damage and XP for a type with multipliers of 1. Pools hold only art that exists, one list per area.
+const REGION_TABLE={
+  opening:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20],large:[16,2,15],boss:[320,14,250]},
+  mini:[5, 2.2, 25],gate:[20, 12, 40],
+  rows:[
+    {name:"Bandits",hp:200,dmg:12,xp:40,areas:[["burrhog","bandit_raider","briar_warden"],["bandit_assassin","bandit_assassin","briar_warden","bandit_raider"]],bosses:["iron_boar","gale_chimera","ogre_brute"]},
+    {name:"Goblin Warcamp",hp:340,dmg:24,xp:55,areas:[["goblin_scout","goblin_archer"],["goblin_shaman","orc_warrior","orc_warrior"]],bosses:["siege_tortoise","sunbreaker","orc_warchief"]},
+    {name:"Thornwood",hp:580,dmg:45,xp:90,areas:[["dire_wolf"],["dire_wolf","thorn_sentinel"],["thorn_sentinel"]],bosses:["amber_stag","mire_king","tempest_hydra"]},
+    {name:"Crypt",hp:1000,dmg:68,xp:130,areas:[["ghoul"],["ghoul","skeleton_guard"],["skeleton_guard"]],bosses:["bone_colossus","thunder_revenant","wraith_knight"]},
+    {name:"Frozen North",hp:1700,dmg:88,xp:170,areas:[["rime_archer","frost_seer"],["frost_seer","rime_guard"],["rime_guard"]],bosses:["storm_roc","frost_harrow","dusk_wyrm"]},
+    {name:"Sunken Coast",hp:2900,dmg:112,xp:215,areas:[["salt_imp"],["salt_imp"],["salt_imp"]],bosses:["reef_tyrant","sky_manta","abyss_leviathan"]},
+    {name:"Cinder Wastes",hp:4900,dmg:140,xp:270,areas:[["fire_wisp"],["fire_wisp","ash_reaver"],["ash_reaver"]],bosses:["dune_serpent","cinder_basilisk","ember_drake"]},
+    {name:"Underworld",hp:8300,dmg:170,xp:335,areas:[["hollow_strider"],["hollow_strider"],["hollow_strider"]],bosses:["blood_harbinger","rift_manticore","eclipse_devourer"]},
+    {name:"Celestial Court",hp:14000,dmg:205,xp:420,areas:[["moon_duelist"],["moon_duelist","sun_knight"],["sun_knight"]],bosses:["prism_scorpion","hollow_gaze","veiled_seraph"]},
+  ]};
+// Runs in the page before a trial campaign: fixed stats, pools and bosses from the table instead of level, depth, tier and adaptive scaling.
+function regionTrial({rows,opening,mini,gate}){
+  const make=makeEnemy,home={},starts=rows.map((_,i)=>rows.slice(0,i).reduce((a,r)=>a+r.areas.length*1000,0));
+  const here=()=>Math.max(0,starts.findLastIndex(at=>G.dist>=at));
+  rows.forEach((r,i)=>r.areas.flat().forEach(id=>home[id]??=i));
+  // Two-area regions: 0.5, 1 and 2 km. Three-area regions: 1, 2 and 3 km. The last spawn of each region is its gate.
+  const spots=rows.flatMap((r,i)=>(r.areas.length===2?[500,1000,2000]:[1000,2000,3000]).map((d,j)=>({at:starts[i]+d,rig:r.bosses[j],row:r,gate:j===2})));
+  const spot=()=>spots.findLast(s=>G.dist>=s.at);
+  const next=()=>spots.find(s=>s.at>G.dist)?.at??Infinity;
+  nextBossAt=next;chapterBoss=()=>null;spawnGreater=()=>false;G.nextBoss=next();
+  const spawn=spawnEncounter;
+  spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss)G.nextBoss=next();G.vanguard=true};
+  enemyRig=boss=>boss?spot().rig:pick(rows[here()].areas[Math.min(rows[here()].areas.length-1,Math.floor((G.dist-starts[here()])/1000))]);
+  makeEnemy=(lvl,boss,rig=enemyRig(boss),elite=false)=>{
+    const moon=G.moon;G.moon=0;const e=make(lvl,boss,rig,elite);G.moon=moon; // no adaptive or Blood Moon stats
+    const s=boss&&spot(),low=boss?G.dist<1000&&opening.boss:(opening[rig]||RIG.manifest.enemies.big.includes(rig)&&G.dist<1000&&opening.large),row=boss?s.row:rows[Math.min(here(),home[rig]??here())],el=e.elite;
+    const [hp,dmg,xp]=low||[row.hp*e.p.health,row.dmg*e.p.power,row.xp*e.p.health],[bh,bd,bx=bh]=boss&&low?[1,1]:boss?(s.gate?gate:mini):el?[2.2,1.35]:[1,1];
+    e.maxHp=e.hp=Math.round(hp*bh*(e.unyielding?1.25:1));e.dmg=Math.max(1,Math.round(dmg*bd));e.xp=Math.round(xp*bx);e.gate=!!s?.gate;e.fodder=!boss&&(!!low&&G.dist>=1000||home[rig]<here());delete e.adapt;
+    if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*bh));
+    if(e.shielded)e.armor=(e.arch==="armour"?e.armor:0)+Math.round(e.maxHp/(ARMOUR_K*2.2));
+    if(e.plate)e.plate=e.plateMax=Math.round(e.maxHp*PLATE_HP);
+    return e;
+  };
+}
 async function regionRun({odds,build,end,stuck,minutes}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
@@ -3949,7 +3989,7 @@ async function regionRun({odds,build,end,stuck,minutes}){
       check(S.look[slot]===best,"Equip "+best);
     }
   };
-  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(G.dist/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0};
+  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(G.dist/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0,aim:0};
   const mark=()=>marks.push({at:marks.length*BAND,lvl:S.lvl,dmg:+stats.dmg.toFixed(1),hp:Math.round(stats.maxHp),min:+(G.t/60).toFixed(2),gear:LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s])).length});
   // "Common" is one ordinary foe: no boss, elite, swarm copy, or large or greater foe.
   const big=new Set(RIG.manifest.enemies.big),common=e=>!e.boss&&!e.elite&&!e.p.greater&&!big.has(e.rig)&&!G.swarm;
@@ -3959,7 +3999,7 @@ async function regionRun({odds,build,end,stuck,minutes}){
   hitHero=(amount,src)=>{const hp=G.hp;killer=src?.rig??meter?.rig??null;contact(amount,src);if(G.hp<hp){band().hits++;band().lost+=(hp-G.hp)/stats.maxHp}};
   killEnemy=e=>{
     const b=band();kill(e);if(!e.dead)return;b.kills++;
-    if(e.plain){b.n++;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
+    if(e.plain){b.n++;b.aim+=e.aim||0;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
   };
   die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),boss:G.enemies.find(e=>e.boss)?.rig,lvl:S.lvl});fall()};
   const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
@@ -3968,8 +4008,8 @@ async function regionRun({odds,build,end,stuck,minutes}){
   for(;frame<30*60*minutes&&G.dist<end&&since<stuck;frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
-      seen.add(e);e.plain=common(e);
-      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg};bosses.push(fight)}
+      seen.add(e);e.plain=common(e)&&!e.fodder;
+      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
@@ -4002,6 +4042,7 @@ async function regions(page,base){
       await tab.addInitScript(install,job.seed*7919+17);
       await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
       await tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+      if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
       const run=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits});
       if(errors.length)throw Error(job.name+" seed "+job.seed+": "+errors[0]);
       runs.push({...job,...run});
@@ -4018,9 +4059,9 @@ async function regions(page,base){
       const boss=all.map(r=>r.bosses.filter(f=>f.at===i*500)).filter(f=>f.length);
       return {m:i*500,runs:here.length,lvl:mid(here.map(r=>r.marks[i].lvl)),dmg:mid(here.map(r=>r.marks[i].dmg)),hp:mid(here.map(r=>r.marks[i].hp)),min:round(mid(here.map(r=>r.marks[i].min))),
         // Totals below cover the 500 m after the mark, replays included.
-        killsPerKm:round(sum("kills")/Math.max(1,b.length)*2),xpPerRun:round(sum("xp")/Math.max(1,b.length)),deaths:round(sum("deaths")/Math.max(1,b.length)),ttk:round(sum("ttk")/sum("n")),
+        killsPerKm:round(sum("kills")/Math.max(1,b.length)*2),xpPerRun:round(sum("xp")/Math.max(1,b.length)),deaths:round(sum("deaths")/Math.max(1,b.length)),ttk:round(sum("ttk")/sum("n")),kill:round(sum("aim")/sum("n")),
         foeHp:round(sum("foeHp")/sum("n")),foeDmg:round(sum("foeDmg")/sum("n")),foeXp:round(sum("foeXp")/sum("n")),hitShare:round(sum("dmgShare")/sum("n")),
-        boss:boss.length?{runs:boss.length,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
+        boss:boss.length?{runs:boss.length,gate:boss[0][0].gate||undefined,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
     });
     return [name,{best:all.map(r=>r.best).sort((a,b)=>a-b),deaths:mid(all.map(r=>r.falls.length)),level:mid(all.map(r=>r.lvl)),stops:all.map(r=>r.stop).join(" "),rows}];
   }));
