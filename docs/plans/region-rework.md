@@ -149,7 +149,7 @@ The last hero gets points anyway: the first death spends them automatically.
 
 ### First 4 km in the game
 
-REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "Before" is main without REG-01 and REG-02. Pools and boss order are still today's, so REG-03 and REG-04 must measure again.
+REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "Before" is main without REG-01 and REG-02. Measured before the REG-03 pools and REG-04 bosses.
 
 | | Before | Now |
 |---|---:|---:|
@@ -161,13 +161,13 @@ REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "
 | 1 km boss, dodges half: first-try wins, median try | 10 of 12, 1 | 5 of 12, 2 |
 | 1 km boss, never dodges | 10 of 12, 1 | 0 of 12, 6.5 |
 
-- **The 1 km wall works,** with Dusk Wyrm in that spot until REG-04. A perfect dodger beats it first time.
-- **Bosses from 1.5 km are easy.** All use the mini-boss numbers, and nearly every run wins first time. The gate numbers wait for REG-04.
+- **The 1 km wall works,** with Dusk Wyrm in that spot then. A perfect dodger beats it first time.
+- **Bosses from 1.5 km were easy.** All used the mini-boss numbers. REG-04 [replaced them](#boss-schedule-in-regions-12).
 - **The sharpest step is at 1 km.** For the half-dodging hero ordinary foes go from 0.4 s to 2.2 s to kill, back to 1.3 s by 1.5 km.
 - A type without a home region yet uses the row it stands in. A type from an earlier region keeps its own.
 - Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
 
-**With the REG-03 pools** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp joined. A rerun with it for two heroes gave the same levels and ×1.12 at 4 km.
+**With the REG-03 pools, before REG-04** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp joined. A rerun with it for two heroes gave the same levels and ×1.12 at 4 km.
 
 | Dodges half | Before | Now |
 |---|---:|---:|
@@ -178,7 +178,7 @@ REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "
 | 1 km boss: first-try wins | 5 of 12 | 9 of 12 |
 
 - **The gentle test passes at 2 and 4 km** for all four heroes. The largest step is ×1.25, for the half-dodging hero at 4 km.
-- **The 1 km wall got softer** for the half-dodging hero, though nothing about the boss changed. With 12 seeds that may be chance. The heroes who never dodge or never spend points still lose every first try. REG-04 replaces this boss and must measure it again.
+- **The 1 km wall got softer** for the half-dodging hero, though nothing about the boss changed. With 12 seeds that may be chance. The heroes who never dodge or never spend points still lose every first try. REG-04 replaced this boss and [measured it again](#boss-schedule-in-regions-12).
 - **1.5 to 2 km is now the slowest stretch of region 1,** because half its foes are bruisers who block.
 
 ## Bosses
@@ -188,7 +188,7 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 - Two-area regions: mini-bosses at +0.5 and +1 km, gate at +2 km.
 - Three-area regions: mini-bosses at +1 and +2 km, gate at +3 km.
 - Starting stats, on top of the boss's own multipliers: mini-boss 5× health and 2.2× damage of its region row, gate 20× and 12×. XP is 25× and 40× the row. Today's 3.5× and 1.3× with a 6× and 1.6× gate never stopped a hero in the trial.
-- A living boss already blocks the road, so a gate needs no new lock or save field.
+- A living boss blocks the road, so a gate needs no lock or save field. The save keeps a distance just before a boss that still stands. Before REG-04 a reload in the fight skipped it.
 - After most boss deaths the 500 m replay is ordinary fights that give XP, not the previous boss again.
 
 | # | Mini-boss | Mini-boss | Gate boss |
@@ -203,9 +203,37 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 | 8 | Blood Harbinger | Rift Manticore | Eclipse Devourer |
 | 9 | Prism Scorpion | Hollow Gaze | Veiled Seraph |
 
-All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight.
+All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight (owner approved, 2026-12-22).
 
 **Gate test** · Over at least 12 seeds, an on-curve hero loses the first try in most runs and the median win comes on try 2–5, with respec, gear or levels between tries. A strong, dodging player may win first time.
+
+### Boss schedule in regions 1–2
+
+In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). There is no boss at 1.5 or 3.5 km. Height is in hero heights. Damage is for one ordinary blow, before guard.
+
+| At | Boss | Height | Health | Damage | XP | First-try wins, dodges half | Median try |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 500 m | Iron Boar | 2.0 | 320 | 14 | 250 | 12 of 12 | 1 |
+| 1 km | Gale Chimera | 2.4 | 1,220 | 45 | 1,220 | 5 of 12 | 2 |
+| 2 km, gate | Ogre Brute | 3.0 | 4,000 | 266 | 1,600 | 0 of 12 | 4 |
+| 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
+| 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
+| 4 km, gate | Orc Warchief | 5.0 | 7,616 | 389 | 2,464 | 4 of 12 | 2.5 |
+
+Same runs, first-try wins and median try of the other heroes:
+
+| Hero | 500 m | 1 km | 2 km gate | 2.5 km | 3 km | 4 km gate |
+|---|---:|---:|---:|---:|---:|---:|
+| Dodges everything | 12, 1 | 12, 1 | 12, 1 | 12, 1 | 12, 1 | 10, 1 |
+| Never dodges | 11, 1 | 0, 6.5 | 0, 3 | 11, 1 | 12, 1 | 0, 9.5 (2 never won) |
+| No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
+
+- **Both gates pass the gate test** for the hero on the curve, the one who dodges half.
+- **1 km was still too soft with Gale Chimera's old power** (1.48): 16 first-try wins in 36 runs. At 1.7 it is 12 in 36, so two runs in three need another try.
+- **The mini-bosses at 2.5 and 3 km are easy.** Nearly every hero wins first time.
+- **The 4 km gate is a hard wall for a hero who never dodges.** Two of 12 runs gave up there.
+- Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
+- **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
 
 ## Ranks
 
@@ -218,6 +246,6 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
+- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
 - Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

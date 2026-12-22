@@ -31,9 +31,9 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
 | 12 km | Frost Harrow retains priority. The next eligible ordinary wave introduces the Quarry foes. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
-| 14 km | Ogre Brute | Legacy rotation preserved. |
+| 14 km | Hollow Gaze | Legacy rotation preserved. |
 | 14.5 km | Iron Behemoth | 1 mark. Quarry Blow can be learned with Sunder 3. |
-| 15 km | Dusk Wyrm | 1 mark total. The legacy cursor advances once. |
+| 15 km | Veiled Seraph | 1 mark total. The legacy cursor advances once. |
 | 15.5 km | Stone Giant | 2 marks total. |
 | 16 km | The Colossus | 5 marks total before spending. Guaranteed unowned regular armour if available, separate Primordial Giant roll. Giant’s Palm can be learned with Shockwave 3. |
 
@@ -42,7 +42,7 @@ The firstBlock fixture advances to each crossing and checks an actual rendered b
 | Next crossing | Encounter | Progress after the win |
 |---|---|---|
 | 16.5 km | Frost Wyrm | 6 marks total before spending. Ice Mantle opens with Bulwark 4. |
-| 17 km | Wraith Knight | 6 marks. One legacy encounter consumed. |
+| 17 km | Dune Serpent | 6 marks. One legacy encounter consumed. |
 | 17.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
 | 18 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
 

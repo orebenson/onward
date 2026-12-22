@@ -44,13 +44,14 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km and that the old scaling still runs after it. `smoke` compares the fixed stats in Practice with Rig Studio.
+- `regionBosses` checks the boss schedule, sizes and Bestiary distances, then meets each region boss through a campaign save: a reload during the fight, a death, the grave, a reload, the retry, the win and the next crossing, with no boss at 1.5 and 3.5 km.
 - `regionFoes` checks that a rig marked held never spawns, that the Bandit Bruiser's wheel blocks between blows only, that a Goblin Sapper killed in time never explodes, and one hit and one dodge each for the marksman, bruiser, sapper and outrider.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
 - `darkness` checks the world darkness curve, that the opening areas stay light, and samples rendered sky brightness in the first meadow and the ones nearest 8, 14 and 25 km.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
 - `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.
-- `boundaries` checks travel and combat at fixed stats across four kits and the 27th boss rollover.
+- `boundaries` checks travel and combat at fixed stats across four kits and the bosses at 13.5 and 14 km.
 - `death` checks the 500 m setback, boss reset, that the starter kit leaves no grave, auto-spend of unspent points and the floor at 0 m.
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
 - `rarities` checks nine tiers, bounded stats, ownership and source isolation.
@@ -119,7 +120,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
 - `graveMarker` turns on the fixture-only grave marker (`G.graveMarker`) and checks it is absent without the flag, shows the nearest distance and stacked count, and clears on recovery.
 - `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation. It then plays a chapter boss death and a stacked field death from a campaign save, reloading after each, and checks the pending boss, the 500 m retry and that gear is wearable without graves.
-- `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
+- `dragon` (13,000 m, 5×), `knight` (9,000 m, 4×), `eye` (14,000 m, 5×), `angel` (15,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
 
 These are targeted feature checks. They read internal state and dispatch synthetic input through DOM handlers. They do not measure human reaction time, progression balance, touch target placement or visual quality.
 
