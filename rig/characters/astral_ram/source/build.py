@@ -155,4 +155,33 @@ with sync_playwright() as driver:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0,0,0]
     browser.close()
+# The stifle folds over the anchored hock, then straightens as the ram bounds.
+# At full extension the muzzle (215,120) lands at x=191 after the standard
+# pounce offset (14 / .75). The game adds its existing rush distance.
+rig['motion'].update(hump=[.75,2,6.37],neck=[1.2,2,32.93], ear=[4,5,0],
+                     jaw=[.9,1,-11],ruff=[1.6,3,0],tail=[5,9,0])
+rig['prepare']=dict(hind_hock=-16,back_hock=-11,fore_hock=8,front_hock=7,
+                    hump=-3,neck=24,ear=-16,jaw=9,tail=-18)
+rig['acts']=dict(
+    idle=dict(lag=dict(ear=.55,tail=.7,ruff=.35), breath=dict(ruff=.018,hump=.012),
+              track=dict(head=.19)),
+    charge=dict(rests='neck',track={},swell={},
+                at=[0,.16,.34,.68,.8,.93,1,1.13,1.54,2],
+                turn=dict(hump=[0,-2,-2,-3,0,4,6.37,5,2,0],
+                          neck=[0,-6,14,24,26,30,32.93,30,8,0],
+                          head=[0,-3,2,1,0,0,0,0,-4,0],
+                          jaw=[0,3,6,9,2,-8,-11,-9,4,0],
+                          ear=[0,8,-9,-16,-17,-20,-21,-15,3,0],
+                          tail=[0,7,-11,-18,-9,16,19,10,-5,0],
+                          ruff=[0,2,5,6,4,-4,-7,-3,4,0],
+                          hind_hock=[0,-2,-7,-16,-10,6,9,6,-4,0],
+                          back_hock=[0,-1,-5,-11,-8,4,7,5,-3,0],
+                          hind_thigh=[0,4,12,24,14,-8,-12,-10,6,0],
+                          fore_hock=[0,3,6,8,6,-7,-10,-8,4,0],
+                          front_hock=[0,2,5,7,5,-4,-6,-5,3,0])),
+    stagger=dict(at=[0,.25,.64,1],swell={},
+                 turn=dict(neck=[0,-12,3,0],ear=[0,18,-4,0],jaw=[0,9,3,0])),
+    defeat=dict(at=[0,.23,.72,1],swell={},
+                turn=dict(hump=[0,-3,5,6],neck=[0,-10,27,32],
+                          jaw=[0,5,-4,-10],tail=[0,-12,16,20],ear=[0,7,21,24])))
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')

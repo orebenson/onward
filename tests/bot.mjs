@@ -3337,7 +3337,21 @@ async function abyssFoes(){
         const tip=RigDetail.point(rig,"hook",[176,181],{clip:"strike",amp:1,beat:1});
         check(Math.hypot(tip[0]-end[0],tip[1]-end[1])<.1,"Hook missed the fixed G4 contact");
       }
-      if(id==="astral_ram")check(e.lowered,"Horns not lowered");
+      if(id==="astral_ram"){
+        check(e.lowered,"Horns not lowered");
+        const rig=RIG.chars[id], pose={clip:"strike",amp:1,beat:1};
+        const [x,y]=RigDetail.point(rig,"head",[215,120],pose);
+        const end=rigPt(id,"strike"), shift=actorShift(e,1,G.t,false);
+        check(Math.hypot((x-end[0])*foeScale(e)+shift.e*e.size-RAM_RUSH,
+                         (y-end[1])*foeScale(e)+shift.f*e.size)<1,"Ram muzzle missed rush contact");
+        for(const beat of [0,.34,.68,1,2]){
+          for(const foot of ["hind","back","fore","front"]){
+            const base=[rig.bones[foot][0],190];
+            const [u,v]=RigDetail.point(rig,foot,base,{...pose,beat});
+            check(Math.hypot(u-base[0],v-190)<.01,foot+" shifted at "+beat);
+          }
+        }
+      }
       while(e.atk<e.wind*.65)advance(.02);
       if(id==="reef_widow")check(e.coils===2,"Second coil");
       if(id==="lantern_eel")check(e.flashed&&G.fx.some(f=>f.k==="flash"),"No flash");
