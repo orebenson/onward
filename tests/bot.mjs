@@ -1159,6 +1159,7 @@ async function boss({name, distance, rig, expectedHeight}) {
   summon = () => {}; // the half-health adds land their own blows between the boss's beats
   renderStats();
   G.hp = stats.maxHp;
+  if (distance > CHAPTER_START) S.chapter = chapterState({cleared:1, last:CHAPTER_START}); // past the first chapter boss
   G.dist = distance - 1;
   G.nextBoss = distance;
   G.nextSpawn = distance + 20;
