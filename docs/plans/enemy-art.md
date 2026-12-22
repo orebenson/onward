@@ -321,3 +321,9 @@ The abyssFoes scenario checks that the muzzle meets the unchanged rush contact p
 [Phone sequence](../../rig/reviews/art-30.png) · One row per phase, with the last image showing the full reveal. Two chained lashes of three joints end in ribbed suckers, four webbed anchors carry the mantle, and layered lids surround the eye. The effects no longer draw a second, enlarged limb over the rig.
 
 The worldFive scenario samples the rig on the live attack clock. Each lash tip lands within 5 rig units of the hero at its own damage beat, with its pad level on y=176, and returns to the same spot after recovery. Hit times, warnings and the one-second gap between the two limbs are unchanged.
+
+## Drowned Idol (ART-24)
+
+[Phone sequence](../../rig/reviews/art-24.png) · Phase one shows the anchor hauled up and dropped. Phase two shows the chain-bound fist and then the tide. The last images show the hit flash and the reveal. Both arms are solved to the anchor and the fist, so each stays flat on the road until its own blow. The falling weight drags the shoulder down, the head tips back as water gathers, and the mask spills it on the tide beat. The effects no longer draw a second, enlarged arm or chain.
+
+The idolTide scenario samples the live attack clock. The gem or the links land within 2.5 rig units of the hero on each beat with both ends of the base level, each rises at least 15 units first, and each returns to its resting spot. Warnings, hit times and the fixed ground line are unchanged. Frame cost was not measured.
