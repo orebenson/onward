@@ -254,7 +254,7 @@ Same runs, first-try wins and median try of the other heroes:
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
 - **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km.
-- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The other rows and heroes above are from before that. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
+- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1 and 2 km numbers. The table of other heroes is from before both changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
 
 | 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
 |---|---:|---:|
