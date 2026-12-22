@@ -1,6 +1,6 @@
 # Playtest notes, 2026-12-21
 
-Owner's spoken notes from one playthrough (reached about 2,200 m), plus the design discussion that followed. Nothing here is built. Decided, Proposed and Open are kept separate, as in [game-design.md](game-design.md).
+Owner's spoken notes from one playthrough (reached about 2,200 m), plus the design discussion that followed. Nothing here is built. Decided, Proposed and Open are kept separate, as in [game-design.md](../game-design.md).
 
 ## Observations (raw)
 

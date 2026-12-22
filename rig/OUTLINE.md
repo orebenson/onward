@@ -8,7 +8,7 @@ Applies to newly authored characters. Preserve the original 18 and their source 
 
 ### Reference quality floor
 
-Compare static artwork to the existing [Dusk Wyrm](characters/dusk_wyrm/assembled.png) and [Wraith Knight](characters/wraith_knight/assembled.png). The first carries its design from layered skull and teeth through rib gaps, wing membranes and talons. The second carries it from inset visor through overlapping pauldrons, chain fastenings, blade inlays and stepped greaves. Require equivalent visual richness across the figure and every combat crop, while keeping the creature original. Use both for hybrid designs. Do not copy their parts or use a bone-count target. The [code checks](../docs/game-design.md#intricacy-checks-in-the-generation-pipeline) supplement this rule.
+Compare static artwork to the existing [Dusk Wyrm](characters/dusk_wyrm/assembled.png) and [Wraith Knight](characters/wraith_knight/assembled.png). The first carries its design from layered skull and teeth through rib gaps, wing membranes and talons. The second carries it from inset visor through overlapping pauldrons, chain fastenings, blade inlays and stepped greaves. Require equivalent visual richness across the figure and every combat crop, while keeping the creature original. Use both for hybrid designs. Do not copy their parts or use a bone-count target. The [code checks](../docs/plans/enemy-art.md#intricacy-checks-in-the-generation-pipeline) supplement this rule.
 
 ### Generate the structure before the motion
 

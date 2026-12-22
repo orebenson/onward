@@ -1,0 +1,24 @@
+# Engineering notes
+
+How the game code fits together. Working rules are in [AGENTS.md](../AGENTS.md).
+
+- `index.html` loads ordered classic scripts from `src/game/`. Preserve the order. No build step. GitHub Pages serves `main` from `/`.
+- `rig/rig/manifest.json` connects the rigs to the game. It is generated, so never hand-edit it. Hero and enemies come only from rig characters.
+
+## Rig wiring
+
+- See `src/game/rig.js` and `src/game/gear.js` (`RIG`, `rigInit`, `rigLoad`, `rigDraw`, `rigExtent`, `lookSanitize`, `renderLook`). It lazily loads the manifest, `master.json` and each character's `rig.json` and parts.
+- GEAR tab (second of two tabs; code name `look`): one scrolling row per slot present in the manifest (weapon, shield, helmet, armour, body; the head always follows the body, there is no head row). Picks are saved in `S.look`. Weapon, armour, helmet and shield pieces carry rarity stats (`gearStats`, added in `calc()`); bodies are cosmetic.
+- Enemies are rig characters flagged `"enemy": "small"` or `"big"` in `rig.json`; the generated manifest lists them under `enemies` and keeps them out of the GEAR tab. Normal enemies unlock by distance from `small`. Bosses rotate in unlock order from `big`. The generated combat map contains tuning and timing. Practice must never modify campaign saves. Use `enemyScale` in [enemies.js](../src/game/enemies.js) for gameplay and Studio. Rigs without custom motion share the hero skeleton and stay at 1× even in swarms. Custom creatures use authored proportions. Bosses use measured heights against the bare Samurai and the camera widens around the ground line. Rebuild Rig Studio after changing these functions or the rig bounds. Hero default is `samurai`.
+- Collisions: reach and hit contact come from the art (`strikeFront`, `bodyFront`, `heroReach`, `meleeRange`). Weapon contact points are `manifest.tips`, measured by `rig/tools/assemble.py`; do not hand-tune reach constants. Hits are sampled on the game clock (`strikePoint`, `heroTip`), never read back from drawing; see the [timing contract](#timing-contract).
+- Code-drawn character art is removed (no `drawHero`, `CHARS`, `#sheet`/`#generator`). Do not reintroduce it; if the rig has not loaded, nothing is drawn.
+
+## Timing contract
+
+All times are game-time seconds. Drawing reads these and decides nothing.
+
+- `attackBeat(e)` gives the beat in progress or null: `beat` index, `start`, `at` (blow due), `from` and `until` (contact interval) and `windup` from 0 to 1. `start`, `at`, `from` and `until` are on `e.atk`, the time since the windup began.
+- `strikePoint(e,atk)` gives the lane position of the weapon tip or leading limb at that moment. `actorShift` holds the drawn body movement and is shared with `drawEnemy`, so change it there, never in one place only. `heroTip(a)` and `heroSwing(a)` do the same for the hero.
+- `e.result` is the single outcome of the latest beat: `beat`, `time` on `G.t`, `outcome` and the contact point `x`, `y` when sampled. Outcomes are `hit`, `dodge`, `blocked` (no HP lost), `miss`, or `launched` until that beat's projectile lands. It clears when the next attack begins.
+- Ordinary melee waits up to 0.2 s for contact, then misses. Casts, including every chapter phase, signature moves, shots, ground slams, explosions and greater foes still resolve exactly on the beat with their existing reach. ART-03 can draw from `attackBeat` without changing that.
+- Limb rigs whose contact pose falls short of their own stance get the shortfall credited (`limbCredit`). Thunder Revenant is the largest at about 36 px. A rebuild that reaches its stance needs no credit.

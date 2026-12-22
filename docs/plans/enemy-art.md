@@ -1,0 +1,183 @@
+# Enemy art plan
+
+Tickets: [art queue](../tickets.md#art-queue) and [legacy art queue](../tickets.md#legacy-art-queue).
+
+## Full enemy and boss art rework
+
+**Direction** · Use Terraria as a reference for intricate silhouettes, moving anatomy, material detail, phase transformations and memorable attack rhythms. Keep Onward's own designs and readable outlines. Each crop should show what is alive, where the weight rests and what is about to strike. A player should be able to recognise a boss from a close-up of the attacking limb. Keep the ground fixed and the hero, target and warning clear.
+
+**Diagnosis at R5** · The 27 assembled rigs have 4–10 parts each. Several limbs and entire heads are single cutouts. In `enemy-combat.js` the focused pose is forced to zero. `drawChapterTell` and `drawWorldStrike` in `effects.js` independently enlarge and translate images of parts. The G3 and G4 change logs also record that six opponents were recoloured from G1 and G2. Of those six, prioritise Thorn Elder and Reef Widow after the pilots. Compare both against their donors as black silhouettes at gameplay size. Extra texture alone would leave the underlying problems visible. Solve motion, contact, framing and surface detail together.
+
+1. **V0 · Shared rig and generation checks.** Capture the current 27 at phone size and mark the planted joint, active socket, damaging frame and reveal. Extend the creature rig, assembler, validator and Studio to support parented pivots, chained segments, bounded idle motion, per-phase layer swaps and separate close-detail layers anchored to the same bones. Choose detail resolution from actual pixels occupied by the crop. Load high-detail parts for the current encounter on demand and release them after exit. Preserve old rigs until migrated. Measure startup bytes, peak memory and frame times on the same phone before and after. Include a missing-detail fallback to the ordinary rig and a deterministic pose scrubber in Studio.
+2. **V1 · Colossus pilot, counts as W1 art.** Replace the frozen pose with a sequence driven by GAME-01b's shared combat clock. An ankle flexes under weight, overlapping greaves shear apart, tendons draw articulated fingers into a fist, the planted wrist buckles, the jaw drops and the chest opens around a suspended beating heart. Build oversized rivets, chipped bevels and moving dust seams that stay sharp in the crop. Keep damage visible through later phases and the collapsing full-body reveal. The wrist must remain connected as the fist travels. Use the same transforms for the rendered fist, contact, warning and hit spark. Keep one HP pool through all four phases.
+3. **V2a · Reed Hydra pilot, counts as G2a art.** Give each neck a different chain of vertebrae, jaw hinge and throat sac. The inactive head tracks the hero and the striking neck compresses, extends and recoils. Change overlap order as the necks cross. A clipped fang or a decorative rear head cannot deal a second hit.
+4. **V2b · Frost Wyrm pilot, counts as L3 art.** Connect the planted coil to overlapping ice scutes, a flexing tail fan, hinged jaw and illuminated throat. Show frost climbing the throat before the breath, a contracting chest at release and ice shedding on stagger. Keep the tail-to-jaw handoff at grounded reach. Verify cancellation midway through the charge.
+
+**Per-creature delivery** · Each named entry below is one further art ticket. The original IDs in parentheses identify shipped encounters. Each design must pass all six static tests in the rig guide before motion work. These 24 tickets plus the three pilots cover all 27 existing expansion opponents. Keep the existing rig ID, save keys, unlocks, rewards, attack counts and timing unless a separate balance ticket changes them. For staged art, use internal fixtures only. Check fifthBlock and the preceding route before moving the legacy fallback assertion to sixthBlock at R6. Retain the G4 pool through R6. Start from anatomy and a silhouette sketch in the shared rig. Redraw the major masses and joints, add occluded anatomy behind moving parts, close-up material detail, eye or breathing motion, anticipation, contact, recovery and a distinctive stagger or defeat. Preserve local damage in later phases. Use shared world motifs for scenery and shared effects for dust, water, sparks and projectiles. Retire the old detached attack path as each rig migrates.
+
+| Art ID | Creature | Defining reconstruction and movement |
+|---|---|---|
+| ART-07 (G1a) | Quarry Guard | Layered quarried plates, leather suspension and a chipped pick. Shoulders lift before the pick arcs through both grips. |
+| ART-08 (G1b) | Bell Knight | Openwork bronze bell, swinging clapper and chain mail. Show two separate clapper contacts before the lance thrust. |
+| ART-09 (G1c) | Cinder Drake | Folding sail ribs, expanding chest and split jaw. Ember light runs from the ribs to the muzzle before the cone. |
+| ART-10 (G2b) | Coil Archer | Stacked coils carry an armoured torso. Bend bow limbs under a taut string, then release the nocked arrow from the drawn tip. |
+| ART-11 (G2c) | Root Ox | Braided root horns and independently loaded shoulders. Two planted hoof scrapes lead into a low, heavy charge. |
+| ART-12 (G3a) | Thorn Elder | Twisting bark fingers part around a pulsing bud. Petals fold shut on interruption. |
+| ART-13 (G3b) | Crown Sentinel | Offset layered pauldrons, articulated visor and two-handed grip. Separate the shoulder feint from the committed chop. |
+| ART-14 (G3c) | Bronze Herald | Engraved shield bosses and hinged forearm straps. Brace behind the shield and drive the bash through the planted foot. |
+| ART-15 (G4a) | Reef Widow | Coral sockets, alternating jointed legs and serrated hook. Show tension passing along the hook limb before release. |
+| ART-16 (G4b) | Lantern Eel | Curved spine, transparent fin rays and luminous organs. Light travels from lure to gills before the pulse. |
+| ART-17 (G4c) | Astral Ram | Segmented spiral horns, star inlays and a fleece mantle. Horns dip as hind legs compress and push off. |
+| ART-18 (L1) | Iron Behemoth | Sliding piston sleeves, hoses and pressure valves. A seized knee vents before paired hammers recoil independently. |
+| ART-19 (L2) | Stone Giant | Separate stone phalanges grip the boulder. Pebbles escape before release and fingers drag through the return sweep. |
+| ART-20 (L4) | Infernal Titan | Basalt heel plates separate over lava seams. Pressure rises through the arm, the fist embeds, then a fissure erupts. |
+| ART-21 (L5) | Abyssal Spider | Eight alternating leg chains, layered abdomen and folding fangs. Web tension and two distinct jaw closures cue bites. |
+| ART-22 (L6) | Mountain Troll | Scarred knuckles, rope-bound club and rolling shoulders. The elbow absorbs the slam and drives a weighted backswing. |
+| ART-23 (L7) | Thunder Golem | Sliding conductive rings and an exposed capacitor. Visible arcs step between rods before crossing the chest. |
+| ART-24 (L8) | Drowned Idol | Barnacle-covered masonry and individually tensioned links. The anchor pulls the shoulder down and water drains through its mask. |
+| ART-25 (L9) | Solar Sphinx | Flexing paw pads, retracting claws and articulated sun discs. A harmless feint precedes the real lens alignment and beam. |
+| ART-26 (L10) | Hollow Moon | Fractured crust around a nested iris. Orbiting fragments cast shadows as the lens closes, keeping HUD contrast intact. |
+| ART-27 (W2) | World Serpent | A continuous spine drives overlapping scales behind the foreground coil. The return ripple reverses, fang embeds and venom sac empties. Unwind across distant valleys. |
+| ART-28 (W3) | Living Mountain | Integrate forests and strata into moving fingers, chin and spine. Roots stretch over the widening fault. Reveal the mountain range settling. |
+| ART-29 (W4) | Eternal King | Articulate the sword grip, signet hand and crown segments. Cloth and chain lag behind the leaning throne. The decree draws breath and the crown fractures on defeat. |
+| ART-30 (W5) | Abyssal One | Tapered tentacle chains compress individual suckers. Transfer weight between anchored limbs. Open layered eyelids and drain water to reveal the complete seabed creature. |
+
+**Future designs** · Four new creatures ship under G5, W7, W8 and W9. Build Ash Wyvern with folding wing spars, The First Dragon with a chest-to-throat ignition chain, The Devourer of Worlds with a layered consuming maw and The First Being with eight individually moving seals. Apply the complete generation checks to all four. W6 uses the shared Hollow Gaze rig.
+
+**Acceptance for every art ticket** · Review side-by-side gameplay clips at 390×844 of idle, anticipation, impact, recovery, interrupted attack, transition and defeat where applicable. Include one comparison with the camera locked and particles hidden. Movement must remain legible in silhouette. Reject visible gaps, detached limbs, stretched or blurry edges, static crops behind moving overlays, sliding feet, warning occlusion and decorative hits. Verify a short grounded weapon and long flying weapon, normal and reduced effects, muted cues, pause, stagger, defeat mid-cast and reload. Record contact frame versus damage frame, peak memory and frame-time change. Rebuild and validate from `rig/`, inspect boss poses and Studio Moves, and run relevant bot scenarios before merging. Check for extra hitboxes from detail layers at ART-31 and again as each new creature ships.
+
+## Intricacy checks in the generation pipeline
+
+**Enforced for new and changed large rigs.** Use [Dusk Wyrm](../../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
+
+- **ART-00** freezes reference stills and measured ranges. Compare [R5 Frost Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/frost_wyrm/assembled.png) and [R5 Eternal King](../../rig/characters/eternal_king/assembled.png) as known under-detailed controls. Pin all four to baseline commit `2e3ff20` so redesigning them cannot silently move the benchmark. Include organic, armoured and unusual silhouettes in calibration. Keep reference versions explicit and reproducible offline.
+- **ART-00b** adds a shared preflight to the existing creature rig pipeline. `rig/tools/author.py` only maps humanoid donors. Creature source cutouts enter through `render()` and `build()` in `rig/tools/assemble.py`. Expose draft diagnostics there and reuse the same checks from `rig/tools/validate.py`. Score neutral composites at equal occupied height, at phone scale and in each actual phase crop. Mask background and outer outline. Measure internal boundaries that survive downsampling, distinct nested shapes and how widely detail is distributed across occupied regions. Compare greyscale and silhouette similarity against earlier rigs to catch recolours. Test noisy textures, outline inflation, tiny decorations and identical art divided into more parts. Never award points for bone count, animation, particles or file size.
+- **ART-00c** calibrates per-measure limits from the reference renders and records measured values, thresholds and false positives. No arbitrary minimum part count or single density score. Both references must pass. Both sparse controls must fail for insufficient interior construction even when animated or subdivided. A recolour must fail originality. Require the weakest gameplay crop to pass independently. A dense patch on a crown cannot compensate for a blank torso. Keep warnings for unchanged legacy sources until each migrates. New or changed large art cannot bypass the gate by changing pool labels.
+- **Failure path** · Stage outputs before writing the manifest, assembled images or Studio. Exit nonzero on failed checks, identify the region and comparison image, preserve the last passing build and let the generating agent redraw the source and rerun. The present assembler combines supplied artwork and cannot invent a better illustration. The agent also assesses the six semantic criteria against the images because pixel statistics alone cannot certify intentional design. No owner approval, automatic threshold relaxation or manual pass flag. Test stale evidence, partial failures, a corrected redraw and identical results on rerun.
+
+## ART-00 baseline at R5
+
+Measured from the [R5 source tree](https://github.com/orebenson/onward/tree/2e3ff20/rig/characters). Freeze the four assembled images below by commit and SHA-256 prefix. Use the same files from that checkout offline. The two sparse controls must stay pinned as their live replacements change.
+
+| R5 still | SHA-256 prefix | Interior contrast at 192 px / 96 px | Observation |
+|---|---|---|---|
+| [Dusk Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/dusk_wyrm/assembled.png) | 494cc8467971 | 66.8% / 89.6% | Readable struts, individually fitted teeth and gaps between ribs even at small scale. |
+| [Wraith Knight](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/wraith_knight/assembled.png) | 6f67c499e416 | 57.2% / 79.7% | Bevels, chain crossings and segmented greaves distribute detail beyond the visor. |
+| [Frost Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/frost_wyrm/assembled.png) | b40500aa82c3 | 26.4% / 43.7% | Long flat stretches of neck between the head and coil. |
+| [Eternal King](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/eternal_king/assembled.png) | 48aba5ffb6dc | 17.9% / 29.5% | Unbroken panels occupy most of the throne and robe. |
+
+For the contrast probe, crop the RGBA composite to its alpha bounds. Resize to the given height with Lanczos, rounding proportional width. Keep pixels with alpha above 246 throughout a centred 7×7 window. Report the percentage whose 3×3 greyscale range is at least 56 on a 0–255 scale. This measures surviving boundaries. Noise or a thick internal outline can also score highly, so never accept a rig on contrast alone.
+
+[**Portrait baseline**](../../rig/reviews/art-00.jpg) · Rows run left to right in alphabetical rig ID order, with each reveal after its phase crops. Chromium at 390×844, 12 greater preparations, 36 chapter phase preparations and 15 full reveals. Use a stationary starter at 15 km with an empty lane in an isolated fixture, force one actor, use hero reach minus two for greater spacing, and start each chapter phase at its declared HP threshold. Capture 62% of the first windup and 36 updates of 1/30 s after defeat. Keep combat zoom and HUD. This checks framing only. Use these observations with the matching [reconstruction briefs](#full-enemy-and-boss-art-rework).
+
+| Rig | Preserve | Rebuild first |
+|---|---|---|
+| Quarry Guard | Bent pick profile | Grip merges into pick. Separate collar, strap and hand. |
+| Bell Knight | Flared helm | Blank bell wall. Hollow the skirt and expose clapper. |
+| Cinder Drake | Serrated wing | Solid sail. Separate membrane panels and ribs. |
+| Reed Hydra | Paired jaws | Neck overlap hides the far throat. Separate both roots. |
+| Coil Archer | Wide bow arc | String bypasses hand. Connect nock and fingers. |
+| Root Ox | Horn sweep | Plain brow. Interlock root bands through the horn base. |
+| Thorn Elder | Raised bud | Guard chassis dominates. Replace boots with spreading buttress roots. |
+| Crown Sentinel | Visor slit | Bell outline dominates. Build an asymmetric layered crest. |
+| Bronze Herald | Round shield | Bell armour repeats. Expose the bracing arm behind a curved shield. |
+| Reef Widow | Hook tip | Archer torso dominates. Replace coils with a jointed reef carapace. |
+| Lantern Eel | Blue spines | Hydra-like paired heads. Build one flowing spine and suspended lure. |
+| Astral Ram | Yellow horn arc | Ox chest repeats. Separate fleece from the curling horn base. |
+| Iron Behemoth | Burning joint hub | Knee fills with rings. Expose piston and hoses behind the hub. |
+| Stone Giant | Boulder grip | Wrist crop reads as a gem. Carve knuckle recesses around it. |
+| Frost Wyrm | Curved ice spine | Tail crop becomes a stripe and jaw a dot. Give both interlocking scutes. |
+| Infernal Titan | Crown flame | Fist crop is a hot seam. Wrap it over articulated knuckles. |
+| Abyssal Spider | Tall leg arch | Needle and fang share white wedges. Distinguish sockets and barbs. |
+| Mountain Troll | Long reach | Elbow and club are rectangles. Add tendons and separate lashings. |
+| Thunder Golem | Coil crown | Chest becomes concentric circles. Build insulating rings around a recessed capacitor. |
+| Drowned Idol | Seated statue | Anchor and chain are thick curves. Expose link joins and rusted flukes. |
+| Solar Sphinx | Gold fan | Paw and chin become bands. Add recessed claws and split jaw plates. |
+| Hollow Moon | Broken crescent | Lens loses its position in a plain field. Nest shutters around the exposed pupil. |
+| The Colossus | Crowned lean | Ankles and knuckles lose anatomy. Carry the heart seal through articulated armour. |
+| World Serpent | Wide loops | Fang crop is flat gold. Build enamel ribs around a venom channel. |
+| Living Mountain | Ridge silhouette | Fault crop becomes a stripe. Expose tilted strata and buried roots. |
+| Eternal King | Seat and crown | Signet consumes the hand. Show fingers bearing the ring and an inset stone. |
+| Abyssal One | Central eye | Disc suckers and pupil lose scale. Add pleated lids and recessed rims. |
+
+## ART-00c gate calibration
+
+The line, coverage, weakest and contrast limits sit near the midpoint between the weaker reference and the stronger sparse control. Coherence and gradient reject noise, so they sit just outside the reference range. All must pass. There is no combined score. `Line` is the share of interior showing directional boundaries, `coverage` the share within three pixels of one, `weakest` the lowest coverage in a 3×3 cell, `coherence` the share of edges that keep a direction and `gradient` the share of fill that is not flat.
+
+| View | Measure | Dusk Wyrm | Wraith Knight | Frost Wyrm | Eternal King | Limit |
+|---|---|---:|---:|---:|---:|---:|
+| Full, 192 px | Line | 52.1 | 41.3 | 24.6 | 16.7 | 33 |
+| | Coverage | 96.6 | 93.7 | 71.8 | 51.7 | 83 |
+| | Weakest | 89.8 | 84.8 | 52.3 | 29.1 | 68 |
+| | Coherence | 78.3 | 75.4 | 88.0 | 81.8 | 65 |
+| | Gradient | 63.3 | 59.5 | 15.1 | 17.4 | 65 at most |
+| Phone, 96 px | [Contrast](#art-00-baseline-at-r5) | 89.6 | 79.7 | 43.7 | 29.5 | 62 |
+| | Weakest | 81.7 | 88.0 | 64.1 | 30.5 | 73 |
+| | Coherence | 57.9 | 53.6 | 77.0 | 68.6 | 46 |
+| Phase crop | Line | 28.7 | 25.5 | 19.2 | 11.7 | 22 |
+| | Coverage | 78.8 | 74.5 | 62.0 | 35.4 | 68 |
+| | Coherence | 82.8 | 79.0 | 96.7 | 91.0 | 70 |
+
+Crop figures for the references are the weakest 390×371 window at source resolution. For the controls, line and coverage are the strongest actual phase crop. Any enlargement above source resolution also fails.
+
+**Detail gain** · A redraw must raise phone contrast by 5 points and put new boundaries, where the old art had no tonal change, across 3% of the interior. Hue shifts, channel swaps and stronger contrast on 54 rigs added at most 1.6%. Other finished designs measured against seven rigs due a redraw added at least 4.6%.
+
+**False positives and limits of the measures** · Mire King, Sunbreaker and Veiled Seraph meet the full and phone limits as they stand, and so does The Colossus, though all 36 legacy phase crops fail. Weakest cell is not used on crops because one good Dusk Wyrm window scores 18.7. Nested shape counts were dropped because they did not separate references from controls at 96 px. In 840 noise trials on three sparse rigs, nothing up to 70% opacity passed. One of 210 at 85% opacity did. Neat repeated hatching and an old drawing that is both stretched and recoloured can fool the numbers. The agent must reject those by eye.
+
+## Legacy enemy audit
+
+**Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after all other active tickets and above every deferred item.
+
+**Decided · bosses and mini bosses only (owner, 2026-12-21).** Human-sized enemies are fine as they are. ART-32 to 39 and ART-41 to 48 are dropped and their ids are not reused. ART-40 and ART-49 to 71 remain (24 tickets).
+
+**Audit result** · The game has 75 enemies and bosses. 27 already have a rebuild ticket (ART-03 to 05 and ART-07 to 30). Of the other 48, 5 fit and 43 do not. The 43 are covered by 40 tickets, ART-32 to ART-71.
+
+**Method** · Every assembled still was inspected by eye, large and at phone size, beside the rebuilt Frost Wyrm and Reed Hydra, Dusk Wyrm and Wraith Knight. The ART-00 contrast probe agreed. At 96 px the four references score 80–90%, the other three that fit 72–77%, and everything that fails 66% or less. Outlines of the part files were compared to find reused art.
+
+| Creature | Verdict | Reason | Ticket |
+|---|---|---|---|
+| Briar Warden | Fits | Layered canopy, bark mask, stone fists and blossoms. Bark, leaf and stone read apart. | None |
+| Hollow Strider | Fits | Jagged outline, open ribcage, jointed-looking limbs and separate claws. | None |
+| Dusk Wyrm | Fits | Quality reference. | None |
+| Wraith Knight | Fits | Quality reference. | None |
+| Veiled Seraph | Fits | Feather rows, recessed veil, halo and glaive overlap clearly. The plainest of the five. | None |
+| Bandit Raider | Does not fit | Hero body in leather with a plain knife. Face, hair and blade are flat fills. | ART-32 |
+| Burrhog | Does not fit | Leaf quills are layered and charming. The face, belly and four stub legs are smooth fills with no joins. | ART-33 |
+| Ghoul | Does not fit | Large flat head with a few scar lines on the shared tunic. | ART-34 |
+| Goblin Scout, Goblin Archer, Goblin Shaman | Does not fit | One goblin head and body in three palettes. Hat and weapon are the only differences. | ART-35 |
+| Orc Warrior | Does not fit | Shares the Bandit Raider's armour outline. Flat head and a plain mace. | ART-36 |
+| Skeleton Guard | Does not fit | Smooth head with lines for a skull, human eyes, a tunic and a flat shield. No bones visible. | ART-37 |
+| Bandit Assassin | Does not fit | Shared tunic recoloured. Flat hood, mask and blade. | ART-38 |
+| Thorn Sentinel | Does not fit | Shared tunic in green with a leaf crown and a plain spear. | ART-39 |
+| Ogre Brute | Does not fit | Good stone silhouette. Fists and body are plain boulders with a few bolt marks, and the feet are blocks. | ART-40 |
+| Dire Wolf | Does not fit | Flat blue shapes with straight peg legs. No fur structure. | ART-41 |
+| Ash Reaver | Does not fit | Shared tunic with horns and a studded club. Skin and hair are single fills. | ART-42 |
+| Fire Wisp | Does not fit | Three shapes. The sparsest art in the field pool. | ART-43 |
+| Rime Guard, Rime Archer | Does not fit | Best of the hero-built foes, with layered helmets. Both reuse one skull, tunic, sleeves and boots. | ART-44 |
+| Frost Seer | Does not fit | Shared tunic in blue with a flat hat and hammer. | ART-45 |
+| Sun Knight | Does not fit | Shared tunic, with the Skeleton Guard's shield. Flat helmet band and wing. | ART-46 |
+| Moon Duelist | Does not fit | Shared tunic in purple. Hair, mask and sabre are flat. | ART-47 |
+| Salt Imp | Does not fit | Hero body with painted colour patches and a simple cudgel. | ART-48 |
+| Hollow Gaze | Does not fit | Strong eye. The shell is one dark mass, and the spikes and tendrils are flat with single accents. | ART-49 |
+| Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
+| Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
+| Sky Manta | Does not fit | Four parts. Smooth body and wings with accent lines. | ART-52 |
+| Dune Serpent | Does not fit | Coil is a flat oval and the hood a plain fan. No scales. | ART-53 |
+| Reef Tyrant | Does not fit | Broad flat claws and shell. Legs are thin spikes. | ART-54 |
+| Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
+| Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
+| Iron Boar | Does not fit | Five parts. Large empty mane and helmet, and stub feet. | ART-57 |
+| Amber Stag | Does not fit | Good beetle idea. The wing case and plates are flat and the three legs are identical spikes. | ART-58 |
+| Mire King | Does not fit | Strong face and teeth. The body and foreleg are smooth and unworked. | ART-59 |
+| Storm Roc | Does not fit | Wing is one jagged shape with a few lines. Round body, spiky feet. | ART-60 |
+| Prism Scorpion | Does not fit | Segmented tail reads well. The body is smooth, the legs merge and crystal appears only at the tips. | ART-61 |
+| Gale Chimera | Does not fit | Reuses the Iron Boar head and Storm Roc wing in teal. | ART-62 |
+| Cinder Basilisk | Does not fit | Reuses the Siege Tortoise shell and Dune Serpent head in orange. | ART-63 |
+| Thunder Revenant | Does not fit | Reuses the Bone Colossus skull on the Ogre Brute body and fists. Its reach also falls about 36 px short. | ART-64 |
+| Rift Manticore | Does not fit | Ember Drake head on the Prism Scorpion body, recoloured. | ART-65 |
+| Sunbreaker | Does not fit | Ogre Brute head on the Orc Warchief body and gear, recoloured. | ART-66 |
+| Abyss Leviathan | Does not fit | Dune Serpent with a Reef Tyrant claw and Ember Drake sail. | ART-67 |
+| Frost Harrow | Does not fit | Amber Stag body, Reef Tyrant claw and Storm Roc crest. | ART-68 |
+| Blood Harbinger | Does not fit | Storm Roc recoloured under the Bone Colossus skull. | ART-69 |
+| Tempest Hydra | Does not fit | Dune Serpent and Ember Drake heads on the Ember Drake body. | ART-70 |
+| Eclipse Devourer | Does not fit | Mire King head, Ogre Brute body and Reef Tyrant claws. | ART-71 |
