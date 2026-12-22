@@ -20,7 +20,7 @@ How to resume: [AGENTS.md](../AGENTS.md#resume-work). How tickets are ordered: [
 
 **Ready now, in order**
 
-1. **BUG-07** (P1, Sonnet) On opening the game, characters are invisible while art loads, then pop in mid-screen.
+1. **BUG-07** (P0, Sonnet) On opening the game, characters are invisible while art loads, then pop in mid-screen.
 2. **BUG-02** (P1, Opus) Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph.
 3. **REG-09** (P1, Opus) Playtest checkpoint.
 4. **ART-75** (P2, Opus) Flat bottoms (owner: all enemies need flat bottoms so they sit properly on the flat ground; some have curved bottoms).
