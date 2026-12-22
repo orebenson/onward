@@ -4,7 +4,7 @@ One row is one ticket and one PR. `node tools/tickets.mjs` reads these tables, c
 
 ## Rows
 
-- **ID** is stable and never reused. Take the next free number in a queue. Use `BUG-` for bugs and a new short prefix for a new feature.
+- **ID** is stable and never reused. Take the next free number in a queue. The endgame queue keeps its original short IDs, such as W6. Use `BUG-` for bugs and a new short prefix for a new feature.
 - **State** is `Open`, `Paused` (owner stopped it), `Owner` (cannot start without the owner's answer, which the row names), `Complete` or `Retired`. A ticket is Complete only when that is what main says.
 - **Requires** lists ticket IDs only, or `None`.
 - **Outcome** says what changes for the player or developer and how to prove it.
@@ -17,12 +17,13 @@ One row is one ticket and one PR. `node tools/tickets.mjs` reads these tables, c
 | P1 | Really wants it soon | Players hit it often, or it undermines a core system |
 | P2 | Wants it, no rush | Noticeable, with a way around it |
 | P3 | Nice to have | Cosmetic or rare |
+| P4 | Wanted, but after everything else | Not used |
 
 The owner sets feature priorities. The agent proposes bug priorities and says so. The script then orders ready tickets by:
 
 1. Priority. A ticket that blocks a more urgent one inherits its priority.
 2. Bugs before other work of the same priority.
-3. The number of unfinished tickets it unblocks.
+3. The number of unfinished tickets it unblocks at that priority or higher.
 4. Row order.
 
 To reorder work, change **Pri** or **Requires**, never the script's output.
@@ -48,11 +49,11 @@ How agents build the game. Scope agreed with the owner on 2026-12-22.
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. Art stays paused: no creature is drawn or changed, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
+| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. No creature is drawn or changed in this ticket, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
 
 ## Region rework queue
 
-**Proposed plan, tickets added at the owner's request (2026-12-22).** For the [region rework plan](plans/region-rework.md#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-ticket), updates any bot scenario it changes and loads an old save. Art tickets are blocked while art and new creatures are paused.
+**Proposed plan, tickets added at the owner's request (2026-12-22).** For the [region rework plan](plans/region-rework.md#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-ticket), updates any bot scenario it changes and loads an old save.
 
 **First playable step** · REG-00, 01, 02, 03, 04, 08, 09. No new art needed.
 
@@ -63,31 +64,31 @@ How agents build the game. Scope agreed with the owner on 2026-12-22.
 | REG-02 | P1 | Open | REG-00 | Opus | Areas with their own length, at 1 km for regions 1–2. Replace the four copies of the area formula (enemies, music, effects, world) with one lookup. Stretch the darkness curve, now 63% dark by 2 km. Ember Woods fills 2–4 km until REG-07. Proof: `areas` and `darkness` pass, with screenshots every 250 m through one area and a note on repetition. |
 | REG-03 | P1 | Open | REG-01, REG-02 | Opus | Enemy pools, mixes and fodder for regions 1–2, with tougher types in later areas. Keep the opening trio and a large signature foe. Remove the 900 m vanguard, which returns with region 5 (REG-12b). Proof: a spawn log per area shows only the region's types and fodder. |
 | REG-04 | P1 | Open | REG-03 | Opus | Boss schedule and gates for regions 1–2, including boss size and the Bestiary distances. Proof: the gate test passes for both gates. Deaths, graves and reloads at each boss work. |
-| REG-05 | P2 | Paused | None | Opus | Two new Bandit enemies to the [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory). Proof: rig validation, phone screenshots and contact checks. |
-| REG-06 | P2 | Paused | None | Opus | Two new Goblin Warcamp enemies. Same proof. |
-| REG-07 | P2 | Paused | REG-02 | Opus | New Goblin Warcamp area with scenery and ambient particles, using its region's music. Proof: both boundaries checked in World Studio and the game. |
+| REG-05 | P2 | Open | None | Opus | Two new Bandit enemies to the [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory). Proof: rig validation, phone screenshots and contact checks. |
+| REG-06 | P2 | Open | None | Opus | Two new Goblin Warcamp enemies. Same proof. |
+| REG-07 | P2 | Open | REG-02 | Opus | New Goblin Warcamp area with scenery and ambient particles, using its region's music. Proof: both boundaries checked in World Studio and the game. |
 | REG-08 | P1 | Open | REG-04 | Opus | Move everything keyed on distance or area name to regions: elites and affix count, heavies, boss plate, boss adds, swarms, area modifiers and Blood Moon. Update Bestiary and tooltips. Proof: a table of what is active per region, and each effect tested on both sides of its start. |
 | REG-09 | P1 | Open | REG-04, REG-08 | Opus | Playtest checkpoint. Bot matrix plus the owner's hands-on run through 4 km. Works without REG-05 to 07. Proof: results recorded in the [region plan](plans/region-rework.md) and the owner's go-ahead before region 3. |
-| REG-10a | P2 | Paused | REG-09 | Opus | Region 3, Thornwood: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-10a | P2 | Open | REG-09 | Opus | Region 3, Thornwood: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-10b | P2 | Open | REG-10a, REG-09, REG-19 | Opus | Region 3, Thornwood: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-11a | P2 | Paused | REG-09 | Opus | Region 4, Crypt: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-11a | P2 | Open | REG-09 | Opus | Region 4, Crypt: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-11b | P2 | Open | REG-11a, REG-10b | Opus | Region 4, Crypt: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-12a | P2 | Paused | REG-09 | Opus | Region 5, Frozen North: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-12a | P2 | Open | REG-09 | Opus | Region 5, Frozen North: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-12b | P2 | Open | REG-12a, REG-11b, REG-17 | Opus | Region 5, Frozen North: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-13a | P2 | Paused | REG-09 | Opus | Region 6, Sunken Coast: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-13a | P2 | Open | REG-09 | Opus | Region 6, Sunken Coast: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-13b | P2 | Open | REG-13a, REG-12b, REG-17 | Opus | Region 6, Sunken Coast: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-14a | P2 | Paused | REG-09 | Opus | Region 7, Cinder Wastes: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-14a | P2 | Open | REG-09 | Opus | Region 7, Cinder Wastes: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-14b | P2 | Open | REG-14a, REG-13b, REG-17 | Opus | Region 7, Cinder Wastes: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-15a | P2 | Paused | REG-09 | Opus | Region 8, Underworld: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-15a | P2 | Open | REG-09 | Opus | Region 8, Underworld: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-15b | P2 | Open | REG-15a, REG-14b, REG-17 | Opus | Region 8, Underworld: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-16a | P2 | Paused | REG-09 | Opus | Region 9, Celestial Court: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-16a | P2 | Open | REG-09 | Opus | Region 9, Celestial Court: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-16b | P2 | Open | REG-16a, REG-15b, REG-17 | Opus | Region 9, Celestial Court: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-17 | P2 | Owner | REG-09 | Opus | **Needs the owner's answer on chapters** (Open question 1). Apply the chosen chapter and region arrangement, covering 15 chapter bosses, greater enemies, foreshadowing, marks, chapter gear and the eight specials unlocked by chapter wins. Proof: `firstBlock` to `fifthBlock` updated and passing with a mid-chapter save. |
-| REG-18 | P2 | Open | REG-16b, REG-20 | Opus | Ranks: name, tint, one region-wide buff and stat step. Proof: walk 25–50 km and the start of a third rank. The tint reads at phone size. |
+| REG-17 | P2 | Open | REG-09 | Opus | Move the World boss chapter to after region 9, so its first boss is at 25.5 km. Cover the 15 shipped chapter bosses, the ordinary boss in each block, fixed stats, greater enemies, foreshadowing, marks, chapter gear and the eight specials unlocked by chapter wins. Proof: `firstBlock` to `fifthBlock` updated and passing with a mid-chapter save, which keeps its wins and gear. |
+| REG-18 | P2 | Open | REG-16b, REG-20 | Opus | Ranks: name, tint, one region-wide buff and stat step. A rank starts after the World boss chapter, and those bosses return in every rank with more marks and a better signature chance. R6 to R9 lengthen the chapter later, so first settle how saves keep their rank when that happens. Proof: walk one whole rank and the start of a third. The tint reads at phone size. |
 | REG-19 | P2 | Open | REG-09 | Opus | Save compatibility. Old saves keep distance, level, gear, graves and pending bosses. Proof: fixtures at 0.4, 3, 6, 12, 16 (pending boss) and 24 km load, fight, die and reload. |
 | REG-20 | P2 | Open | REG-16b, REG-17 | Sonnet | Delete the old scaling: level roll, ease, depth curves, route tiers, adaptive scaling, the shift and the T2 tag. Proof: none of the names remain and all scenarios pass. |
 | REG-21 | P2 | Open | REG-09 | Opus | Gear pacing. All ordinary gear can drop by about 2.1 km and there are 27 bosses per 25 km instead of 50. Spread gates and drops over the regions. Proof: every region offers new gear before its gate on most seeds. |
-| REG-22 | P2 | Open | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded in the [region plan](plans/region-rework.md). |
+| REG-22 | P2 | Open | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km, the World boss chapter and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded in the [region plan](plans/region-rework.md). |
 
 ## Bug queue
 
@@ -116,7 +117,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 ## Art queue
 
-Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creature briefs and generation checks: [enemy art plan](plans/enemy-art.md). Keep hit timing, difficulty, rewards, controls, save fields and unlocks unchanged. Drawing reads the [timing contract](engineering.md#timing-contract) and decides nothing.
+Un-paused and lowered to P3 by the owner on 2026-12-22. Start with ART-12 and ART-15. Plan, creature briefs and generation checks: [enemy art plan](plans/enemy-art.md). Keep hit timing, difficulty, rewards, controls, save fields and unlocks unchanged. Drawing reads the [timing contract](engineering.md#timing-contract) and decides nothing.
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The remaining close-up creatures are frozen poses with moving cut-outs. Read the [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
@@ -131,35 +132,35 @@ Paused by the owner. Start with ART-12 and ART-15 when it resumes. Plan, creatur
 | ART-04 | P2 | Complete | ART-00c, ART-02 | Opus | See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | P2 | Complete | ART-00c, ART-02, GAME-01b | Opus | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | P2 | Complete | ART-03, ART-04, ART-05 | Opus | See [pilot comparison](plans/enemy-art.md#pilot-comparison-art-06). Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
-| ART-07 | P2 | Paused | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-08 | P2 | Paused | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-09 | P2 | Paused | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-10 | P2 | Paused | ART-06 | Opus | Rebuild Coil Archer. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-11 | P2 | Paused | ART-06 | Opus | Rebuild Root Ox. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-12 | P2 | Paused | ART-06 | Opus | Rebuild Thorn Elder. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-13 | P2 | Paused | ART-06 | Opus | Rebuild Crown Sentinel. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-14 | P2 | Paused | ART-06 | Opus | Rebuild Bronze Herald. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-15 | P2 | Paused | ART-06 | Opus | Rebuild Reef Widow. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-16 | P2 | Paused | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-17 | P2 | Paused | ART-06 | Opus | Rebuild Astral Ram. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-18 | P2 | Paused | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-19 | P2 | Paused | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-20 | P2 | Paused | ART-06 | Opus | Rebuild Infernal Titan. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-21 | P2 | Paused | ART-06 | Opus | Rebuild Abyssal Spider. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-22 | P2 | Paused | ART-06 | Opus | Rebuild Mountain Troll. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-23 | P2 | Paused | ART-06 | Opus | Rebuild Thunder Golem. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-24 | P2 | Paused | ART-06 | Opus | Rebuild Drowned Idol. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-25 | P2 | Paused | ART-06 | Opus | Rebuild Solar Sphinx. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-26 | P2 | Paused | ART-06 | Opus | Rebuild Hollow Moon. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-27 | P2 | Paused | ART-06 | Opus | Rebuild World Serpent. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-28 | P2 | Paused | ART-06 | Opus | Rebuild Living Mountain. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-29 | P2 | Paused | ART-06 | Opus | Rebuild Eternal King. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-30 | P2 | Paused | ART-06 | Opus | Rebuild Abyssal One. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
-| ART-31 | P2 | Paused | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Opus | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. |
+| ART-12 | P3 | Open | ART-06 | Opus | Rebuild Thorn Elder. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-15 | P3 | Open | ART-06 | Opus | Rebuild Reef Widow. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-07 | P3 | Open | ART-06 | Opus | Rebuild Quarry Guard. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-08 | P3 | Open | ART-06 | Opus | Rebuild Bell Knight. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-09 | P3 | Open | ART-06 | Opus | Rebuild Cinder Drake. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-10 | P3 | Open | ART-06 | Opus | Rebuild Coil Archer. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-11 | P3 | Open | ART-06 | Opus | Rebuild Root Ox. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-13 | P3 | Open | ART-06 | Opus | Rebuild Crown Sentinel. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-14 | P3 | Open | ART-06 | Opus | Rebuild Bronze Herald. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-16 | P3 | Open | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-17 | P3 | Open | ART-06 | Opus | Rebuild Astral Ram. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-18 | P3 | Open | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-19 | P3 | Open | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-20 | P3 | Open | ART-06 | Opus | Rebuild Infernal Titan. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-21 | P3 | Open | ART-06 | Opus | Rebuild Abyssal Spider. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-22 | P3 | Open | ART-06 | Opus | Rebuild Mountain Troll. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-23 | P3 | Open | ART-06 | Opus | Rebuild Thunder Golem. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-24 | P3 | Open | ART-06 | Opus | Rebuild Drowned Idol. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-25 | P3 | Open | ART-06 | Opus | Rebuild Solar Sphinx. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-26 | P3 | Open | ART-06 | Opus | Rebuild Hollow Moon. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-27 | P3 | Open | ART-06 | Opus | Rebuild World Serpent. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-28 | P3 | Open | ART-06 | Opus | Rebuild Living Mountain. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-29 | P3 | Open | ART-06 | Opus | Rebuild Eternal King. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-30 | P3 | Open | ART-06 | Opus | Rebuild Abyssal One. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). |
+| ART-31 | P3 | Open | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Opus | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. |
 
 ## Legacy art queue
 
-Paused. Audit: [legacy enemy audit](plans/enemy-art.md#legacy-enemy-audit). These come after all other active tickets.
+Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](plans/enemy-art.md#legacy-enemy-audit). These come after the art queue.
 
 **Tickets** · Each row is one PR and requires ART-06. Order follows the distance where the creature first appears. Briefs are proposals. Keep rig IDs, unlocks, rewards, timing and save keys. The [acceptance list](plans/enemy-art.md#full-enemy-and-boss-art-rework) for art tickets applies. Large rigs must also pass the design gate once changed.
 
@@ -169,33 +170,33 @@ Paused. Audit: [legacy enemy audit](plans/enemy-art.md#legacy-enemy-audit). Thes
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| ART-40 | P3 | Paused | ART-06 | Opus | Rebuild Ogre Brute (first seen 500 m). Stacked strata with deep seams, knuckle joints, embedded roots and lit cracks that lead into the fists. Joints: Shoulder, elbow and fingers for the ground wave. |
-| ART-49 | P3 | Paused | ART-06 | Opus | Rebuild Hollow Gaze (first seen 2,000 m). Layered eyelids over a wet socket, plated shell with veins and tendrils with suckers. W6 reuses this art. Joints: Eyelids and chained tendrils. |
-| ART-50 | P3 | Paused | ART-06 | Opus | Rebuild Siege Tortoise (first seen 2,500 m). Raised, chipped scutes with growth rings, siege timbers and iron straps on the rim, folded neck skin. Joints: Neck, knees and a shell that tucks before the roll. |
-| ART-51 | P3 | Paused | ART-06 | Opus | Rebuild Orc Warchief (first seen 3,500 m). Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. Joints: Elbows, wrists and banner. |
-| ART-52 | P3 | Paused | ART-06 | Opus | Rebuild Sky Manta (first seen 4,000 m). Ribbed translucent wings, gill slits, a layered mouth and a glowing lure on a jointed stalk. Joints: Chained wing ribs, tail and lure. |
-| ART-53 | P3 | Paused | ART-06 | Opus | Rebuild Dune Serpent (first seen 4,500 m). Overlapping belly and back scales, a ribbed hood, a hinged jaw with venom glands and a coil with real depth. Joints: Neck chain, hood ribs and jaw. |
-| ART-54 | P3 | Paused | ART-06 | Opus | Rebuild Reef Tyrant (first seen 5,000 m). Spined shell with coral and barnacles, serrated claws with visible hinges, segmented legs, mouthparts. Joints: Claw hinges and leg segments. |
-| ART-55 | P3 | Paused | ART-06 | Opus | Rebuild Bone Colossus (first seen 5,500 m). Sutured skull with deep sockets, separate ribs and vertebrae, finger bones in a riveted gauntlet. Joints: Fingers, elbow, jaw and spine. |
-| ART-56 | P3 | Paused | ART-06 | Opus | Rebuild Ember Drake (first seen 6,000 m). Scale rows, a heated throat, folded wing ribs, haunches and clawed toes. Keep it distinct from Cinder Drake (ART-09). Joints: Haunches, jaw, wing and tail. |
-| ART-57 | P3 | Paused | ART-06 | Opus | Rebuild Iron Boar (first seen 6,500 m). Bristle rows, riveted overlapping face plates, ridged tusks, muscled shoulders and split hooves. Joints: Shoulders, legs and jaw. |
-| ART-58 | P3 | Paused | ART-06 | Opus | Rebuild Amber Stag (first seen 7,000 m). Trapped inclusions in translucent amber, layered plates with hinges, toothed jaws and segmented legs. Joints: Leg segments, opposed jaws, wing cases. |
-| ART-59 | P3 | Paused | ART-06 | Opus | Rebuild Mire King (first seen 7,500 m). Warty wet hide, throat sac, webbed toes with bones and a corroded crown grown into the skin. Joints: Folding hind legs and throat sac. |
-| ART-60 | P3 | Paused | ART-06 | Opus | Rebuild Storm Roc (first seen 8,000 m). Rows of separate feathers, a hooked beak with a tongue, scaled legs and gripping talons. Joints: Wing joints, neck and talons. |
-| ART-61 | P3 | Paused | ART-06 | Opus | Rebuild Prism Scorpion (first seen 8,500 m). Crystal plates breaking through the shell, separate leg pairs, toothed pincers and a faceted stinger. Joints: Tail chain, pincers and legs. |
-| ART-62 | P3 | Paused | ART-06 | Opus | Rebuild Gale Chimera (first seen 9,000 m). Own anatomy joining tusked skull to feathered shoulders, with wind-torn plumage. Joints: Wing, neck and legs. |
-| ART-63 | P3 | Paused | ART-06 | Opus | Rebuild Cinder Basilisk (first seen 9,500 m). A low crested lizard with cooled lava plates over glowing seams and its own skull. Joints: Spine, jaw and legs. |
-| ART-64 | P3 | Paused | ART-06 | Opus | Rebuild Thunder Revenant (first seen 10,000 m). Charred bones caged in storm iron, coils on the forearms and separate finger bones. Close the reach gap. Joints: Shoulder, elbow and fists that meet the hero. |
-| ART-65 | P3 | Paused | ART-06 | Opus | Rebuild Rift Manticore (first seen 10,500 m). A maned beast with muscled forelegs, a rift-split hide and its own barbed tail. Joints: Tail chain, forelegs and jaw. |
-| ART-66 | P3 | Paused | ART-06 | Opus | Rebuild Sunbreaker (first seen 11,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. |
-| ART-67 | P3 | Paused | ART-06 | Opus | Rebuild Abyss Leviathan (first seen 11,500 m). Deep-sea body with gill frills, translucent teeth, light organs and real fins in place of the claw. Joints: Spine chain, jaw and fins. |
-| ART-68 | P3 | Paused | ART-06 | Opus | Rebuild Frost Harrow (first seen 12,000 m). Ice-furred harvester with raking forelimbs, frosted plates and its own head. Joints: Raking limbs and leg segments. |
-| ART-69 | P3 | Paused | ART-06 | Opus | Rebuild Blood Harbinger (first seen 12,500 m). Carrion bird with a beaked skull, bare neck vertebrae, matted feathers and hanging sinew. Joints: Wing joints, neck chain and beak. |
-| ART-70 | P3 | Paused | ART-06 | Opus | Rebuild Tempest Hydra (first seen 13,000 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. |
-| ART-71 | P3 | Paused | ART-06 | Opus | Rebuild Eclipse Devourer (first seen 13,500 m). One creature built around a layered maw, with an eclipse ring recessed in its chest and its own grasping limbs. Joints: Maw, elbows and claws. |
-| ART-72 | P3 | Paused | ART-06 | Opus | Dusk Wyrm. Motion only: chain neck, jaw, wings and tail into joints. Keep the art. |
-| ART-73 | P3 | Paused | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. |
-| ART-74 | P3 | Paused | ART-06 | Opus | Veiled Seraph. Motion only: chain wing segments and arms. Keep the art. |
+| ART-40 | P3 | Open | ART-06 | Opus | Rebuild Ogre Brute (first seen 500 m). Stacked strata with deep seams, knuckle joints, embedded roots and lit cracks that lead into the fists. Joints: Shoulder, elbow and fingers for the ground wave. |
+| ART-49 | P3 | Open | ART-06 | Opus | Rebuild Hollow Gaze (first seen 2,000 m). Layered eyelids over a wet socket, plated shell with veins and tendrils with suckers. W6 reuses this art. Joints: Eyelids and chained tendrils. |
+| ART-50 | P3 | Open | ART-06 | Opus | Rebuild Siege Tortoise (first seen 2,500 m). Raised, chipped scutes with growth rings, siege timbers and iron straps on the rim, folded neck skin. Joints: Neck, knees and a shell that tucks before the roll. |
+| ART-51 | P3 | Open | ART-06 | Opus | Rebuild Orc Warchief (first seen 3,500 m). Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. Joints: Elbows, wrists and banner. |
+| ART-52 | P3 | Open | ART-06 | Opus | Rebuild Sky Manta (first seen 4,000 m). Ribbed translucent wings, gill slits, a layered mouth and a glowing lure on a jointed stalk. Joints: Chained wing ribs, tail and lure. |
+| ART-53 | P3 | Open | ART-06 | Opus | Rebuild Dune Serpent (first seen 4,500 m). Overlapping belly and back scales, a ribbed hood, a hinged jaw with venom glands and a coil with real depth. Joints: Neck chain, hood ribs and jaw. |
+| ART-54 | P3 | Open | ART-06 | Opus | Rebuild Reef Tyrant (first seen 5,000 m). Spined shell with coral and barnacles, serrated claws with visible hinges, segmented legs, mouthparts. Joints: Claw hinges and leg segments. |
+| ART-55 | P3 | Open | ART-06 | Opus | Rebuild Bone Colossus (first seen 5,500 m). Sutured skull with deep sockets, separate ribs and vertebrae, finger bones in a riveted gauntlet. Joints: Fingers, elbow, jaw and spine. |
+| ART-56 | P3 | Open | ART-06 | Opus | Rebuild Ember Drake (first seen 6,000 m). Scale rows, a heated throat, folded wing ribs, haunches and clawed toes. Keep it distinct from Cinder Drake (ART-09). Joints: Haunches, jaw, wing and tail. |
+| ART-57 | P3 | Open | ART-06 | Opus | Rebuild Iron Boar (first seen 6,500 m). Bristle rows, riveted overlapping face plates, ridged tusks, muscled shoulders and split hooves. Joints: Shoulders, legs and jaw. |
+| ART-58 | P3 | Open | ART-06 | Opus | Rebuild Amber Stag (first seen 7,000 m). Trapped inclusions in translucent amber, layered plates with hinges, toothed jaws and segmented legs. Joints: Leg segments, opposed jaws, wing cases. |
+| ART-59 | P3 | Open | ART-06 | Opus | Rebuild Mire King (first seen 7,500 m). Warty wet hide, throat sac, webbed toes with bones and a corroded crown grown into the skin. Joints: Folding hind legs and throat sac. |
+| ART-60 | P3 | Open | ART-06 | Opus | Rebuild Storm Roc (first seen 8,000 m). Rows of separate feathers, a hooked beak with a tongue, scaled legs and gripping talons. Joints: Wing joints, neck and talons. |
+| ART-61 | P3 | Open | ART-06 | Opus | Rebuild Prism Scorpion (first seen 8,500 m). Crystal plates breaking through the shell, separate leg pairs, toothed pincers and a faceted stinger. Joints: Tail chain, pincers and legs. |
+| ART-62 | P3 | Open | ART-06 | Opus | Rebuild Gale Chimera (first seen 9,000 m). Own anatomy joining tusked skull to feathered shoulders, with wind-torn plumage. Joints: Wing, neck and legs. |
+| ART-63 | P3 | Open | ART-06 | Opus | Rebuild Cinder Basilisk (first seen 9,500 m). A low crested lizard with cooled lava plates over glowing seams and its own skull. Joints: Spine, jaw and legs. |
+| ART-64 | P3 | Open | ART-06 | Opus | Rebuild Thunder Revenant (first seen 10,000 m). Charred bones caged in storm iron, coils on the forearms and separate finger bones. Close the reach gap. Joints: Shoulder, elbow and fists that meet the hero. |
+| ART-65 | P3 | Open | ART-06 | Opus | Rebuild Rift Manticore (first seen 10,500 m). A maned beast with muscled forelegs, a rift-split hide and its own barbed tail. Joints: Tail chain, forelegs and jaw. |
+| ART-66 | P3 | Open | ART-06 | Opus | Rebuild Sunbreaker (first seen 11,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. |
+| ART-67 | P3 | Open | ART-06 | Opus | Rebuild Abyss Leviathan (first seen 11,500 m). Deep-sea body with gill frills, translucent teeth, light organs and real fins in place of the claw. Joints: Spine chain, jaw and fins. |
+| ART-68 | P3 | Open | ART-06 | Opus | Rebuild Frost Harrow (first seen 12,000 m). Ice-furred harvester with raking forelimbs, frosted plates and its own head. Joints: Raking limbs and leg segments. |
+| ART-69 | P3 | Open | ART-06 | Opus | Rebuild Blood Harbinger (first seen 12,500 m). Carrion bird with a beaked skull, bare neck vertebrae, matted feathers and hanging sinew. Joints: Wing joints, neck chain and beak. |
+| ART-70 | P3 | Open | ART-06 | Opus | Rebuild Tempest Hydra (first seen 13,000 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. |
+| ART-71 | P3 | Open | ART-06 | Opus | Rebuild Eclipse Devourer (first seen 13,500 m). One creature built around a layered maw, with an eclipse ring recessed in its chest and its own grasping limbs. Joints: Maw, elbows and claws. |
+| ART-72 | P3 | Open | ART-06 | Opus | Dusk Wyrm. Motion only: chain neck, jaw, wings and tail into joints. Keep the art. |
+| ART-73 | P3 | Open | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. |
+| ART-74 | P3 | Open | ART-06 | Opus | Veiled Seraph. Motion only: chain wing segments and arms. Keep the art. |
 
 ## Gameplay queue
 
@@ -222,6 +223,31 @@ Finished. Full rows and results: [completed tickets](archive/completed-tickets.m
 | GAME-08 | P1 | Retired | GAME-02, GAME-04d, GAME-06b, GAME-07b | Opus | Replaced by the REG queue. |
 | GAME-09 | P1 | Retired | None | Opus | Final joint check, covered by REG-22 and ART-31. |
 
-## Deferred
+## Endgame queue
 
-G5, W6 to W9 and R6 to R11 with their A, K and S prerequisites. Not cancelled and not counted. Rows and dependencies: [endgame expansion plan](plans/endgame-expansion.md). ART-32 to 39 and ART-41 to 48 were dropped.
+The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at the lowest priority. Checked against the active queues that day. Details for every ID: [endgame plan](plans/endgame-expansion.md). The chapter follows region 9, so distances here are working targets that start at 25.5 km. Enemy stats are fixed, as in the [region rules](game-design.md#regions-and-fixed-enemy-stats).
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| G5 | P4 | Open | REG-17 | Opus | New greater enemy, Ash Wyvern: it lifts a wing before a sweep. Greater enemies now live in regions, so aim it at region 7 and keep it distinct from Cinder Drake. Proof: rig validation, the large enemy gate, and a clear hit and miss at contact. |
+| W6 | P4 | Open | REG-17, ART-49 | Opus | World boss, The Celestial Watcher. Reuses the rebuilt Hollow Gaze art under its own encounter key. Proof: both fights work in one save, plus the World checks in the plan. |
+| W7 | P4 | Open | REG-17 | Opus | World boss, The First Dragon. New rig. Proof: the large enemy gate and the World checks in the plan. |
+| W8 | P4 | Open | REG-17 | Opus | World boss, The Devourer of Worlds. New rig. Same proof as W7. |
+| W9 | P4 | Open | REG-17 | Opus | Finale, The First Being. New rig that echoes the earlier World bosses. Same proof as W7. |
+| A6 | P4 | Open | REG-21 | Opus | Six Celestial Watcher armour sets. An earlier attempt was lost, so start from scratch. Proof: the armour handoff checks in the plan, compared with same-tier gear after gear pacing. |
+| A7 | P4 | Open | REG-21 | Opus | Six First Dragon armour sets. Same proof as A6. |
+| A8 | P4 | Open | REG-21 | Opus | Six Devourer of Worlds armour sets. Same proof as A6. |
+| K6 | P4 | Open | REG-21 | Opus | Prism Sword, Lens Lance and Orbit Blade. Proof: the weapon checks in the plan, compared with same-tier gear after gear pacing. |
+| K7 | P4 | Open | REG-21 | Opus | Ember Fang, Wing Cleaver and Sunspike. Same proof as K6. |
+| K8 | P4 | Open | REG-21 | Opus | Night Shard, Horizon Pike and Starfall Reaper. Same proof as K6. |
+| S9 | P4 | Open | REG-17 | Opus | Special move Prism Rain, learned after W6. Marks, then fires three rays. Proof: the move checks in the plan. It stops when the encounter ends. |
+| S11 | P4 | Open | REG-17 | Opus | Special move Dragon Choir, learned after W7. Breathes through a pack. Proof: the move checks in the plan. It never hides a warning ring. |
+| S12 | P4 | Open | REG-17 | Opus | Special move Last Star, learned after W8. A delayed nova. Proof: the move checks in the plan. It cancels on death. |
+| R6 | P4 | Open | W6, A6, K6, S9 | Opus | Put the sixth World block on the road, about 35.5 to 37 km. Proof: a `sixthBlock` scenario, with Hollow Gaze and W6 both reachable. |
+| R7 | P4 | Open | R6, W7, A7, K7, G5, S11 | Opus | Put the seventh World block on the road, about 37.5 to 39 km, and Ash Wyvern in its region. Proof: a `seventhBlock` scenario. |
+| R8 | P4 | Open | R7, W8, A8, K8, S12 | Opus | Put the eighth World block on the road, about 39.5 to 41 km. Proof: an `eighthBlock` scenario. |
+| R9 | P4 | Open | R8, W9 | Opus | Story ending at about 41.5 km. Records completion once, gives its reward and lets the road continue into the next rank. Proof: interrupted reveal and returning veteran. |
+| R10 | P4 | Retired | R9 | Opus | Endless cycles. Replaced by ranks (REG-18), owner 2026-12-22. |
+| R11 | P4 | Open | R9, REG-18 | Opus | Release audit of the finished chapter, including its return in the next rank. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
+
+ART-32 to 39 and ART-41 to 48 were dropped and stay dropped.

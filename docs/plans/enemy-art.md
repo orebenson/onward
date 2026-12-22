@@ -126,7 +126,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 ## Legacy enemy audit
 
-**Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after all other active tickets and above every deferred item.
+**Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after the art queue and before the endgame queue.
 
 **Decided · bosses and mini bosses only (owner, 2026-12-21).** Human-sized enemies are fine as they are. ART-32 to 39 and ART-41 to 48 are dropped and their ids are not reused. ART-40 and ART-49 to 71 remain (24 tickets).
 
