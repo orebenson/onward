@@ -17,7 +17,9 @@
     {"biome": "whalebone", "length": 1000},
     {"biome": "jotun", "length": 1000}
   ],
-  "held": [],
+  "held": [
+    {"biome": "slagworks", "length": 1000}
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -91,7 +93,8 @@
         "capridge",
         "thorncrown",
         "iceberg",
-        "jotunfort"
+        "jotunfort",
+        "foundry"
       ]
     },
     "grove": {
@@ -142,7 +145,13 @@
         "runestone",
         "coldfire",
         "jotunhead",
-        "jotunking"
+        "jotunking",
+        "smelter",
+        "pourgantry",
+        "anvilstone",
+        "chainpylon",
+        "slagheap",
+        "greatcrucible"
       ]
     },
     "edge": {

@@ -45,6 +45,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Frozen North (REG-12b, 2026-12-22, same).** Region 5 runs from 10 to 13 km. Elites keep three abilities. Frostpeak has Chill. Its gate boss, Dusk Wyrm, is softened like the ones before and keeps its five hero heights. Ghoul and Skeleton Guard return as its weak foes. Its large area foes are Frost Harrow, Abyss Leviathan and Ogre Brute.
 - **Crypt art (2026-12-22, recommended option taken, same).** Its new areas are Gravemoor and Ossuary Deep. Its new enemies are the Crypt Bat, Gravedigger, Candle Wight and Pallbearer. Green soulfire marks the region. Names and looks can still change.
 - **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
+- **Cinder Wastes (2026-12-22, same).** Its new area is Slagworks. Its new foes are the Soot Salamander, Slag Slinger and Kiln Golem. Names can still change.
 - **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.

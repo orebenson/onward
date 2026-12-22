@@ -57,7 +57,12 @@ const worldRig = {
       "length": 1000
     }
   ],
-  "held": [],
+  "held": [
+    {
+      "biome": "slagworks",
+      "length": 1000
+    }
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -131,7 +136,8 @@ const worldRig = {
         "capridge",
         "thorncrown",
         "iceberg",
-        "jotunfort"
+        "jotunfort",
+        "foundry"
       ]
     },
     "grove": {
@@ -182,7 +188,13 @@ const worldRig = {
         "runestone",
         "coldfire",
         "jotunhead",
-        "jotunking"
+        "jotunking",
+        "smelter",
+        "pourgantry",
+        "anvilstone",
+        "chainpylon",
+        "slagheap",
+        "greatcrucible"
       ]
     },
     "edge": {
@@ -1884,5 +1896,116 @@ const worldRig = {
       "eclipse": 1
     }
   ],
-  "waiting": {}
+  "waiting": {
+    "slagworks": {
+      "name": "Slagworks",
+      "palette": [
+        "1b2740",
+        "e58a3c",
+        "6d4c5c",
+        "4a3b54",
+        "302b45",
+        "201c32",
+        "5d4d69",
+        "ffbf4a",
+        "5c566d",
+        "f08a3a",
+        "38344b",
+        "161423"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "storm",
+            "smoke"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "foundry",
+            "foundry",
+            "caldera"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "smelter",
+            "anvilstone",
+            "chainpylon",
+            "pourgantry",
+            "slagheap"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "slag",
+            "pebbles",
+            "slag"
+          ],
+          "scale": 1,
+          "density": 0.75
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks",
+            "embers"
+          ],
+          "scale": 1.05,
+          "density": 0.8
+        }
+      },
+      "landmark": "greatcrucible",
+      "later": {
+        "palette": [
+          "0e2338",
+          "3fa7a4",
+          "3f6277",
+          "31475f",
+          "22314a",
+          "16202f",
+          "446072",
+          "7df2cf",
+          "4a6474",
+          "3fb79c",
+          "2a3b4c",
+          "0e1724"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "slagheap",
+              "smelter",
+              "chainpylon",
+              "monolith",
+              "pourgantry"
+            ],
+            "scale": 1.15,
+            "density": 0.92
+          }
+        }
+      },
+      "eclipse": 0.4
+    }
+  }
 };
