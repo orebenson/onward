@@ -14,7 +14,7 @@
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, Siren Shallows | 0 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, Slagworks | 0 |
 | 8 | Underworld | 19–22 km | The Hollow Sun, Asphodel Fields, Pandemonium | 0 |
-| 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
+| 9 | Celestial Court | 22–25 km | Starfall Expanse, Sunspire Terraces, Orrery Heights | 0 |
 
 **Repetition risk** · A biome used to last 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
 
@@ -64,6 +64,11 @@
 
 - Asphodel Fields is the quiet one: tall white flowers of the dead, trees of reaching hands, weeping stone heads and curtained standing stones under lilac hills. Halfway it turns blood pink. Its landmark is a chained three-headed hound.
 - Pandemonium is the devils' city: crooked lit towers, gates carved as mouths, hanging cages, spiked wheels and great scales, violet and gold. Halfway the light turns brimstone green. Its landmark is an empty horned throne.
+
+**Sunspire Terraces and Orrery Heights (REG-16a)** · Region 9's second and third areas, 23–24 km and 24–25 km after Starfall Expanse. They play the Celestial Court music and wait in `held` until REG-16b, like Slagworks. The region has all its enemies already, so none were drawn.
+
+- Sunspire Terraces is the sun's half of the court: pale marble and gold, with halo arches, winged guards, sundials, cloud trees and pillars holding a small sun, under a domed palace. Halfway the marble turns moonlit blue. Its landmark is a great bell carried by its own wings.
+- Orrery Heights is the moon's half: teal night, with armillary spheres, moon gates, telescopes, star charts and hung crescents, under open observatories and a ringed planet. Halfway it turns violet with candle-gold light. Its landmark is a kneeling titan holding up the orrery.
 
 ## Enemies per region
 
