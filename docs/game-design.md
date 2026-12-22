@@ -273,7 +273,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 
 Best campaign distance opens the drop pool (see Gear drops below) for Rift Splitter at 250 m, Starfall Glaive at 5 km, Aether Seraph at 12 km and Caldera Regent at 17 km. Rift Splitter uses the axe profile, and Starfall Glaive uses the lance profile. The mantle, shoulder plates and greaves follow the armour selection.
 
-Five additional matching helmet and armour pieces open for drops at 350 m (Astral Oracle), 3 km (Tide Empress), 8 km (Sunfire Archon), 14 km (Ivory Ascendant) and 20 km (Obsidian Revenant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
+Five additional matching helmet and armour pieces open for drops at 350 m (Astral Oracle), 3 km (Tide Empress), 8 km (Sunfire Archon), 20 km (Obsidian Revenant) and 23 km (Ivory Ascendant). Sealed helmets replace the hair, face and accessory layers. Removing one restores the chosen head. Each helmet works independently of the armour.
 
 **Giant swords (proposed choices for the owner's request).** Three original blades, each longer than the hero is tall:
 
@@ -281,7 +281,7 @@ Five additional matching helmet and armour pieces open for drops at 350 m (Astra
 |---|---|---:|---|
 | Gatebreaker | A castle door with hinge straps, ring knocker and lit window, edged in steel | 1 km | Maul (+20% damage, 25% slower) |
 | Glacier Tomb | An iceberg with an ordinary sword and a fish frozen inside | 11 km | Blade (baseline) |
-| Noonfall | A clock tower with exposed gears, its hand pointing down the blade | 23 km | Axe (+10% damage, 10% slower) |
+| Noonfall | A clock tower with exposed gears, its hand pointing down the blade | 14 km | Axe (+10% damage, 10% slower) |
 
 - All are Legendary, drop only from bosses and use the normal Legendary stat budget. Damage and attack interval come from the existing class. No save change.
 - Reach is measured from the art like every weapon, so it is long: about 382 px against an ordinary foe, where Tide Axe has 250 and Regent Halberd 312. This covers the 260–280 px where shooters stand. **Decided (owner, 2026-12-21): keep the long reach.**
@@ -291,7 +291,7 @@ Aether Seraph, Ivory Ascendant and Obsidian Revenant armour take off automatical
 
 ### Gear drops (proposed, numbers are placeholders)
 
-Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares have their own distance (250 m to 23 km, at least one per region), the rest open in list order, about six at the start of each 1 km area up to 24 km (REG-21, agent decision: the owner asked not to be consulted). A piece's rarity and stats follow its place in the list, not its distance, so old gear keeps its stats. When the pool is empty nothing drops until the next area, whose first kill then drops a piece. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
+Bodies and their own default kits are free. Every other weapon, shield, helmet and armour piece is a separate drop, saved per piece in `S.own` (old saves keep what they wear). A kill drops a random piece the player does not own yet, so no duplicates. Chance 12% per kill, guaranteed after 10 kills without one (pity). A boss always drops, preferring a rare piece; rare pieces drop only from bosses. A piece can drop once best distance reaches its gate: rares have their own distance (250 m to 23 km, at least one per region), the rest open in list order, about six at the start of each 1 km area up to 24 km (REG-21, the agent's choice, not confirmed). A piece's rarity follows its place in its slot's list: the first 3 are Common, the next 5 Rare, the rest Epic. No piece became weaker than before REG-21. When the pool is empty nothing drops until the next area, whose first kill then drops a piece. Locked cards are dark silhouettes labelled with the distance, then BOSS or DROP once reachable. A new piece gets a red NEW tag on its card (saved in `S.fresh`, cleared when tapped) and the GEAR tab shows a red count of unseen pieces until the tab is opened. Not built yet: duplicate rewards, set bonuses.
 
 ### Standalone cosmetic gear
 

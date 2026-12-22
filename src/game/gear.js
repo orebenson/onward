@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============ UI: look ============ */
-// Every region up to the World boss chapter opens one or two, at the latest with the mini-boss before its gate boss (REG-21).
+// Every region up to the World boss chapter opens at least one by the mini-boss before its gate boss (REG-21).
 const RARES={rift_splitter:250,astral_oracle:350,gatebreaker:1000,tide_empress:3000,starfall_glaive:5000,sunfire_archon:8000,glacier_tomb:11000,
   aether_seraph:12000,noonfall:14000,caldera_regent:17000,obsidian_revenant:20000,ivory_ascendant:23000};
 const LOOK_SLOTS=[["weapon","Weapon"],["shield","Shield"],["helmet","Helmet"],["armour","Armour"],["body","Body"]];

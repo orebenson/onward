@@ -252,7 +252,7 @@ Since REG-13b. The mix is the agent's choice, not confirmed. Effects are [above]
 |---|---|---:|---:|---:|---:|---:|
 | 14 km | Reef Tyrant | 17,545 | 283 | 2 of 12 | 8 | 2.5 |
 | 15 km | Sky Manta | 17,545 | 389 | 4 of 12 | 8 | 2.5 |
-| 16 km, gate | Abyss Leviathan | 20,000 | 550 | 4 of 12 | 9 | 2.5 |
+| 16 km, gate | Abyss Leviathan | 20,000 (17,000 since REG-21) | 550 (490) | 4 of 12 | 9 | 2.5 |
 
 - **The gate was softened, further than the others.** The formula gives 70,760 health and 1,989 damage. In the proportion of the 13 km gate (44,500 and 1,150) 11 of 12 human-like runs stopped there for good. At 26,000 and 650 the first six runs needed 5 tries at the median and 12 at most. Now none stops, in 8 tries at most, and the gate test passes. XP is unchanged.
 - **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. Never dodges: all 7 who got there won first time, the other 5 stopped at the 7 km gate. No points or gear: all 12 stop at the 13 km gate, so none gets here.
@@ -493,6 +493,15 @@ Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, afte
 - **Bosses cause most deaths.** Ordinary foes cause 1 of 26 for the hero who dodges half, but 123 of 330 for the human-like one.
 - **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
 - **Runs repeat exactly.** Four runs played twice came out identical.
+
+### Gear pacing (REG-21)
+
+Gates and rare distances are in [Gear drops](../game-design.md#gear-drops-proposed-numbers-are-placeholders). `person`, 24 seeds to 16.1 km, against main before the change:
+
+- **New gear.** Every region offers pieces that open there before its gate, on every seed that reached it: 8 at least, 13 to 17.5 at the median. Before, regions 2 to 6 opened nothing new after 2.1 km.
+- **Boss tries.** The median is the same or lower at every boss except the 10 km gate (1 to 2). The 16 km gate needed 4 with the new gear, so it went from 20,000 health and 550 damage to 17,000 and 490, and is back at 2.
+- **Stopped for good.** 2 of 24 runs, as before: one at the 13 km gate and one at 15 km.
+- **Giant swords set the pace.** Their reach roughly doubles kills per kilometre, so when they open matters more than their stats.
 
 ## World boss chapter, from 25 km
 
