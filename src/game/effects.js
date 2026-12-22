@@ -371,7 +371,7 @@ function drawKillFlash(c){
 }
 // Ambient particles (plan step 4b): a few drifting motes per biome (fireflies, petals, snow, bubbles, ash...). Pure functions
 // of time like the arena embers, so no state; off in reduced effects. [colour, drift x px/s, drift y px/s (+down), count, radius, glow]
-const AMBIENT={"Emerald Meadows":["#e8ff7a",4,-6,12,1.6,1],"Blossom Vale":["#ffb3cf",-25,22,14,2.4,0],"Ember Woods":["#ff8a3a",6,-40,16,1.6,1],
+const AMBIENT={"Emerald Meadows":["#e8ff7a",4,-6,12,1.6,1],"Blossom Vale":["#ffb3cf",-25,22,14,2.4,0],"Ember Woods":["#ff8a3a",6,-40,16,1.6,1],"Skullpike Camp":["#ffd061",38,-64,18,1.3,1],
   "Amber Reach":["#e8c88a",-35,2,14,1.4,0],"Stormbreak Coast":["#cfe8ff",-90,30,12,1.2,0],"Frostpeak":["#ffffff",-12,28,20,1.8,0],
   "Mire Hollow":["#8cff9a",3,-8,10,2,1],"The Sunken Crown":["#aef0ff",2,-30,12,2.2,0],"Twilight Grotto":["#c7a0ff",0,-10,12,1.8,1],
   "Starfall Expanse":["#fff6b0",-60,50,8,1.4,1],"Cinder Wastes":["#bdb5b0",-18,14,16,1.5,0],"The Hollow Sun":["#ffe08a",0,-14,12,1.8,1]};

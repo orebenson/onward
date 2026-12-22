@@ -14,13 +14,18 @@ const worldRig = {
     },
     {
       "biome": "autumn",
-      "length": 2000
+      "length": 1000
+    },
+    {
+      "biome": "warcamp",
+      "length": 1000
     }
   ],
   "route": [
     "meadow",
     "blossom",
     "autumn",
+    "warcamp",
     "desert",
     "stormcoast",
     "tundra",
@@ -76,7 +81,8 @@ const worldRig = {
         "cliff",
         "citadel",
         "glacier",
-        "island"
+        "island",
+        "warfort"
       ]
     },
     "grove": {
@@ -95,7 +101,12 @@ const worldRig = {
         "willow",
         "monolith",
         "lighthouse",
-        "spiregate"
+        "spiregate",
+        "hut",
+        "palisade",
+        "watchtower",
+        "totem",
+        "bonfire"
       ]
     },
     "edge": {
@@ -108,7 +119,8 @@ const worldRig = {
         "pebbles",
         "ice",
         "slag",
-        "footprint"
+        "footprint",
+        "bones"
       ]
     },
     "body": {
@@ -354,6 +366,92 @@ const worldRig = {
           ],
           "scale": 1.1,
           "density": 0.85
+        }
+      }
+    },
+    {
+      "name": "Skullpike Camp",
+      "palette": [
+        "2c4a50",
+        "f0bd62",
+        "8d8450",
+        "646a3e",
+        "454b30",
+        "2b2623",
+        "74563a",
+        "f0964a",
+        "a39a50",
+        "66582f",
+        "6b5039",
+        "30241f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "mist",
+            "smoke"
+          ],
+          "scale": 1.15,
+          "density": 0.8
+        },
+        "skyline": {
+          "parts": [
+            "warfort",
+            "warfort",
+            "fang",
+            "terrace"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "hut",
+            "hut",
+            "palisade",
+            "palisade",
+            "palisade",
+            "watchtower",
+            "totem",
+            "bonfire",
+            "deadwood"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "grass",
+            "grass",
+            "pebbles",
+            "pebbles",
+            "bones"
+          ],
+          "scale": 1,
+          "density": 0.7
+        },
+        "body": {
+          "parts": [
+            "soil"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers",
+            "dust"
+          ],
+          "scale": 1.05,
+          "density": 0.8
         }
       }
     },

@@ -10,6 +10,7 @@ const AREA_FOES={
   "Emerald Meadows":["burrhog","bandit_raider","briar_warden","ghoul"],
   "Blossom Vale":["briar_warden","goblin_scout","thorn_sentinel"],
   "Ember Woods":["orc_warrior","bandit_raider","goblin_archer"],
+  "Skullpike Camp":["goblin_scout","goblin_archer","goblin_shaman","orc_warrior"],
   "Amber Reach":["bandit_assassin","burrhog","salt_imp"],
   "Stormbreak Coast":["goblin_archer","bandit_assassin","salt_imp"],
   "Frostpeak":["dire_wolf","skeleton_guard","rime_guard","rime_archer"],
@@ -22,7 +23,7 @@ const AREA_FOES={
 // One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig, nor one of
 // the first four bosses, so nothing spoils a chapter or the approach to 2 km. Unlock distances still gate the boss version.
 const AREA_SIGNATURE={
-  "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Amber Reach":"dune_serpent",
+  "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
   "Twilight Grotto":"prism_scorpion","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
