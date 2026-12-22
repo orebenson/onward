@@ -55,6 +55,10 @@ Check these before writing a new script.
 | `python3 tools/merge_main.py` | Merges main and settles the usual conflicts |
 | `node tools/test_all.mjs --changed [scenario...]` | Runs the few tests a diff needs; no arguments runs the full suite in parallel |
 | `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
+| `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
+| `tools/land.sh "Title" "Body"` | Opens a ready PR from the pushed branch and merges it |
+| `python tools/draft.py <id> <folder>` (from `rig/`) | Builds and inspects a creature; `--record` saves your notes for the design gate |
+| `node rig/tools/capture.mjs <id> <out.png>` | Phone sheet of an enemy or boss fighting in the game |
 
 ## New ideas and bugs
 
