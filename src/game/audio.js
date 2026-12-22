@@ -45,6 +45,7 @@ function noise(dur,vol,type,freq,at=0){
 }
 function sfx(name){
   if(!AC||sfxMuted||AC.state!=="running")return;
+  if(DUCK.has(name))musicDuck();
   switch(name){
     case"hit":noise(.08,.45,"bandpass",2400);tone(240,90,.1,"square",.08);tone(90,50,.09,"sine",.25);break;
     case"heavy":noise(.14,.5,"lowpass",1400);tone(160,45,.2,"sine",.45);break;
