@@ -103,14 +103,14 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [dungeon music plan](plans/dungeon-music.md#dungeon-music-plan). They need no art or REG ticket and can start any time. The builder cannot hear audio, so every PR must pass these checks:
 
-- `musicLogic`, `musicBars`, `musicPlay`, `musicFixes`, `musicRender` and `mute` pass, updated where the design changes.
+- `musicLogic`, `musicBars`, `musicPlay`, `musicFixes`, `musicRender`, `musicInstruments` and `mute` pass, updated where the design changes.
 - Offline renders have no silence (except the kill bar), no invalid samples and no clipping (peak under 0.8).
 - Music mute silences everything at once, reverb included, and leaves sound effects alone. Unmuting plays no backlog.
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
 | MUS-01 | P2 | Complete | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table in the [music plan](plans/dungeon-music.md). |
-| MUS-02 | P2 | Open | MUS-01 | Opus | Instruments: drone, pad, organ, bell, lute, war drum and the shared reverb. Not used in play yet. Proof: each renders cleanly alone. One reverb per audio context, and voices are released. |
+| MUS-02 | P2 | Complete | MUS-01 | Opus | See [instruments](plans/dungeon-music.md#instruments-mus-02). Instruments: drone, pad, organ, bell, lute, war drum and the shared reverb. Not used in play yet. Proof: each renders cleanly alone. One reverb per audio context, and voices are released. |
 | MUS-03 | P2 | Open | MUS-02 | Opus | Nine palettes, the area map and four-bar palette changes. Explore and fight states use the new sound. Proof: all 12 areas resolve to a palette, unknown names fall back safely, and a fast walk through all 12 never lurches mid-phrase. |
 | MUS-04 | P2 | Open | MUS-03 | Opus | Boss, phase 2, final stand and kill states. Proof: each boss keeps a stable, distinct theme, the heartbeat stays audible and boss peaks do not clip with sound effects on. |
 | MUS-05 | P2 | Open | MUS-04 | Opus | Owner listening and tuning. Send clips of each region and state, then check on the owner's phone, including iPhone home-screen sound and frame rate in a boss fight at x3 speed. Proof: owner approval and CPU against MUS-01 recorded in the [music plan](plans/dungeon-music.md). |

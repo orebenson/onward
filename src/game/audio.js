@@ -79,7 +79,8 @@ const sfxBtn=$("#sfxMute"),musicBtn=$("#musicMute");
 function muteShow(){sfxBtn.textContent=sfxMuted?"\u{1F507} SFX OFF":"\u{1F50A} SFX ON";musicBtn.textContent=musicMuted?"\u{1F507} MUSIC OFF":"\u{1F3B5} MUSIC ON"}
 function muteSet(key,off){try{localStorage.setItem(key,off?"1":"0")}catch(e){}muteShow();if(!anySound())silentEl?.pause();else audioOn()} // own keys: never touch the campaign save
 sfxBtn.onclick=()=>{sfxMuted=!sfxMuted;muteSet("onward_mute_sfx",sfxMuted)};
-musicBtn.onclick=()=>{musicMuted=!musicMuted;muteSet("onward_mute_music",musicMuted)};
+// Cut the music here too: while the game is paused nothing else would, and held notes and reverb ring for seconds.
+musicBtn.onclick=()=>{musicMuted=!musicMuted;if(musicMuted&&musicGain)musicGain.gain.value=0;muteSet("onward_mute_music",musicMuted)};
 muteShow();
 const effectsBtn=$("#effects");
 let reducedEffects=matchMedia("(prefers-reduced-motion: reduce)").matches;
