@@ -46,7 +46,7 @@
 - **Briarheart, 6–7 km.** Thorn brambles, giant roses and ruins held up by canes. Red roses turn pale halfway. Landmark: a thorned tree with a cracked heart.
 - Both have their own skyline, road-edge detail and ambient motes, and play Thornwood's music.
 
-**Whalebone Bay and Jotun Hold (REG-12a)** · Region 5's second and third areas, 11–12 and 12–13 km after Frostpeak. Both play the Frozen North music and wait in `held` until REG-12b.
+**Whalebone Bay and Jotun Hold (REG-12a)** · Region 5's second and third areas, 11–12 and 12–13 km after Frostpeak. Both play the Frozen North music. On the road since REG-12b.
 
 - Whalebone Bay is a frozen bay at dawn: whale ribs, longships caught in the ice, pressure ridges and fish racks, with icebergs behind. The light turns to dusk halfway. Its landmark is a whale's skull with a lantern in the eye.
 - Jotun Hold lies under a green aurora that turns violet halfway: stave halls, rune stones, blue fires and a toppled giant's head. Its landmark is a stone king leaning on his sword.
@@ -75,7 +75,7 @@ Total 9 new enemies still to draw. *Italics* are today's greater enemies.
   - `gravedigger`: plain melee. He hauls the shovel back over his hood, then brings it down.
   - `candle_wight`: the caster. It draws its censer back and flings soulfire.
   - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
-- **Region 5's new three (REG-12a).** The Glacier Lynx is the fast pack foe: it sinks back, then springs with claws and ice sabres. The Tusk Harpooner lifts his point, then charges behind it. The Hoar Yeti is the slow heavy: both ice fists go up over the horns, then down. All held until REG-12b. See them at `?practice=glacier_lynx`, `?practice=tusk_harpooner` and `?practice=hoar_yeti`.
+- **Region 5's new three (REG-12a).** The Glacier Lynx is the fast pack foe: it sinks back, then springs with claws and ice sabres. The Tusk Harpooner lifts his point, then charges behind it. The Hoar Yeti is the slow heavy: both ice fists go up over the horns, then down. In play since REG-12b with the multipliers they were drawn with. See them at `?practice=glacier_lynx`, `?practice=tusk_harpooner` and `?practice=hoar_yeti`.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
@@ -100,22 +100,22 @@ In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.
 - **Help** called by a boss or a Summoner elite comes from the swarm column. Before 1.5 km that is Burrhog, joined by Bandit Assassin from 1 km.
 - **Large foes** come once per 200 m here and once per 100 m past 4 km, as before.
 - The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
-- The Rime Guard and Rime Archer at 900 m are gone until region 5 (REG-12b). [Region 3](#region-3-thornwood-in-the-game) and [region 4](#region-4-crypt-in-the-game) have their own tables. Past them the old area pools are unchanged.
+- The Rime Guard and Rime Archer at 900 m are gone until region 5. [Region 3](#region-3-thornwood-in-the-game), [region 4](#region-4-crypt-in-the-game) and [region 5](#region-5-frozen-north-in-the-game) have their own tables. Past them the old area pools are unchanged.
 
 ### What is active in each region
 
 In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). An effect starts at its metre and stays on for the rest of the road. The starting metres are the ones the game had before, still proposed.
 
-| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | Old road, from 10 km |
-|---|---|---|---|---|---|
-| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all |
-| Abilities per elite | 1 | 2 | 2 | 3 | 3 |
-| Boss plate | from 1 km, its boss included | all | all | all | all |
-| Blood Moon, first after 90 s | from 1 km | all | all | all | all |
-| Swarms, 15% of waves | from 1.5 km | all | all | all | all |
-| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all |
-| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all |
-| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak, Burn in Cinder Wastes, Eclipse in The Hollow Sun |
+| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | 5 Frozen North, 10–13 km | Old road, from 13 km |
+|---|---|---|---|---|---|---|
+| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all | all |
+| Abilities per elite | 1 | 2 | 2 | 3 | 3 | 3 |
+| Boss plate | from 1 km, its boss included | all | all | all | all | all |
+| Blood Moon, first after 90 s | from 1 km | all | all | all | all | all |
+| Swarms, 15% of waves | from 1.5 km | all | all | all | all | all |
+| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all | all |
+| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all | all |
+| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak | Burn in Cinder Wastes, Eclipse in The Hollow Sun |
 
 - **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
@@ -180,9 +180,36 @@ Since REG-11b. The mix is the agent's choice, not confirmed. Effects are [above]
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after: at 7 km 1.92 and 1.95 (`person`), 1.36 and 1.37 (dodges half). At 10 km 2.63 and 2.42, 1.68 and 1.37. The largest step is ×1.39 at 7 km, for no points or gear. From 10.5 km the old road takes 3.15 and 1.98.
 - **Level at 10 km** is 87 for the hero who dodges half and 108 for `person` (target 109).
 
+### Region 5, Frozen North, in the game
+
+Since REG-12b. The mix is the agent's choice, not confirmed. Effects are [above](#what-is-active-in-each-region).
+
+| From | Full strength | Large foe |
+|---|---|---|
+| 10,000 m, Frostpeak | Rime Archer, Frost Seer, Glacier Lynx | Frost Harrow |
+| 10,500 m | Glacier Lynx, Rime Archer, Rime Guard | Frost Harrow |
+| 11,000 m, Whalebone Bay | Tusk Harpooner, Glacier Lynx, Frost Seer | Abyss Leviathan |
+| 11,500 m | Tusk Harpooner, Rime Guard, Rime Archer | Abyss Leviathan |
+| 12,000 m, Jotun Hold | Hoar Yeti, Rime Guard, Frost Seer | Ogre Brute |
+| 12,500 m | Hoar Yeti half the time, Tusk Harpooner, Rime Guard | Ogre Brute |
+
+- **Swarms** are Glacier Lynxes. **Fodder** is Ghoul and Skeleton Guard, with their region 4 stats. **No greater enemies** live here.
+
+| At | Boss | Health | Damage | First-try wins, `person` | By the third | Median try |
+|---|---|---:|---:|---:|---:|---:|
+| 11 km | Storm Roc | 10,285 | 223 | 12 of 12 | 12 | 1 |
+| 12 km | Frost Harrow | 10,370 | 287 | 10 of 12 | 12 | 1 |
+| 13 km, gate | Dusk Wyrm | 24,000 | 840 | 7 of 12 | 9 | 1 |
+
+- **The gate was softened** in the same proportion as at 10 km. The formula gives 38,080 health and 1,457 damage. No human-like run stops there, in 6 tries at most. Like the 10 km gate it misses the median of 2 to 5 tries.
+- **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. Never dodges: all 7 who got there won first time, the other 5 stopped at the 7 km gate. **No points or gear: 10 of 12 stop there for good.** The 10 km gate let that hero through. Not softened further, because it is already easy for heroes who spend points.
+- **Dusk Wyrm keeps its five hero heights**, below the six of the two mini-bosses before it.
+- **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after: at 10 km 2.62 and 3.30 (`person`, ×1.26), 1.68 and 1.40 (dodges half). At 13 km 3.74 and 3.67, 1.54 and 1.41. The largest step is ×1.15 at 13 km and ×1.26 at 10 km over all four heroes. From 13.5 km the old road takes 4.43 and 1.58.
+- **Level at 13 km** is 111 for the hero who dodges half and 143 for `person` (target 128).
+
 ## Starting stats
 
-**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
+**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b, region 5 since REG-12b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
 | # | Region | Health | Damage | XP | Hero level at its end |
 |---|---|---:|---:|---:|---:|
@@ -387,7 +414,7 @@ Same runs, first-try wins and median try of the other heroes:
 - **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
 - **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
-- **Past the regions** the other 15 bosses keep one crossing each, from 10.5 to 17.5 km, then take turns. Reef Tyrant, Dune Serpent and Ember Drake stand at 15, 15.5 and 16 km since REG-10b. REG-11b moved Storm Roc, Prism Scorpion and Cinder Basilisk to 16.5, 17 and 17.5 km, because their old places are now inside region 4. Region bosses do not come back later.
+- **Past the regions** the other 12 bosses keep one crossing each, from 13.5 to 19 km, then take turns. Reef Tyrant, Dune Serpent and Ember Drake stand at 15, 15.5 and 16 km since REG-10b. REG-11b moved Prism Scorpion and Cinder Basilisk to 17 and 17.5 km. REG-12b moved Rift Manticore, Sky Manta, Abyss Leviathan and Blood Harbinger to 16.5, 18, 18.5 and 19 km, because their old places are now inside region 5. Region bosses do not come back later.
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
@@ -452,10 +479,10 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
 - Beyond the named ranks, repeat the last name with a number.
 
-## While only regions 1–4 are converted
+## While only regions 1–5 are converted
 
-- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 10 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. The first Chill, Burn and Eclipse stretches are past 10 km.
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 13 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. Chill covers Frostpeak, 10–11 km. The first Burn and Eclipse stretches are past 13 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 10 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 10 km.
-- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 6,700 m: at 10 km they read 3.3 km. It was 2,000 m while the regions ended at 4 km and 4,400 m at 7 km. Boss stats and route tiers use the shorter distance too, and tiers never count inside a region. When bosses, chapters and gear appear keeps real distance.
+- The first 13 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 13 km.
+- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 8,700 m: at 13 km they read 4.3 km. It was 2,000 m while the regions ended at 4 km, 4,400 m at 7 km and 6,700 m at 10 km. Boss stats and route tiers use the shorter distance too, and tiers never count inside a region. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

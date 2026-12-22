@@ -12,13 +12,12 @@
     {"biome": "briarheart", "length": 1000},
     {"biome": "crystal", "length": 1000},
     {"biome": "gravemoor", "length": 1000},
-    {"biome": "ossuary", "length": 1000}
-  ],
-  "held": [
+    {"biome": "ossuary", "length": 1000},
     {"biome": "tundra", "length": 1000},
     {"biome": "whalebone", "length": 1000},
     {"biome": "jotun", "length": 1000}
   ],
+  "held": [],
   "route": [
     "meadow",
     "blossom",
@@ -30,9 +29,11 @@
     "crystal",
     "gravemoor",
     "ossuary",
+    "tundra",
+    "whalebone",
+    "jotun",
     "desert",
     "stormcoast",
-    "tundra",
     "sunken",
     "starfall",
     "volcano",
