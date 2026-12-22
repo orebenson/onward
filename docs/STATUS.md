@@ -63,7 +63,6 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 **Gameplay**
 
 - Attack-interval bonuses and defence against four horror bosses do nothing. Tickets BUG-01 and BUG-02.
-- A hero who never dodges can get stuck in an endless fight with a healing elite far down the road. Ticket BUG-03.
 - The 500 m setback equals the boss spacing, so below 14.5 km most deaths should replay a boss. Read in code, not played.
 - Attack-only runs die sooner on some seeds since GAME-01b.
 - Some limb rigs fall short of the hero, Thunder Revenant by about 36 px.

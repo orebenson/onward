@@ -98,7 +98,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 |---|---|---|---|---|---|
 | BUG-01 | P1 | Open | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Agree the feel with the owner before tuning. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
 | BUG-02 | P1 | Open | REG-04, REG-08 | Opus | Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph. Today every blow there is a heavy that takes a share of max HP and ignores guard. Settle Open question 10 first. Proof: `gearAudit` shows defence gear losing a smaller share of HP to them. |
-| BUG-03 | P3 | Open | None | Opus | A fight can never end. An elite with Vampiric, Shielded and Warded can heal as fast as a hero who never dodges hurts it, while that hero heals too. Seen on one of 36 bot runs with points and gear, at 24.4 km (priority proposed by the agent). Proof: `REGION_PROFILES=mash REGION_END=25000 node tests/bot.mjs regions` seed 3 gets past 24,450 m. |
+| BUG-03 | P3 | Complete | None | Opus | A fight can never end. An elite with Vampiric, Shielded and Warded can heal as fast as a hero who never dodges hurts it, while that hero heals too. Seen on one of 36 bot runs with points and gear, at 24.4 km (priority proposed by the agent). A Vampiric elite now heals one full health bar at most per fight. Main no longer stuck seed 3, but seed 12 fought one Hollow Strider for 4,424 s at 23,782 m, now 267 s. Proof: the `vampiric` scenario, and `REGION_PROFILES=mash REGION_END=25000 node tests/bot.mjs regions` seed 3 gets past 24,450 m. |
 
 ## Dungeon music queue
 
