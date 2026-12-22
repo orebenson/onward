@@ -93,7 +93,7 @@ In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../
 | Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all |
 | Chill, Mire, Burn, Eclipse | none | none | Frostpeak, Mire Hollow, Cinder Wastes, The Hollow Sun |
 
-- **The one change in play:** elites carry two abilities from 2 km, not 3 km, so the count is the same across a region.
+- **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
 - **The 4 km gate** stops about a third of heroes who never dodge: 17 of 48 runs gave up there, before and after this change.
 - **Area effects** belong to one named area each: Mire Hollow in region 3 (Mire), Frostpeak in 5 (Chill), Cinder Wastes in 7 (Burn) and The Hollow Sun in 8 (Eclipse). The other areas of those regions have none. Like the area name, they switch 20 m after the boundary.
@@ -226,6 +226,8 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 | 9 | Prism Scorpion | Hollow Gaze | Veiled Seraph |
 
 All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight (owner approved, 2026-12-22).
+
+**Giants** · Wraith Knight, Dusk Wyrm, Hollow Gaze and Veiled Seraph use their damage only for the light attack between heavies (BUG-02). On the old road it is 5× an ordinary foe's (`bossMight`) and other bosses' 1.3×. A region uses its own mini-boss or gate damage instead, so tune those four when their regions are built.
 
 **Gate test** · Over at least 12 seeds, an on-curve hero loses the first try in most runs and the median win comes on try 2–5, with respec, gear or levels between tries. A strong, dodging player may win first time.
 
