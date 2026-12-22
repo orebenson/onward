@@ -31,7 +31,7 @@ try{
       const boss=who==="boss",large=who==="large",ids=boss?[REGION_BOSSES[d]]:large?[AREA_SIGNATURE[biomeName()]]:who.split(",");
       if(ids.some(id=>!RIG.manifest.combat[id]))throw Error("Nothing to stage for "+who+" at "+d+" m");
       await Promise.all(ids.map(id=>rigLoad(id)));
-      stats=calc();stats.maxHp=G.hp=1e6;
+      stats=calc();G.hp=stats.maxHp;G.inv=9; // no blow lands while the camera settles
       if(large){G.signatureBand=undefined;if(!spawnSignature())throw Error("No large foe at "+d+" m")}
       else ids.forEach(id=>G.enemies.push(makeEnemy(1,boss,id)));
       G.enemies.forEach((e,i)=>{e.x=HX+meleeRange(e)+i*60});
