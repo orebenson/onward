@@ -81,6 +81,15 @@ Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-
 | REG-21 | P2 | Open | REG-09 | Opus | Gear pacing. All ordinary gear can drop by about 2.1 km and there are 27 bosses per 25 km instead of 50. Spread gates and drops over the regions. Proof: every region offers new gear before its gate on most seeds. |
 | REG-22 | P2 | Open | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded in the [region plan](plans/region-rework.md). |
 
+## Bug queue
+
+Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats land, so they are balanced once.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| BUG-01 | P1 | Open | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Agree the feel with the owner before tuning. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
+| BUG-02 | P1 | Open | REG-04, REG-08 | Opus | Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph. Today every blow there is a heavy that takes a share of max HP and ignores guard. Settle Open question 10 first. Proof: `gearAudit` shows defence gear losing a smaller share of HP to them. |
+
 ## Dungeon music queue
 
 **Proposed plan, tickets added at the owner's request (2026-12-22).** For the [dungeon music plan](plans/dungeon-music.md#dungeon-music-plan). They need no art or REG ticket and can start any time. The builder cannot hear audio, so every PR must pass these checks:
