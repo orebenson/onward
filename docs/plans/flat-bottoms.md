@@ -1,0 +1,95 @@
+# Ground contact · ART-75
+
+[Game renderer captures](ground.png) · [Reduced stance comparison](stance.png)
+
+Each number identifies the same rig in both sheets. Chromium, seed 17, idle at t=0, using makeEnemy and drawEnemy for every manifest enemy. The red line is GY. The first sheet isolates the bottom 102 pixels above the floor at 390 pixels wide. For oversized enemies the marked cells zoom out to scale 2 and remove phase cropping and focus translation to expose the supports. The second sheet caps scale at 0.85. These are stance checks, not an animation sweep.
+
+## Rework proof
+
+Show a straight, visible load-bearing span per planted foot, root, coil or pad on the same ground line. Keep the gaps between feet. Rounded corners are fine. A tangent point, visible daylight, tilted sole or buried outline fails. Allow a pixel of raster rounding. Judge the supporting anatomy independently of weapons and shadows. For flyers check the lower silhouette against a parallel line at hover height. Preserve deliberate lift.
+
+Capture idle, full preparation, impact and recovery at phone framing with a baseline overlay. Include the full reveal where focus hides the base. Check the supporting side during weight transfer. Link the proof to the corresponding repair row so a later pass only fixes outstanding faults.
+
+## Idle audit
+
+| Cell | Rig | Result | Observation or follow-up |
+|---:|---|---|---|
+| 0 | Ash Reaver | Pass | Level support |
+| 1 | Astral Ram | Pass | Level support |
+| 2 | Bandit Assassin | Pass | Level support |
+| 3 | Bandit Bruiser | Pass | Level support |
+| 4 | Bandit Marksman | Pass | Level support |
+| 5 | Bandit Raider | Pass | Level support |
+| 6 | Bell Knight | Pass | Level support |
+| 7 | Briar Warden | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 8 | Bronze Herald | Pass | Level support |
+| 9 | Burrhog | Pass | Level support |
+| 10 | Cinder Drake | Pass | Level support |
+| 11 | Coil Archer | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 12 | Crown Sentinel | Pass | Level support |
+| 13 | Dire Wolf | Pass | Level support |
+| 14 | Fire Wisp | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 15 | Frost Seer | Pass | Level support |
+| 16 | Ghoul | Pass | Level support |
+| 17 | Goblin Archer | Pass | Level support |
+| 18 | Goblin Outrider | Pass | Level support |
+| 19 | Goblin Sapper | Pass | Level support |
+| 20 | Goblin Scout | Pass | Level support |
+| 21 | Goblin Shaman | Pass | Level support |
+| 22 | Hollow Strider | Pass | Level support |
+| 23 | Lantern Eel | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 24 | Moon Duelist | Pass | Level support |
+| 25 | Orc Warrior | Pass | Level support |
+| 26 | Quarry Guard | Pass | Level support |
+| 27 | Reed Hydra | Pass | Level support |
+| 28 | Reef Widow | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 29 | Rime Archer | Pass | Level support |
+| 30 | Rime Guard | Pass | Level support |
+| 31 | Root Ox | Pass | Level support |
+| 32 | Salt Imp | Pass | Level support |
+| 33 | Skeleton Guard | Pass | Level support |
+| 34 | Sun Knight | Pass | Level support |
+| 35 | Thorn Elder | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 36 | Thorn Sentinel | Pass | Level support |
+| 37 | Abyss Leviathan | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 38 | Abyssal One | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 39 | Abyssal Spider | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 40 | Amber Stag | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 41 | Blood Harbinger | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 42 | Bone Colossus | Pass | Level support |
+| 43 | Cinder Basilisk | Pass | Level support |
+| 44 | Drowned Idol | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 45 | Dune Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 46 | Dusk Wyrm | Pass | Level support |
+| 47 | Eclipse Devourer | Pass | Level support |
+| 48 | Ember Drake | Pass | Level support |
+| 49 | Eternal King | Pass | Level support |
+| 50 | Frost Harrow | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 51 | Frost Wyrm | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 52 | Gale Chimera | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 53 | Hollow Gaze | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 54 | Hollow Moon | Pass | Level support |
+| 55 | Infernal Titan | Pass | Level support |
+| 56 | Iron Behemoth | Pass | Level support |
+| 57 | Iron Boar | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 58 | Living Mountain | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 59 | Mire King | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 60 | Mountain Troll | Pass | Level support |
+| 61 | Ogre Brute | Pass | Level support |
+| 62 | Orc Warchief | Pass | Level support |
+| 63 | Prism Scorpion | Pass | Level support |
+| 64 | Reef Tyrant | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 65 | Rift Manticore | Pass | Level support |
+| 66 | Siege Tortoise | Pass | Level support |
+| 67 | Sky Manta | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 68 | Solar Sphinx | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 69 | Stone Giant | Pass | Level support |
+| 70 | Storm Roc | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 71 | Sunbreaker | Pass | Level support |
+| 72 | Tempest Hydra | Pass | Level support |
+| 73 | The Colossus | Pass | Level support |
+| 74 | Thunder Golem | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 75 | Thunder Revenant | Pass | Level support |
+| 76 | Veiled Seraph | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 77 | World Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 78 | Wraith Knight | Pass | Level support |
