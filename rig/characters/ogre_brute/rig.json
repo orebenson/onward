@@ -166,7 +166,7 @@
   "combat": {
     "family": "stoneback",
     "style": "slam",
-    "unlock": 500,
+    "unlock": 2000,
     "scale": 1.24,
     "health": 1,
     "speed": 0.94,

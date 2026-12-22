@@ -266,7 +266,7 @@
   ],
   "combat": {
     "family": "dusk_wyrm",
-    "unlock": 1000,
+    "unlock": 13000,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

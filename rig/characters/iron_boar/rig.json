@@ -129,7 +129,7 @@
   "combat": {
     "family": "iron_boar",
     "style": "dash",
-    "unlock": 6500,
+    "unlock": 500,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

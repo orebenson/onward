@@ -335,7 +335,7 @@
   ],
   "combat": {
     "family": "wraith_knight",
-    "unlock": 1500,
+    "unlock": 9000,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

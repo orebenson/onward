@@ -334,7 +334,7 @@
   },
   "dusk_wyrm": {
    "family": "dusk_wyrm",
-   "unlock": 1000,
+   "unlock": 13000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -451,7 +451,7 @@
   },
   "gale_chimera": {
    "family": "gale_chimera",
-   "unlock": 9000,
+   "unlock": 1000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -539,7 +539,7 @@
   },
   "hollow_gaze": {
    "family": "hollow_gaze",
-   "unlock": 2000,
+   "unlock": 14000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -614,7 +614,7 @@
   "iron_boar": {
    "family": "iron_boar",
    "style": "dash",
-   "unlock": 6500,
+   "unlock": 500,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -699,7 +699,7 @@
   "ogre_brute": {
    "family": "stoneback",
    "style": "slam",
-   "unlock": 500,
+   "unlock": 2000,
    "scale": 1.24,
    "health": 1,
    "speed": 0.94,
@@ -712,7 +712,7 @@
   "orc_warchief": {
    "family": "standard_bearer",
    "style": "command",
-   "unlock": 3500,
+   "unlock": 4000,
    "scale": 1.18,
    "health": 1.12,
    "speed": 1,
@@ -898,7 +898,7 @@
   "sky_manta": {
    "family": "sky_manta",
    "style": "pounce",
-   "unlock": 4000,
+   "unlock": 11000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -969,7 +969,7 @@
   },
   "sunbreaker": {
    "family": "sunbreaker",
-   "unlock": 11000,
+   "unlock": 3000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -985,7 +985,7 @@
   },
   "tempest_hydra": {
    "family": "tempest_hydra",
-   "unlock": 13000,
+   "unlock": 6500,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -1072,7 +1072,7 @@
   },
   "veiled_seraph": {
    "family": "veiled_seraph",
-   "unlock": 3000,
+   "unlock": 15000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
@@ -1103,7 +1103,7 @@
   },
   "wraith_knight": {
    "family": "wraith_knight",
-   "unlock": 1500,
+   "unlock": 9000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,
