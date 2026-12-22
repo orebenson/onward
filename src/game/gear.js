@@ -388,7 +388,7 @@ function renderBeast(){
   const ids=beastBosses(),got=ids.filter(id=>S.beast[id]).length;
   el.innerHTML=`<div class="bh">BOSSES DEFEATED  ${got} / ${ids.length}</div><div class="bg">`+ids.map(id=>{
     const n=S.beast[id]|0,at=RIG.manifest.combat[id].unlock,m=(at/1000).toFixed(1).replace(/\.0$/,"");
-    const region=REGIONS.find(r=>r.bosses[at]===id),where=region?region.name+(at===region.end?" gate":"")+" · "+m+" km":"Appears at "+m+" km";
+    const region=REGIONS.find(r=>r.bosses[at]===id),where=region?region.name+(at===region.end?" gate":"")+" ·\u00a0"+m+"\u00a0km":"Appears at "+m+" km";
     const record=chapterRecord(id,n);
     const hidden=!n&&Object.values(CHAPTER_RIGS).includes(id);
     return`<div class="bc ${record?"known":""} ${n?"":"lk"}">${hidden?'<div class="mystery">?</div>':`<img data-id="${id}" alt="">`}<b>${n?enemyName(id):"???"}</b><i>${n?"Defeated ×"+n:where}</i>${record}</div>`}).join("")+"</div>";
