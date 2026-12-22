@@ -40,6 +40,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Attack speed gear (owner, 2026-12-22).** Attack-interval bonuses apply in full, even at the fastest swing.
 - **Step and XP pace (owner, 2026-12-22).** ×1.7 health per region and 15 to 35 levels per region, as in the [starting stats](plans/region-rework.md#starting-stats). About level 210 at 25 km, so levelling is slower than today.
+- **Playtest by bots (owner, 2026-12-22).** Bot testing stands in for the owner's hands-on run through 4 km and for the go-ahead before region 3.
 - **Early wall (owner, 2026-12-22).** The 1 km mini-boss usually needs a second try.
 - **Moved bosses (owner, 2026-12-22).** Ogre Brute is region 1's gate boss at 2 km. Dusk Wyrm moves from 1 km to about 13 km, so the early giant fight goes.
 - **Large area foes stay (owner, 2026-12-22).** They are boss models at field size, even where the player meets one before its boss fight.

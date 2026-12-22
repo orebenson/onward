@@ -257,6 +257,26 @@ Same runs, first-try wins and median try of the other heroes:
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
 - **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
 
+### Bot matrix, 0 to 4 km (REG-09)
+
+Bots only, nobody hand-played it. 40 seeds per hero to 4.6 km with the old 500 m death setback, before BUG-02. Stopped early: `power` has 14 runs, `tank` and `flurry` none. The [styles](../../tests/README.md#fresh-campaign-profiles) are in the bot guide.
+
+| Hero | Runs past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km boss: first try, median | 2 km gate | 4 km gate |
+|---|---:|---:|---:|---:|---:|---:|
+| Dodges half | 40 of 40 | 18.9, 44 | 4 | 9, 2 | 8, 3 | 8, 3 |
+| Same, two taps a second | 39 of 40 | 22.4, 45 | 5 | 5, 3 | 7, 4 | 3, 4 |
+| Dodges a quarter | 38 of 40 | 21.4, 46 | 6.5 | 0, 5 | 15, 3 | 5, 4 |
+| Never dodges | 30 of 40 | 27.8, 49.5 | 10 | 0, 7 | 4, 5 | 0, 9 |
+| No points or gear, dodges half | 36 of 40 | 30.9, 46 | 11.5 | 0, 6 | 0, 6 | 0, 6.5 |
+| Dodges everything | 40 of 40 | 14.2, 41 | 0 | 40, 1 | 40, 1 | 24, 1 |
+| `power`, dodges half | 14 of 14 | 18.5, 52 | 8 | 1, 2 | 1, 5.5 | 5, 2 |
+
+- **Passes.** Both gates pass the gate test for the hero on the curve. Kill time for that hero is 2.14 s before 2 km and 1.09 s after, then 1.11 s before 4 km and 1.38 s after (×1.24).
+- **A Blood Moon nearly always loses a gate fight.** Six full heroes together won 6% of such fights at 2 km against 32% without it (162 and 721 fights), and 4% against 22% at 4 km (286 and 997). It adds ×1.3 health and ×1.2 damage to the boss. Recommended: keep it on ordinary foes, but leave gate bosses out. This needs the owner, who chose to keep the tougher Blood Moon.
+- **Ordinary foes are no threat.** Heroes who spend points die almost only to bosses.
+- **The mini-bosses at 2.5 and 3 km are free wins.** At least 37 of 40 runs per hero win first time. Recommended: raise the mini-boss row for region 2.
+- **Never dodging** stops 10 of 40 runs at the 4 km gate. Recommended: leave it, since dodging a quarter gets 38 of 40 past.
+
 ## Ranks
 
 - After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.
