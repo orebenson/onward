@@ -15,175 +15,267 @@
   },
   "enemy": "small",
   "parts": {
-    "boot_far": {
-      "bone": "boot_far",
+    "east": {
+      "bone": "east",
       "size": [
-        64,
-        62
+        96,
+        64
       ],
       "anchor": [
-        27,
-        16
+        16,
+        18
       ],
       "rotation": 0
     },
-    "boot_near": {
-      "bone": "boot_near",
+    "west": {
+      "bone": "west",
       "size": [
-        64,
-        62
+        96,
+        64
       ],
       "anchor": [
-        27,
-        16
-      ],
-      "rotation": 0
-    },
-    "breast": {
-      "bone": "breast",
-      "size": [
-        126,
-        105
-      ],
-      "anchor": [
-        59,
-        72
-      ],
-      "rotation": 0
-    },
-    "helm": {
-      "bone": "helm",
-      "size": [
-        101,
-        87
-      ],
-      "anchor": [
-        47,
-        69
-      ],
-      "rotation": 0
-    },
-    "lance": {
-      "bone": "lance",
-      "size": [
         80,
-        99
-      ],
-      "anchor": [
-        10,
-        25
+        18
       ],
       "rotation": 0
     },
-    "gauntlet": {
-      "bone": "gauntlet",
+    "bole": {
+      "bone": "bole",
       "size": [
-        74,
-        109
+        91,
+        114
       ],
       "anchor": [
-        36,
-        30
+        61,
+        90
+      ],
+      "rotation": 0
+    },
+    "bough": {
+      "bone": "bough",
+      "size": [
+        117,
+        118
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "rotation": 0
+    },
+    "palm": {
+      "bone": "palm",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        35,
+        29
       ],
       "rotation": 0
     },
     "bud": {
       "bone": "bud",
       "size": [
-        60,
-        75
+        43,
+        58
       ],
       "anchor": [
-        30,
-        52
+        21,
+        55
+      ],
+      "rotation": 0
+    },
+    "inner": {
+      "bone": "inner",
+      "size": [
+        33,
+        51
+      ],
+      "anchor": [
+        26,
+        43
+      ],
+      "rotation": 0
+    },
+    "inner_finger": {
+      "bone": "inner_finger",
+      "size": [
+        41,
+        76
+      ],
+      "anchor": [
+        31,
+        66
+      ],
+      "rotation": 0
+    },
+    "outer": {
+      "bone": "outer",
+      "size": [
+        33,
+        51
+      ],
+      "anchor": [
+        7,
+        43
+      ],
+      "rotation": 0
+    },
+    "outer_finger": {
+      "bone": "outer_finger",
+      "size": [
+        41,
+        76
+      ],
+      "anchor": [
+        10,
+        66
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        109,
+        112
+      ],
+      "anchor": [
+        64,
+        78
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "boot_far": [
-      128,
-      144
+    "east": [
+      110,
+      141
     ],
-    "boot_near": [
-      73,
-      144
+    "west": [
+      78,
+      141
     ],
-    "breast": [
-      100,
-      127
+    "bole": [
+      91,
+      142
     ],
-    "helm": [
-      117,
-      75
+    "bough": [
+      105,
+      109
     ],
-    "lance": [
-      143,
-      113
-    ],
-    "gauntlet": [
-      63,
-      86
+    "palm": [
+      160,
+      84
     ],
     "bud": [
-      119,
-      44
+      157,
+      67
+    ],
+    "inner": [
+      153,
+      68
+    ],
+    "inner_finger": [
+      142,
+      80
+    ],
+    "outer": [
+      161,
+      68
+    ],
+    "outer_finger": [
+      172,
+      80
+    ],
+    "crown": [
+      81,
+      87
     ]
   },
   "draw_order": [
-    "boot_far",
-    "boot_near",
-    "breast",
-    "helm",
+    "east",
+    "west",
+    "bole",
+    "bough",
+    "palm",
     "bud",
-    "lance",
-    "gauntlet"
+    "inner",
+    "inner_finger",
+    "outer",
+    "outer_finger",
+    "crown"
   ],
   "motion": {
-    "boot_far": [
+    "east": [
       0,
-      -12,
+      0,
       0
     ],
-    "boot_near": [
+    "west": [
       0,
-      12,
+      0,
       0
     ],
-    "breast": [
-      1,
-      4,
-      3
+    "bole": [
+      0,
+      0,
+      0
     ],
-    "helm": [
-      2,
-      5,
-      6
+    "bough": [
+      0,
+      0,
+      0
     ],
-    "lance": [
-      2,
-      5,
-      2
-    ],
-    "gauntlet": [
-      3,
-      -10,
-      -10
+    "palm": [
+      0,
+      0,
+      0
     ],
     "bud": [
-      2,
-      5,
-      6
+      0,
+      0,
+      0
+    ],
+    "inner": [
+      0,
+      0,
+      0
+    ],
+    "inner_finger": [
+      0,
+      0,
+      0
+    ],
+    "outer": [
+      0,
+      0,
+      0
+    ],
+    "outer_finger": [
+      0,
+      0,
+      0
+    ],
+    "crown": [
+      0,
+      0,
+      0
     ]
   },
   "prepare": {
-    "boot_far": 0,
-    "boot_near": 0,
-    "breast": -4,
-    "helm": -8,
-    "lance": -32,
-    "gauntlet": 14,
-    "bud": -8
+    "east": 0,
+    "west": 0,
+    "bole": 0,
+    "bough": 0,
+    "palm": 0,
+    "bud": 0,
+    "inner": 0,
+    "inner_finger": 0,
+    "outer": 0,
+    "outer_finger": 0,
+    "crown": 0
   },
   "points": {
     "hit": [
@@ -195,8 +287,18 @@
       187
     ],
     "bud": [
-      119,
-      16
+      157,
+      44
     ]
+  },
+  "parents": {
+    "bough": "bole",
+    "palm": "bough",
+    "bud": "palm",
+    "inner": "palm",
+    "inner_finger": "palm",
+    "outer": "palm",
+    "outer_finger": "palm",
+    "crown": "bole"
   }
 }
