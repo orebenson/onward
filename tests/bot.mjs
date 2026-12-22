@@ -1121,6 +1121,7 @@ async function boss({name, distance, rig, expectedHeight}) {
   const {check, step, until, tap} = bot;
   Object.assign(S.stats, {str:10, vit:12, guard:6, bulwark:4, shockwave:1});
   S.lvl = 31;
+  summon = () => {}; // the half-health adds land their own blows between the boss's beats
   renderStats();
   G.hp = stats.maxHp;
   G.dist = distance - 1;

@@ -26,7 +26,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `REGION_END=25000` sets the goal in metres, 14,500 by default.
 - `REGION_PROFILES=half,perfect` picks heroes.
 - `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
-- `REGION_TRIAL=1` plays the proposed region table instead of today's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.
+- `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.
 
 All four heroes to 25 km take about 10 minutes, so run it in the background. For the gentle test compare `kill` (seconds to kill an ordinary foe) on both sides of a region boundary.
 
@@ -43,6 +43,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
 - `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
+- `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km and that the old scaling still runs after it. `smoke` compares the fixed stats in Practice with Rig Studio.
 - `banditFoes` checks that the Bandit Marksman and Bruiser stay out of every spawn roll until their region exists, that the wheel blocks between blows only, and one hit and one dodge each.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
