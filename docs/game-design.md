@@ -43,6 +43,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Elite abilities (owner, 2026-12-22).** Elites carry two abilities from 2 km.
 - **Attack speed gear (owner, 2026-12-22).** Attack-interval bonuses apply in full, even at the fastest swing.
 - **Step and XP pace (owner, 2026-12-22).** ×1.7 health per region and 15 to 35 levels per region, as in the [starting stats](plans/region-rework.md#starting-stats). About level 210 at 25 km, so levelling is slower than today.
+- **Playtest by bots (owner, 2026-12-22).** Bot testing stands in for the owner's hands-on run through 4 km and for the go-ahead before region 3.
 - **1 km boss (owner, 2026-12-22, after hand play).** An ordinary player usually beats it on the first or second try and visibly hurts it when losing. This replaces the earlier wish for a wall there.
 - **2 km gate boss (owner, 2026-12-22).** Ogre Brute is softer: an ordinary player beats it within about three tries, and it is still the hardest fight so far.
 - **4 km gate boss (owner, 2026-12-22).** Orc Warchief is softer on the same terms: an ordinary player beats it within about three tries, and it is meant to be the hardest fight so far.

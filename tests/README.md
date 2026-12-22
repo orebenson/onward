@@ -21,10 +21,11 @@ Run `SEED=17 node tests/bot.mjs runBasic runDodge runStats runGear runBoth` expl
 
 Read `distance` as the distance before respawn and `firstDeath` as absent for a survivor. Hits and avoided beats count enemy contacts, excluding spatial misses, which `misses` counts by rig (`+rank` for a foe behind the front one). Stalls count attempts while under the displayed stamina cost. Boss times are simulation seconds from encounter start to defeat, with `elapsed` for interrupted fights. The area mix counts each spawned actor once. The scenario uses the same simulation and transform sampling as the other bots. It calls render on every frame to preserve the visual random draws interleaved with combat rolls. For speed it skips canvas paint calls except with `SHOTS` or `FULL_RENDER=1`. Keep seed, renderer settings and browser constant for comparisons. Use the accelerated route scenarios separately to verify later progression.
 
-`regions` plays whole campaigns on 12 fixed seeds per hero, ignoring `SEED`, and reports level, damage, HP, kills per km, XP, time to kill and boss tries every 500 m. The heroes are `mash` (never dodges), `half`, `perfect` and `bare` (half, no points or gear until a death spends them). A run ends at the goal, after 12 deaths without progress or after six simulated hours. Settings:
+`regions` plays whole campaigns on fixed seeds (12 per hero), ignoring `SEED`, and reports level, damage, HP, kills per km, XP, time to kill and boss tries every 500 m. The heroes are `mash` (never dodges), `half`, `perfect` and `bare` (half, no points or gear until a death spends them). A run ends at the goal, after 12 deaths without progress or after six simulated hours. Settings:
 
 - `REGION_END=25000` sets the goal in metres, 14,500 by default.
-- `REGION_PROFILES=half,perfect` picks heroes.
+- `REGION_PROFILES=half,perfect` picks heroes. Five more styles run only when named, all of them building: `quarter` dodges a quarter, the others half. `slow` taps twice a second, `power` buys Strength and Critical first, `tank` Vitality, Guard and Leech, `flurry` buys and casts Flurry.
+- `REGION_SEEDS=40` sets the seeds per hero.
 - `REGION_PROFILES=person` adds a human-like hero, off by default: 0.2 to 0.4 s reaction to the attack-bar flash, a quarter of the flashes missed, four taps a second, points spread over the basic stats. Tune first-time difficulty with it.
 - `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
 - `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.

@@ -309,6 +309,31 @@ Same runs, first-try wins and median try of the other heroes:
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
 - **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
 
+### Bot matrix, 0 to 4 km (REG-09)
+
+Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, after BUG-02 to BUG-18, so with the softer bosses, the short dodge flash and the 250 m death setback. These are the current numbers; the boss tables above are from single tickets. The [heroes](../../tests/README.md#fresh-campaign-profiles) are in the bot guide. Boss cells are first-try wins, then wins by the third try, of 24:
+
+| Hero | Past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km | 2 km gate | 2.5 km | 3 km | 4 km gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `person`, human-like | 24 | 38, 46 | 10 | 18, 23 | 7, 21 | 10, 17 | 11, 17 | 7, 12 |
+| Dodges half | 24 | 14, 41 | 0 | 24, 24 | 21, 24 | 24, 24 | 22, 24 | 17, 23 |
+| Same, two taps a second | 24 | 16, 41 | 0 | 24, 24 | 17, 24 | 23, 24 | 23, 24 | 20, 23 |
+| Dodges a quarter | 24 | 15, 40 | 1 | 19, 24 | 20, 24 | 20, 24 | 20, 24 | 13, 23 |
+| Never dodges | 24 | 20, 43 | 4 | 8, 23 | 18, 22 | 16, 24 | 18, 23 | 11, 21 |
+| No points or gear, dodges half | 24 | 24, 39 | 7 | 11, 24 | 7, 20 | 13, 24 | 14, 24 | 0, 15 |
+| Dodges everything | 24 | 13, 41 | 0 | 24, 24 | 24, 24 | 24, 24 | 24, 24 | 24, 24 |
+| `power`, dodges half | 24 | 10, 42 | 1 | 24, 24 | 22, 24 | 24, 24 | 21, 24 | 9, 19 |
+| `flurry`, dodges half | 24 | 14, 40.5 | 0 | 23, 24 | 22, 24 | 23, 24 | 24, 24 | 21, 24 |
+| `tank`, dodges half | 21 | 119, 54 | 26 | 0, 2 | 6, 14 | 0, 3 | 1, 10 of 22 | 13, 18 of 21 |
+
+- **Regions 1 and 2 are playable for every hero but `tank`.** All 216 other runs pass 4 km and beat every boss, in 11 tries at most.
+- **The human-like hero needs a median of 1, 2, 2, 2 and 3.5 tries** at 1, 2, 2.5, 3 and 4 km. The 4 km gate is the hardest, as intended, and at the edge of "about three tries". BUG-18 had 42 of 71 by the third try there, so it stays as it is.
+- **No cliff at 4 km.** The hero who dodges half takes 1.35 s per kill before the gate and 1.49 s after (×1.10). At 2 km it falls from 3.09 to 1.49 s.
+- **A nearly pure defence build is a trap.** `tank` puts its first 20 points in Vitality and then buys Guard and Leech. Fights take two to four times as long, it dies most of all, and 3 of 24 runs stop at 2.5 or 3 km. Ticket BUG-19.
+- **Bosses cause most deaths.** Ordinary foes cause 1 of 26 for the hero who dodges half, but 123 of 330 for the human-like one.
+- **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
+- **Runs repeat exactly.** Four runs played twice came out identical.
+
 ## Ranks
 
 - After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.

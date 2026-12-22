@@ -4743,7 +4743,7 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,react=null,taps=5,end,stuck,minutes}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -4777,9 +4777,9 @@ async function regionRun({odds,build,react=null,taps=5,end,stuck,minutes}){
       if(!id||!step(id,1))return;
     }
     while(free()){
-      const id=S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
+      const id=first.find(([id,n])=>S.stats[id]<n)?.[0]??(S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
         :["luck","crit","guard","fury","bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye","colossus","bastion","overlord"]
-          .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n));
+          .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n)));
       if(!id||!step(id,1))break;
     }
   };
@@ -4825,6 +4825,7 @@ async function regionRun({odds,build,react=null,taps=5,end,stuck,minutes}){
       if(near)e.aim=(e.aim||0)+1/30;
       if(react?reactions():due())dodgeTap();
       if(near&&frame%Math.round(30/taps)===0&&G.hs!=="dodge")attackTap();
+      if(near&&flurry)useMove("flurry"); // the other moves land on real timers, which this loop outruns
     }
     bot.step();
     if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.left=fight.foe.hp/fight.foe.maxHp;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
@@ -4837,9 +4838,12 @@ async function regionRun({odds,build,react=null,taps=5,end,stuck,minutes}){
   return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
-const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4}};
+const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
+  // Styles for REG-09, on top of the usual even split of Strength and Vitality. `first` is what they buy before it.
+  quarter:{odds:.25,build:true},slow:{odds:.5,build:true,taps:2},flurry:{odds:.5,build:true,flurry:true,first:[["str",2],["vit",2],["flurry",5]]},
+  power:{odds:.5,build:true,first:[["str",20],["luck",4],["crit",10],["fury",10]]},tank:{odds:.5,build:true,first:[["vit",20],["str",4],["guard",10],["luck",4],["leech",10]]}};
 async function regions(page,base){
-  const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:12},(_,i)=>i+1);
+  const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:Number(process.env.REGION_SEEDS??12)},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
   const jobs=names.flatMap(name=>seeds.map(seed=>({name,seed}))),runs=[];
   await Promise.all(Array.from({length:3},async()=>{
