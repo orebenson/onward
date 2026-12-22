@@ -1,0 +1,197 @@
+{
+  "source": "416d6a0bd2fc128f70008e7aacf58d0b144a5375c858d79401ac3268140bb3f6",
+  "framing": {
+    "scale": 1,
+    "height": 90,
+    "chapter": "W3",
+    "points": {
+      "thumb": [
+        214,
+        176
+      ],
+      "fault": [
+        148,
+        166
+      ],
+      "chin": [
+        194,
+        130
+      ]
+    },
+    "phases": [
+      [
+        "thumb",
+        [],
+        {}
+      ],
+      [
+        "fault",
+        [
+          "cliff"
+        ],
+        {}
+      ],
+      [
+        "chin",
+        [],
+        {
+          "chin": "chin_cracked"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "36e8881a1fd027d89e4618ec6f237893ccb5a003352591ae1c2cbad3638008dd",
+      "result": "pass",
+      "notes": "Two sharp peaks climb to a fir-crowned giant's profile with brow, nose and jaw steps and a small gap behind the forward hand."
+    },
+    "greyscale": {
+      "render": "25189bd439bef7614c97d386716452dd069c0a5a15e3b0c713a5e8aef27c2c20",
+      "result": "pass",
+      "notes": "Snow caps and the dark eye band separate the head from the darker range behind it."
+    },
+    "full": {
+      "render": "09b9db6a1335242a3ef98fb9a33a009a6f393910a57c8c42067661fcfbdc1f12",
+      "result": "pass",
+      "notes": "Upright slate columns, banded chin and brow, a planted fist and the glowing fold in the chest read as separate stone masses."
+    },
+    "phone": {
+      "render": "f990cca862814788fac25660b029cc45ff25f01d7b104c3bbdc47589db4ade6e",
+      "result": "pass",
+      "notes": "The banded chin, orange eyes and forward hand stay clear, and the green grove marks the shoulder."
+    },
+    "before-after": {
+      "render": "376f86d6ead2d3bc89b760b76374c2324ee66e206bf17d396b4d655eb4737e81",
+      "result": "pass",
+      "notes": "A single grey dome with round bushes becomes a jointed face, arm and fist standing in front of its range."
+    },
+    "phase-1": {
+      "render": "e283a04a684a82657e76c73445e6f2b7d9c182b486fd2c74348194004f906872",
+      "result": "pass",
+      "notes": "A curved slate thumbnail under a moss cuticle sits in banded sandstone skin."
+    },
+    "phase-2": {
+      "render": "6b76a0f39dc764e30f2000a174fb79b63059790c4cfe158f691063c703bbec6f",
+      "result": "pass",
+      "notes": "One thick root spans the glowing fold, whose bent strata end at the crack."
+    },
+    "phase-3": {
+      "render": "4b7aab4585f5d444cf42d6afcded37ad594d878dcc957e2a60251f6839c4eedd",
+      "result": "pass",
+      "notes": "A molten crack runs through banded chin rock past a coiled fossil shell."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Tall snow peak rising behind the shoulder"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Stepped nose and jutting jaw in profile"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Banded brow slab overhangs a dark recessed eye band"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Mossy shoulder with firs sits over the slate upper arm and sandstone fist"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Slate fingers wrap a banded thumb at the front"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A1",
+          "what": "Dark flat peaks sit behind the lighter head and arm"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Brow and nose frame the bright eyes in a dark recess"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Sandstone chin has flat curved beds while slate splits into upright columns"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Rounded roots stretch over sharply folded strata"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "B2",
+          "what": "Ribbed slate nail with a beaded moss cuticle"
+        },
+        {
+          "view": "phase-2",
+          "cell": "A2",
+          "what": "Taut root crossing above the glowing fold"
+        },
+        {
+          "view": "phase-3",
+          "cell": "B3",
+          "what": "Coiled ammonite beside the molten crack"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Forward hand rests apart from the body and points at the hero"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Layered chin, nose and brow replace a flat dark face"
+        },
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Forested arm and fist replace a plain dome side"
+        }
+      ]
+    }
+  }
+}
