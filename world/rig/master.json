@@ -5,12 +5,14 @@
   "opening": [
     {"biome": "meadow", "length": 1000},
     {"biome": "blossom", "length": 1000},
-    {"biome": "autumn", "length": 2000}
+    {"biome": "autumn", "length": 1000},
+    {"biome": "warcamp", "length": 1000}
   ],
   "route": [
     "meadow",
     "blossom",
     "autumn",
+    "warcamp",
     "desert",
     "stormcoast",
     "tundra",
@@ -66,7 +68,8 @@
         "cliff",
         "citadel",
         "glacier",
-        "island"
+        "island",
+        "warfort"
       ]
     },
     "grove": {
@@ -85,7 +88,12 @@
         "willow",
         "monolith",
         "lighthouse",
-        "spiregate"
+        "spiregate",
+        "hut",
+        "palisade",
+        "watchtower",
+        "totem",
+        "bonfire"
       ]
     },
     "edge": {
@@ -98,7 +106,8 @@
         "pebbles",
         "ice",
         "slag",
-        "footprint"
+        "footprint",
+        "bones"
       ]
     },
     "body": {

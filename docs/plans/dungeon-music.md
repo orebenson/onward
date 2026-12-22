@@ -29,7 +29,7 @@ Boss themes still come from the boss id, played in the region's key.
 | Region | Today's areas | Mode | Explore tempo | Colour |
 |---|---|---|---:|---|
 | Bandits | Emerald Meadows, Blossom Vale | Dorian | 76 | Lute, light drone |
-| Goblin Warcamp | Ember Woods | Phrygian | 74 | War drums, rough low synth |
+| Goblin Warcamp | Ember Woods, Skullpike Camp | Phrygian | 74 | War drums, rough low synth |
 | Thornwood | Mire Hollow | Natural minor | 64 | Wooden plucks, hollow pad |
 | Crypt | Twilight Grotto | Phrygian | 56 | Organ, single bell |
 | Frozen North | Frostpeak | Natural minor | 58 | Glassy bell, thin choir |
