@@ -238,10 +238,10 @@ const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, the other three are past the regions. The Crypt has none.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
-// Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist. Each step is a tier that makes
+// Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist, never inside a region. Each step is a tier that makes
 // every foe tougher and elites stranger, so a hero who has stacked everything still meets new pressure.
 const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
-const routeTier=()=>practice||scaleDist()<TIER_FIRST?0:1+Math.floor((scaleDist()-TIER_FIRST)/TIER_LEN);
+const routeTier=()=>practice||G.dist<REGIONS.at(-1).end||scaleDist()<TIER_FIRST?0:1+Math.floor((scaleDist()-TIER_FIRST)/TIER_LEN);
 function biomeMod(){
   if(practice)return null;
   const name=biomeName();

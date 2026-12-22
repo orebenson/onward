@@ -4846,6 +4846,7 @@ function regionStatsCheck(){
   check(first[0]/last[0]<1.5&&first[0]>last[0]&&later[0]>first[0]*1.2,"Cliff at "+END+": "+last+" to "+first);
   check(lvlHere()===1+Math.floor((END+1000-OLD_SHIFT)/150),"Shift");
   heroes.maxed();check(mean(END+1000,"skeleton_guard")[0]>later[0]*2,"Adaptive scaling lost past the regions");
+  for(let at=0;at<END;at+=250){G.dist=at;check(!routeTier(),"Route tier in a region at "+at)}
   // The World boss chapter is fixed again: one row per 2 km for every type, and World bosses are its gates.
   const chapter=[];
   for(let n=0;n<CHAPTER_BLOCKS;n++){
