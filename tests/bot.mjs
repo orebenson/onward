@@ -872,7 +872,7 @@ function graveMarker() {
   let drawn = [];
   const fill = CanvasRenderingContext2D.prototype.fillText;
   CanvasRenderingContext2D.prototype.fillText = function(text, ...rest) {
-    if (String(text).startsWith("GRAVE")) drawn.push(text);
+    if (String(text).startsWith("🪦 GRAVE")) drawn.push(text);
     return fill.call(this, text, ...rest);
   };
   const shown = () => { drawn = []; (bot.draw || render)(); return drawn.join(); }; // the runner throttles render
@@ -880,18 +880,25 @@ function graveMarker() {
   until(() => G.hs === "home");
   G.dist = 600;
   S.graves = [{id:1,dist:900,gear:[]},{id:2,dist:700,gear:[]}]; S.graveId = 2;
-  check(shown() === "GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  check(shown() === "🪦 GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  // The tombstones stand on the road at their own distance, six pixels per metre ahead of the hero.
+  const draw = World.draw;
+  let stones;
+  World.draw = (...a) => { stones = a[6].graves; draw(...a); };
+  G.dist = 690; G.pullback = G.pan = 0; shown();
+  check(stones.length === 2 && Math.abs(stones[1] - (HX+VIEW_MARGIN+60)) < .01 && Math.abs(stones[0] - stones[1] - 1200) < .01, "Tombstones at " + stones);
   G.dist = 700; step();
-  check(shown() === "GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
+  check(shown() === "🪦 GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
   G.dist = 900; step();
-  check(!S.graves.length && shown() === "", "Marker left after recovery");
+  check(!S.graves.length && shown() === "" && !stones.length, "Marker or tombstone left after recovery");
+  World.draw = draw;
   // Leave a fight on screen for the screenshot.
   G.toastT = 0; $("#toast").style.opacity = 0;
   S.graves = [{id:3,dist:2150,gear:[]},{id:4,dist:2400,gear:[]}];
   G.dist = 1900; G.enemies.push(makeEnemy(lvlHere(), false, "hollow_strider"));
   until(() => G.enemies[0].atk);
   const marker = shown();
-  check(marker === "GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
+  check(marker === "🪦 GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
   return {marker};
 }
 
