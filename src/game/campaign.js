@@ -90,7 +90,7 @@ function spawnGreater(){
 }
 // The area's large foe takes one ordinary wave per stretch, alone, from the end of the opening until greater foes take over.
 const SIGNATURE_FROM=100;
-let SIGNATURE_EVERY=100; // a 120 m area always holds the start of a stretch; the signatures bot also tries 150
+let SIGNATURE_EVERY=100; // shorter than any area, so each one holds the start of a stretch; the signatures bot also tries 150
 function spawnSignature(){
   const id=AREA_SIGNATURE[biomeName()];
   if(G.dist<SIGNATURE_FROM||G.dist>=FORESHADOW_FROM||G.moon>0||!RIG.chars[id])return false;

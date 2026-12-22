@@ -20,13 +20,10 @@ const PALETTES={
   "Cinder Wastes":{root:65.41,mode:[0,1,4,5,7,8,10],bpm:112,timbre:"heavy"},
   "The Hollow Sun":{root:92.5,mode:[0,1,6,7],bpm:60,timbre:"drone"}
 };
-// The route loops, so the index wraps; the same formula as biomeMod() in enemies.js. Anything odd falls back to the first
-// biome, because music must never throw.
+// Anything odd falls back to the first biome, because music must never throw.
 function biomeAt(dist){
-  if(typeof worldRig==="undefined"||!worldRig.biomes?.length)return"Emerald Meadows";
-  const d=Number.isFinite(dist)?dist:0,n=worldRig.biomes.length;
-  const b=worldRig.biomes[Math.max(0,Math.floor((d-worldRig.blend/2)/worldRig.length))%n];
-  return PALETTES[b?.name]?b.name:"Emerald Meadows";
+  const name=typeof World==="undefined"?null:World.biome(Number.isFinite(dist)?dist:0).name;
+  return PALETTES[name]?name:"Emerald Meadows";
 }
 function musicIntensity(){
   const boss=G.enemies.find(e=>e.boss&&e.dead<=0);

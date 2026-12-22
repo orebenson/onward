@@ -38,7 +38,7 @@ Boss themes still come from the boss id, played in the region's key.
 | Underworld | The Hollow Sun | Locrian | 50 | Growling drone, low choir |
 | Celestial Court | Starfall Expanse | Harmonic minor | 62 | High choir, organ, bell |
 
-**Fast area changes** · Areas still change every 120 m, about 6.5 s of walking, until REG-02. At 60 beats per minute a bar lasts 4 s. Change palette only every fourth bar and keep the drone notes closely related, so it does not lurch.
+**Fast area changes** · Beyond 4 km areas still change every 120 m, about 6.5 s of walking, until their region is converted. At 60 beats per minute a bar lasts 4 s. Change palette only every fourth bar and keep the drone notes closely related, so it does not lurch.
 
 ## Baseline (MUS-01)
 
