@@ -1,0 +1,172 @@
+{
+  "source": "8f2b13e3fc79806883561fed1878650ecc6a83f1851d23ecff61496ad7060b80",
+  "framing": {
+    "scale": 1,
+    "height": 44,
+    "chapter": "L8",
+    "points": {
+      "anchor": [
+        190,
+        170
+      ],
+      "chain": [
+        140,
+        168
+      ]
+    },
+    "phases": [
+      [
+        "anchor",
+        [],
+        {}
+      ],
+      [
+        "chain",
+        [
+          "leg",
+          "thigh"
+        ],
+        {}
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "7763dd290e7c1ed1b161f135e7c583228a644df730ec6dbe5354b38614104aac",
+      "result": "pass",
+      "notes": "A hunched seated giant leans on a two-fluked anchor, with open gaps under the arm and beside the shank."
+    },
+    "greyscale": {
+      "render": "f4de6d3fd110fddf08bb3b6101ecf44cdf983f20c2dca2f3c039619f6f0ae2c8",
+      "result": "pass",
+      "notes": "The pale mask with two bright tear streams stands out from the dark headcloth and hollow."
+    },
+    "full": {
+      "render": "694436ed8045858c5ca346125d240191deea09757ea8273a165dc3f014ca1a1f",
+      "result": "pass",
+      "notes": "Coursed stone back, fluted shin, bound fist and anchor all read as separate load-bearing pieces."
+    },
+    "phone": {
+      "render": "553366b21cc4cdf260ed3087794bbd916d6384800a435dba246a9a00070880f6",
+      "result": "pass",
+      "notes": "The weeping mask, gold cuff and gem on the anchor stay clear at phone size."
+    },
+    "before-after": {
+      "render": "b2b52282a076406223ac844caa1bac65dd302b3f5a0632453fc25517acee7f88",
+      "result": "pass",
+      "notes": "A slab body and curved line for an anchor become a jointed statue gripping a forged anchor."
+    },
+    "phase-1": {
+      "render": "1fa9e4893e5c9d014497302af4973dd8b5164328b3b299df8e9883a0c04a9343",
+      "result": "pass",
+      "notes": "The stepped gold bezel holds the drowned gem at the foot of the hammered iron shank."
+    },
+    "phase-2": {
+      "render": "b1098082cd8d3b453f247007fb4bc0228ecc802852452d19f18a7dd1a3546b9a",
+      "result": "pass",
+      "notes": "Plated barnacles sit on the wrist above two forged links with weld seams."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "Three broken crown spires over a flat browed mask"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C3",
+          "what": "Broad anchor with two raised flukes planted beside the fist"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Pale mask overlaps a striped headcloth with tears crossing the jaw"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Gold cuff closes over the forearm behind the gripping hand"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Iron shank passes behind the gem and into the rust crescent"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Bright tear streams lead in front of the recessed dark hood"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Smooth cold iron flukes against banded rusty anchor arms"
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Soft trailing weed breaks over hard squared stone courses"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "C2",
+          "what": "Blue gem set in stepped gold and rust bezels"
+        },
+        {
+          "view": "phase-2",
+          "cell": "C2",
+          "what": "Two gold links overlap with a dark eye and weld marks"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Bright gem marks the part of the anchor that lands"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Tears, brow and headcloth stripes replace two plain square eyes"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Forged flukes, shank and gem replace a single curved stroke"
+        }
+      ]
+    }
+  }
+}

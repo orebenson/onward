@@ -17,153 +17,432 @@
   },
   "enemy": "big",
   "parts": {
-    "base": {
-      "bone": "base",
-      "size": [
-        150,
-        42
-      ],
-      "anchor": [
-        70,
-        24
-      ],
-      "rotation": 0
-    },
     "arm_far": {
       "bone": "arm_far",
       "size": [
-        101,
-        101
+        66,
+        58
       ],
       "anchor": [
-        7,
+        18,
+        18
+      ],
+      "rotation": 0
+    },
+    "fore_far": {
+      "bone": "fore_far",
+      "size": [
+        33,
+        48
+      ],
+      "anchor": [
+        18,
+        12
+      ],
+      "rotation": 0
+    },
+    "base": {
+      "bone": "base",
+      "size": [
+        94,
+        49
+      ],
+      "anchor": [
+        44,
+        27
+      ],
+      "rotation": 0
+    },
+    "leg": {
+      "bone": "leg",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        16,
         8
+      ],
+      "rotation": 0
+    },
+    "thigh": {
+      "bone": "thigh",
+      "size": [
+        103,
+        42
+      ],
+      "anchor": [
+        26,
+        21
       ],
       "rotation": 0
     },
     "body": {
       "bone": "body",
       "size": [
-        126,
-        96
+        117,
+        89
       ],
       "anchor": [
-        64,
-        58
+        52,
+        87
+      ],
+      "rotation": 0
+    },
+    "kelp": {
+      "bone": "kelp",
+      "size": [
+        56,
+        74
+      ],
+      "anchor": [
+        48,
+        16
       ],
       "rotation": 0
     },
     "head": {
       "bone": "head",
       "size": [
-        71,
-        90
+        64,
+        72
       ],
       "anchor": [
-        30,
-        58
+        24,
+        54
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        48,
+        29
+      ],
+      "anchor": [
+        11,
+        8
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        64,
+        49
+      ],
+      "anchor": [
+        34,
+        27
+      ],
+      "rotation": 0
+    },
+    "mask": {
+      "bone": "mask",
+      "size": [
+        59,
+        42
+      ],
+      "anchor": [
+        25,
+        15
+      ],
+      "rotation": 0
+    },
+    "water": {
+      "bone": "water",
+      "size": [
+        39,
+        40
+      ],
+      "anchor": [
+        6,
+        7
+      ],
+      "rotation": 0
+    },
+    "anchor": {
+      "bone": "anchor",
+      "size": [
+        77,
+        87
+      ],
+      "anchor": [
+        37,
+        7
+      ],
+      "rotation": 0
+    },
+    "link_0": {
+      "bone": "link_0",
+      "size": [
+        18,
+        22
+      ],
+      "anchor": [
+        13,
+        5
+      ],
+      "rotation": 0
+    },
+    "link_1": {
+      "bone": "link_1",
+      "size": [
+        15,
+        24
+      ],
+      "anchor": [
+        7,
+        5
       ],
       "rotation": 0
     },
     "arm_near": {
       "bone": "arm_near",
       "size": [
-        126,
-        73
+        96,
+        84
       ],
       "anchor": [
-        9,
-        8
+        27,
+        32
       ],
       "rotation": 0
     },
-    "chain": {
-      "bone": "chain",
+    "fore_near": {
+      "bone": "fore_near",
       "size": [
-        57,
-        46
+        81,
+        40
       ],
       "anchor": [
-        33,
-        13
+        17,
+        20
+      ],
+      "rotation": 0
+    },
+    "grip": {
+      "bone": "grip",
+      "size": [
+        46,
+        34
+      ],
+      "anchor": [
+        22,
+        16
+      ],
+      "rotation": 0
+    },
+    "fist": {
+      "bone": "fist",
+      "size": [
+        42,
+        47
+      ],
+      "anchor": [
+        22,
+        3
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "base": [
-      100,
-      170
-    ],
     "arm_far": [
-      126,
+      112,
       86
     ],
+    "fore_far": [
+      146,
+      112
+    ],
+    "base": [
+      50,
+      168
+    ],
+    "leg": [
+      96,
+      150
+    ],
+    "thigh": [
+      48,
+      134
+    ],
     "body": [
-      100,
-      116
+      62,
+      134
+    ],
+    "kelp": [
+      92,
+      28
     ],
     "head": [
-      128,
-      60
+      100,
+      62
+    ],
+    "jaw": [
+      108,
+      64
+    ],
+    "crown": [
+      112,
+      18
+    ],
+    "mask": [
+      118,
+      44
+    ],
+    "water": [
+      111,
+      56
+    ],
+    "anchor": [
+      184,
+      110
+    ],
+    "link_0": [
+      170,
+      114
+    ],
+    "link_1": [
+      162,
+      126
     ],
     "arm_near": [
-      76,
-      90
+      66,
+      84
     ],
-    "chain": [
-      150,
-      150
+    "fore_near": [
+      118,
+      119
+    ],
+    "grip": [
+      182,
+      110
+    ],
+    "fist": [
+      143,
+      146
     ]
   },
   "draw_order": [
-    "base",
     "arm_far",
+    "fore_far",
+    "fist",
+    "base",
+    "kelp",
     "body",
+    "leg",
+    "thigh",
     "head",
+    "jaw",
+    "mask",
+    "water",
+    "crown",
+    "anchor",
+    "link_0",
+    "link_1",
     "arm_near",
-    "chain"
+    "fore_near",
+    "grip"
   ],
   "motion": {
+    "arm_far": [
+      0,
+      0,
+      0
+    ],
+    "fore_far": [
+      0,
+      0,
+      0
+    ],
     "base": [
       0,
       0,
       0
     ],
-    "arm_far": [
-      2,
-      4,
-      10
+    "leg": [
+      0,
+      0,
+      0
+    ],
+    "thigh": [
+      0,
+      0,
+      0
     ],
     "body": [
-      1,
-      2,
-      3
+      0,
+      0,
+      0
+    ],
+    "kelp": [
+      0,
+      0,
+      0
     ],
     "head": [
-      2,
-      3,
-      6
+      0,
+      0,
+      0
+    ],
+    "jaw": [
+      0,
+      0,
+      0
+    ],
+    "crown": [
+      0,
+      0,
+      0
+    ],
+    "mask": [
+      0,
+      0,
+      0
+    ],
+    "water": [
+      0,
+      0,
+      0
+    ],
+    "anchor": [
+      0,
+      0,
+      0
+    ],
+    "link_0": [
+      0,
+      0,
+      0
+    ],
+    "link_1": [
+      0,
+      0,
+      0
     ],
     "arm_near": [
-      2,
-      -5,
-      -12
-    ],
-    "chain": [
       0,
-      2,
-      4
+      0,
+      0
+    ],
+    "fore_near": [
+      0,
+      0,
+      0
+    ],
+    "grip": [
+      0,
+      0,
+      0
+    ],
+    "fist": [
+      0,
+      0,
+      0
     ]
   },
-  "prepare": {
-    "base": 0,
-    "arm_far": -16,
-    "body": -3,
-    "head": -5,
-    "arm_near": 12,
-    "chain": 0
-  },
+  "prepare": {},
   "points": {
     "anchor": [
       190,
@@ -185,7 +464,50 @@
       "at": 0.5,
       "point": "chain",
       "pattern": "tide",
-      "label": "TIDE PULSE"
+      "label": "TIDE PULSE",
+      "omit": [
+        "leg",
+        "thigh"
+      ]
     }
-  ]
+  ],
+  "parents": {
+    "arm_far": "body",
+    "fore_far": "arm_far",
+    "thigh": "body",
+    "kelp": "head",
+    "head": "body",
+    "jaw": "head",
+    "crown": "head",
+    "mask": "head",
+    "water": "mask",
+    "link_0": "anchor",
+    "link_1": "link_0",
+    "arm_near": "body",
+    "fore_near": "arm_near",
+    "grip": "anchor"
+  },
+  "close": {
+    "fore_far": {
+      "scale": 16
+    },
+    "anchor": {
+      "scale": 16
+    },
+    "link_0": {
+      "scale": 16
+    },
+    "link_1": {
+      "scale": 16
+    },
+    "fore_near": {
+      "scale": 16
+    },
+    "grip": {
+      "scale": 16
+    },
+    "fist": {
+      "scale": 16
+    }
+  }
 }
