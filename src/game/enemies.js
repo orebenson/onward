@@ -223,7 +223,7 @@ const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
 // Past the regions: what a boss adds to an ordinary foe's damage. Only a giant's light attacks use its damage, its heavies take a share of max HP.
-const bossMight=id=>HORRORS[id]?6:1.3;
+const bossMight=id=>HORRORS[id]?5:1.3;
 function bossScale(id,p){
   const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
   const ratio=p.height??({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
