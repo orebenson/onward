@@ -222,6 +222,8 @@ const HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
+// Past the regions: what a boss adds to an ordinary foe's damage. Only a giant's light attacks use its damage, its heavies take a share of max HP.
+const bossMight=id=>HORRORS[id]?6:1.3;
 function bossScale(id,p){
   const height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
   const ratio=p.height??({dragon:5,knight:4,eye:5,angel:6})[HORRORS[id]]??
@@ -238,7 +240,7 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
   const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
-  const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
+  const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:bossMight(rig)):el?1.35:1;
   const moon=G.moon?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
   let hp,dmg,xp;
   if(fixed){ // nothing but an elite and the Blood Moon changes these
