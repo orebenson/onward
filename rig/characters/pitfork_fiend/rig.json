@@ -1,0 +1,22 @@
+{
+ "id": "pitfork_fiend",
+ "enemy": "small",
+ "combat": {"family": "pitfork_fiend", "style": "chop", "unlock": 19000, "scale": 1.12, "health": 1.0, "speed": 1.1, "windup": 0.62, "recovery": 0.42, "cooldown": 1.0, "power": 1.1, "held": true},
+ "bones": {"wing_far": [116, 92], "tail": [74, 130], "arm_far": [126, 96], "leg_far": [120, 132], "leg_near": [88, 132], "wing": [86, 98], "body": [102, 140], "head": [110, 90], "trident": [96, 126], "arm_near": [84, 98]},
+ "parts": {
+  "wing_far": {"bone": "wing_far", "size": [50, 66], "anchor": [6, 60], "rotation": 0},
+  "tail": {"bone": "tail", "size": [72, 88], "anchor": [62, 70], "rotation": 0},
+  "arm_far": {"bone": "arm_far", "size": [60, 37], "anchor": [15, 11], "rotation": 0},
+  "leg_far": {"bone": "leg_far", "size": [43, 70], "anchor": [20, 12], "rotation": 0},
+  "leg_near": {"bone": "leg_near", "size": [43, 70], "anchor": [22, 12], "rotation": 0},
+  "wing": {"bone": "wing", "size": [76, 66], "anchor": [68, 54], "rotation": 0},
+  "body": {"bone": "body", "size": [72, 74], "anchor": [36, 60], "rotation": 0},
+  "head": {"bone": "head", "size": [138, 130], "anchor": [70, 104], "rotation": 0},
+  "trident": {"bone": "trident", "size": [224, 77], "anchor": [92, 49], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [52, 54], "anchor": [27, 13], "rotation": 0}
+ },
+ "parents": {"wing_far": "body", "tail": "body", "arm_far": "body", "wing": "body", "head": "body", "trident": "arm_near", "arm_near": "body"},
+ "draw_order": ["wing_far", "tail", "arm_far", "leg_far", "leg_near", "wing", "body", "head", "trident", "arm_near"],
+ "prepare": {"wing_far": -14, "tail": -18, "arm_far": -40, "leg_far": 0, "leg_near": 0, "wing": 16, "body": -12, "head": 4, "trident": -34, "arm_near": -34},
+ "motion": {"wing_far": [-4, -10, 12], "tail": [5, 10, 20], "arm_far": [-1.5, -10, 10], "leg_far": [0, 20, 0], "leg_near": [0, -20, 0], "wing": [4, 10, -14], "body": [1, 3, 17], "head": [-1.2, -3, -8], "trident": [-1.5, -3, 62], "arm_near": [1.5, 5, -68]}
+}

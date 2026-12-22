@@ -327,6 +327,20 @@
    "power": 1.05,
    "frontExtent": 18
   },
+  "dirge_moth": {
+   "family": "dirge_moth",
+   "style": "spell",
+   "unlock": 19000,
+   "scale": 1.0,
+   "health": 0.8,
+   "speed": 0.95,
+   "windup": 0.85,
+   "recovery": 0.44,
+   "cooldown": 1.3,
+   "power": 1.2,
+   "airborne": true,
+   "held": true
+  },
   "drowned_idol": {
    "family": "drowned_idol",
    "chapter": "L8",
@@ -502,6 +516,19 @@
    "cooldown": 0.82,
    "power": 1
   },
+  "gibbet_crawler": {
+   "family": "gibbet_crawler",
+   "style": "chop",
+   "unlock": 20000,
+   "scale": 1.25,
+   "health": 1.25,
+   "speed": 0.85,
+   "windup": 0.75,
+   "recovery": 0.48,
+   "cooldown": 1.15,
+   "power": 1.2,
+   "held": true
+  },
   "glacier_lynx": {
    "family": "glacier_lynx",
    "style": "pounce",
@@ -573,6 +600,19 @@
    "recovery": 0.4,
    "cooldown": 1.16,
    "power": 1.36
+  },
+  "gorge_devil": {
+   "family": "gorge_devil",
+   "style": "chop",
+   "unlock": 21000,
+   "scale": 1.42,
+   "health": 1.6,
+   "speed": 0.72,
+   "windup": 0.82,
+   "recovery": 0.6,
+   "cooldown": 1.3,
+   "power": 1.4,
+   "held": true
   },
   "gravedigger": {
    "family": "gravedigger",
@@ -819,6 +859,19 @@
    "recovery": 0.5,
    "cooldown": 1.15,
    "power": 1.25
+  },
+  "pitfork_fiend": {
+   "family": "pitfork_fiend",
+   "style": "chop",
+   "unlock": 19000,
+   "scale": 1.12,
+   "health": 1.0,
+   "speed": 1.1,
+   "windup": 0.62,
+   "recovery": 0.42,
+   "cooldown": 1.0,
+   "power": 1.1,
+   "held": true
   },
   "prism_scorpion": {
    "family": "prism_scorpion",
@@ -1217,6 +1270,19 @@
    "recovery": 0.5,
    "cooldown": 1.15,
    "power": 1.2
+  },
+  "twinmaw_hound": {
+   "family": "twinmaw_hound",
+   "style": "pounce",
+   "unlock": 19000,
+   "scale": 1.12,
+   "health": 0.85,
+   "speed": 1.45,
+   "windup": 0.5,
+   "recovery": 0.4,
+   "cooldown": 0.95,
+   "power": 0.95,
+   "held": true
   },
   "veiled_seraph": {
    "family": "veiled_seraph",
@@ -2454,6 +2520,31 @@
     189.8
    ]
   },
+  "dirge_moth": {
+   "body": [
+    -5.8,
+    -7.8,
+    215.8,
+    173.2
+   ],
+   "bar": [
+    105.0,
+    -7.8
+   ],
+   "hit": [
+    215.8,
+    82.7
+   ],
+   "core": [
+    105.0,
+    82.7
+   ],
+   "feet": [
+    158.0,
+    164.0,
+    173.2
+   ]
+  },
   "drowned_idol": {
    "body": [
     6.2,
@@ -2818,6 +2909,31 @@
     190.0
    ]
   },
+  "gibbet_crawler": {
+   "body": [
+    -5.2,
+    -17.5,
+    221.0,
+    189.8
+   ],
+   "bar": [
+    107.9,
+    -17.5
+   ],
+   "hit": [
+    221.0,
+    86.2
+   ],
+   "core": [
+    107.9,
+    86.2
+   ],
+   "feet": [
+    0.2,
+    173.8,
+    189.8
+   ]
+  },
   "glacier_lynx": {
    "body": [
     4.5,
@@ -2965,6 +3081,31 @@
    "feet": [
     83.5,
     125.8,
+    190.0
+   ]
+  },
+  "gorge_devil": {
+   "body": [
+    -25.8,
+    -9.0,
+    200.8,
+    190.0
+   ],
+   "bar": [
+    87.5,
+    -9.0
+   ],
+   "hit": [
+    200.8,
+    90.5
+   ],
+   "core": [
+    87.5,
+    90.5
+   ],
+   "feet": [
+    56.2,
+    164.2,
     190.0
    ]
   },
@@ -3558,6 +3699,31 @@
     65.2,
     160.8,
     190.0
+   ]
+  },
+  "pitfork_fiend": {
+   "body": [
+    5.0,
+    -13.2,
+    227.5,
+    189.8
+   ],
+   "bar": [
+    116.2,
+    -13.2
+   ],
+   "hit": [
+    227.5,
+    88.3
+   ],
+   "core": [
+    116.2,
+    88.3
+   ],
+   "feet": [
+    70.5,
+    138.5,
+    189.8
    ]
   },
   "prism_scorpion": {
@@ -4496,6 +4662,31 @@
     190.0
    ]
   },
+  "twinmaw_hound": {
+   "body": [
+    -15.2,
+    25.8,
+    229.2,
+    189.8
+   ],
+   "bar": [
+    107.0,
+    25.8
+   ],
+   "hit": [
+    229.2,
+    107.8
+   ],
+   "core": [
+    107.0,
+    107.8
+   ],
+   "feet": [
+    36.5,
+    164.8,
+    189.8
+   ]
+  },
   "veiled_seraph": {
    "body": [
     2.2,
@@ -5057,15 +5248,18 @@
    "crown_sentinel",
    "crypt_bat",
    "dire_wolf",
+   "dirge_moth",
    "fire_wisp",
    "frost_seer",
    "ghoul",
+   "gibbet_crawler",
    "glacier_lynx",
    "goblin_archer",
    "goblin_outrider",
    "goblin_sapper",
    "goblin_scout",
    "goblin_shaman",
+   "gorge_devil",
    "gravedigger",
    "hoar_yeti",
    "hollow_strider",
@@ -5074,6 +5268,7 @@
    "moon_duelist",
    "orc_warrior",
    "pallbearer",
+   "pitfork_fiend",
    "quarry_guard",
    "reed_hydra",
    "reef_widow",
@@ -5089,7 +5284,8 @@
    "sun_knight",
    "thorn_elder",
    "thorn_sentinel",
-   "tusk_harpooner"
+   "tusk_harpooner",
+   "twinmaw_hound"
   ],
   "big": [
    "abyss_leviathan",

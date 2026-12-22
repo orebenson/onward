@@ -61,6 +61,14 @@ const worldRig = {
     {
       "biome": "slagworks",
       "length": 1000
+    },
+    {
+      "biome": "asphodel",
+      "length": 1000
+    },
+    {
+      "biome": "pandemonium",
+      "length": 1000
     }
   ],
   "route": [
@@ -137,7 +145,9 @@ const worldRig = {
         "thorncrown",
         "iceberg",
         "jotunfort",
-        "foundry"
+        "foundry",
+        "sleepers",
+        "pandemonium"
       ]
     },
     "grove": {
@@ -194,7 +204,18 @@ const worldRig = {
         "anvilstone",
         "chainpylon",
         "slagheap",
-        "greatcrucible"
+        "greatcrucible",
+        "asphodel",
+        "weepinghead",
+        "handtree",
+        "veilstones",
+        "gatehound",
+        "hangcages",
+        "soulscales",
+        "devilgate",
+        "brasstower",
+        "spikewheel",
+        "hornedthrone"
       ]
     },
     "edge": {
@@ -211,7 +232,9 @@ const worldRig = {
         "bones",
         "candles",
         "shrooms",
-        "thorns"
+        "thorns",
+        "asphodels",
+        "spikes"
       ]
     },
     "body": {
@@ -2006,6 +2029,224 @@ const worldRig = {
         }
       },
       "eclipse": 0.4
+    },
+    "asphodel": {
+      "name": "Asphodel Fields",
+      "palette": [
+        "1e1d42",
+        "cf9fc4",
+        "7a6a9c",
+        "574e80",
+        "3d3966",
+        "211f42",
+        "625a90",
+        "f8ecdc",
+        "6e6894",
+        "dcd0e6",
+        "423e66",
+        "18172f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "mist",
+            "stars"
+          ],
+          "scale": 1.1,
+          "density": 0.8
+        },
+        "skyline": {
+          "parts": [
+            "sleepers",
+            "sleepers",
+            "terrace"
+          ],
+          "scale": 1.5,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "asphodel",
+            "handtree",
+            "weepinghead",
+            "asphodel",
+            "veilstones"
+          ],
+          "scale": 1.15,
+          "density": 0.9
+        },
+        "edge": {
+          "parts": [
+            "asphodels",
+            "asphodels",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.95
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sod"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "petals"
+          ],
+          "scale": 0.9,
+          "density": 0.6
+        }
+      },
+      "landmark": "gatehound",
+      "later": {
+        "palette": [
+          "2c1026",
+          "e0708a",
+          "8a4560",
+          "663250",
+          "48233e",
+          "280f26",
+          "7a3a56",
+          "ffe0cc",
+          "7c4a64",
+          "f0a8a8",
+          "4c2840",
+          "1c0b1a"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "handtree",
+              "weepinghead",
+              "veilstones",
+              "handtree",
+              "asphodel"
+            ],
+            "scale": 1.15,
+            "density": 0.92
+          }
+        }
+      },
+      "eclipse": 0.5
+    },
+    "pandemonium": {
+      "name": "Pandemonium",
+      "palette": [
+        "170f32",
+        "d43c8e",
+        "632c78",
+        "48225f",
+        "311a49",
+        "190f2c",
+        "523170",
+        "ffcf5a",
+        "5f3f78",
+        "eeb044",
+        "372250",
+        "130b22"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "storm",
+            "smoke"
+          ],
+          "scale": 1.2,
+          "density": 0.8
+        },
+        "skyline": {
+          "parts": [
+            "pandemonium",
+            "pandemonium",
+            "fang"
+          ],
+          "scale": 1.12,
+          "density": 0.95
+        },
+        "grove": {
+          "parts": [
+            "brasstower",
+            "hangcages",
+            "devilgate",
+            "spikewheel",
+            "soulscales"
+          ],
+          "scale": 1.15,
+          "density": 0.92
+        },
+        "edge": {
+          "parts": [
+            "spikes",
+            "slag",
+            "spikes"
+          ],
+          "scale": 1,
+          "density": 0.8
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "crust"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "embers"
+          ],
+          "scale": 1,
+          "density": 0.8
+        }
+      },
+      "landmark": "hornedthrone",
+      "later": {
+        "palette": [
+          "0e2420",
+          "b4cc48",
+          "4a6e50",
+          "35543f",
+          "233c30",
+          "11201d",
+          "3a5c48",
+          "e6ff7a",
+          "4c6a54",
+          "c0d84c",
+          "28402f",
+          "0c1814"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "devilgate",
+              "spikewheel",
+              "hangcages",
+              "soulscales",
+              "brasstower"
+            ],
+            "scale": 1.15,
+            "density": 0.92
+          }
+        }
+      },
+      "eclipse": 0.65
     }
   }
 };

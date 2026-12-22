@@ -713,7 +713,7 @@ function drawShots(c){
     }else if(shot.style==="ink"){
       c.fillStyle="#2a1a4e";c.strokeStyle="#7ff0e0";c.beginPath();c.arc(x,y,13,0,TAU);
     }else{
-      c.fillStyle=shot.foe?.rig==="slag_slinger"?"#ff9d2e":"#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU); // molten slag, not magic
+      c.fillStyle=({slag_slinger:"#ff9d2e",dirge_moth:"#ff5aa8"})[shot.foe?.rig]||"#85ffd2";c.beginPath();c.arc(x,y,6,0,TAU); // molten slag, censer smoke, or magic
     }
     c.fill();c.stroke();
   }

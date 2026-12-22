@@ -18,7 +18,9 @@
     {"biome": "jotun", "length": 1000}
   ],
   "held": [
-    {"biome": "slagworks", "length": 1000}
+    {"biome": "slagworks", "length": 1000},
+    {"biome": "asphodel", "length": 1000},
+    {"biome": "pandemonium", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -94,7 +96,9 @@
         "thorncrown",
         "iceberg",
         "jotunfort",
-        "foundry"
+        "foundry",
+        "sleepers",
+        "pandemonium"
       ]
     },
     "grove": {
@@ -151,7 +155,18 @@
         "anvilstone",
         "chainpylon",
         "slagheap",
-        "greatcrucible"
+        "greatcrucible",
+        "asphodel",
+        "weepinghead",
+        "handtree",
+        "veilstones",
+        "gatehound",
+        "hangcages",
+        "soulscales",
+        "devilgate",
+        "brasstower",
+        "spikewheel",
+        "hornedthrone"
       ]
     },
     "edge": {
@@ -168,7 +183,9 @@
         "bones",
         "candles",
         "shrooms",
-        "thorns"
+        "thorns",
+        "asphodels",
+        "spikes"
       ]
     },
     "body": {

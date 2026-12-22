@@ -1,0 +1,109 @@
+{
+  "name": "Pandemonium",
+  "palette": [
+    "170f32",
+    "d43c8e",
+    "632c78",
+    "48225f",
+    "311a49",
+    "190f2c",
+    "523170",
+    "ffcf5a",
+    "5f3f78",
+    "eeb044",
+    "372250",
+    "130b22"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "smoke",
+        "storm",
+        "smoke"
+      ],
+      "scale": 1.2,
+      "density": 0.8
+    },
+    "skyline": {
+      "parts": [
+        "pandemonium",
+        "pandemonium",
+        "fang"
+      ],
+      "scale": 1.12,
+      "density": 0.95
+    },
+    "grove": {
+      "parts": [
+        "brasstower",
+        "hangcages",
+        "devilgate",
+        "spikewheel",
+        "soulscales"
+      ],
+      "scale": 1.15,
+      "density": 0.92
+    },
+    "edge": {
+      "parts": [
+        "spikes",
+        "slag",
+        "spikes"
+      ],
+      "scale": 1,
+      "density": 0.8
+    },
+    "body": {
+      "parts": [
+        "basalt"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "crust"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "embers"
+      ],
+      "scale": 1,
+      "density": 0.8
+    }
+  },
+  "landmark": "hornedthrone",
+  "later": {
+    "palette": [
+      "0e2420",
+      "b4cc48",
+      "4a6e50",
+      "35543f",
+      "233c30",
+      "11201d",
+      "3a5c48",
+      "e6ff7a",
+      "4c6a54",
+      "c0d84c",
+      "28402f",
+      "0c1814"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "devilgate",
+          "spikewheel",
+          "hangcages",
+          "soulscales",
+          "brasstower"
+        ],
+        "scale": 1.15,
+        "density": 0.92
+      }
+    }
+  },
+  "eclipse": 0.65
+}

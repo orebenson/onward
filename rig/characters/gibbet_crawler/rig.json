@@ -1,0 +1,21 @@
+{
+ "id": "gibbet_crawler",
+ "enemy": "small",
+ "combat": {"family": "gibbet_crawler", "style": "chop", "unlock": 20000, "scale": 1.25, "health": 1.25, "speed": 0.85, "windup": 0.75, "recovery": 0.48, "cooldown": 1.15, "power": 1.2, "held": true},
+ "bones": {"leg_back_far": [84, 126], "leg_front_far": [126, 126], "cage": [106, 130], "soul": [104, 122], "arm_far": [134, 92], "bars": [106, 128], "leg_back": [74, 140], "leg_front": [134, 140], "arm_near": [128, 124]},
+ "parts": {
+  "leg_back_far": {"bone": "leg_back_far", "size": [66, 104], "anchor": [60, 40], "rotation": 0},
+  "leg_front_far": {"bone": "leg_front_far", "size": [58, 102], "anchor": [4, 38], "rotation": 0},
+  "cage": {"bone": "cage", "size": [108, 153], "anchor": [55, 148], "rotation": 0},
+  "soul": {"bone": "soul", "size": [68, 84], "anchor": [32, 73], "rotation": 0},
+  "arm_far": {"bone": "arm_far", "size": [88, 47], "anchor": [12, 37], "rotation": 0},
+  "bars": {"bone": "bars", "size": [116, 152], "anchor": [58, 104], "rotation": 0},
+  "leg_back": {"bone": "leg_back", "size": [88, 96], "anchor": [80, 46], "rotation": 0},
+  "leg_front": {"bone": "leg_front", "size": [36, 90], "anchor": [8, 40], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [107, 44], "anchor": [13, 28], "rotation": 0}
+ },
+ "parents": {"leg_back_far": "cage", "leg_front_far": "cage", "soul": "cage", "arm_far": "cage", "bars": "cage", "leg_back": "bars", "leg_front": "bars", "arm_near": "cage"},
+ "draw_order": ["leg_back_far", "leg_front_far", "cage", "soul", "arm_far", "bars", "leg_back", "leg_front", "arm_near"],
+ "prepare": {"leg_back_far": 8, "leg_front_far": -12, "cage": -9, "soul": -6, "arm_far": -26, "bars": 0, "leg_back": 9, "leg_front": -16, "arm_near": -78},
+ "motion": {"leg_back_far": [-1, -13, -8], "leg_front_far": [-1, 13, -16], "cage": [1, 2, 8], "soul": [4, 7, 6], "arm_far": [-4, -8, 20], "bars": [0, 0, 0], "leg_back": [-1, 13, -8], "leg_front": [-1, -13, -14], "arm_near": [3, 8, 24]}
+}

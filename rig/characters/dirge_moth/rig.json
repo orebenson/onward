@@ -1,0 +1,20 @@
+{
+ "id": "dirge_moth",
+ "enemy": "small",
+ "combat": {"family": "dirge_moth", "style": "spell", "unlock": 19000, "scale": 1.0, "health": 0.8, "speed": 0.95, "windup": 0.85, "recovery": 0.44, "cooldown": 1.3, "power": 1.2, "airborne": true, "held": true},
+ "bones": {"wing_far": [126, 84], "abdomen": [102, 104], "underwing": [98, 96], "leg": [138, 102], "censer": [161, 105], "body": [112, 96], "head": [138, 78], "wing": [100, 88]},
+ "parts": {
+  "wing_far": {"bone": "wing_far", "size": [101, 94], "anchor": [11, 83], "rotation": 0},
+  "abdomen": {"bone": "abdomen", "size": [59, 89], "anchor": [35, 26], "rotation": 0},
+  "underwing": {"bone": "underwing", "size": [87, 64], "anchor": [80, 10], "rotation": 0},
+  "leg": {"bone": "leg", "size": [47, 22], "anchor": [16, 4], "rotation": 0},
+  "censer": {"bone": "censer", "size": [55, 74], "anchor": [21, 5], "rotation": 0},
+  "body": {"bone": "body", "size": [72, 74], "anchor": [36, 37], "rotation": 0},
+  "head": {"bone": "head", "size": [75, 99], "anchor": [20, 70], "rotation": 0},
+  "wing": {"bone": "wing", "size": [115, 109], "anchor": [106, 96], "rotation": 0}
+ },
+ "parents": {"wing_far": "body", "abdomen": "body", "underwing": "body", "leg": "body", "censer": "leg", "head": "body", "wing": "body"},
+ "draw_order": ["wing_far", "abdomen", "underwing", "leg", "censer", "body", "head", "wing"],
+ "prepare": {"wing_far": -16, "abdomen": -12, "underwing": 12, "leg": 34, "censer": 30, "body": -14, "head": -6, "wing": 22},
+ "motion": {"wing_far": [-7, -15, 26], "abdomen": [2, 5, 24], "underwing": [4, 9, -20], "leg": [1.5, 3, -34], "censer": [5, 10, -44], "body": [1.2, 4, 12], "head": [-1.2, -2, -6], "wing": [7, 15, -34]}
+}
