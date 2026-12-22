@@ -46,6 +46,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `purchases` checks offer gates, cancellation, race protection, affordability and double spend.
 - `discovery` checks spoiler hiding, automatic returns, guarantees and read-only collection progress.
 - `gearAudit` replays the same seeded fights with different gear and points at 550, 1,100 and 2,000 m and reports duplicate pieces, caps, fight seconds, HP lost (as a share of max HP, `heavy` is the part guard cannot reduce), missed swings, and each weapon and armour rule with its stats muted. It uses 12 fixed seeds of its own, so `SEED` does not change it. Nobody dodges, HP refills every frame and an unfinished fight stops at 120 s. Compare rows with each other, not with campaign runs.
+- `perkTrial` compares the two GAME-06b trial perks, Second Breath and Brace, with the same armour piece without its perk, in the `gearAudit` fights and with every second beat dodged. The perk values exist only in this scenario. It checks the refund and its limits, heavy hits survived, that another armour cannot stack, the GEAR tooltips and that normal play has neither perk. `won` is the share of 12 fights finished before losing one full HP bar.
 - `quarryWeapons` checks W1 tips, swings, plate wear and campaign exclusion.
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.

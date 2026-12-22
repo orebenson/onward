@@ -473,7 +473,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 21 of 79 active tickets (27%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 12 of 18 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 06a). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 22 of 79 active tickets (28%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 13 of 18 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 06a, 06b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -682,7 +682,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-05a | GAME-00 | Complete.  P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
 | GAME-05b | GAME-05a, GAME-01b | P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | Complete.  P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
-| GAME-06b | GAME-06a, GAME-03a | P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
+| GAME-06b | GAME-06a, GAME-03a | Complete.  P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
 | GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
 | GAME-07b | GAME-07a | P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
 | GAME-08 | GAME-02, GAME-04d, GAME-06b, GAME-07b | Replay the full P0 matrix, old saves and R1–R5 progression. Document results, remaining open decisions and regressions. No dependency on the art queue finishing. |
@@ -869,7 +869,7 @@ Crit and cooldown gear is dead weight on a maxed hero. None of these caps is rea
 
 **Not measured.** Dodging, archers, healing pieces, special forms, damage above 2,000 m and human play. The adaptive column feeds back a quarter of the hero's lone-foe damage per second, which matches the values remembered at bosses in runStats and runBoth. Pieces that depend on those conditions are listed as `inert` by the scenario and are not faults.
 
-**Proposed for GAME-06b, not confirmed**
+**Proposed for GAME-06b, not confirmed** (measured in [GAME-06b trial perks](#game-06b-trial-perks))
 - **Offence · Second Breath.** A landed finisher returns 10 stamina, at most once per string. It rewards playing the full string instead of mashing, and a string's net cost falls from 60 to 50. No damage number changes. It does not stack with another stamina perk and does nothing during Flurry. Adaptive scaling will take part of it back after 1,500 m, so judge it before then as well.
 - **Defence · Brace.** Heavy hits that land deal 20% less. A boss heavy falls from 30 to 24% of max HP, so a hero at full HP survives four instead of three. Deepwatch's existing 15% just misses that step (25.5%, still dead on the fourth). It does not stack with Deepwatch, and dodging stays the better answer.
 - Put both on ordinary armour or helmets that have no rule and can drop before 1,000 m, starting with exact twins.
@@ -879,6 +879,37 @@ Crit and cooldown gear is dead weight on a maxed hero. None of these caps is rea
 - Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in GAME-07a.
 - Label regen as "while walking", and tell the player that heavies ignore guard.
 - Consider a lower adaptive exponent, or leaving gear damage out of the remembered value, so a new weapon is felt past 1,500 m.
+
+##### GAME-06b trial perks
+
+Measured with `node tests/bot.mjs perkTrial`, using the audit's fights, levels and 12 seeds. Each perk is compared with the same armour piece without it (Ash Drake for Second Breath, Briar Queen for Brace, exact twins from 40 m and 80 m). "String" waits for a full string of stamina and never dodges. "String + dodge" also dodges every second enemy beat. Cells show seconds to win and HP lost as a share of max HP.
+
+| Boss | Play | No perk | Second Breath | Brace |
+|---|---|---|---|---|
+| Ogre Brute, 550 m | mash | 8.0 s, 0.22 | 7.5 s, 0.18 | same as no perk |
+| | string | 7.5 s, 0.16 | 6.5 s, 0.15 | same as no perk |
+| | string + dodge | 8.0 s, 0.21 | 6.4 s, 0.15 | same as no perk |
+| Dusk Wyrm, 1,100 m | mash | 12.2 s, 0.67 | 11.9 s, 0.67 | 12.2 s, 0.53 |
+| | string | 11.0 s, 0.51 | 9.8 s, 0.32 | 11.0 s, 0.41 |
+| | string + dodge | 10.4 s, 0.11 | 9.1 s, 0.11 | 10.4 s, 0.09 |
+| Wraith Knight, 2,000 m | mash | 16.7 s, 0.85 | 15.3 s, 0.74 | 16.7 s, 0.68 |
+| | string | 14.4 s, 0.59 | 12.7 s, 0.55 | 14.4 s, 0.47 |
+| | string + dodge | 12.6 s, 0.22 | 11.3 s, 0.17 | 12.6 s, 0.18 |
+
+- **Second Breath works from the first metres and rewards the full string.** Bosses fall 11 to 13% sooner when playing strings and 2 to 8% sooner when mashing. Its lower HP loss comes only from shorter fights, so it swings with the timing of single heavies and should not be sold as defence.
+- **Brace does nothing before the first heavies at 1,000 m.** At 550 m every row matches no perk. From there it removes 20% of heavy damage and never changes fight length. A masher with adaptive scaling won 10 of 12 Wraith Knight fights on one HP bar instead of none.
+- **Dodging stays the better answer.** Dodging half the beats cut the masher's Wraith Knight loss from 0.85 to 0.28. Brace alone cut it to 0.68.
+- **Bounds.** Both sit in the armour slot, so they cannot stack with each other, Deepwatch, Feathercoil, Gale Viper, Runic Ascendant or Voidwalker. Second Breath pays once per string, never past the full bar and never during Flurry. A string costs 50, or 42 with the cheapest opener, so it is never free. At every Vitality level from 0 to 20 Brace lets a full-HP hero survive four full boss heavies instead of three. Deepwatch still survives three.
+- **Other values, Wraith Knight, string play.** A refund of 5, 10, 15 or 20 stamina gives 14.5, 12.7, 11.8 or 11.2 s. A cut of 10, 15, 20, 25 or 30% loses 0.53, 0.50, 0.47, 0.44 or 0.41 HP.
+
+**Not measured.** Human play, archers, weapons other than the starter sword and what adaptive scaling takes back from Second Breath. The audit's remembered damage comes from one ordinary foe that dies before the refund matters, so its adapted saving (17.7 to 15.6 s) is too high.
+
+**Proposed, not confirmed**
+- Second Breath at 10 stamina. Going from 5 to 10 is the clearest step, and more adds less each time.
+- Brace at 20%, the smallest tested cut that adds a survived heavy. Put it on a piece that drops close to 1,000 m, since it is dead weight earlier.
+- Tooltips: "Second Breath · a finisher that hits restores 10 stamina · not during Flurry" and "Brace · −20% heavy-hit damage · dodging still avoids it all".
+
+Neither perk is in normal play. The game has only the two hooks, `finStamina` and `heavyTaken` on an `ARMOUR_COMBAT` row, and no shipped row sets them. To try one by hand, run `ARMOUR_COMBAT.ash_drake={finStamina:10,note:"Second Breath"}` in the browser console and wear Ash Drake.
 
 #### Full enemy and boss art rework
 
@@ -1193,6 +1224,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-06b Compared two trial armour perks, Second Breath and Brace, with the new `perkTrial` scenario. Added two armour hooks (`finStamina`, `heavyTaken`) that no shipped piece uses, so normal play is unchanged. See [GAME-06b trial perks](#game-06b-trial-perks).
 - GAME-04d Added the fixture-only grave edge marker (Proposed) and shortened the auto-spend death message, which was clipped on a 390 px phone, to "You fell! Points spent: see STATS". Passed graveMarker, graveRecovery, death and smoke.
 - GAME-03b The ATTACK bar now marks the next swing's cost and reads ready, exhausted or free, and DODGE dims while it cannot be used. No cost changes. Added the `staminaHud` scenario. The look is under Proposed.
 - GAME-06a Audited gear and stats with the new `gearAudit` scenario. Found that attack intervals have no effect, defence cannot reduce horror boss damage, adaptive scaling returns most offence gains and many pieces are exact twins. See the [equipment audit](#game-06a-equipment-audit). No balance changes.
