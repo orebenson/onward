@@ -17,63 +17,51 @@
   },
   "enemy": "big",
   "parts": {
-    "ridge": {
-      "bone": "ridge",
+    "range": {
+      "bone": "range",
       "size": [
-        132,
-        171
+        112,
+        184
       ],
       "anchor": [
-        70,
-        104
+        58,
+        170
       ],
       "rotation": 0
     },
-    "cliff": {
-      "bone": "cliff",
+    "arm_far": {
+      "bone": "arm_far",
       "size": [
-        154,
-        172
+        80,
+        60
       ],
       "anchor": [
-        72,
-        109
+        22,
+        22
       ],
       "rotation": 0
     },
-    "eyes": {
-      "bone": "eyes",
+    "elbow_far": {
+      "bone": "elbow_far",
       "size": [
-        72,
-        29
+        60,
+        62
       ],
       "anchor": [
-        31,
-        16
-      ],
-      "rotation": 0
-    },
-    "fault": {
-      "bone": "fault",
-      "size": [
-        29,
-        58
-      ],
-      "anchor": [
-        14,
-        27
-      ],
-      "rotation": 0
-    },
-    "chin": {
-      "bone": "chin",
-      "size": [
-        66,
-        43
-      ],
-      "anchor": [
-        34,
+        19,
         19
+      ],
+      "rotation": 0
+    },
+    "hand": {
+      "bone": "hand",
+      "size": [
+        58,
+        51
+      ],
+      "anchor": [
+        30,
+        11
       ],
       "rotation": 0
     },
@@ -81,101 +69,365 @@
       "bone": "thumb",
       "size": [
         41,
-        48
+        40
       ],
       "anchor": [
-        18,
+        12,
+        14
+      ],
+      "rotation": 0
+    },
+    "cliff": {
+      "bone": "cliff",
+      "size": [
+        124,
+        132
+      ],
+      "anchor": [
+        60,
+        114
+      ],
+      "rotation": 0
+    },
+    "fault": {
+      "bone": "fault",
+      "size": [
+        42,
+        74
+      ],
+      "anchor": [
+        23,
+        44
+      ],
+      "rotation": 0
+    },
+    "lip_left": {
+      "bone": "lip_left",
+      "size": [
+        48,
+        74
+      ],
+      "anchor": [
+        25,
+        44
+      ],
+      "rotation": 0
+    },
+    "lip_right": {
+      "bone": "lip_right",
+      "size": [
+        48,
+        74
+      ],
+      "anchor": [
+        27,
+        44
+      ],
+      "rotation": 0
+    },
+    "roots": {
+      "bone": "roots",
+      "size": [
+        64,
+        42
+      ],
+      "anchor": [
+        33,
+        17
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        54,
+        78
+      ],
+      "anchor": [
+        28,
+        30
+      ],
+      "rotation": 0
+    },
+    "fist_near": {
+      "bone": "fist_near",
+      "size": [
+        62,
+        54
+      ],
+      "anchor": [
+        30,
+        10
+      ],
+      "rotation": 0
+    },
+    "grove": {
+      "bone": "grove",
+      "size": [
+        61,
+        54
+      ],
+      "anchor": [
+        32,
+        40
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        104,
+        82
+      ],
+      "anchor": [
+        32,
+        70
+      ],
+      "rotation": 0
+    },
+    "brow": {
+      "bone": "brow",
+      "size": [
+        72,
+        28
+      ],
+      "anchor": [
+        26,
+        18
+      ],
+      "rotation": 0
+    },
+    "crest": {
+      "bone": "crest",
+      "size": [
+        76,
+        45
+      ],
+      "anchor": [
+        39,
         31
+      ],
+      "rotation": 0
+    },
+    "chin": {
+      "bone": "chin",
+      "size": [
+        92,
+        56
+      ],
+      "anchor": [
+        20,
+        8
+      ],
+      "rotation": 0
+    },
+    "chin_cracked": {
+      "bone": "chin",
+      "size": [
+        92,
+        58
+      ],
+      "anchor": [
+        20,
+        10
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "ridge": [
-      70,
-      120
+    "range": [
+      60,
+      176
     ],
-    "cliff": [
-      128,
+    "arm_far": [
+      150,
+      104
+    ],
+    "elbow_far": [
+      188,
       124
     ],
-    "eyes": [
-      162,
-      84
-    ],
-    "fault": [
-      168,
-      116
-    ],
-    "chin": [
-      182,
-      156
+    "hand": [
+      212,
+      150
     ],
     "thumb": [
-      200,
-      170
+      202,
+      164
+    ],
+    "cliff": [
+      116,
+      172
+    ],
+    "fault": [
+      148,
+      160
+    ],
+    "lip_left": [
+      130,
+      160
+    ],
+    "lip_right": [
+      166,
+      160
+    ],
+    "roots": [
+      146,
+      140
+    ],
+    "arm_near": [
+      88,
+      100
+    ],
+    "fist_near": [
+      88,
+      146
+    ],
+    "grove": [
+      88,
+      86
+    ],
+    "head": [
+      142,
+      96
+    ],
+    "brow": [
+      160,
+      58
+    ],
+    "crest": [
+      157,
+      34
+    ],
+    "chin": [
+      144,
+      104
     ]
   },
   "draw_order": [
-    "ridge",
+    "range",
+    "arm_far",
+    "elbow_far",
+    "hand",
+    "thumb",
     "cliff",
-    "eyes",
     "fault",
+    "lip_left",
+    "lip_right",
+    "roots",
+    "arm_near",
+    "grove",
+    "fist_near",
+    "head",
     "chin",
-    "thumb"
+    "crest",
+    "brow"
   ],
   "motion": {
-    "ridge": [
+    "range": [
       0,
-      2,
-      1
+      0,
+      0
     ],
-    "cliff": [
-      1,
-      2,
-      4
+    "arm_far": [
+      0,
+      0,
+      0
     ],
-    "eyes": [
-      1,
-      3,
-      6
+    "elbow_far": [
+      0,
+      0,
+      0
     ],
-    "fault": [
-      1,
-      2,
-      4
-    ],
-    "chin": [
-      2,
-      3,
-      8
+    "hand": [
+      0,
+      0,
+      0
     ],
     "thumb": [
+      0,
+      0,
+      0
+    ],
+    "cliff": [
+      0.4,
+      1,
+      2
+    ],
+    "fault": [
+      0,
+      0,
+      0
+    ],
+    "lip_left": [
+      0,
+      0,
+      0
+    ],
+    "lip_right": [
+      0,
+      0,
+      0
+    ],
+    "roots": [
+      0,
+      0,
+      0
+    ],
+    "arm_near": [
+      0,
+      0,
+      0
+    ],
+    "fist_near": [
+      0,
+      0,
+      0
+    ],
+    "grove": [
+      1.4,
       2,
-      4,
-      12
+      -5
+    ],
+    "head": [
+      0.8,
+      1,
+      4
+    ],
+    "brow": [
+      0,
+      0,
+      0
+    ],
+    "crest": [
+      1.4,
+      2,
+      -5
+    ],
+    "chin": [
+      1,
+      2,
+      4
     ]
   },
   "prepare": {
-    "ridge": 0,
     "cliff": -3,
-    "eyes": -4,
-    "fault": -3,
-    "chin": -6,
-    "thumb": -14
+    "head": -5,
+    "arm_far": -8,
+    "elbow_far": -8
   },
   "points": {
     "thumb": [
       214,
-      168
+      176
     ],
     "fault": [
-      178,
-      130
+      148,
+      166
     ],
     "chin": [
-      210,
-      160
+      194,
+      130
     ]
   },
   "colossal": [
@@ -189,13 +441,938 @@
       "at": 0.65,
       "point": "fault",
       "pattern": "fissure",
-      "label": "FAULT LINE"
+      "label": "FAULT LINE",
+      "omit": [
+        "cliff"
+      ]
     },
     {
       "at": 0.3,
       "point": "chin",
       "pattern": "collapse",
-      "label": "CRACKED CHIN"
+      "label": "CRACKED CHIN",
+      "swap": {
+        "chin": "chin_cracked"
+      }
     }
-  ]
+  ],
+  "parents": {
+    "arm_far": "cliff",
+    "elbow_far": "arm_far",
+    "hand": "elbow_far",
+    "thumb": "hand",
+    "fault": "cliff",
+    "lip_left": "cliff",
+    "lip_right": "cliff",
+    "roots": "cliff",
+    "arm_near": "cliff",
+    "grove": "arm_near",
+    "head": "cliff",
+    "brow": "head",
+    "crest": "head",
+    "chin": "head"
+  },
+  "close": {
+    "arm_far": {
+      "scale": 17
+    },
+    "elbow_far": {
+      "scale": 17
+    },
+    "hand": {
+      "scale": 17
+    },
+    "thumb": {
+      "scale": 17
+    },
+    "fault": {
+      "scale": 17
+    },
+    "lip_left": {
+      "scale": 17
+    },
+    "lip_right": {
+      "scale": 17
+    },
+    "roots": {
+      "scale": 17
+    },
+    "chin": {
+      "scale": 17
+    },
+    "chin_cracked": {
+      "scale": 17
+    }
+  },
+  "limbs": {
+    "hand": [
+      "arm_far",
+      "elbow_far"
+    ]
+  },
+  "stage": {
+    "contact": {
+      "thumb": "hand",
+      "fault": "cliff",
+      "chin": "head"
+    },
+    "seams": [
+      [
+        "lip_left",
+        [
+          140,
+          146
+        ]
+      ],
+      [
+        "head",
+        [
+          150,
+          104
+        ]
+      ]
+    ],
+    "lands": {
+      "FALLING SLAB": 1,
+      "ROCK": 1
+    },
+    "idle": [
+      [
+        "breath",
+        {
+          "cliff": [
+            0.3,
+            0,
+            0.6
+          ],
+          "head": [
+            -0.4
+          ],
+          "chin": [
+            0.5
+          ]
+        }
+      ],
+      [
+        "lag",
+        {
+          "grove": [
+            1.6
+          ],
+          "crest": [
+            1.4
+          ]
+        }
+      ]
+    ],
+    "flinch": {
+      "cliff": [
+        -1.5,
+        -1,
+        0
+      ],
+      "head": [
+        -4
+      ],
+      "chin": [
+        4
+      ],
+      "crest": [
+        6
+      ],
+      "grove": [
+        6
+      ]
+    },
+    "stagger": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "cliff": [
+            -1.5,
+            -1,
+            0
+          ],
+          "head": [
+            -4
+          ],
+          "chin": [
+            4
+          ],
+          "crest": [
+            6
+          ],
+          "grove": [
+            6
+          ]
+        }
+      ],
+      [
+        0.7,
+        {
+          "head": [
+            2
+          ],
+          "crest": [
+            -3
+          ],
+          "grove": [
+            -3
+          ]
+        }
+      ],
+      [
+        1,
+        {}
+      ]
+    ],
+    "enter": [
+      [
+        [
+          0,
+          {
+            "head": [
+              9,
+              3,
+              6
+            ],
+            "cliff": [
+              1,
+              0,
+              3
+            ],
+            "brow": [
+              0,
+              1,
+              7
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "head": [
+              -2
+            ],
+            "crest": [
+              4
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "cliff": [
+              -2,
+              -1,
+              0
+            ]
+          }
+        ],
+        [
+          0.5,
+          {
+            "cliff": [
+              1
+            ],
+            "lip_left": [
+              0.6,
+              1,
+              0
+            ],
+            "lip_right": [
+              -0.6,
+              -1,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              -0.02
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "head": [
+              -7,
+              -2,
+              -3
+            ],
+            "chin": [
+              6,
+              0,
+              3
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "head": [
+              2
+            ],
+            "chin": [
+              -1
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ]
+    ],
+    "collapse": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "head": [
+            -6,
+            -1,
+            -2
+          ],
+          "chin": [
+            7,
+            0,
+            3
+          ],
+          "crest": [
+            6
+          ]
+        }
+      ],
+      [
+        0.6,
+        {
+          "head": [
+            9,
+            3,
+            11
+          ],
+          "chin": [
+            5,
+            0,
+            5
+          ],
+          "brow": [
+            0,
+            1,
+            6
+          ],
+          "crest": [
+            -7
+          ],
+          "grove": [
+            -6
+          ],
+          "lip_left": [
+            -1.2,
+            -2,
+            0
+          ],
+          "lip_right": [
+            1.2,
+            2,
+            0
+          ],
+          "roots": [
+            0,
+            0,
+            0,
+            0.04
+          ]
+        }
+      ],
+      [
+        1,
+        {
+          "head": [
+            14,
+            5,
+            21
+          ],
+          "chin": [
+            3,
+            -1,
+            6
+          ],
+          "brow": [
+            0,
+            1,
+            11
+          ],
+          "crest": [
+            -3
+          ],
+          "grove": [
+            -3
+          ],
+          "hand": [
+            4,
+            0,
+            0
+          ],
+          "lip_left": [
+            -1.7999999999999998,
+            -3,
+            0
+          ],
+          "lip_right": [
+            1.7999999999999998,
+            3,
+            0
+          ],
+          "roots": [
+            0,
+            0,
+            0,
+            0.06
+          ]
+        }
+      ]
+    ],
+    "moves": {
+      "FALLING SLAB": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.3,
+          {
+            "hand": [
+              4,
+              1,
+              -2
+            ],
+            "cliff": [
+              1
+            ],
+            "head": [
+              3
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "hand": [
+              -7,
+              -4,
+              -14
+            ],
+            "cliff": [
+              -2,
+              -1,
+              0
+            ],
+            "head": [
+              -6
+            ],
+            "crest": [
+              5
+            ],
+            "grove": [
+              4
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "hand": [
+              -9,
+              -4,
+              -16
+            ],
+            "cliff": [
+              -3,
+              -1,
+              0
+            ],
+            "head": [
+              -7
+            ],
+            "crest": [
+              6
+            ],
+            "grove": [
+              5
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "cliff": [
+              2,
+              1,
+              1
+            ],
+            "head": [
+              6
+            ],
+            "chin": [
+              -3
+            ],
+            "crest": [
+              -8
+            ],
+            "grove": [
+              -7
+            ]
+          }
+        ],
+        [
+          1.25,
+          {
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "cliff": [
+              2,
+              1,
+              1
+            ],
+            "head": [
+              5
+            ],
+            "crest": [
+              5
+            ],
+            "grove": [
+              4
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "FISSURE": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.4,
+          {
+            "cliff": [
+              -1,
+              0,
+              -1
+            ],
+            "head": [
+              -4
+            ],
+            "lip_left": [
+              -0.6,
+              -1,
+              0
+            ],
+            "lip_right": [
+              0.6,
+              1,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.02
+            ]
+          }
+        ],
+        [
+          0.85,
+          {
+            "cliff": [
+              -3,
+              -2,
+              -2
+            ],
+            "head": [
+              -9
+            ],
+            "crest": [
+              6
+            ],
+            "lip_left": [
+              -2.04,
+              -3.4,
+              0
+            ],
+            "lip_right": [
+              2.04,
+              3.4,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.068
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "cliff": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "head": [
+              7
+            ],
+            "chin": [
+              -3
+            ],
+            "crest": [
+              -8
+            ],
+            "grove": [
+              -7
+            ],
+            "lip_left": [
+              0.84,
+              1.4,
+              0
+            ],
+            "lip_right": [
+              -0.84,
+              -1.4,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              -0.027999999999999997
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "cliff": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "head": [
+              3
+            ],
+            "lip_left": [
+              -0.6,
+              -1,
+              0
+            ],
+            "lip_right": [
+              0.6,
+              1,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.02
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "ERUPTION": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.4,
+          {
+            "cliff": [
+              1,
+              0,
+              1
+            ],
+            "head": [
+              4
+            ],
+            "fault": [
+              0,
+              0,
+              0,
+              0.04
+            ],
+            "lip_left": [
+              0.6,
+              1,
+              0
+            ],
+            "lip_right": [
+              -0.6,
+              -1,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              -0.02
+            ]
+          }
+        ],
+        [
+          0.85,
+          {
+            "cliff": [
+              2,
+              1,
+              2
+            ],
+            "head": [
+              8
+            ],
+            "fault": [
+              0,
+              0,
+              0,
+              0.1
+            ],
+            "lip_left": [
+              -0.36,
+              -0.6,
+              0
+            ],
+            "lip_right": [
+              0.36,
+              0.6,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.012
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "cliff": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "head": [
+              -9
+            ],
+            "chin": [
+              5
+            ],
+            "crest": [
+              8
+            ],
+            "grove": [
+              6
+            ],
+            "fault": [
+              0,
+              0,
+              -2,
+              0.12
+            ],
+            "lip_left": [
+              -2.4,
+              -4,
+              0
+            ],
+            "lip_right": [
+              2.4,
+              4,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.08
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "cliff": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "head": [
+              -5
+            ],
+            "fault": [
+              0,
+              0,
+              0,
+              0.06
+            ],
+            "lip_left": [
+              -1.2,
+              -2,
+              0
+            ],
+            "lip_right": [
+              1.2,
+              2,
+              0
+            ],
+            "roots": [
+              0,
+              0,
+              0,
+              0.04
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "ROCK": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.5,
+          {
+            "head": [
+              -6,
+              -2,
+              -7
+            ],
+            "chin": [
+              3,
+              0,
+              1
+            ],
+            "crest": [
+              6
+            ]
+          }
+        ],
+        [
+          0.85,
+          {
+            "head": [
+              -9,
+              -3,
+              -13
+            ],
+            "chin": [
+              5,
+              0,
+              2
+            ],
+            "crest": [
+              8
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "head": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "crest": [
+              -9
+            ],
+            "grove": [
+              -6
+            ],
+            "brow": [
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "head": [
+              2,
+              0,
+              1,
+              0,
+              1
+            ],
+            "crest": [
+              4
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ]
+    }
+  }
 }

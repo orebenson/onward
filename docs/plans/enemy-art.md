@@ -333,3 +333,9 @@ The idolTide scenario samples the live attack clock. The gem or the links land w
 [Phone sequence](../../rig/reviews/art-29.png) · The king sits before a fan of surrendered swords and carries three working parts: a greatsword cut with names, a signet fist, and the crown he tears off and fights with in phase three. Stage keys drive both arms from the sword point and the fist, so the detached sword, hand and crown drawings are gone from the effects code. Only the decree rings remain. BACKSWING lifts the fist falsely on the existing feint clock before the real blow. On defeat the crown splits, both halves fall and he bows over the sword.
 
 `worldFour` now checks that each blow lands on the hero at its damage time, the sword stands flat, the boots stay planted and the limb returns to rest. Hit timing, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.
+
+## Living Mountain (ART-28)
+
+[Phone sequence](../../rig/reviews/art-28.png) · Phase one shows the hand itself peeled off the road, hung overhead and dropped as the slab. Phase two shows the folded strata parting under the root in the breakable fissure. Phase three shows two chin drops, the second starting lower. The last images show the hit flash, the giant settling into its own range and the base on a level line. The effects no longer draw loose slabs or rocks.
+
+The worldThree scenario samples the attack clock. The thumb, fault or chin lands within 2.5 rig units of the hero on each beat, the near fist never leaves the ground and each part returns to its resting spot. Warnings and hit times are unchanged. Frame cost was not measured.
