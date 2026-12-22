@@ -62,9 +62,9 @@ for i in range(24):
     p.ln([(118+r*math.cos(a),98+r*.66*math.sin(a)) for r in (23,32)],gold[0],2)
 p.cel(ell(121,98,16,22),glow,4,3,3)
 p.fill(cat([(122,77,1),(131,97),(122,119,1),(115,98)]),deep[0])
-p.fill(circle(114,88,5),'#fffbea')
+p.fill(circle(114,88,2),'#fffbea')
 for sign,name in [(-1,'hood'),(1,'lid')]:
-    p=joint(name,79,98,'eye')
+    p=joint(name,78,98+sign*22,'eye')
     for i in range(3):
         a,b=98+sign*(10+i*5),98+sign*(40+i*6)
         p.cel(cat([(67,a,1),(85,b-sign*6),(121,b),(154,b-sign*9),(169,a,1),
@@ -73,7 +73,7 @@ for sign,name in [(-1,'hood'),(1,'lid')]:
 # Tapered lash with inset cups on the inside of each bend.
 for name,chain in [('limb_far',[(134,131),(157,115),(180,130),(176,176)]),
                    ('limb_near',[(141,139),(169,92),(202,112),(206,176)])]:
-    parent='mantle'
+    parent="mantle"
     for j,(a,b) in enumerate(zip(chain,chain[1:])):
         key=name+('_'+str(j) if j else '')
         p=joint(key,*a,parent)
@@ -84,6 +84,8 @@ for name,chain in [('limb_far',[(134,131),(157,115),(180,130),(176,176)]),
         p.ln([a,mid,b],deep[0],3)
         if j==2:
             p.cel(poly([(b[0]-9,170),(b[0]+8,170),(b[0]+12,188),(b[0]-12,188)]),fin,4,3,3.6)
+            p.ln([(b[0]-8,178),(b[0],180),(b[0]+8,178)],INK,3)
+            p.ln([(b[0]-8,183),(b[0],185),(b[0]+8,183)],glow[1],2.6)
         for n in range(4 if j==2 else 2):
             u=n/(4 if j==2 else 2)
             x=a[0]*(1-u)+b[0]*u-4+4*math.sin(u*math.pi)
@@ -93,6 +95,47 @@ for name,chain in [('limb_far',[(134,131),(157,115),(180,130),(176,176)]),
             p.fill(ell(x-1,y+1,2,1.3,-25),glow[1])
 rig = json.loads((root / 'rig.json').read_text())
 rig.update(parts={}, bones={}, parents={}, draw_order=[], motion={}, prepare={})
+# The focused camera sees about 20 screen pixels per logical unit.
+# Draw radial iris fibres and the valve rings inside each suction cup.
+def fine(p):
+    import vec
+    # Close marks are measured in twentieths of a unit.
+    def stroke(points,c,width):
+        p.out.append(f'<path d="{vec.line(points)}" fill="none" stroke="{c}" stroke-width="{width}" stroke-linecap="round"/>')
+    if p.name == 'eye':
+        for i in range(80):
+            a = math.tau*i/80
+            stroke([(123+r*math.cos(a),98+r*1.49*math.sin(a)) for r in (5+i%3*.4,10,14.5)],
+                 ['#278197','#89f6e7','#304265'][i%3],.45)
+        p.cel(ell(123,98,6,17),deep,1,.65,.65)
+        for i in range(14):
+            stroke([(118+i*.76,84+abs(i-6)*1.06),(117+i*.87,98),(118+i*.76,112-abs(i-6)*1.06)],
+                 [deep[0],skin[2],skin[0]][i%3],.42)
+        p.fill(ell(116,94,1.1,1.3,-30),'#fffbea')
+        p.fill(circle(118,97,.67),glow[2])
+        return
+    x,y = (206,176) if 'near' in p.name else (176,176)
+    for i in range(9):
+        u=x-9+i*2.2
+        stroke([(u-1,157+i%3),(u+1.7,171),(u-1,179),(u,185)],deep[0],1.2)
+        stroke([(u-.1,158+i%3),(u+2.6,171),(u,179),(u+1,185)],skin[2],.48)
+    for cx,cy,r in [(x-3,y-9,5),(x+2,y+1,7.7)]:
+        for k,pal in [(1,skin),(.83,fin),(.64,deep),(.49,glow),(.31,deep)]:
+            p.cel(ell(cx,cy,r*k,r*k*.89,-30),pal,.64,.43,.48)
+        for i in range(28):
+            a=i*math.tau/28
+            stroke([(cx+r*t*math.cos(a),cy+r*t*.89*math.sin(a)) for t in (.67,.78,.88)],
+                 INK if i%2 else fin[2],.32)
+        p.fill(ell(cx-1,cy-1,1,.6,-30),glow[2])
+
+rig['close']={}
+(root/'close').mkdir(exist_ok=True)
+for phase in rig['colossal']:
+    if phase['point']=='eye':
+        phase['omit']=['mantle','web_2','web_3','limb_near','limb_near_1','limb_near_2']
+    else:
+        phase['omit']=['anchor_3','web_3']
+
 with sync_playwright() as driver:
     browser = driver.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     page = browser.new_page(viewport={'width': 960, 'height': 840})
@@ -110,5 +153,15 @@ with sync_playwright() as driver:
         if p.parent:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0,0,0]
+        if name in ('eye','limb_near_2','limb_far_2'):
+            fine(p)
+            scale=20
+            w,h=(r-l)*scale,(b-t)*scale
+            page.set_viewport_size(dict(width=w,height=h))
+            svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{l-10} {t-10} {r-l} {b-t}">' + ''.join(p.out)+'</svg>'
+            page.set_content('<style>body{margin:0}</style>'+svg)
+            page.screenshot(path=str(root/'close'/(name+'.png')),omit_background=True)
+            page.set_viewport_size(dict(width=960,height=840))
+            rig['close'][name]=dict(scale=scale)
     browser.close()
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')

@@ -144,8 +144,8 @@
         46
       ],
       "anchor": [
-        14,
-        54
+        13,
+        32
       ],
       "rotation": 0
     },
@@ -156,8 +156,8 @@
         46
       ],
       "anchor": [
-        14,
-        -8
+        13,
+        14
       ],
       "rotation": 0
     },
@@ -276,12 +276,12 @@
       100
     ],
     "hood": [
-      79,
-      98
+      78,
+      76
     ],
     "lid": [
-      79,
-      98
+      78,
+      120
     ],
     "limb_far": [
       134,
@@ -440,19 +440,35 @@
       "at": 1,
       "point": "tentacle",
       "pattern": "lash",
-      "label": "ANCHORED TENTACLE"
+      "label": "ANCHORED TENTACLE",
+      "omit": [
+        "anchor_3",
+        "web_3"
+      ]
     },
     {
       "at": 0.6,
       "point": "limb",
       "pattern": "limbs",
-      "label": "SECOND LIMB"
+      "label": "SECOND LIMB",
+      "omit": [
+        "anchor_3",
+        "web_3"
+      ]
     },
     {
       "at": 0.25,
       "point": "eye",
       "pattern": "whirl",
-      "label": "SURFACED EYE"
+      "label": "SURFACED EYE",
+      "omit": [
+        "mantle",
+        "web_2",
+        "web_3",
+        "limb_near",
+        "limb_near_1",
+        "limb_near_2"
+      ]
     }
   ],
   "parents": {
@@ -469,5 +485,16 @@
     "limb_near": "mantle",
     "limb_near_1": "limb_near",
     "limb_near_2": "limb_near_1"
+  },
+  "close": {
+    "eye": {
+      "scale": 20
+    },
+    "limb_far_2": {
+      "scale": 20
+    },
+    "limb_near_2": {
+      "scale": 20
+    }
   }
 }
