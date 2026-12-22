@@ -21,7 +21,7 @@ How to resume: [AGENTS.md](../AGENTS.md#resume-work). How tickets are ordered: [
 **Ready now, in order**
 
 1. **BUG-07** (P0, Sonnet) On opening the game, characters are invisible while art loads, then pop in mid-screen.
-2. **BUG-09** (P0, Opus) First boss too hard (owner, hand play, 2026-12-22: "slaughtered me 3 times in a row and I barely put damage on him").
+2. **BUG-09** (P0, Opus) 1 km boss, Gale Chimera, too hard (owner, hand play, 2026-12-22: "slaughtered me 3 times in a row and I barely put damage on him").
 3. **BUG-10** (P0, Opus) Dodges are very difficult to time (owner, hand play, 2026-12-22; priority proposed by the agent).
 4. **BUG-06** (P1, Sonnet) Gate bosses (2 and 4 km) are exempt from Blood Moon (owner).
 5. **BUG-02** (P1, Opus) Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph.
