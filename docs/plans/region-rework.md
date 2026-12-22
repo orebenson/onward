@@ -31,7 +31,7 @@
 | # | Existing | New art needed |
 |---|---|---:|
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
-| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior | 2 |
+| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
 | 3 | Thorn Sentinel, Dire Wolf, *Thorn Elder*, *Root Ox* | 2 |
 | 4 | Ghoul, Skeleton Guard | 4 |
 | 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
@@ -40,9 +40,10 @@
 | 8 | Hollow Strider | 5 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-Total 20 new enemies still to draw. *Italics* are today's greater enemies.
+Total 18 new enemies still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. Both carry `combat.held`, so no distance spawns them until REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. Both are held like region 1's pair. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
@@ -51,7 +52,7 @@ Total 20 new enemies still to draw. *Italics* are today's greater enemies.
 
 ## Starting stats
 
-**Proposed by REG-00, waiting for the owner. Not in the game.** For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
+**Regions 1 and 2 are in the game since REG-01** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
 | # | Region | Health | Damage | XP | Hero level at its end |
 |---|---|---:|---:|---:|---:|
@@ -118,6 +119,27 @@ The last hero gets points anyway: the first death spends them automatically.
 - **Gates from region 4 are too easy.** 10 of 12 win first time in region 4 and all of them after that. Stronger multipliers (×32 health, ×16 damage) did not fix it and made the first gates take 6 to 9 tries. Removing life steal and regeneration fixed only region 7. Each region's own ticket must tune its gate, probably with longer fights.
 - **Not in the trial:** new enemies, new areas, greater enemies, chapters, respec between tries. Swarms, elites, heavies and area modifiers started at today's distances. Blood Moon kept its double drops but not its stats.
 
+### First 4 km in the game
+
+REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "Before" is main without REG-01 and REG-02. Pools and boss order are still today's, so REG-03 and REG-04 must measure again.
+
+| | Before | Now |
+|---|---:|---:|
+| Level at 2 and 4 km, dodges half | 33, 74 | 27.5, 44 |
+| Kill time into region 2 (last 500 m, first 500 m), dodges half | 1.52 s, 1.60 s | 1.34 s, 1.33 s (×0.99) |
+| Same, dodges all and never dodges | ×0.94, ×1.14 | ×1.09, ×1.21 |
+| Kill time across 4 km, dodges half | 2.52 s, 3.11 s | 0.96 s, 1.42 s (×1.48) |
+| Same, dodges all and never dodges | ×1.28, ×0.94 | ×1.52, ×1.30 |
+| 1 km boss, dodges half: first-try wins, median try | 10 of 12, 1 | 5 of 12, 2 |
+| 1 km boss, never dodges | 10 of 12, 1 | 0 of 12, 6.5 |
+
+- **The 1 km wall works,** with Dusk Wyrm in that spot until REG-04. A perfect dodger beats it first time.
+- **Bosses from 1.5 km are easy.** All use the mini-boss numbers, and nearly every run wins first time. The gate numbers wait for REG-04.
+- **The sharpest step is at 1 km.** For the half-dodging hero ordinary foes go from 0.4 s to 2.2 s to kill, back to 1.3 s by 1.5 km.
+- **Until REG-03** other types still appear in the first kilometre. They use a Raider's opening values times their own multipliers, because the full row would stop a new hero. From 1 km they use the region row, so they are the one case that changes inside a region.
+- A type met before its home region uses the row it stands in. A type from an earlier region keeps its own.
+- Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
+
 ## Bosses
 
 Each area ends with a boss, plus one at 500 m into the two-area regions. Every spot is a multiple of 500 m, which the respawn and grave code relies on.
@@ -156,5 +178,5 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
 - The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
-- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. REG-00 suggests 1,500 m: the game at 4 km would then read 2.5 km, where a common enemy has about 583 health, 24 damage and 137 XP. Bosses, chapters and gear keep real distance.
+- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

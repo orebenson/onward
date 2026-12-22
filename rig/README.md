@@ -39,7 +39,7 @@ Edit `tools/view.html` for viewer changes. The validator cannot judge stroke, hi
 
 Open [Moves with the Wraith Knight](index.html?enemy=wraith_knight#moves) and compare the two fighters on the same ground line. The knight stands four hero heights tall. Switching to the Dusk Wyrm should show five. The preview widens to fit the actors, so compare their relative heights within each scene.
 
-The studio uses the campaign’s `enemyScale` and `bossScale` functions and the measured points in the generated manifest. Rebuild after changing the source rigs or scale logic so the embedded offline copy also stays current. Check the weapon arc and labels at 390 × 844.
+The studio uses the campaign’s `regionStats`, `enemyScale` and `bossScale` functions and the measured points in the generated manifest. Rebuild after changing the source rigs or scale logic so the embedded offline copy also stays current. Check the weapon arc and labels at 390 × 844.
 
 ## Game integration
 
