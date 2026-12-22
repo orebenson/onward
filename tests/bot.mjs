@@ -4431,6 +4431,12 @@ function regionEffects(){
     check(key==="burn"?!off&&near(on,.001,.0002):near(on/off,...ratio[key]),key+" "+on+" against "+off);
     out[key]=[from,to];
   }
+  // BUG-06: gate bosses ignore the Blood Moon, mini-bosses do not.
+  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(1,true,rig).maxHp};
+  for(const [at,rig,gate] of [[1000,"gale_chimera",false],[2000,"ogre_brute",true],[4000,"orc_warchief",true]]){
+    const plain=bossHp(at,rig,0),lit=bossHp(at,rig,9);
+    check(gate?lit===plain:lit>plain,rig+" under the moon: "+lit+" against "+plain);
+  }
   return out;
 }
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
