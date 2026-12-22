@@ -815,7 +815,7 @@ function death() {
   G.dist = 650; G.dead = 0;
   S.stats = zero(); S.lvl = 1; renderStats();
   die();
-  check(G.dead > 0 && G.dist === 150 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.dead > 0 && G.dist === 400 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
   check(!S.graves.length && !S.graveId, "Starter kit left a grave");
@@ -1085,7 +1085,7 @@ function chapterSave() {
   G.nextBoss=nextBossAt(G.dist);
   die();
   check(G.nextBoss===31500 && S.chapter.pending===31500,"Death skipped slot");
-  check(G.dist===31000 && load().dist===31000,"Retry distance");
+  check(G.dist===31250 && load().dist===31250,"Retry distance");
   G.dead=0;
   G.dist=31500;
   check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
@@ -1138,7 +1138,7 @@ function graveSave() {
   S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
   G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
   s=load();
-  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===200&&G.dist===200,"Live death");
+  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===450&&G.dist===450,"Live death");
   check($("#toast").textContent.includes("700 m"),"Toast hides the grave");
   S.graves=[];S.graveId=0;
   G.dead=0;G.nextBoss=Infinity;
@@ -1153,7 +1153,7 @@ function graveSave() {
   // One save holds the grave, the backup and the retry distance.
   G.dist=2300;buryGear();
   s=load();
-  check(s.dist===1800&&G.dist===1800&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
+  check(s.dist===2050&&G.dist===2050&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
   check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:2300,gear:["weapon|"+w2,"armour|"+armour]}]),"Grave "+JSON.stringify(s.graves));
   check(s.own["weapon|"+w2]&&s.chapter.marks===99&&s.chapter.cleared===33&&s.backup.weapon===w1,"Progress changed");
   // Reserved gear cannot be worn, bought or dropped again.
@@ -1165,7 +1165,7 @@ function graveSave() {
   check(G.loot.length===1&&G.loot[0].id===w3,"Reserved piece dropped again");G.loot=[];
   // A second death with the backup gone falls back to starter gear; a third drops nothing.
   G.dist=1000;buryGear();
-  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===500,"Second grave");
+  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===750,"Second grave");
   G.dist=200;buryGear();
   check(S.graves.length===2&&S.look.weapon==="samurai"&&G.dist===0,"Starter-only grave");
   s=load();
@@ -1175,7 +1175,7 @@ function graveSave() {
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
   G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
-  check(S.graves[2].dist===1000&&G.dist===500&&nextBossAt(G.dist)===1000,"Boss crossing");
+  check(S.graves[2].dist===1000&&G.dist===750&&nextBossAt(G.dist)===1000,"Boss crossing");
   S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
   check(S.graves[0].dist===1000,"Grave behind a boss still due");
   S.chapter.pending=0;
@@ -1362,7 +1362,7 @@ async function graveRecovery(page, base) {
       }else until(()=>G.enemies.some(e=>e.boss));
       check(S.chapter.pending===14500&&S.chapter.cleared===0,"Pending boss");
       G.dist=14506;buryGear();G.enemies=[];G.nextSpawn=Infinity;G.nextBoss=nextBossAt(G.dist);
-      check(S.graves.length===1&&S.graves[0].dist===14500&&G.dist===14000&&G.nextBoss===14500,"Boss retry");
+      check(S.graves.length===1&&S.graves[0].dist===14500&&G.dist===14250&&G.nextBoss===14500,"Boss retry");
     }
     check(S.chapter.marks===marks&&JSON.stringify(S.beast)===beast&&!S.chapter.pickups.length,"Recovery paid a reward");
     // Leave a grave just ahead for the reload checks.
@@ -1415,7 +1415,7 @@ async function graveRecovery(page, base) {
     G.hp=1;until(()=>G.dead>0,30);
     const text=localStorage.getItem(KEY),s=JSON.parse(text);
     check(JSON.stringify(s.graves.map(g=>[g.dist,g.gear]))===JSON.stringify([[14500,["weapon|"+w2,"armour|"+wing]]]),"Boss death "+JSON.stringify(s.graves));
-    check(s.dist===14000&&G.dist===14000&&s.chapter.pending===14500&&!s.chapter.cleared&&G.nextBoss===14500,"Boss retry state");
+    check(s.dist===14250&&G.dist===14250&&s.chapter.pending===14500&&!s.chapter.cleared&&G.nextBoss===14500,"Boss retry state");
     check(s.look.weapon===w1&&!s.look.armour&&$("#toast").textContent.includes("14500 m"),"Backup or toast");
     until(()=>!G.dead&&G.hs==="home");check(G.hp===stats.maxHp&&S.look.weapon===w1,"Respawn");
     localStorage.test_save=localStorage.getItem(KEY);resetting=true;
@@ -1424,11 +1424,11 @@ async function graveRecovery(page, base) {
   await reload();
   const second = await page.evaluate(({first,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===1&&S.chapter.pending===14500&&G.nextBoss===14500&&G.dist<14100,"Reload after a boss death");
+    check(S.graves.length===1&&S.chapter.pending===14500&&G.nextBoss===14500&&G.dist<14350,"Reload after a boss death");
     G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},60);
     const s=load(),[old,next]=s.graves,at=next?.dist;
     check(s.graves.length===2&&old.id===first&&old.dist===14500&&next.id===first+1&&next.gear.join()==="weapon|"+w1,"Stacked death "+JSON.stringify(s.graves));
-    check(at>14000&&at<14500&&s.dist===at-500&&s.look.weapon==="samurai"&&s.chapter.pending===14500,"Stacked retry");
+    check(at>14250&&at<14500&&s.dist===at-250&&s.look.weapon==="samurai"&&s.chapter.pending===14500,"Stacked retry");
     // A build without graves only reads ownership, so every reserved piece is wearable again.
     const live=S;
     S=JSON.parse(localStorage.getItem(KEY));S.graves=[];
@@ -1441,7 +1441,7 @@ async function graveRecovery(page, base) {
   await reload();
   return page.evaluate(({second,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===2&&G.dist<second-400,"Reload after stacked deaths");
+    check(S.graves.length===2&&G.dist<second-200,"Reload after stacked deaths");
     G.nextSpawn=Infinity;
     until(()=>S.graves.length===1,60);
     check(G.dist>=second&&G.dist<second+3&&S.fresh["weapon|"+w1]&&!S.fresh["weapon|"+w2],"Near grave first");
@@ -4428,12 +4428,12 @@ async function regionBosses(page,base){
       check(G.enemies[0].rig===rig,"Another boss after a reload");
       G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},40);
       const s=load();
-      check(s.dist===at-500&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
+      check(s.dist===at-250&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
     },arg);
     await reload();
     await page.evaluate(({at,rig,weapon,next})=>{
       const {check,until}=bot;
-      check(G.dist<at-490&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
+      check(G.dist<at-240&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
       G.nextSpawn=Infinity;G.dist=at-3;until(()=>G.enemies[0]?.boss,30);
       check(!S.graves.length&&S.fresh["weapon|"+weapon]&&G.enemies[0].rig===rig,"Grave at "+rig);
       const e=G.enemies[0],n=S.beast[rig]|0;Math.random=()=>.97;e.plate=0;e.hp=1;heroHit(e,2);
@@ -4519,6 +4519,12 @@ function regionEffects(){
     const measure=mod=>{fresh(from+10,{nextSpawn:Infinity,mod});const b=biomeMod;biomeMod=()=>mod&&{key:mod,text:""};const v=bite[key]();biomeMod=b;return v},on=measure(key),off=measure(null);
     check(key==="burn"?!off&&near(on,.001,.0002):near(on/off,...ratio[key]),key+" "+on+" against "+off);
     out[key]=[from,to];
+  }
+  // BUG-06: gate bosses ignore the Blood Moon, mini-bosses do not.
+  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(1,true,rig).maxHp};
+  for(const [at,rig,gate] of [[1000,"gale_chimera",false],[2000,"ogre_brute",true],[4000,"orc_warchief",true]]){
+    const plain=bossHp(at,rig,0),lit=bossHp(at,rig,9);
+    check(gate?lit===plain:lit>plain,rig+" under the moon: "+lit+" against "+plain);
   }
   return out;
 }

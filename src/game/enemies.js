@@ -241,7 +241,8 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
   const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
   const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:bossMight(rig)):el?1.35:1;
-  const moon=G.moon?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
+  const gate=boss&&fixed&&regionBoss(at)===REGION_GATE; // gate bosses are exempt from the Blood Moon (owner, 2026-12-22)
+  const moon=G.moon&&!gate?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
   let hp,dmg,xp;
   if(fixed){ // nothing but an elite and the Blood Moon changes these
     const b=el?bulk:1;
