@@ -283,7 +283,7 @@
   "combat": {
     "family": "humanoid",
     "style": "frenzy",
-    "unlock": 90,
+    "unlock": 7000,
     "scale": 1,
     "health": 0.95,
     "speed": 1.1,

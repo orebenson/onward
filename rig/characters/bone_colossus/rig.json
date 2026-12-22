@@ -221,7 +221,7 @@
   "combat": {
     "family": "bone_colossus",
     "style": "slam",
-    "unlock": 7500,
+    "unlock": 8000,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,

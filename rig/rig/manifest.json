@@ -184,7 +184,7 @@
   "bone_colossus": {
    "family": "bone_colossus",
    "style": "slam",
-   "unlock": 7500,
+   "unlock": 8000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -238,7 +238,6 @@
    "family": "candle_wight",
    "style": "spell",
    "unlock": 8000,
-   "held": true,
    "scale": 1.15,
    "health": 0.85,
    "speed": 0.85,
@@ -249,7 +248,7 @@
   },
   "cinder_basilisk": {
    "family": "cinder_basilisk",
-   "unlock": 9500,
+   "unlock": 17500,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -306,7 +305,6 @@
    "family": "crypt_bat",
    "style": "pounce",
    "unlock": 7000,
-   "held": true,
    "scale": 0.95,
    "health": 0.8,
    "speed": 1.4,
@@ -495,7 +493,7 @@
   "ghoul": {
    "family": "humanoid",
    "style": "frenzy",
-   "unlock": 90,
+   "unlock": 7000,
    "scale": 1,
    "health": 0.95,
    "speed": 1.1,
@@ -581,7 +579,6 @@
    "family": "gravedigger",
    "style": "chop",
    "unlock": 8000,
-   "held": true,
    "scale": 1.15,
    "health": 1.05,
    "speed": 0.88,
@@ -804,7 +801,6 @@
    "family": "pallbearer",
    "style": "block",
    "unlock": 9000,
-   "held": true,
    "scale": 1.3,
    "health": 1.3,
    "speed": 0.78,
@@ -816,7 +812,7 @@
   "prism_scorpion": {
    "family": "prism_scorpion",
    "style": "chop",
-   "unlock": 8500,
+   "unlock": 17000,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -965,7 +961,7 @@
   "skeleton_guard": {
    "family": "humanoid",
    "style": "block",
-   "unlock": 310,
+   "unlock": 7500,
    "scale": 1,
    "health": 1.06,
    "speed": 0.87,
@@ -1046,7 +1042,7 @@
   "storm_roc": {
    "family": "storm_roc",
    "style": "flurry",
-   "unlock": 8000,
+   "unlock": 16500,
    "scale": 1.18,
    "health": 1.21,
    "speed": 0.97,
@@ -1159,7 +1155,7 @@
   },
   "thunder_revenant": {
    "family": "thunder_revenant",
-   "unlock": 10000,
+   "unlock": 9000,
    "scale": 1.25,
    "health": 1.22,
    "speed": 1.08,
@@ -1219,7 +1215,7 @@
   },
   "wraith_knight": {
    "family": "wraith_knight",
-   "unlock": 9000,
+   "unlock": 10000,
    "scale": 1.25,
    "health": 1.12,
    "speed": 0.94,

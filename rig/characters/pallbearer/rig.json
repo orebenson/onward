@@ -1,7 +1,7 @@
 {
  "id": "pallbearer",
  "enemy": "small",
- "combat": {"family": "pallbearer", "style": "block", "unlock": 9000, "held": true, "scale": 1.3, "health": 1.3, "speed": 0.78, "windup": 0.78, "recovery": 0.5, "cooldown": 1.15, "power": 1.25},
+ "combat": {"family": "pallbearer", "style": "block", "unlock": 9000, "scale": 1.3, "health": 1.3, "speed": 0.78, "windup": 0.78, "recovery": 0.5, "cooldown": 1.15, "power": 1.25},
  "bones": {"arm_far": [134, 96], "hammer": [168, 88], "hand_far": [168, 90], "foot_far": [128, 152], "foot_near": [82, 152], "torso": [104, 152], "head": [116, 80], "arm_near": [72, 96], "lid": [91, 128], "hand_near": [86, 130]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [59, 41], "anchor": [15, 15], "rotation": 0},
