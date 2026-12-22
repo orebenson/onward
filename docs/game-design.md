@@ -41,7 +41,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 ### Dungeon music
 
-**Decided (owner, 2026-12-22), not built.** Plan: [dungeon music plan](plans/dungeon-music.md#dungeon-music-plan). Tickets: [MUS queue](tickets.md#dungeon-music-queue).
+**Decided (owner, 2026-12-22).** Explore and fight are built (MUS-03), boss states are not. Plan: [dungeon music plan](plans/dungeon-music.md#dungeon-music-plan). Tickets: [MUS queue](tickets.md#dungeon-music-queue).
 
 - Style is dark dungeon synth: slow lo-fi synths and drones, medieval and mysterious.
 - It plays everywhere, coloured per region. Bandits are brighter, Underworld is dire.

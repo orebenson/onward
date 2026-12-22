@@ -75,7 +75,7 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 
 **Music**
 
-- Boss and phase 2 music peaks at up to 0.91 with some boss themes, over the queue's 0.8 limit. Nothing clips. See the [baseline](plans/dungeon-music.md#baseline-mus-01).
+- Explore and fight use the dungeon sound, checked by numbers only. Boss states keep the old sound until MUS-04, so the style changes when a boss arrives.
 
 **Lost work.** Ticket A6 (six armour sets) was never pushed when its session ended. Start it from scratch.
 
