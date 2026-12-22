@@ -19,6 +19,8 @@ Both use the same canvas renderer and packed manifest.
 
 Only `World.area(m)` turns metres into an area, for enemies, music, effects and scenery alike. `World.biome(m)` is the biome the hero is in, which changes once the blend has finished. `World.middle(index)` is the middle of a biome's first area. Never work out an area from `length` anywhere else.
 
+A hero's grave is a tombstone drawn by the same renderer, not a layer part. The game passes the screen x of each one in `graves` to `World.draw`. Tick Grave in the studio to preview it in any biome.
+
 ## Shared conventions
 
 The camera travels six logical pixels per metre. Layer speed is a fraction of camera speed. Step is spacing in logical pixels. Lift is a fraction of ground height above the walking line. Each motif draws around a local base at (0, 0). Keep new shapes inside their layer's overscan in world.js. Add a new motif to that layer's parts list and drawing function together.
