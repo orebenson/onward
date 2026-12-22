@@ -809,7 +809,7 @@ function graveSave() {
   S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
   G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
   check(!S.graves.length&&S.look.weapon===w1&&G.dist===650,"Grave loss is live");
-  G.dead=0;
+  G.dead=0;G.nextBoss=Infinity;
   // Swapping out a piece records it as the backup.
   S.chapter.marks=99;S.best=50000;S.chapter.cleared=33;
   check(chapterPrice("armour",armour)>0,"Fixture piece is never for sale");
@@ -844,8 +844,10 @@ function graveSave() {
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
   G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1507;buryGear();G.enemies=[];
   check(S.graves[2].dist===1500&&G.dist===1000&&nextBossAt(G.dist)===1500,"Boss crossing");
+  S.look.weapon=w3;S.graves=[];G.dist=1503;G.nextBoss=1500;buryGear();
+  check(S.graves[0].dist===1500,"Grave behind a boss still due");
   S.chapter.pending=0;
-  return {graves:S.graves.length};
+  return {issued:S.graveId};
 }
 
 async function boss({name, distance, rig, expectedHeight}) {
@@ -904,6 +906,97 @@ async function boss({name, distance, rig, expectedHeight}) {
 }
 
 // Drive the same relative URLs used by a GitHub Pages project deployment.
+// Real page loads, so recovery is checked against what is actually on disk.
+async function graveRecovery(page, base) {
+  const load = async path=>{
+    await page.goto(base+path);
+    await page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000});
+  };
+  const setup = await page.evaluate(async ()=>{
+    const {check,step,until} = bot;
+    const [w1,w2,w3] = RIG.manifest.slots.weapon.filter(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
+    const wing = RIG.manifest.flight.find(id=>RIG.manifest.slots.armour.includes(id)&&!chapterPiece("armour",id));
+    for(const id of [w1,w2,w3])S.own["weapon|"+id]=1;
+    S.own["armour|"+wing]=1;S.best=5000;
+    await Promise.all([w1,w2,w3,wing].map(rigLoad));
+    const wear=(weapon,armour)=>{S.look=lookSanitize({...S.look,weapon,armour});S.fresh={};renderLook()};
+    const bury=at=>{G.dist=at;buryGear();G.nextSpawn=G.nextBoss=Infinity};
+    const own=JSON.stringify(S.own);
+    G.nextSpawn=G.nextBoss=Infinity;
+    until(()=>G.hs==="home");
+    // Two deaths before recovery: walking picks up the near grave only.
+    wear(w2,wing);S.backup.weapon=w1;bury(1300);bury(1200);
+    check(S.graves.length===2&&S.look.weapon==="samurai"&&!S.look.armour,"Stacked graves");
+    G.dist=1199.9;step();step();
+    check(S.graves.length===1&&S.graves[0].id===1&&G.dist<1202,"Near grave not recovered");
+    check(S.fresh["weapon|"+w1]&&!S.fresh["weapon|"+w2]&&S.look.weapon==="samurai"&&S.backup.weapon===w1,"Wrong piece or forced re-equip");
+    $(`#look .card[data-slot=weapon][data-id=${w1}]`).click();
+    check(S.look.weapon===w1&&$(`#look .card[data-slot=weapon][data-id=${w2}]`).disabled,"Re-equip");
+    // A lunge past the marker still counts, and a repeat does nothing.
+    G.dist=1310;step();
+    check(!S.graves.length&&S.fresh["armour|"+wing],"Overshoot missed");
+    const text=localStorage.getItem(KEY);S.fresh={};recoverGraves();
+    check(!Object.keys(S.fresh).length&&localStorage.getItem(KEY)===text,"Recovered twice");
+    // Coincident graves open together, also for a flying hero.
+    wear(w2,null);S.backup={};bury(1500);wear(w3,null);bury(1500);
+    wear(w1,wing);for(let i=0;i<30;i++)step();
+    check(G.lift>.5&&lookSanitize({weapon:w2}).weapon!==w2,"Flight fixture");
+    G.dist=1500;step();
+    check(!S.graves.length&&S.fresh["weapon|"+w2]&&S.fresh["weapon|"+w3]&&S.look.armour===wing,"Coincident graves");
+    check(JSON.stringify(S.own)===own,"Ownership changed");
+    // Repeated boss deaths: each grave opens before the boss locks the lane, with one pending slot and no extra rewards.
+    S.graves=[];S.fresh={};S.chapter=chapterState();
+    const marks=S.chapter.marks,beast=JSON.stringify(S.beast);
+    for(let n=0;n<2;n++){
+      wear(n?w3:w2,null);
+      G.dist=n?14499.9:14500;G.nextBoss=14500;
+      if(n){
+        check(S.graves.length===1,"Boss grave lost");
+        let locked=false;const spawn=spawnEncounter;
+        spawnEncounter=dt=>{if(G.dist>=14500&&S.graves.length)locked=true;spawn(dt)};
+        until(()=>G.enemies.some(e=>e.boss));spawnEncounter=spawn;
+        check(!locked&&!S.graves.length,"Lane locked before recovery");
+      }else until(()=>G.enemies.some(e=>e.boss));
+      check(S.chapter.pending===14500&&S.chapter.cleared===0,"Pending boss");
+      G.dist=14506;buryGear();G.enemies=[];G.nextSpawn=Infinity;G.nextBoss=nextBossAt(G.dist);
+      check(S.graves.length===1&&S.graves[0].dist===14500&&G.dist===14000&&G.nextBoss===14500,"Boss retry");
+    }
+    check(S.chapter.marks===marks&&JSON.stringify(S.beast)===beast&&!S.chapter.pickups.length,"Recovery paid a reward");
+    // Leave a grave just ahead for the reload checks.
+    S.chapter=chapterState();S.graves=[];wear(w2,wing);S.backup={weapon:w1};bury(1300);
+    S.dist=G.dist=1299;save();
+    return {key:KEY,w1,w2,wing,own};
+  });
+  // Close before the crossing: the grave is still there and still reserved.
+  await load("");
+  await page.evaluate(({w1,w2})=>{
+    bot.check(S.graves.length===1&&S.graves[0].dist===1300&&S.look.weapon===w1&&buried("weapon",w2),"Grave lost on close");
+  },setup);
+  // Practice never opens it.
+  const before = await page.evaluate(()=>localStorage.getItem(KEY));
+  await load("?practice=dusk_wyrm");
+  await page.evaluate(before=>{
+    G.dist=5000;S.graves=[{id:9,dist:1,gear:["weapon|x"]}];bot.step();
+    bot.check(S.graves.length===1&&localStorage.getItem(KEY)===before,"Practice opened a grave");
+  },before);
+  // Close with the hero already on the marker but the pickup unsaved: the reload finishes it once.
+  await page.evaluate(([key,text])=>{const j=JSON.parse(text);j.dist=1300;localStorage.setItem(key,JSON.stringify(j))},[setup.key,before]);
+  await load("");
+  await page.evaluate(({w1,w2,wing,own})=>{
+    bot.step();
+    const s=load();
+    bot.check(!S.graves.length&&!s.graves.length&&s.dist>=1300,"Reload at the marker");
+    bot.check(s.fresh["weapon|"+w2]&&s.fresh["armour|"+wing]&&s.look.weapon===w1&&JSON.stringify(s.own)===own,"Reload gear");
+    S.fresh={};save();
+  },setup);
+  await load("");
+  return page.evaluate(()=>{
+    bot.step();
+    bot.check(!S.graves.length&&!Object.keys(S.fresh).length&&S.graveId>0,"Second reload repeated the pickup");
+    return {issued:S.graveId};
+  });
+}
+
 async function smoke(page, base) {
   const ready = ()=>page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000});
   const gear = [["body","sol"],["body","iona"],["helmet","relic_moon_hare"],["armour","relic_ghost_lantern"]];
@@ -3220,7 +3313,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
@@ -3278,7 +3371,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (name === "smoke") metrics = await smoke(page,base);
+      if (name === "smoke" || name === "graveRecovery") metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());
