@@ -42,29 +42,72 @@ Total 22 new enemies. *Italics* are today's greater enemies.
 
 ## Starting stats
 
-For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. "Today" is the current formula at the region's midpoint. "Smoothed" keeps the same first and last region with an even step.
+**Proposed by REG-00, waiting for the owner. Not in the game.** For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
-| # | Today: health / damage / XP | Smoothed: health / damage / XP |
+| # | Region | Health | Damage | XP | Hero level at its end |
+|---|---|---:|---:|---:|---:|
+| 1 | Bandits | 200 | 12 | 40 | 24 |
+| 2 | Goblin Warcamp | 340 | 24 | 55 | 43 |
+| 3 | Thornwood | 580 | 45 | 90 | 73 |
+| 4 | Crypt | 1,000 | 68 | 130 | 109 |
+| 5 | Frozen North | 1,700 | 88 | 170 | 128 |
+| 6 | Sunken Coast | 2,900 | 112 | 215 | 147 |
+| 7 | Cinder Wastes | 4,900 | 140 | 270 | 162 |
+| 8 | Underworld | 8,300 | 170 | 335 | 190 |
+| 9 | Celestial Court | 14,000 | 205 | 420 | 210 |
+
+Final values, not multiplied by anything, for the forgiving first kilometre:
+
+| Enemy | Health | Damage | XP |
+|---|---:|---:|---:|
+| Burrhog | 8 | 1 | 6 |
+| Bandit Raider | 16 | 2 | 12 |
+| Briar Warden | 30 | 3 | 20 |
+| Large area foe, first 1 km only (health and XP double as today) | 16 | 2 | 15 |
+| Iron Boar at 500 m | 320 | 14 | 250 |
+
+- **Damage** keeps an ordinary hit near 2% of the hero's max HP, as today.
+- **From 1 km** the opening three are one-hit fodder. Bandit Assassin is then the only full-strength type, so region 1 needs REG-05 for variety.
+- **The large area foe** has two sets of values, which bends the fixed stats rule. With the region row it killed the half-dodging hero about five times before 500 m.
+
+### Gentle test
+
+Entering a new region, its first common enemies take at most 1.5 times as long to kill as the last common enemies of the previous region, for a hero who fought all the way there. At the boundary the hero is the same, so on paper it is the ratio of health. Fodder does not count.
+
+| Into | Last common before | First common after | Paper | Measured |
+|---|---|---|---:|---:|
+| 2 | Bandit Assassin, 180 | Goblin Scout and Archer, 267 | 1.48 | 0.76 |
+| 3 | Goblin Shaman and two Orc Warriors, 401 | Dire Wolf, 568 | 1.42 | 1.34 |
+| 4 | Thorn Sentinel, 638 | Ghoul, 950 | 1.49 | 1.12 |
+| 5 | Skeleton Guard, 1,060 | Rime Archer and Frost Seer, 1,505 | 1.42 | 0.97 |
+| 6 | Rime Guard, 1,955 | Salt Imp with a new type at 0.8, 2,784 | 1.42 | not built |
+| 7 | Salt Imp, 3,248 | Fire Wisp, 3,185 | 0.98 | 0.48 |
+| 8 | Ash Reaver, 6,027 | New types at 1.0, 8,300 | 1.38 | not built |
+| 9 | Hollow Strider, 12,035 | Moon Duelist, 13,300 | 1.11 | 0.76 |
+
+- **All eight pass on paper, two only with new enemies.** Today's art alone gives 1.66 into region 6 (measured 0.98) and 2.00 into region 8 (measured 2.11, a fail). Region 6 needs its new pack enemy at 0.8 health or less in the first area. Region 8 needs first-area types averaging 1.08 or less, with Hollow Strider saved for later areas.
+- **×1.7 is about the largest step that passes.** The earlier ×2.5 idea gives about 2.2 into region 2. A region should open with its weaker types and end with its tougher ones.
+- Measured is the last 500 m against the first 500 m, half-dodging hero, 12 seeds. It is usually lower than paper because the gate boss gives levels in between. For a hero who never dodges, region 5 came out just over, at 1.56 on six runs.
+
+### What the trial showed
+
+Whole campaigns to 25 km, 12 seeds each, five taps a second, no special moves. All but the last spend points and wear the rarest gear. [Today's numbers](../archive/completed-tickets.md#reg-00-todays-difficulty-every-500-m) use the same heroes.
+
+Deaths are the median per run.
+
+| Hero | Today: deaths, end | Proposed: deaths, end |
 |---|---|---|
-| 1 | 100 / 9 / 39 | 100 / 9 / 39 |
-| 2 | 910 / 32 / 189 | 250 / 17 / 73 |
-| 3 | 3,700 / 85 / 500 | 610 / 33 / 140 |
-| 4 | 11,000 / 200 / 1,060 | 1,500 / 64 / 260 |
-| 5 | 23,000 / 365 / 1,800 | 3,700 / 124 / 490 |
-| 6 | 41,000 / 600 / 2,700 | 9,200 / 240 / 930 |
-| 7 | 66,000 / 900 / 3,700 | 23,000 / 460 / 1,750 |
-| 8 | 98,000 / 1,260 / 4,900 | 56,000 / 880 / 3,300 |
-| 9 | 138,000 / 1,700 / 6,200 | 138,000 / 1,700 / 6,200 |
+| Dodges everything | 0 (one run died once), 25 km | 0 (three died once), 25 km |
+| Dodges half | 1, 25 km | 7.5, 25 km |
+| Never dodges | 8.5, 25 km (one run stalled at 24.4 km) | 20.5, half stop at the 4 km gate |
+| No points or gear, dodges half | First death 327–555 m | First death at the 500 m boss |
 
-These are placeholders. REG-00 must settle three problems:
+The last hero gets points anyway: the first death spends them automatically.
 
-- **The today column is not gentle.** Region 2 has 9 times region 1's health. The smoothed column steps ×2.5 health, ×1.9 damage and ×1.9 XP each time, but makes regions 2–8 softer than today.
-- **The numbers leave out** adaptive scaling, and route tiers (×1.5 health at 7 km, ×2.25 at 13.5 km, ×3.4 at 20 km).
-- **Region 1 is too wide for one row.** Today health runs from 11 at the start to 103 at 1 km and 368 at 2 km. A fresh hero has 5 damage and 40 HP, so 100 health and 9 damage would break the [forgiving opening](../game-design.md#combat-and-the-opening). The three opening types need their own low fixed stats, near 10–40 health, 2–4 damage and 4–15 XP. Later types in the region rise towards the row.
-
-**Gentle, as a test** · Entering a new region, its first common enemies take at most 1.5 times as long to kill as the last common enemies of the previous region, for a hero who fought all the way there.
-
-**Hero XP (not decided)** · Each region gives more XP per kill than the last. No farming rule is needed because the road only goes forward. Past the first few levels, aim for steady levels at a similar number of kills each. REG-00 measures kills per km first.
+- **XP.** 15 to 35 levels per region, against about 650 levels by 25 km today. Ordinary fights stay between 1 and 2 seconds, except about 3 with Hollow Strider.
+- **Regions 1 to 3 gates work.** The half-dodging hero loses the first try in 10, 9 and 7 of 12 runs and wins on try 2, 3 and 2 (median). A perfect dodger wins first time.
+- **Gates from region 4 are too easy.** 10 of 12 win first time in region 4 and all of them after that. Stronger multipliers (×32 health, ×16 damage) did not fix it and made the first gates take 6 to 9 tries. Removing life steal and regeneration fixed only region 7. Each region's own ticket must tune its gate, probably with longer fights.
+- **Not in the trial:** new enemies, new areas, greater enemies, chapters, respec between tries. Swarms, elites, heavies and area modifiers started at today's distances. Blood Moon kept its double drops but not its stats.
 
 ## Bosses
 
@@ -72,7 +115,7 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 
 - Two-area regions: mini-bosses at +0.5 and +1 km, gate at +2 km.
 - Three-area regions: mini-bosses at +1 and +2 km, gate at +3 km.
-- Starting stats: mini-boss 3.5× health and 1.3× damage of its region row (today's boss multipliers), gate 6× and 1.6×.
+- Starting stats, on top of the boss's own multipliers: mini-boss 5× health and 2.2× damage of its region row, gate 20× and 12×. XP is 25× and 40× the row. Today's 3.5× and 1.3× with a 6× and 1.6× gate never stopped a hero in the trial.
 - A living boss already blocks the road, so a gate needs no new lock or save field.
 - After most boss deaths the 500 m replay is ordinary fights that give XP, not the previous boss again.
 
@@ -95,11 +138,12 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 ## Ranks
 
 - After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.
-- Each rank tints enemies, adds one region-wide buff and multiplies the whole table so the first region of a rank is one gentle step above the last one passed. With the smoothed table that is about ×3,400 health per rank.
+- Each rank tints enemies, adds one region-wide buff and multiplies the whole table so the first region of a rank is one gentle step above the last one passed. With the proposed table that is about ×120 health per rank.
+- **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
 - Beyond the named ranks, repeat the last name with a number.
 
 ## While only regions 1–2 are converted
 
 - The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
-- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. Bosses, chapters and gear keep real distance.
+- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. REG-00 suggests 1,500 m: the game at 4 km would then read 2.5 km, where a common enemy has about 583 health, 24 damage and 137 XP. Bosses, chapters and gear keep real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

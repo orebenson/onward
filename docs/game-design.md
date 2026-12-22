@@ -376,15 +376,16 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 **Region rework** (see the [plan](plans/region-rework.md#region-rework-plan))
 
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
-- [ ] **2. Which step between regions?** The smoothed table (×2.5 health) or something gentler. It makes regions 2–8 softer than today.
-- [ ] **3. Hero XP pace.** Owner not sure. Is the proposed rising XP per region right, and how many levels should a region give?
+- [ ] **2. Which step between regions?** REG-00 recommends ×1.7 health per region. ×2.5 fails the [gentle test](plans/region-rework.md#gentle-test) and outgrows the hero. Regions 2–9 are softer than today.
+- [ ] **3. Hero XP pace.** Owner not sure. REG-00 recommends the [rising XP](plans/region-rework.md#starting-stats), 15 to 35 levels per region and level 210 at 25 km, against about 650 today. Levels come more slowly than now. Is that right?
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
-- [ ] **5. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall?
+- [ ] **5. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall? REG-00 recommends yes. In the trial a hero with nothing lost there on all 12 seeds and won on try 4 (median). A normal half-dodging hero won on try 2, a perfect dodger first time. The first death at the 500 m boss already spends the hero's points, so few players will arrive with nothing.
 - [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
 - [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
-- [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
-- [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
+- [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health. REG-00 recommends Blood Moon for drops and XP only, and keeping swarm copies as their own fixed values. It has no data on area modifiers.
+- [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks? REG-00 recommends keeping them: from region 4 the trial's gates stopped being a threat, so nothing that rewards dodging should go.
+- [ ] **11. Large area foe in the first kilometre.** With region values it kills new heroes. May it have its own weaker values there, although stats are fixed per type? REG-00 recommends yes.
 
 **Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))
 

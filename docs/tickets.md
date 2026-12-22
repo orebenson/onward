@@ -59,7 +59,7 @@ How agents build the game. Scope agreed with the owner on 2026-12-22.
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| REG-00 | P1 | Open | None | Opus | Balance table and harness. Add a `regions` scenario that logs hero level, damage, HP, kills per km, XP and time to kill every 500 m on today's game. Propose all nine rows, the opening types and XP for the owner to approve. No tuning in play. Proof: report from 12 seeds, plus a table that passes the gentle test on paper. |
+| REG-00 | P1 | Complete | None | Opus | See the [proposed table and trial](plans/region-rework.md#starting-stats). Balance table and harness. Add a `regions` scenario that logs hero level, damage, HP, kills per km, XP and time to kill every 500 m on today's game. Propose all nine rows, the opening types and XP for the owner to approve. No tuning in play. Proof: report from 12 seeds, plus a table that passes the gentle test on paper. |
 | REG-01 | P1 | Open | REG-00 | Opus | Fixed stats and XP for the first 4 km. `makeEnemy` reads the region row times the type's multipliers. No level, ease, depth, tier or adaptive factor there. Add the shift for old content. Match Practice and the Rig Studio preview, which copies the old formula. Proof: the same type has equal stats at both ends of a region and with a weak or maxed hero. No cliff at 4 km. |
 | REG-02 | P1 | Open | REG-00 | Opus | Areas with their own length, at 1 km for regions 1–2. Replace the four copies of the area formula (enemies, music, effects, world) with one lookup. Stretch the darkness curve, now 63% dark by 2 km. Ember Woods fills 2–4 km until REG-07. Proof: `areas` and `darkness` pass, with screenshots every 250 m through one area and a note on repetition. |
 | REG-03 | P1 | Open | REG-01, REG-02 | Opus | Enemy pools, mixes and fodder for regions 1–2, with tougher types in later areas. Keep the opening trio and a large signature foe. Remove the 900 m vanguard, which returns with region 5 (REG-12b). Proof: a spawn log per area shows only the region's types and fodder. |
@@ -98,6 +98,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 |---|---|---|---|---|---|
 | BUG-01 | P1 | Open | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Agree the feel with the owner before tuning. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
 | BUG-02 | P1 | Open | REG-04, REG-08 | Opus | Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph. Today every blow there is a heavy that takes a share of max HP and ignores guard. Settle Open question 10 first. Proof: `gearAudit` shows defence gear losing a smaller share of HP to them. |
+| BUG-03 | P3 | Open | None | Opus | A fight can never end. An elite with Vampiric, Shielded and Warded can heal as fast as a hero who never dodges hurts it, while that hero heals too. Seen on one of 36 bot runs with points and gear, at 24.4 km (priority proposed by the agent). Proof: `REGION_PROFILES=mash REGION_END=25000 node tests/bot.mjs regions` seed 3 gets past 24,450 m. |
 
 ## Dungeon music queue
 

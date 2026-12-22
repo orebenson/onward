@@ -94,6 +94,68 @@ Chromium at 390×844, seed 17, 30 Hz on the unchanged R5 game. Run `node tests/b
 
 The fully painted runBasic result matched the paint-skipping run exactly. Keep every frame's pose sampling and visual random draws, as sampling travel at 5 Hz changed the seed stream. These are observations for one input policy and seed. Different play styles or equipment choices can diverge. Re-run multiple seeds after correcting dodge and contact before changing early difficulty.
 
+### REG-00 today's difficulty every 500 m
+
+Measured 2026-12-22 on the unchanged game with `REGION_END=25000 node tests/bot.mjs regions`, 12 fixed seeds per hero. The hero starts fresh, taps five times a second in range, uses no specials, spends points and wears the rarest gear. Values are medians or means for the hero that dodges half of all attacks. Enemy columns are per type multiplier of 1, for ordinary foes only, and include adaptive scaling from 1.5 km. Kills, XP and deaths cover the 500 m after the mark, replays included. Deaths are totals over 12 runs for never, half and always dodging.
+
+| From (m) | Level | Damage | Max HP | Kills per km | XP | Seconds to kill | Enemy health | Enemy damage | Enemy XP | Deaths |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 1 | 5 | 40 | 66.2 | 573 | 1.17 | 22.6 | 2.84 | 15 | 0 / 0 / 0 |
+| 500 | 8 | 26 | 147 | 76 | 1,940 | 1.51 | 64 | 6.3 | 28.4 | 1 / 0 / 0 |
+| 1,000 | 15 | 61 | 311 | 74.7 | 4,390 | 1.99 | 169 | 11.4 | 60.6 | 7 / 2 / 0 |
+| 1,500 | 23 | 135 | 646 | 128 | 7,490 | 1.6 | 288 | 14.8 | 79.9 | 8 / 0 / 0 |
+| 2,000 | 33 | 312 | 1,310 | 132 | 11,600 | 1.62 | 505 | 20.9 | 125 | 23 / 0 / 1 |
+| 2,500 | 42 | 471 | 2,060 | 157 | 18,300 | 1.9 | 751 | 27 | 165 | 16 / 2 / 0 |
+| 3,000 | 53 | 540 | 2,210 | 146 | 20,400 | 2.24 | 1,080 | 34.2 | 215 | 17 / 1 / 0 |
+| 3,500 | 64.5 | 572 | 2,180 | 175 | 29,900 | 2.59 | 1,450 | 42.5 | 271 | 6 / 1 / 0 |
+| 4,000 | 74 | 597 | 2,520 | 182 | 42,600 | 2.7 | 1,970 | 52.6 | 329 | 4 / 1 / 0 |
+| 4,500 | 86.5 | 782 | 2,890 | 180 | 47,400 | 2.25 | 2,750 | 64.9 | 406 | 2 / 0 / 0 |
+| 5,000 | 96.5 | 858 | 3,680 | 172 | 56,500 | 2.37 | 3,530 | 77.2 | 475 | 3 / 1 / 0 |
+| 5,500 | 115 | 1,740 | 4,200 | 200 | 72,100 | 2.24 | 4,450 | 92.6 | 562 | 1 / 0 / 0 |
+| 6,000 | 132 | 2,230 | 4,390 | 183 | 71,500 | 2.13 | 5,200 | 103 | 601 | 1 / 0 / 0 |
+| 6,500 | 146 | 2,420 | 4,820 | 182 | 88,600 | 2.25 | 6,100 | 120 | 718 | 1 / 0 / 0 |
+| 7,000 | 158 | 2,570 | 5,660 | 195 | 129,000 | 2.61 | 11,200 | 174 | 968 | 0 / 1 / 0 |
+| 7,500 | 176 | 3,010 | 6,830 | 172 | 123,000 | 2.42 | 14,900 | 204 | 1,090 | 0 / 0 / 0 |
+| 8,000 | 190 | 3,540 | 8,040 | 171 | 142,000 | 2.08 | 17,500 | 227 | 1,180 | 0 / 0 / 0 |
+| 8,500 | 206 | 4,320 | 8,600 | 216 | 178,000 | 1.78 | 24,400 | 270 | 1,340 | 0 / 0 / 0 |
+| 9,000 | 223 | 6,360 | 9,300 | 165 | 164,000 | 1.72 | 30,700 | 309 | 1,500 | 0 / 0 / 0 |
+| 9,500 | 238 | 7,030 | 13,900 | 174 | 203,000 | 1.48 | 34,200 | 340 | 1,610 | 0 / 0 / 0 |
+| 10,000 | 254 | 9,980 | 18,000 | 203 | 228,000 | 1.53 | 40,300 | 371 | 1,670 | 0 / 0 / 0 |
+| 10,500 | 272 | 11,200 | 21,600 | 186 | 230,000 | 1.59 | 48,200 | 424 | 1,870 | 0 / 0 / 0 |
+| 11,000 | 290 | 12,100 | 25,800 | 174 | 254,000 | 1.62 | 46,700 | 450 | 2,050 | 0 / 0 / 0 |
+| 11,500 | 307 | 13,800 | 29,200 | 202 | 287,000 | 1.69 | 56,800 | 503 | 2,220 | 0 / 0 / 0 |
+| 12,000 | 325 | 14,300 | 30,500 | 55.7 | 134,000 | 1.23 | 60,100 | 512 | 2,110 | 0 / 0 / 0 |
+| 12,500 | 334 | 14,700 | 32,300 | 60.8 | 153,000 | 1.27 | 62,900 | 555 | 2,230 | 0 / 0 / 0 |
+| 13,000 | 342 | 15,000 | 32,900 | 71.3 | 162,000 | 1.29 | 78,100 | 625 | 2,560 | 0 / 0 / 0 |
+| 13,500 | 350 | 15,200 | 33,400 | 51.7 | 171,000 | 1.55 | 95,900 | 779 | 3,120 | 0 / 0 / 0 |
+| 14,000 | 361 | 15,500 | 34,100 | 65.3 | 221,000 | 2.03 | 99,100 | 866 | 3,640 | 0 / 0 / 0 |
+| 14,500 | 375 | 16,000 | 35,000 | 44.5 | 170,000 | 1.83 | 113,000 | 949 | 3,890 | 0 / 0 / 0 |
+| 15,000 | 386 | 16,300 | 35,800 | 39.8 | 168,000 | 1.59 | 103,000 | 890 | 3,330 | 0 / 0 / 0 |
+| 15,500 | 398 | 16,700 | 36,500 | 58.2 | 254,000 | 2.19 | 117,000 | 1,060 | 4,360 | 0 / 0 / 0 |
+| 16,000 | 411 | 17,100 | 37,400 | 38 | 246,000 | 1.95 | 135,000 | 1,150 | 4,370 | 0 / 0 / 0 |
+| 16,500 | 419 | 17,300 | 38,000 | 38.2 | 236,000 | 2.22 | 136,000 | 1,210 | 4,870 | 0 / 0 / 0 |
+| 17,000 | 426 | 17,500 | 38,500 | 41.2 | 218,000 | 2.73 | 143,000 | 1,300 | 5,280 | 0 / 0 / 0 |
+| 17,500 | 432 | 17,700 | 38,900 | 44.5 | 221,000 | 1.98 | 138,000 | 1,270 | 4,710 | 0 / 0 / 0 |
+| 18,000 | 438 | 17,900 | 39,300 | 37.3 | 257,000 | 2.39 | 154,000 | 1,430 | 5,320 | 0 / 0 / 0 |
+| 18,500 | 450 | 18,300 | 40,100 | 72.2 | 406,000 | 3.01 | 176,000 | 1,590 | 6,200 | 0 / 0 / 0 |
+| 19,000 | 464 | 18,700 | 41,100 | 41.5 | 285,000 | 2.34 | 179,000 | 1,610 | 6,140 | 0 / 0 / 0 |
+| 19,500 | 480 | 19,200 | 42,200 | 37.8 | 311,000 | 2.65 | 189,000 | 1,720 | 6,430 | 0 / 0 / 0 |
+| 20,000 | 492 | 19,500 | 43,000 | 64.3 | 482,000 | 4.45 | 290,000 | 2,220 | 7,920 | 1 / 0 / 0 |
+| 20,500 | 502 | 19,800 | 43,600 | 41 | 397,000 | 4.79 | 354,000 | 2,560 | 9,670 | 1 / 0 / 0 |
+| 21,000 | 519 | 20,400 | 44,800 | 31.8 | 439,000 | 4.22 | 322,000 | 2,430 | 8,350 | 0 / 0 / 0 |
+| 21,500 | 534 | 20,800 | 45,800 | 62.3 | 587,000 | 5.18 | 363,000 | 2,690 | 9,260 | 1 / 0 / 0 |
+| 22,000 | 553 | 21,400 | 47,100 | 28.7 | 378,000 | 4.33 | 357,000 | 2,660 | 8,940 | 0 / 0 / 0 |
+| 22,500 | 570 | 21,900 | 48,200 | 39.8 | 523,000 | 6.31 | 427,000 | 3,040 | 10,600 | 0 / 0 / 0 |
+| 23,000 | 583 | 22,300 | 49,100 | 70.7 | 706,000 | 5.77 | 422,000 | 3,080 | 10,300 | 0 / 0 / 0 |
+| 23,500 | 602 | 22,900 | 50,400 | 36.3 | 495,000 | 5.27 | 466,000 | 3,330 | 11,100 | 1 / 0 / 0 |
+| 24,000 | 618 | 23,400 | 51,500 | 48.7 | 653,000 | 7.51 | 459,000 | 3,290 | 11,100 | 0 / 0 / 0 |
+| 24,500 | 634 | 23,900 | 52,600 | 61.5 | 743,000 | 5.97 | 506,000 | 3,580 | 11,900 | 0 / 0 / 0 |
+
+- **Spending points beats every wall today.** Half-dodging heroes die about once in 25 km.
+- **The curve flattens after about level 300.** The hero's best stats are full while enemy health keeps rising, so fights go from 1.5 to 7 seconds by 24 km.
+- **With no points or gear** the first death falls between 327 and 555 m, mostly to packs. The game then spends the points itself.
+- One never-dodging run stopped for about three simulated hours at 24,450 m against an elite Sun Knight with Vampiric, Shielded and Warded. It heals as fast as it is hurt and cannot kill the hero either (BUG-03).
+
 ### GAME-06a equipment audit
 
 Measured with `node tests/bot.mjs gearAudit` on unchanged rules. Each row is the mean of the same 12 seeded fights. The hero mashes five taps a second and never dodges. "Lost" is damage taken as a share of max HP, so 1.00 is one death. Loadouts use the best-scoring non-boss pieces that can drop by that distance. Points are split between Strength and Vitality unless named.
