@@ -1,6 +1,6 @@
 # Dungeon music plan
 
-**Proposed (2026-12-22), plan only, nothing built.** Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
+**Proposed (2026-12-22).** The [instruments](#instruments-mus-02) are built but not in play. The rest is a plan. Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
 
 **Sound**
 
@@ -88,3 +88,28 @@ All 72 combinations: no invalid samples, no clipped samples, none silent.
 - **It is wider than the table.** A one-off sweep of all 42 boss themes in every area (boss and phase 2) found 120 of 1008 renders at 0.8 or more, in all 24 combinations, highest 0.913. MUS-04 should check every boss theme.
 - **Final stand has gaps.** Bass alone leaves up to 1.3 s of quiet between notes. The heartbeat, a sound effect, is meant to fill it.
 - **Not measured:** a phone, live playback, frame rate or how it sounds.
+
+## Instruments (MUS-02)
+
+**Built (2026-12-22), not used in play.** In `src/game/music.js`: call `INSTRUMENTS[name](hz, t, dur, vol)` with the start on the audio clock and the length in seconds. `vol` is roughly the peak before the reverb and `MUSIC_VOL`. Nobody has listened, so every value is still to tune by ear.
+
+| Instrument | Sound | Rings after `dur` | Voices | Peak, raw |
+|---|---|---:|---:|---|
+| `drone` | Two detuned voices, quiet octaves built in | 2 s | 2 | 0.26-0.43 |
+| `pad` | Two detuned choir-like voices, 0.9 s rise | 1.8 s | 2 | 0.39-0.57 |
+| `organ` | Two voices with stacked pipes, quick start | 0.4 s | 2 | 0.38-0.58 |
+| `bell` | Five partials that fade at different rates | 2.6 s in all | 5 | 0.33-0.37 |
+| `lute` | One bright pluck that darkens | 1.3 s in all | 1 | 0.43-0.52 |
+| `drum` | Low skin, overtone and a thud | 0.9 s in all | 3 | 0.29 |
+
+Peaks are at `vol` 0.25, over three pitches each, with `node tests/bot.mjs musicInstruments`. That is far louder than play needs: today's pad notes use 0.03. In the mix the reverb adds up to about 45% to a held note.
+
+- **Shared set.** One filter for the overall tone and one 2 s reverb per audio context, made on first use, before the music volume. Low notes are kept out of the reverb.
+- **Clean-up.** Each note takes its nodes out of the graph when it ends.
+- **Mute** now cuts the sound inside the button press. Before, a pause delayed it until play resumed.
+- **Cost** in cloud Chromium, two runs: the idle reverb 3.7-3.8 ms/s (0.4 with nothing), all six playing 60 voices in 9 s about 26 ms/s.
+
+**For MUS-03**
+
+- Making the shared set takes about 25 ms once in cloud Chromium. Do it on the first tap, not in the middle of a fight.
+- The fake audio contexts in `musicPlay` and `musicFixes` lack `createConvolver`, `createPeriodicWave`, `sampleRate`, `detune` and `Q`. Add them when play uses the instruments, because `musicTick` hides exceptions.

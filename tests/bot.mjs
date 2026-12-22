@@ -40,6 +40,18 @@ function install(seed) {
     if (target.dataset.mv) target.click();
     else target.dispatchEvent(new PointerEvent("pointerdown", {pointerType:"touch", bubbles:true, cancelable:true}));
   }
+  // 16-bit mono WAV as base64, the only form that crosses back to the runner cheaply.
+  function wav(x, rate) {
+    const b = new DataView(new ArrayBuffer(44 + x.length*2));
+    const text = (at, s) => [...s].forEach((c,i) => b.setUint8(at+i, c.charCodeAt(0)));
+    text(0,"RIFF"); b.setUint32(4, 36 + x.length*2, true); text(8,"WAVEfmt "); b.setUint32(16,16,true);
+    b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,rate,true); b.setUint32(28,rate*2,true);
+    b.setUint16(32,2,true); b.setUint16(34,16,true); text(36,"data"); b.setUint32(40, x.length*2, true);
+    for (let i=0;i<x.length;i++) b.setInt16(44+i*2, Math.max(-1,Math.min(1,x[i]))*32767, true);
+    const u = new Uint8Array(b.buffer); let s = "";
+    for (let i=0;i<u.length;i+=32768) s += String.fromCharCode(...u.subarray(i, i+32768));
+    return btoa(s);
+  }
   // The game stores a count for every stat; an empty object would make a bought point NaN.
   const zero = () => Object.fromEntries(STATS.map(s=>[s.id,0]));
   // One controlled fight at a time, for the gear scenarios. Replaces the kill, hit and miss handlers for the rest of the page.
@@ -101,7 +113,7 @@ function install(seed) {
     };
     return {equip,fight,BARE,LIMIT,REMEMBERED};
   };
-  window.bot = {check, step, until, tap, zero, duel};
+  window.bot = {check, step, until, tap, zero, duel, wav};
 }
 
 // Each scenario runs inside the game page. Return JSON metrics for CI / agents.
@@ -1674,18 +1686,6 @@ async function musicRender() {
     // The look-ahead also queues the next bar, which falls outside the clip.
     return {x:buf.getChannelData(0), renderMs:clock() - t0, updateMs, voices:voices.filter(v => v.start < secs - .01)};
   }
-  // 16-bit mono WAV as base64, the only form that crosses back to the runner cheaply.
-  function wav(x) {
-    const b = new DataView(new ArrayBuffer(44 + x.length*2));
-    const text = (at, s) => [...s].forEach((c,i) => b.setUint8(at+i, c.charCodeAt(0)));
-    text(0,"RIFF"); b.setUint32(4, 36 + x.length*2, true); text(8,"WAVEfmt "); b.setUint32(16,16,true);
-    b.setUint16(20,1,true); b.setUint16(22,1,true); b.setUint32(24,RATE,true); b.setUint32(28,RATE*2,true);
-    b.setUint16(32,2,true); b.setUint16(34,16,true); text(36,"data"); b.setUint32(40, x.length*2, true);
-    for (let i=0;i<x.length;i++) b.setInt16(44+i*2, Math.max(-1,Math.min(1,x[i]))*32767, true);
-    const u = new Uint8Array(b.buffer); let s = "";
-    for (let i=0;i<u.length;i+=32768) s += String.fromCharCode(...u.subarray(i, i+32768));
-    return btoa(s);
-  }
   const out = {}, seen = new Set(), bad = [], overLimit = [];
   let clips = 0;
   try {
@@ -1724,7 +1724,7 @@ async function musicRender() {
           overLimit.push(at + " " + peak.toFixed(3));
           if (!KNOWN_LOUD.includes(at)) bad.push("Peak " + peak.toFixed(3) + " over the limit: " + at);
         }
-        if (window.saveClip) { await window.saveClip(name.toLowerCase().replace(/\W+/g,"-") + "-" + intensity + ".wav", wav(x)); clips++; }
+        if (window.saveClip) { await window.saveClip(name.toLowerCase().replace(/\W+/g,"-") + "-" + intensity + ".wav", bot.wav(x, RATE)); clips++; }
       }
     }
   } finally {
@@ -1734,6 +1734,110 @@ async function musicRender() {
   check(Object.keys(PALETTES).every(n => seen.has(n)), "A palette was never rendered");
   check(!bad.length, bad.join("; "));
   return {rate:RATE, repeats:REPEATS, boss, clips, overLimit, results:out};
+}
+
+// Plays each dungeon instrument alone through the real nodes, then the shared reverb, the mute and the clean-up after a note.
+async function musicInstruments() {
+  const {check} = bot;
+  const RATE = 44100, VOL = .25, HOLD = 2, PEAK_LIMIT = .8;
+  // Pitches cover the intended range of each instrument.
+  const pitches = {drone:[36,65,130], pad:[110,220,440], organ:[65,196,523], bell:[262,523,1047], lute:[110,220,523], drum:[42,55,70]};
+  check(Object.keys(INSTRUMENTS).sort().join() === Object.keys(pitches).sort().join(), "Instrument without a test: " + Object.keys(INSTRUMENTS));
+  const clock = () => new Event("t").timeStamp;
+  const saved = {AC, NOISE, musicMuted, sfxMuted, random:Math.random};
+  let rolls = 0; Math.random = () => { rolls++; return saved.random(); };
+  // Counts reverbs and every node made after open(), and checks each of those is disconnected once its note is over.
+  function open(secs) {
+    const ctx = new OfflineAudioContext(1, Math.round(RATE*secs), RATE), log = {ctx, reverbs:0, sources:[], live:new Set()};
+    for (const make of ["createGain","createBiquadFilter","createConvolver","createOscillator","createBufferSource"]) {
+      const real = ctx[make].bind(ctx);
+      ctx[make] = () => {
+        const n = real(), off = n.disconnect.bind(n);
+        log.live.add(n); n.disconnect = (...a) => { log.live.delete(n); off(...a); };
+        if (make === "createConvolver") log.reverbs++;
+        if (n.start) { const v = {}, start = n.start.bind(n), stop = n.stop.bind(n); log.sources.push(v);
+          n.start = (t,...a) => { v.start = t; start(t,...a); }; n.stop = t => { v.stop = t; stop(t); };
+          n.addEventListener("ended", () => v.ended = true); }
+        return n;
+      };
+    }
+    AC = ctx; NOISE = ctx.createBuffer(1, RATE, RATE);
+    let r = 5; const d = NOISE.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = (r = (Math.imul(r,1664525) + 1013904223) >>> 0) / 2**31 - 1;
+    musicMuted = false; musicOut().gain.value = MUSIC_VOL;
+    return log;
+  }
+  const finish = async log => {
+    const t0 = clock(), x = (await log.ctx.startRendering()).getChannelData(0), ms = clock() - t0;
+    for (let i=0;i<40 && !log.sources.every(v=>v.ended);i++) await new Promise(done => setTimeout(done, 25));
+    return {x, ms};
+  };
+  const peakOf = (x, a=0, b=x.length/RATE) => { let p = 0; for (let i=Math.round(a*RATE);i<Math.min(x.length,Math.round(b*RATE));i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  const bend = (x, a, b) => { let m = 0; for (let i=Math.round(a*RATE);i<b*RATE;i++) m = Math.max(m, Math.abs(x[i+1]-2*x[i]+x[i-1])); return m; };
+  // Level of one frequency, for checking what a phone speaker can still play.
+  const level = (x, hz, a, b) => { let re = 0, im = 0; const n = Math.round((b-a)*RATE), at = Math.round(a*RATE);
+    for (let i=0;i<n;i++) { const w = .5-.5*Math.cos(2*Math.PI*i/n), p = 2*Math.PI*hz*i/RATE; re += w*x[at+i]*Math.cos(p); im += w*x[at+i]*Math.sin(p); } return 4*Math.hypot(re,im)/n; };
+  const out = {}, bad = [];
+  try {
+    for (const [name, list] of Object.entries(pitches)) for (const hz of list) {
+      const at = name + " " + hz;
+      const log = open(9), room = musicRoom(), fixed = new Set(log.live);
+      INSTRUMENTS[name](hz, .5, HOLD, VOL);
+      const stop = Math.max(...log.sources.map(v => v.stop));
+      const {x, ms} = await finish(log);
+      let sum = 0, invalid = 0;
+      for (let i=0;i<x.length;i++) { if (!Number.isFinite(x[i])) invalid++; else sum += x[i]*x[i]; }
+      const peak = peakOf(x), after = peakOf(x, stop, stop+.3), end = peakOf(x, stop+REVERB+.1);
+      (out[name] ??= {})[hz] = {peak:+peak.toFixed(3), rms:+Math.sqrt(sum/x.length).toFixed(3), secs:+(stop-.5).toFixed(2),
+        voices:log.sources.length, tail:+after.toFixed(4), renderMs:+(ms/9).toFixed(2)};
+      if (invalid) bad.push("Invalid samples: " + at);
+      if (peakOf(x, 0, .5)) bad.push("Sound before the note: " + at);
+      if (peak < .1) bad.push("Too quiet: " + at + " " + peak);
+      if (peak >= PEAK_LIMIT || peak > VOL*MUSIC_VOL*1.5) bad.push("Too loud: " + at + " " + peak.toFixed(3));
+      if (end > .0005) bad.push("Still sounding after the reverb: " + at + " " + end);
+      if (name !== "drum" && !after) bad.push("No reverb tail: " + at);
+      // A click is a sudden bend in the wave. Where each voice stops, the wave must bend no more than just before.
+      for (const v of log.sources) { const near = bend(x, v.stop-.005, v.stop+.005), was = bend(x, v.stop-.1, v.stop-.03);
+        if (near > was*1.5 + 1e-5) bad.push("Click: " + at + " " + near.toExponential(1) + " after " + was.toExponential(1)); }
+      if (log.reverbs !== 1) bad.push("Reverbs: " + log.reverbs);
+      if (!log.sources.every(v => v.ended)) bad.push("Voice never ended: " + at);
+      if ([...log.live].some(n => !fixed.has(n)) || log.live.size !== fixed.size) bad.push("Nodes left connected: " + at + " " + (log.live.size-fixed.size));
+      if (name === "drone") for (const k of [2,4]) if (level(x, hz*k, 1.8, 2.4) < .02*peak) bad.push("Missing octave " + k + ": " + at);
+      if (musicRoom() !== room) bad.push("The reverb was rebuilt");
+      if (window.saveClip) await window.saveClip("instrument-" + name + "-" + hz + ".wav", bot.wav(x, RATE));
+    }
+    // All together share one reverb. A second context gets its own.
+    const all = open(9), first = musicRoom();
+    for (const [name, list] of Object.entries(pitches)) for (let i=0;i<4;i++) INSTRUMENTS[name](list[1], i*.5, HOLD, .05);
+    check(all.reverbs === 1, "Shared reverbs " + all.reverbs);
+    const together = await finish(all), voices = all.sources.length;
+    check(all.sources.every(v=>v.ended) && all.live.size === 5, "Voices left behind: " + all.live.size);
+    open(1); check(musicRoom() !== first && musicRoom().bus.context === AC, "A new context must get its own reverb");
+    // Muting in the middle of notes and tails is silent from that instant, sound effects still play, and unmuting adds nothing.
+    // The page's own button is used, with no game frame in between, as when the game is paused.
+    const cut = open(9), ctx = AC, button = document.querySelector("#musicMute");
+    sfxMuted = false; Object.defineProperty(ctx, "state", {get:()=>"running"});
+    INSTRUMENTS.organ(196, 0, .5, VOL); INSTRUMENTS.bell(523, .4, 0, VOL); INSTRUMENTS.drone(65, 0, 1, VOL);
+    let clicked = false;
+    ctx.suspend(1.5).then(() => { button.click(); clicked = musicMuted; ctx.resume(); });
+    ctx.suspend(2).then(() => { sfx("bell"); ctx.resume(); });
+    ctx.suspend(5.5).then(() => { musicOut().gain.value = MUSIC_VOL; ctx.resume(); });
+    const {x} = await finish(cut);
+    const mute = {before:+peakOf(x,1.3,1.49).toFixed(3), muted:peakOf(x,1.51,1.99), effect:+peakOf(x,2,2.5).toFixed(3), unmuted:peakOf(x,3,9)};
+    check(clicked && mute.before > .05, "Nothing to mute " + JSON.stringify(mute));
+    check(mute.muted === 0 && mute.unmuted < .0005, "Mute left sound " + JSON.stringify(mute));
+    check(mute.effect > .05, "Music mute silenced a sound effect");
+    check(rolls === 0, "Music used Math.random, which decides combat rolls");
+    check(!bad.length, bad.join("; "));
+    // The shared set's own cost: building it once, then rendering with and without it, nothing playing.
+    const cost = {}; let t0;
+    open(9); t0 = clock(); await AC.startRendering(); cost.emptyMs = +((clock()-t0)/9).toFixed(2);
+    open(9); t0 = clock(); musicRoom(); cost.buildMs = +(clock()-t0).toFixed(1);
+    t0 = clock(); await AC.startRendering(); cost.idleMs = +((clock()-t0)/9).toFixed(2);
+    return {results:out, together:{voices, peak:+peakOf(together.x).toFixed(3), renderMs:+(together.ms/9).toFixed(2)}, cost, mute};
+  } finally {
+    ({AC, NOISE, musicMuted, sfxMuted} = saved); Math.random = saved.random;
+    Object.assign(MUS, {ac:null, pos:0, next:0, pending:[], log:[], last:null, killPending:false});
+  }
 }
 
 // Fixes from the branch review: game speed, a short-lived boss corpse and exceptions in the audio path.
@@ -3948,6 +4052,7 @@ const cases = {
   behemoth,
   musicFixes,
   musicRender,
+  musicInstruments,
   musicPlay,
   musicBars,
   musicLogic,
@@ -4047,7 +4152,7 @@ try {
     let metrics;
     try {
       await page.addInitScript(install, seed);
-      if (name === "musicRender" && clips) await page.exposeFunction("saveClip", (file, data) => writeFileSync(resolve(clips, file), data, "base64"));
+      if (name.startsWith("music") && clips) await page.exposeFunction("saveClip", (file, data) => writeFileSync(resolve(clips, file), data, "base64"));
       await page.goto(base, {waitUntil:"domcontentloaded", timeout:60000});
       await page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000, polling:100});
       const failed = await page.evaluate(()=>Object.keys(RIG.failed));
