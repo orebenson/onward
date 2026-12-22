@@ -125,7 +125,7 @@ A humanoid giant requires a separate creature rig. Compare both rigs without gea
 
 Creature rigs use their own bones, draw_order and motion maps. Each named part rotates about its own absolute pivot. The three motion angles describe idle, walk and strike. The optional prepare map controls the wind-up. Check foot contact and joint continuity at both extremes.
 
-Every enemy needs a combat profile. Store behaviour, family, first eligible distance, size, movement and damage multipliers, attack wind-up, recovery and cooldown in its rig.json. The assembler publishes those values to the manifest. The small and big pools are encounter roles, separate from rig family.
+Set `"held": true` in the combat profile of finished art whose region does not exist yet. It stays in Studio and Practice, and no distance spawns it. Every enemy needs a combat profile. Store behaviour, family, first eligible distance, size, movement and damage multipliers, attack wind-up, recovery and cooldown in its rig.json. The assembler publishes those values to the manifest. The small and big pools are encounter roles, separate from rig family.
 
 For a big encounter, design an original body at normal preview size first. Use a distinct silhouette and attack mechanism, record the extra forward extent in game pixels and define a preparation pose. Check the weapon arc, health bar and HUD in Practice. Add required family joints to the validator. Keep hero anatomy checks intact.
 

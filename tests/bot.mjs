@@ -367,7 +367,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -405,6 +405,37 @@ async function contactClock() {
   check(Math.max(...hits.map(h=>h.t))-Math.min(...hits.map(h=>h.t)) <= .05,"Swing time");
   for (const hz of [20,120]) check(!swing(hz,-60).hit,"Swing hit thin air");
   return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
+}
+
+// REG-05: the two bandits wait for their region, then the bruiser's wheel and the marksman's bolt do what the art shows.
+function banditFoes() {
+  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser"], out = {};
+  for (const id of ids) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
+  for (const d of [0,700,1500,4000,12000,24000]) {
+    G.dist = d;
+    check(!Array.from({length:300},()=>enemyRig(false)).some(id=>ids.includes(id)),"Held rig spawned at "+d);
+  }
+  const reset = id => {
+    Object.assign(G,{dist:900,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,walk:false,
+      dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lunge:0,lastTap:-9});
+    const e = makeEnemy(5,false,id); e.hp = e.maxHp = 1e9;
+    e.x = HX+(ranged(e)?200:Math.min(meleeRange(e),heroReach(e)-2)); G.enemies = [e]; return e;
+  };
+  // Wheel up between blows, aside from the first instant of the wind-up. Fixed damage rolls.
+  const e = reset("bandit_bruiser"), roll = Math.random; stats.crit = 0; stats.dmg = 1000; Math.random = ()=>.5;
+  const hit = () => { const hp = e.hp; G.counterT = 0; G.exchange = null; heroHit(e,0); return hp-e.hp; };
+  e.cd = 1; updateEnemy(e,.01,0,null); check(e.guarding,"Wheel down at rest"); out.blocked = hit();
+  beginAttack(e); check(!e.guarding,"Wheel up in the wind-up"); out.open = hit(); Math.random = roll;
+  check(out.blocked < out.open*.5,"Wheel did not block "+JSON.stringify(out));
+  // One hit, one dodge, for the club and the bolt.
+  for (const id of ids) for (const dodge of [false,true]) {
+    const f = reset(id); beginAttack(f);
+    const land = () => ranged(f) ? G.shots.some(s=>s.x<=G.hx+20) : f.atk >= attackBeat(f)?.at-.1;
+    for (let i=0;i<720 && (!f.result || f.result.outcome === "launched");i++) { if (dodge && G.hs === "home" && land()) dodgeTap(); update(1/120); }
+    check(f.result?.outcome === (dodge?"dodge":"hit") && (G.hp < stats.maxHp) === !dodge,id+" "+dodge+" "+JSON.stringify(f.result));
+    out[id+(dodge?" dodge":" hit")] = +f.result.time.toFixed(2);
+  }
+  return out;
 }
 
 function darkness() {
@@ -450,7 +481,8 @@ function escort() {
 function areas() {
   const {check} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat;
-  const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter);
+  // Held rigs wait for their region. The rolls below prove that no distance spawns them.
+  const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d);
   const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
   const expected = (name, d) => {
@@ -4249,6 +4281,7 @@ const cases = {
   saves,
   dodgeWindow,
   contactClock,
+  banditFoes,
   smoke,
   moveOrder,
   graveSave,
