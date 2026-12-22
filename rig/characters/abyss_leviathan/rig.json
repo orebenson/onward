@@ -150,6 +150,7 @@
     "claw"
   ],
   "combat": {
+    "region": 6,
     "family": "abyss_leviathan",
     "unlock": 16000,
     "scale": 1.25,

@@ -1,6 +1,7 @@
 {
   "id": "lantern_eel",
   "combat": {
+    "region": 6,
     "family": "lantern_eel",
     "scale": 5.3,
     "windup": 1.25,

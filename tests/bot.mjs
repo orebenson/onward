@@ -1705,6 +1705,25 @@ async function graveRecovery(page, base) {
   },{...setup,second});
 }
 
+// REG-23: every enemy names its region in rig.json, and stands in that region's lists only. Chapter bosses have none.
+function regionHomes() {
+  const combat=RIG.manifest.combat, lists=REGIONS.map(r=>({small:r.foes,big:Object.values(r.bosses)}));
+  for (const [size,ids] of Object.entries(RIG.manifest.enemies)) for (const id of ids) {
+    const c=combat[id]; if (c.chapter) continue;
+    bot.check(Number.isInteger(c.region) && c.region>=1 && c.region<=9, id+" has no region");
+    const listed=lists.flatMap((l,i)=>l[size].includes(id)?[i+1]:[]), want=c.region<=REGIONS.length?String(c.region):"";
+    bot.check(String(listed)===want, id+" is region "+c.region+" but listed in "+(listed.join()||"none"));
+    bot.check(!want || !c.held, id+" is held in a converted region");
+  }
+  const at=id=>combat[id]?.region;
+  for (const r of REGIONS) for (const id of [...r.foes,...Object.values(r.bosses)]) bot.check(combat[id], "Unknown enemy "+id);
+  for (const p of REGION_POOLS) {
+    const n=REGIONS.findIndex(r=>p.from<r.end)+1;
+    for (const id of p.foes) bot.check(at(id)===n, id+" (region "+at(id)+") in the region "+n+" pool at "+p.from);
+    for (const id of [...p.fodder,...p.swarm]) bot.check(at(id)<=n, id+" (region "+at(id)+") follows in region "+n+" at "+p.from);
+  }
+}
+
 async function smoke(page, base) {
   const ready = ()=>page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000});
   const gear = [["body","sol"],["body","iona"],["helmet","relic_moon_hare"],["armour","relic_ghost_lantern"]];
@@ -1722,6 +1741,7 @@ async function smoke(page, base) {
   }, gear);
   await page.reload();
   await ready();
+  await page.evaluate(regionHomes);
   const saved = await page.evaluate(()=>{
     bot.check(S.look.body === "iona" && S.look.helmet === "relic_moon_hare" &&
       S.look.armour === "relic_ghost_lantern", "Lost gear on reload");

@@ -1,6 +1,7 @@
 {
   "id": "cinder_drake",
   "combat": {
+    "region": 7,
     "family": "ember_drake",
     "scale": 4.6,
     "windup": 1.44,

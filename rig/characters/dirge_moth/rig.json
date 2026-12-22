@@ -1,7 +1,7 @@
 {
  "id": "dirge_moth",
  "enemy": "small",
- "combat": {"family": "dirge_moth", "style": "spell", "unlock": 19000, "scale": 1.0, "health": 0.8, "speed": 0.95, "windup": 0.85, "recovery": 0.44, "cooldown": 1.3, "power": 1.2, "airborne": true, "held": true},
+ "combat": {"region": 8, "family": "dirge_moth", "style": "spell", "unlock": 19000, "scale": 1.0, "health": 0.8, "speed": 0.95, "windup": 0.85, "recovery": 0.44, "cooldown": 1.3, "power": 1.2, "airborne": true, "held": true},
  "bones": {"wing_far": [126, 84], "abdomen": [102, 104], "underwing": [98, 96], "leg": [138, 102], "censer": [161, 105], "body": [112, 96], "head": [138, 78], "wing": [100, 88]},
  "parts": {
   "wing_far": {"bone": "wing_far", "size": [101, 94], "anchor": [11, 83], "rotation": 0},

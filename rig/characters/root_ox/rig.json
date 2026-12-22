@@ -1,6 +1,7 @@
 {
   "id": "root_ox",
   "combat": {
+    "region": 3,
     "family": "root_ox",
     "scale": 5.3,
     "windup": 1.43,

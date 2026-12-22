@@ -1,6 +1,7 @@
 {
   "id": "crown_sentinel",
   "combat": {
+    "region": 9,
     "family": "crown_sentinel",
     "scale": 5.2,
     "windup": 1.7,

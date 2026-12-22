@@ -2,6 +2,7 @@
   "id": "burrhog",
   "enemy": "small",
   "combat": {
+    "region": 1,
     "family": "burrhog",
     "style": "dash",
     "scale": 0.9,

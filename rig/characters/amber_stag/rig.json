@@ -196,6 +196,7 @@
     "near_jaw": 19
   },
   "combat": {
+    "region": 3,
     "family": "amber_stag",
     "style": "dash",
     "unlock": 5000,

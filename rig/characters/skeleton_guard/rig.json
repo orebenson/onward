@@ -306,6 +306,7 @@
   "scale_template": "samurai",
   "enemy": "small",
   "combat": {
+    "region": 4,
     "family": "humanoid",
     "style": "block",
     "unlock": 7500,

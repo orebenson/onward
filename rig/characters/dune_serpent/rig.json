@@ -103,6 +103,7 @@
     "fangs": -8
   },
   "combat": {
+    "region": 7,
     "family": "dune_serpent",
     "style": "dash",
     "unlock": 18000,

@@ -117,6 +117,10 @@ Most of the cost of ART-03 to 05 was a large context carried through many small 
 6. **Then animate**, using [keyed poses](#keyed-poses) as data where they can express the motion. Read only the game code the motion touches.
 7. **Test in order**: the scenarios for this creature while working, then merge main, then `node tools/test_all.mjs --changed <scenario>`. Do not run the full suite. Wait for slow runs with `tools/wait.sh`, as the [token budget](../AGENTS.md#token-budget) explains.
 
+### Give it a region
+
+Every enemy and boss names its region, 1 to 9, as `"region"` in its `combat` profile. World boss chapter rigs have `chapter` instead. Follow [the steps in the region plan](../docs/plans/region-rework.md#give-a-new-enemy-or-boss-its-region): theme fit, roster slot, pool or boss schedule, and `held`. `node tests/bot.mjs smoke` fails on an enemy with no region or in another region's list.
+
 ### Who follows which rules
 
 Use the humanoid rules above for joint-compatible enemies. All player-skeleton enemies, including small and heavy profiles, require combat.scale 1 with no spawn size variation. Use the same body scale in normal encounters, elite waves, swarms, summons, Practice and Rig Studio. Compare feet, hips and shoulders against the unarmoured hero. Headgear and weapons can extend beyond those landmarks.

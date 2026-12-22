@@ -19,6 +19,7 @@
  ],
  "combat": {
   "abyss_leviathan": {
+   "region": 6,
    "family": "abyss_leviathan",
    "unlock": 16000,
    "scale": 1.25,
@@ -65,6 +66,7 @@
    "frontExtent": 110
   },
   "amber_stag": {
+   "region": 3,
    "family": "amber_stag",
    "style": "dash",
    "unlock": 5000,
@@ -80,6 +82,7 @@
    "airborne": false
   },
   "ash_reaver": {
+   "region": 7,
    "family": "humanoid",
    "style": "frenzy",
    "unlock": 675,
@@ -92,6 +95,7 @@
    "power": 1.25
   },
   "astral_ram": {
+   "region": 9,
    "family": "astral_ram",
    "scale": 5.6,
    "windup": 1.43,
@@ -105,6 +109,7 @@
    "power": 1.35
   },
   "bandit_assassin": {
+   "region": 1,
    "family": "humanoid",
    "style": "flurry",
    "unlock": 1000,
@@ -117,6 +122,7 @@
    "power": 0.63
   },
   "bandit_bruiser": {
+   "region": 1,
    "family": "bandit_bruiser",
    "style": "block",
    "unlock": 1500,
@@ -129,6 +135,7 @@
    "power": 1.25
   },
   "bandit_marksman": {
+   "region": 1,
    "family": "humanoid",
    "style": "arrow",
    "unlock": 1000,
@@ -141,6 +148,7 @@
    "power": 1.05
   },
   "bandit_raider": {
+   "region": 1,
    "family": "humanoid",
    "style": "cut",
    "unlock": 0,
@@ -153,6 +161,7 @@
    "power": 1
   },
   "bell_knight": {
+   "region": 9,
    "family": "bell_knight",
    "scale": 4.8,
    "windup": 1.27,
@@ -166,6 +175,7 @@
    "power": 1.35
   },
   "blood_harbinger": {
+   "region": 8,
    "family": "blood_harbinger",
    "unlock": 19000,
    "scale": 1.25,
@@ -182,6 +192,7 @@
    "airborne": true
   },
   "bone_colossus": {
+   "region": 4,
    "family": "bone_colossus",
    "style": "slam",
    "unlock": 8000,
@@ -197,6 +208,7 @@
    "airborne": false
   },
   "briar_warden": {
+   "region": 1,
    "family": "briar_warden",
    "unlock": 0,
    "style": "chop",
@@ -210,6 +222,7 @@
    "frontExtent": 113
   },
   "bronze_herald": {
+   "region": 9,
    "family": "bronze_herald",
    "scale": 5.2,
    "windup": 1.55,
@@ -223,6 +236,7 @@
    "power": 1.35
   },
   "burrhog": {
+   "region": 1,
    "family": "burrhog",
    "style": "dash",
    "scale": 0.9,
@@ -235,6 +249,7 @@
    "power": 0.65
   },
   "candle_wight": {
+   "region": 4,
    "family": "candle_wight",
    "style": "spell",
    "unlock": 8000,
@@ -247,6 +262,7 @@
    "power": 1.3
   },
   "cinder_basilisk": {
+   "region": 7,
    "family": "cinder_basilisk",
    "unlock": 17500,
    "scale": 1.25,
@@ -263,6 +279,7 @@
    "airborne": false
   },
   "cinder_drake": {
+   "region": 7,
    "family": "ember_drake",
    "scale": 4.6,
    "windup": 1.44,
@@ -276,6 +293,7 @@
    "power": 1.35
   },
   "coil_archer": {
+   "region": 6,
    "family": "coil_archer",
    "scale": 5,
    "windup": 1.78,
@@ -289,6 +307,7 @@
    "power": 1.35
   },
   "crown_sentinel": {
+   "region": 9,
    "family": "crown_sentinel",
    "scale": 5.2,
    "windup": 1.7,
@@ -302,6 +321,7 @@
    "power": 1.35
   },
   "crypt_bat": {
+   "region": 4,
    "family": "crypt_bat",
    "style": "pounce",
    "unlock": 7000,
@@ -315,6 +335,7 @@
    "airborne": true
   },
   "dire_wolf": {
+   "region": 3,
    "family": "quadruped",
    "style": "pounce",
    "unlock": 4000,
@@ -328,6 +349,7 @@
    "frontExtent": 18
   },
   "dirge_moth": {
+   "region": 8,
    "family": "dirge_moth",
    "style": "spell",
    "unlock": 19000,
@@ -357,6 +379,7 @@
    "frontExtent": 108
   },
   "dune_serpent": {
+   "region": 7,
    "family": "dune_serpent",
    "style": "dash",
    "unlock": 18000,
@@ -372,6 +395,7 @@
    "airborne": false
   },
   "dusk_wyrm": {
+   "region": 5,
    "family": "dusk_wyrm",
    "unlock": 13000,
    "scale": 1.25,
@@ -388,6 +412,7 @@
    "airborne": false
   },
   "eclipse_devourer": {
+   "region": 8,
    "family": "eclipse_devourer",
    "unlock": 19500,
    "scale": 1.25,
@@ -404,6 +429,7 @@
    "airborne": false
   },
   "ember_drake": {
+   "region": 7,
    "family": "ember_drake",
    "style": "pounce",
    "unlock": 18500,
@@ -434,6 +460,7 @@
    "frontExtent": 128
   },
   "fire_wisp": {
+   "region": 7,
    "family": "flying",
    "style": "detonate",
    "unlock": 830,
@@ -446,6 +473,7 @@
    "power": 1.55
   },
   "frost_harrow": {
+   "region": 5,
    "family": "frost_harrow",
    "unlock": 12000,
    "scale": 1.25,
@@ -462,6 +490,7 @@
    "airborne": false
   },
   "frost_seer": {
+   "region": 5,
    "family": "humanoid",
    "style": "spell",
    "unlock": 10000,
@@ -489,6 +518,7 @@
    "frontExtent": 115
   },
   "gale_chimera": {
+   "region": 1,
    "family": "gale_chimera",
    "unlock": 1000,
    "scale": 1.25,
@@ -505,6 +535,7 @@
    "airborne": false
   },
   "ghoul": {
+   "region": 4,
    "family": "humanoid",
    "style": "frenzy",
    "unlock": 7000,
@@ -517,6 +548,7 @@
    "power": 1
   },
   "gibbet_crawler": {
+   "region": 8,
    "family": "gibbet_crawler",
    "style": "chop",
    "unlock": 20000,
@@ -530,6 +562,7 @@
    "held": true
   },
   "glacier_lynx": {
+   "region": 5,
    "family": "glacier_lynx",
    "style": "pounce",
    "unlock": 10000,
@@ -542,6 +575,7 @@
    "power": 1.0
   },
   "goblin_archer": {
+   "region": 2,
    "family": "small",
    "style": "arrow",
    "unlock": 2000,
@@ -554,6 +588,7 @@
    "power": 0.9
   },
   "goblin_outrider": {
+   "region": 2,
    "family": "goblin_outrider",
    "style": "pounce",
    "unlock": 3000,
@@ -566,6 +601,7 @@
    "power": 1.2
   },
   "goblin_sapper": {
+   "region": 2,
    "family": "goblin_sapper",
    "style": "detonate",
    "unlock": 2500,
@@ -578,6 +614,7 @@
    "power": 1.5
   },
   "goblin_scout": {
+   "region": 2,
    "family": "small",
    "style": "dash",
    "unlock": 2000,
@@ -590,6 +627,7 @@
    "power": 0.77
   },
   "goblin_shaman": {
+   "region": 2,
    "family": "small",
    "style": "spell",
    "unlock": 3000,
@@ -602,6 +640,7 @@
    "power": 1.36
   },
   "gorge_devil": {
+   "region": 8,
    "family": "gorge_devil",
    "style": "chop",
    "unlock": 21000,
@@ -615,6 +654,7 @@
    "held": true
   },
   "gravedigger": {
+   "region": 4,
    "family": "gravedigger",
    "style": "chop",
    "unlock": 8000,
@@ -627,6 +667,7 @@
    "power": 1.2
   },
   "hoar_yeti": {
+   "region": 5,
    "family": "hoar_yeti",
    "style": "chop",
    "unlock": 12000,
@@ -639,6 +680,7 @@
    "power": 1.4
   },
   "hollow_gaze": {
+   "region": 9,
    "family": "hollow_gaze",
    "unlock": 20000,
    "scale": 1.25,
@@ -670,6 +712,7 @@
    "frontExtent": 108
   },
   "hollow_strider": {
+   "region": 8,
    "family": "hollow_strider",
    "unlock": 1750,
    "scale": 1.626,
@@ -713,6 +756,7 @@
    "frontExtent": 84
   },
   "iron_boar": {
+   "region": 1,
    "family": "iron_boar",
    "style": "dash",
    "unlock": 500,
@@ -728,6 +772,7 @@
    "airborne": false
   },
   "kiln_golem": {
+   "region": 7,
    "family": "kiln_golem",
    "style": "chop",
    "unlock": 18000,
@@ -741,6 +786,7 @@
    "held": true
   },
   "lantern_eel": {
+   "region": 6,
    "family": "lantern_eel",
    "scale": 5.3,
    "windup": 1.25,
@@ -769,6 +815,7 @@
    "frontExtent": 128
   },
   "mire_king": {
+   "region": 3,
    "family": "mire_king",
    "style": "pounce",
    "unlock": 6000,
@@ -784,6 +831,7 @@
    "airborne": false
   },
   "moon_duelist": {
+   "region": 9,
    "family": "humanoid",
    "style": "flurry",
    "unlock": 1200,
@@ -811,6 +859,7 @@
    "frontExtent": 108
   },
   "ogre_brute": {
+   "region": 1,
    "family": "stoneback",
    "style": "slam",
    "unlock": 2000,
@@ -824,6 +873,7 @@
    "frontExtent": 48
   },
   "orc_warchief": {
+   "region": 2,
    "family": "standard_bearer",
    "style": "command",
    "unlock": 4000,
@@ -837,6 +887,7 @@
    "frontExtent": 44
   },
   "orc_warrior": {
+   "region": 2,
    "family": "heavy",
    "style": "chop",
    "unlock": 3000,
@@ -849,6 +900,7 @@
    "power": 1.5
   },
   "pallbearer": {
+   "region": 4,
    "family": "pallbearer",
    "style": "block",
    "unlock": 9000,
@@ -861,6 +913,7 @@
    "power": 1.25
   },
   "pitfork_fiend": {
+   "region": 8,
    "family": "pitfork_fiend",
    "style": "chop",
    "unlock": 19000,
@@ -874,6 +927,7 @@
    "held": true
   },
   "prism_scorpion": {
+   "region": 9,
    "family": "prism_scorpion",
    "style": "chop",
    "unlock": 17000,
@@ -889,6 +943,7 @@
    "airborne": false
   },
   "quarry_guard": {
+   "region": 9,
    "family": "quarry_guard",
    "scale": 4.8,
    "windup": 1.12,
@@ -902,6 +957,7 @@
    "power": 1.35
   },
   "reed_hydra": {
+   "region": 6,
    "family": "reed_hydra",
    "scale": 5,
    "windup": 1.25,
@@ -915,6 +971,7 @@
    "power": 1.35
   },
   "reef_nipper": {
+   "region": 6,
    "family": "reef_nipper",
    "style": "pounce",
    "unlock": 13000,
@@ -927,6 +984,7 @@
    "power": 0.9
   },
   "reef_tyrant": {
+   "region": 6,
    "family": "reef_tyrant",
    "style": "flurry",
    "unlock": 14000,
@@ -942,6 +1000,7 @@
    "airborne": false
   },
   "reef_widow": {
+   "region": 6,
    "family": "reef_widow",
    "scale": 5.3,
    "windup": 1.78,
@@ -955,6 +1014,7 @@
    "power": 1.35
   },
   "rift_manticore": {
+   "region": 8,
    "family": "rift_manticore",
    "unlock": 16500,
    "scale": 1.25,
@@ -971,6 +1031,7 @@
    "airborne": false
   },
   "rime_archer": {
+   "region": 5,
    "family": "small",
    "style": "arrow",
    "unlock": 10000,
@@ -983,6 +1044,7 @@
    "power": 0.9
   },
   "rime_guard": {
+   "region": 5,
    "family": "humanoid",
    "style": "block",
    "unlock": 10500,
@@ -995,6 +1057,7 @@
    "power": 0.98
   },
   "root_ox": {
+   "region": 3,
    "family": "root_ox",
    "scale": 5.3,
    "windup": 1.43,
@@ -1008,6 +1071,7 @@
    "power": 1.35
   },
   "salt_imp": {
+   "region": 6,
    "family": "humanoid",
    "style": "chop",
    "unlock": 13000,
@@ -1020,6 +1084,7 @@
    "power": 1.2
   },
   "siege_tortoise": {
+   "region": 2,
    "family": "siege_tortoise",
    "style": "dash",
    "unlock": 2500,
@@ -1035,6 +1100,7 @@
    "airborne": false
   },
   "skeleton_guard": {
+   "region": 4,
    "family": "humanoid",
    "style": "block",
    "unlock": 7500,
@@ -1047,6 +1113,7 @@
    "power": 0.9
   },
   "sky_manta": {
+   "region": 6,
    "family": "sky_manta",
    "style": "pounce",
    "unlock": 15000,
@@ -1062,6 +1129,7 @@
    "airborne": true
   },
   "slag_slinger": {
+   "region": 7,
    "family": "slag_slinger",
    "style": "spell",
    "unlock": 17000,
@@ -1075,6 +1143,7 @@
    "held": true
   },
   "snapvine": {
+   "region": 3,
    "family": "snapvine",
    "style": "frenzy",
    "unlock": 6000,
@@ -1102,6 +1171,7 @@
    "frontExtent": 110
   },
   "soot_salamander": {
+   "region": 7,
    "family": "soot_salamander",
    "style": "pounce",
    "unlock": 16000,
@@ -1115,6 +1185,7 @@
    "held": true
   },
   "sporecap_hermit": {
+   "region": 3,
    "family": "sporecap_hermit",
    "style": "spell",
    "unlock": 5000,
@@ -1142,6 +1213,7 @@
    "frontExtent": 86
   },
   "storm_roc": {
+   "region": 5,
    "family": "storm_roc",
    "style": "flurry",
    "unlock": 11000,
@@ -1157,6 +1229,7 @@
    "airborne": true
   },
   "sun_knight": {
+   "region": 9,
    "family": "humanoid",
    "style": "block",
    "unlock": 1080,
@@ -1169,6 +1242,7 @@
    "power": 1.14
   },
   "sunbreaker": {
+   "region": 2,
    "family": "sunbreaker",
    "unlock": 3000,
    "scale": 1.25,
@@ -1185,6 +1259,7 @@
    "airborne": false
   },
   "tempest_hydra": {
+   "region": 3,
    "family": "tempest_hydra",
    "unlock": 7000,
    "scale": 1.25,
@@ -1216,6 +1291,7 @@
    "frontExtent": 90
   },
   "thorn_elder": {
+   "region": 3,
    "family": "thorn_elder",
    "scale": 5.2,
    "windup": 1.5,
@@ -1229,6 +1305,7 @@
    "power": 1.35
   },
   "thorn_sentinel": {
+   "region": 3,
    "family": "humanoid",
    "style": "dash",
    "unlock": 4000,
@@ -1256,6 +1333,7 @@
    "frontExtent": 108
   },
   "thunder_revenant": {
+   "region": 4,
    "family": "thunder_revenant",
    "unlock": 9000,
    "scale": 1.25,
@@ -1272,6 +1350,7 @@
    "airborne": false
   },
   "tusk_harpooner": {
+   "region": 5,
    "family": "tusk_harpooner",
    "style": "dash",
    "unlock": 11000,
@@ -1284,6 +1363,7 @@
    "power": 1.2
   },
   "twinmaw_hound": {
+   "region": 8,
    "family": "twinmaw_hound",
    "style": "pounce",
    "unlock": 19000,
@@ -1297,6 +1377,7 @@
    "held": true
   },
   "veiled_seraph": {
+   "region": 9,
    "family": "veiled_seraph",
    "unlock": 20500,
    "scale": 1.25,
@@ -1328,6 +1409,7 @@
    "frontExtent": 131
   },
   "wraith_knight": {
+   "region": 4,
    "family": "wraith_knight",
    "unlock": 10000,
    "scale": 1.25,

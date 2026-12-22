@@ -173,6 +173,7 @@
     "pinion"
   ],
   "combat": {
+    "region": 1,
     "family": "gale_chimera",
     "unlock": 1000,
     "scale": 1.25,

@@ -1,7 +1,7 @@
 {
  "id": "crypt_bat",
  "enemy": "small",
- "combat": {"family": "crypt_bat", "style": "pounce", "unlock": 7000, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.34, "cooldown": 0.85, "power": 0.9, "airborne": true},
+ "combat": {"region": 4, "family": "crypt_bat", "style": "pounce", "unlock": 7000, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.34, "cooldown": 0.85, "power": 0.9, "airborne": true},
  "bones": {"wing_far": [124, 82], "foot": [97, 108], "lantern": [102, 133], "body": [106, 88], "jaw": [110, 72], "head": [108, 68], "wing": [88, 82]},
  "parts": {
   "wing_far": {"bone": "wing_far", "size": [106, 92], "anchor": [10, 76], "rotation": 0},
