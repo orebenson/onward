@@ -88,6 +88,24 @@ function spawnGreater(){
   G.nextSpawn=G.dist+10;
   return true;
 }
+// The area's large foe takes one ordinary wave per stretch, alone, from the end of the opening until greater foes take over.
+const SIGNATURE_FROM=100;
+let SIGNATURE_EVERY=100; // a 120 m area always holds the start of a stretch; the signatures bot also tries 150
+function spawnSignature(){
+  const id=AREA_SIGNATURE[biomeName()];
+  if(G.dist<SIGNATURE_FROM||G.dist>=FORESHADOW_FROM||G.moon>0||!RIG.chars[id])return false;
+  const band=Math.floor((G.dist-SIGNATURE_FROM)/SIGNATURE_EVERY);
+  if(G.signatureBand===band)return false;
+  G.signatureBand=band;
+  G.swarm=null;
+  const foe=makeEnemy(lvlHere(),false,id),height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
+  foe.size=SIGNATURE_HEIGHT*height("samurai")/height(id);
+  foe.x+=(rigPt(id,"body")[2]-RIG.master.ground[0])*foeScale(foe); // the whole body starts off screen
+  foe.maxHp=foe.hp=foe.maxHp*SIGNATURE_HP;foe.xp*=SIGNATURE_HP;
+  G.enemies.push(foe);
+  G.nextSpawn=G.dist+10;
+  return true;
+}
 function spawnEncounter(dt){
   if(G.enemies.some(e=>e.boss))return; // bosses get the lane to themselves
   if(G.dist>=G.nextBoss){
@@ -128,7 +146,7 @@ function spawnEncounter(dt){
       G.nextSpawn=G.dist+8;
       return;
     }
-    if(spawnGreater())return;
+    if(spawnGreater()||spawnSignature())return;
     const roll=Math.random();
     G.swarm=null;
     const sw=G.dist>=SWARM_FROM&&Math.random()<SWARM_CHANCE&&SWARM_RIGS.filter(id=>RIG.chars[id]&&RIG.manifest.combat[id]?.unlock<=G.dist);
