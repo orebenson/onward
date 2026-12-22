@@ -1185,6 +1185,21 @@ async function oldSaves(page,base){
       bot.check(!lost.length,release+": "+lost.join("; "));
     },{release,old:save,newest:save===list.at(-1).save});
   }
+  // A save that cannot be read is kept through the new hero's autosave and more reloads. A second one never replaces the first.
+  const cut=JSON.stringify(list.at(-1).save).slice(0,-9),broken=[cut,'{"lvl":40}'];
+  for (const text of [...broken,null]) {
+    if(text)await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},text);
+    await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+    await page.evaluate(({text,broken})=>{
+      for(let t=0;t<6;t+=1/30)bot.step(); // past the 5 s autosave
+      save();
+      bot.check(JSON.parse(localStorage.getItem(KEY)).lvl<40,"The new hero was not saved over the broken save");
+      const kept=Object.keys(localStorage).filter(k=>k.startsWith(KEY+"_broken")).sort().map(k=>localStorage.getItem(k));
+      const want=text===broken[0]?broken.slice(0,1):broken;
+      bot.check(JSON.stringify(kept)===JSON.stringify(want),"Broken save lost: "+JSON.stringify(kept));
+    },{text,broken});
+  }
   return {saves:list.length};
 }
 
