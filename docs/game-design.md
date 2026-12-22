@@ -36,6 +36,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
 - **Blood Moon (owner, 2026-12-22).** It keeps its tougher enemies (health ×1.3, damage ×1.2), a temporary exception to fixed stats.
+- **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Attack speed gear (owner, 2026-12-22).** Attack-interval bonuses apply in full, even at the fastest swing.
