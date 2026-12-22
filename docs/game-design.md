@@ -296,33 +296,38 @@ The [Twenty Relics catalogue](../rig/equipment/relics.png) shows the suggested p
 
 The yellow bar fills during attack preparation. A hit or projectile release occurs at full extension. Projectiles travel before damage. Death cancels pending swings. The hero walks toward a distant shooter even while it fires. Practice uses a temporary allocation and does not write the campaign save.
 
-| First eligible distance | Opponent | Readable behaviour |
+The first 4 km follow the [region pools](plans/region-rework.md#who-walks-where-in-regions-12). After them each area draws from its own list.
+
+| First met | Opponent | Readable behaviour |
 |---|---|---|
 | Start | Burrhog | Short meadow creature with leaf quills and a dash |
 | Start | Bandit Raider | Quick single cut |
 | Start | Briar Warden | Tall, branching woodland guardian with a heavy stone fist |
-| 90 m | Ghoul | Shorter wind-up and recovery below half health |
-| 160 m | Goblin Scout | Brief backward lean, then dash |
-| 230 m | Orc Warrior | Deliberate overhead chop |
-| 310 m | Skeleton Guard | Blue guard bar while blocking 65% of damage |
-| 380 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
-| 445 m | Thorn Sentinel | Lunges with a lance |
 | 500 m | Ogre Brute | Stoneback with two independently moving fists. Raises the striking arm and plants it to launch a ground wave |
-| 540 m | Goblin Archer | Stops early and shoots fast arrows |
-| 620 m | Dire Wolf | Low four-paw gait and forward leap |
-| 675 m | Ash Reaver | Speeds up club swings below half health |
-| 720 m | Goblin Shaman | Longer cast followed by a slow orb |
-| 830 m | Fire Wisp | Hovers, pulses and detonates once |
-| 850 m | Rime Guard | Guards the spectral dragon's approach |
-| 900 m | Vanguard | A skeleton guard and archer take the first clear lane before 980 m |
-| 910 m | Frost Seer | Casts a slow orb from range |
-| 940 m | Rime Archer | Joins the normal pool after the vanguard |
+| 1,000 m | Bandit Assassin | Two cuts separated by 0.22 seconds |
+| 1,000 m | Bandit Marksman | Slow crossbow shot from range |
 | 1,000 m | Dusk Wyrm | Five hero heights. Meteor Strike then Cataclysm |
-| 1,080 m | Sun Knight | Guards behind a shield between sword attacks |
-| 1,200 m | Moon Duelist | Fast paired sabre strikes |
-| 1,280 m | Salt Imp | Coral cudgel chop after a measured wind-up |
+| 1,500 m | Bandit Bruiser | Blocks behind a cart wheel between club blows |
 | 1,500 m | Wraith Knight | Four hero heights. Guillotine double cut and a three-beat Tempest |
-| 1,750 m | Hollow Strider | Lanky field enemy with a long sweeping claw strike |
+| 2,000 m | Goblin Scout | Brief backward lean, then dash |
+| 2,000 m | Goblin Archer | Stops early and shoots fast arrows |
+| 2,500 m | Goblin Sapper | Long fuse, then a bomb that takes him with it |
+| 3,000 m | Goblin Shaman | Longer cast followed by a slow orb |
+| 3,000 m | Orc Warrior | Deliberate overhead chop |
+| 3,000 m | Goblin Outrider | Badger rears, then lunges with the lance level |
+| Past 4 km | Ghoul | Shorter wind-up and recovery below half health |
+| Past 4 km | Skeleton Guard | Blue guard bar while blocking 65% of damage |
+| Past 4 km | Thorn Sentinel | Lunges with a lance |
+| Past 4 km | Dire Wolf | Low four-paw gait and forward leap |
+| Past 4 km | Ash Reaver | Speeds up club swings below half health |
+| Past 4 km | Fire Wisp | Hovers, pulses and detonates once |
+| Past 4 km | Rime Guard | Holds a shield between blows |
+| Past 4 km | Frost Seer | Casts a slow orb from range |
+| Past 4 km | Rime Archer | Shoots from range |
+| Past 4 km | Sun Knight | Guards behind a shield between sword attacks |
+| Past 4 km | Moon Duelist | Fast paired sabre strikes |
+| Past 4 km | Salt Imp | Coral cudgel chop after a measured wind-up |
+| Past 4 km | Hollow Strider | Lanky field enemy with a long sweeping claw strike |
 
 Hero-built enemies keep the hero’s joint spacing in every encounter. Hats and weapons can change the outline. For height variety, the [Burrhog](../rig/characters/burrhog/rig.json) stands about 0.68× the bare Samurai’s height and the [Briar Warden](../rig/characters/briar_warden/rig.json) stands 1.74×. Its branching canopy and stone fists move separately. The [Hollow Strider](../rig/characters/hollow_strider/rig.json) reaches 1.95× with a narrow ribcage and long arms. Compare its sweeping reach with the Ogre Brute’s planted fists and the Wraith Knight’s armored sword stance.
 
@@ -381,7 +386,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
-- [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
+- [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy? REG-03 kept them in regions 1–2, which have none, but only once per 200 m instead of 100 m. In Skullpike Camp the large foe is Sunbreaker, also this region's planned second mini-boss.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
 - [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health. REG-00 recommends Blood Moon for drops and XP only, and keeping swarm copies as their own fixed values. It has no data on area modifiers.
 - [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks? REG-00 recommends keeping them: from region 4 the trial's gates stopped being a threat, so nothing that rewards dodging should go.

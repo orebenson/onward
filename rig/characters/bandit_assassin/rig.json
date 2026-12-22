@@ -296,7 +296,7 @@
   "combat": {
     "family": "humanoid",
     "style": "flurry",
-    "unlock": 380,
+    "unlock": 1000,
     "scale": 1,
     "health": 0.9,
     "speed": 1.26,

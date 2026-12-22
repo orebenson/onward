@@ -418,13 +418,15 @@ async function contactClock() {
   return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
 }
 
-// REG-05 and 06: finished foes wait for their region, then the wheel, bolt, bomb and lance do what the art shows.
-function heldFoes() {
+// REG-05 and 06: the wheel, bolt, bomb and lance do what the art shows. Their stretches of road are checked in areas.
+function regionFoes() {
   const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider"], out = {};
-  for (const id of ids) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
-  for (const d of [0,700,1500,4000,12000,24000]) {
-    G.dist = d;
-    check(!Array.from({length:300},()=>enemyRig(false)).some(id=>ids.includes(id)),"Held rig spawned at "+d);
+  // Finished art can still wait for its region: a held rig never rolls, in a region or past it.
+  const archer = RIG.manifest.combat.goblin_archer;
+  for (const d of [2100,4200]) {
+    G.dist = d; const rolls = () => Array.from({length:300},()=>enemyRig(false)).includes("goblin_archer");
+    archer.held = true; check(!rolls(),"Held rig spawned at "+d);
+    delete archer.held; if (d < 4000) check(rolls(),"Archer missing at "+d);
   }
   const reset = id => {
     Object.assign(G,{dist:900,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,walk:false,
@@ -481,45 +483,43 @@ function darkness() {
   return {depths, levels, sky};
 }
 
-function escort() {
-  const {check, until} = bot;
-  G.dist = 899;
-  G.nextSpawn = 917;
-  G.nextBoss = 1000;
-  until(()=>G.enemies.length >= 2);
-  const guard = G.enemies.find(e=>e.rig === "rime_guard");
-  const archer = G.enemies.find(e=>e.rig === "rime_archer");
-  check(guard && archer, "Missing escort " + G.enemies.map(e=>e.rig));
-  const distance = Math.floor(G.dist);
-  check(distance === 900 && !guard.boss && !archer.boss, "Wrong escort milestone");
-  check(!ranged(guard) && ranged(archer), "Missing melee and ranged pairing");
-  until(()=>guard.atk > 0);
-  check(archer.x > guard.x && G.dist < G.nextBoss, "Wrong escort formation");
-  return {distance, front:guard.rig, rear:archer.rig};
-}
-
-// Ordinary rolls follow the biome: every area and boundary over two loops, then the real spawner.
+// Ordinary rolls follow the region's stretch, then the biome: every boundary over the opening and two loops, then the real spawner.
 function areas() {
   const {check} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat, far = World.loopFrom + biomes.length*length*2;
-  // Held rigs wait for their region. The rolls below prove that no distance spawns them.
   const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
-  const unlocked = d => small.filter(id=>combat[id].unlock <= d);
+  const unlocked = d => small.filter(id=>combat[id].unlock <= d), END = REGIONS.at(-1).end;
   const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
   const expected = (name, d) => {
+    if (d < END) return [...new Set(REGION_POOLS.findLast(p=>d >= p.from).foes)].sort().join();
     const local = unlocked(d).filter(id=>AREA_FOES[name].includes(id));
     return (local.length ? local : unlocked(d)).sort().join();
   };
   check(biomes.every(b=>AREA_FOES[b.name]) && Object.keys(AREA_FOES).length === biomes.length, "Unmapped biome");
   const mapped = Object.values(AREA_FOES).flat();
   check(mapped.every(id=>small.includes(id)), "Area lists a boss, field or unknown rig");
-  check(small.every(id=>mapped.includes(id)), "Rig with no home area");
+  check(small.every(id=>mapped.includes(id) || REGIONS.some(r=>r.foes.includes(id))), "Rig with no home area");
+  // Regions: every home type gets a stretch and first appears at its listed distance. Fodder is weaker by region or is the
+  // opening trio, two types at most from an older region.
+  for (const [i, r] of REGIONS.entries()) {
+    const from = i ? REGIONS[i-1].end : 0, pools = REGION_POOLS.filter(p=>p.from >= from && p.from < r.end), own = pools.flatMap(p=>p.foes);
+    check(pools[0].from === from && r.foes.every(id=>own.includes(id)) && own.every(id=>r.foes.includes(id)), "Pools of " + r.name + ": " + own);
+    for (const p of pools) {
+      check(p.fodder.every(id=>OPENING.foes[id] && !p.foes.includes(id)) && p.fodder.filter(id=>!r.foes.includes(id)).length <= 2, "Fodder at " + p.from);
+      check(p.swarm.length && p.swarm.every(id=>[...r.foes,...p.fodder].includes(id) && combat[id].unlock <= p.from), "Swarm at " + p.from);
+    }
+    for (const id of r.foes) check(combat[id].unlock === pools.find(p=>p.foes.includes(id)).from, id + " unlock " + combat[id].unlock);
+  }
+  for (const p of REGION_POOLS) for (const d of [p.from, (REGION_POOLS[REGION_POOLS.indexOf(p)+1]?.from ?? END)-.01]) {
+    G.dist = d;
+    check(roll() === expected("", d), "Region pool at " + d + ": " + roll());
+  }
   const names = [], road = [];
   for (let m=0; m<far;) {
     const a = World.area(m), {name} = biomes[a.index], from = m ? m+blend/2 : 0, to = a.end+blend/2;
     check(a.start === m && a.end > m, "Gap in the road at " + m);
     m = a.end; names.push(name); road.push(a.end-a.start);
-    check(unlocked(from).some(id=>AREA_FOES[name].includes(id)), name + " starts with an empty pool");
+    check(from < END || unlocked(from).some(id=>AREA_FOES[name].includes(id)), name + " starts with an empty pool");
     for (const d of [from+.01, to-.01]) {
       G.dist = d;
       check(biomeName() === name && biomeAt(d) === name && roll() === expected(name, d), name + " pool at " + d + ": " + roll());
@@ -527,30 +527,40 @@ function areas() {
   }
   check(names.slice(0,5).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Amber Reach" && road.slice(0,5).join() === "1000,1000,1000,1000,120", "Opening road " + names.slice(0,5) + " " + road.slice(0,5));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
-  const meadow = AREA_FOES["Emerald Meadows"];
-  delete AREA_FOES["Emerald Meadows"];
-  G.dist = 100;
-  check(roll() === unlocked(100).sort().join(), "Unmapped area lost the general pool");
-  AREA_FOES["Emerald Meadows"] = meadow;
+  const reach = AREA_FOES["Amber Reach"];
+  delete AREA_FOES["Amber Reach"];
+  G.dist = END+30;
+  check(roll() === unlocked(G.dist).sort().join(), "Unmapped area lost the general pool");
+  AREA_FOES["Amber Reach"] = reach;
 
-  // Log what the spawner actually puts on the field, chapter bosses and field foes aside.
-  const mix = {};
-  Object.assign(G, {intro:0, vanguard:false, nextSpawn:0, nextBoss:Infinity, waveLeft:0, moon:0});
-  for (G.dist=0; G.dist<far; G.dist+=4) {
-    const opening = G.intro < 3 && G.dist < 120, vanguard = !G.vanguard && G.dist >= 900;
-    G.enemies = [];
+  // Walk the real spawner, clearing each finished wave. Regions are logged per stretch and later road per area, with
+  // chapter bosses and field foes aside.
+  const mix = {}, add = (key, id) => {(mix[key] ??= {})[id] = (mix[key][id] || 0) + 1};
+  let alone = 0, waves = 0;
+  Object.assign(G, {intro:0, nextBoss:Infinity, moon:0});
+  // The regions are walked 10 times, so rare rolls show up.
+  for (let lap=0; lap<10; lap++) for (Object.assign(G, {dist:0, nextSpawn:0, waveLeft:0, enemies:[]}); G.dist<(lap?END:far); G.dist+=.5) {
+    const opening = G.intro < 3 && G.dist < 120, p = regionPool(), name = biomeName(), had = G.enemies.length;
     spawnEncounter(.03);
-    for (const e of G.enemies) {
+    for (const e of G.enemies.slice(had)) {
       check(!e.boss && !e.p.chapter, "Boss rig in the field " + e.rig);
-      const name = biomeName(), scripted = opening || vanguard || e.p.greater || G.swarm || e.rig === AREA_SIGNATURE[name];
-      check(scripted || expected(name, G.dist).split(",").includes(e.rig), e.rig + " in " + name);
-      (mix[name] ??= {})[e.rig] = (mix[name][e.rig] || 0) + 1;
+      const large = e.rig === AREA_SIGNATURE[name];
+      if (p) {
+        const home = p.foes.includes(e.rig), weak = !home && !G.swarm && p.fodder.includes(e.rig);
+        check(large || home || weak || opening || G.swarm && p.swarm.includes(e.rig), e.rig + " at " + G.dist);
+        check(!weak || had && !e.elite, "Fodder alone or elite at " + G.dist);
+        add(p.from + " m " + name, e.rig + (G.swarm ? " swarm" : large ? " large" : weak ? " fodder" : ""));
+      } else {
+        check(large || e.p.greater || G.swarm || expected(name, G.dist).split(",").includes(e.rig), e.rig + " in " + name);
+        if (!lap) add(name, e.rig);
+      }
     }
-    G.waveLeft = 0;
-    G.nextSpawn = G.dist;
+    if (G.waveLeft) continue;
+    if (p && G.enemies.length) { waves++; if (G.enemies.length === 1) alone++; }
+    G.enemies = [];
   }
   G.enemies = [];
-  return {mix};
+  return {waves, alone, mix};
 }
 
 // Large area foes: both trial cadences through the real spawner to 12 km, then the guards around them, then one real blow each.
@@ -563,13 +573,13 @@ async function signatures() {
   check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && new Set(ids).size === ids.length, "Unmapped or repeated signature");
   check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater && !early.includes(id) &&
     !Object.values(CHAPTER_RIGS).includes(id)), "Chapter, field or early boss rig as a signature");
-  const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, vanguard:true, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
+  const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
     nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
 
   // Walk 12 km, clearing each wave once it is complete, so only spawn rules decide what appears.
   const walk = every => {
     SIGNATURE_EVERY = every;
-    fresh(0, {intro:0, vanguard:false, nextSpawn:18});
+    fresh(0, {intro:0, nextSpawn:18});
     const at = [], visits = {}, perArea = Object.fromEntries(names.map(n=>[n,0]));
     let bosses = 0, waves = 0;
     for (; G.dist<FORESHADOW_FROM; G.dist+=.5) {
@@ -591,13 +601,14 @@ async function signatures() {
     }
     check(bosses === 23, "Bosses " + bosses);
     const counts = Object.values(visits);
-    return {first:at[0], count:at.length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
+    return {first:at[0], count:at.length, inRegions:at.filter(d=>d<REGIONS.at(-1).end).length, sharePct:+(100*at.length/waves).toFixed(1), longestGap:Math.max(...at.slice(1).map((d,i)=>d-at[i])),
       visits:counts.length, emptyVisits:counts.filter(n=>!n).length, emptyFirstLoop:names.filter((_,i)=>!visits[World.area(World.middle(i)).start]), perArea};
   };
   const trial = {100:walk(100), 150:walk(150)};
   SIGNATURE_EVERY = chosen;
   for (const t of Object.values(trial)) check(t.first >= SIGNATURE_FROM && t.first < length+blend/2, "First stretch missed " + t.first);
   check(Object.values(trial[chosen].perArea).every(n=>n), "Area without its signature");
+  check(Object.values(trial).every(t=>t.inRegions >= 18 && t.inRegions <= 20), "Regions show one per 200 m");
   check(!trial[chosen].emptyFirstLoop.length, "First loop skipped " + trial[chosen].emptyFirstLoop);
 
   // Boss first, nothing under a Blood Moon, one per stretch, greater foes from 12 km.
@@ -4258,9 +4269,9 @@ function regionTrial({rows,opening,mini,gate}){
   const spots=rows.flatMap((r,i)=>(r.areas.length===2?[500,1000,2000]:[1000,2000,3000]).map((d,j)=>({at:starts[i]+d,rig:r.bosses[j],row:r,gate:j===2})));
   const spot=()=>spots.findLast(s=>G.dist>=s.at);
   const next=()=>spots.find(s=>s.at>G.dist)?.at??Infinity;
-  nextBossAt=next;chapterBoss=()=>null;spawnGreater=()=>false;G.nextBoss=next();
+  nextBossAt=next;regionPool=()=>null;chapterBoss=()=>null;spawnGreater=()=>false;G.nextBoss=next();
   const spawn=spawnEncounter;
-  spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss)G.nextBoss=next();G.vanguard=true};
+  spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss)G.nextBoss=next()};
   enemyRig=boss=>boss?spot().rig:pick(rows[here()].areas[Math.min(rows[here()].areas.length-1,Math.floor((G.dist-starts[here()])/1000))]);
   makeEnemy=(lvl,boss,rig=enemyRig(boss),elite=false)=>{
     const moon=G.moon;G.moon=0;const e=make(lvl,boss,rig,elite);G.moon=moon; // no adaptive or Blood Moon stats
@@ -4459,7 +4470,6 @@ const cases = {
   sizing,
   stamina,
   darkness,
-  escort,
   statTree,
   levelup,
   death,
@@ -4468,7 +4478,7 @@ const cases = {
   dodgeWindow,
   contactClock,
   regionStats:regionStatsCheck,
-  heldFoes,
+  regionFoes,
   smoke,
   moveOrder,
   graveSave,
