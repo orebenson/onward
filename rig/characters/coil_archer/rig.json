@@ -91,7 +91,7 @@
       "bone": "lower",
       "size": [
         72,
-        61
+        48
       ],
       "anchor": [
         63,
@@ -103,7 +103,7 @@
       "bone": "cord_lower",
       "size": [
         31,
-        94
+        81
       ],
       "anchor": [
         2,
@@ -317,5 +317,29 @@
     "elbow": "torso",
     "draw": "elbow",
     "fingers": "draw"
+  },
+  "tension": {
+    "cord_upper": {
+      "bone": "upper",
+      "tip": [
+        191,
+        56
+      ]
+    },
+    "cord_lower": {
+      "bone": "lower",
+      "tip": [
+        110,
+        174
+      ]
+    },
+    "arrow": {
+      "bone": "bow",
+      "tip": [
+        166,
+        143
+      ],
+      "rigid": true
+    }
   }
 }
