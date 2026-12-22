@@ -8,7 +8,7 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
 
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
 2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
-3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/backup/<ticket>`. If its last push is under an hour old, another agent may hold it, so leave it. Otherwise take the first ready ticket.
+3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/backup/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
 4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
 5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
 6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
@@ -30,7 +30,7 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
 6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `backup/<ticket>` and merge it. GitHub then deletes the branch. If your environment dictates another PR branch, use that and still checkpoint to `backup/<ticket>`.
 7. **Tell the owner** the new percentage and anything they should look at.
 
-An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push it before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
+An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
 To resume a backup branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Backup branches are unverified work.
 
@@ -38,7 +38,7 @@ To resume a backup branch, check it for conflict markers, merge latest main, the
 
 Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
 
-1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and push, so an interruption cannot lose it.
+1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once, so an interruption cannot lose it.
 2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
 3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
    - what the player sees and feels, and why the owner wants it
@@ -52,7 +52,7 @@ Do this automatically whenever the owner suggests a feature, change or design id
 
 If the owner is away or skips the questions, leave the idea in the inbox and carry on with other work.
 
-**Bugs** and small changes with only one sensible reading skip the questions. Reproduce a bug if you can, add a `BUG-` row with a proposed priority and tell the owner. Fix it straight away only if it is P0 or part of your current ticket. When the owner reorders something, change its row and push.
+**Bugs** and small changes with only one sensible reading skip the questions. Reproduce a bug if you can, add a `BUG-` row with a proposed priority and tell the owner. Fix it straight away only if it is P0 or part of your current ticket. When the owner reorders something, change its row and merge that the same way.
 
 ## Subagents
 
