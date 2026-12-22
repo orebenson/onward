@@ -1,5 +1,5 @@
 {
-  "source": "6aac59b818cb6ce7b814cae0d9cdf3d3c41aeae3860661673fbce5d4b3631e08",
+  "source": "d3091fa1bd66b579d8383381df9dae318c421042e9986525dbf6ecbbb281747d",
   "framing": {
     "scale": 4.8,
     "height": null,
@@ -12,6 +12,10 @@
       "strike": [
         190,
         182
+      ],
+      "look": [
+        125,
+        53
       ]
     },
     "phases": []
@@ -23,22 +27,22 @@
       "notes": "Notched dome and downward tapering spike frame the hunched body."
     },
     "greyscale": {
-      "render": "2aa34558afdee1d6561f65aa165fc8c977ddd6dece65e331b2c664dd86a477bd",
+      "render": "386ec8ed4b11feb4d83e67a9df36bc604df7287eed6c25135eaf01a43bf342eb",
       "result": "pass",
       "notes": "Face lamp stays brightest above dark vents and recessed breast."
     },
     "full": {
-      "render": "052b5ec2d26268bc5eff218337a8d538e19dcedac74a0c2ad03e059f50e500d3",
+      "render": "c116f68d00068db3131f5a21770eaa2f5ab3afb747b43768d7ee578746b7853c",
       "result": "pass",
       "notes": "Stepped shin armour and a split pauldron carry the weight to the linked gauntlet."
     },
     "phone": {
-      "render": "64bfe9e12136347520410ec403d05cd2d68b63ad14757b11d315d6fd1e0ce213",
+      "render": "dbc24661fad1a87739b0c8fe15b7d4df66ef49be3ae1f138d636e50e4b2dfa70",
       "result": "pass",
       "notes": "Both grips and the chipped blade remain separate at gameplay size."
     },
     "before-after": {
-      "render": "e1af5f970957f2b4aa197f8fcc37e827c84cabab1df34f6ca5f5670339d076fd",
+      "render": "00ab6a9b605094f273e21529120863cdb354fc937e0db73aa8dadc5bafa35ad1",
       "result": "pass",
       "notes": "Compared to the old single glove and flat shoes, distinct fingers and fitted toe blocks survive reduction."
     }

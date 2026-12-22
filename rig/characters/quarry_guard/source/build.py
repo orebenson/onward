@@ -128,5 +128,28 @@ with sync_playwright() as driver:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0,0,0]
     browser.close()
-(root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')
 
+# Hide the far shoulder behind the chest as the hand swings up and past it.
+rig['draw_order'].remove('arm_far')
+rig['draw_order'].insert(2, 'arm_far')
+rig['motion'].update(breast=[1,3,0], helm=[2,3,0], boot_far=[0,-10,0],
+                     boot_near=[0,10,0], gauntlet=[2,3,0], elbow=[-2,-4,0],
+                     pick=[1,2,0])
+rig['prepare'] = dict(breast=-8, helm=6, gauntlet=-31, elbow=20, pick=-46, arm_far=-104)
+rig['acts'] = dict(
+    idle=dict(lag=dict(helm=.5), breath=dict(breast=.015), track=dict(helm=.25)),
+    chop=dict(rests='pick', track={}, swell={}, at=[0,.2,.47,.72,.88,1,1.1,1.4,2],
+              turn=dict(breast=[0,-3,-7,-8,-4,0,2,1,0],
+                        helm=[0,2,4,6,8,6,3,-3,0],
+                        gauntlet=[0,-11,-26,-31,-23,0,1,-4,0],
+                        elbow=[0,5,16,20,14,0,-2,4,0],
+                        pick=[0,2,-19,-46,-31,0,-4,-9,0],
+                        arm_far=[0,-14,-59,-104,-79,0,-5,-16,0])),
+    stagger=dict(at=[0,.23,.66,1], swell={},
+                 turn=dict(breast=[0,-11,2,0], helm=[0,-14,3,0],
+                           gauntlet=[0,12,-3,0], pick=[0,-20,1,0])),
+    defeat=dict(at=[0,.22,.7,1], swell={},
+                turn=dict(breast=[0,-8,14,19], helm=[0,-13,23,32],
+                          gauntlet=[0,-8,3,10], elbow=[0,5,-1,-5],
+                          pick=[0,-7,-36,-45], arm_far=[0,-10,-18,-29])))
+(root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')
