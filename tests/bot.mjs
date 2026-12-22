@@ -790,6 +790,64 @@ function saves() {
   return {ok:true};
 }
 
+function graveSave() {
+  const {check} = bot;
+  const [w1,w2,w3] = RIG.manifest.slots.weapon.filter(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
+  const armour = "mosswing";
+  // Old saves start without graves, and damaged entries never hold gear back.
+  localStorage.setItem(KEY,JSON.stringify({lvl:4,stats:{},dist:900,look:{weapon:w1}}));
+  let s=load();
+  check(!s.graves.length&&!s.graveId&&s.own["weapon|"+w1]&&s.dist===900&&s.look.weapon===w1,"Old save migration");
+  const own={["weapon|"+w1]:1,["weapon|"+w2]:1},good={id:4,dist:700,gear:["weapon|"+w1]};
+  for(const graves of [null,"x",[null,{id:1}],[{id:0,dist:5,gear:["weapon|"+w1]},{id:2,dist:-1,gear:["weapon|"+w1]},{id:3,dist:5,gear:["weapon|nobody",7]}]]){
+    localStorage.setItem(KEY,JSON.stringify({stats:{},own,graves,graveId:"9",backup:"x"}));s=load();
+    check(!s.graves.length&&!s.graveId&&typeof s.backup==="object"&&s.own["weapon|"+w1],"Damaged graves "+JSON.stringify(graves));
+  }
+  localStorage.setItem(KEY,JSON.stringify({stats:{},own,graves:[good,{...good,gear:["weapon|"+w2]},{id:5,dist:9,gear:["weapon|"+w1]}]}));s=load();
+  check(JSON.stringify(s.graves)===JSON.stringify([good])&&s.graveId===4,"Duplicate id or piece kept");
+  // Death stays as it was.
+  S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
+  G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
+  check(!S.graves.length&&S.look.weapon===w1&&G.dist===650,"Grave loss is live");
+  G.dead=0;
+  // Swapping out a piece records it as the backup.
+  S.chapter.marks=99;S.best=50000;S.chapter.cleared=33;
+  check(chapterPrice("armour",armour)>0,"Fixture piece is never for sale");
+  for(const id of [w1,w2])S.own["weapon|"+id]=1;
+  S.own["armour|"+armour]=1;S.look=lookSanitize({body:"samurai",weapon:w1,armour});S.look.weapon=w1;renderLook();
+  const card=id=>$(`#look .card[data-slot=weapon][data-id=${id}]`);
+  card(w2).click();
+  check(S.look.weapon===w2&&S.backup.weapon===w1,"Backup not recorded");
+  // One save holds the grave, the backup and the retry distance.
+  G.dist=2300;buryGear();
+  s=load();
+  check(s.dist===1800&&G.dist===1800&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
+  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:2300,gear:["weapon|"+w2,"armour|"+armour]}]),"Grave "+JSON.stringify(s.graves));
+  check(s.own["weapon|"+w2]&&s.chapter.marks===99&&s.chapter.cleared===33&&s.backup.weapon===w1,"Progress changed");
+  // Reserved gear cannot be worn, bought or dropped again.
+  check(lookSanitize({...S.look,weapon:w2}).weapon==="samurai"&&card(w2).disabled&&card(w2).textContent.includes("GRAVE"),"Reserved piece wearable");
+  check(!chapterPrice("armour",armour)&&!buyChapterGear("armour",armour)&&S.chapter.marks===99,"Reserved piece for sale");
+  delete S.own["weapon|"+w3];
+  for(const slot of LOOK_OPT)for(const id of RIG.manifest.slots[slot])if(slot!=="weapon"||id!==w3)S.own[slot+"|"+id]=1;
+  dropGear(false);
+  check(G.loot.length===1&&G.loot[0].id===w3,"Reserved piece dropped again");G.loot=[];
+  // A second death with the backup gone falls back to starter gear; a third drops nothing.
+  G.dist=1000;buryGear();
+  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===500,"Second grave");
+  G.dist=200;buryGear();
+  check(S.graves.length===2&&S.look.weapon==="samurai"&&G.dist===0,"Starter-only grave");
+  s=load();
+  check(JSON.stringify(s.graves)===JSON.stringify(S.graves)&&s.graveId===2,"Round trip");
+  // A build that ignores graves still sees every piece as owned.
+  check(s.graves.flatMap(g=>g.gear).every(k=>s.own[k]),"Rollback loses gear");
+  // A boss death is marked at its crossing.
+  S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
+  G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1507;buryGear();G.enemies=[];
+  check(S.graves[2].dist===1500&&G.dist===1000&&nextBossAt(G.dist)===1500,"Boss crossing");
+  S.chapter.pending=0;
+  return {graves:S.graves.length};
+}
+
 async function boss({name, distance, rig, expectedHeight}) {
   const {check, step, until, tap} = bot;
   Object.assign(S.stats, {str:10, vit:12, guard:6, bulwark:4, shockwave:1});
@@ -3162,7 +3220,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
