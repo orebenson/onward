@@ -167,7 +167,7 @@ REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "
 - A type without a home region yet uses the row it stands in. A type from an earlier region keeps its own.
 - Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
 
-**With the REG-03 pools** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp and its Sunbreaker joined.
+**With the REG-03 pools** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp joined. A rerun with it for two heroes gave the same levels and ×1.12 at 4 km.
 
 | Dodges half | Before | Now |
 |---|---:|---:|
