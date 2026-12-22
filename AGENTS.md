@@ -97,6 +97,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 
 - Merge as you go, one PR per ticket.
 - Every ticket uses one branch, `feature/<ticket>` in lower case, for checkpoints and its PR. Work without a ticket uses `feature/<short-name>`. The owner approves pushing these. Push normally, never force.
+- Every branch ends in a merged PR, which deletes it. If a ticket is retired or dropped partway, revert what should not ship, mark the row Retired and merge the rest (measurements, notes, tests) the same way.
 - Rebuild generated files (`rig/index.html`, manifests, the STATUS block) after a merge. Never resolve them by picking a side.
 - Cloud agents may be refused when deleting remote branches. List leftovers in STATUS for the owner.
 
