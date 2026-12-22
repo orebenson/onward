@@ -678,7 +678,7 @@ function wyrmPose(e,atk=e.atk,t=G.t){
   const flinch=e.hurt>0&&e.revealTime==null?e.hurt/.15*calm:0;
   if(flinch){p[breath?"skull":"tail_tip"]=(p[breath?"skull":"tail_tip"]||0)-3*Math.min(1,flinch);p.jaw=(p.jaw||0)+4*Math.min(1,flinch)}
   const flex={};for(const j in p)if(j[0]==="+")flex[j.slice(1)]=[1+p[j],1+p[j]];
-  return {joints:p,flex};
+  return {turns:p,flex};
 }
 // Frost gathered by the current cast, 0 to 1. A stagger or the release empties it.
 function wyrmFrost(e){

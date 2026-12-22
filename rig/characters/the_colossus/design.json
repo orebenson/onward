@@ -1,0 +1,272 @@
+{
+ "source": "6c1221aa340857554c28949adaba92c2a921d5a4a92321273f16002b9130d062",
+ "framing": {
+  "scale": 1,
+  "height": 64,
+  "chapter": "W1",
+  "points": {
+   "ankle": [
+    164,
+    187
+   ],
+   "knuckles": [
+    214,
+    187
+   ],
+   "chin": [
+    171,
+    80
+   ],
+   "corePlate": [
+    163,
+    111
+   ]
+  },
+  "phases": [
+   [
+    "ankle",
+    [
+     "crown",
+     "jaw",
+     "skull",
+     "brow",
+     "heart",
+     "core",
+     "cage"
+    ],
+    {}
+   ],
+   [
+    "knuckles",
+    [
+     "crown",
+     "jaw",
+     "skull",
+     "brow",
+     "heart",
+     "core",
+     "cage"
+    ],
+    {
+     "boot_near": "boot_worn",
+     "shin_near": "shin_worn"
+    }
+   ],
+   [
+    "chin",
+    [
+     "arm_far",
+     "arm_near",
+     "cuirass",
+     "door",
+     "heart",
+     "core",
+     "cage",
+     "pelvis",
+     "thigh_near",
+     "thigh_far",
+     "shin_near",
+     "shin_far",
+     "boot_near",
+     "boot_far"
+    ],
+    {
+     "boot_near": "boot_worn",
+     "shin_near": "shin_worn",
+     "fist_far": "fist_worn",
+     "digit_d": "digit_stub",
+     "ulna_far": "ulna_worn"
+    }
+   ],
+   [
+    "corePlate",
+    [
+     "arm_far",
+     "crown",
+     "jaw",
+     "skull",
+     "brow",
+     "thigh_near",
+     "thigh_far",
+     "shin_near",
+     "shin_far",
+     "boot_near",
+     "boot_far"
+    ],
+    {
+     "boot_near": "boot_worn",
+     "shin_near": "shin_worn",
+     "fist_far": "fist_worn",
+     "digit_d": "digit_stub",
+     "ulna_far": "ulna_worn",
+     "jaw": "jaw_worn",
+     "door": "door_torn"
+    }
+   ]
+  ]
+ },
+ "views": {
+  "silhouette": {
+   "render": "98d128240bd2fc59e7fdfc9333009dd86cef8faf177e5da2150bd61fc32bf6f5",
+   "result": "pass",
+   "notes": "Three tall crown pillars rise above the shoulder ruins"
+  },
+  "greyscale": {
+   "render": "7e71a036a1dfbe8f82b631bdcad223f70db4b8636f600ed3c839cf608fdc8a35",
+   "result": "pass",
+   "notes": "White chest inset stays distinct against dark interlocking plates"
+  },
+  "full": {
+   "render": "2e834daa9e92f382a1a51c0da0784071fa041568c35c4ae6d740d2fe14706ee3",
+   "result": "pass",
+   "notes": "Overlapping shoulder courses bridge the upper arm and ribs"
+  },
+  "phone": {
+   "render": "1844eff3099cd486aea9bfd3639b6c092c8acc1ac5f69a72dc0a7c3e248cbb11",
+   "result": "pass",
+   "notes": "Turquoise eye still reads above the pale projecting jaw"
+  },
+  "before-after": {
+   "render": "03c48b11eb4dddc96a42b0d4d01c7533cd644d5723ee121daed82afcbc06d324",
+   "result": "pass",
+   "notes": "Tall stepped crown and low hands replace the old squat helmet"
+  },
+  "phase-1": {
+   "render": "868fec661203930c24cdb83a085820f3d4d769f02d5abeef979458ddebdf6cad",
+   "result": "pass",
+   "notes": "Tiny figures climb fractured steps over the ankle seal"
+  },
+  "phase-2": {
+   "render": "d13552de00e52af791f18158dbb6e9448e89490ae87f9f18b44a61c830676678",
+   "result": "pass",
+   "notes": "Procession flanks the seal above individually banded fingers"
+  },
+  "phase-3": {
+   "render": "64478fbb136b2a54f40bff096d82b7ab28b8df730452f26649f9d53ae13fe2b3",
+   "result": "pass",
+   "notes": "A tear streak runs below the bright inset eye"
+  },
+  "phase-4": {
+   "render": "f74b76b47b96efe2790494d5d9fc9e1d9246ea034d43470e038f736126ac5088",
+   "result": "pass",
+   "notes": "Twin chains support a riveted cage around a faceted heart"
+  }
+ },
+ "tests": {
+  "identity": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "silhouette",
+     "cell": "C1",
+     "what": "Three tall crown pillars rise above the shoulder ruins"
+    },
+    {
+     "view": "phone",
+     "cell": "C1",
+     "what": "Turquoise eye still reads above the pale projecting jaw"
+    }
+   ]
+  },
+  "construction": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "A1",
+     "what": "Overlapping shoulder courses bridge the upper arm and ribs"
+    },
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "Brass rails are pinned across overlapping dark ribs"
+    },
+    {
+     "view": "full",
+     "cell": "C3",
+     "what": "Separate hanging fingers extend below the wrist cuff"
+    }
+   ]
+  },
+  "depth": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "greyscale",
+     "cell": "C2",
+     "what": "White chest inset stays distinct against dark interlocking plates"
+    }
+   ]
+  },
+  "material": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phase-1",
+     "cell": "C1",
+     "what": "Tiny figures climb fractured steps over the ankle seal"
+    },
+    {
+     "view": "phase-3",
+     "cell": "C2",
+     "what": "A tear streak runs below the bright inset eye"
+    },
+    {
+     "view": "phase-2",
+     "cell": "C3",
+     "what": "Bright screw heads pick out the bronze finger bands"
+    }
+   ]
+  },
+  "crop": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phase-1",
+     "cell": "C1",
+     "what": "Tiny figures climb fractured steps over the ankle seal"
+    },
+    {
+     "view": "phase-2",
+     "cell": "C1",
+     "what": "Procession flanks the seal above individually banded fingers"
+    },
+    {
+     "view": "phase-3",
+     "cell": "C2",
+     "what": "A tear streak runs below the bright inset eye"
+    },
+    {
+     "view": "phase-4",
+     "cell": "C3",
+     "what": "Twin chains support a riveted cage around a faceted heart"
+    }
+   ]
+  },
+  "readability": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "C1",
+     "what": "Turquoise eye still reads above the pale projecting jaw"
+    }
+   ]
+  },
+  "gain": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "B2",
+     "what": "Layered courses and rivets replace the old plain belly plates"
+    },
+    {
+     "view": "phone",
+     "cell": "C1",
+     "what": "Pillars and a projecting brow replace the single wedge crest"
+    }
+   ]
+  }
+ }
+}
