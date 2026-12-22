@@ -7,9 +7,9 @@ Onward is a portrait, mobile-first canvas RPG with no build step. This file is t
 Run this when the owner says "resume work on onward" or anything similar. Everything needed is in this repo and on GitHub, never in an old chat.
 
 1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
-2. **Read** [docs/STATUS.md](docs/STATUS.md) (what is next, paused and unanswered) and the matching rows in [docs/tickets.md](docs/tickets.md).
-3. **Find interrupted work.** List open pull requests and `git branch -r --list 'origin/backup/*'`. A backup branch is live when its ticket is not Complete in `docs/tickets.md` on main and STATUS does not list it as a leftover. Read its handoff note with `git log -5 origin/backup/<ticket>`.
-4. **Pick.** Finish live interrupted work first. If its last push is under an hour old, another agent may hold it, so take a different ticket. Otherwise take the first ready ticket in STATUS order. Ready means every ticket in its Requires column is Complete and nothing it needs is paused.
+2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
+3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/backup/<ticket>`. If its last push is under an hour old, another agent may hold it, so leave it. Otherwise take the first ready ticket.
+4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
 5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
 6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
 7. **Loop** through the ticket cycle below until the owner says stop or every ready ticket is blocked on the owner.
@@ -26,7 +26,7 @@ Run this when the owner says "resume work on onward" or anything similar. Everyt
    Unverified: what has not been tested
    ```
 4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
-5. **Record** in the same PR: mark the row Complete, update the counts and next list in STATUS, and move any answered question into Decided.
+5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
 6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `backup/<ticket>` and merge it. GitHub then deletes the branch. If your environment dictates another PR branch, use that and still checkpoint to `backup/<ticket>`.
 7. **Tell the owner** the new percentage and anything they should look at.
 
@@ -34,19 +34,39 @@ An interruption can then cost one step at most. When the owner decides something
 
 To resume a backup branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Backup branches are unverified work.
 
+## New ideas and bugs
+
+Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
+
+1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and push, so an interruption cannot lose it.
+2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
+3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
+   - what the player sees and feels, and why the owner wants it
+   - the smallest version worth shipping, and what is left out
+   - conflicts with existing decisions and which side wins
+   - how to tell it is done
+   - how much the owner wants it: do next (P0), soon (P1), no rush (P2) or nice to have (P3)
+4. **Confirm.** Play back the result in a few lines. Record decisions in Decided and leftovers in Open.
+5. **Create tickets.** Split it into rows that are each one PR and playable or testable alone, with priority, requirements, model and proof. A large feature also gets a plan in `docs/plans/`. Clear the inbox entry, run `node tools/tickets.mjs --write` and merge the docs.
+6. **Tell the owner** the new IDs and where they landed in the order. Then return to the ticket you were on, unless the idea is P0.
+
+If the owner is away or skips the questions, leave the idea in the inbox and carry on with other work.
+
+**Bugs** and small changes with only one sensible reading skip the questions. Reproduce a bug if you can, add a `BUG-` row with a proposed priority and tell the owner. Fix it straight away only if it is P0 or part of your current ticket. When the owner reorders something, change its row and push.
+
 ## Subagents
 
 - Use them for tickets that do not depend on each other. Give each its own git worktree, ticket branch and scratch folder.
-- Use the model in the ticket's Model column. Without one, use Opus (or your strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes.
+- Use the model in the ticket's Model column. When writing a ticket, choose Opus (or the strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes. If you are a weaker model than the ticket names, hand it to a subagent on the right one.
 - Give each subagent the ticket ID, this file, its branch and the proof it must return. Each one claims and checkpoints like any agent.
-- The lead merges one PR at a time and updates STATUS. Check a subagent's evidence before merging.
+- The lead merges one PR at a time and reruns the ticket script. Check a subagent's evidence before merging.
 
 ## Where things are
 
 | Need | Read |
 |---|---|
 | What to do next, open questions, known issues | [docs/STATUS.md](docs/STATUS.md) |
-| Tickets and their order | [docs/tickets.md](docs/tickets.md) |
+| Tickets, priority rules and the inbox | [docs/tickets.md](docs/tickets.md) |
 | Any design decision | [docs/game-design.md](docs/game-design.md) |
 | The plan behind a ticket | [REG](docs/plans/region-rework.md), [MUS](docs/plans/dungeon-music.md), [ART](docs/plans/enemy-art.md), [deferred endgame](docs/plans/endgame-expansion.md) |
 | Changing `src/game/`, enemies, hits or gear | [docs/engineering.md](docs/engineering.md) |
@@ -77,12 +97,12 @@ To resume a backup branch, check it for conflict markers, merge latest main, the
 
 - Merge as you go, one PR per ticket.
 - Push to `backup/<ticket>` normally. The owner allows force-pushing a `backup/` branch when necessary, and no other branch. If a force push is blocked, continue on `backup/<ticket>-2`.
-- Rebuild generated files (`rig/index.html`, manifests) after a merge. Never resolve them by picking a side.
+- Rebuild generated files (`rig/index.html`, manifests, the STATUS block) after a merge. Never resolve them by picking a side.
 - Cloud agents may be refused when deleting remote branches. List leftovers in STATUS for the owner.
 
 ### Progress
 
-Progress is completed active tickets on main divided by all active tickets. Retired and deferred tickets do not count.
+Progress is completed active tickets on main divided by all active tickets. Retired and deferred tickets do not count, paused ones do. The script calculates it.
 
 ## Rigs are mandatory for visuals
 
