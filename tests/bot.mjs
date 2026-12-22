@@ -458,6 +458,33 @@ function regionFoes() {
   return out;
 }
 
+// BUG-03: a healing elite against a hero who never dodges and never dies. Without the limit the same fight goes on for ever.
+function vampiric() {
+  const {check} = bot, LIMIT = 600;
+  killEnemy = e => { e.dead = .001; e.hp = 0; }; // no XP or loot, which would recalculate the hero's stats
+  const fight = endless => {
+    Object.assign(G,{dist:23782,nextSpawn:Infinity,nextBoss:Infinity,stamina:120,inv:0,hs:"home",hx:HX,lift:0,shots:[],hurt:0,stop:0,slowT:0,lunge:0,lastTap:-9});
+    const e = makeEnemy(5,false,"sun_knight",true);
+    for (const a of e.affix) e[a] = false;
+    Object.assign(e,{affix:["vampiric","shielded","warded"],vampiric:true,shielded:true,warded:true,spd:36,haste:undefined,maxHp:1e6,hp:1e6,armor:1e4,x:HX+60});
+    if (endless) Object.defineProperty(e,"fed",{get:()=>0,set(){}});
+    stats.maxHp = 1e9; stats.dmg = 60000; stats.crit = stats.leech = 0; G.enemies = [e];
+    let healed = 0, low = 1e6, i = 0; const contact = hitHero;
+    hitHero = (n,src) => { const hp = e.hp; contact(n,src); healed += e.hp-hp; };
+    for (;i<30*LIMIT && !e.dead;i++) { G.hp = stats.maxHp; G.dist = 23782; if (i%6 === 0) attackTap(); update(1/30); low = Math.min(low,e.hp); }
+    hitHero = contact;
+    return {sec:+(i/30).toFixed(1), dead:!!e.dead, bars:+(healed/1e6).toFixed(2), low:Math.round(low)};
+  };
+  const out = {capped:fight(false), endless:fight(true), next:fight(false)};
+  check(!out.endless.dead && out.endless.bars > 1.5,"The fixture is not a stalemate "+JSON.stringify(out));
+  for (const f of [out.capped,out.next]) check(f.dead && f.bars > .95 && f.bars <= 1.001,"Healing limit "+JSON.stringify(out));
+  // Hits at full health use none of the limit.
+  const e = makeEnemy(5,false,"sun_knight",true); e.vampiric = true; e.heavy = false; G.hs = "home"; G.inv = 0; G.enemies = [e];
+  hitHero(1,e); check(e.hp === e.maxHp && !e.fed,"Full health used the limit");
+  e.hp = e.maxHp*.5; hitHero(1,e); check(Math.abs(e.hp/e.maxHp-.53) < 1e-6,"Ordinary heal changed");
+  return out;
+}
+
 function darkness() {
   const {check, step, until} = bot;
   G.nextSpawn = G.nextBoss = Infinity;
@@ -4479,6 +4506,7 @@ const cases = {
   contactClock,
   regionStats:regionStatsCheck,
   regionFoes,
+  vampiric,
   smoke,
   moveOrder,
   graveSave,
