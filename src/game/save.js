@@ -8,14 +8,16 @@ let S;
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 // Only victories advance the chapter. Distance alone never awards a milestone.
 // The cleared prefix identifies both the next encounter and all prior milestones.
-const CHAPTER_START=14500, CHAPTER_SLOTS=33;
+// It follows region 9 (owner, 2026-12-22). Before REG-17 it began at 14.5 km: a save from then keeps its wins, and a boss it
+// left standing there is still fought there. The next slot then waits for the chapter's own road.
+const CHAPTER_START=25500,OLD_CHAPTER_START=14500,CHAPTER_SLOTS=33;
 function chapterState(raw){
   const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
   const last=raw?.last;
   const at=raw?.pending;
   const marks=Number.isSafeInteger(raw?.marks)&&raw.marks>=0?raw.marks:0;
   const pickups=Array.isArray(raw?.pickups)?raw.pickups.filter(k=>typeof k==="string").slice(0,2):[];
-  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
+  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
 }
 function chapterProgress(){
   const n=S.chapter.cleared;
@@ -47,7 +49,13 @@ function graveState(raw,own){
   return out;
 }
 function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState(),graves:[],graveId:0,backup:{}}}
-function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
+// A save that cannot be read moves aside before the new hero's autosave overwrites it. An earlier copy is never replaced.
+function keepBroken(text){
+  let key=KEY+"_broken",n=1;
+  while(![null,text].includes(localStorage.getItem(key)))key=KEY+"_broken"+ ++n;
+  localStorage.setItem(key,text);
+}
+function load(){let text=null;try{text=localStorage.getItem(KEY);const j=JSON.parse(text);if(j&&j.stats){if(!j.look||typeof j.look!=="object")delete j.look;
   if(!j.fresh||typeof j.fresh!=="object")j.fresh={};
   if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
@@ -55,7 +63,9 @@ function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.stats)
   j.graves=graveState(j.graves,j.own);
   j.graveId=Math.max(Number.isSafeInteger(j.graveId)?j.graveId:0,0,...j.graves.map(g=>g.id)); // last id issued, never reused
   if(!j.backup||typeof j.backup!=="object")j.backup={}; // piece ids are checked against the manifest when it is worn
-  return Object.assign(fresh(),j)}}catch(e){}return fresh()}
+  return Object.assign(fresh(),j)}}catch(e){}
+  if(text!==null)try{keepBroken(text)}catch(e){}
+  return fresh()}
 let resetting=false; // stops the 5 s timer and pagehide from rewriting the save we just cleared
 function save(){if(practice||resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=practice?fresh():load();
@@ -84,9 +94,13 @@ function calc(){
   if(typeof gearFx==="function")for(const[k,v]of Object.entries(gearFx()))t[k]=(t[k]||0)+v; // equipped gear adds to the same effects
   // Per-level and per-point compounding so every upgrade is felt, with diminishing returns past level 50 and on stacked
   // % bonuses: fast tapping snowballs XP, and without the taper a level-180 hero killed 6 km bosses in under 2 s (bot run).
+  // Vitality above Strength counts as part Strength for damage: bosses' heavy blows take a share of max HP, so a hero with
+  // HP alone lost every long fight. Even builds get nothing from it.
+  const str=S.stats.str+STAT.vit.asStr*Math.max(0,S.stats.vit-S.stats.str);
+  t.dmg=(t.dmg||0)+STAT.str.fx.dmg*(str-S.stats.str);
   const g=k=>t[k]||0,L=S.lvl-1,lv=1+.04*Math.min(L,50)+.015*Math.max(0,L-50),soft=p=>p/(1+p/4);
   return{
-    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,S.stats.str)),
+    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,str)),
     maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*Math.pow(1.05,S.stats.vit)),
     fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:g("fill"),
     atkInt:0.28, // seconds one plain swing plays. No stat changes it; weapon, armour and Chill intervals multiply it

@@ -159,11 +159,13 @@ function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just th
  // Keyed poses follow the attack clock while a battle runs, else the held or looping amplitude.
  const acted={clip:clipName,t:ms/1000,amp,detailed:true,turn:F?F.n||0:motion?Math.floor(ms/1000/motion.seconds):0,
   beat:F&&F.ph!=='idle'?{wind:.7*F.t/(B.f.windup||.6),swing:.7+.3*F.t/.16,rec:1+F.t/(B.f.recovery||.4)}[F.ph]:undefined}
+ // Giants take turns between their heavy strike and their light one, as in the game.
+ const light=clipName==='strike'&&c.light&&acted.turn%2?RigDetail.light(c,amp):null;if(light)acted.amp=0
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
  function bone(k){
  if(c.motion){
-  for(const [x,y,b] of RigDetail.chain(c,k)){ctx.translate(x,y);ctx.rotate(RigDetail.angle(c,b,acted)*Math.PI/180)}
+  for(const [x,y,b] of RigDetail.chain(c,k)){const [turn=0,jx=0,jy=0]=light?.[b]||[];ctx.translate(x+jx,y+jy);ctx.rotate((RigDetail.angle(c,b,acted)+turn)*Math.PI/180)}
   return
  }
  let b=m.bones[k],p=b.parent,[x,y]=c.bones[k],q=p?c.bones[p]:[0,0]
@@ -436,7 +438,7 @@ function battle(ms){
  const hAmp=preview?preview.amp:cycle(B.H,dt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,B.labelY-12*AW/535,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
-  const d=Math.max(1,Math.round(Math.round(B.fDmg??(3+B.lvl*.7)*(f.power||1)*(B.big?1.3:1)*(.9+Math.random()*.2))*(1-B.st.guard)))
+  const d=Math.max(1,Math.round(Math.round(B.fDmg??(3+B.lvl*.7)*(f.power||1)*(B.big?bossMight(B.id):1)*(.9+Math.random()*.2))*(1-B.st.guard)))
   if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+d,'#ff6a5a')}
  }
  for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+s.d,'#ff6a5a')}}}

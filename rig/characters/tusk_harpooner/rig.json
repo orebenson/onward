@@ -1,0 +1,23 @@
+{
+ "id": "tusk_harpooner",
+ "enemy": "small",
+ "combat": {"family": "tusk_harpooner", "held": true, "style": "dash", "unlock": 11000, "scale": 1.25, "health": 1.3, "speed": 0.95, "windup": 0.66, "recovery": 0.5, "cooldown": 1.15, "power": 1.2},
+ "bones": {"arm_far": [132, 104], "float": [162, 134], "foot_far": [124, 156], "foot_near": [82, 156], "body": [98, 156], "fish": [66, 146], "hood": [92, 92], "harpoon": [84, 132], "tusks": [134, 86], "head": [100, 88], "arm_near": [72, 104]},
+ "parts": {
+  "arm_far": {"bone": "arm_far", "size": [57, 53], "anchor": [18, 16], "rotation": 0},
+  "float": {"bone": "float", "size": [56, 78], "anchor": [20, 28], "rotation": 0},
+  "foot_far": {"bone": "foot_far", "size": [58, 42], "anchor": [23, 8], "rotation": 0},
+  "foot_near": {"bone": "foot_near", "size": [58, 42], "anchor": [23, 8], "rotation": 0},
+  "body": {"bone": "body", "size": [113, 101], "anchor": [56, 81], "rotation": 0},
+  "fish": {"bone": "fish", "size": [26, 46], "anchor": [13, 3], "rotation": 0},
+  "hood": {"bone": "hood", "size": [64, 75], "anchor": [36, 53], "rotation": 0},
+  "harpoon": {"bone": "harpoon", "size": [224, 68], "anchor": [83, 41], "rotation": 0},
+  "tusks": {"bone": "tusks", "size": [38, 57], "anchor": [15, 9], "rotation": 0},
+  "head": {"bone": "head", "size": [109, 89], "anchor": [40, 56], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [61, 73], "anchor": [27, 25], "rotation": 0}
+ },
+ "parents": {"arm_far": "body", "float": "arm_far", "fish": "body", "hood": "body", "harpoon": "arm_near", "tusks": "head", "head": "body", "arm_near": "body"},
+ "draw_order": ["arm_far", "float", "foot_far", "foot_near", "body", "fish", "hood", "harpoon", "tusks", "head", "arm_near"],
+ "prepare": {"body": -10, "arm_far": -26, "float": -14, "foot_far": 0, "foot_near": 0, "fish": 10, "hood": 2, "head": 6, "tusks": 0, "arm_near": 28, "harpoon": -32},
+ "motion": {"body": [1, 3, 13], "arm_far": [-1.5, -6, -22], "float": [2.5, 9, -14], "foot_far": [0, 15, 0], "foot_near": [0, -15, 0], "fish": [2.5, 9, -20], "hood": [0, 0, 2], "head": [-1, -2, -10], "tusks": [0, 0, 0], "arm_near": [1.5, 4, -46], "harpoon": [-1, -3, 44]}
+}

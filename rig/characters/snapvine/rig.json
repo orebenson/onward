@@ -1,0 +1,26 @@
+{
+ "id": "snapvine",
+ "enemy": "small",
+ "combat": {"family": "snapvine", "style": "frenzy", "unlock": 6000, "held": true, "scale": 1.2, "health": 1.25, "speed": 0.85, "windup": 0.66, "recovery": 0.5, "cooldown": 1.1, "power": 1.2},
+ "bones": {"root_far_back": [64, 158], "root_far_front": [100, 158], "leaf_far": [96, 128], "leaf_back": [60, 132], "root_near_back": [60, 160], "root_near_front": [94, 161], "bulb": [80, 156], "neck": [80, 106], "nape": [53, 64], "crest": [96, 24], "jaw": [104, 69], "tongue": [116, 70], "head": [100, 52], "leaf_near": [64, 126]},
+ "parts": {
+  "root_far_back": {"bone": "root_far_back", "size": [62, 46], "anchor": [49, 14], "rotation": 0},
+  "root_far_front": {"bone": "root_far_front", "size": [70, 49], "anchor": [13, 17], "rotation": 0},
+  "leaf_far": {"bone": "leaf_far", "size": [70, 42], "anchor": [6, 22], "rotation": 0},
+  "leaf_back": {"bone": "leaf_back", "size": [75, 40], "anchor": [66, 31], "rotation": 0},
+  "root_near_back": {"bone": "root_near_back", "size": [40, 47], "anchor": [15, 17], "rotation": 0},
+  "root_near_front": {"bone": "root_near_front", "size": [44, 47], "anchor": [13, 18], "rotation": 0},
+  "bulb": {"bone": "bulb", "size": [81, 82], "anchor": [41, 63], "rotation": 0},
+  "neck": {"bone": "neck", "size": [59, 74], "anchor": [43, 56], "rotation": 0},
+  "nape": {"bone": "nape", "size": [71, 64], "anchor": [17, 50], "rotation": 0},
+  "crest": {"bone": "crest", "size": [62, 50], "anchor": [48, 43], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [106, 50], "anchor": [14, 13], "rotation": 0},
+  "tongue": {"bone": "tongue", "size": [87, 24], "anchor": [11, 16], "rotation": 0},
+  "head": {"bone": "head", "size": [129, 78], "anchor": [19, 52], "rotation": 0},
+  "leaf_near": {"bone": "leaf_near", "size": [62, 58], "anchor": [55, 10], "rotation": 0}
+ },
+ "parents": {"root_far_back": "bulb", "root_far_front": "bulb", "leaf_far": "bulb", "leaf_back": "bulb", "root_near_back": "bulb", "root_near_front": "bulb", "neck": "bulb", "nape": "neck", "crest": "head", "jaw": "head", "tongue": "jaw", "head": "nape", "leaf_near": "bulb"},
+ "draw_order": ["root_far_back", "root_far_front", "leaf_far", "leaf_back", "root_near_back", "root_near_front", "bulb", "neck", "nape", "crest", "jaw", "tongue", "head", "leaf_near"],
+ "prepare": {"bulb": -6, "neck": -16, "nape": -10, "head": 8, "jaw": 26, "tongue": -10, "crest": -14, "leaf_near": -18, "leaf_back": 12, "leaf_far": -14, "root_far_back": 6, "root_near_back": 6, "root_far_front": 6, "root_near_front": 6},
+ "motion": {"bulb": [0.7, 2, 8], "neck": [-1.6, -3, 40], "nape": [1.4, 3, -14], "head": [-1.2, -2, -20], "jaw": [2.5, 5, -7], "tongue": [3, 6, 4], "crest": [2, 5, 16], "leaf_near": [2, 8, 26], "leaf_back": [-2, -6, -18], "leaf_far": [2, 6, -20], "root_far_back": [0, 12, -8], "root_far_front": [0, -12, -8], "root_near_back": [0, -13, -8], "root_near_front": [0, 13, -8]}
+}

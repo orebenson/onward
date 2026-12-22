@@ -8,9 +8,9 @@
 |---|---|---|---|---:|
 | 1 | Bandits | 0–2 km | Emerald Meadows, Blossom Vale | 0 |
 | 2 | Goblin Warcamp | 2–4 km | Ember Woods, Skullpike Camp | 0 |
-| 3 | Thornwood | 4–7 km | Mire Hollow, new ×2 | 2 |
-| 4 | Crypt | 7–10 km | Twilight Grotto, new ×2 | 2 |
-| 5 | Frozen North | 10–13 km | Frostpeak, new ×2 | 2 |
+| 3 | Thornwood | 4–7 km | Mire Hollow, Toadstool Deep, Briarheart | 0 |
+| 4 | Crypt | 7–10 km | Twilight Grotto, Gravemoor, Ossuary Deep | 0 |
+| 5 | Frozen North | 10–13 km | Frostpeak, Whalebone Bay, Jotun Hold | 0 |
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, new | 1 |
 | 8 | Underworld | 19–22 km | The Hollow Sun, new ×2 | 2 |
@@ -31,8 +31,25 @@
 - Five new grove shapes (hide hut, stake wall, watchtower, skull totem, bonfire), a hilltop fort on the skyline and small bones at the road's edge. Any area can reuse them. Drifting embers and dust, plus fast yellow sparks blown forward.
 - It plays the Goblin Warcamp music, so the music does not change at 3 km.
 - Its large foe is Sunbreaker, the plan's second mini-boss here. REG-03 set its pool.
-- No palette shift or single landmark: that is still [Open question 12](../game-design.md#open).
+- No palette shift or single landmark: the first areas to have them are Thornwood's (REG-10a).
 - The old loop is one area longer, so scenery past about 5 km moves. Saves store distance only and load as before.
+
+**Gravemoor and Ossuary Deep (REG-11a)** · Region 4's second and third areas, on the held list for 8–9 and 9–10 km. Walk them with `?held`.
+
+- **Gravemoor:** a teal graveyard under a gutted cathedral. Headstones, iron fences with lamps, stone mourners. Halfway it turns to blue moonlight. Landmark: a lit mausoleum.
+- **Ossuary Deep:** burial tiers in plum and candle amber. Skull walls, open coffins, candelabra. Halfway the fires turn to green soulfire. Landmark: a giant ribcage.
+- Both play the Crypt music. REG-11b still needs their pools, large foes and lengths on the road.
+
+**Thornwood's new areas (REG-10a)** · Drawn and held off the road until REG-10b moves them there, after Mire Hollow. Walk them with [`?held`](../../world/README.md#the-road).
+
+- **Toadstool Deep, 5–6 km.** Giant mushrooms, lamp caps, mossy root arches and hollow stumps. Red caps turn violet and mint halfway. Landmark: a toadstool house with lit windows.
+- **Briarheart, 6–7 km.** Thorn brambles, giant roses and ruins held up by canes. Red roses turn pale halfway. Landmark: a thorned tree with a cracked heart.
+- Both have their own skyline, road-edge detail and ambient motes, and play Thornwood's music.
+
+**Whalebone Bay and Jotun Hold (REG-12a)** · Region 5's second and third areas, 11–12 and 12–13 km after Frostpeak. Both play the Frozen North music and wait in `held` until REG-12b.
+
+- Whalebone Bay is a frozen bay at dawn: whale ribs, longships caught in the ice, pressure ridges and fish racks, with icebergs behind. The light turns to dusk halfway. Its landmark is a whale's skull with a lantern in the eye.
+- Jotun Hold lies under a green aurora that turns violet halfway: stave halls, rune stones, blue fires and a toppled giant's head. Its landmark is a stone king leaning on his sword.
 
 ## Enemies per region
 
@@ -40,18 +57,25 @@
 |---|---|---:|
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
 | 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
-| 3 | Thorn Sentinel, Dire Wolf, *Thorn Elder*, *Root Ox* | 2 |
-| 4 | Ghoul, Skeleton Guard | 4 |
-| 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
+| 3 | Thorn Sentinel, Dire Wolf, Sporecap Hermit, Snapvine, *Thorn Elder*, *Root Ox* | 0 |
+| 4 | Ghoul, Skeleton Guard, Crypt Bat, Gravedigger, Candle Wight, Pallbearer | 0 |
+| 5 | Rime Guard, Rime Archer, Frost Seer, Glacier Lynx, Tusk Harpooner, Hoar Yeti | 0 |
 | 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
 | 7 | Ash Reaver, Fire Wisp, *Cinder Drake* | 3 |
 | 8 | Hollow Strider | 5 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-Total 18 new enemies still to draw. *Italics* are today's greater enemies.
+Total 9 new enemies still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
+- **Region 3's new pair (REG-10a).** The hermit is its caster: a toadstool elder who raises a spore lantern, then sweeps it down and the spell leaves the light. The snapvine is its bruiser: a walking flytrap whose neck coils back with the trap open, then whips forward. It bites faster when hurt. Both are held until REG-10b, with placeholder multipliers. See them at `?practice=sporecap_hermit` and `?practice=snapvine`.
+- **Region 4's new four (REG-11a).** All held until REG-11b, which sets their real numbers. Suggested order: bat first, digger and wight in Gravemoor, pallbearer last. See them at `?practice=<id>`.
+  - `crypt_bat`: the quick one. It hovers, rears, then dives behind its skull mask. Light and frail, meant for packs and swarms.
+  - `gravedigger`: plain melee. He hauls the shovel back over his hood, then brings it down.
+  - `candle_wight`: the caster. It draws its censer back and flings soulfire.
+  - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
+- **Region 5's new three (REG-12a).** The Glacier Lynx is the fast pack foe: it sinks back, then springs with claws and ice sabres. The Tusk Harpooner lifts his point, then charges behind it. The Hoar Yeti is the slow heavy: both ice fists go up over the horns, then down. All held until REG-12b. See them at `?practice=glacier_lynx`, `?practice=tusk_harpooner` and `?practice=hoar_yeti`.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
@@ -93,7 +117,7 @@ In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../
 | Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all |
 | Chill, Mire, Burn, Eclipse | none | none | Frostpeak, Mire Hollow, Cinder Wastes, The Hollow Sun |
 
-- **The one change in play:** elites carry two abilities from 2 km, not 3 km, so the count is the same across a region.
+- **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
 - **The 4 km gate** stops about a third of heroes who never dodge: 17 of 48 runs gave up there, before and after this change.
 - **Area effects** belong to one named area each: Mire Hollow in region 3 (Mire), Frostpeak in 5 (Chill), Cinder Wastes in 7 (Burn) and The Hollow Sun in 8 (Eclipse). The other areas of those regions have none. Like the area name, they switch 20 m after the boundary.
@@ -125,6 +149,7 @@ Final values, not multiplied by anything, for the forgiving first kilometre:
 | Briar Warden | 30 | 3 | 20 |
 | Large area foe, first 1 km only (health and XP double as today) | 16 | 2 | 15 |
 | Iron Boar at 500 m | 320 | 14 | 250 |
+| Gale Chimera at 1 km (BUG-09) | 450 | 14 | 1,220 |
 
 - **Damage** keeps an ordinary hit near 2% of the hero's max HP, as today.
 - **From 1 km** the opening three are one-hit fodder. Bandit Assassin, Marksman and Bruiser are the full-strength types.
@@ -227,6 +252,8 @@ Each area ends with a boss, plus one at 500 m into the two-area regions. Every s
 
 All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight (owner approved, 2026-12-22).
 
+**Giants** · Wraith Knight, Dusk Wyrm, Hollow Gaze and Veiled Seraph use their damage only for the light attack between heavies (BUG-02). On the old road it is 5× an ordinary foe's (`bossMight`) and other bosses' 1.3×. A region uses its own mini-boss or gate damage instead, so tune those four when their regions are built.
+
 **Gate test** · Over at least 12 seeds, an on-curve hero loses the first try in most runs and the median win comes on try 2–5, with respec, gear or levels between tries. A strong, dodging player may win first time.
 
 ### Boss schedule in regions 1–2
@@ -236,11 +263,11 @@ In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/ene
 | At | Boss | Height | Health | Damage | XP | First-try wins, dodges half | Median try |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 500 m | Iron Boar | 2.0 | 320 | 14 | 250 | 12 of 12 | 1 |
-| 1 km | Gale Chimera | 2.4 | 1,220 | 45 | 1,220 | 5 of 12 | 2 |
-| 2 km, gate | Ogre Brute | 3.0 | 4,000 | 266 | 1,600 | 0 of 12 | 4 |
-| 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
+| 1 km | Gale Chimera | 2.4 | 450 | 14 | 1,220 | 12 of 12 | 1 |
+| 2 km, gate | Ogre Brute | 3.0 | 1,600 | 80 | 1,600 | 11 of 12 | 1 |
+| 2.5 km | Siege Tortoise | 3.4 | 1,600 | 42 | 1,664 | 12 of 12 | 1 |
 | 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
-| 4 km, gate | Orc Warchief | 5.0 | 7,616 | 389 | 2,464 | 4 of 12 | 2.5 |
+| 4 km, gate | Orc Warchief | 5.0 | 4,400 | 260 | 2,464 | 9 of 12 | 1 |
 
 Same runs, first-try wins and median try of the other heroes:
 
@@ -250,12 +277,117 @@ Same runs, first-try wins and median try of the other heroes:
 | Never dodges | 11, 1 | 0, 6.5 | 0, 3 | 11, 1 | 12, 1 | 0, 9.5 (2 never won) |
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
-- **Both gates pass the gate test** for the hero on the curve, the one who dodges half.
-- **1 km was still too soft with Gale Chimera's old power** (1.48): 16 first-try wins in 36 runs. At 1.7 it is 12 in 36, so two runs in three need another try.
-- **The mini-bosses at 2.5 and 3 km are easy.** Nearly every hero wins first time.
-- **The 4 km gate is a hard wall for a hero who never dodges.** Two of 12 runs gave up there.
+- **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km and BUG-16 softened 4 km.
+- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1, 2, 2.5 and 4 km numbers. The table of other heroes is from before those changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
+
+| 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
+|---|---:|---:|
+| First-try wins | 0 | 9 |
+| Won by the second try | 0 | 11 |
+| Never won in 12 tries | 6 | 0 |
+| Boss health left after a lost first try, median | 81% | 16% |
+| Seconds to win | 35 | 27 |
+
+- **The 2 km gate was softened next (BUG-15, 2026-12-22).** It had become the wall for that person. Same `person` hero, XP unchanged. The gate stays harder than 1 km, where 28 of 36 win first time and 34 by the third try:
+
+| 2 km gate, person | 4,000 health, 266 damage, 12 seeds | 1,600 health, 80 damage, 36 seeds |
+|---|---:|---:|
+| First-try wins | 0 | 10 |
+| Won by the third try | 0 | 28 |
+| Never won in 12 tries | 10 | 0 |
+| Boss health left after a lost first try, median | 94% | 62% |
+| Seconds to win | 44 | 25 |
+
+- **A steadier dodger now passes 2 km first time.** Dodging half wins 11 of 12 first tries, so the gate test no longer holds there. Never dodging wins 8 of 12.
+- **The 4 km gate was softened the same way (BUG-16, 2026-12-22).** Same `person` hero, XP unchanged. Seeds 1 to 12 before and 1 to 72 after, counting only runs that reach it:
+
+| 4 km gate, person | 7,616 health, 389 damage, 11 runs | 4,400 health, 260 damage, 66 runs |
+|---|---:|---:|
+| First-try wins | 0 | 19 |
+| Won by the third try | 0 | 46 |
+| Never won in 12 tries | 5 | 0 |
+| Boss health left after a lost first try, median | 68% | 40% |
+| Seconds to win | 33 | 28 |
+
+- **The same 72 seeds at the other bosses, before BUG-18.** The gate was level with 2 km and harder than 3 km. Siege Tortoise at 2.5 km was the hardest of the four and stopped some runs:
+
+| Person, 72 seeds | Runs | First try | By the third | Never won | Median try |
+|---|---:|---:|---:|---:|---:|
+| 2 km gate | 72 | 20 | 50 | 0 | 2 |
+| 2.5 km | 72 | 7 | 28 | 6 | 4 |
+| 3 km | 66 | 27 | 56 | 0 | 2 |
+| 4 km gate | 66 | 19 | 46 | 0 | 3 |
+
+- **The 2.5 km boss was softened too (BUG-18, 2026-12-22).** Same `person` hero, XP unchanged. Seeds 1 to 36 before and 1 to 144 after. At 1 km the same 144 runs win 105 first tries and 142 by the third, so 2.5 km stays harder:
+
+| 2.5 km boss, person | 2,057 health, 83 damage, 36 seeds | 1,600 health, 42 damage, 144 seeds |
+|---|---:|---:|
+| First-try wins | 3 | 60 |
+| Won by the third try | 16 | 115 |
+| Never won in 12 tries | 3 | 0 |
+| Most tries needed by a winner | 12 | 8 |
+
+- **After BUG-18, seeds 1 to 72 at the later bosses.** 3 km: 27 first tries, 54 by the third, 1 never. 4 km gate: 71 runs, 24 first tries, 42 by the third, 0 never. The other four heroes, 12 seeds each, all beat 2.5 km by the third try.
+- **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
+- **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
 - **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
+
+### Bot matrix, 0 to 4 km (REG-09)
+
+Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, after BUG-02 to BUG-18, so with the softer bosses, the short dodge flash and the 250 m death setback. The `tank` row was measured again after BUG-19. These are the current numbers; the boss tables above are from single tickets. The [heroes](../../tests/README.md#fresh-campaign-profiles) are in the bot guide. Boss cells are first-try wins, then wins by the third try, of 24:
+
+| Hero | Past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km | 2 km gate | 2.5 km | 3 km | 4 km gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `person`, human-like | 24 | 38, 46 | 10 | 18, 23 | 7, 21 | 10, 17 | 11, 17 | 7, 12 |
+| Dodges half | 24 | 14, 41 | 0 | 24, 24 | 21, 24 | 24, 24 | 22, 24 | 17, 23 |
+| Same, two taps a second | 24 | 16, 41 | 0 | 24, 24 | 17, 24 | 23, 24 | 23, 24 | 20, 23 |
+| Dodges a quarter | 24 | 15, 40 | 1 | 19, 24 | 20, 24 | 20, 24 | 20, 24 | 13, 23 |
+| Never dodges | 24 | 20, 43 | 4 | 8, 23 | 18, 22 | 16, 24 | 18, 23 | 11, 21 |
+| No points or gear, dodges half | 24 | 24, 39 | 7 | 11, 24 | 7, 20 | 13, 24 | 14, 24 | 0, 15 |
+| Dodges everything | 24 | 13, 41 | 0 | 24, 24 | 24, 24 | 24, 24 | 24, 24 | 24, 24 |
+| `power`, dodges half | 24 | 10, 42 | 1 | 24, 24 | 22, 24 | 24, 24 | 21, 24 | 9, 19 |
+| `flurry`, dodges half | 24 | 14, 40.5 | 0 | 23, 24 | 22, 24 | 23, 24 | 24, 24 | 21, 24 |
+| `tank`, dodges half, since BUG-19 | 24 | 21, 41 | 0.5 | 23, 24 | 20, 24 | 22, 24 | 18, 24 | 6, 16 |
+
+- **Regions 1 and 2 are playable for every hero.** All 240 runs pass 4 km and beat every boss, in 11 tries at most.
+- **The human-like hero needs a median of 1, 2, 2, 2 and 3.5 tries** at 1, 2, 2.5, 3 and 4 km. The 4 km gate is the hardest, as intended, and at the edge of "about three tries". BUG-18 had 42 of 71 by the third try there, so it stays as it is.
+- **No cliff at 4 km.** The hero who dodges half takes 1.35 s per kill before the gate and 1.49 s after (×1.10). At 2 km it falls from 3.09 to 1.49 s.
+- **A nearly pure defence build was a trap until BUG-19.** `tank` puts its first 20 points in Vitality and then buys Guard and Leech. It dealt so little damage that it took 119 minutes, died 26 times and 3 of 24 runs stopped at 2.5 or 3 km. Vitality above Strength now adds some damage. At 0.4 Strength a point 1 of 24 still stuck at the 4 km gate, at 0.45 none.
+- **Bosses cause most deaths.** Ordinary foes cause 1 of 26 for the hero who dodges half, but 123 of 330 for the human-like one.
+- **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
+- **Runs repeat exactly.** Four runs played twice came out identical.
+
+## World boss chapter, from 25 km
+
+In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.js)). The numbers are proposed. Fifteen chapter bosses stand between 25.5 and 35 km, with one ordinary boss in each 2 km block. The [live route](endgame-expansion.md#live-route-through-r5) lists every crossing.
+
+| Road | World boss at its end | Health | Damage | XP | World boss health / damage |
+|---|---|---:|---:|---:|---|
+| 25–27 km | Colossus | 20,000 | 235 | 490 | 800,000 / 5,358 |
+| 27–29 km | World Serpent | 28,000 | 268 | 568 | 868,000 / 5,465 |
+| 29–31 km | Living Mountain | 39,200 | 305 | 659 | 1,254,400 / 6,230 |
+| 31–33 km | Eternal King | 54,880 | 348 | 765 | 1,811,040 / 7,311 |
+| 33–35 km | Abyssal One | 76,832 | 397 | 887 | 2,612,288 / 8,573 |
+| 35–37 km | W6 | 107,565 | 452 | 1,029 | not built |
+| 37–39 km | W7 | 150,591 | 516 | 1,194 | not built |
+| 39–41 km | W8 | 210,827 | 588 | 1,385 | not built |
+| from 41 km | W9, then every foe after it | 295,158 | 670 | 1,606 | not built |
+
+- **Each row** is ×1.4 health, ×1.14 damage and ×1.16 XP over the last, about the pace per kilometre of the regions. The first is one gentle step above region 9.
+- **World bosses** use the gate multipliers, all other bosses there the mini-boss ones. The plate is extra.
+- **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder join region 3 with REG-10b.
+- **Until regions 3–9 are converted there is a drop at 25 km.** The old scaling climbs up to there, so ordinary foes just before it have many times the health of those just after.
+
+**Tested on the finished road** · `REGION_TRIAL=1 REGION_END=35600`: the proposed table to 25 km, then the real chapter. The `half` hero, four seeds, all reach 35.6 km:
+
+| | 25 km | 27 km | 29 km | 31 km | 33 km | 35 km |
+|---|---:|---:|---:|---:|---:|---:|
+| Level | 261 | 270 | 282 | 291 | 304 | 320 |
+| Seconds to kill an ordinary foe, next 500 m | 0.8 | 0.6 | 0.7 | 1.0 | 1.5 | 2.0 |
+
+- **The steps are gentle, but the bosses are not walls.** Nobody died after 25 km. World bosses took up to about 80 s. The hero arrives about 50 levels above the plan and already wins the later region gates first time, so REG-22 should judge the chapter after those regions are tuned.
+- The `mash` and `person` heroes stop before 5 km in the trial, which still has the first bosses from before they were softened. They say nothing about the chapter.
 
 ## Ranks
 
@@ -268,6 +400,6 @@ Same runs, first-try wins and median try of the other heroes:
 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
+- The first 4 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 4 km.
 - Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above region 2. It is 2,000 m: at 4 km they read 2 km. The 1,500 m that REG-00 suggested came out at ×1.6 to ×1.9 kill time, against ×1.3 to ×1.5 now. Boss stats and route tiers use the shorter distance too. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.

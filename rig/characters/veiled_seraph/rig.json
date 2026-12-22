@@ -207,6 +207,11 @@
       58
     ]
   },
+  "light": {
+    "name": "WING BUFFET",
+    "wind": {"pinion_far": [-26, -4, -6], "quills_far": [-20, -4, -6], "pinion": [14, 0, -6], "quills": [10, 0, -6], "robe": [-2, 0, -6], "veil": [-2, 0, -6], "halo": [-2, 0, -6], "pauldron": [0, 0, -6], "glaive": [0, 0, -6]},
+    "hit": {"pinion_far": [82, 14, 18], "quills_far": [46, 12, 16], "pinion": [-10, 4, 10], "quills": [-8, 4, 10], "robe": [4, 4, 10], "veil": [3, 4, 10], "halo": [4, 4, 10], "pauldron": [3, 4, 10], "glaive": [-10, 4, 10]}
+  },
   "draw_order": [
     "pinion_far",
     "quills_far",
@@ -220,7 +225,7 @@
   ],
   "combat": {
     "family": "veiled_seraph",
-    "unlock": 15000,
+    "unlock": 14500,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,
