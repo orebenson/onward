@@ -1,6 +1,13 @@
 import math,random,os
 O=lambda k,d:os.environ.get(k,d)
+from functools import partial
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools'))
 from vec import *
+
+leaf=partial(leaf,mid=O('mid','0')=='1')
+culm_plate=partial(culm_plate,band=O('band','#1b4f7c'),hi=float(O('hi','2.6')))
 # palettes: shade, base, light
 TEAL=('#103c60','#23898c','#6fd9b4');DEEP=('#0b1a33','#25609a','#5fb4d0');STRAW=('#9a5a2a','#dfa845','#ffeaa0');SEED=('#5b2a3c','#96485a','#d98a78')
 OLIVE=('#2c5a3c','#5f9a3a','#c2e660');MOSS=('#122a24','#43824a','#96cc5c');BARK=('#5c3329','#9a6238','#dca55f');BELLY=('#8d6a3a','#cfae5c','#f6e6a2')
@@ -25,20 +32,6 @@ def culm(p,pts,w,pal,nodes=(),cut=None,ink=2.6):
     if cut:
         (x,y),(u,v)=c[-1],c[-3];a=math.degrees(math.atan2(y-v,x-u))+90;r=w[-1]/2
         p.fill(ell(x,y,r+.9,r*.55+.7,a),INK);p.fill(ell(x,y,r-.2,r*.42,a),pal[2]);p.fill(ell(x+.3,y+.3,r-1.4,r*.26,a),DARK)
-def leaf(p,pts,w,pal,ink=2.6,notch=None):
-    c=sample(pts,8);d=tube(pts,[w*.45,w,w*.8,.3],False)
-    p.cel(d,pal,s=(1.5,1.2),h=(.9,.6),ink=ink,inside=S(c[2:-6],INK if O('mid','0')=='1' else pal[0],1.5 if O('mid','0')=='1' else 2.3))
-    if notch:p.fill(poly(notch),INK)
-def braid(p,pts,w,pal,strands=3,turns=3,ink=2.6):
-    """Twisted fibre rope. The strands really cross instead of sitting side by side."""
-    p.cel(tube(pts,[w,w],True),pal,s=(1.4,1.1),h=(.9,.6),ink=ink)
-    c=sample(pts,14);m=len(c)
-    step=1.45*m/(turns*strands)
-    k=step/2
-    while k<m-2:
-        i=int(k);x,y=c[i];a=c[max(0,i-2)];b=c[min(m-1,i+2)];dx,dy=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dy) or 1;ux,uy=dx/l,dy/l;r=w/2-.4
-        p.ln([(x+uy*r-ux*1.9,y-ux*r-uy*1.9),(x+ux*.4,y+uy*.4),(x-uy*r+ux*1.9,y+ux*r+uy*1.9)],INK,1.4);k+=step
-
 # ================= BED, BACK: standing hollow reeds =================
 p=new('stalks',(34,168),'roots')
 leaf(p,[(16,166),(2,140),(-6,124),(-18,120)],8,OLIVE)
@@ -67,16 +60,6 @@ def far_seg(name,A,B,w,i,parent):
     return p,f,L,a,b
 def smoothseg(f,a,b,L,e0,e1):
     return cat([f(-e0,0),f(-e0*.7,a*.36),f(0,a/2),f(L*.5,(a+b)/4),f(L,b/2),f(L+e1*.7,b*.36),f(L+e1,0),f(L+e1*.7,-b*.36),f(L,-b/2),f(L*.5,-(a+b)/4),f(0,-a/2),f(-e0*.7,-a*.36)])
-def culm_plate(p,f,L,a,b,s0,s1,pal,t1=.12,chip=None,ink=3):
-    r=lambda s:(a+(b-a)*max(0,min(L,s))/L)/2
-    edge=[f(s0,-r(s0)*1.0,1),f(s0-1.6,-r(s0)*.45),f(s0+.4,r(s0)*t1,1)]
-    side=[f((s0+s1)/2,r((s0+s1)/2)*(t1+.16)),f(s1,r(s1)*t1,1)]
-    if chip:side=[f(s0+(s1-s0)*.42,r(s0)*(t1+.12),1),f(s0+(s1-s0)*.52,r(s0)*(t1-.22),1),f(s0+(s1-s0)*.64,r(s0)*(t1+.14),1)]+side[1:]
-    d=cat(edge+side+[f(s1+2.2,-r(s1)*.5),f(s1-.6,-r(s1)*1.12,1),f((s0+s1)/2,-r((s0+s1)/2)*1.2)])
-    fib=''
-    for t in (-.78,-.46,-.14):fib+=S([f(s0+2.6+abs(t)*2,r(s0)*t),f((s0+s1)/2,r((s0+s1)/2)*(t-.03)),f(s1-2.4-abs(t+.4)*4,r(s1)*t)],pal[0],1)
-    fib+=F(cat([f(s0-3,-r(s0)*.34,1),f((s0+s1)/2,-r(s0)*.40),f(s1+3,-r(s1)*.32,1),f(s1+3,r(s1)*.4,1),f(s0-3,r(s0)*.4,1)]),O('band','#1b4f7c'))+S([f(s0-3,-r(s0)*.34),f((s0+s1)/2,-r(s0)*.40),f(s1+3,-r(s1)*.32)],INK,1.6)
-    p.cel(d,pal,(2,1.4),(float(O('hi','2.6')),1.2),ink,fib)
 def node_ring(p,f,s,a,pal,k=1.0):
     d=cat([f(s-2.4,-a*.60*k,1),f(s-3.4,-a*.2*k),f(s-2.2,a*.2*k,1),f(s+1.4,a*.24*k,1),f(s+.8,-a*.2*k),f(s+2,-a*.62*k,1)])
     p.cel(d,pal,(1.5,.9),(1,.7),2.4)
@@ -222,14 +205,10 @@ def skirt(p,top,bot,mem,n,seed):
 skirt(p,[(47,136),(60,140),(74,143),(84,139)],[(32,150),(50,157),(70,160),(92,154)],SACF,[(.3,.12,-.9,6)],2)
 # ================= NEAR HYDRA: stout neck of bark vertebrae =================
 NJ=[J['reed_near'],J['near1'],J['near2'],J['skull_near']];NN=['reed_near','near1','near2'];NW=[(40,37),(37,34),(34,31)]
-def spine(p,f,s,t,h,w=9):
-    """Raised vertebral spur seated in a socket."""
-    p.fill(ell(*f(s,t+1.5),w*.62,3.6,math.degrees(math.atan2(f.u[1],f.u[0]))),INK)
-    p.cel(cat([f(s-w*.45,t+2,1),f(s-w*.2,t-h*.5),f(s+w*.35,t-h,1),f(s+w*.42,t-h*.4),f(s+w*.5,t+2,1)]),BONE,(1.6,1.4),(.9,.7),2.6,S([f(s+w*.1,t-h*.6),f(s+w*.2,t)],BONE[0],1.1))
 for i in range(3):
     f=Frame(NJ[i],NJ[i+1]);L=f.L;a,b=NW[i];r=lambda s:(a+(b-a)*max(0,min(L,s))/L)/2
     p=new(NN[i],NJ[i],'roots' if i==0 else NN[i-1])
-    for s,h in [[(4,11),(17,14)],[(3,13),(17,16)],[(4,14),(18,11)]][i]:spine(p,f,s,-r(s)+1,h,10)
+    for s,h in [[(4,11),(17,14)],[(3,13),(17,16)],[(4,14),(18,11)]][i]:spine(p,f,s,-r(s)+1,h,BONE,10)
     p.cel(smoothseg(f,a*.94,b*.94,L,9,8),MOSS,(3.5,2),(1.6,1))
     # two lapped bark plates, the lower one chipped to show pale heartwood
     for k,(s0,s1) in enumerate([(-6,L*.45),(L*.3,L+5)]):

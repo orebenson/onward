@@ -72,3 +72,35 @@ def ell(x,y,a,b,rot=0):
     for k in range(24):
         q=k*math.tau/24;X,Y=a*math.cos(q),b*math.sin(q);p.append((x+X*math.cos(t)-Y*math.sin(t),y+X*math.sin(t)+Y*math.cos(t)))
     return poly(p)
+
+def leaf(p,pts,w,pal,ink=2.6,notch=None,*,mid=False):
+    c=sample(pts,8);d=tube(pts,[w*.45,w,w*.8,.3],False)
+    p.cel(d,pal,s=(1.5,1.2),h=(.9,.6),ink=ink,inside=S(c[2:-6],INK if mid else pal[0],1.5 if mid else 2.3))
+    if notch:p.fill(poly(notch),INK)
+
+def braid(p,pts,w,pal,strands=3,turns=3,ink=2.6):
+    """Twisted fibre rope. The strands really cross instead of sitting side by side."""
+    p.cel(tube(pts,[w,w],True),pal,s=(1.4,1.1),h=(.9,.6),ink=ink)
+    c=sample(pts,14);m=len(c)
+    step=1.45*m/(turns*strands)
+    k=step/2
+    while k<m-2:
+        i=int(k);x,y=c[i];a=c[max(0,i-2)];b=c[min(m-1,i+2)];dx,dy=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dy) or 1;ux,uy=dx/l,dy/l;r=w/2-.4
+        p.ln([(x+uy*r-ux*1.9,y-ux*r-uy*1.9),(x+ux*.4,y+uy*.4),(x-uy*r+ux*1.9,y+ux*r+uy*1.9)],INK,1.4);k+=step
+
+
+def culm_plate(p,f,L,a,b,s0,s1,pal,t1=.12,chip=None,ink=3,*,band='#1b4f7c',hi=2.6):
+    r=lambda s:(a+(b-a)*max(0,min(L,s))/L)/2
+    edge=[f(s0,-r(s0)*1.0,1),f(s0-1.6,-r(s0)*.45),f(s0+.4,r(s0)*t1,1)]
+    side=[f((s0+s1)/2,r((s0+s1)/2)*(t1+.16)),f(s1,r(s1)*t1,1)]
+    if chip:side=[f(s0+(s1-s0)*.42,r(s0)*(t1+.12),1),f(s0+(s1-s0)*.52,r(s0)*(t1-.22),1),f(s0+(s1-s0)*.64,r(s0)*(t1+.14),1)]+side[1:]
+    d=cat(edge+side+[f(s1+2.2,-r(s1)*.5),f(s1-.6,-r(s1)*1.12,1),f((s0+s1)/2,-r((s0+s1)/2)*1.2)])
+    fib=''
+    for t in (-.78,-.46,-.14):fib+=S([f(s0+2.6+abs(t)*2,r(s0)*t),f((s0+s1)/2,r((s0+s1)/2)*(t-.03)),f(s1-2.4-abs(t+.4)*4,r(s1)*t)],pal[0],1)
+    fib+=F(cat([f(s0-3,-r(s0)*.34,1),f((s0+s1)/2,-r(s0)*.40),f(s1+3,-r(s1)*.32,1),f(s1+3,r(s1)*.4,1),f(s0-3,r(s0)*.4,1)]),band)+S([f(s0-3,-r(s0)*.34),f((s0+s1)/2,-r(s0)*.40),f(s1+3,-r(s1)*.32)],INK,1.6)
+    p.cel(d,pal,(2,1.4),(hi,1.2),ink,fib)
+
+def spine(p,f,s,t,h,pal,w=9):
+    """Raised vertebral spur seated in a socket."""
+    p.fill(ell(*f(s,t+1.5),w*.62,3.6,math.degrees(math.atan2(f.u[1],f.u[0]))),INK)
+    p.cel(cat([f(s-w*.45,t+2,1),f(s-w*.2,t-h*.5),f(s+w*.35,t-h,1),f(s+w*.42,t-h*.4),f(s+w*.5,t+2,1)]),pal,(1.6,1.4),(.9,.7),2.6,S([f(s+w*.1,t-h*.6),f(s+w*.2,t)],pal[0],1.1))

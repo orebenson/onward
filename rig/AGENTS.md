@@ -23,7 +23,7 @@ Use [ART-00 at R5](../docs/game-design.md#art-00-baseline-at-r5) as the control.
 | [Frost Wyrm](characters/frost_wyrm/source/wyrm.mjs) | A flat blue point becomes a fan of overlapping ice blades. The raised tail clears the lane before the rake. The jaw opens around a tongue and rows of fitted teeth as frost gathers and releases. Use the jaw hinge and throat for interruptible breath. | 26.4 / 43.7% → 63.9 / 83.2% | 8.5 → 16.0, 13.8 → 16.8 |
 | [The Colossus](characters/the_colossus/source/motion.mjs) | The old diamond on a flat band is now a seal repeated below broken steps, over segmented fingers and above the heart. The planted foot lifts, the wrist turns with the sweep and the jaw hinges under the eye beam. The broken shell stays open during collapse. Use the staged joints for contact and damage swaps for the reveal. | 44.0 / 68.8% → 63.9 / 88.7% | 13.4 → 13.2, 27.0 → 10.9, 11.0 → 13.6, 10.5 → 20.4 |
 
-Reproduce with seed 17 and the [bot harness](../tests/bot.mjs). Hold a starter at 15 km in an empty lane, place Hydra at hero reach minus two and set each chapter phase to its HP threshold. Wait for close images. Sample the first attack at 2, 32, 62, 85, 100, 110, 125 and 145 percent of windup, including the 62% baseline still. Compare the chapter reveals 36 updates of 1/30 s after defeat. Use worldOne, firstBlock and behemoth for live timing checks.
+Reproduce with seed 17 and the [bot harness](../tests/bot.mjs). Hold a starter at 15 km in an empty lane, place Hydra at hero reach minus two and set each chapter phase to its HP threshold. Wait for close images. Sample the first attack at 2, 32, 62, 85, 100, 110, 125 and 145 percent of windup, including the 62% baseline still. Compare the chapter reveals 36 updates of 1/30 s after defeat. Use reedFoes, worldOne, firstBlock and behemoth for live timing checks.
 
 For the CPU sample, use Chromium software Canvas at the same viewport, five warmup draws and 30 measured draws cycling through 62–81% of windup with a one-pixel readback per draw. Divide the change in Chromium Performance.ThreadTime by 30. This measures renderer thread work on the cloud host. Handset frame rate remains unverified. Profile the Wyrm tail (+7.5 ms) and Colossus heart (+9.9 ms) on device before using their costs as a target.
 
@@ -31,7 +31,9 @@ Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from
 
 ## Keep the art scripts (owner)
 
-Keep the script that draws a creature in `characters/<id>/source/` and commit it. Start from the Reed Hydra's: `source/vec.py` (curves, tubes and fill helpers) and `source/art.py` (leaves, braids, plates and spines). Reuse these shapes before writing new ones. No hardcoded paths. `build.py` overwrites `parts/` and `rig.json`, and has not been rerun since it was restored, so check the diff after running it. ART-06 moves the shared helpers to `tools/`.
+Keep the drawing script in `characters/<id>/source/` and commit it. Reuse [tools/vec.py](tools/vec.py) for curves, tubes, fills, leaves, braids, plates and spines. See [Reed Hydra](characters/reed_hydra/source/art.py) for importing the helpers relative to the repository and supplying a creature's own palette and bone frames.
+
+Run the Hydra builder from `rig/characters/reed_hydra/source/` with `python build.py ..` in a disposable checkout. It overwrites parts and rig.json and leaves intermediate SVG data and rasters in the working directory. It needs Pillow, NumPy, Node and Playwright. Set `CHROMIUM` to a local executable when using system Chromium. Compare parsed rig data and decoded RGBA pixels against the originals before bringing changes back.
 
 ## Choose a template
 
