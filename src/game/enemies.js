@@ -198,9 +198,9 @@ const REGIONS=[
     bosses:{17000:"dune_serpent",18000:"cinder_basilisk",19000:"ember_drake"},
     effects:{},affixes:3}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14, 15, 17 and 18 km.
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18 and 19 km.
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
-  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824],13000:[24000,840,7616],16000:[17000,490,10492],19000:[29000,620,13068]}}; // 1, 2, 2.5, 4, 7, 10, 13, 16 and 19 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
+  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824],13000:[24000,840,7616],16000:[17000,490,10492]}}; // 1, 2, 2.5, 4, 7, 10, 13 and 16 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.

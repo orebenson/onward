@@ -566,7 +566,7 @@ function areas() {
   for (const [id,b] of Object.entries(worldRig.waiting)) check(!worldRig.route.includes(id) && !biomes.includes(b) && !worldRig.opening.some(a=>a.biome === id), "Waiting area on the road " + id);
   const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d), END = REGIONS.at(-1).end;
-  const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
+  const roll = () => [...new Set(Array.from({length:600}, ()=>enemyRig(false)))].sort().join();
   const expected = (name, d) => {
     if (d < END) return [...new Set(REGION_POOLS.findLast(p=>d >= p.from).foes)].sort().join();
     const local = unlocked(d).filter(id=>AREA_FOES[name].includes(id));
@@ -604,11 +604,11 @@ function areas() {
   }
   check(names.slice(0,20).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Mire Hollow,Toadstool Deep,Briarheart,Twilight Grotto,Gravemoor,Ossuary Deep,Frostpeak,Whalebone Bay,Jotun Hold,Stormbreak Coast,The Sunken Crown,Siren Shallows,Amber Reach,Cinder Wastes,Slagworks,Starfall Expanse" && road.slice(0,20).join() === "1000,".repeat(19)+"120", "Opening road " + names.slice(0,20) + " " + road.slice(0,20));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
-  const reach = AREA_FOES["Amber Reach"];
-  delete AREA_FOES["Amber Reach"];
+  const reach = AREA_FOES["Starfall Expanse"];
+  delete AREA_FOES["Starfall Expanse"];
   G.dist = END+30;
   check(roll() === unlocked(G.dist).sort().join(), "Unmapped area lost the general pool");
-  AREA_FOES["Amber Reach"] = reach;
+  AREA_FOES["Starfall Expanse"] = reach;
 
   // Walk the real spawner, clearing each finished wave. Regions are logged per stretch and later road per area, with
   // chapter bosses and field foes aside.
@@ -690,7 +690,7 @@ async function signatures() {
   SIGNATURE_EVERY = chosen;
   for (const t of Object.values(trial)) check(t.first >= SIGNATURE_FROM && t.first < length+blend/2, "First stretch missed " + t.first);
   check(Object.values(trial[chosen].perArea).every(n=>n), "Area without its signature");
-  check(Object.values(trial).every(t=>t.inRegions >= 61 && t.inRegions <= 66), "Regions show one per 200 m: " + Object.values(trial).map(t=>t.inRegions));
+  check(Object.values(trial).every(t=>t.inRegions >= 75 && t.inRegions <= 82), "Regions show one per 200 m: " + Object.values(trial).map(t=>t.inRegions));
   check(!trial[chosen].emptyFirstLoop.length, "First loop skipped " + trial[chosen].emptyFirstLoop);
 
   aside(false);
@@ -1203,7 +1203,7 @@ function chapterSave() {
   Object.assign(G,{dist:16010,nextBoss:nextBossAt(16010),enemies:[],shots:[],moon:0,dead:0});
   spawnEncounter(0);
   const old=G.enemies[0];
-  check(G.nextBoss===17000&&old.rig==="the_colossus"&&old.chapterKey==="W1"&&old.chapterAt===16000&&old.maxHp!==regionStats(old.rig,old.p,27000,"boss")[0],"Old pending boss");
+  check(G.nextBoss===16500&&old.rig==="the_colossus"&&old.chapterKey==="W1"&&old.chapterAt===16000&&old.maxHp!==regionStats(old.rig,old.p,27000,"boss")[0],"Old pending boss");
   killEnemy(old);G.reveal=null;lootFlush();S=load();
   check(S.chapter.cleared===4&&!S.chapter.pending&&S.chapter.last===16000&&S.chapter.marks===12&&S.look.armour==="titan"&&milestoneMet(STAT.giantpalm),"Old chapter win");
   check(nextBossAt(15990)===16500&&!chapterBoss(16500)&&!chapterBoss(25000)&&chapterBoss(25500)==="frost_wyrm","The chapter goes on at 25.5 km");
@@ -5034,7 +5034,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   };
   const spend=()=>{
     while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
-      const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0];
+      const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0]
+        ??STATS.filter(s=>s.kind==="stat"&&S.stats[s.id]<s.cap&&Object.entries(s.req||{}).every(([k,n])=>S.stats[k]>=n)).sort((a,b)=>S.stats[a.id]-S.stats[b.id])[0]?.id; // all four full at about level 80: whichever open stat has the least
       if(!id||!step(id,1))return;
     }
     while(free()){
@@ -5068,7 +5069,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     const b=band();kill(e);if(!e.dead)return;b.kills++;
     if(e.plain){b.n++;b.aim+=e.aim||0;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
   };
-  die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),boss:G.enemies.find(e=>e.boss)?.rig,lvl:S.lvl});fall()};
+  die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),killer,boss:G.enemies.find(e=>e.boss)?.rig,foes:G.enemies.filter(e=>!e.dead).map(e=>e.rig+(e.elite?"*":"")),lvl:S.lvl});fall()};
   const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
   mark();
   let frame=0;
