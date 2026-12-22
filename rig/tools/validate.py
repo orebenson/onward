@@ -326,7 +326,7 @@ anatomy={
  'lantern_eel':{'reed_far','roots','reed_near','reeds'},
  'reef_widow':{'mantle','face','shoulder','wrist','hook','hip0','hip1','hip2','hip3','leg0','leg1','leg2','leg3'},
  'astral_ram':{'hind','fore','hump','head'},
- 'coil_archer':{'coils','torso','hood','bow','draw'},
+ 'coil_archer':{'coils','torso','hood','bow','draw','elbow','fingers','upper','lower','arrow','cord_upper','cord_lower'},
  'root_ox':{'hind','fore','hump','head'},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','elbow','arm_far','pick','grip_near','grip_far'},
  'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
