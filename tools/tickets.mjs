@@ -41,9 +41,12 @@ const order = (a, b) => a.rank - b.rank || bug(a) - bug(b) || b.unblocks - a.unb
 const met = t => t.needs.every(n => tickets.get(n)?.state === 'Complete');
 const ready = all.filter(t => t.state === 'Open' && met(t)).sort(order);
 const owner = all.filter(t => t.state === 'Owner' && met(t)).sort(order);
-// Skip anything stuck behind paused work.
-const stuck = t => t.state === 'Paused' || (live(t) && t.needs.some(n => tickets.has(n) && stuck(tickets.get(n))));
-const later = errors.length ? [] : all.filter(t => t.state === 'Open' && !met(t) && !stuck(t)).sort(order);
+// Work the queue on paper to show the real order. Anything behind paused or owner tickets never comes up.
+const finished = new Set(all.filter(t => t.state === 'Complete').map(t => t.id)), later = [];
+for (let next; (next = all.filter(t => t.state === 'Open' && !finished.has(t.id) && t.needs.every(n => finished.has(n))).sort(order)[0]);) {
+  finished.add(next.id);
+  if (!ready.includes(next)) later.push(next);
+}
 
 const active = all.filter(t => t.state !== 'Retired');
 const done = active.filter(t => !live(t));
@@ -60,15 +63,15 @@ out.push('', '**Waiting for the owner**', '', ...(owner.length ? list(owner) : [
 out.push('', '**After those** · ' + (later.slice(0, 8).map(t => t.id).join(', ') || 'None') + '.');
 console.log(out.join('\n'));
 
-// Interrupted work is a pushed backup branch whose ticket is unfinished.
+// Interrupted work is a pushed ticket branch. backup/ is the prefix used before 2026-12-22 whose ticket is unfinished.
 try {
-  const refs = execSync("git for-each-ref --format='%(refname:lstrip=4)|%(committerdate:relative)|%(contents:subject)' refs/remotes/origin/backup", {encoding: 'utf8'});
+  const refs = execSync("git for-each-ref --format='%(refname:lstrip=3)|%(committerdate:relative)|%(contents:subject)' refs/remotes/origin/feature refs/remotes/origin/backup", {encoding: 'utf8'});
   const held = refs.split('\n').filter(Boolean).map(r => r.split('|')).filter(([name]) => {
-    const key = name.toLowerCase().replace(/^([a-z]+-\d+[a-z]?)-\d+$/, '$1');
+    const key = name.toLowerCase().replace(/^\w+\//, '').replace(/^([a-z]+-\d+[a-z]?)-\d+$/, '$1');
     return all.some(t => live(t) && t.id.toLowerCase() === key);
   });
   console.log('\nInterrupted or claimed work (after git fetch origin --prune)\n');
-  console.log(held.length ? held.map(([n, when, subject]) => `- backup/${n}, last push ${when}: ${subject}`).join('\n') : 'None.');
+  console.log(held.length ? held.map(([n, when, subject]) => `- ${n}, last push ${when}: ${subject}`).join('\n') : 'None.');
 } catch { console.log('\nCould not read git branches.'); }
 
 if (errors.length) { console.error('\nProblems in docs/tickets.md\n' + errors.join('\n')); process.exit(1); }
