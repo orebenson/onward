@@ -35,11 +35,13 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
+- **Old saves (REG-19, agent decision, owner asked not to be consulted).** An old hero stays at the distance, level and gear they saved, in the converted world, with no reset or refund. Graves open where they lie. A chapter boss already pending keeps its saved distance until it is beaten, even after the chapter moves.
 - **Blood Moon (owner, 2026-12-22).** It keeps its tougher enemies (health ×1.3, damage ×1.2), a temporary exception to fixed stats.
 - **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
 - **Area variety (2026-12-22, recommended option taken: the owner asked not to be questioned).** New long areas shift their palette and scenery halfway and have one landmark in the middle. Thornwood's new areas are the first. Older areas stay as they are.
 - **Crypt art (2026-12-22, recommended option taken, same).** Its new areas are Gravemoor and Ossuary Deep. Its new enemies are the Crypt Bat, Gravedigger, Candle Wight and Pallbearer. Green soulfire marks the region. Names and looks can still change.
+- **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
 - **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.

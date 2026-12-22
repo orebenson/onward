@@ -14,7 +14,10 @@
     {"biome": "briarheart", "length": 1000},
     {"biome": "crystal", "length": 1000},
     {"biome": "gravemoor", "length": 1000},
-    {"biome": "ossuary", "length": 1000}
+    {"biome": "ossuary", "length": 1000},
+    {"biome": "tundra", "length": 1000},
+    {"biome": "whalebone", "length": 1000},
+    {"biome": "jotun", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -81,7 +84,9 @@
         "cathedral",
         "catacomb",
         "capridge",
-        "thorncrown"
+        "thorncrown",
+        "iceberg",
+        "jotunfort"
       ]
     },
     "grove": {
@@ -122,7 +127,17 @@
         "bramble",
         "giantrose",
         "briargate",
-        "hearttree"
+        "hearttree",
+        "whaleribs",
+        "longship",
+        "floe",
+        "fishrack",
+        "leviathanskull",
+        "stavehall",
+        "runestone",
+        "coldfire",
+        "jotunhead",
+        "jotunking"
       ]
     },
     "edge": {
