@@ -11,11 +11,12 @@ let queue = '';
 for (const line of readFileSync(at('tickets.md'), 'utf8').split('\n')) {
   if (line.startsWith('## ')) queue = line.slice(3);
   const cells = line.split('|').slice(1, -1).map(c => c.trim());
-  if (!/^[A-Z]+-\d+[a-z]?$/.test(cells[0] || '')) continue;
+  // The second form is the endgame queue's original IDs. It must not match the P0 to P4 rows of the priority table.
+  if (!/^([A-Z]+-\d+[a-z]?|[AGKRSW]\d+)$/.test(cells[0] || '')) continue;
   const [id, pri, state, requires, model, ...rest] = cells;
   if (cells.length !== 6) errors.push(`${id}: expected 6 columns, found ${cells.length}`);
   if (tickets.has(id)) errors.push(`${id}: listed twice`);
-  if (!/^P[0-3]$/.test(pri)) errors.push(`${id}: priority must be P0 to P3`);
+  if (!/^P[0-4]$/.test(pri)) errors.push(`${id}: priority must be P0 to P4`);
   if (!STATES.includes(state)) errors.push(`${id}: state must be one of ${STATES.join(', ')}`);
   tickets.set(id, {id, queue, state, model, pri: +pri[1], row: tickets.size,
     needs: requires === 'None' ? [] : requires.split(',').map(s => s.trim()), text: rest.join(' ')});
@@ -32,9 +33,10 @@ const waiting = (t, seen = new Set()) => {
 for (const t of all) {
   const w = waiting(t);
   if (w.has(t)) errors.push(`${t.id}: depends on itself`);
-  t.unblocks = [...w].filter(d => d.state !== 'Paused').length;
   // A blocker is as urgent as the most urgent ticket waiting on it.
   t.rank = Math.min(t.pri, ...[...w].filter(d => d.state !== 'Paused').map(d => d.pri));
+  // Low priority work waiting on a ticket must not push it ahead of its peers.
+  t.unblocks = [...w].filter(d => d.state !== 'Paused' && d.pri <= t.rank).length;
 }
 const bug = t => t.id.startsWith('BUG-') ? 0 : 1;
 const order = (a, b) => a.rank - b.rank || bug(a) - bug(b) || b.unblocks - a.unblocks || a.row - b.row;
@@ -58,7 +60,8 @@ for (const q of new Set(all.map(t => t.queue))) {
   const ts = active.filter(t => t.queue === q);
   if (ts.length) out.push(`| ${q} | ${ts.filter(t => !live(t)).length} of ${ts.length} | ${ts.filter(t => t.state === 'Paused').length} |`);
 }
-out.push('', '**Ready now, in order**', '', ...(ready.length ? list(ready) : ['None.']));
+out.push('', '**Ready now, in order**', '', ...(ready.length ? list(ready.slice(0, 8)) : ['None.']));
+if (ready.length > 8) out.push('', `And ${ready.length - 8} more in [tickets](tickets.md).`);
 out.push('', '**Waiting for the owner**', '', ...(owner.length ? list(owner) : ['None.']));
 out.push('', '**After those** · ' + (later.slice(0, 8).map(t => t.id).join(', ') || 'None') + '.');
 console.log(out.join('\n'));

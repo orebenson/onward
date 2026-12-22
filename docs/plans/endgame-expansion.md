@@ -1,6 +1,14 @@
 # Endgame expansion plan
 
-Tickets: [deferred queue](../tickets.md#deferred). Deferred by the owner on 2026-12-21; W1 to W5 are shipped.
+Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The owner un-deferred the rest on 2026-12-22 at the lowest priority.
+
+**Newer decisions win over the text below** (owner, 2026-12-22):
+
+- The chapter follows region 9. Every chapter distance below moves 11 km further, so 14.5 km becomes 25.5 km and the finale 41.5 km. REG-17 makes the move.
+- Enemy stats are [fixed](../game-design.md#regions-and-fixed-enemy-stats). Ignore depth, adaptive and per-cycle scaling.
+- Ranks (REG-18) replace R10. The World bosses return in every rank.
+- Greater enemies belong to regions and no longer wait for chapter wins. That includes G5.
+- W6 waits for the Hollow Gaze redraw (ART-49), so its poses are made once. Hollow Gaze itself becomes a region 9 mini-boss.
 
 ## Agent handoff after R5
 
@@ -14,7 +22,7 @@ Tickets: [deferred queue](../tickets.md#deferred). Deferred by the owner on 2026
 | R7 | A7, K7, G5 Ash Wyvern only, W7 First Dragon, S11 | 28 km |
 | R8 | A8, K8, W8 Devourer of Worlds, S12 | 30 km |
 | R9 | W9 First Being and story resolution | 30.5 km |
-| R10, R11 | Automatic endless cycles, then release audit | After finale |
+| R11 | Release audit. R10 is retired | After finale |
 
 **Decided** · Preserve manual Attack, Dodge and tapped specials. No jump, aiming, flight input or boss selector. Flight remains optional. Armour sets stay independent. Keep the stage steady and withhold the full World silhouette until defeat. Rework only the [selected opponents](../game-design.md#approved-creature-budget). Apply the same standard to future encounters on first delivery. Keep the [original playtest notes](../archive/playtest-notes-2026-12-21.md) intact. Their Decided section supersedes conflicting older design targets. Older descriptions of the current implementation remain useful baselines.
 
@@ -65,7 +73,7 @@ The fourthBlock fixture repeats the method from twelve clears. After the sixteen
 | 23.5 km | Hollow Moon | 19 clears. |
 | 24 km | Abyssal One | 20 clears. Deep Current opens with Serpent Wake 3. |
 
-The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 24.5 km until R6. The signature guarantee across repeat cycles requires R10.
+The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 24.5 km until R6. The signature guarantee across repeats now belongs to REG-18.
 
 ## Foundation and first playable encounter
 
@@ -244,5 +252,5 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 - **R3 — Third complete block.** Integrated K3, A3, G3, S5, S7, L5, L6 and W3. Reproduce with `node tests/bot.mjs thirdBlock secondBlock worldThree spiderWeb trollRecovery mountainFoes mountainSets summitWeapons rootChoir threadCutter`.
 - **R2–R8 — One PR per block in order.** Require previous R, matching W/A/K and these additions. R2 adds G2, L3–4, S3–4. R3 adds G3, L5–6, S5 and S7. R4 adds L7–8 and S6. R5 adds G4, L9–10, S8 and S10. R6 adds S9 and verifies both Hollow Gaze and W6 remain reachable independently. R7 adds G5 (Ash Wyvern only) and S11. Rotate the Wyvern alongside existing eligible foes and test that no deferred ID can spawn. R8 adds S12. Open regular 1–3 and first weapon at block entry. Verify all four slots, correct Lesser wrap, one new family, its exclusive, moves, death retry and no access to future releases. Check each new enemy has a reachable spawn.
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
-- **R10 — Endless cycles.** After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
+- **R10 — Endless cycles.** Retired, replaced by REG-18. Original scope. After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
 - **R11 — Release audit.** After R10. Verify 13 greater foes, 10 Lesser Colossals, eight World encounters and one finale. Count encounter keys separately from artwork. Confirm the [17-build budget](../game-design.md#approved-creature-budget), shared W6 rig and unchanged access to every shipped opponent. Simulate fresh, max-stat, returning and exhausted-pool saves. Compare matched grounded and flying runs at first, middle and final Worlds. Investigate clear-time gaps over 15%, unavoidable damage or permanently suppressed warnings. Capture the smallest viewport, 390×844, fast speed and reduced effects. Profile peak particles and repeated reveal cleanup against E01. Verify no Practice rewards or targeted rematch paths. Record results, remaining tuning and any regressions here before closing.
