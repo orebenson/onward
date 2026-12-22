@@ -31,30 +31,16 @@ Start tickets only when the owner asks for work to resume or names one. In a con
 5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
 6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
-8. **Suggest improvements** from what the ticket taught you. See [lessons](#lessons-after-each-ticket).
 
 An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
 
 To resume a ticket branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Unmerged branches are unverified work.
 
-## Lessons after each ticket
+## Improvement suggestions
 
-Once a ticket is merged, send the owner up to three suggestions, most valuable first. Look back over the ticket for:
+Only when the owner asks. Never offer them on your own after a ticket: waiting for an answer holds up the queue.
 
-- wasted tokens or time, such as needless reading, repeated runs, slow tests or the wrong model
-- docs that were unclear, wrong, contradictory or missing
-- mistakes and rework, and what would have prevented them
-- improvements to the game or its code that you noticed
-
-Give each one line: what happened in this ticket, the change you propose and what it should save or improve. Base it on something that really happened. If nothing is worth changing, say nothing.
-
-**Always ask before acting**, even on a small wording fix. Offer the suggestions as choices the owner can tap, with the question tool. Then:
-
-- **Approved:** make a small docs or workflow change straight away in its own PR. Anything larger becomes a ticket, and a game idea goes through the [Q&A](#new-ideas-and-bugs).
-- **Declined:** drop it and do not raise it again.
-- **No answer yet:** add it to the [inbox](docs/tickets.md#inbox) marked "Agent suggestion", and carry on with the next ticket.
-
-Subagents include their lessons in their report. The lead picks the best three.
+When asked, give up to three, most valuable first, from what really happened: wasted tokens or time, unclear or wrong docs, rework, or game and code improvements. One line each with the change and what it saves or improves. Then ask before acting. A small docs or workflow change gets its own PR, anything larger becomes a ticket, and a game idea goes through the [Q&A](#new-ideas-and-bugs). Drop what the owner declines.
 
 ## New ideas and bugs
 
