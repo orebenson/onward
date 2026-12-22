@@ -1,0 +1,151 @@
+{
+  "source": "1418e04dd2c6bd3c63433872b2252fadca1e7e7abb67cd62f950f51c1cac78a6",
+  "framing": {
+    "scale": 4.8,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        162,
+        178
+      ],
+      "bell": [
+        126,
+        71
+      ],
+      "strike": [
+        187,
+        187
+      ],
+      "look": [
+        130,
+        51
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "e24099f557ef43fec613d77685d987746ace69c54ee704f07c7955cbbefbc951",
+      "result": "pass",
+      "notes": "Bail rises above the bell and the spear points below the grip."
+    },
+    "greyscale": {
+      "render": "1329e5fcd2658815f7a2af061b7e08be16ea2ee06464a4d3a67e3bf90cee586b",
+      "result": "pass",
+      "notes": "The bright clapper rim sits clearly in a deep bell recess."
+    },
+    "full": {
+      "render": "4a79ab289952b01dfad2fc990fbe472637e3fc8a18d782fdd740bf65886e1563",
+      "result": "pass",
+      "notes": "Overlap at the far wrist leads from iron fingers to lance guard."
+    },
+    "phone": {
+      "render": "d7e6c682e0da21b4ee06b5030526533e027ce9408e6876efb93038af31726820",
+      "result": "pass",
+      "notes": "The striking point stands clear of the two level soles."
+    },
+    "before-after": {
+      "render": "a2af5ffa6ec33509447dd537c008854e41c186b9b60b3c3602219bb929e88cfd",
+      "result": "pass",
+      "notes": "Visor ribs, inset clapper, chain skirt and laced steel replace broad blank planes."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "A flat angular bail replaces the feathered helmet crown"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C3",
+          "what": "Long triangular tip clears the toe where the herald has a round shield"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "A luminous tongue hangs by a brass pivot under the visor"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "The mail apron covers the upper rim of the knee plates"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Three steel fingers wrap the shaft above a blue guard channel"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Bright round tongue stands forward of the shadow inside the bell"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Thick warm plate edges wrap the inset turquoise shoulder boss"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Thin linked steel loops contrast with the chunky bronze knees"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Blade bevel descends from a braced guard to the ground point"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "A wedge of open air separates the thrust from the toe"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "The old plain dome gains three fluted ribs and a lifting bail"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Mail loops overlap the divided guards above the level soles"
+        }
+      ]
+    }
+  }
+}
