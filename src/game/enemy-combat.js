@@ -254,10 +254,10 @@ function beginAttack(e){
   e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
   if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
-  // Every third attack of a boss or elite past HEAVY_FROM is a heavy: a longer, magenta windup that guard and armour do
+  // Every third attack of a boss or elite is a heavy once regions switch them on: a longer, magenta windup that guard and armour do
   // not reduce, avoided only by DODGE (difficulty plan step 4: a stacked hero still has to play).
   e.signature=e.cycle%3===0&&e.p.signature;
-  e.heavy=!!e.signature||((e.boss||e.elite)&&!practice&&G.dist>=HEAVY_FROM&&e.cycle%3===0);
+  e.heavy=!!e.signature||((e.boss||e.elite)&&!practice&&effectOn("heavies")&&e.cycle%3===0);
   if(e.heavy){e.wind*=HEAVY_WIND;sfx("warn");floatText(e.x,GY-110*Math.min(e.size,1.6),"!","#ff4df5",true)}
   e.hits=e.move==="flurry"&&!e.heavy?[e.wind,e.wind+.22]:[e.wind]; // a heavy is one blow
   if(e.signature){

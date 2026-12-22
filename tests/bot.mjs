@@ -163,7 +163,7 @@ function sizing() {
   const ids = Object.values(RIG.manifest.enemies).flat().filter(id=>!RIG.chars[id].motion);
   check(ids.length > 0, "No hero-skeleton enemies found");
   for (const id of ids) {
-    G.dist = Math.max(SWARM_FROM, RIG.manifest.combat[id].unlock);
+    G.dist = Math.max(EFFECT_FROM.swarms, RIG.manifest.combat[id].unlock);
     for (const mode of ["normal","elite","swarm"]) {
       const foe = makeEnemy(lvlHere(), false, id, mode === "elite");
       if (mode === "swarm") swarmify(foe);
@@ -4310,8 +4310,9 @@ async function regionBosses(page,base){
     for(const id of legacy){G.dist=combat[id].unlock;S.chapter=chapterState({cleared:G.dist===15000?1:0});check((chapterBoss(G.dist)||enemyRig(true))===id,id+" is not at "+G.dist)}
     check(legacy.length+ats.length===27,"Boss count "+legacy.length);
     S.best=1;renderBeast();
-    const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent);
-    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" Appears at "+at/1000+" km","Bestiary "+cards[i]));
+    const cards=[...document.querySelectorAll("#beast .bc")].map(c=>c.querySelector("img")?.dataset.id+" "+c.querySelector("i").textContent.replace(/\u00a0/g," "));
+    ats.forEach((at,i)=>check(cards[i]===REGION_BOSSES[at]+" "+["Bandits · 0.5 km","Bandits · 1 km","Bandits gate · 2 km","Goblin Warcamp · 2.5 km","Goblin Warcamp · 3 km","Goblin Warcamp gate · 4 km"][i],"Bestiary "+cards[i]));
+    for(const id of legacy)check(cards.includes(id+" Appears at "+combat[id].unlock/1000+" km"),"Old road card "+id);
     const weapon=RIG.manifest.slots.weapon.find(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
     S.chapter=chapterState();S.own["weapon|"+weapon]=1;
     return {ats,heights,weapon,bosses:REGION_BOSSES};
@@ -4362,6 +4363,77 @@ async function regionBosses(page,base){
     await page.evaluate(({rig,next})=>bot.check(G.nextBoss===next,rig+" returned after its defeat"),arg);
   }
   return {heights:plan.heights,...out};
+}
+// REG-08: what each region switches on, checked on both sides of its start through the real spawner, blows and clock.
+function regionEffects(){
+  const {check}=bot,END=REGIONS.at(-1).end,near=(a,b,t)=>Math.abs(a-b)<=t;
+  const fresh=(dist,extra={})=>Object.assign(G,{dist,intro:null,enemies:[],shots:[],floats:[],parts:[],fx:[],swarm:null,waveLeft:0,waveDelay:0,nextSpawn:dist,nextBoss:Infinity,
+    moon:0,moonIn:null,signatureBand:undefined,greaterBand:undefined,dead:0,hp:stats.maxHp,inv:0,hs:"home",hx:HX,atkAnim:0,mod:null,regen:0,dpsD:0,dpsT:0,...extra});
+  const waves=(dist,n=400)=>{
+    let elite=0,swarm=0;
+    for(let i=0;i<n;i++){
+      fresh(dist);G.signatureBand=Math.floor((dist-SIGNATURE_FROM)/(regionPool()?SIGNATURE_REGION:SIGNATURE_EVERY)); // the large foe has had its turn
+      spawnEncounter(.03);elite+=G.enemies.some(e=>e.elite);swarm+=!!G.swarm;
+    }
+    return {elite,swarm};
+  };
+  const affixes=dist=>{fresh(dist);const n=new Set(Array.from({length:40},()=>{const e=makeEnemy(1,false,undefined,true);check(e.affix.every(a=>e[a]),"Affix without its flag");return e.affix.length}));check(n.size===1,"Affix counts at "+dist);return [...n][0]};
+  const plate=dist=>{fresh(dist);return makeEnemy(1,true,"gale_chimera").plate>0};
+  // Every third blow. It must take the heavy's share of max HP, not the foe's own damage.
+  const heavy=(dist,boss)=>{
+    fresh(dist);const e=boss?makeEnemy(1,true,"gale_chimera"):makeEnemy(1,false,"burrhog",true);
+    e.hasted=false;e.haste=undefined;e.p={...e.p,signature:undefined};e.horror=undefined;
+    const got=[];for(let i=0;i<3;i++){beginAttack(e);got.push(!!e.heavy)}
+    check(!got[0]&&!got[1],"Heavy before the third blow");
+    if(got[2]){stats.maxHp=G.hp=1e4;hitHero(1,e);check(near(1e4-G.hp,1e4*(boss?HEAVY_PCT:HEAVY_ELITE_PCT),1),"Heavy share "+(1e4-G.hp));stats=calc()}
+    return got[2];
+  };
+  const adds=dist=>{fresh(dist);const e=makeEnemy(1,true,"gale_chimera");G.enemies=[e];e.hp=e.maxHp*.4;updateFx(.01);const n=G.enemies.length-1;updateFx(.01);check(G.enemies.length===n+1,"Adds twice");
+    check(G.enemies.slice(1).every(a=>!a.boss&&swarmRigs().includes(a.rig)),"Adds");return n};
+  const moon=dist=>{
+    fresh(dist);moonUpdate(MOON_FIRST+1);const up=G.moon>0;
+    if(up){ // tougher foes, then it sets
+      const b=makeEnemy(1,false,"orc_warrior");G.moon=0;const q=makeEnemy(1,false,"orc_warrior");
+      check(near(b.maxHp/q.maxHp,1.3,.01)&&near(b.dmg/q.dmg,1.2,.03)&&near(b.xp/q.xp,1.5,.02),"Moon stats");
+      G.moon=30;moonUpdate(31);check(!G.moon&&G.moonIn>=MOON_GAP[0],"Moon does not set");
+    }
+    return up;
+  };
+  const before=d=>d-.01,out={};
+  const sides=(name,at,read,off,on)=>{const a=read(before(at)),b=read(at);check(off(a)&&on(b),name+" at "+at+": "+JSON.stringify([a,b]));out[name]=[at,a,b]};
+  sides("elites",700,d=>waves(d).elite,n=>n===0,n=>n>10);
+  sides("swarms",1500,d=>waves(d).swarm,n=>n===0,n=>n>30);
+  sides("plate",1000,plate,x=>!x,x=>x);
+  sides("moon",1000,moon,x=>!x,x=>x);
+  sides("elite heavies",1500,d=>heavy(d,false),x=>!x,x=>x);
+  sides("boss heavies",1500,d=>heavy(d,true),x=>!x,x=>x);
+  sides("boss adds",1500,adds,n=>n===0,n=>n===3);
+  sides("affixes into region 2",2000,affixes,n=>n===1,n=>n===2);
+  sides("affixes past the regions",END,affixes,n=>n===2,n=>n===2);
+  sides("affixes on the old road",6000,affixes,n=>n===2,n=>n===3);
+  check(Object.keys(EFFECT_FROM).sort().join()==="adds,elites,heavies,moon,plate,swarms","Effects "+Object.keys(EFFECT_FROM));
+  // Area effects: one area each, only inside it, none in the regions, and each one bites.
+  const keys=Object.values(BIOME_MOD).map(m=>m[0]);
+  check(new Set(keys).size===4&&Object.keys(BIOME_MOD).every(n=>worldRig.biomes.filter(b=>b.name===n).length===1),"One area each");
+  for(let d=0;d<END;d+=10){G.dist=d;check(!biomeMod(),"Area effect at "+d)}
+  // Frames of the real clock. Walking heals and moves, a fight burns.
+  const bite={
+    chill:()=>{const d=G.dist;update(1/30);return G.dist-d},
+    mire:()=>{stats.maxHp=1000;stats.regen=.1;G.hp=100;G.regen=.6;update(.001);const hp=G.hp-100;stats=calc();return hp},
+    burn:()=>{const e=makeEnemy(1,false,"ghoul");Object.assign(e,{x:HX+20,cd:1e9,hp:1e9});G.enemies=[e];G.hp=stats.maxHp;update(.1);return (stats.maxHp-G.hp)/stats.maxHp},
+    eclipse:()=>{const e=makeEnemy(1,false,"ghoul");Object.assign(e,{x:HX+60,hp:1e9});G.enemies=[e];stats.dmg=1e4;stats.crit=1;stats.critX=3;const r=Math.random;Math.random=()=>.5;heroHit(e,0);Math.random=r;stats=calc();return 1e9-e.hp}};
+  const ratio={chill:[.8,.001],mire:[.5,.001],eclipse:[2.2/3,.001]},length=worldRig.length,blend=worldRig.blend,loop=World.loopFrom+worldRig.biomes.length*length;
+  for(const [name,[key]] of Object.entries(BIOME_MOD)){
+    let a=World.area(END);while(worldRig.biomes[a.index].name!==name)a=World.area(a.end);
+    check(a.end<=loop+length,"No "+name);
+    const from=a.start+blend/2,to=a.end+blend/2,at=d=>{fresh(d,{nextSpawn:Infinity});update(0);return G.mod};
+    const got=[from-.5,from+.5,to-.5,to+.5].map(at);
+    check(got[0]!==key&&got[1]===key&&got[2]===key&&got[3]!==key,name+" "+got);
+    const measure=mod=>{fresh(from+10,{nextSpawn:Infinity,mod});const b=biomeMod;biomeMod=()=>mod&&{key:mod,text:""};const v=bite[key]();biomeMod=b;return v},on=measure(key),off=measure(null);
+    check(key==="burn"?!off&&near(on,.001,.0002):near(on/off,...ratio[key]),key+" "+on+" against "+off);
+    out[key]=[from,to];
+  }
+  return out;
 }
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
 function regionStatsCheck(){
@@ -4635,6 +4707,7 @@ const cases = {
   dodgeWindow,
   contactClock,
   regionStats:regionStatsCheck,
+  regionEffects,
   regionBosses,
   regionFoes,
   vampiric,

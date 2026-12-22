@@ -137,11 +137,15 @@ const ranged=e=>e.style==="arrow"||e.style==="spell";
 // stands on. A row is for a type with multipliers of 1. `foes` are the types at home there: they keep that row in later
 // regions, as fodder. A type without a home yet takes the row it stands in. `bosses` are the only boss crossings there, always
 // on a multiple of 500 m. The one at the region's end is its gate. Each rig's unlock distance repeats its crossing.
+// `effects` is what a region switches on, and from which metre. It then stays on for the rest of the road. `affixes` is how
+// many abilities its elites carry.
 const REGIONS=[
   {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"],
-    bosses:{500:"iron_boar",1000:"gale_chimera",2000:"ogre_brute"}},
+    bosses:{500:"iron_boar",1000:"gale_chimera",2000:"ogre_brute"},
+    effects:{elites:700,plate:1000,moon:1000,swarms:1500,heavies:1500,adds:1500},affixes:1},
   {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"],
-    bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"}}];
+    bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"},
+    effects:{},affixes:2}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
 // fodder. `large` is the area's large foe (owner: weaker here only).
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],boss:[320,14,250]};
@@ -163,6 +167,7 @@ function regionStats(id,p,at,kind){
 // Where Practice and Rig Studio meet a type: its home region, or a boss's own crossing. Infinity means it has no fixed stats yet.
 function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))?.end??Infinity)-1}
 const REGION_BOSSES=Object.assign({},...REGIONS.map(r=>r.bosses));
+const EFFECT_FROM=Object.assign({},...REGIONS.map(r=>r.effects)),effectOn=k=>G.dist>=EFFECT_FROM[k];
 // The next boss crossing after a distance, chapters aside.
 function bossAfter(at){
   let next=Math.max(500,(Math.floor(at/500)+1)*500);
@@ -181,12 +186,12 @@ const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(M
 // Vitality stops being a free answer. Flat amounts follow the foe's own HP, so they scale with depth, not with the hero.
 const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",bone_colossus:"armour",amber_stag:"armour",prism_scorpion:"armour",
   orc_warrior:"bruiser",ash_reaver:"bruiser",ogre_brute:"bruiser",orc_warchief:"bruiser",reef_tyrant:"bruiser",iron_boar:"bruiser",mire_king:"bruiser"};
-// Elite affixes (difficulty plan step 5): each elite gets one ability with a visible label, two from 3 km, three from 6 km,
+// Elite affixes (difficulty plan step 5): each elite gets abilities with a visible label, as many as its region says,
 // so certain foes stay hard for any build and each asks for a different answer.
 const AFFIXES=["shielded","hasted","vampiric","warded","summoner","unyielding"];
 const AFFIX_NAME={shielded:"SHIELDED",hasted:"HASTED",vampiric:"VAMPIRIC",warded:"WARDED",summoner:"SUMMONER",unyielding:"UNYIELDING"};
 function addAffixes(e){
-  const n=G.dist>=6000?3:G.dist>=3000?2:1, // a fourth affix per route tier made elites take 60 to 100 s (bot), so tiers add HP only
+  const n=REGIONS.find(r=>G.dist<r.end)?.affixes??(G.dist>=6000?3:2), // the old road past the regions keeps its own steps; a fourth affix per route tier made elites take 60 to 100 s (bot), so tiers add HP only
     pool=AFFIXES.slice();e.affix=[];
   while(e.affix.length<n){const a=pool.splice(rint(0,pool.length-1),1)[0];e.affix.push(a);e[a]=true}
   if(e.shielded)e.armor=(e.armor||0)+Math.round(e.maxHp/(ARMOUR_K*2.2)); // as much again as an armoured foe
@@ -197,24 +202,23 @@ function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP
 const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
-// Biome modifiers (difficulty plan step 7): four biomes punish one way of stacking, so where a
-// build is weak changes with the scenery. None of the four is on the road before 4 km.
+// Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
+// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). None of the four is in regions 1-2.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
-const BIOME_MOD_FROM=1440;
 // Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist. Each step is a tier that makes
 // every foe tougher and elites stranger, so a hero who has stacked everything still meets new pressure.
 const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
 const routeTier=()=>practice||scaleDist()<TIER_FIRST?0:1+Math.floor((scaleDist()-TIER_FIRST)/TIER_LEN);
 function biomeMod(){
-  if(practice||G.dist<BIOME_MOD_FROM)return null;
+  if(practice)return null;
   const name=biomeName();
   return BIOME_MOD[name]?{key:BIOME_MOD[name][0],text:name.toUpperCase()+" · "+BIOME_MOD[name][1]}:null;
 }
 // Blood Moon (owner, 2026-12-20: trigger on a combo of distance and a timer): see moonUpdate in campaign.js.
-const MOON_FROM=1000,MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
-const PLATE_FROM=1000,PLATE_HP=.25,PLATE_TAKEN=.5;
-const HEAVY_FROM=1500,HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
+const MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
+const PLATE_HP=.25,PLATE_TAKEN=.5;
+const HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};
@@ -232,7 +236,7 @@ function enemyScale(id,p,boss){
 function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
-  const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
+  const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
   const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
   const bulk=boss?(fixed?regionBoss(at)[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
   const moon=G.moon?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
@@ -268,9 +272,9 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
     if(fast<target){const m=Math.pow(target/fast,.7);e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
   }
   if(el&&!practice)addAffixes(e);
-  // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): from PLATE_FROM a boss wears a plate worth
+  // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): once regions switch it on, a boss wears a plate worth
   // PLATE_HP of its max HP. While it holds, hits do only PLATE_TAKEN of their damage to the boss but wear the plate down in full;
   // breaking it staggers the boss. One generic rule for all 27 bosses, so no per-boss art is needed.
-  if(boss&&(practice||G.dist>=PLATE_FROM))e.plate=e.plateMax=Math.round(e.maxHp*PLATE_HP);
+  if(boss&&(practice||effectOn("plate")))e.plate=e.plateMax=Math.round(e.maxHp*PLATE_HP);
   e.hp=e.maxHp;return e;
 }

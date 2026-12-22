@@ -78,6 +78,28 @@ In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.
 - The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
 - The Rime Guard and Rime Archer at 900 m are gone until region 5 (REG-12b). Past 4 km the old area pools are unchanged.
 
+### What is active in each region
+
+In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). An effect starts at its metre and stays on for the rest of the road. The starting metres are the ones the game had before, still proposed.
+
+| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | Old road, from 4 km |
+|---|---|---|---|
+| Elites, 12% of full-strength spawns | from 700 m | all | all |
+| Abilities per elite | 1 | 2 | 2, then 3 from 6 km |
+| Boss plate | from 1 km, its boss included | all | all |
+| Blood Moon, first after 90 s | from 1 km | all | all |
+| Swarms, 15% of waves | from 1.5 km | all | all |
+| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all |
+| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all |
+| Chill, Mire, Burn, Eclipse | none | none | Frostpeak, Mire Hollow, Cinder Wastes, The Hollow Sun |
+
+- **The one change in play:** elites carry two abilities from 2 km, not 3 km, so the count is the same across a region.
+- **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
+- **The 4 km gate** stops about a third of heroes who never dodge: 17 of 48 runs gave up there, before and after this change.
+- **Area effects** belong to one named area each: Mire Hollow in region 3 (Mire), Frostpeak in 5 (Chill), Cinder Wastes in 7 (Burn) and The Hollow Sun in 8 (Eclipse). The other areas of those regions have none. Like the area name, they switch 20 m after the boundary.
+- **Blood Moon** can still be up after a death sets the hero back below 1 km. It then runs out as usual.
+- The Bestiary names the region and gate of each region boss.
+
 ## Starting stats
 
 **Regions 1 and 2 are in the game since REG-01** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
@@ -165,7 +187,7 @@ REG-01, 12 seeds each to 6 km, same heroes as above, with REG-02's 1 km areas. "
 - **Bosses from 1.5 km were easy.** All used the mini-boss numbers. REG-04 [replaced them](#boss-schedule-in-regions-12).
 - **The sharpest step is at 1 km.** For the half-dodging hero ordinary foes go from 0.4 s to 2.2 s to kill, back to 1.3 s by 1.5 km.
 - A type without a home region yet uses the row it stands in. A type from an earlier region keeps its own.
-- Swarm copies and Blood Moon still multiply the fixed values (Open question 9).
+- Swarm copies and Blood Moon still multiply the fixed values. The owner [kept Blood Moon's](../game-design.md#regions-and-fixed-enemy-stats).
 
 **With the REG-03 pools, before REG-04** · Same heroes and 12 seeds each, "before" is main without REG-03. Measured before Skullpike Camp joined. A rerun with it for two heroes gave the same levels and ×1.12 at 4 km.
 
