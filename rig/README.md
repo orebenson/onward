@@ -18,7 +18,7 @@ The viewer expands for long weapons. Texture limits depend on browser and availa
 
 ## Commands
 
-Use Python 3.10+ with Pillow. Run these from `rig/`.
+Use Python 3.10+ with Pillow. Run these from `rig/`. New creatures draw with `tools/vec.py`, whose `publish` rasters the parts and writes the rig. It needs Python Playwright.
 
 | Command | Result |
 |---|---|
@@ -27,6 +27,8 @@ Use Python 3.10+ with Pillow. Run these from `rig/`.
 | `python tools/author.py samurai new_hero my_cutouts` | Creates a character from a donor and a folder of PNGs with matching names. Omitted parts inherit the donor. Include `hand_fill.png` for new hands |
 | `python tools/assemble.py samurai wide armour=crescent_samurai` | Writes one pose to `pose.png`. Accepts an expression, any slot (`head=samurai`, `helmet=jade_ranger`) and `state=unarmed` or `state=unequipped` |
 | `python tools/outline.py fill.png outlined.png` | Adds the standard 14 px inward stroke to a new cutout painted to its edges, without changing alpha. Never use it on outlined art, closed lids, hand fills or fine internal marks |
+| `python tools/draft.py frost_wyrm /tmp/draft` | Runs the creature's `source/build.py`, inspects it and prints the gate figures per view. `--record notes.json` writes `design.json` from what you saw in the images. `--renew` keeps the saved record when only a hash moved |
+| `node tools/capture.mjs frost_wyrm /tmp/fight.png [metres] [--boss]` | Phone sheet from the real game. Chapter bosses show every phase, warning, hurt flash and defeat, others one attack, stagger and defeat |
 | `python tools/boss_poses.py` | Writes the boss motion sheet. Run it after assembling |
 
 `lineup.png` (all active characters) and `boss-poses.png` are contact sheets for looking at. They are not committed, so build them when you need them.
