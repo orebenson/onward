@@ -311,23 +311,28 @@ Same runs, first-try wins and median try of the other heroes:
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
-Bots only, nobody hand-played it. 40 seeds per hero to 4.6 km with the old 500 m death setback, before BUG-02. Stopped early: `power` has 14 runs, `tank` and `flurry` none. The [styles](../../tests/README.md#fresh-campaign-profiles) are in the bot guide.
+Bots only, as the owner decided. 24 seeds per hero to 4.6 km on 2026-12-22, after BUG-02 to BUG-18, so with the softer bosses, the short dodge flash and the 250 m death setback. These are the current numbers; the boss tables above are from single tickets. The [heroes](../../tests/README.md#fresh-campaign-profiles) are in the bot guide. Boss cells are first-try wins, then wins by the third try, of 24:
 
-| Hero | Runs past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km boss: first try, median | 2 km gate | 4 km gate |
-|---|---:|---:|---:|---:|---:|---:|
-| Dodges half | 40 of 40 | 18.9, 44 | 4 | 9, 2 | 8, 3 | 8, 3 |
-| Same, two taps a second | 39 of 40 | 22.4, 45 | 5 | 5, 3 | 7, 4 | 3, 4 |
-| Dodges a quarter | 38 of 40 | 21.4, 46 | 6.5 | 0, 5 | 15, 3 | 5, 4 |
-| Never dodges | 30 of 40 | 27.8, 49.5 | 10 | 0, 7 | 4, 5 | 0, 9 |
-| No points or gear, dodges half | 36 of 40 | 30.9, 46 | 11.5 | 0, 6 | 0, 6 | 0, 6.5 |
-| Dodges everything | 40 of 40 | 14.2, 41 | 0 | 40, 1 | 40, 1 | 24, 1 |
-| `power`, dodges half | 14 of 14 | 18.5, 52 | 8 | 1, 2 | 1, 5.5 | 5, 2 |
+| Hero | Past 4 km gate | Minutes, level at 4 km | Deaths before 4 km | 1 km | 2 km gate | 2.5 km | 3 km | 4 km gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `person`, human-like | 24 | 38, 46 | 10 | 18, 23 | 7, 21 | 10, 17 | 11, 17 | 7, 12 |
+| Dodges half | 24 | 14, 41 | 0 | 24, 24 | 21, 24 | 24, 24 | 22, 24 | 17, 23 |
+| Same, two taps a second | 24 | 16, 41 | 0 | 24, 24 | 17, 24 | 23, 24 | 23, 24 | 20, 23 |
+| Dodges a quarter | 24 | 15, 40 | 1 | 19, 24 | 20, 24 | 20, 24 | 20, 24 | 13, 23 |
+| Never dodges | 24 | 20, 43 | 4 | 8, 23 | 18, 22 | 16, 24 | 18, 23 | 11, 21 |
+| No points or gear, dodges half | 24 | 24, 39 | 7 | 11, 24 | 7, 20 | 13, 24 | 14, 24 | 0, 15 |
+| Dodges everything | 24 | 13, 41 | 0 | 24, 24 | 24, 24 | 24, 24 | 24, 24 | 24, 24 |
+| `power`, dodges half | 24 | 10, 42 | 1 | 24, 24 | 22, 24 | 24, 24 | 21, 24 | 9, 19 |
+| `flurry`, dodges half | 24 | 14, 40.5 | 0 | 23, 24 | 22, 24 | 23, 24 | 24, 24 | 21, 24 |
+| `tank`, dodges half | 21 | 119, 54 | 26 | 0, 2 | 6, 14 | 0, 3 | 1, 10 of 22 | 13, 18 of 21 |
 
-- **Passes.** Both gates pass the gate test for the hero on the curve. Kill time for that hero is 2.14 s before 2 km and 1.09 s after, then 1.11 s before 4 km and 1.38 s after (×1.24).
-- **A Blood Moon nearly always loses a gate fight.** Six full heroes together won 6% of such fights at 2 km against 32% without it (162 and 721 fights), and 4% against 22% at 4 km (286 and 997). It adds ×1.3 health and ×1.2 damage to the boss. Recommended: keep it on ordinary foes, but leave gate bosses out. This needs the owner, who chose to keep the tougher Blood Moon.
-- **Ordinary foes are no threat.** Heroes who spend points die almost only to bosses.
-- **The mini-bosses at 2.5 and 3 km are free wins.** At least 37 of 40 runs per hero win first time. Recommended: raise the mini-boss row for region 2.
-- **Never dodging** stops 10 of 40 runs at the 4 km gate. Recommended: leave it, since dodging a quarter gets 38 of 40 past.
+- **Regions 1 and 2 are playable for every hero but `tank`.** All 216 other runs pass 4 km and beat every boss, in 11 tries at most.
+- **The human-like hero needs a median of 1, 2, 2, 2 and 3.5 tries** at 1, 2, 2.5, 3 and 4 km. The 4 km gate is the hardest, as intended, and at the edge of "about three tries". BUG-18 had 42 of 71 by the third try there, so it stays as it is.
+- **No cliff at 4 km.** The hero who dodges half takes 1.35 s per kill before the gate and 1.49 s after (×1.10). At 2 km it falls from 3.09 to 1.49 s.
+- **A nearly pure defence build is a trap.** `tank` puts its first 20 points in Vitality and then buys Guard and Leech. Fights take two to four times as long, it dies most of all, and 3 of 24 runs stop at 2.5 or 3 km. Ticket BUG-19.
+- **Bosses cause most deaths.** Ordinary foes cause 1 of 26 for the hero who dodges half, but 123 of 330 for the human-like one.
+- **Blood Moon at the gates.** Runs before BUG-06 won 6% of such fights at 2 km against 32% without it, and 4% against 22% at 4 km. Gates are now exempt.
+- **Runs repeat exactly.** Four runs played twice came out identical.
 
 ## Ranks
 
