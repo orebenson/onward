@@ -34,7 +34,7 @@ function heroCombat(tgt,dt){
   if(G.choir&&(G.choir.t-=dt)<=0)choirPulse();
   // The dodge runs before the meteor wait: a cast mid-dodge must not freeze a pose whose protection has run out.
   G.dodgeT-=dt;
-  if(G.hs==="dodge"){const p=Math.min(1,1-G.dodgeT/DODGE_T);G.hx=G.dodgeX-DODGE_BACK*Math.sin(Math.PI*p);if(p>=1){G.hx=G.dodgeX;G.hs="home"}return}
+  if(G.hs==="dodge"){const p=Math.min(1,1-G.dodgeT/G.dodgeLen);G.hx=G.dodgeX-DODGE_BACK*Math.sin(Math.PI*p);if(p>=1){G.hx=G.dodgeX;G.hs="home"}return}
   if(G.meteorCast)return;
   const live=tgt&&tgt.dead<=0;
   if(G.hs==="enter"){G.hx=Math.min(HX,G.hx+130*dt);if(G.hx>=HX)G.hs="home"}
@@ -71,9 +71,16 @@ const TAP_GAP=.12,TAP_DMG=.5; // TAP_DMG: per-hit damage scale, since taps are n
 // DODGE: a quick hop back and forward again. Every hit is ignored for as long as the hop shows, and it cancels a swing.
 // It can be used again shortly after landing, so it cannot be chained into permanent safety.
 const DODGE_T=.4,DODGE_REST=.2,DODGE_BACK=52,DODGE_FLASH=.35; // DODGE_FLASH: how long the success tell stays
+// QUICK_GAP: a dodged blow stretches the hop over a follow-up due this soon (flurries, signature moves), since a second dodge
+// would not be ready. The hop slows from where it is, so it stays on screen exactly as long as it protects.
+const QUICK_GAP=.25;
+function stretchDodge(left){
+  if(G.hs!=="dodge"||G.dodgeT<=0||left<=G.dodgeT)return;
+  G.dodgeLen*=left/G.dodgeT;G.dodgeT=left;G.inv=Math.max(G.inv,left);
+}
 function dodgeTap(){
   if(G.reveal||G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
-  G.dodgeT=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_T);G.dodged=false;
+  G.dodgeT=G.dodgeLen=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_T);G.dodged=false;
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
 function attackCost(){

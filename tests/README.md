@@ -43,6 +43,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
 - `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
+- `dodgeCue` fights every foe and chapter phase and taps the dodge 0, 0.1, 0.2 and 0.3 s into the attack-bar flash. No blow may land.
 - `regionStats` checks that every type has one health, damage and XP across a region for a fresh and a maxed hero, the opening values, boss rows, the step at 4 km and that the old scaling still runs after it. `smoke` compares the fixed stats in Practice with Rig Studio.
 - `regionEffects` checks both sides of the start of elites, their ability count, the boss plate, Blood Moon, swarms, heavies and boss adds, then that Chill, Mire, Burn and Eclipse each act in their one area only.
 - `regionBosses` checks the boss schedule, sizes and Bestiary distances, then meets each region boss through a campaign save: a reload during the fight, a death, the grave, a reload, the retry, the win and the next crossing, with no boss at 1.5 and 3.5 km.
