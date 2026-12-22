@@ -243,7 +243,7 @@ In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/ene
 | 2 km, gate | Ogre Brute | 3.0 | 1,600 | 80 | 1,600 | 11 of 12 | 1 |
 | 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
 | 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
-| 4 km, gate | Orc Warchief | 5.0 | 7,616 | 389 | 2,464 | 4 of 12 | 2.5 |
+| 4 km, gate | Orc Warchief | 5.0 | 4,400 | 260 | 2,464 | 9 of 12 | 1 |
 
 Same runs, first-try wins and median try of the other heroes:
 
@@ -253,8 +253,8 @@ Same runs, first-try wins and median try of the other heroes:
 | Never dodges | 11, 1 | 0, 6.5 | 0, 3 | 11, 1 | 12, 1 | 0, 9.5 (2 never won) |
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
-- **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km.
-- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1 and 2 km numbers. The table of other heroes is from before both changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
+- **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km and BUG-16 softened 4 km.
+- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1, 2 and 4 km numbers. The table of other heroes is from before those changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
 
 | 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
 |---|---:|---:|
@@ -275,9 +275,27 @@ Same runs, first-try wins and median try of the other heroes:
 | Seconds to win | 44 | 25 |
 
 - **A steadier dodger now passes 2 km first time.** Dodging half wins 11 of 12 first tries, so the gate test no longer holds there. Never dodging wins 8 of 12.
-- **The 4 km gate is now the wall for that person.** 5 of the 11 who reached it gave up after 12 deaths, and one of 12 gave up at 2.5 km. Not changed here.
-- **The mini-bosses at 2.5 and 3 km are easy.** Nearly every hero wins first time.
-- **The 4 km gate is a hard wall for a hero who never dodges.** Two of 12 runs gave up there.
+- **The 4 km gate was softened the same way (BUG-16, 2026-12-22).** Same `person` hero, XP unchanged. Seeds 1 to 12 before and 1 to 72 after, counting only runs that reach it:
+
+| 4 km gate, person | 7,616 health, 389 damage, 11 runs | 4,400 health, 260 damage, 66 runs |
+|---|---:|---:|
+| First-try wins | 0 | 19 |
+| Won by the third try | 0 | 46 |
+| Never won in 12 tries | 5 | 0 |
+| Boss health left after a lost first try, median | 68% | 40% |
+| Seconds to win | 33 | 28 |
+
+- **The same 72 seeds at the other bosses.** The gate is level with 2 km and harder than 3 km. Siege Tortoise at 2.5 km is the hardest of the four and still stops some runs. Not changed here:
+
+| Person, 72 seeds | Runs | First try | By the third | Never won | Median try |
+|---|---:|---:|---:|---:|---:|
+| 2 km gate | 72 | 20 | 50 | 0 | 2 |
+| 2.5 km | 72 | 7 | 28 | 6 | 4 |
+| 3 km | 66 | 27 | 56 | 0 | 2 |
+| 4 km gate | 66 | 19 | 46 | 0 | 3 |
+
+- **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
+- **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
 - **Past 4 km** the other 21 bosses keep one crossing each to 15 km. Most stay where they were. Tempest Hydra (6.5 km), Wraith Knight (9 km), Sky Manta (11 km), Dusk Wyrm (13 km), Hollow Gaze (14 km) and Veiled Seraph (15 km) filled the gaps until their own regions are built. Region bosses do not come back later.
 
