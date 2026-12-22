@@ -13,6 +13,22 @@ Existing human-sized enemies are fine as they are (owner, 2026-12-21); rebuild o
 
 Large creatures must also pass the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) and its gate. The gate does not check small enemies, so inspect their stills by eye at 390x844.
 
+### Pilot comparison (ART-06)
+
+Use [ART-00 at R5](../docs/game-design.md#art-00-baseline-at-r5) as the control. Compare commit `2e3ff20` with `5db5f22`. The three pilots pass visual review. Reuse their construction and motion techniques. Check rendering cost separately, especially when a large crop fills the screen.
+
+| Pilot | What the 390×844 still and attack sequence show | Interior contrast at 192 / 96 px, R5 → rebuilt | Mean CPU ms per frame, R5 → rebuilt in phase order |
+|---|---|---|---|
+| [Reed Hydra](characters/reed_hydra/source/art.py) | The old bite showed a wedge and a fang. Braids separate the orange throat from the reed bed. The shovel jaw folds down toward the hero and opens back out on recoil. Use the two neck chains for alternating strikes. | 18.7 / 38.5% → 66.9 / 90.3% | 12.1 → 12.6 |
+| [Frost Wyrm](characters/frost_wyrm/source/wyrm.mjs) | A flat blue point becomes a fan of overlapping ice blades. The raised tail clears the lane before the rake. The jaw opens around a tongue and rows of fitted teeth as frost gathers and releases. Use the jaw hinge and throat for interruptible breath. | 26.4 / 43.7% → 63.9 / 83.2% | 8.5 → 16.0, 13.8 → 16.8 |
+| [The Colossus](characters/the_colossus/source/motion.mjs) | The old diamond on a flat band is now a seal repeated below broken steps, over segmented fingers and above the heart. The planted foot lifts, the wrist turns with the sweep and the jaw hinges under the eye beam. The broken shell stays open during collapse. Use the staged joints for contact and damage swaps for the reveal. | 44.0 / 68.8% → 63.9 / 88.7% | 13.4 → 13.2, 27.0 → 10.9, 11.0 → 13.6, 10.5 → 20.4 |
+
+Reproduce with seed 17 and the [bot harness](../tests/bot.mjs). Hold a starter at 15 km in an empty lane, place Hydra at hero reach minus two and set each chapter phase to its HP threshold. Wait for close images. Sample the first attack at 2, 32, 62, 85, 100, 110, 125 and 145 percent of windup, including the 62% baseline still. Compare the chapter reveals 36 updates of 1/30 s after defeat. Use worldOne, firstBlock and behemoth for live timing checks.
+
+For the CPU sample, use Chromium software Canvas at the same viewport, five warmup draws and 30 measured draws cycling through 62–81% of windup with a one-pixel readback per draw. Divide the change in Chromium Performance.ThreadTime by 30. This measures renderer thread work on the cloud host. Handset frame rate remains unverified. Profile the Wyrm tail (+7.5 ms) and Colossus heart (+9.9 ms) on device before using their costs as a target.
+
+Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from 12,220,976 to 13,609,536 bytes. Estimated decoded ordinary RGBA grew from 237.24 to 242.90 MiB. Additional peak close art was zero for Hydra, 45.56 MiB for Wyrm and 47.46 MiB for Colossus against a 48 MiB cap.
+
 ## Keep the art scripts (owner)
 
 Keep the script that draws a creature in `characters/<id>/source/` and commit it. Start from the Reed Hydra's: `source/vec.py` (curves, tubes and fill helpers) and `source/art.py` (leaves, braids, plates and spines). Reuse these shapes before writing new ones. No hardcoded paths. `build.py` overwrites `parts/` and `rig.json`, and has not been rerun since it was restored, so check the diff after running it. ART-06 moves the shared helpers to `tools/`.
