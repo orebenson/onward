@@ -89,7 +89,7 @@ function calc(){
     dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,S.stats.str)),
     maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*Math.pow(1.05,S.stats.vit)),
     fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:g("fill"),
-    atkInt:0.9, // swing speed is fixed: taps set the pace, so there is no attack-speed stat
+    atkInt:0.28, // seconds one plain swing plays. No stat changes it; weapon, armour and Chill intervals multiply it
     crit:Math.min(0.75,g("crit")),
     critX:2+g("critX"),
     guard:clamp(g("guard"),0,0.6),
