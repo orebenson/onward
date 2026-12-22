@@ -18,149 +18,237 @@
     "boot_far": {
       "bone": "boot_far",
       "size": [
-        64,
-        62
+        76,
+        73
       ],
       "anchor": [
-        27,
-        16
+        32,
+        28
       ],
       "rotation": 0
     },
     "boot_near": {
       "bone": "boot_near",
       "size": [
-        64,
-        62
+        76,
+        73
       ],
       "anchor": [
-        27,
-        16
+        32,
+        28
       ],
       "rotation": 0
     },
     "breast": {
       "bone": "breast",
       "size": [
-        126,
-        105
+        129,
+        120
       ],
       "anchor": [
-        59,
-        72
+        71,
+        103
       ],
       "rotation": 0
     },
     "helm": {
       "bone": "helm",
       "size": [
-        100,
-        75
+        111,
+        88
       ],
       "anchor": [
-        56,
-        57
+        51,
+        64
       ],
       "rotation": 0
     },
-    "pick": {
-      "bone": "pick",
+    "arm_far": {
+      "bone": "arm_far",
       "size": [
-        105,
-        92
+        49,
+        64
       ],
       "anchor": [
         17,
-        23
+        19
       ],
       "rotation": 0
     },
     "gauntlet": {
       "bone": "gauntlet",
       "size": [
-        74,
-        109
+        83,
+        107
       ],
       "anchor": [
-        36,
-        30
+        51,
+        41
+      ],
+      "rotation": 0
+    },
+    "elbow": {
+      "bone": "elbow",
+      "size": [
+        79,
+        54
+      ],
+      "anchor": [
+        24,
+        26
+      ],
+      "rotation": 0
+    },
+    "pick": {
+      "bone": "pick",
+      "size": [
+        132,
+        144
+      ],
+      "anchor": [
+        28,
+        85
+      ],
+      "rotation": 0
+    },
+    "grip_far": {
+      "bone": "grip_far",
+      "size": [
+        41,
+        42
+      ],
+      "anchor": [
+        21,
+        23
+      ],
+      "rotation": 0
+    },
+    "grip_near": {
+      "bone": "grip_near",
+      "size": [
+        41,
+        42
+      ],
+      "anchor": [
+        21,
+        23
       ],
       "rotation": 0
     }
   },
   "bones": {
     "boot_far": [
-      128,
-      144
+      129,
+      145
     ],
     "boot_near": [
-      73,
-      144
+      60,
+      145
     ],
     "breast": [
-      100,
-      127
+      92,
+      136
     ],
     "helm": [
-      117,
-      75
+      101,
+      69
     ],
-    "pick": [
-      143,
-      113
+    "arm_far": [
+      133,
+      81
     ],
     "gauntlet": [
-      63,
-      86
+      55,
+      83
+    ],
+    "elbow": [
+      58,
+      128
+    ],
+    "pick": [
+      108,
+      125
+    ],
+    "grip_far": [
+      149,
+      113
+    ],
+    "grip_near": [
+      108,
+      125
     ]
   },
   "draw_order": [
     "boot_far",
     "boot_near",
+    "arm_far",
     "breast",
     "helm",
+    "gauntlet",
+    "elbow",
     "pick",
-    "gauntlet"
+    "grip_far",
+    "grip_near"
   ],
   "motion": {
     "boot_far": [
       0,
-      -12,
+      -10,
       0
     ],
     "boot_near": [
       0,
-      12,
+      10,
       0
     ],
     "breast": [
       1,
-      4,
-      3
+      3,
+      0
     ],
     "helm": [
       2,
-      5,
-      6
+      3,
+      0
     ],
-    "pick": [
-      2,
-      5,
-      3
+    "arm_far": [
+      0,
+      0,
+      0
     ],
     "gauntlet": [
+      2,
       3,
-      -10,
-      -10
+      0
+    ],
+    "elbow": [
+      -2,
+      -4,
+      0
+    ],
+    "pick": [
+      1,
+      2,
+      0
+    ],
+    "grip_far": [
+      0,
+      0,
+      0
+    ],
+    "grip_near": [
+      0,
+      0,
+      0
     ]
   },
   "prepare": {
-    "boot_far": 0,
-    "boot_near": 0,
-    "breast": -4,
-    "helm": -8,
-    "pick": -76,
-    "gauntlet": 14
+    "breast": -8,
+    "helm": 6,
+    "gauntlet": -24,
+    "elbow": 17,
+    "pick": -37,
+    "arm_far": -86
   },
   "points": {
     "hit": [
@@ -170,6 +258,202 @@
     "strike": [
       190,
       182
+    ],
+    "look": [
+      125,
+      53
+    ],
+    "bar": [
+      107,
+      -18
     ]
+  },
+  "parents": {
+    "helm": "breast",
+    "arm_far": "breast",
+    "gauntlet": "breast",
+    "elbow": "gauntlet",
+    "pick": "elbow",
+    "grip_far": "pick",
+    "grip_near": "pick"
+  },
+  "acts": {
+    "idle": {
+      "lag": {
+        "helm": 0.5
+      },
+      "breath": {
+        "breast": 0.015
+      },
+      "track": {
+        "helm": 0.25
+      }
+    },
+    "chop": {
+      "rests": "pick",
+      "track": {},
+      "swell": {},
+      "at": [
+        0,
+        0.2,
+        0.47,
+        0.72,
+        0.88,
+        1,
+        1.1,
+        1.4,
+        2
+      ],
+      "turn": {
+        "breast": [
+          0,
+          -3,
+          -7,
+          -8,
+          -4,
+          0,
+          2,
+          1,
+          0
+        ],
+        "helm": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          6,
+          3,
+          -3,
+          0
+        ],
+        "gauntlet": [
+          0,
+          -11,
+          -20,
+          -24,
+          -19,
+          0,
+          1,
+          -4,
+          0
+        ],
+        "elbow": [
+          0,
+          5,
+          13,
+          17,
+          13,
+          0,
+          -2,
+          4,
+          0
+        ],
+        "pick": [
+          0,
+          2,
+          -17,
+          -37,
+          -25,
+          0,
+          -4,
+          -9,
+          0
+        ],
+        "arm_far": [
+          0,
+          -14,
+          -55,
+          -86,
+          -65,
+          0,
+          -5,
+          -16,
+          0
+        ]
+      }
+    },
+    "stagger": {
+      "at": [
+        0,
+        0.23,
+        0.66,
+        1
+      ],
+      "swell": {},
+      "turn": {
+        "breast": [
+          0,
+          -11,
+          2,
+          0
+        ],
+        "helm": [
+          0,
+          -14,
+          3,
+          0
+        ],
+        "gauntlet": [
+          0,
+          12,
+          -3,
+          0
+        ],
+        "pick": [
+          0,
+          -20,
+          1,
+          0
+        ]
+      }
+    },
+    "defeat": {
+      "at": [
+        0,
+        0.22,
+        0.7,
+        1
+      ],
+      "swell": {},
+      "turn": {
+        "breast": [
+          0,
+          -8,
+          14,
+          19
+        ],
+        "helm": [
+          0,
+          -13,
+          23,
+          32
+        ],
+        "gauntlet": [
+          0,
+          -8,
+          3,
+          10
+        ],
+        "elbow": [
+          0,
+          5,
+          -1,
+          -5
+        ],
+        "pick": [
+          0,
+          -7,
+          -36,
+          -45
+        ],
+        "arm_far": [
+          0,
+          -10,
+          -18,
+          -29
+        ]
+      }
+    }
   }
 }
