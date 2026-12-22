@@ -936,6 +936,19 @@
    "secondMove": "flurry",
    "airborne": true
   },
+  "snapvine": {
+   "family": "snapvine",
+   "style": "frenzy",
+   "unlock": 6000,
+   "held": true,
+   "scale": 1.2,
+   "health": 1.25,
+   "speed": 0.85,
+   "windup": 0.66,
+   "recovery": 0.5,
+   "cooldown": 1.1,
+   "power": 1.2
+  },
   "solar_sphinx": {
    "family": "solar_sphinx",
    "chapter": "L9",
@@ -950,6 +963,19 @@
    "recovery": 0.78,
    "cooldown": 1.25,
    "frontExtent": 110
+  },
+  "sporecap_hermit": {
+   "family": "sporecap_hermit",
+   "style": "spell",
+   "unlock": 5000,
+   "held": true,
+   "scale": 1.15,
+   "health": 1.0,
+   "speed": 0.8,
+   "windup": 0.9,
+   "recovery": 0.45,
+   "cooldown": 1.25,
+   "power": 1.3
   },
   "stone_giant": {
    "family": "stone_giant",
@@ -3712,6 +3738,31 @@
     151.0
    ]
   },
+  "snapvine": {
+   "body": [
+    -5.8,
+    -18.2,
+    210.0,
+    190.0
+   ],
+   "bar": [
+    102.1,
+    -18.2
+   ],
+   "hit": [
+    210.0,
+    85.9
+   ],
+   "core": [
+    102.1,
+    85.9
+   ],
+   "feet": [
+    15.8,
+    156.2,
+    190.0
+   ]
+  },
   "sol": {
    "body": [
     45.0,
@@ -3796,6 +3847,31 @@
    "feet": [
     82.8,
     126.2,
+    190.0
+   ]
+  },
+  "sporecap_hermit": {
+   "body": [
+    22.2,
+    -20.8,
+    215.8,
+    190.0
+   ],
+   "bar": [
+    119.0,
+    -20.8
+   ],
+   "hit": [
+    215.8,
+    84.6
+   ],
+   "core": [
+    119.0,
+    84.6
+   ],
+   "feet": [
+    67.2,
+    155.0,
     190.0
    ]
   },
@@ -4727,6 +4803,8 @@
    "root_ox",
    "salt_imp",
    "skeleton_guard",
+   "snapvine",
+   "sporecap_hermit",
    "sun_knight",
    "thorn_elder",
    "thorn_sentinel",

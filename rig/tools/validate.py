@@ -333,6 +333,8 @@ anatomy={
  'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
  'goblin_sapper':{'keg','arm_far','wrist_far','foot_far','foot_near','torso','spark','bomb','arm_near','wrist_near','head'},
  'goblin_outrider':{'tail','hind_far','fore_far','body','hind','fore','saddle','jaw','brock','cape','arm_far','rider','leg','plume','goblin','lance','arm_near'},
+ 'sporecap_hermit':{'staff','lantern','arm_far','foot_far','foot_near','pouch','torso','head','beard','sprout','cap','arm_near'},
+ 'snapvine':{'root_far_back','root_far_front','leaf_far','leaf_back','root_near_back','root_near_front','bulb','neck','nape','crest','jaw','tongue','head','leaf_near'},
  'glacier_lynx':{'tail','hind_far','fore_far','body','hind','ridge','fore','ruff','jaw','head'},
  'tusk_harpooner':{'arm_far','float','foot_far','foot_near','body','fish','hood','harpoon','tusks','head','arm_near'},
  'hoar_yeti':{'arm_far','fist_far','leg_far','leg_near','body','jaw','head','arm_near','fist_near','shield'},
