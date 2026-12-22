@@ -96,6 +96,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| BUG-05 | P0 | Complete | None | Sonnet | A death sets the hero back 250 m instead of 500 m (owner request, high priority). Proof: full bot suite. |
 | BUG-04 | P0 | Complete | None | Sonnet | After a death that leaves gear behind, a marker shows how far the grave is (owner request, high priority). It existed only behind a test flag. Proof: the `graveMarker` scenario, a real death and a phone screenshot. |
 | BUG-01 | P1 | Complete | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Landed: the swing floor and tap gap now scale in full. Free-swing boss fight 7.3 s at 0.88, 8.3 s plain and 10.3 s at 1.25. Fights limited by stamina or by five taps a second change by about 2%. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
 | BUG-02 | P1 | Open | REG-04, REG-08 | Opus | Defence, HP and damage-taken gear helps against the Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph. Today every blow there is a heavy that takes a share of max HP and ignores guard. Settle Open question 10 first. Proof: `gearAudit` shows defence gear losing a smaller share of HP to them. |
