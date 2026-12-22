@@ -42,7 +42,66 @@ function install(seed) {
   }
   // The game stores a count for every stat; an empty object would make a bought point NaN.
   const zero = () => Object.fromEntries(STATS.map(s=>[s.id,0]));
-  window.bot = {check, step, until, tap, zero};
+  // One controlled fight at a time, for the gear scenarios. Replaces the kill, hit and miss handlers for the rest of the page.
+  const duel = () => {
+    // Isolate the fight: no spawns, XP, loot or respawn, and every loss is measured from the same HP.
+    const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+    let taken=0,heavy=0,misses=0,landed=[0,0,0];
+    const contact=hitHero,strike=heroHit,miss=whiff;
+    killEnemy=e=>{e.dead=.001;e.hp=0};
+    hitHero=(amount,src)=>{const hp=G.hp;G.hp=1e9;contact(amount,src);const lost=1e9-G.hp;G.hp=hp;if(lost>0){taken+=lost;if(src?.heavy)heavy+=lost}};
+    whiff=()=>{misses++;miss()};
+    heroHit=(e,i)=>{landed[i]++;strike(e,i)};
+    const SEEDS=12,LIMIT=120,BARE={...RIG_DEFAULT};
+    // Remembered damage per second at a boss was 0.56 to 0.78 of the damage stat in runStats and runBoth (seed 17), about a
+    // quarter of what a fresh hero does to one lone foe. Adaptive scaling reads the remembered value, so scale by that.
+    const REMEMBERED=.25;
+    const equip=(lvl,points,look={})=>{
+      S.lvl=lvl;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
+      S.look={...BARE,...look};stats=calc();
+    };
+    // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
+    // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
+    // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges.
+    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,seed})=>{
+      let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
+      Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
+        hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
+        meteorCast:null,scene:null,lunge:0,dead:0,dpsD:dps*60,dpsT:dps?60:0});
+      G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.blendPose=G.blendRot=undefined;
+      taken=heavy=misses=0;landed=[0,0,0];
+      const foes=[];
+      for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
+      const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
+      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0;
+      for(;frame<30*LIMIT&&foes.some(e=>!e.dead);frame++){
+        const e=heroTarget();
+        if(e&&e.x-HX<=heroReach(e)){
+          start??=G.t;
+          if(policy==="string"){
+            if(G.stamina>=3*ATTACK_COST)holding=false;else if(G.combo===2||G.chainT<=0)holding=true;
+          }
+          const f=dodgeEvery&&G.enemies.find(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk);
+          if(f){
+            if(f.hits!==beat||f.hit!==step){beat=f.hits;step=f.hit;slip=beats++%dodgeEvery===0}
+            if(slip)dodgeTap();
+          }
+          if(frame%6===0&&!(policy==="string"&&holding))attackTap();
+        }
+        G.hp=stats.maxHp;G.dist=dist;update(1/30);
+        if(!fell&&taken>=stats.maxHp)fell=G.t-start; // HP refills, so record when this hero would have died
+      }
+      check(!G.dead&&start!==null,"Broken fight "+rig);
+      const strikes=landed[0]+landed[1]+landed[2];
+      return {ttk:G.t-start,taken:taken/stats.maxHp,heavy:heavy/stats.maxHp,won:fell?0:1,lasted:fell||G.t-start,dps:G.dpsD/G.dpsT,hp,adapt,strikes,fin:landed[2]/strikes,miss:misses/(misses+strikes)};
+    };
+    const fight=o=>{
+      const all=Array.from({length:SEEDS},(_,seed)=>once({...o,seed}));
+      return Object.fromEntries(Object.keys(all[0]).map(k=>[k,mean(all.map(r=>r[k]))]));
+    };
+    return {equip,fight,BARE,LIMIT,REMEMBERED};
+  };
+  window.bot = {check, step, until, tap, zero, duel};
 }
 
 // Each scenario runs inside the game page. Return JSON metrics for CI / agents.
@@ -3458,55 +3517,9 @@ async function freshRun({name,fast}){
 // GAME-06a: the same seeded fights with different gear and stats. Measures only; it changes no rule or saved item.
 async function gearAudit(){
   const {check}=bot;
-  const slots=RIG.manifest.slots,round=(x,n=2)=>+x.toFixed(n),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const slots=RIG.manifest.slots,round=(x,n=2)=>+x.toFixed(n);
   for(const id of new Set(LOOK_OPT.flatMap(s=>slots[s])))await rigLoad(id);
-  // Isolate the fight: no spawns, XP, loot or respawn, and every loss is measured from the same HP.
-  let taken=0,heavy=0,misses=0,landed=[0,0,0];
-  const contact=hitHero,strike=heroHit,miss=whiff;
-  killEnemy=e=>{e.dead=.001;e.hp=0};
-  hitHero=(amount,src)=>{const hp=G.hp;G.hp=1e9;contact(amount,src);const lost=1e9-G.hp;G.hp=hp;if(lost>0){taken+=lost;if(src?.heavy)heavy+=lost}};
-  whiff=()=>{misses++;miss()};
-  heroHit=(e,i)=>{landed[i]++;strike(e,i)};
-  const SEEDS=12,LIMIT=120,BARE={...RIG_DEFAULT};
-  // Remembered damage per second at a boss was 0.56 to 0.78 of the damage stat in runStats and runBoth (seed 17), about a
-  // quarter of what a fresh hero does to one lone foe. Adaptive scaling reads the remembered value, so scale by that.
-  const REMEMBERED=.25;
-  const equip=(lvl,points,look={})=>{
-    S.lvl=lvl;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
-    S.look={...BARE,...look};stats=calc();
-  };
-  // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
-  // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
-  const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",seed})=>{
-    let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
-    Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
-      hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
-      meteorCast:null,scene:null,lunge:0,dead:0,dpsD:dps*60,dpsT:dps?60:0});
-    G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.blendPose=G.blendRot=undefined;
-    taken=heavy=misses=0;landed=[0,0,0];
-    const foes=[];
-    for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
-    const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
-    G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false;
-    for(;frame<30*LIMIT&&foes.some(e=>!e.dead);frame++){
-      const e=heroTarget();
-      if(e&&e.x-HX<=heroReach(e)){
-        start??=G.t;
-        if(policy==="string"){
-          if(G.stamina>=3*ATTACK_COST)holding=false;else if(G.combo===2||G.chainT<=0)holding=true;
-        }
-        if(frame%6===0&&!(policy==="string"&&holding))attackTap();
-      }
-      G.hp=stats.maxHp;G.dist=dist;update(1/30);
-    }
-    check(!G.dead&&start!==null,"Broken fight "+rig);
-    const strikes=landed[0]+landed[1]+landed[2];
-    return {ttk:G.t-start,taken:taken/stats.maxHp,heavy:heavy/stats.maxHp,dps:G.dpsD/G.dpsT,hp,adapt,strikes,fin:landed[2]/strikes,miss:misses/(misses+strikes)};
-  };
-  const fight=o=>{
-    const all=Array.from({length:SEEDS},(_,seed)=>once({...o,seed}));
-    return Object.fromEntries(Object.keys(all[0]).map(k=>[k,mean(all.map(r=>r[k]))]));
-  };
+  const {equip,fight,BARE,LIMIT,REMEMBERED}=bot.duel();
   equip(9,{str:4,vit:4});
   const probe={dist:2000,rig:"wraith_knight",boss:true},again=JSON.stringify(fight(probe));
   fight({dist:550,rig:"bandit_raider",count:3});
@@ -3599,7 +3612,93 @@ async function gearAudit(){
   return out;
 }
 
-const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, flurry, graveMarker};
+// GAME-06b: one offence and one defence perk on ordinary armour, against the same piece without its perk. The values live
+// only here; the game ships the two hooks (finStamina, heavyTaken) and no armour that uses them.
+async function perkTrial(){
+  const {check}=bot,round=(x,n=2)=>+x.toFixed(n);
+  const slots=RIG.manifest.slots.armour;
+  for(const id of slots)await rigLoad(id);
+  check(!Object.values(ARMOUR_COMBAT).some(p=>"finStamina" in p||"heavyTaken" in p),"A trial perk is live in normal play");
+  // Two exact twins with no rule that drop before 1,000 m, so nothing but the perk can differ in stats.
+  const plain=slots.filter(id=>!ARMOUR_COMBAT[id]&&!RIG.chars[id].flight&&!gearFree("armour",id)&&!Object.hasOwn(RARES,id)&&gate("armour",id)<=1000).sort((a,b)=>gate("armour",a)-gate("armour",b));
+  const twin=(a,b)=>a!==b&&JSON.stringify(gearStats("armour",a))===JSON.stringify(gearStats("armour",b));
+  const breath=plain.find(a=>plain.some(b=>twin(a,b))),brace=plain.find(b=>twin(breath,b));
+  check(breath&&brace,"No twins to carry the perks");
+  const REFUND=10,TAKEN=.8;
+  const PERK={
+    [breath]:{finStamina:REFUND,note:`Second Breath · a finisher that hits restores ${REFUND} stamina · not during Flurry`},
+    [brace]:{heavyTaken:TAKEN,note:`Brace · −${Math.round((1-TAKEN)*100)}% heavy-hit damage · dodging still avoids it all`}
+  };
+  const wear=(id,on=true,perk=PERK[id])=>{if(on)ARMOUR_COMBAT[id]=perk;else delete ARMOUR_COMBAT[id]};
+  const settle=(armour,more={})=>Object.assign(G,{hs:"home",hx:HX,dead:0,inv:0,form:null,flurry:null,iceT:0,royal:null,dawn:null,trenchT:0,enemies:[],mod:null},more);
+  const contact=hitHero; // the fight harness hides HP losses
+  const {equip,fight,REMEMBERED}=bot.duel();
+  const out={pieces:{breath:{id:breath,gate:gate("armour",breath)},brace:{id:brace,gate:gate("armour",brace)}}};
+
+  // 1. Rules and stacking.
+  const back=(armour,stamina,swing=2,more={})=>{
+    equip(9,{str:4,vit:4},{armour});settle(armour,more);
+    const e=makeEnemy(lvlHere(),false,"bandit_raider");e.hp=e.maxHp=1e6;G.enemies=[e];G.stamina=stamina;
+    heroHit(e,swing);return G.stamina-stamina;
+  };
+  G.dist=550;
+  check(back(breath,40)===0,"Refund without the perk");
+  wear(breath);wear(brace);
+  check(back(breath,40)===REFUND,"Wrong refund");
+  check(back(breath,40,0)===0&&back(breath,40,1)===0,"Refund before the finisher");
+  check(back(breath,STAMINA_MAX-4)===4&&back(breath,STAMINA_MAX)===0,"Refund past the full bar");
+  check(back(breath,40,2,{flurry:{t:1,life:1}})===0,"Refund during Flurry");
+  check(["feathercoil","gale_viper","runic_ascendant","voidwalker",brace].every(id=>back(id,40)===0),"Another armour refunds stamina");
+  // The cheapest string in the game must still cost stamina.
+  out.stringCost={plain:3*ATTACK_COST,perk:3*ATTACK_COST-REFUND,cheapest:Math.min(...Object.values(WEAPON_COMBAT).map(w=>w.openerCost??ATTACK_COST))+2*ATTACK_COST-REFUND};
+  check(out.stringCost.cheapest>0,"Free strings");
+  const lost=(armour,src,hero={vit:4})=>{equip(9,hero,{armour});settle(armour);G.hp=1e6;contact(20,src);return 1e6-G.hp};
+  const boss={heavy:true,boss:true},elite={heavy:true};
+  const heavies=(armour,hero)=>{const one=lost(armour,boss,hero);return Math.ceil(stats.maxHp/one)}; // blows until death from full HP
+  out.heaviesToKill={plain:heavies(breath),deepwatch:heavies("deepwatch"),brace:heavies(brace)};
+  for(let vit=0;vit<=20;vit++)check(heavies(breath,{vit})===4&&heavies(brace,{vit})===5,"Brace misses its step at Vitality "+vit);
+  const same=lost(breath,boss),less=lost(brace,boss);
+  check(less===Math.round(same*TAKEN)&&lost(brace,elite)<lost(breath,elite),"Wrong heavy reduction");
+  check(lost(brace,{})===lost(breath,{}),"Brace changed an ordinary hit");
+  equip(9,{vit:4},{armour:brace});settle(brace,{hs:"dodge",dodged:false});G.hp=1000;contact(20,boss);
+  check(G.hp===1000,"A dodge no longer avoids a heavy");
+
+  // 2. The same piece with and without its perk, at the audit's distances and levels.
+  const cols=f=>({s:round(f.ttk,1),lost:round(f.taken),won:round(f.won),lasted:round(f.lasted,1),fin:round(f.fin)});
+  const modes={mash:{policy:"mash"},string:{policy:"string"},mashDodge:{policy:"mash",dodgeEvery:2},stringDodge:{policy:"string",dodgeEvery:2}};
+  out.fights=[{dist:550,lvl:9,boss:"ogre_brute"},{dist:1100,lvl:18,boss:"dusk_wyrm"},{dist:2000,lvl:28,boss:"wraith_knight"}].map(({dist,lvl,boss})=>{
+    const rows={},points={str:Math.ceil((lvl-1)/2),vit:Math.floor((lvl-1)/2)};
+    for(const [name,id] of [["breath",breath],["brace",brace]])for(const on of [false,true]){
+      wear(id,on);equip(lvl,points,{armour:id});
+      const row=rows[name+(on?"":"Off")]={};
+      for(const [mode,o] of Object.entries(modes)){
+        const raw=fight({dist,rig:"bandit_raider",...o}),dps=raw.dps*REMEMBERED;
+        row[mode]={foe:round(raw.ttk,1),elite:cols(fight({dist,rig:"bandit_raider",elite:true,dps,...o})),boss:cols(fight({dist,rig:boss,boss:true,...o})),
+          ...(dist>=ADAPT_FROM?{bossAdapted:cols(fight({dist,rig:boss,boss:true,dps,...o}))}:{})};
+      }
+    }
+    // Brace has nothing to act on before the first heavy hits at 1,000 m.
+    check(dist<1000?JSON.stringify(rows.brace)===JSON.stringify(rows.braceOff):rows.brace.string.boss.lost<rows.braceOff.string.boss.lost,"Unexpected Brace result at "+dist);
+    check(rows.breath.string.boss.s<rows.breathOff.string.boss.s&&rows.brace.string.boss.s===rows.braceOff.string.boss.s,"Unexpected fight length at "+dist);
+    return {dist,lvl,rows};
+  });
+
+  // 3. Other values for the same perks against the Wraith Knight.
+  const points={str:14,vit:13},duel=(id,perk,policy)=>{wear(id,true,perk);equip(28,points,{armour:id});return cols(fight({dist:2000,rig:"wraith_knight",boss:true,policy}))};
+  out.sweep={finStamina:Object.fromEntries([5,10,15,20].map(v=>[v,duel(breath,{finStamina:v},"string")])),heavyTaken:Object.fromEntries([.9,.85,.8,.75,.7].map(v=>[v,duel(brace,{heavyTaken:v},"string")]))};
+
+  // 4. The GEAR tab prints the perk's own numbers.
+  wear(breath);wear(brace);G.enemies=[];G.dist=0;
+  for(const id of [breath,brace]){awardGear("armour",id);S.look={...RIG_DEFAULT,armour:id};renderLook();
+    check([...document.querySelectorAll("#look .gear-note")].some(p=>p.textContent===PERK[id].note),"Tooltip missing for "+id)}
+  // Leave a landed finisher and the Second Breath tooltip on screen for the screenshot.
+  S.look={...RIG_DEFAULT,armour:breath};$("#gearTab").click();renderLook();
+  [...document.querySelectorAll("#look .gear-note")].find(p=>p.textContent===PERK[breath].note).parentNode.scrollIntoView();
+  back(breath,40);
+  out.tooltips=Object.values(PERK).map(p=>p.note);
+  return out;
+}
+const cases = {perkTrial, gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, flurry, graveMarker};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

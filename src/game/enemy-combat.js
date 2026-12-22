@@ -41,6 +41,7 @@ function hitHero(amount,src){
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
     let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
     if(S.look.armour==="deepwatch")dmg=Math.max(1,Math.round(dmg*.85));
+    dmg=Math.max(1,Math.round(dmg*(ARMOUR_COMBAT[S.look.armour]?.heavyTaken??1))); // GAME-06b trial hook: set only by the bot fixture
     if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
     G.hp=Math.max(0,G.hp-dmg);G.streakT=0;G.hurt=.3;G.shake=Math.max(G.shake,9);floatText(G.hx,GY-heroLift()-70,"-"+dmg,"#ff4df5",true);
     burst(G.hx+10,GY-heroLift()-35,"#ff4df5",10);sfx("hurt");

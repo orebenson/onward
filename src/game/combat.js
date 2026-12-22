@@ -211,6 +211,9 @@ function heroHit(tgt,i){
     if(S.look.armour==="earthshaker")quakeSplash(tgt,dmg);
     if(S.look.armour==="thousand_blades")bladeStrike(tgt,dmg,.3,"#dfe7f7");
     if(S.look.armour==="trench_warden")G.trenchT=3;
+    // GAME-06b trial hook: no shipped armour sets finStamina, only the bot fixture does. One finisher per string bounds it.
+    const back=G.flurry||G.stamina==null?0:Math.min(STAMINA_MAX-G.stamina,ARMOUR_COMBAT[S.look.armour]?.finStamina??0);
+    if(back>0){G.stamina+=back;floatText(G.hx+26,GY-heroLift()-100,"+"+Math.round(back)+" STAMINA","#7dffda")}
   }
 }
 // One pulse shared across the living foes: the combined damage never exceeds the cap.
