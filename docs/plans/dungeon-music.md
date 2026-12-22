@@ -158,3 +158,5 @@ Scheduling includes making the reverb once per clip, about 20 ms. In play that h
 - Music adds at most 0.05 to the peak. It tips 4 more timings over, up to 1.02, all from effects at 0.97 or more. Without the dip it was 13, up to 1.10. `musicRender` fails if music adds 0.06 or more to a clipping mix.
 
 **For MUS-05** · Is the boss tune clear enough on a phone, and is the dip noticeable? If effects clip audibly, lowering the slam or the heartbeat is a sound effect change and needs its own ticket. `MUSIC_CLIPS` also saves one `<region>-whole-fight.wav` per region: boss 9 s, phase 2 8 s, final stand 8 s with its heartbeat, then the kill.
+
+**MUS-05** · The owner approved the music on 2026-12-22 ("the music is perfect"), so nothing was tuned. CPU costs are in the sections above. iPhone home-screen sound and frame rate in a boss fight at x3 speed were not reported separately.
