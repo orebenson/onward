@@ -251,6 +251,11 @@
       9
     ]
   },
+  "light": {
+    "name": "TALON RAKE",
+    "wind": {"talon": [-52, -10, -6], "talon_far": [-40, -8, -4], "neck": [-5, -6, 0], "skull": [-4, -8, -2], "jaw": [-4, -8, -2], "halo": [-4, -8, -2], "wing": [-6, 0, 0]},
+    "hit": {"talon": [46, 16, 4], "talon_far": [32, 16, 6], "neck": [5, 8, 3], "skull": [7, 10, 5], "jaw": [16, 10, 5], "halo": [7, 10, 5], "wing": [10, 0, 0], "tail": [-6, 0, 0]}
+  },
   "draw_order": [
     "tail",
     "wing_far",
