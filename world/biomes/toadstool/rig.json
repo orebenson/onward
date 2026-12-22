@@ -1,0 +1,111 @@
+{
+  "name": "Toadstool Deep",
+  "palette": [
+    "1d2c55",
+    "9fd6b4",
+    "5b8290",
+    "465f80",
+    "38486c",
+    "2a2145",
+    "b5435c",
+    "ffb47c",
+    "62a07c",
+    "3b6459",
+    "4f4b6b",
+    "241e39"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "rays",
+        "mist"
+      ],
+      "scale": 1.2,
+      "density": 0.85
+    },
+    "skyline": {
+      "parts": [
+        "capridge",
+        "capridge",
+        "terrace"
+      ],
+      "scale": 1.12,
+      "density": 0.92
+    },
+    "grove": {
+      "parts": [
+        "toadstool",
+        "toadstool",
+        "lampcap",
+        "rootarch",
+        "shelfstump"
+      ],
+      "scale": 1.15,
+      "density": 0.94
+    },
+    "edge": {
+      "parts": [
+        "shrooms",
+        "grass",
+        "pebbles",
+        "grass"
+      ],
+      "scale": 1,
+      "density": 0.72
+    },
+    "body": {
+      "parts": [
+        "soil"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "moss"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "fireflies",
+        "pollen"
+      ],
+      "scale": 1.1,
+      "density": 0.9
+    }
+  },
+  "landmark": "witchcap",
+  "later": {
+    "palette": [
+      "1c2150",
+      "a8c4ea",
+      "5f73a6",
+      "4a5488",
+      "393f70",
+      "231f48",
+      "5d55b8",
+      "8ff0d6",
+      "579a96",
+      "355f6b",
+      "48486f",
+      "201c3a"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "lampcap",
+          "lampcap",
+          "toadstool",
+          "rootarch",
+          "willow"
+        ],
+        "scale": 1.15,
+        "density": 0.94
+      }
+    }
+  },
+  "eclipse": 0.25
+}

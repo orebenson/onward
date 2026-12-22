@@ -1,0 +1,19 @@
+{
+ "id": "crypt_bat",
+ "enemy": "small",
+ "combat": {"family": "crypt_bat", "style": "pounce", "unlock": 7000, "held": true, "scale": 0.95, "health": 0.8, "speed": 1.4, "windup": 0.5, "recovery": 0.34, "cooldown": 0.85, "power": 0.9, "airborne": true},
+ "bones": {"wing_far": [124, 82], "foot": [97, 108], "lantern": [102, 133], "body": [106, 88], "jaw": [110, 72], "head": [108, 68], "wing": [88, 82]},
+ "parts": {
+  "wing_far": {"bone": "wing_far", "size": [106, 92], "anchor": [10, 76], "rotation": 0},
+  "foot": {"bone": "foot", "size": [36, 40], "anchor": [9, 7], "rotation": 0},
+  "lantern": {"bone": "lantern", "size": [30, 52], "anchor": [12, 6], "rotation": 0},
+  "body": {"bone": "body", "size": [63, 69], "anchor": [32, 34], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [49, 29], "anchor": [7, 8], "rotation": 0},
+  "head": {"bone": "head", "size": [98, 102], "anchor": [36, 88], "rotation": 0},
+  "wing": {"bone": "wing", "size": [114, 108], "anchor": [104, 84], "rotation": 0}
+ },
+ "parents": {"wing_far": "body", "foot": "body", "lantern": "foot", "jaw": "head", "head": "body", "wing": "body"},
+ "draw_order": ["wing_far", "foot", "lantern", "body", "jaw", "head", "wing"],
+ "prepare": {"body": -20, "head": -6, "jaw": 20, "wing": 26, "wing_far": -26, "foot": 16, "lantern": 20},
+ "motion": {"body": [1.5, 5, 16], "head": [-1.5, -3, 4], "jaw": [2, 4, -6], "wing": [9, 20, -60], "wing_far": [-9, -20, 30], "foot": [3, 7, 22], "lantern": [4, 9, 18]}
+}

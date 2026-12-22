@@ -58,7 +58,7 @@ function chapterEncounter({cycle,slot}){
   return "L"+(1+(cycle*16+block*2+slot%4/2)%10);
 }
 function chapterBoss(at){
-  if(practice||at<CHAPTER_START)return null;
+  if(practice||at<CHAPTER_START&&S.chapter.pending!==at)return null; // an older save may still have a boss due on the old road
   const progress=chapterProgress(),key=chapterEncounter(progress);
   if(progress.slot<32&&!CHAPTER_RIGS["W"+(1+Math.floor(progress.slot/4))])return null;
   if(key==="legacy"){
@@ -70,15 +70,20 @@ function chapterBoss(at){
 }
 // One solitary greater foe per 100 m stretch, after boss priority and
 // before choosing pack size. No extra random draws on earlier routes.
-const QUARRY_FOES=["quarry_guard","bell_knight","cinder_drake"];
-const REED_FOES=["reed_hydra","coil_archer","root_ox"];
-const MOUNTAIN_FOES=["thorn_elder","crown_sentinel","bronze_herald"];
-const ABYSS_FOES=["reef_widow","lantern_eel","astral_ram"];
+// They belong to regions (owner, 2026-12-22), never to chapter wins. A stretch without any keeps the area's large foe.
+// Region 3's pair, Root Ox and Thorn Elder, joins at 4 km with its conversion (REG-10b). The chapter brings them all.
+const GREATER_FOES=[
+  {from:13000,foes:["reed_hydra","coil_archer","reef_widow","lantern_eel"]},
+  {from:16000,foes:["cinder_drake"]},
+  {from:19000,foes:[]},
+  {from:22000,foes:["quarry_guard","bell_knight","bronze_herald","crown_sentinel","astral_ram"]},
+  {from:CHAPTER_ROAD,foes:["quarry_guard","reed_hydra","thorn_elder","reef_widow","bell_knight","coil_archer","crown_sentinel","lantern_eel","cinder_drake","root_ox","bronze_herald","astral_ram"]}];
+const greaterFoes=()=>GREATER_FOES.findLast(g=>G.dist>=g.from)?.foes||[];
 function spawnGreater(){
-  if(G.dist<FORESHADOW_FROM||G.moon>0)return false;
-  const band=Math.floor((G.dist-FORESHADOW_FROM)/100);
+  const pool=greaterFoes();
+  if(!pool.length||G.moon>0)return false;
+  const band=Math.floor(G.dist/100);
   if(G.greaterBand===band)return false;
-  const pool=S.chapter.cleared>=16?ABYSS_FOES:S.chapter.cleared>=8?MOUNTAIN_FOES:S.chapter.cleared>=4?REED_FOES:QUARRY_FOES;
   const id=pool[band%pool.length];
   if(!RIG.chars[id])return false;
   G.greaterBand=band;
@@ -87,13 +92,13 @@ function spawnGreater(){
   G.nextSpawn=G.dist+10;
   return true;
 }
-// The area's large foe takes one ordinary wave per stretch, alone, from the end of the opening until greater foes take over.
+// The area's large foe takes one ordinary wave per stretch, alone, from the end of the opening, wherever no greater foes live.
 const SIGNATURE_FROM=100;
 let SIGNATURE_EVERY=100; // shorter than any area past the regions, so each one holds the start of a stretch; the signatures bot also tries 150
 const SIGNATURE_REGION=200; // a region's areas are long enough that every 100 m showed the same beast 10 to 20 times
 function spawnSignature(){
   const id=AREA_SIGNATURE[biomeName()];
-  if(G.dist<SIGNATURE_FROM||G.dist>=FORESHADOW_FROM||G.moon>0||!RIG.chars[id])return false;
+  if(G.dist<SIGNATURE_FROM||greaterFoes().length||G.moon>0||!RIG.chars[id])return false;
   const band=Math.floor((G.dist-SIGNATURE_FROM)/(regionPool()?SIGNATURE_REGION:SIGNATURE_EVERY));
   if(G.signatureBand===band)return false;
   G.signatureBand=band;
