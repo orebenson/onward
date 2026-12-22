@@ -25,6 +25,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 
 - `REGION_END=25000` sets the goal in metres, 14,500 by default.
 - `REGION_PROFILES=half,perfect` picks heroes.
+- `REGION_PROFILES=person` adds a human-like hero, off by default: 0.2 to 0.4 s reaction to the attack-bar flash, a quarter of the flashes missed, four taps a second, points spread over the basic stats. Tune first-time difficulty with it.
 - `REGION_RAW=/tmp/regions.json` saves every run as it finishes.
 - `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. The game never reads the table.
 

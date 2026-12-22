@@ -147,20 +147,22 @@ const REGIONS=[
     bosses:{2500:"siege_tortoise",3000:"sunbreaker",4000:"orc_warchief"},
     effects:{},affixes:2}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only).
-const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],boss:[320,14,250]};
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are the first two crossings.
+const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
+  bosses:{500:[320,14,250],1000:[450,14,1220]}}; // 1 km is tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 const regionBoss=at=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)?REGION_GATE:REGION_MINI;
 // Fixed [health, damage, XP] of a type at a distance, or null past the last region. kind is "boss", "large" or nothing.
 function regionStats(id,p,at,kind){
   const boss=kind==="boss",early=at<OPENING.end,tier=boss?regionBoss(at):[1,1,1];
+  if(boss&&OPENING.bosses[Math.floor(at/500)*500])return OPENING.bosses[Math.floor(at/500)*500];
   if(boss)at=Math.floor(at/500)*500-1; // the boss on a boundary closes the region behind it
   const here=REGIONS.findIndex(r=>at<r.end);
   if(here<0)return null;
   if(!boss&&OPENING.foes[id])return OPENING.foes[id];
   const times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
-  if(early&&kind)return boss?OPENING.boss:OPENING.large;
+  if(early&&kind)return boss?OPENING.bosses[500]:OPENING.large;
   const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
   return times([row.hp,row.dmg,row.xp],tier);
 }
