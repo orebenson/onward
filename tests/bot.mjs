@@ -319,6 +319,45 @@ function dodgeWindow() {
   return {rates};
 }
 
+// The attack bar's flash means "dodge now": a tap at any moment of it avoids the blow, for every foe, move and phase.
+function dodgeCue() {
+  const {check} = bot, late = [], out = {foes:0,taps:0,flash:[9,0],reached:0};
+  const lit = e => { const due = blowDue(e); return due !== null && due <= DODGE_CUE; };
+  let foe = null;
+  const run = (id,boss,share,wait,hz,want) => {
+    Object.assign(G,{dist:1800,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,moon:null,
+      dodgeT:-9,dodged:false,enemies:[],shots:[],floats:[],parts:[],fx:[],hurt:0,stop:0,slowT:0,chainT:0,lastTap:-9,reveal:null,dead:0,webT:0});
+    const e = foe = makeEnemy(1,boss,id,!boss); G.enemies = [e];
+    delete e.vampiric; if (e.summoner) e.summoner = false; // one foe at a time
+    e.maxHp = 1e9; e.hp = share*1e9;
+    if (e.x > HX+320) e.x = HX+320;
+    if (e.p.chapter && RIG.chars[id].colossal) startColossal(e,RIG.chars[id].colossal);
+    let on = false, since = 0, tapped = false, length = 0;
+    for (let i=0;i<hz*60 && e.attack!==want;i++) {
+      G.enemies.length = 1; G.hp = stats.maxHp; e.hp = share*1e9; G.stop = G.slowT = 0;
+      const now = lit(e);
+      if (now && !on) { since = 0; tapped = false; length = 0; }
+      if (now && !tapped && since >= wait-1e-6) { dodgeTap(); tapped = true; check(G.hs === "dodge","Flash while the dodge rests "+[id,e.signature,e.hit]); out.taps++; out.reached += wait > 0; }
+      on = now; since += 1/hz; length += 1/hz;
+      update(1/hz);
+      if (on && !lit(e)) out.flash = [Math.min(out.flash[0],length),Math.max(out.flash[1],length)];
+      if (G.hp < stats.maxHp && tapped) { late.push([id,share,wait,hz,e.style,e.signature||e.move||"",e.hit].join(" ")); }
+      if (e.dead) break; // a detonator
+    }
+    check(e.attack === want || e.dead,"Too few attacks "+id+" "+e.attack);
+  };
+  const {small,big} = RIG.manifest.enemies;
+  for (const id of [...small,...big]) {
+    const boss = big.includes(id); out.foes++;
+    const phases = RIG.manifest.combat[id].chapter && RIG.chars[id].colossal;
+    for (const share of phases ? phases.map((p,i)=>i ? p.at*.98 : 1) : [1,.45,.15]) for (const wait of [0,.1,.2]) run(id,boss,share,wait,30,5);
+    run(id,boss,1,.3,60,5);
+  }
+  out.flash = out.flash.map(x=>+x.toFixed(2));
+  check(!late.length,late.length+" taps in the flash were hit: "+late.slice(0,6).join(", "));
+  return out;
+}
+
 // The published timing contract: contact comes from the game clock and matches the drawn art, however often frames are drawn.
 async function contactClock() {
   const {check} = bot, near = (a,b,d=.01) => Math.abs(a-b) < d;
@@ -4703,6 +4742,7 @@ const cases = {
   gear,
   saves,
   dodgeWindow,
+  dodgeCue,
   contactClock,
   regionStats:regionStatsCheck,
   regionEffects,

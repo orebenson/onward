@@ -442,6 +442,8 @@ function settle(e,mark,strike){
   const outcome=G.struck?G.hs==="dodge"?"dodge":G.dead||G.hp<hp?"hit":"blocked":G.shots.length>shots?"launched":"miss";
   const old=e.result;
   if(mark.attack!==e.attack||old&&(old.beat>mark.beat||old.beat===mark.beat&&old.outcome!=="launched"))return; // a late shot never overwrites a newer beat
+  const gap=e.hits[mark.beat+1]-e.hits[mark.beat];
+  if(outcome==="dodge"&&gap<=QUICK_GAP)stretchDodge(e.hits[mark.beat+1]-e.atk+.05); // .05 covers a slow frame
   e.result={beat:mark.beat,time:mark.time,outcome,x:mark.x??null,y:mark.y??null};
 }
 const SIGNATURE_BEATS={
@@ -615,16 +617,27 @@ function aerialDive(a=G.atkAnim){
   return G.hs==="combo"?G.lift*Math.sin(Math.PI*a):0;
 }
 function dodgeArc(){
-  return G.hs==="dodge"?Math.sin(Math.PI*clamp(G.dodgeT/DODGE_T,0,1)):0;
+  return G.hs==="dodge"?Math.sin(Math.PI*clamp(G.dodgeT/G.dodgeLen,0,1)):0;
 }
 function heroLift(a=G.atkAnim){
   if(G.dead>0)return 0;
   const bob=reducedEffects?0:4*Math.sin(G.t*9)+12*dodgeArc();
   return G.lift*(46+bob)-18*aerialDive(a);
 }
+const shotSpeed=shot=>shot.style==="arrow"?290:190;
+// Seconds until this foe's next blow reaches the hero, or null. An arrow, spell or ground wave counts from its arrival, not
+// from its launch, so the attack bar flashes when a dodge helps.
+function blowDue(e){
+  let due=null;
+  for(const s of G.shots)if(s.foe===e&&s.style!=="ink"){const left=Math.max(0,(s.x-(G.hs==="dodge"?G.dodgeX:G.hx))/shotSpeed(s));if(due==null||left<due)due=left}
+  const launches=!e.signature&&!e.p.greater&&(ranged(e)||e.style==="slam");
+  if(e.atk&&!launches&&e.hit<e.hits.length){const left=Math.max(0,e.hits[e.hit]-e.atk);if(due==null||left<due)due=left}
+  return due;
+}
+const DODGE_CUE=.35; // the attack bar flashes this long before each blow: just inside DODGE_T, so a tap anywhere in the flash is in time
 function updateShots(dt){
   for(let i=G.shots.length-1;i>=0;i--){
-    const shot=G.shots[i],dx=(shot.style==="arrow"?290:190)*dt;
+    const shot=G.shots[i],dx=shotSpeed(shot)*dt;
     if(shot.style==="quake")shot.y=GY-3;
     else shot.y+=(GY-heroLift()-54-shot.y)*Math.min(1,dx/Math.max(1,shot.x-G.hx));
     shot.x-=dx;
@@ -709,13 +722,13 @@ function drawEnemy(c,e,t,noBar,ink){
   }
   if(!ranged(e)&&e.rank>0&&!e.atk&&G.pileTop!==e)c.globalAlpha=.4; // foes waiting at the back of the pile: faded bars
   c.fillStyle="#000a";rr(ex-bw/2-1.5,by-1.5,bw+3,8,4);c.fill();
-  // Attack bar (owner, 2026-12-19; 2026-12-21): amber fills while the foe gets ready, then the full bar turns red for the windup and flashes
-  // only over the last 40% of it (owner: the flashing used to run the whole windup, which was too long), so a dodge can be timed to the flash.
-  const wq=e.atk?(e.ritual?castProgress(e):e.atk<e.wind?1:0):e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
+  // Attack bar (owner, 2026-12-19; 2026-12-22): amber fills while the foe gets ready, then the full bar turns red for the windup
+  // and flashes only for the last DODGE_CUE seconds before each blow (owner: a long flash did not say when to dodge).
+  const due=blowDue(e),wq=e.atk&&e.hit<e.hits.length?(e.ritual?castProgress(e):1):due!=null?1:!e.atk&&e.ready&&e.cdMax>0?clamp(1-e.cd/e.cdMax,0,1):0;
   if(wq>0){
-    const flash=e.atk&&(e.ritual||e.atk>=e.wind*.6)&&Math.sin(G.t*40)>0;
+    const live=e.atk||due!=null,flash=due!=null&&due<=DODGE_CUE&&Math.sin((DODGE_CUE-due)*40)>=0; // starts bright
     c.fillStyle="#000c";rr(ex-bw/2-1.5,by+6.5,bw+3,7,3);c.fill();
-    c.fillStyle=e.atk?(e.heavy?(flash?"#fff":"#ff4df5"):flash?"#ffd2c8":"#ff4a3a"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,4,1.5);c.fill();
+    c.fillStyle=live?(e.heavy?(flash?"#fff":"#ff4df5"):flash?"#ffd2c8":"#ff4a3a"):"#ffc24a";rr(ex-bw/2,by+8,bw*wq,4,1.5);c.fill();
     c.fillStyle="#fff";c.fillRect(ex+bw/2-1,by+6.5,1.5,7); // the end of the bar: the blow lands here
     c.font="12px system-ui";c.textAlign="right";c.fillStyle="#fff";c.fillText("⚔",ex-bw/2-2,by+14);
     if(!e.ritual&&e.heavy&&e.atk&&e.atk<e.wind){c.fillStyle="#ff4df5";c.font="18px 'Russo One',system-ui";c.textAlign="center";c.fillText(e.signature?(MOVES[e.signature]?.t||"TEMPEST")+" !":"!",ex,by-6)} // heavy: dodge it
