@@ -17,7 +17,10 @@
   "held": [
     {"biome": "tundra", "length": 1000},
     {"biome": "whalebone", "length": 1000},
-    {"biome": "jotun", "length": 1000}
+    {"biome": "jotun", "length": 1000},
+    {"biome": "stormcoast", "length": 1000},
+    {"biome": "sunken", "length": 1000},
+    {"biome": "reef", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -90,7 +93,8 @@
         "capridge",
         "thorncrown",
         "iceberg",
-        "jotunfort"
+        "jotunfort",
+        "wreckline"
       ]
     },
     "grove": {
@@ -141,7 +145,12 @@
         "runestone",
         "coldfire",
         "jotunhead",
-        "jotunking"
+        "jotunking",
+        "fancoral",
+        "tubecoral",
+        "galleon",
+        "anchor",
+        "pearlclam"
       ]
     },
     "edge": {
@@ -158,7 +167,8 @@
         "bones",
         "candles",
         "shrooms",
-        "thorns"
+        "thorns",
+        "shells"
       ]
     },
     "body": {
