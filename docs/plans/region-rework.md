@@ -13,7 +13,7 @@
 | 5 | Frozen North | 10–13 km | Frostpeak, Whalebone Bay, Jotun Hold | 0 |
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, Slagworks | 0 |
-| 8 | Underworld | 19–22 km | The Hollow Sun, new ×2 | 2 |
+| 8 | Underworld | 19–22 km | The Hollow Sun, Asphodel Fields, Pandemonium | 0 |
 | 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
 
 **Repetition risk** · A biome used to last 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
@@ -56,6 +56,11 @@
 - A foundry at night: blast furnaces, a crane pouring melt, giant anvils, chains and heaps of cooled glass. Slate blue against molten amber, so it stands apart from the red of Cinder Wastes.
 - Halfway the fires turn copper green. Its landmark is a great crucible held up by two iron smiths.
 
+**Asphodel Fields and Pandemonium (REG-15a)** · Region 8's second and third areas, 20–21 km and 21–22 km after The Hollow Sun. They play the Underworld music and wait in `held` until REG-15b, like Slagworks.
+
+- Asphodel Fields is the quiet one: tall white flowers of the dead, trees of reaching hands, weeping stone heads and curtained standing stones under lilac hills. Halfway it turns blood pink. Its landmark is a chained three-headed hound.
+- Pandemonium is the devils' city: crooked lit towers, gates carved as mouths, hanging cages, spiked wheels and great scales, violet and gold. Halfway the light turns brimstone green. Its landmark is an empty horned throne.
+
 ## Enemies per region
 
 | # | Existing | New art needed |
@@ -67,10 +72,10 @@
 | 5 | Rime Guard, Rime Archer, Frost Seer, Glacier Lynx, Tusk Harpooner, Hoar Yeti | 0 |
 | 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
 | 7 | Ash Reaver, Fire Wisp, Soot Salamander, Slag Slinger, Kiln Golem, *Cinder Drake* | 0 |
-| 8 | Hollow Strider | 5 |
+| 8 | Twinmaw Hound, Dirge Moth, Pitfork Fiend, Gibbet Crawler, Gorge Devil, Hollow Strider | 0 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-Total 6 new enemies still to draw. *Italics* are today's greater enemies.
+One new enemy still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
@@ -85,6 +90,12 @@ Total 6 new enemies still to draw. *Italics* are today's greater enemies.
   - `soot_salamander`: the fast pack foe. It rears with the jaw open, then whips forward and bites.
   - `slag_slinger`: the shooter. A mole smelter tips his ladle back, then throws the melt.
   - `kiln_golem`: the slow heavy. The anvil goes up over its chimney, then drops.
+- **Region 8's new five (REG-15a).** All held until REG-15b, with placeholder multipliers. The first three are light enough for the first area (0.85, 0.8 and 1.0 health).
+  - `twinmaw_hound`: the fast pack foe. Both heads rear back, then bite one over the other.
+  - `dirge_moth`: the shooter, and it flies. A death's-head moth swings a censer and throws its pink smoke.
+  - `pitfork_fiend`: the ordinary fighter. A small devil heaves up a long trident, then stabs.
+  - `gibbet_crawler`: a gallows cage on iron legs. The ghost inside reaches out through the bars and rakes down.
+  - `gorge_devil`: the slow heavy. His stomach mouth opens as the cleaver goes up behind his horns.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.

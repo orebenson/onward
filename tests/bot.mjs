@@ -422,7 +422,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","hoar_yeti","kiln_golem","snapvine","crypt_bat","gravedigger","pallbearer","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","hoar_yeti","kiln_golem","gorge_devil","pitfork_fiend","snapvine","crypt_bat","gravedigger","pallbearer","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -465,9 +465,9 @@ async function contactClock() {
 // REG-05, 06, 10a and 11a: the wheel, bolt, bomb, lance, coffin lid, spore light and trap do what the art shows. Their stretches of road are checked in areas.
 function regionFoes() {
   const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider","sporecap_hermit","snapvine","crypt_bat","gravedigger","candle_wight","pallbearer","glacier_lynx","tusk_harpooner","hoar_yeti"], out = {};
-  // REG-14a: region 7's new foes hit and dodge like the rest, but wait for their region.
-  const cinder = ["soot_salamander","slag_slinger","kiln_golem"]; ids.push(...cinder);
-  for (const id of cinder) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
+  // REG-14a and 15a: the new foes of regions 7 and 8 hit and dodge like the rest, but wait for their region.
+  const waiting = ["soot_salamander","slag_slinger","kiln_golem","twinmaw_hound","dirge_moth","pitfork_fiend","gibbet_crawler","gorge_devil"]; ids.push(...waiting);
+  for (const id of waiting) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   // Finished art can wait for its region: a held rig never rolls, in a region or past it.
   const archer = RIG.manifest.combat.goblin_archer;
   for (const d of [2100,REGIONS.at(-1).end+200]) {
