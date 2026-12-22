@@ -21,6 +21,32 @@ const worldRig = {
       "length": 1000
     }
   ],
+  "held": [
+    {
+      "biome": "swamp",
+      "length": 1000
+    },
+    {
+      "biome": "toadstool",
+      "length": 1000
+    },
+    {
+      "biome": "briarheart",
+      "length": 1000
+    },
+    {
+      "biome": "crystal",
+      "length": 1000
+    },
+    {
+      "biome": "gravemoor",
+      "length": 1000
+    },
+    {
+      "biome": "ossuary",
+      "length": 1000
+    }
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -82,7 +108,11 @@ const worldRig = {
         "citadel",
         "glacier",
         "island",
-        "warfort"
+        "warfort",
+        "cathedral",
+        "catacomb",
+        "capridge",
+        "thorncrown"
       ]
     },
     "grove": {
@@ -106,7 +136,24 @@ const worldRig = {
         "palisade",
         "watchtower",
         "totem",
-        "bonfire"
+        "bonfire",
+        "headstones",
+        "mausoleum",
+        "gravefence",
+        "mourner",
+        "ribarch",
+        "skullwall",
+        "coffin",
+        "candelabra",
+        "toadstool",
+        "lampcap",
+        "rootarch",
+        "shelfstump",
+        "witchcap",
+        "bramble",
+        "giantrose",
+        "briargate",
+        "hearttree"
       ]
     },
     "edge": {
@@ -120,7 +167,10 @@ const worldRig = {
         "ice",
         "slag",
         "footprint",
-        "bones"
+        "bones",
+        "candles",
+        "shrooms",
+        "thorns"
       ]
     },
     "body": {
@@ -1126,5 +1176,460 @@ const worldRig = {
       },
       "eclipse": 1
     }
-  ]
+  ],
+  "waiting": {
+    "toadstool": {
+      "name": "Toadstool Deep",
+      "palette": [
+        "1d2c55",
+        "9fd6b4",
+        "5b8290",
+        "465f80",
+        "38486c",
+        "2a2145",
+        "b5435c",
+        "ffb47c",
+        "62a07c",
+        "3b6459",
+        "4f4b6b",
+        "241e39"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "rays",
+            "mist"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "capridge",
+            "capridge",
+            "terrace"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "toadstool",
+            "toadstool",
+            "lampcap",
+            "rootarch",
+            "shelfstump"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "shrooms",
+            "grass",
+            "pebbles",
+            "grass"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "soil"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "fireflies",
+            "pollen"
+          ],
+          "scale": 1.1,
+          "density": 0.9
+        }
+      },
+      "landmark": "witchcap",
+      "later": {
+        "palette": [
+          "1c2150",
+          "a8c4ea",
+          "5f73a6",
+          "4a5488",
+          "393f70",
+          "231f48",
+          "5d55b8",
+          "8ff0d6",
+          "579a96",
+          "355f6b",
+          "48486f",
+          "201c3a"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "lampcap",
+              "lampcap",
+              "toadstool",
+              "rootarch",
+              "willow"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.25
+    },
+    "briarheart": {
+      "name": "Briarheart",
+      "palette": [
+        "40233f",
+        "f0a07c",
+        "98647a",
+        "704a63",
+        "50364c",
+        "2b1b2e",
+        "58764a",
+        "e4495f",
+        "7c8a4c",
+        "4a5236",
+        "6b5160",
+        "2a1b29"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "smoke",
+            "cloud"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "thorncrown",
+            "thorncrown",
+            "fang"
+          ],
+          "scale": 1.12,
+          "density": 0.92
+        },
+        "grove": {
+          "parts": [
+            "bramble",
+            "bramble",
+            "giantrose",
+            "briargate",
+            "deadwood"
+          ],
+          "scale": 1.15,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "thorns",
+            "grass",
+            "pebbles",
+            "thorns"
+          ],
+          "scale": 1,
+          "density": 0.72
+        },
+        "body": {
+          "parts": [
+            "soil"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sod"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "petals",
+            "leaves"
+          ],
+          "scale": 1.1,
+          "density": 0.9
+        }
+      },
+      "landmark": "hearttree",
+      "later": {
+        "palette": [
+          "2b1c46",
+          "e58fa4",
+          "80618c",
+          "5f4a73",
+          "453757",
+          "251a33",
+          "66627e",
+          "ffc4d2",
+          "6f7a68",
+          "434a4b",
+          "5e5270",
+          "221930"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "giantrose",
+              "bramble",
+              "briargate",
+              "bramble",
+              "shelfstump"
+            ],
+            "scale": 1.15,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.25
+    },
+    "gravemoor": {
+      "name": "Gravemoor",
+      "palette": [
+        "12363f",
+        "b4dca4",
+        "5e9088",
+        "3f6d6c",
+        "2b4c50",
+        "1d2b39",
+        "52707a",
+        "c8f58a",
+        "7fa583",
+        "3d5f5a",
+        "4b5560",
+        "1a2430"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "mist",
+            "mist",
+            "smoke"
+          ],
+          "scale": 1.2,
+          "density": 0.85
+        },
+        "skyline": {
+          "parts": [
+            "cathedral",
+            "cathedral",
+            "terrace",
+            "cliff"
+          ],
+          "scale": 1.12,
+          "density": 0.9
+        },
+        "grove": {
+          "parts": [
+            "headstones",
+            "headstones",
+            "headstones",
+            "gravefence",
+            "gravefence",
+            "mourner",
+            "deadwood",
+            "willow"
+          ],
+          "scale": 1.12,
+          "density": 0.94
+        },
+        "edge": {
+          "parts": [
+            "grass",
+            "grass",
+            "pebbles",
+            "candles",
+            "bones"
+          ],
+          "scale": 1,
+          "density": 0.65
+        },
+        "body": {
+          "parts": [
+            "slate"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sod"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "fireflies",
+            "pollen"
+          ],
+          "scale": 1,
+          "density": 0.6
+        }
+      },
+      "landmark": "mausoleum",
+      "later": {
+        "palette": [
+          "1b2350",
+          "b3b8d8",
+          "66749f",
+          "4b5684",
+          "39416a",
+          "1f1f3e",
+          "59618c",
+          "d9e6ff",
+          "8790ae",
+          "474d70",
+          "4c5068",
+          "1d1e34"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "gravefence",
+              "gravefence",
+              "mourner",
+              "headstones",
+              "headstones",
+              "deadwood"
+            ],
+            "scale": 1.12,
+            "density": 0.94
+          }
+        }
+      },
+      "eclipse": 0.35
+    },
+    "ossuary": {
+      "name": "Ossuary Deep",
+      "palette": [
+        "2b1636",
+        "e39a6c",
+        "93587a",
+        "663c61",
+        "432949",
+        "26182f",
+        "5f4664",
+        "ffb054",
+        "b79d8c",
+        "6f5365",
+        "5d4a5c",
+        "1f1428"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "smoke",
+            "rays"
+          ],
+          "scale": 1.15,
+          "density": 0.7
+        },
+        "skyline": {
+          "parts": [
+            "catacomb",
+            "catacomb",
+            "cathedral"
+          ],
+          "scale": 1.12,
+          "density": 0.95
+        },
+        "grove": {
+          "parts": [
+            "skullwall",
+            "skullwall",
+            "skullwall",
+            "coffin",
+            "coffin",
+            "candelabra",
+            "candelabra",
+            "ruin"
+          ],
+          "scale": 1.12,
+          "density": 0.95
+        },
+        "edge": {
+          "parts": [
+            "bones",
+            "bones",
+            "candles",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.6
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "sand"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "dust",
+            "embers"
+          ],
+          "scale": 0.9,
+          "density": 0.65
+        }
+      },
+      "landmark": "ribarch",
+      "later": {
+        "palette": [
+          "142b3a",
+          "7fb58f",
+          "4f7f84",
+          "3c6272",
+          "2d4757",
+          "1b2030",
+          "4b5f72",
+          "a6f27c",
+          "a3a78f",
+          "5e6a66",
+          "4c5364",
+          "191d2c"
+        ],
+        "slots": {
+          "grove": {
+            "parts": [
+              "coffin",
+              "coffin",
+              "skullwall",
+              "candelabra",
+              "skullwall",
+              "mourner"
+            ],
+            "scale": 1.12,
+            "density": 0.95
+          }
+        }
+      },
+      "eclipse": 0.6
+    }
+  }
 };

@@ -1,0 +1,22 @@
+{
+ "id": "pallbearer",
+ "enemy": "small",
+ "combat": {"family": "pallbearer", "style": "block", "unlock": 9000, "held": true, "scale": 1.3, "health": 1.3, "speed": 0.78, "windup": 0.78, "recovery": 0.5, "cooldown": 1.15, "power": 1.25},
+ "bones": {"arm_far": [134, 96], "hammer": [168, 88], "hand_far": [168, 90], "foot_far": [128, 152], "foot_near": [82, 152], "torso": [104, 152], "head": [116, 80], "arm_near": [72, 96], "lid": [91, 128], "hand_near": [86, 130]},
+ "parts": {
+  "arm_far": {"bone": "arm_far", "size": [59, 41], "anchor": [15, 15], "rotation": 0},
+  "hammer": {"bone": "hammer", "size": [66, 159], "anchor": [21, 106], "rotation": 0},
+  "hand_far": {"bone": "hand_far", "size": [34, 36], "anchor": [17, 13], "rotation": 0},
+  "foot_far": {"bone": "foot_far", "size": [50, 46], "anchor": [17, 8], "rotation": 0},
+  "foot_near": {"bone": "foot_near", "size": [50, 46], "anchor": [17, 8], "rotation": 0},
+  "torso": {"bone": "torso", "size": [104, 114], "anchor": [56, 82], "rotation": 0},
+  "head": {"bone": "head", "size": [102, 134], "anchor": [56, 117], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [49, 75], "anchor": [24, 28], "rotation": 0},
+  "lid": {"bone": "lid", "size": [74, 120], "anchor": [25, 60], "rotation": 0},
+  "hand_near": {"bone": "hand_near", "size": [38, 34], "anchor": [22, 20], "rotation": 0}
+ },
+ "parents": {"arm_far": "torso", "hammer": "arm_far", "hand_far": "arm_far", "head": "torso", "arm_near": "torso", "lid": "arm_near", "hand_near": "arm_near"},
+ "draw_order": ["arm_far", "hammer", "hand_far", "foot_far", "foot_near", "torso", "head", "arm_near", "lid", "hand_near"],
+ "prepare": {"torso": -7, "head": 5, "arm_far": -34, "hammer": -26, "hand_far": 0, "arm_near": 92, "lid": -78, "hand_near": 0},
+ "motion": {"torso": [1, 3, 9], "head": [-1, -2, -5], "arm_far": [-1.5, -4, 20], "hammer": [0, -2, 46], "hand_far": [0, 0, 0], "arm_near": [1.5, 4, 70], "lid": [-1.5, -4, -68], "hand_near": [0, 0, 0], "foot_far": [0, 11, 0], "foot_near": [0, -11, 0]}
+}
