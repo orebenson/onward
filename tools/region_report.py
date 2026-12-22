@@ -25,7 +25,7 @@ for name in sorted({r["name"] for r in runs}):
                 f"deaths {total('deaths') / len(bands):.2f}  foe {total('foeHp') / n:.0f}/{total('foeDmg') / n:.0f}")
         fights = [f for f in ([b for b in r["bosses"] if b["at"] == i * 500] for r in group) if f]
         if fights:
-            tries = [next((k + 1 for k, b in enumerate(f) if b["won"]), 99) for f in fights]
+            tries = [next((k + 1 for k, b in enumerate(f) if b.get("won")), 99) for f in fights]
             line += (f"  | boss {len(fights)} runs, first {sum(t == 1 for t in tries)}, by third {sum(t <= 3 for t in tries)}, "
                      f"never {sum(t == 99 for t in tries)}, median {median(tries)}, max {max(t for t in tries if t < 99) if min(tries) < 99 else '-'}")
         print(line)
