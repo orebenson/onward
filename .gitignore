@@ -3,3 +3,7 @@ __pycache__/
 node_modules/
 .DS_Store
 .claude/worktrees/
+# Contact sheets, rebuilt by rig/tools/assemble.py and rig/tools/boss_poses.py
+rig/lineup.png
+rig/boss-poses.png
+rig/pose.png

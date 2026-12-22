@@ -1,32 +1,45 @@
-# Tiny  /  Character kit
+# Rig Studio and tools
 
-See [OUTLINE.md](OUTLINE.md) for the visual standard and four-way review. Open **index.html** locally in a modern browser. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. **lineup.png** shows only the active characters. Each character's **assembled.png** is a transparent idle pose at 4×. The 896 × 832 canvas grows to fit large wings and weapons.
+This file covers the studio and the tool commands. Rules for making art are in [AGENTS.md](AGENTS.md), quality standards in [OUTLINE.md](OUTLINE.md) and the Godot mapping in [GODOT.md](GODOT.md).
+
+## Use the studio
+
+Open **index.html** in a modern browser. It embeds every texture and script, so it also works offline without a server. Pick a hero and an enemy, toggle joints, preview motions, swap gear, simulate a battle or export the current frame. Open **Moves** (or link to `rig/#moves`) to replay any special at levels 1–5 against the selected foe. Pick **Cycle all moves** for a continuous reel. Use **•••** for fullscreen, clean playback, randomisation or PNG export. Tap the scene to restore hidden controls. Turn off joint markers before export. Reset restores the armed pose.
+
+The viewer expands for long weapons. Texture limits depend on browser and available memory. Export stills with the Python tool when a browser cannot allocate a large canvas.
+
+## Contents and provenance
+
+- `characters/` and `equipment/` hold the active rigs. Each folder has a `rig.json` (rest joints, anchors, expression layers and sizes) and `parts/`, the 4× runtime images. Only these supply the viewer and authoring donors.
+- `rig/master.json` controls shared conventions. `rig/variants.json` records measurements from the three original members of each family.
+- `references/hand_masks/<id>` holds the hand shapes from the 18 purchased originals. The tools need them. Nothing else from the originals is kept.
+- `references/` also has the supplied knight, warrior and dwarf previews that guided manual placement. Crown, skeleton and goblin poses are inferred from their parts. All joint positions, rotation ranges and motions are authored estimates.
+- Older parts are Lanczos 4× enlargements, which add no detail. Closely cut features can retain sheet artefacts.
+
+## Commands
+
+Use Python 3.10+ with Pillow. Run these from `rig/`.
+
+| Command | Result |
+|---|---|
+| `python tools/assemble.py` | Rebuilds the manifest, viewer, lineup and every character's exports |
+| `python tools/validate.py` | Checks geometry, exports and the design gate. Run it after assembling |
+| `python tools/author.py samurai new_hero my_cutouts` | Creates a character from a donor and a folder of PNGs with matching names. Omitted parts inherit the donor. Include `hand_fill.png` for new hands |
+| `python tools/assemble.py samurai wide armour=crescent_samurai` | Writes one pose to `pose.png`. Accepts an expression, any slot (`head=samurai`, `helmet=jade_ranger`) and `state=unarmed` or `state=unequipped` |
+| `python tools/outline.py fill.png outlined.png` | Adds the standard 14 px inward stroke to a new cutout painted to its edges, without changing alpha. Never use it on outlined art, closed lids, hand fills or fine internal marks |
+| `python tools/boss_poses.py` | Writes the boss motion sheet. Run it after assembling |
+
+`lineup.png` (all active characters) and `boss-poses.png` are contact sheets for looking at. They are not committed, so build them when you need them.
+
+Assembly gives each new character `assembled.png` (idle pose at 4×, on a canvas that grows from 896 × 832 for large wings and weapons), `armed.png`, `unarmed.png`, `unequipped.png`, `exports.json` and `comparison.png`. The comparison columns are donor, armed, unarmed and unequipped, without the donor when it is no longer active. Ground coordinates in `exports.json` include expansion for long weapons.
+
+Edit `tools/view.html` for viewer changes. The validator cannot judge stroke, highlights, layering or likeness, so review those by eye.
 
 ## Checking opponent size
 
 Open [Moves with the Wraith Knight](index.html?enemy=wraith_knight#moves) and compare the two fighters on the same ground line. The knight stands four hero heights tall. Switching to the Dusk Wyrm should show five. The preview widens to fit the actors, so compare their relative heights within each scene.
 
 The studio uses the campaign’s `enemyScale` and `bossScale` functions and the measured points in the generated manifest. Rebuild after changing the source rigs or scale logic so the embedded offline copy also stays current. Check the weapon arc and labels at 390 × 844.
-
-## Contents and provenance
-
-- references/hand_masks/<id> holds the hand shapes from the 18 purchased originals. Nothing else from them is kept.
-- parts contains Lanczos 4× versions. Enlarging the originals adds no new detail. Closely cut features can retain sheet artefacts.
-- rig.json holds each character's rest joints, anchors, expression layers and sizes. rig/master.json controls shared conventions. rig/variants.json records measurements from the three original members of each family.
-- references contains the supplied knight, warrior and dwarf previews. Those guided manual placement. Crown, skeleton and goblin poses are inferred from their parts. All joint positions, rotation ranges and motions are authored estimates. No animation data came with the sheets.
-- AGENTS.md is the generation and review guide. GODOT.md describes the runtime mapping.
-
-## Editing
-
-Use Python 3.10+ with Pillow installed. Run these from `rig/` in the repository.
-
-    python tools/assemble.py samurai wide armour=crescent_samurai
-    python tools/assemble.py crescent_samurai open head=samurai
-    python tools/author.py samurai new_hero my_cutouts
-    python tools/assemble.py
-    python tools/validate.py
-
-The first two commands write pose.png. The third creates a new folder from a donor. Supply replacement PNGs under matching names. Omitted parts inherit the donor. The last two rebuild the lineup, all assembled images and offline viewer, then check the rigs. Edit tools/view.html for viewer changes. The standalone index embeds the PNGs and JSON so it also works without a server.
 
 ## Game integration
 
@@ -36,36 +49,9 @@ The standalone viewer embeds the same sections along with the theme from `styles
 
 ## Equipment
 
-Swap heads, weapons, tunics and equipment by active ID. The recipient controls weapon tilt. Head swaps include eyes and expression pieces. Check the unarmoured pose first, then verify the equipped silhouette during walk and strike.
+Swap heads, weapons, tunics and equipment by active ID. The recipient controls weapon tilt. Head swaps include eyes and expression pieces. Check the unarmoured pose first, then the equipped silhouette during walk and strike. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist.
 
-## Template rules and far-side equipment
-
-Start with samurai. The gripping hand and weapon pass behind the body. Choose Weapon → None to see the same hand art at the wrist. Use parts for runtime images.
-
-    python tools/author.py samurai ronin my_cutouts
-    python tools/assemble.py
-    python tools/validate.py
-
-Include hand_fill.png for newly illustrated hands. Read AGENTS.md for the mask requirements. Only characters/ supplies the viewer, lineup and authoring donors. Keep references/hand_masks/, which supplies the source masks.
-
-Choose Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto. Accessory can hide the gold crest independently. Removing the kabuto also hides its crest. The same armour fits Samurai. Use Unarmed to inspect the wrist pose and Unequipped to see the complete base. Both samurai generate bare hands from skin_sample when no replacement fill is supplied.
-
-## Version 5 • Full local distribution
-
-Open index.html directly after extracting the entire folder. The viewer contains all textures. Choose Loadout, Expression and Motion. Reset restores the armed pose. The viewer expands for long weapons. Texture limits depend on browser and available memory. Export stills using the Python tool when a browser cannot allocate a large canvas.
-
-    python tools/assemble.py samurai open state=unequipped
-    python tools/assemble.py samurai wide state=unarmed
-
-Running tools/assemble.py without arguments rebuilds the viewer, lineup and exports for all authored rigs. Each new character folder has armed.png, unarmed.png, unequipped.png, exports.json and comparison.png. The four columns are donor, armed, unarmed, unequipped. Ground coordinates in exports.json include expansion for long weapons. The samurai wears base clothing with no separate armour or shield, so the final two poses match. The original 18 retain baked outfits. Loadout controls hide detachable items only.
-
-For a new cutout painted to its edges without an existing outline, run:
-
-    python tools/outline.py fill.png outlined.png
-
-This applies the standard 14 px inward stroke at 4× without changing alpha. Never apply it to existing outlined art, closed lids, hand fills or fine internal marks. Inspect edges and thin sections following OUTLINE.md. Existing artwork is preserved. The validator checks geometry and exports. Stroke, highlights, layering and visual similarity require manual review.
-
-Use Python 3.10+ and Pillow. All assets, guides and scripts are local. No GitHub connection is required.
+Choose Crescent Samurai for the full kit. Armour includes the cuirass, both shoulder guards and greaves, each following its own bone. Helmet controls the kabuto and hides its crest when removed. Accessory can hide the gold crest independently. The same armour fits Samurai. Both samurai generate bare hands from skin_sample when no replacement fill is supplied. Loadout controls hide detachable items only.
 
 ## Standalone equipment
 
@@ -73,9 +59,7 @@ Use Python 3.10+ and Pillow. All assets, guides and scripts are local. No GitHub
 
 Choose a helmet, armour and weapon independently in Gear or the studio. The studio also has an independent Accessory picker (original/none or a standalone accessory); the campaign retains its no-accessory-row rule. Each equipment folder has a unique ID, a rig.json with part transforms, and transparent PNGs under parts/. The manifest lists equipment separately from bodies and enemies. Shoulder guards and greaves follow the armour selection. Use a matching helmet for the Crescent crest.
 
-    python tools/assemble.py samurai open armour=dawn_guard helmet=jade_ranger weapon=tide_axe
-
-Run tools/assemble.py without arguments and then tools/validate.py after adding gear. Check the result on each hero at phone size. The preview sheet is a curated selection.
+Assemble and validate after adding gear. Check the result on each hero at phone size. The preview sheet is a curated selection.
 
 ## Enemy simulation
 
@@ -106,4 +90,4 @@ The record is tied to hashes of the source art (`parts/` and `close/`), framing 
 
 During generation, apply the [mandatory large enemy design standard](OUTLINE.md#large-enemy-design-standard) before animation and again at actual combat scale. The authoring agent must regenerate failing designs. Studio motion sheets and geometry validation alone do not certify design intricacy. Use internal campaign fixtures for chapter creatures excluded from Practice.
 
-Run `python tools/boss_poses.py` from this directory after assembly to rebuild the [boss motion sheet](boss-poses.png). Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Simulate for timing; the game's `?practice=<enemy>` URL still shows camera movement, hovering and lunges.
+Run `python tools/boss_poses.py` from this directory after assembly to build the boss motion sheet, `boss-poses.png`. Each row shares a baseline. The columns show rest, preparation, halfway through the strike and contact. Use Simulate for timing; the game's `?practice=<enemy>` URL still shows camera movement, hovering and lunges.

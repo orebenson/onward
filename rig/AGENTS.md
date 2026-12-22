@@ -1,4 +1,6 @@
-# Building a Tiny character
+# Building a character, enemy or gear
+
+This file holds the authoring rules. [OUTLINE.md](OUTLINE.md) holds the line, shading and large enemy quality standards. [README.md](README.md) covers Rig Studio and the tool commands.
 
 Read rig/master.json, rig/variants.json and the selected active donor rig.json. Inspect both active characters unequipped at identical scale before drawing. Compare the armed poses separately.
 
@@ -13,21 +15,7 @@ Existing human-sized enemies are fine as they are (owner, 2026-12-21); rebuild o
 
 Large creatures must also pass the [large enemy design standard](OUTLINE.md#large-enemy-design-standard) and its gate. The gate does not check small enemies, so inspect their stills by eye at 390x844.
 
-### Pilot comparison (ART-06)
-
-Use [ART-00 at R5](../docs/plans/enemy-art.md#art-00-baseline-at-r5) as the control. Compare commit `2e3ff20` with `5db5f22`. The three pilots pass visual review. Reuse their construction and motion techniques. Check rendering cost separately, especially when a large crop fills the screen.
-
-| Pilot | What the 390×844 still and attack sequence show | Interior contrast at 192 / 96 px, R5 → rebuilt | Mean CPU ms per frame, R5 → rebuilt in phase order |
-|---|---|---|---|
-| [Reed Hydra](characters/reed_hydra/source/art.py) | The old bite showed a wedge and a fang. Braids separate the orange throat from the reed bed. The shovel jaw folds down toward the hero and opens back out on recoil. Use the two neck chains for alternating strikes. | 18.7 / 38.5% → 66.9 / 90.3% | 12.1 → 12.6 |
-| [Frost Wyrm](characters/frost_wyrm/source/wyrm.mjs) | A flat blue point becomes a fan of overlapping ice blades. The raised tail clears the lane before the rake. The jaw opens around a tongue and rows of fitted teeth as frost gathers and releases. Use the jaw hinge and throat for interruptible breath. | 26.4 / 43.7% → 63.9 / 83.2% | 8.5 → 16.0, 13.8 → 16.8 |
-| [The Colossus](characters/the_colossus/source/motion.mjs) | The old diamond on a flat band is now a seal repeated below broken steps, over segmented fingers and above the heart. The planted foot lifts, the wrist turns with the sweep and the jaw hinges under the eye beam. The broken shell stays open during collapse. Use the staged joints for contact and damage swaps for the reveal. | 44.0 / 68.8% → 63.9 / 88.7% | 13.4 → 13.2, 27.0 → 10.9, 11.0 → 13.6, 10.5 → 20.4 |
-
-Reproduce with seed 17 and the [bot harness](../tests/bot.mjs). Hold a starter at 15 km in an empty lane, place Hydra at hero reach minus two and set each chapter phase to its HP threshold. Wait for close images. Sample the first attack at 2, 32, 62, 85, 100, 110, 125 and 145 percent of windup, including the 62% baseline still. Compare the chapter reveals 36 updates of 1/30 s after defeat. Use reedFoes, worldOne, firstBlock and behemoth for live timing checks.
-
-For the CPU sample, use Chromium software Canvas at the same viewport, five warmup draws and 30 measured draws cycling through 62–81% of windup with a one-pixel readback per draw. Divide the change in Chromium Performance.ThreadTime by 30. This measures renderer thread work on the cloud host. Handset frame rate remains unverified. Profile the Wyrm tail (+7.5 ms) and Colossus heart (+9.9 ms) on device before using their costs as a target.
-
-Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from 12,220,976 to 13,609,536 bytes. Estimated decoded ordinary RGBA grew from 237.24 to 242.90 MiB. Additional peak close art was zero for Hydra, 45.56 MiB for Wyrm and 47.46 MiB for Colossus against a 48 MiB cap.
+Reuse the construction and motion techniques of [Reed Hydra](characters/reed_hydra/source/art.py), [Frost Wyrm](characters/frost_wyrm/source/wyrm.mjs) and [The Colossus](characters/the_colossus/source/motion.mjs). The [pilot comparison](../docs/plans/enemy-art.md#pilot-comparison-art-06) says what each did well and what it cost to render.
 
 ## Keep the art scripts (owner)
 
@@ -63,7 +51,7 @@ Paint the ear directly into parts/head.png like Samurai. Keep the outer contour 
 - face_uv stores normalized near and far landmarks. For a new head the target is head origin plus UV times size, separately per axis. Preserve the donor's expression offsets from face_landmarks. The near eye has greater area. Keep pupils looking right. For any unrotated face part, anchor = neck minus target centre plus half size. Round to logical pixels. Use the donor's complete open, closed or wide group, never combine states. Some brows are integrated.
 - Use the global draw order. Expand face to matching face_STATE_* keys in donor order. A whole-head swap uses the donor face and the recipient neck. For helmet or armour overlays anchor directly to neck or body. To author one on the full canvas, crop the layer and subtract its crop origin from the joint to obtain anchor. For hand equipment use the actual handle centre, not the blade centre.
 
-## V5 • Locked geometry
+## Locked geometry
 
 Pick an approved scale_template from rig/locks.json. The file freezes rest bones, part transforms, face placement and alpha masks. Never regenerate it to pass a candidate. rig/scale.json reports measured extents. A template may change colours and interior clothing artwork. Preserve the exact canvas, outline geometry, alpha coverage, anchor, size and angle for every limb, torso and eye state. Preserve the calibrated eyes of samurai when using it. Hair may vary on the donor head canvas. Keep the cheeks and eye opening aligned. Helmet and weapon textures may use other multiples of four. Fit their pivots by hand. Review all expressions for occlusion.
 
@@ -87,7 +75,7 @@ Use separate armour, helmet, accessory, weapon and shield slots over a complete 
 
 ## Game wiring
 
-The game (`src/game/rig.js`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The LOOK tab shows a row per slot found in it. Enemies are characters with `"enemy": "small"` or `"big"` in `rig.json` (listed under `enemies` in the manifest, kept out of the LOOK pickers); the hero defaults to `samurai`. Keep those folders valid.
+The game (`src/game/rig.js`, `rigDraw`) draws the hero and enemies from these rigs. A character appears in the game once its folder has a `rig.json` and parts, `tools/assemble.py` has been run and `tools/validate.py` passes. Commit the regenerated `rig/manifest.json` with it. The manifest is generated: never hand-edit it. The GEAR tab shows a row per slot found in it. Enemies are characters with `"enemy": "small"` or `"big"` in `rig.json` (listed under `enemies` in the manifest, kept out of the GEAR pickers); the hero defaults to `samurai`. Keep those folders valid.
 
 ## Measured combat data
 
@@ -99,13 +87,9 @@ The game (`src/game/rig.js`, `rigDraw`) draws the hero and enemies from these ri
 - `gear_stats`: optional `"stats": {"rarity": "Rare", "fx": {"dmgP": 0.1}}` in `equipment/<id>/rig.json` fixes a piece's rarity and stats; without it the game picks them by unlock depth.
 - Optional `combat.standoff` (game px) sets how far back a ranged enemy holds; the default is 280 for arrows and 260 for spells.
 
-## Gear shading
-
-Apply the gear shading checks in OUTLINE.md to every removable part, including character defaults and standalone equipment. Reject flat fills even when geometry validation passes.
-
 ## Equipment without a character
 
-For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a character ID. Use the master slot bone for each part. Preserve the weapon grip and leave the eye opening clear in every expression on every hero. Validate the pivot inside each shoulder guard and weapon. Run assembly and validation to refresh the Gear tab and offline viewer. Keep equipment out of body and enemy lists.
+For interchangeable items use equipment/<id>/rig.json and parts/. Never reuse a character ID. Use the master slot bone for each part. Preserve the weapon grip and leave the eye opening clear in every expression on every hero. Validate the pivot inside each shoulder guard and weapon. Run assembly and validation to refresh the Gear tab and offline viewer. Keep equipment out of body and enemy lists. Apply the gear shading checks in OUTLINE.md to every removable part, including character defaults. Reject flat fills even when geometry validation passes.
 
 ## Enemy authoring
 
@@ -155,6 +139,6 @@ Run `python tools/validate.py --test-close` and `node tests/bot.mjs closeLayers`
 2. Give each creature a recognisable silhouette and one focal feature. Separate load-bearing anatomy, moving attack parts and supporting details. For example, Bone Colossus has an independent skull, mandible, ribcage and gauntlet. Amber Stag has separate jaws, wing cases and three leg groups. Use named anatomical pivots. Keep the resting pose complete under moving layers.
 3. Match OUTLINE.md. Use broad cel shadows, a light-facing edge and restrained material details. Show overlapping plates on shells, socket depth on bone and visible hinges on claws. Keep accents clear of outlines and eyes. Inspect at phone size and remove marks that merge into dark patches.
 4. Register the required family parts in tools/validate.py. Bosses need at least four required parts with two or more moving joints in both preparation and strike. Keep anchors inside cutout bounds. Set a unique unlock distance and measure frontExtent against the reach of the attack.
-5. After assembly and validation run python tools/boss_poses.py. Inspect boss-poses.png at rest, full preparation, halfway through the swing and at contact. Keep eyes readable and joints connected. Check that planted limbs meet the baseline. Test every phase for root movement, HUD clearance, damage timing and spacing. For chapter encounters excluded from Practice, use internal campaign fixtures without exposing a boss selector. The sheet isolates joint rotation and omits whole-body movement.
+5. After assembly and validation run python tools/boss_poses.py. Inspect the boss-poses.png it writes (not committed) at rest, full preparation, halfway through the swing and at contact. Keep eyes readable and joints connected. Check that planted limbs meet the baseline. Test every phase for root movement, HUD clearance, damage timing and spacing. For chapter encounters excluded from Practice, use internal campaign fixtures without exposing a boss selector. The sheet isolates joint rotation and omits whole-body movement.
 
 For a threatening expression, shape the eye socket and brow around the direction of attack. Keep a small catchlight visible. Use the jaw, horns, tusks or claws to reinforce the pose. Keep teeth grouped and readable. For bites, give the lower jaw its own pivot near the hinge and inspect its overlap with the head throughout the attack. Keep moving crowns and horns attached through the full arc.

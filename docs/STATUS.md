@@ -63,7 +63,6 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 **Art**
 
 - The design gate cannot tell a redrawn close layer from an upscaled copy. The agent inspecting the crop must reject copies.
-- `rig/boss-poses.png` does not match what its tool generates.
 - Frost Wyrm phase 1 and Colossus phase 4 cost 7.5 and 9.9 ms more CPU per frame than before in cloud Chromium. Profile them on a phone.
 - Unmigrated effect strikes still draw ordinary images.
 
