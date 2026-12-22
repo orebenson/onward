@@ -241,7 +241,7 @@ In the game since REG-04 (`bosses` in `REGIONS`, [enemies.js](../../src/game/ene
 | 500 m | Iron Boar | 2.0 | 320 | 14 | 250 | 12 of 12 | 1 |
 | 1 km | Gale Chimera | 2.4 | 450 | 14 | 1,220 | 12 of 12 | 1 |
 | 2 km, gate | Ogre Brute | 3.0 | 1,600 | 80 | 1,600 | 11 of 12 | 1 |
-| 2.5 km | Siege Tortoise | 3.4 | 2,057 | 83 | 1,664 | 12 of 12 | 1 |
+| 2.5 km | Siege Tortoise | 3.4 | 1,600 | 42 | 1,664 | 12 of 12 | 1 |
 | 3 km | Sunbreaker | 3.7 | 2,074 | 78 | 1,677 | 12 of 12 | 1 |
 | 4 km, gate | Orc Warchief | 5.0 | 4,400 | 260 | 2,464 | 9 of 12 | 1 |
 
@@ -254,7 +254,7 @@ Same runs, first-try wins and median try of the other heroes:
 | No points or gear, dodges half | 0, 2 | 0, 6 | 0, 6.5 | 12, 1 | 11, 1 | 0, 6 |
 
 - **Both gates passed the gate test** for the hero on the curve, the one who dodges half, before BUG-15 softened 2 km and BUG-16 softened 4 km.
-- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1, 2 and 4 km numbers. The table of other heroes is from before those changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
+- **1 km was softened after the owner's hand play (BUG-09, 2026-12-22).** The first table above has the new 1, 2, 2.5 and 4 km numbers. The table of other heroes is from before those changes. The `person` hero reacts 0.2 to 0.4 s after the attack bar flashes, misses a quarter of the flashes, taps four times a second and spreads points over the four basic stats. 12 seeds, the boss's XP unchanged:
 
 | 1 km boss, person | 1,220 health, 45 damage | 450 health, 14 damage |
 |---|---:|---:|
@@ -285,7 +285,7 @@ Same runs, first-try wins and median try of the other heroes:
 | Boss health left after a lost first try, median | 68% | 40% |
 | Seconds to win | 33 | 28 |
 
-- **The same 72 seeds at the other bosses.** The gate is level with 2 km and harder than 3 km. Siege Tortoise at 2.5 km is the hardest of the four and still stops some runs. Not changed here:
+- **The same 72 seeds at the other bosses, before BUG-18.** The gate was level with 2 km and harder than 3 km. Siege Tortoise at 2.5 km was the hardest of the four and stopped some runs:
 
 | Person, 72 seeds | Runs | First try | By the third | Never won | Median try |
 |---|---:|---:|---:|---:|---:|
@@ -294,6 +294,16 @@ Same runs, first-try wins and median try of the other heroes:
 | 3 km | 66 | 27 | 56 | 0 | 2 |
 | 4 km gate | 66 | 19 | 46 | 0 | 3 |
 
+- **The 2.5 km boss was softened too (BUG-18, 2026-12-22).** Same `person` hero, XP unchanged. Seeds 1 to 36 before and 1 to 144 after. At 1 km the same 144 runs win 105 first tries and 142 by the third, so 2.5 km stays harder:
+
+| 2.5 km boss, person | 2,057 health, 83 damage, 36 seeds | 1,600 health, 42 damage, 144 seeds |
+|---|---:|---:|
+| First-try wins | 3 | 60 |
+| Won by the third try | 16 | 115 |
+| Never won in 12 tries | 3 | 0 |
+| Most tries needed by a winner | 12 | 8 |
+
+- **After BUG-18, seeds 1 to 72 at the later bosses.** 3 km: 27 first tries, 54 by the third, 1 never. 4 km gate: 71 runs, 24 first tries, 42 by the third, 0 never. The other four heroes, 12 seeds each, all beat 2.5 km by the third try.
 - **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
 - **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
