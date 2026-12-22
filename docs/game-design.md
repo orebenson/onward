@@ -466,16 +466,17 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
+**ART-03 resumed.** Main integrated on `backup/art-03`. Forearm close scale reduced to 18, draft diagnostics clear. Finish inspection record, resolve staged pose compatibility with Frost Wyrm, regenerate Studio and manifests, run validation and bots including worldOne and firstBlock, review live crops, then ART-06. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 9 of 92 active tickets (10%).** Art 6 of 74 (ART-00, 00b, 00c, 01, 02, 04). The total rose from 52 when the [legacy art queue](#legacy-art-queue) added 40 tickets. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 10 of 79 active tickets (13%).** Art 7 of 61 (ART-00, 00b, 00c, 01, 02, 04, 05). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| ART-03 | `backup/art-03` | Started |
-| ART-05 | `backup/art-05` | Started |
+| ART-03 | `backup/art-03` | Unfinished, not mergeable yet |
 
 **Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
@@ -490,7 +491,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
 6. ART-31, then GAME-09.
 7. Unlimited endgame (decided, no ticket yet).
-8. [Legacy art queue](#legacy-art-queue), ART-32 to ART-71. Last of the active work, above all deferred items.
+8. [Legacy art queue](#legacy-art-queue), ART-40, ART-49 to 71 and ART-72 to 74. Last of the active work, above all deferred items.
 
 **Working rules (owner).**
 
@@ -573,7 +574,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 | ART-02 | ART-01 | **Complete.** See [close-up layers](../rig/AGENTS.md#close-up-layers-and-phase-swaps). Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
 | ART-03 | ART-00c, ART-02, GAME-01b | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
 | ART-04 | ART-00c, ART-02 | **Complete.** See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
-| ART-05 | ART-00c, ART-02, GAME-01b | Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
+| ART-05 | ART-00c, ART-02, GAME-01b | **Complete.** Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | ART-03, ART-04, ART-05 | Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
 
 After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-art-rework) is a separate PR with ART-06 as its only prerequisite. Start with Thorn Elder and Reef Widow. Keep the other ticket numbers stable.
@@ -586,7 +587,7 @@ After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-ar
 
 **Enforced for new and changed large rigs.** Use [Dusk Wyrm](../rig/characters/dusk_wyrm/assembled.png) and [Wraith Knight](../rig/characters/wraith_knight/assembled.png) as the quality floor for organic and armoured designs respectively. In the dragon, examine the cranial plates, recessed eye, teeth, wing struts, rib gaps and articulated claws. In the knight, examine the visor vents, fitted overlapping plates, linked chains, blade inlays and segmented boots. Their richness is distributed across the body. Match that degree of purposeful construction in an original design. Never require the same anatomy, colours or ornament.
 
-- **ART-00** freezes reference stills and measured ranges. Compare [R5 Frost Wyrm](../rig/characters/frost_wyrm/assembled.png) and [R5 Eternal King](../rig/characters/eternal_king/assembled.png) as known under-detailed controls. Pin all four to baseline commit `2e3ff20` so redesigning them cannot silently move the benchmark. Include organic, armoured and unusual silhouettes in calibration. Keep reference versions explicit and reproducible offline.
+- **ART-00** freezes reference stills and measured ranges. Compare [R5 Frost Wyrm](https://github.com/orebenson/onward/blob/2e3ff20/rig/characters/frost_wyrm/assembled.png) and [R5 Eternal King](../rig/characters/eternal_king/assembled.png) as known under-detailed controls. Pin all four to baseline commit `2e3ff20` so redesigning them cannot silently move the benchmark. Include organic, armoured and unusual silhouettes in calibration. Keep reference versions explicit and reproducible offline.
 - **ART-00b** adds a shared preflight to the existing creature rig pipeline. `rig/tools/author.py` only maps humanoid donors. Creature source cutouts enter through `render()` and `build()` in `rig/tools/assemble.py`. Expose draft diagnostics there and reuse the same checks from `rig/tools/validate.py`. Score neutral composites at equal occupied height, at phone scale and in each actual phase crop. Mask background and outer outline. Measure internal boundaries that survive downsampling, distinct nested shapes and how widely detail is distributed across occupied regions. Compare greyscale and silhouette similarity against earlier rigs to catch recolours. Test noisy textures, outline inflation, tiny decorations and identical art divided into more parts. Never award points for bone count, animation, particles or file size.
 - **ART-00c** calibrates per-measure limits from the reference renders and records measured values, thresholds and false positives. No arbitrary minimum part count or single density score. Both references must pass. Both sparse controls must fail for insufficient interior construction even when animated or subdivided. A recolour must fail originality. Require the weakest gameplay crop to pass independently. A dense patch on a crown cannot compensate for a blank torso. Keep warnings for unchanged legacy sources until each migrates. New or changed large art cannot bypass the gate by changing pool labels.
 - **Failure path** · Stage outputs before writing the manifest, assembled images or Studio. Exit nonzero on failed checks, identify the region and comparison image, preserve the last passing build and let the generating agent redraw the source and rerun. The present assembler combines supplied artwork and cannot invent a better illustration. The agent also assesses the six semantic criteria against the images because pixel statistics alone cannot certify intentional design. No owner approval, automatic threshold relaxation or manual pass flag. Test stale evidence, partial failures, a corrected redraw and identical results on rerun.
@@ -689,11 +690,21 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 **Requested by the owner, 2026-12-21.** Check every existing enemy against the [art detail standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and add a ticket for each one that misses it. This queue comes after all other active tickets and above every deferred item.
 
+**Decided · bosses and mini bosses only (owner, 2026-12-21).** Human-sized enemies are fine as they are. ART-32 to 39 and ART-41 to 48 are dropped and their ids are not reused. ART-40 and ART-49 to 71 remain (24 tickets).
+
 **Audit result** · The game has 75 enemies and bosses. 27 already have a rebuild ticket (ART-03 to 05 and ART-07 to 30). Of the other 48, 5 fit and 43 do not. The 43 are covered by 40 tickets, ART-32 to ART-71.
 
 **Method** · Every assembled still was inspected by eye, large and at phone size, beside the rebuilt Frost Wyrm and Reed Hydra, Dusk Wyrm and Wraith Knight. The ART-00 contrast probe agreed. At 96 px the four references score 80–90%, the other three that fit 72–77%, and everything that fails 66% or less. Outlines of the part files were compared to find reused art.
 
-**Open · motion of the five that fit.** They pass on artwork only. Their parts turn on their own pivots, but no elbow, neck or wing is chained to the next joint, so strictly they miss the jointed animation rule. No ticket was added. The owner can decide whether they need a motion-only pass.
+**Decided · motion passes (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight and Veiled Seraph get animation-only tickets. Briar Warden and Hollow Strider stay as they are.
+
+| ID | Creature | First seen | Work |
+|---|---|---|---|
+| ART-72 | Dusk Wyrm | Legacy boss | Motion only: chain neck, jaw, wings and tail into joints. Keep the art. |
+| ART-73 | Wraith Knight | Legacy boss | Motion only: chain shoulder, elbow and weapon hand. Keep the art. |
+| ART-74 | Veiled Seraph | Legacy boss | Motion only: chain wing segments and arms. Keep the art. |
+
+Each requires ART-06.
 
 | Creature | Verdict | Reason | Ticket |
 |---|---|---|---|
@@ -745,29 +756,11 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 **Tickets** · Each row is one PR and requires ART-06. Order follows the distance where the creature first appears. Briefs are proposals. Keep rig IDs, unlocks, rewards, timing and save keys. The [acceptance list](#full-enemy-and-boss-art-rework) for art tickets applies. Large rigs must also pass the design gate once changed.
 
-- Two tickets cover a family, because its members share one base body and head: the three goblins, and the two Rime foes. Each member still needs its own silhouette.
-- All 16 hero-built foes share the same torso, sleeve and boot outlines, and keep the hero's locked skeleton. Put the new detail in the head, armour, helmet, weapon and shield.
 - The ten bosses from Gale Chimera onward are mostly recoloured parts of earlier bosses. Draw each one new, without borrowing from the rebuilt donors.
 
 | ID | Creature | First seen | Rebuild | Jointed animation needed |
 |---|---|---|---|---|
-| ART-32 | Bandit Raider | Start | Notched blade with a wrapped grip, stitched leather plates that overlap, a torn headband with loose tails. | Hero skeleton. Add lagging headband tails. |
-| ART-33 | Burrhog | Start | Keep the design. Separate the quill rows over a dark underlayer, add fur edges and give the legs knees and claws. | Yes. Quill rows, knees, jaw. |
-| ART-34 | Ghoul | 90 m | Sunken cheek, exposed teeth and jaw hinge, torn wrappings over ribs, splintered club. | Hero skeleton. Add a loose jaw and rags. |
-| ART-35 | Goblin Scout, Goblin Archer, Goblin Shaman | 160 m | Three silhouettes: patched scout hood and hooked knife, archer quiver and layered bow, shaman bone mantle and caged staff orb. | Hero skeleton. Add ears, bowstring and hanging charms. |
-| ART-36 | Orc Warrior | 230 m | Asymmetric plate over hide, bound tusks, a flanged mace with a riveted collar. | Hero skeleton. Add shifting plates. |
-| ART-37 | Skeleton Guard | 310 m | Real eye sockets, teeth and jaw, exposed ribs and spine behind broken mail, a dented layered shield. | Hero skeleton. Add a jaw hinge. |
-| ART-38 | Bandit Assassin | 380 m | Folded hood with depth, a harness of sheathed knives and a second blade for its paired cuts. | Hero skeleton. Add scarf tails. |
-| ART-39 | Thorn Sentinel | 445 m | Bark plates grown over the limbs, thorn ridges and a spearhead bound in living vine. | Hero skeleton. Add flexing vines. |
 | ART-40 | Ogre Brute | 500 m | Stacked strata with deep seams, knuckle joints, embedded roots and lit cracks that lead into the fists. | Yes. Shoulder, elbow and fingers for the ground wave. |
-| ART-41 | Dire Wolf | 620 m | Layered mane and fur tufts, a muzzle with full teeth and gums, haunches, hocks and claws. | Yes. Hocks, spine, jaw and tail for the leap. |
-| ART-42 | Ash Reaver | 675 m | Cracked ember skin, ridged horns with roots, scorched armour plates and a club with glowing seams. | Hero skeleton. Add embers that follow the club. |
-| ART-43 | Fire Wisp | 830 m | Nested flame tongues around a caged coal core, with charred shards in orbit. | Yes. Chained flame tongues and an opening core before it bursts. |
-| ART-44 | Rime Guard, Rime Archer | 850 m | Carry the helmet detail through the body: ice-rimed plates, frozen mail and exposed ribs. Give the two different skulls. | Hero skeleton. Add a bowstring and hanging ice. |
-| ART-45 | Frost Seer | 910 m | Layered frost robe, an ice-lens headdress and a casting focus that shows how it holds the orb. | Hero skeleton. Add lagging robe panels. |
-| ART-46 | Sun Knight | 1,080 m | Engraved plate, a feathered helmet wing in rows, an original sun shield with raised rays. | Hero skeleton. Add hinged tassets. |
-| ART-47 | Moon Duelist | 1,200 m | Lacquered lamellar, a pinned hair ornament and paired sabres with inlaid crescents. | Hero skeleton. Add a sash and hair ribbon. |
-| ART-48 | Salt Imp | 1,280 m | Salt crust over barnacled hide, fins, webbed ears and a branching coral cudgel. | Hero skeleton. Add fin flicks. |
 | ART-49 | Hollow Gaze | 2,000 m | Layered eyelids over a wet socket, plated shell with veins and tendrils with suckers. W6 reuses this art. | Yes. Eyelids and chained tendrils. |
 | ART-50 | Siege Tortoise | 2,500 m | Raised, chipped scutes with growth rings, siege timbers and iron straps on the rim, folded neck skin. | Yes. Neck, knees and a shell that tucks before the roll. |
 | ART-51 | Orc Warchief | 3,500 m | Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. | Yes. Elbows, wrists and banner. |
@@ -1139,6 +1132,9 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.
+- Planning only. Owner limited art rebuilds to bosses and mini bosses; 16 human-sized tickets dropped.
+- ART-05 rebuilt Frost Wyrm as 22 jointed parts with authored close-up art. Tail rake, frost breath, stagger, flinch and defeat now move the joints during focused fights (`wyrmPose` in `effects.js`), replacing the frozen pose and the detached tail cutout. Frost climbs the throat with the charge and falls off on a stagger. Timing, damage, contact points, rewards and saves are unchanged. The `behemoth` scenario checks that a stagger clears frost. Fixed a validator crash on real close layers.
 - Kept the Reed Hydra drawing script and shape helpers for reuse (owner). ART-06 should move the shared helpers into `rig/tools/`.
 - Planning only. Audited all 75 enemies against the art detail standard. 27 already had tickets, 5 fit and 43 do not. Added ART-32 to ART-71 at the back of the active queue.
 - ART-04 rebuilt the [Reed Hydra](../rig/characters/reed_hydra/rig.json) from 21 jointed parts and passed the design gate. A tall reed-crowned neck and a stout shovel-jawed neck now take turns to coil, whip, bite and recoil, and the far neck crosses in front as it strikes. The resting head tracks the hero. It flinches when hit, relaxes from an interrupted bite and collapses when defeated. Each bite lands once, on the same beat as before. Attack timing, damage, spacing and saves are unchanged. Other rigs can use the same optional keyed poses.

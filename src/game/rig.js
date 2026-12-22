@@ -93,6 +93,7 @@ function rigLayers(L,o){
     for(const [k,v] of Object.entries(RIG.chars[src].parts)){
       if(k!==shown&&!(slot==="face"&&k.startsWith("face_"+face+"_")))continue;
       const M=new DOMMatrix();bone(v.bone,M);
+      if(o.flex?.[v.bone])M.scaleSelf(...o.flex[v.bone]);
       if(c.acts)M.scaleSelf(RigDetail.swell(c,v.bone,at));
       if(k==="mantle"&&src==="primordial_giant"&&o.orbit)
         M.translateSelf(9*Math.sin(2*o.orbit),6*Math.cos(2*o.orbit));
@@ -138,7 +139,7 @@ function rigDraw(c,x,y,scale,L,o){
     if(o.weaponTip&&im===RIG.imgs[L.weapon+"/weapon"]){
       o.weaponTip(c.getTransform().transformPoint(new DOMPoint(...weaponEnd(v))));
     }
-    c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);c.restore();
+    c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);if(v.bone)o.onPart?.(v.bone,c);c.restore();
   }
   c.restore();return true;
 }

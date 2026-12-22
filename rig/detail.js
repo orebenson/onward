@@ -173,8 +173,10 @@ const RigDetail=(()=>{
   }
   // Degrees a creature bone turns about its own pivot. Depends only on the
   // arguments, so equal inputs give equal poses. wind is the amplitude at which
-  // the caller's wind-up reaches the full prepare angle.
+  // the caller's wind-up reaches the full prepare angle. joints supplies a
+  // finished pose instead, in degrees per bone.
   function angle(c,k,o){
+    if(o.joints)return o.joints[k]||0;
     if(c.acts)return keyedPose(c,k,o,"turn");
     const {clip,t=0,amp,detailed,wind=1,unwind,restBone}=o;
     if(unwind&&k==="tail")return -26*unwind;

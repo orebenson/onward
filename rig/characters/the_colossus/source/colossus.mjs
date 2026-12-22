@@ -370,7 +370,7 @@ export const parts={
  digit_c:{bone:[204.8,172],parent:'fist_far',box:[199,167,11,23],draw:digit(204.8,8.6,168,13),close:24},
  digit_d:{bone:[212.8,172],parent:'fist_far',box:[207,167,12,23],draw:digit(212.8,8.6,167.6,14),close:24},
  fist_far:{bone:[200,158],parent:'ulna_far',box:bb(HAND),draw:()=>fistFar(0),close:24},
- ulna_far:{bone:[191,112],parent:'arm_far',box:bb(ULNA),draw:()=>ulnaFar(0),close:20},
+ ulna_far:{bone:[191,112],parent:'arm_far',box:bb(ULNA),draw:()=>ulnaFar(0),close:18},
  thumb:{bone:[186,166],parent:'fist_far',box:[178,161,13,20],draw:thumb,close:24},
  fingers_near:{bone:[40,165],parent:'fist_near',box:[22,163,35,23],draw:fingersNear,close:24},
  fist_near:{bone:[40,149],parent:'ulna_near',box:[21,145,37,25],draw:fistNear,close:24},

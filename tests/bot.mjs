@@ -1278,8 +1278,11 @@ async function behemoth(){
           check(G.hp<hp,"Missing contact");
         }
         beginAttack(e);check(e.breakable,"Missing interrupt");
-        e.atk=e.wind*.76;render();heroHit(e,2);render();
+        e.atk=e.wind*.76;render();
+        const wyrm=id==="frost_wyrm",frosted=wyrm&&wyrmFrost(e),held=wyrm&&JSON.stringify(wyrmPose(e));
+        heroHit(e,2);render();
         check(!e.atk&&!e.signature,"Still active");
+        if(wyrm)check(frosted>.5&&wyrmFrost(e)===0&&e.broken.frost===frosted&&JSON.stringify(wyrmPose(e))!==held,"Stagger kept the frost");
       }
       beginAttack(e);e.hit=1;e.atk=e.hits[0]+.1;
       killEnemy(e);const remaining=G.hp;

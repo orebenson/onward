@@ -161,7 +161,7 @@
   "digit_c": {"scale":24},
   "digit_d": {"scale":24},
   "fist_far": {"scale":24},
-  "ulna_far": {"scale":20},
+  "ulna_far": {"scale":18},
   "thumb": {"scale":24},
   "fingers_near": {"scale":24},
   "fist_near": {"scale":24},
