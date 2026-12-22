@@ -94,12 +94,15 @@ function render(){
   }
   if(G.flurry&&!ink){
     // Wind streaks trail the hero; the ring at the feet drains with the time left.
-    c.save();c.strokeStyle="#ffe96a";c.lineCap="round";c.lineWidth=3;
-    for(let i=0;i<5;i++){
-      const q=reducedEffects?.4:(G.t*2.6+i*.37)%1,sx=hx-22-46*q,sy=hy-14-i*17;
-      c.globalAlpha=.85*(1-q);c.beginPath();c.moveTo(sx,sy);c.lineTo(sx-24,sy);c.stroke();
+    c.save();c.lineCap="round";
+    for(const [ink,w] of [["#5a3a10",8],["#ffe96a",4.5]]){ // dark edge first, so the yellow reads on bright skies
+      c.strokeStyle=ink;c.lineWidth=w;
+      for(let i=0;i<5;i++){
+        const q=reducedEffects?.3:(G.t*2.6+i*.37)%1,sx=hx-30-40*q,sy=hy-14-i*17;
+        c.globalAlpha=1-q;c.beginPath();c.moveTo(sx,sy);c.lineTo(sx-30,sy);c.stroke();
+      }
+      c.globalAlpha=1;c.beginPath();c.ellipse(hx,GY-8,48,10,0,-Math.PI/2,-Math.PI/2+TAU*G.flurry.t/G.flurry.life);c.stroke();
     }
-    c.globalAlpha=1;c.lineWidth=4;c.beginPath();c.ellipse(hx,GY-3,42,9,0,-Math.PI/2,-Math.PI/2+TAU*G.flurry.t/G.flurry.life);c.stroke();
     c.restore();
   }
   if(G.webT>0&&!ink){

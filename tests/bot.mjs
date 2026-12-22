@@ -1697,7 +1697,7 @@ function flurry(){
   $("#respec").click();check(!stats.moves.flurry&&!G.flurry&&attackCost()===ATTACK_COST,"Respec");
   $("#respec").click();check(stats.moves.flurry===5&&!G.flurry&&G.cd.flurry>0,"Undo");
   fireMove("flurry",1);die();check(!G.flurry,"Death");
-  until(()=>G.hs==="home");G.cd.flurry=0;useMove("flurry");step(40);tap("#atk");step(3); // leave the live tell on screen
+  until(()=>!G.dead&&G.hs==="home");G.cd.flurry=0;useMove("flurry");step(40); // leave the live tell on screen
   return {swings,lives,cds,costs};
 }
 

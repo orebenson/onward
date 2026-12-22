@@ -421,7 +421,7 @@ function fireMove(id,L,landing=false){
   }
   if(id==="flurry"){
     const life=3+.5*(L-1);G.flurry={t:life,life};
-    floatText(G.hx,GY-heroLift()-120,M.t,"#ffe96a",true);toast(M.t,"#ffe96a");sfx("bell");return;
+    floatText(W/2,GY-130,M.t,"#ffe96a",true);toast(M.t,"#ffe96a");sfx("bell");return;
   }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");
