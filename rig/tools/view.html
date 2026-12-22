@@ -131,7 +131,7 @@ function paintMeadow(){
  backdrop.width=w*2;backdrop.height=h*2
  const c=backdrop.getContext('2d');c.scale(2,2)
  // the middle of the chosen biome, so its palette is unblended; ground at 80% like the game
- World.draw(c,w,h,h*.8,biome.selectedIndex*worldRig.length+worldRig.length/2,0)
+ World.draw(c,w,h,h*.8,World.middle(biome.selectedIndex),0)
  cv.style.backgroundImage='url('+backdrop.toDataURL()+')'
 }
 function resize(){const w=get('app').clientWidth;cv.style.height=Math.min(innerHeight*.62,clamp(innerHeight*.5,w*.8,w*1.15))+'px';get('stage').style.setProperty('--stage-height',cv.style.height);paintMeadow()}
@@ -487,7 +487,7 @@ const icons={}
 function drawIcon(img){
  const slot=img.dataset.slot,id=img.dataset.id
  if(slot==='biome'){ // a slice of the real scenery, like the game's backdrop
-  const cvs=document.createElement('canvas');cvs.width=132;cvs.height=156;World.draw(cvs.getContext('2d'),132,156,156*.8,worldRig.biomes.findIndex(b=>b.name===id)*worldRig.length+worldRig.length/2,0);img.src=cvs.toDataURL();return}
+  const cvs=document.createElement('canvas');cvs.width=132;cvs.height=156;World.draw(cvs.getContext('2d'),132,156,156*.8,World.middle(worldRig.biomes.findIndex(b=>b.name===id)),0);img.src=cvs.toDataURL();return}
  const key=[slot,id,slot==='body'||slot==='foe'?'':choice.body].join('|')
  if(icons[key]!==undefined){icons[key]?img.src=icons[key]:img.parentNode.classList.add('blank');return}
  let tries=0

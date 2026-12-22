@@ -37,7 +37,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `closeLayers` gives the Colossus temporary close-up art and phase swaps, then checks fallback, the largest crops, reveal damage, the memory cap and release across 12 retries.
 - `opening` attacks in range from a new campaign and records each of the first three targets’ rig, scale, ground-to-bar height in game pixels and distance. It requires a short Burrhog, a hero-sized Bandit Raider and a tall Briar Warden in sequence.
 - `sizing` checks every enemy that uses the hero skeleton (no custom motion). It constructs normal, elite and swarm variants, applies the swarm adjustment, and requires all three to render at the hero’s scale. It then stages the Hollow Strider at 1,750 m and checks its height as it prepares to strike. Run `node tests/bot.mjs opening sizing smoke` to include the studio comparison.
-- `areas` checks each biome's enemy pool on both sides of every boundary over two loops, the general-pool fallback, and logs what the spawner puts on the field per area.
+- `areas` checks the length and order of the opening areas, each biome's enemy pool and music on both sides of every boundary over the opening road and two loops, the general-pool fallback, and logs what the spawner puts on the field per area.
 - `signatures` walks 12 km through the real spawner at one large area foe per 100 m and per 150 m, logs both, then checks the opening, boss priority, Blood Moon, spacing, the 12 km handover to greater foes and that each foe's blows connect.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
@@ -45,7 +45,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `heldFoes` checks that the Bandit Marksman, Bandit Bruiser, Goblin Sapper and Goblin Outrider stay out of every spawn roll until their region exists, that the wheel blocks between blows only, that a sapper killed in time never explodes, and one hit and one dodge each.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
-- `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
+- `darkness` checks the world darkness curve, that the opening areas stay light, and samples rendered sky brightness in the first meadow and the ones nearest 8, 14 and 25 km.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.

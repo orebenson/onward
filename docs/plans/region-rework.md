@@ -16,7 +16,15 @@
 | 8 | Underworld | 19–22 km | The Hollow Sun, new ×2 | 2 |
 | 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
 
-**Repetition risk** · A biome now lasts 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
+**Repetition risk** · A biome used to last 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
+
+**What REG-02 showed** · It does repeat. Judged from stills every 250 m, not from play.
+
+- In Emerald Meadows the captures at 250, 500 and 750 m are hard to tell apart: same sky, sun, hills and oaks. Only the order of trees and gates changes. Blossom Vale is the same with one willow shape.
+- Ember Woods holds up better over its 2 km, because its grove mixes three tree shapes.
+- So variety comes from the number of grove and skyline shapes, not from length. New areas should list at least three grove shapes and two skylines.
+- **Proposed fix, not built:** let an area change its part weights and shift its palette halfway, with one landmark near the middle. Try it on Emerald Meadows before REG-07.
+- The large area foe repeats too: Iron Boar about 10 times in the first kilometre and Amber Stag about 20 times in Ember Woods. REG-03 decides the mix.
 
 ## Enemies per region
 
@@ -146,6 +154,8 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 
 ## While only regions 1–2 are converted
 
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
+- **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
 - The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
 - Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. REG-00 suggests 1,500 m: the game at 4 km would then read 2.5 km, where a common enemy has about 583 health, 24 damage and 137 XP. Bosses, chapters and gear keep real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.
