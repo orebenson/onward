@@ -502,7 +502,13 @@ function enemyContact(e,touched){
     return;
   }
   sfx("swing");
-  if(e.move==="detonate"){burst(e.x,GY-44,"#ff8b33",24);e.dead=.001;e.hp=0}
+  if(e.move==="detonate"){
+    if(e.rig==="goblin_sapper"){ // the bomb goes off in front of him, so it is gone when he is thrown back
+      const x=e.x-foeFront(e)*.8,y=GY-50*e.size;
+      impact(x,y,3);burst(x,y,"#ff8b33",18);burst(x,y,"#4a4558",10);sfx("slam");e.blown=["bomb","spark"];
+    }else burst(e.x,GY-44,"#ff8b33",24);
+    e.dead=.001;e.hp=0;
+  }
   if(touched||e.x-heroX<=meleeRange(e)+6+RANK*Math.max(1,e.rank||0))hitHero(e.dmg*(e.style==="command"&&e.move==="flurry"?.65:1),e);
 }
 function updateEnemy(e,dt,scroll,front){
@@ -681,7 +687,7 @@ function drawEnemy(c,e,t,noBar,ink){
     const joints=stageJoints(e),act=actPose(e),clip=joints||act?.hold?"strike":e.dead?"idle":e.atk?"strike":e.moving?"walk":"idle";
     const detailed=foeDetailed(e);
     const unwind=e.p.chapter==="W2"&&!reducedEffects&&e.revealTime!=null?clamp(e.revealTime/1.1,0,1):0;
-    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:null,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):bud?(k,ctx)=>{
+    rigDraw(c,0,0,RIG_K,enemyLoadout(e),{...act,clip,joints,detailed,unwind,restBone:e.atk?e.restNeck:act?.restBone,omit:focused?e.colossal[e.phase-1].omit:e.blown,swap:rigPhase(e)?.swap,...rigPose(e),onPart:e.rig==="frost_wyrm"?(k,x)=>wyrmPart(e,k,x):bud?(k,ctx)=>{
       if(k!=="bud")return;
       const [x,y]=rigPt(e.rig,k),[bx,by]=RIG.chars[e.rig].bones[k];
       const center=toWorld.multiply(ctx.getTransform()).transformPoint(new DOMPoint(x-bx,y-by));
