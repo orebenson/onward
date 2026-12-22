@@ -92,9 +92,13 @@ function calc(){
   if(typeof gearFx==="function")for(const[k,v]of Object.entries(gearFx()))t[k]=(t[k]||0)+v; // equipped gear adds to the same effects
   // Per-level and per-point compounding so every upgrade is felt, with diminishing returns past level 50 and on stacked
   // % bonuses: fast tapping snowballs XP, and without the taper a level-180 hero killed 6 km bosses in under 2 s (bot run).
+  // Vitality above Strength counts as part Strength for damage: bosses' heavy blows take a share of max HP, so a hero with
+  // HP alone lost every long fight. Even builds get nothing from it.
+  const str=S.stats.str+VIT_STR*Math.max(0,S.stats.vit-S.stats.str);
+  t.dmg=(t.dmg||0)+STAT.str.fx.dmg*(str-S.stats.str);
   const g=k=>t[k]||0,L=S.lvl-1,lv=1+.04*Math.min(L,50)+.015*Math.max(0,L-50),soft=p=>p/(1+p/4);
   return{
-    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,S.stats.str)),
+    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,str)),
     maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*Math.pow(1.05,S.stats.vit)),
     fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:g("fill"),
     atkInt:0.28, // seconds one plain swing plays. No stat changes it; weapon, armour and Chill intervals multiply it

@@ -5,9 +5,10 @@
 // and one forward pass settles every unlock/relock. Grow it by adding rows; fx is per level and calc() sums it.
 // fx keys: dmg, hp (flat); dmgP, hpP, fin (finisher dmg), rhy (dmg per hit in a string), tempo (tap chain window, s), fill (finisher skips move cooldown), crit, critX (crit damage), guard, leech,
 // regen, walk, xp, move (special cooldown reduction) as fractions. Moves store a level only (no fx).
+const VIT_STR=.4; // Strength each Vitality point above Strength is worth for damage, see calc()
 const STATS=[
   {id:"str",  kind:"base", name:"Strength", ic:"⚔️", cap:20, fx:{dmg:2}},
-  {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}},
+  {id:"vit",  kind:"base", name:"Vitality", ic:"❤️", cap:20, fx:{hp:10}, note:`above Strength, each also hits like ${VIT_STR} Strength`},
   {id:"luck", kind:"base", name:"Luck",     ic:"🍀", cap:20, fx:{move:.01,crit:.005}},
   {id:"speed",kind:"base", name:"Speed",    ic:"👟", cap:20, fx:{walk:.03}}, // world scroll, distance and walk pace; Stride and friends add to it
   {id:"crit",       kind:"stat", name:"Critical",     ic:"💥", cap:10, req:{str:4,luck:4},  fx:{crit:.03}},
@@ -82,7 +83,7 @@ const STAT=Object.fromEntries(STATS.map(s=>[s.id,s]));
 const FXT={dmg:"+# damage",hp:"+# max HP",dmgP:"+#% damage",hpP:"+#% max HP",fin:"+#% finisher damage",rhy:"+#% damage per hit in a string",tempo:"+# s tap window",fill:"+#% special cooldown skipped by a finisher",crit:"+#% crit chance",critX:"+#% crit damage",
   guard:"-#% damage taken",leech:"+#% of damage healed",regen:"+#% HP regen",walk:"+#% walk speed",xp:"+#% XP",move:"-#% special cooldown",dmgX:"+#% total damage",hpX:"+#% total max HP",xpX:"+#% XP (multiplier)",boss:"+#% damage to bosses",elite:"+#% damage to elites",pierce:"+#% damage through boss plates",bossXp:"+#% XP from bosses",bossGuard:"-#% damage from bosses",moveX:"+#% special move damage"};
 // A row shows what it gives at its current level (MAX counts one bonus level); at 0 it shows what one level gives.
-const fxText=(s,v=0)=>{const l=v>0?v+(v>=s.cap?1:0):1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")};
+const fxText=(s,v=0)=>{const l=v>0?v+(v>=s.cap?1:0):1;return Object.entries(s.fx).map(([k,x])=>FXT[k].replace("#",FXT[k].includes("%")?+(x*l*100).toFixed(1):+(x*l).toFixed(2))).join(", ")+(s.note?" · "+s.note:"")};
 for(const s of STATS)if(s.fx)s.d=fxText(s);
 // A requirement on a later (or missing) row would allow a loop; an unreachable level would hide a stat forever.
 STATS.forEach((s,i)=>{for(const k in s.req||{}){const p=STAT[k];
