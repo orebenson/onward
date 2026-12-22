@@ -12,7 +12,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 ### Endgame expansion — approved direction
 
-Five blocks are playable through 24 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](#agent-handoff-after-r5), [playtest response](#playtest-response) and [enemy art rework](#full-enemy-and-boss-art-rework). See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only.
+Five blocks are playable through 24 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](#agent-handoff-after-r5), [playtest response](#playtest-response) and [enemy art rework](#full-enemy-and-boss-art-rework). See [delivery order and acceptance checks](#endgame-delivery-plan). This governs new endgame content only. How it fits the new [regions](#regions-and-fixed-enemy-stats) is [Open](#open).
 
 - Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Keep 13 greater enemies, 10 recurring Lesser Colossals, eight named World encounters and one ultimate boss in the completed chapter. Follow the [approved creature budget](#approved-creature-budget). Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
 - Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
@@ -20,7 +20,32 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - Add 48 independent armour sets (20 flying, 20 grounded, eight additional boss signatures), 24 weapons and 12 specials. Successors can echo earlier designs with more wings, halos, plates or guardians. Never consume, evolve, require or overwrite a previous set. Rare transformations triggered by a successful special activation carry real temporary combat effects and preserve the chosen move.
 - Keep existing rarities, then add Mythical, Ascended, Divine, Primordial and Transcendent with distinctive inventory frames and drop celebrations. Mix random drops, guaranteed milestones and earned purchases in Gear. Signature sets come only from their own World Colossal. No boss-specific purchase or replay shortcut.
 
+### Regions and fixed enemy stats
+
+**Decided (owner, 2026-12-22), not built.** Plan and tickets: [region rework plan](#region-rework-plan) and [REG queue](#region-rework-queue).
+
+- **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling, and no random ±10% on health or damage. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
+- **One forward road.** Near-endless, never replayable levels. Areas may be added or changed freely.
+- **Regions.** A region is 2–3 areas of about 1 km each, one tier and one clear faction, with about 6 normal enemy types. Stats stay the same across a region. Later areas bring tougher types and new mixes. A few weak older enemies may return as one-hit fodder.
+- **Bosses are the walls.** Normal enemies step up gently between regions. Each region has themed mini-bosses and a gate boss that takes a few tries (2–5) through respec, gear or a few levels.
+- **Death** keeps the 500 m setback. Replaying it gives XP.
+- **Strong builds** may one-hit a region. That is a reward, not a fault.
+- **Buffs** are elite spice only, never the difficulty curve.
+- **After the last region** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff.
+- **Underworld**, a hellish region, sits just before Celestial Court.
+- **Build order.** Regions 1–2 come first.
+
+### Dungeon music
+
+**Decided (owner, 2026-12-22), not built.** Plan: [dungeon music plan](#dungeon-music-plan). Tickets: [MUS queue](#dungeon-music-queue).
+
+- Style is dark dungeon synth: slow lo-fi synths and drones, medieval and mysterious.
+- It plays everywhere, coloured per region. Bandits are brighter, Underworld is dire.
+- It stays generated in code with Web Audio. No audio files. Original music only.
+
 ### Unlimited endgame
+
+**Partly superseded (owner, 2026-12-22).** Removing the stat caps stands. "Enemies keep scaling without limit" is replaced by [regions and ranks](#regions-and-fixed-enemy-stats).
 
 **Decided (owner, 2026-12-21), not built.** Once every stat and special move is fully maxed, the player unlocks unlimited stats: all caps are removed. Enemies keep scaling without limit. This replaces the fixed stat caps after that point only.
 
@@ -81,7 +106,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - Gear is earned, not given (owner, 2026-12-18): weapons, shields, helmets and armour drop from kills, with distance deciding what can drop. Locked gear shows as a silhouette with a hint. The sandbox (Rig Studio) still shows everything, for development.
 
 ### Randomisation
-- Enemy attributes and equipment stats are randomly generated where practical.
+- Equipment stats are randomly generated where practical. Each enemy type's health and damage are fixed, with no random ±10% (owner, 2026-12-22).
 
 ### UI
 - Game view controls (owner, 2026-12-18): the combat view carries no button rows. One icon-only three-dot (⋯) button at the right end of the health-bar row, beside the distance readout, opens a small dropdown holding speed (x1/x2/x3), pause, sound, Sandbox and Get latest (the last two are alpha links). The game view stays clear for fighting and special-move effects. The ground band is thin so the fight gets the height: about 12% of the combat view (was 20%), tunable.
@@ -308,13 +333,15 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 - **Unspent points:** a pulsing red badge on the STATS tab shows free points at all times. A death with unspent points says so, and the tab glows.
 - **Stuck loop:** a second death in the same 500 m stretch with nothing to spend reads "Stuck? Rebuild your stats (respec is free)" and glows the tab. A boss kill resets the count.
-- **Endgame tier (owner, 2026-12-21, decided; numbers Proposed):** a first tester finished the game by maxing every stat, and "+2 damage" stops mattering late. Per-stat caps stay (20 / 10 / 5) until everything is maxed (see [Unlimited endgame](#unlimited-endgame)). Instead 12 endgame stats sit at the end of the `STATS` table, each needing several maxed early stats or moves: Colossus (+4% total damage), Bastion (+5% total HP), Ascendant (+5% XP), Titan Slayer (+5% boss damage), Giant's Bane (+6% elite damage), Plate Breaker (+3% damage through boss plates), Trophy Hunter (+10% boss XP), Dread Ward (-2% boss damage taken, capped at 50%), Arcanum (+6% special move damage), Eternal (leech and regen), Overlord (needs Colossus 10 and Bastion 10) and Apex (needs Overlord, Titan Slayer and Arcanum at 10). All cap at 20 and multiply instead of adding. Enemy adaptive HP/damage scaling (from 1.5 km) is uncapped and now includes trash (target 2 s to kill) so the tier does not trivialise the run. **Open:** tune per-level numbers by playtest, and whether to add a prestige/rebirth loop or a new-mechanics tier later.
+- **Endgame tier (owner, 2026-12-21, decided; numbers Proposed):** a first tester finished the game by maxing every stat, and "+2 damage" stops mattering late. Per-stat caps stay (20 / 10 / 5) until everything is maxed (see [Unlimited endgame](#unlimited-endgame)). Instead 12 endgame stats sit at the end of the `STATS` table, each needing several maxed early stats or moves: Colossus (+4% total damage), Bastion (+5% total HP), Ascendant (+5% XP), Titan Slayer (+5% boss damage), Giant's Bane (+6% elite damage), Plate Breaker (+3% damage through boss plates), Trophy Hunter (+10% boss XP), Dread Ward (-2% boss damage taken, capped at 50%), Arcanum (+6% special move damage), Eternal (leech and regen), Overlord (needs Colossus 10 and Bastion 10) and Apex (needs Overlord, Titan Slayer and Arcanum at 10). All cap at 20 and multiply instead of adding. Enemy adaptive HP/damage scaling (from 1.5 km) is uncapped and now includes trash (target 2 s to kill) so the tier does not trivialise the run (superseded 2026-12-22 by [fixed stats](#regions-and-fixed-enemy-stats), still live). **Open:** tune per-level numbers by playtest, and whether to add a prestige/rebirth loop or a new-mechanics tier later.
 - **Stat buttons:** an x1 / x5 / MAX toggle sets how many points a tap buys or refunds. Holding +/- repeats after 0.4 s. RESPEC sits in the 3-dot menu (2026-12-21) and leaves an UNDO in its place until the next manual change (undo instead of a confirm dialog, since respec is free by design).
 - **Speed and pause:** x1 / x2 / x3 and pause live in the top-right ⋯ menu (see Game view controls in Decided). Speed is stored under `onward_speed`, apart from the save; pause is not stored.
 - **Early difficulty pass (2026-12-19, proposed, headless bot runs at 30 fps game time):** before, a fresh hero who never spent points died four times by 200 m and stalled; one who spent only the starting 3 points on Strength died repeatedly at the 500 m boss. Changes: (1) enemy HP and damage ease in from 0.6x at 0 m to 1x at 700 m (`EASE_LO`, `EASE_END`; replaces the old 15% opening damage cut; Practice unaffected); (2) pairs start at 120 m (was 45) with 50% chance (was 55%), triples at 400 m (was 250); (3) the first death with unspent points spends them on Strength, Vitality and Agility in turn and says so (respec stays free). Results: no-spend hero reaches about 900 m in 5 game-minutes with 2 deaths (was ~190 m, 4 deaths); starting-3-only hero passes the 500 m boss (2 deaths at it, was a wall); a balanced build is unchanged at 0 deaths, ~3.7 km in 15 game-minutes. A build spent only on Luck or Speed still stalls near 350 m and relies on the "Stuck? Rebuild" toast. Needs a hands-on feel check.
 - **Depth scaling and elites (placeholder numbers):** enemy HP gets `1 + ((dist-500)/1100)^1.5` and damage `1 + ((dist-500)/3000)^1.3` on top of the level roll, so late bosses no longer fall in 3 s; kill XP follows only the square root of the HP factor so levels do not run away. From 700 m, 12% of normal spawns are elites: 2.2x HP, 1.35x damage, purple bar, "ELITE" label and glow (no visible gear change or ability yet). Practice ignores all of this. Headless bot runs, 30 game-minutes: a plain Strength/Vitality/Agility build stalls around 2 km (47 deaths at Sky Manta) and needs a rebuild; a build using crit, leech, moves and others reached about 12.5 km with bosses falling in 5 to 16 s and 1 death. Still short of the 15 to 25 s boss target; needs hands-on tuning.
 
 ### Difficulty scaling plan (2026-12-19, proposed, plan only, nothing built)
+
+**Superseded in part (owner, 2026-12-22).** [Fixed stats per region](#regions-and-fixed-enemy-stats) replace the depth curve, step 6 (adaptive scaling) and step 8 (route tiers). They stay live in the game until the [REG tickets](#region-rework-queue) convert each region. Archetypes, heavies, affixes and biome modifiers continue, moved from distance to region (REG-08).
 
 **Goal (owner).** A hero with stacked stats still feels strong (trash falls fast, packs get mown down), yet certain enemies or enemy types still threaten them, so there is always a reason to respec, dodge or change gear. Today stacked stats make every fight trivial.
 
@@ -361,6 +388,154 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 **Measurement (needed before and after each step).** Use the headless bot against five fixed profiles (balanced, glass, tank, luck, maxed), tap rates 0.35 / 0.5 / 0.9 s, and report per enemy class: TTK, damage taken per fight, deaths per 500 m, distance in 20 min. Add a dodging bot once step 4 exists. Pass criteria are the TTK table in step 1. The bot script lives outside the repo for now (new files need owner approval, see root `CLAUDE.md`).
 
 **Known caveats of these findings.** The bot never dodges or fires specials, so the stacked hero's real boss fights are probably a little harder than shown, and a real player is better at both. Damage taken is credited to the nearest living foe, which over-credits archers behind a pile. An early 0.35 s tap run stuck at 47 m; it no longer reproduces after the out-of-reach dash fix (PR 108).
+
+### Region rework plan
+
+**Proposed (2026-12-22), plan only, nothing built.** The rules are in [Decided](#regions-and-fixed-enemy-stats), conflicts in [Open](#open), tickets in the [REG queue](#region-rework-queue). Every name, number and roster here is a working target.
+
+**Road** · Nine regions, 25 areas, 25 km, then ranks. "New" means art that does not exist yet.
+
+| # | Region | Road | Areas | New areas |
+|---|---|---|---|---:|
+| 1 | Bandits | 0–2 km | Emerald Meadows, Blossom Vale | 0 |
+| 2 | Goblin Warcamp | 2–4 km | Ember Woods, new | 1 |
+| 3 | Thornwood | 4–7 km | Mire Hollow, new ×2 | 2 |
+| 4 | Crypt | 7–10 km | Twilight Grotto, new ×2 | 2 |
+| 5 | Frozen North | 10–13 km | Frostpeak, new ×2 | 2 |
+| 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
+| 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, new | 1 |
+| 8 | Underworld | 19–22 km | The Hollow Sun, new ×2 | 2 |
+| 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
+
+**Repetition risk** · A biome now lasts 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
+
+#### Enemies per region
+
+| # | Existing | New art needed |
+|---|---|---:|
+| 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden | 2 |
+| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior | 2 |
+| 3 | Thorn Sentinel, Dire Wolf, *Thorn Elder*, *Root Ox* | 2 |
+| 4 | Ghoul, Skeleton Guard | 4 |
+| 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
+| 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
+| 7 | Ash Reaver, Fire Wisp, *Cinder Drake* | 3 |
+| 8 | Hollow Strider | 5 |
+| 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
+
+Total 22 new enemies. *Italics* are today's greater enemies.
+
+- **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
+- **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
+- **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
+- **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
+- **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
+
+#### Starting stats
+
+For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. "Today" is the current formula at the region's midpoint. "Smoothed" keeps the same first and last region with an even step.
+
+| # | Today: health / damage / XP | Smoothed: health / damage / XP |
+|---|---|---|
+| 1 | 100 / 9 / 39 | 100 / 9 / 39 |
+| 2 | 910 / 32 / 189 | 250 / 17 / 73 |
+| 3 | 3,700 / 85 / 500 | 610 / 33 / 140 |
+| 4 | 11,000 / 200 / 1,060 | 1,500 / 64 / 260 |
+| 5 | 23,000 / 365 / 1,800 | 3,700 / 124 / 490 |
+| 6 | 41,000 / 600 / 2,700 | 9,200 / 240 / 930 |
+| 7 | 66,000 / 900 / 3,700 | 23,000 / 460 / 1,750 |
+| 8 | 98,000 / 1,260 / 4,900 | 56,000 / 880 / 3,300 |
+| 9 | 138,000 / 1,700 / 6,200 | 138,000 / 1,700 / 6,200 |
+
+These are placeholders. REG-00 must settle three problems:
+
+- **The today column is not gentle.** Region 2 has 9 times region 1's health. The smoothed column steps ×2.5 health, ×1.9 damage and ×1.9 XP each time, but makes regions 2–8 softer than today.
+- **The numbers leave out** adaptive scaling, and route tiers (×1.5 health at 7 km, ×2.25 at 13.5 km, ×3.4 at 20 km).
+- **Region 1 is too wide for one row.** Today health runs from 11 at the start to 103 at 1 km and 368 at 2 km. A fresh hero has 5 damage and 40 HP, so 100 health and 9 damage would break the [forgiving opening](#combat-and-the-opening). The three opening types need their own low fixed stats, near 10–40 health, 2–4 damage and 4–15 XP. Later types in the region rise towards the row.
+
+**Gentle, as a test** · Entering a new region, its first common enemies take at most 1.5 times as long to kill as the last common enemies of the previous region, for a hero who fought all the way there.
+
+**Hero XP (not decided)** · Each region gives more XP per kill than the last. No farming rule is needed because the road only goes forward. Past the first few levels, aim for steady levels at a similar number of kills each. REG-00 measures kills per km first.
+
+#### Bosses
+
+Each area ends with a boss, plus one at 500 m into the two-area regions. Every spot is a multiple of 500 m, which the respawn and grave code relies on.
+
+- Two-area regions: mini-bosses at +0.5 and +1 km, gate at +2 km.
+- Three-area regions: mini-bosses at +1 and +2 km, gate at +3 km.
+- Starting stats: mini-boss 3.5× health and 1.3× damage of its region row (today's boss multipliers), gate 6× and 1.6×.
+- A living boss already blocks the road, so a gate needs no new lock or save field.
+- After most boss deaths the 500 m replay is ordinary fights that give XP, not the previous boss again.
+
+| # | Mini-boss | Mini-boss | Gate boss |
+|---|---|---|---|
+| 1 | Iron Boar | Gale Chimera | Ogre Brute |
+| 2 | Siege Tortoise | Sunbreaker | Orc Warchief |
+| 3 | Amber Stag | Mire King | Tempest Hydra |
+| 4 | Bone Colossus | Thunder Revenant | Wraith Knight |
+| 5 | Storm Roc | Frost Harrow | Dusk Wyrm |
+| 6 | Reef Tyrant | Sky Manta | Abyss Leviathan |
+| 7 | Dune Serpent | Cinder Basilisk | Ember Drake |
+| 8 | Blood Harbinger | Rift Manticore | Eclipse Devourer |
+| 9 | Prism Scorpion | Hollow Gaze | Veiled Seraph |
+
+All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra and Prism Scorpion. Boss size follows the manifest `unlock` distance today, so moving a boss also resizes it. Dusk Wyrm moves from 1 km to 13 km, which removes the early giant fight.
+
+**Gate test** · Over at least 12 seeds, an on-curve hero loses the first try in most runs and the median win comes on try 2–5, with respec, gear or levels between tries. A strong, dodging player may win first time.
+
+#### Ranks
+
+- After 25 km region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field.
+- Each rank tints enemies, adds one region-wide buff and multiplies the whole table so the first region of a rank is one gentle step above the last one passed. With the smoothed table that is about ×3,400 health per rank.
+- Beyond the named ranks, repeat the last name with a number.
+
+#### While only regions 1–2 are converted
+
+- The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
+- Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. Bosses, chapters and gear keep real distance.
+- Each later region extends the table and re-sets that constant. REG-20 deletes it.
+
+### Dungeon music plan
+
+**Proposed (2026-12-22), plan only, nothing built.** Follows the [decisions](#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
+
+**Sound**
+
+- **Drone.** One low held note under everything. Phone speakers barely play deep bass, so add quiet notes one and two octaves up.
+- **Choir-like pads and organ.** Two slightly detuned voices through a low-pass filter, with slow attacks and long releases.
+- **Bell and lute.** A few plucks per four bars, with silence between them.
+- **War drums.** Low, slow hits. No hi-hat or snappy snare.
+- **Reverb.** One shared effect from about 2 s of generated, fading noise. It sits before the music volume, so muting also cuts the tail.
+- **Lo-fi.** A gentle overall low-pass and slight pitch drift.
+
+**Fight states**
+
+| State | Today | Dungeon version |
+|---|---|---|
+| Explore | Pad, soft bass | Drone, pad, rare plucks |
+| Fight | Adds full drum beat | Adds sparse war drums, slightly faster |
+| Boss | Adds hi-hat and arpeggio | Organ and boss motif over heavier drums |
+| Phase 2 | Faster, adds lead | Faster, adds choir lead |
+| Final stand | Bass only | Drone only, under the existing heartbeat |
+| Kill | Silence, rising three notes | Same, on a bell with reverb |
+
+Boss themes still come from the boss id, played in the region's key.
+
+**Palettes** · Nine region palettes replace the 12 area palettes. Each of today's areas maps to one, so music does not wait for the regions. New areas use their region's palette.
+
+| Region | Today's areas | Mode | Explore tempo | Colour |
+|---|---|---|---:|---|
+| Bandits | Emerald Meadows, Blossom Vale | Dorian | 76 | Lute, light drone |
+| Goblin Warcamp | Ember Woods | Phrygian | 74 | War drums, rough low synth |
+| Thornwood | Mire Hollow | Natural minor | 64 | Wooden plucks, hollow pad |
+| Crypt | Twilight Grotto | Phrygian | 56 | Organ, single bell |
+| Frozen North | Frostpeak | Natural minor | 58 | Glassy bell, thin choir |
+| Sunken Coast | Stormbreak Coast, The Sunken Crown | Dorian | 60 | Muffled pad, slow swell |
+| Cinder Wastes | Amber Reach, Cinder Wastes | Phrygian dominant | 68 | Low brass-like synth, drums |
+| Underworld | The Hollow Sun | Locrian | 50 | Growling drone, low choir |
+| Celestial Court | Starfall Expanse | Harmonic minor | 62 | High choir, organ, bell |
+
+**Fast area changes** · Areas still change every 120 m, about 6.5 s of walking, until REG-02. At 60 beats per minute a bar lasts 4 s. Change palette only every fourth bar and keep the drone notes closely related, so it does not lurch.
 
 ### Combat, encounter pacing and progression plan
 
@@ -452,7 +627,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - [x] 4a. Boss kill-cam (2026-12-20): slow-mo now 1.2 s at 0.22x (was 0.6 s at 0.3x), deeper zoom, a white flash that fades into the scene, 100 shards in the boss's hue and gold, and a VICTORY! pop. Reduced effects keeps a short slow-mo and the text only. `killCam`, `drawKillFlash` in `effects.js`.
 - [x] 4b. Ambient particles (2026-12-20): each of the 12 biomes drifts its own motes (fireflies, petals, embers, dust, sea spray, snow, wisps, bubbles, grotto motes, falling stars, ash, sun motes); stateless, drawn behind the fight, off in reduced effects. `AMBIENT`, `drawAmbient` in `effects.js`. The weapon trail already existed (`drawWeaponTrail`); dodge afterimages are not built.
 - [x] 4c. Audio upgrade (2026-12-20, synthesised, not heard by the builder, so tune by ear): boss roar on the intro (replaces the slam and the "BOSS!" pop), a rising warning stinger when a heavy attack winds up, a low boss pulse with a slow bass walk while a boss lives (faster with a hiss in phase 2), and a lub-dub heartbeat when the hero is below 25% HP or a boss is in its final stand. All respect the mute button. `musicTick`, new `sfx` cases in `audio.js`. Step 4 is complete.
-- [x] 4d. Dynamic music (2026-12-21, owner request, synthesised in `src/game/music.js`, not heard by the builder, so tune by ear). Spec: `docs/superpowers/specs/2026-12-21-dynamic-music-design.md`.
+- [x] 4d. Dynamic music (its 12 palettes and sound are to be replaced by the [dungeon music plan](#dungeon-music-plan), 2026-12-22; still live) (2026-12-21, owner request, synthesised in `src/game/music.js`, not heard by the builder, so tune by ear). Spec: `docs/superpowers/specs/2026-12-21-dynamic-music-design.md`.
   - **Decided:** audio only; synthesised with Web Audio, no files; layered music that follows the fight (explore, fight, boss, phase 2, final stand, kill); a palette (key, mode, tempo, timbre) for each of the 12 biomes; a theme for each boss derived from its id; separate MUSIC and SFX mutes in the ⋯ menu (own keys `onward_mute_music` and `onward_mute_sfx`; the old `onward_mute` counts for both until set).
   - **Proposed (placeholder, tune by ear):** every tempo, mode and root note; layer levels (`MUSIC_VOL` 1.6, boss peak about 0.35 in an offline render); state changes wait for the next bar line; a rising three-note stinger after a boss falls. The old boss bass pulse is replaced by the boss layers; the low-HP heartbeat stays a sound effect.
   - **Open:** a music volume slider; hand-tuned themes for the eight World Colossals; whether Practice should have music.
@@ -469,17 +644,19 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
-**Art is paused (owner, 2026-12-22).** Work the gameplay (GAME) tickets only. ART-12 then ART-15 are next when art resumes; read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
+**New direction (owner, 2026-12-22): fixed enemy stats and regions.** Read the [decisions](#regions-and-fixed-enemy-stats), [plan](#region-rework-plan) and [REG queue](#region-rework-queue). Nothing is built. The owner retired GAME-07a, 07b, 08 and 09, which tuned the scaling being removed. REG-00 can start.
+
+**Art is paused (owner, 2026-12-22).** Work gameplay (GAME and REG) and music (MUS) tickets only. The [MUS queue](#dungeon-music-queue) waits on nothing, so it can start now. ART-12 then ART-15 are next when art resumes; read the [pilot comparison](../rig/AGENTS.md#pilot-comparison-art-06) and use `rig/tools/vec.py`.
 
 **Updated 2026-12-22.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 23 of 79 active tickets (29%).** Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 14 of 18 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 05b, 06a, 06b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 23 of 110 active tickets (21%).** 35 new tickets (30 REG, 5 MUS) were added and GAME-07a, 07b, 08 and 09 retired on 2026-12-22. Region rework 0 of 30. Music 0 of 5. Art 9 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05, 06). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 14 of 14 (GAME-00, 01a, 01b, 02, 03a, 03b, 04a, 04b, 04c, 04d, 05a, 05b, 06a, 06b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| GAME-07a | `backup/game-07a` | Starting; then 07b, 08 |
+| None | | |
 
 **Known issues.** From GAME-06a: attack-interval bonuses do nothing (0.28 s swing floor) and defence does nothing against the four horror bosses. The 500 m setback equals the boss spacing, so below 14.5 km most deaths should replay a boss (read in code, not played). Merged `backup/game-*` branches remain because the proxy refuses branch deletes. Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). The staged Colossus uses the live rig for strikes. Unmigrated effect strikes still draw ordinary images. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed). Profile Frost Wyrm phase 1 and Colossus phase 4 on a phone. They took 7.5 and 9.9 ms more CPU time per frame respectively than R5 in cloud Chromium.
 
@@ -487,12 +664,13 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
+0. Dungeon music, MUS-01 to 05, at any time alongside the rest. Region rework, first playable step: REG-00, 01, 02, 03, 04, 08, 09. Then REG-19, 21 and 17, then regions 3–9 once art resumes.
 1. Done: GAME-01b and the close-layer design gate.
 2. Done: three art pilots and ART-06 comparison.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords: done (not counted as a ticket). Owner decided to keep their long reach.
-5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
-6. ART-31, then GAME-09.
+5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d. GAME-07a, 07b and 08 are retired.
+6. ART-31. GAME-09 is retired.
 7. Unlimited endgame (decided, no ticket yet).
 8. [Legacy art queue](#legacy-art-queue), ART-40, ART-49 to 71 and ART-72 to 74. Last of the active work, above all deferred items.
 
@@ -501,7 +679,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 - One ticket per PR. Merge as you go, after its checks pass.
 - After each merge, update this section and give the owner the percentage.
 - Use Opus for timing, saves, balance and art. Use Sonnet for small, well-specified changes.
-- GAME-07a must account for GAME-01a: a perfect dodger now gets much further.
+- REG-00 must account for GAME-01a: a perfect dodger now gets much further.
 
 **Proposed execution details.** Completion is recorded per ticket. Content names, ordering, values and engineering choices are working targets. The [approved direction](#endgame-expansion--approved-direction) takes precedence. Keep this backlog in this document.
 
@@ -584,7 +762,7 @@ After ART-06 each of the 24 rows in the [creature table](#full-enemy-and-boss-ar
 
 | ID | Requires | Mergeable outcome and proof |
 |---|---|---|
-| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Future expansion content never blocks ART-31 or GAME-09. |
+| ART-31 | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. |
 
 ###### Intricacy checks in the generation pipeline
 
@@ -683,11 +861,54 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-05b | GAME-05a, GAME-01b | Complete. See [the trial](#game-05b-large-area-foes-proposed-trial). P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
 | GAME-06a | GAME-00 | Complete.  P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
 | GAME-06b | GAME-06a, GAME-03a | Complete.  P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
-| GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
-| GAME-07b | GAME-07a | P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
-| GAME-08 | GAME-02, GAME-04d, GAME-06b, GAME-07b | Replay the full P0 matrix, old saves and R1–R5 progression. Document results, remaining open decisions and regressions. No dependency on the art queue finishing. |
+| GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
+| GAME-07b | GAME-07a | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
+| GAME-08 | GAME-02, GAME-04d, GAME-06b, GAME-07b | **Retired (owner, 2026-12-22).** Replaced by the [REG queue](#region-rework-queue). Replay the full P0 matrix, old saves and R1–R5 progression. Document results, remaining open decisions and regressions. No dependency on the art queue finishing. |
 
-**Final joint check** · GAME-09 belongs to B after ART-31 and GAME-08. Repeat matched grounded and flying runs on merged main, compare hit frames and equipment outcomes against GAME-08, and check that decorative layers never affect damage. Record any regressions as separate fixes. Resume the original R6 sequence independently of the later R11 release audit.
+**Final joint check** · **GAME-09 retired (owner, 2026-12-22).** REG-22 covers its balance checks and ART-31 takes over the check that decorative layers never affect damage. Notes elsewhere that defer tuning to GAME-07a now belong to REG-00. Resume the original R6 sequence independently of the later R11 release audit.
+
+##### Region rework queue
+
+**Proposed plan, tickets added at the owner's request (2026-12-22).** 30 tickets, one PR each, for the [region rework plan](#region-rework-plan). Every PR also passes the [common PR checks](#how-to-take-one-piece), updates any bot scenario it changes and loads an old save. Art tickets are blocked while art and new creatures are paused.
+
+| ID | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|
+| REG-00 | None | Opus | Balance table and harness. Add a `regions` scenario that logs hero level, damage, HP, kills per km, XP and time to kill every 500 m on today's game. Settle all nine rows, the opening types and XP. No tuning in play. Proof: report from 12 seeds, plus a table that passes the gentle test on paper. |
+| REG-01 | REG-00 | Opus | Fixed stats and XP for the first 4 km. `makeEnemy` reads the region row times the type's multipliers. No level, ease, depth, tier or adaptive factor there. Add the shift for old content. Match Practice and the Rig Studio preview, which copies the old formula. Proof: the same type has equal stats at both ends of a region and with a weak or maxed hero. No cliff at 4 km. |
+| REG-02 | REG-00 | Opus | Areas with their own length, at 1 km for regions 1–2. Replace the four copies of the area formula (enemies, music, effects, world) with one lookup. Stretch the darkness curve, now 63% dark by 2 km. Ember Woods fills 2–4 km until REG-07. Proof: `areas` and `darkness` pass, with screenshots every 250 m through one area and a note on repetition. |
+| REG-03 | REG-01, REG-02 | Opus | Enemy pools, mixes and fodder for regions 1–2, with tougher types in later areas. Keep the opening trio and a large signature foe. Remove the 900 m vanguard, which returns with region 5 (REG-12b). Proof: a spawn log per area shows only the region's types and fodder. |
+| REG-04 | REG-03 | Opus | Boss schedule and gates for regions 1–2, including boss size and the Bestiary distances. Proof: the gate test passes for both gates. Deaths, graves and reloads at each boss work. |
+| REG-05 | Art resumed | Opus | Two new Bandit enemies to the [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory). Proof: rig validation, phone screenshots and contact checks. |
+| REG-06 | Art resumed | Opus | Two new Goblin Warcamp enemies. Same proof. |
+| REG-07 | REG-02, art resumed | Opus | New Goblin Warcamp area with scenery and ambient particles, using its region's music. Proof: both boundaries checked in World Studio and the game. |
+| REG-08 | REG-04 | Opus | Move everything keyed on distance or area name to regions: elites and affix count, heavies, boss plate, boss adds, swarms, area modifiers and Blood Moon. Update Bestiary and tooltips. Proof: a table of what is active per region, and each effect tested on both sides of its start. |
+| REG-09 | REG-04, REG-08 | Opus | Playtest checkpoint. Bot matrix plus the owner's hands-on run through 4 km. Works without REG-05 to 07. Proof: results recorded here and the owner's go-ahead before region 3. |
+| REG-10a to 16a | REG-09, art resumed | Opus | Seven tickets, one each for the art of regions 3–9: new enemies and areas from the plan tables. Same proof as REG-05 and REG-07. Split a row if it is too big for one PR and recount. |
+| REG-10b to 16b | Matching a, previous b (REG-09 for 10b) | Opus | Seven tickets, one each to convert regions 3–9: stats, areas, pools, bosses, gate and effects. REG-10b also needs REG-19. REG-12b (10–13 km) onwards also needs REG-17. Proof: the gentle and gate tests, and no cliff into old content. |
+| REG-17 | REG-09, owner answer on chapters | Opus | Apply the chosen chapter and region arrangement, covering 15 chapter bosses, greater enemies, foreshadowing, marks, chapter gear and the eight specials unlocked by chapter wins. Proof: `firstBlock` to `fifthBlock` updated and passing with a mid-chapter save. |
+| REG-18 | REG-16b, REG-20 | Opus | Ranks: name, tint, one region-wide buff and stat step. Proof: walk 25–50 km and the start of a third rank. The tint reads at phone size. |
+| REG-19 | REG-09 | Opus | Save compatibility. Old saves keep distance, level, gear, graves and pending bosses. Proof: fixtures at 0.4, 3, 6, 12, 16 (pending boss) and 24 km load, fight, die and reload. |
+| REG-20 | REG-16b, REG-17 | Sonnet | Delete the old scaling: level roll, ease, depth curves, route tiers, adaptive scaling, the shift and the T2 tag. Proof: none of the names remain and all scenarios pass. |
+| REG-21 | REG-09 | Opus | Gear pacing. All ordinary gear can drop by about 2.1 km and there are 27 bosses per 25 km instead of 50. Spread gates and drops over the regions. Proof: every region offers new gear before its gate on most seeds. |
+| REG-22 | REG-18, REG-19, REG-20, REG-21 | Opus | Full audit from a fresh save through 25 km and into the first rank, with no injected XP or kills. Proof: deaths, tries per gate, level and time per region recorded here. |
+
+**First playable step** · REG-00, 01, 02, 03, 04, 08, 09. No new art needed.
+
+##### Dungeon music queue
+
+**Proposed plan, tickets added at the owner's request (2026-12-22).** Five tickets, one PR each, for the [dungeon music plan](#dungeon-music-plan). They need no art or REG ticket and can start any time. The builder cannot hear audio, so every PR must pass these checks:
+
+- `musicLogic`, `musicBars`, `musicPlay`, `musicFixes`, `musicRender` and `mute` pass, updated where the design changes.
+- Offline renders have no silence (except the kill bar), no invalid samples and no clipping (peak under 0.8).
+- Music mute silences everything at once, reverb included, and leaves sound effects alone. Unmuting plays no backlog.
+
+| ID | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|
+| MUS-01 | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table here. |
+| MUS-02 | MUS-01 | Opus | Instruments: drone, pad, organ, bell, lute, war drum and the shared reverb. Not used in play yet. Proof: each renders cleanly alone. One reverb per audio context, and voices are released. |
+| MUS-03 | MUS-02 | Opus | Nine palettes, the area map and four-bar palette changes. Explore and fight states use the new sound. Proof: all 12 areas resolve to a palette, unknown names fall back safely, and a fast walk through all 12 never lurches mid-phrase. |
+| MUS-04 | MUS-03 | Opus | Boss, phase 2, final stand and kill states. Proof: each boss keeps a stable, distinct theme, the heartbeat stays audible and boss peaks do not clip with sound effects on. |
+| MUS-05 | MUS-04 | Opus | Owner listening and tuning. Send clips of each region and state, then check on the owner's phone, including iPhone home-screen sound and frame rate in a boss fight at x3 speed. Proof: owner approval and CPU against MUS-01 recorded here. |
 
 ##### Legacy art queue
 
@@ -900,7 +1121,7 @@ Crit and cooldown gear is dead weight on a maxed hero. None of these caps is rea
 
 **Other recommendations, proposed**
 - Make attack interval real or remove it from the tooltips. This decides whether Jade Sabre and Storm Maul are trade-offs.
-- Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in GAME-07a.
+- Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in REG-00.
 - Label regen as "while walking", and tell the player that heavies ignore guard.
 - Consider a lower adaptive exponent, or leaving gear damage out of the remembered value, so a new weapon is felt past 1,500 m.
 
@@ -1231,6 +1452,27 @@ Features are being discussed in a separate planning chat; nothing here is added 
 
 ## Open
 
+**Dungeon music** (see the [plan](#dungeon-music-plan))
+
+- [ ] **Reference track.** The owner linked https://youtu.be/0iAL29pwpcY. It could not be opened or heard, so nothing about it is known or used. The plan rests only on "dark dungeon synth". What do you like about it: speed, instruments or mood?
+- [ ] **Opening mood.** How dark may the first region sound, given the bright, approachable start?
+- [ ] Still open from step 4d: a music volume slider, hand-tuned World Colossal themes and music in Practice.
+
+**Region rework** (see the [plan](#region-rework-plan))
+
+- [ ] **1. Chapters against regions.** Fifteen chapter bosses are live every 500 m from 14.5 km, with foreshadowing from 12 km. That now falls inside regions 5–9. Greater enemies, marks, chapter gear and eight specials also depend on chapter wins. Options: (a) move the chapter to after region 9, (b) make chapter bosses the gates or mini-bosses of regions 6–9, (c) keep both on the same road. Also decide whether the planned R10 endless cycles give way to ranks.
+- [ ] **2. Which step between regions?** The smoothed table (×2.5 health) or something gentler. It makes regions 2–8 softer than today.
+- [ ] **3. Hero XP pace.** Owner not sure. Is the proposed rising XP per region right, and how many levels should a region give?
+- [ ] **4. Art pause.** The full plan needs 22 new enemies and 13 new areas, but art and new creatures are paused. Should REG-05 to 07 wait, or be an exception? Regions 1–2 can be tested with existing art. The large creature redraws also compete for the same time.
+- [ ] **5. Early wall.** Decided on 2026-12-21: a hero with nothing equipped hits a wall near 1 km. The first gate is at 2 km. Should the mini-boss at 1 km be that wall?
+- [ ] **6. Early giant.** Is it fine that Dusk Wyrm moves from 1 km to 13 km, or should region 1 keep a towering boss? "Bosses grow with distance" also means resizing the moved bosses.
+- [ ] **7. Large area foes.** They are boss rigs at field size and show a boss before its fight. Keep them only where a region has no greater enemy?
+- [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
+- [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health.
+- [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks?
+
+**Everything else**
+
 - Endgame tuning after playtests — confirm chapter gates, power budgets, purchase prices, signature guarantee interval and endless difficulty curve against E01 and R11. Scope and controls are decided.
 
 - [ ] **Improve visual combat and impact.** Develop clearer visual feedback for hits and attacks, including brief impact frames, hit pauses, strong hit flashes or effects, and readable anticipation and follow-through. Special moves should feel distinct and dynamic, with the hero leaping into the air before a dramatic strike and landing impact. Keep effects readable on a portrait phone screen and consistent with the rigged character art.
@@ -1239,15 +1481,18 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Further gear progression
 - Enemy progression
 - Bosses
-- [ ] **Difficulty.** All eight plan steps are built with the plan's proposed answers (owner asked to build them all, 2026-12-19); see Proposed, "Difficulty scaling plan". Still to confirm in hands-on play, so they stay Proposed: (a) how far the maxed hero may out-scale content (the plan proposes at most ~3x damage over a good build), (b) whether bosses and elites may scale with hero power (the plan proposes a mild adaptive factor), (c) whether unblockable boss attacks that only DODGE avoids are acceptable, (d) whether biomes carry stat-punishing modifiers, (e) what happens after the 7 km loop.
+- [ ] **Difficulty.** All eight plan steps are built with the plan's proposed answers (owner asked to build them all, 2026-12-19); see Proposed, "Difficulty scaling plan". Still to confirm in hands-on play, so they stay Proposed: (a) how far the maxed hero may out-scale content (the plan proposes at most ~3x damage over a good build), (b) whether bosses and elites may scale with hero power (the plan proposes a mild adaptive factor), (c) whether unblockable boss attacks that only DODGE avoids are acceptable, (d) whether biomes carry stat-punishing modifiers, (e) what happens after the 7 km loop. **Settled 2026-12-22** by [fixed stats and regions](#regions-and-fixed-enemy-stats): strong builds may one-hit a region (a), no scaling with hero power (b), and ranks after the last region (e).
 - Inventory / UI
 - [ ] **TODO — Make gear choices matter.** Decide what trade-offs weapons and armour should offer beyond appearance and flight. Compare unique attack patterns, passive abilities and stat bonuses against the existing stat tree. Prototype two loadouts that favour different encounters before committing to a system. See Combat variety (Proposed) for the weapon move-set idea.
 - [x] **Interactive combat**: resolved 2026-12-19. The owner chose manual combat: an ATTACK button with tap combos, a DODGE button and tap-to-fire special moves in the STATS list (see Decided and Proposed).
-- [ ] **Biomes by distance.** Twelve biomes change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, whether enemies and drops change per biome, and how the world rig's parts support it.
+- [ ] **Biomes by distance.** Largely settled 2026-12-22: areas follow [regions](#regions-and-fixed-enemy-stats) in order and carry their own enemies. Drops per area are still open. Twelve biomes change every 120 m (see World prototype). Still to decide: whether biomes should unlock by distance instead of looping, whether enemies and drops change per biome, and how the world rig's parts support it.
 - Engine (staying web-based for now)
 - Monetisation
 
 ## Change log
+- 2026-12-22 Owner retired GAME-07a, 07b, 08 and 09 and dropped the random ±10% on enemy health and damage.
+- 2026-12-22 Planned dark dungeon synth music, documentation only. Added the owner's [decisions](#dungeon-music), a proposed [plan](#dungeon-music-plan) with nine region palettes and five [MUS tickets](#dungeon-music-queue).
+- 2026-12-22 Planned the difficulty rework, documentation only. Recorded the owner's decisions on [fixed enemy stats and regions](#regions-and-fixed-enemy-stats), added the proposed [region plan](#region-rework-plan), 30 [REG tickets](#region-rework-queue) and 12 open questions. Marked adaptive scaling and route tiers as superseded, and GAME-07a, 07b, 08 and 09 as proposed superseded.
 - GAME-06b Compared two trial armour perks, Second Breath and Brace, with the new `perkTrial` scenario. Added two armour hooks (`finStamina`, `heavyTaken`) that no shipped piece uses, so normal play is unchanged. See [GAME-06b trial perks](#game-06b-trial-perks).
 - GAME-04d Added the fixture-only grave edge marker (Proposed) and shortened the auto-spend death message, which was clipped on a 390 px phone, to "You fell! Points spent: see STATS". Passed graveMarker, graveRecovery, death and smoke.
 - GAME-03b The ATTACK bar now marks the next swing's cost and reads ready, exhausted or free, and DODGE dims while it cannot be used. No cost changes. Added the `staminaHud` scenario. The look is under Proposed.
