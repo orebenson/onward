@@ -491,6 +491,32 @@
    "cooldown": 1.08,
    "power": 0.9
   },
+  "goblin_outrider": {
+   "family": "goblin_outrider",
+   "style": "pounce",
+   "unlock": 2600,
+   "held": true,
+   "scale": 1.2,
+   "health": 1.25,
+   "speed": 1.5,
+   "windup": 0.62,
+   "recovery": 0.45,
+   "cooldown": 1.1,
+   "power": 1.2
+  },
+  "goblin_sapper": {
+   "family": "goblin_sapper",
+   "style": "detonate",
+   "unlock": 2100,
+   "held": true,
+   "scale": 1.1,
+   "health": 0.8,
+   "speed": 1.2,
+   "windup": 1.05,
+   "recovery": 0.3,
+   "cooldown": 0.8,
+   "power": 1.5
+  },
   "goblin_scout": {
    "family": "small",
    "style": "dash",
@@ -2607,6 +2633,56 @@
     190.0
    ]
   },
+  "goblin_outrider": {
+   "body": [
+    6.2,
+    2.2,
+    217.8,
+    190.0
+   ],
+   "bar": [
+    112.0,
+    2.2
+   ],
+   "hit": [
+    217.8,
+    96.1
+   ],
+   "core": [
+    112.0,
+    96.1
+   ],
+   "feet": [
+    44.2,
+    183.2,
+    190.0
+   ]
+  },
+  "goblin_sapper": {
+   "body": [
+    26.2,
+    -1.2,
+    176.5,
+    190.0
+   ],
+   "bar": [
+    101.3,
+    -1.2
+   ],
+   "hit": [
+    176.5,
+    94.4
+   ],
+   "core": [
+    101.3,
+    94.4
+   ],
+   "feet": [
+    64.8,
+    155.2,
+    190.0
+   ]
+  },
   "goblin_scout": {
    "body": [
     43.2,
@@ -4511,6 +4587,8 @@
    "frost_seer",
    "ghoul",
    "goblin_archer",
+   "goblin_outrider",
+   "goblin_sapper",
    "goblin_scout",
    "goblin_shaman",
    "hollow_strider",

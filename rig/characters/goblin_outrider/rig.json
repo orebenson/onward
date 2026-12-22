@@ -1,0 +1,29 @@
+{
+ "id": "goblin_outrider",
+ "enemy": "small",
+ "combat": {"family": "goblin_outrider", "style": "pounce", "unlock": 2600, "held": true, "scale": 1.2, "health": 1.25, "speed": 1.5, "windup": 0.62, "recovery": 0.45, "cooldown": 1.1, "power": 1.2},
+ "bones": {"tail": [46, 142], "hind_far": [90, 154], "fore_far": [152, 152], "body": [66, 150], "hind": [60, 154], "fore": [126, 154], "saddle": [94, 130], "jaw": [152, 154], "brock": [146, 138], "cape": [88, 86], "arm_far": [112, 92], "rider": [96, 112], "leg": [94, 116], "plume": [98, 30], "goblin": [100, 84], "lance": [98, 112], "arm_near": [86, 92]},
+ "parts": {
+  "tail": {"bone": "tail", "size": [48, 35], "anchor": [40, 22], "rotation": 0},
+  "hind_far": {"bone": "hind_far", "size": [41, 50], "anchor": [15, 14], "rotation": 0},
+  "fore_far": {"bone": "fore_far", "size": [44, 50], "anchor": [12, 12], "rotation": 0},
+  "body": {"bone": "body", "size": [124, 68], "anchor": [28, 41], "rotation": 0},
+  "hind": {"bone": "hind", "size": [41, 50], "anchor": [19, 14], "rotation": 0},
+  "fore": {"bone": "fore", "size": [44, 50], "anchor": [20, 14], "rotation": 0},
+  "saddle": {"bone": "saddle", "size": [78, 65], "anchor": [46, 32], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [58, 26], "anchor": [10, 6], "rotation": 0},
+  "brock": {"bone": "brock", "size": [94, 66], "anchor": [22, 34], "rotation": 0},
+  "cape": {"bone": "cape", "size": [65, 51], "anchor": [57, 10], "rotation": 0},
+  "arm_far": {"bone": "arm_far", "size": [49, 62], "anchor": [11, 11], "rotation": 0},
+  "rider": {"bone": "rider", "size": [45, 47], "anchor": [21, 36], "rotation": 0},
+  "leg": {"bone": "leg", "size": [53, 53], "anchor": [11, 12], "rotation": 0},
+  "plume": {"bone": "plume", "size": [67, 44], "anchor": [54, 28], "rotation": 0},
+  "goblin": {"bone": "goblin", "size": [122, 65], "anchor": [72, 60], "rotation": 0},
+  "lance": {"bone": "lance", "size": [170, 83], "anchor": [50, 57], "rotation": 0},
+  "arm_near": {"bone": "arm_near", "size": [43, 54], "anchor": [18, 23], "rotation": 0}
+ },
+ "parents": {"tail": "body", "hind_far": "body", "fore_far": "body", "hind": "body", "fore": "body", "saddle": "body", "jaw": "brock", "brock": "body", "cape": "rider", "arm_far": "rider", "rider": "body", "leg": "rider", "plume": "goblin", "goblin": "rider", "lance": "arm_near", "arm_near": "rider"},
+ "draw_order": ["tail", "hind_far", "fore_far", "body", "hind", "fore", "saddle", "jaw", "brock", "cape", "arm_far", "rider", "leg", "plume", "goblin", "lance", "arm_near"],
+ "prepare": {"body": -13, "saddle": 0, "tail": 16, "hind_far": 13, "hind": 13, "fore_far": -26, "fore": -12, "brock": 8, "jaw": 16, "rider": -4, "cape": 8, "leg": -6, "arm_far": 8, "goblin": 8, "plume": -6, "arm_near": 26, "lance": -34},
+ "motion": {"body": [0.8, 2.5, 3], "saddle": [0, 0, 0], "tail": [5, 14, -20], "hind_far": [0, 24, 26], "hind": [0, -24, 34], "fore_far": [0, -24, -44], "fore": [0, 24, -34], "brock": [1.4, -4, -7], "jaw": [1.5, 4, 14], "rider": [1, 3, 12], "cape": [2.5, 8, 20], "leg": [-1, -3, 8], "arm_far": [1, 3, -10], "goblin": [-1, -3, -9], "plume": [2, 7, 14], "arm_near": [-1.5, -3, -34], "lance": [1, 2, 40]}
+}
