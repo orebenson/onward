@@ -42,7 +42,7 @@ None.
 
 - **Owner's top want (2026-12-22):** the region rework, then the other queues.
 - **Nothing is paused (owner, 2026-12-22).** Creature art is P3 and the endgame P4, except region art, which stays P2 with the regions that need it.
-- **REG-00 to REG-04 are done.** The first 4 km have [fixed stats](plans/region-rework.md#first-4-km-in-the-game), their own enemies and [six bosses](plans/region-rework.md#boss-schedule-in-regions-12). [Region 3](plans/region-rework.md#region-3-thornwood-in-the-game) followed to 7 km in REG-10b. The rows for regions 4 to 9 are still a proposal, but the owner approved their step and XP pace on 2026-12-22.
+- **REG-00 to REG-04 are done.** The first 4 km have [fixed stats](plans/region-rework.md#first-4-km-in-the-game), their own enemies and [six bosses](plans/region-rework.md#boss-schedule-in-regions-12). [Region 3](plans/region-rework.md#region-3-thornwood-in-the-game) followed to 7 km in REG-10b and [region 4](plans/region-rework.md#region-4-crypt-in-the-game) to 10 km in REG-11b. The rows for regions 5 to 9 are still a proposal, but the owner approved their step and XP pace on 2026-12-22.
 - Unlimited endgame is [decided](game-design.md#unlimited-endgame) and has no ticket yet.
 
 ## Questions for the owner
@@ -63,7 +63,7 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 - 3 of 12 bot heroes who never dodge do not pass the 7 km gate, Tempest Hydra, in 12 tries. Every other style does.
 - Defence against four horror bosses does nothing. Ticket BUG-02.
 - Attack-interval gear speeds up or slows every swing, but stamina decides long fights, so their length barely changes.
-- Past the regions a death in the 250 m after a boss replays it. Read in code, not played.
+- A death in the 250 m after a boss replays it. Seen in 2 of 12 bot runs that never dodge, at the 7 km gate: they beat it, died soon after and never beat it again.
 - Attack-only runs die sooner on some seeds since GAME-01b.
 - Some limb rigs fall short of the hero, Thunder Revenant by about 36 px.
 - Recent work is bot-tested only. No hands-on play or real phone check.
