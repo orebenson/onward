@@ -466,9 +466,11 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
+**Session wrapped up 2026-12-22 (owner low on tokens).** Start no new work without the owner. Resume ART-03 and ART-05 from their backup branches first, then ART-06. Follow [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 9 of 76 active tickets (12%).** Art 6 of 58 (ART-00, 00b, 00c, 01, 02, 04). The [legacy art queue](#legacy-art-queue) holds 24 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 9 of 79 active tickets (11%).** Art 6 of 61 (ART-00, 00b, 00c, 01, 02, 04). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
@@ -490,7 +492,7 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
 6. ART-31, then GAME-09.
 7. Unlimited endgame (decided, no ticket yet).
-8. [Legacy art queue](#legacy-art-queue), ART-40 and ART-49 to ART-71. Last of the active work, above all deferred items.
+8. [Legacy art queue](#legacy-art-queue), ART-40, ART-49 to 71 and ART-72 to 74. Last of the active work, above all deferred items.
 
 **Working rules (owner).**
 
@@ -695,7 +697,15 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 
 **Method** · Every assembled still was inspected by eye, large and at phone size, beside the rebuilt Frost Wyrm and Reed Hydra, Dusk Wyrm and Wraith Knight. The ART-00 contrast probe agreed. At 96 px the four references score 80–90%, the other three that fit 72–77%, and everything that fails 66% or less. Outlines of the part files were compared to find reused art.
 
-**Open · motion of the five that fit.** They pass on artwork only. Their parts turn on their own pivots, but no elbow, neck or wing is chained to the next joint, so strictly they miss the jointed animation rule. No ticket was added. The owner can decide whether they need a motion-only pass.
+**Decided · motion passes (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight and Veiled Seraph get animation-only tickets. Briar Warden and Hollow Strider stay as they are.
+
+| ID | Creature | First seen | Work |
+|---|---|---|---|
+| ART-72 | Dusk Wyrm | Legacy boss | Motion only: chain neck, jaw, wings and tail into joints. Keep the art. |
+| ART-73 | Wraith Knight | Legacy boss | Motion only: chain shoulder, elbow and weapon hand. Keep the art. |
+| ART-74 | Veiled Seraph | Legacy boss | Motion only: chain wing segments and arms. Keep the art. |
+
+Each requires ART-06.
 
 | Creature | Verdict | Reason | Ticket |
 |---|---|---|---|
@@ -1123,6 +1133,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.
 - Planning only. Owner limited art rebuilds to bosses and mini bosses; 16 human-sized tickets dropped.
 - Kept the Reed Hydra drawing script and shape helpers for reuse (owner). ART-06 should move the shared helpers into `rig/tools/`.
 - Planning only. Audited all 75 enemies against the art detail standard. 27 already had tickets, 5 fit and 43 do not. Added ART-32 to ART-71 at the back of the active queue.
