@@ -307,7 +307,7 @@ anatomy={
  'world_serpent':{'tail','neck','crown','coil','fang','skull'},
  'living_mountain':{'ridge','cliff','eyes','fault','chin','thumb'},
  'eternal_king':{'throne','robe','head','sword','boot','hand'},
- 'abyssal_one':{'mantle','skirt','limb_far','eye','limb_near'},
+ 'abyssal_one':{'mantle','anchor_0','web_0','anchor_1','web_1','anchor_2','web_2','anchor_3','web_3','eye','hood','lid','limb_far','limb_far_1','limb_far_2','limb_near','limb_near_1','limb_near_2'},
  'hollow_moon':{'plinth','arm_far','crescent','lens','arm_near','shard'},
  'solar_sphinx':{'sun','tail','haunch','body','foreleg','head'},
  'drowned_idol':{'base','arm_far','body','head','arm_near','chain'},

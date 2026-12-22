@@ -11,6 +11,8 @@ rig['limbs'] = {end: [end[:-2], end[:-2]+'_1'] for end in (near,far)}
 rig['prepare'] = {'mantle':-3, 'limb_near':-8, 'limb_near_1':9, 'hood':-7, 'lid':5}
 rig['motion']['eye'] = [0.6, 1, 0]
 rig['motion']['mantle'] = [0.4, 1, 0]
+rig['motion']['hood'] = [0,0,-5]
+rig['motion']['lid'] = [0,0,4]
 
 def lash(end, amount):
     # In phase two the inner arm is the focus of both pulses.
