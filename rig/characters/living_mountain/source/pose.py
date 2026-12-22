@@ -1,0 +1,50 @@
+"""Stage keys. The range and the near fist never leave the road. The slab hand is a limb end, so the far arm is solved to it."""
+import json
+from pathlib import Path
+
+path = Path(__file__).resolve().parents[1] / 'rig.json'
+rig = json.loads(path.read_text())
+rig['limbs'] = {'hand': ['arm_far', 'elbow_far']}
+rig['prepare'] = {'cliff': -3, 'head': -5, 'arm_far': -8, 'elbow_far': -8}
+rig['motion'].update(cliff=[.4, 1, 2], head=[.8, 1, 4], chin=[1, 2, 4], crest=[1.4, 2, -5], grove=[1.4, 2, -5])
+hit = [0, 0, 0, 0, 1]
+flinch = {'cliff': [-1.5, -1, 0], 'head': [-4], 'chin': [4], 'crest': [6], 'grove': [6]}
+apart = lambda n: {'lip_left': [-n*.6, -n, 0], 'lip_right': [n*.6, n, 0], 'roots': [0, 0, 0, n*.02]}
+rig['stage'] = dict(
+    contact=dict(thumb='hand', fault='cliff', chin='head'), seams=[['lip_left', [140, 146]], ['head', [150, 104]]],
+    lands={'FALLING SLAB': 1, 'ROCK': 1},
+    idle=[['breath', {'cliff': [.3, 0, .6], 'head': [-.4], 'chin': [.5]}], ['lag', {'grove': [1.6], 'crest': [1.4]}]],
+    flinch=flinch, stagger=[[0, {}], [.2, flinch], [.7, {'head': [2], 'crest': [-3], 'grove': [-3]}], [1, {}]],
+    enter=[[[0, {'head': [9, 3, 6], 'cliff': [1, 0, 3], 'brow': [0, 1, 7]}], [.6, {'head': [-2], 'crest': [4]}], [1, {}]],
+           [[0, {'cliff': [-2, -1, 0]}], [.5, {'cliff': [1], **apart(-1)}], [1, {}]],
+           [[0, {'head': [-7, -2, -3], 'chin': [6, 0, 3]}], [.6, {'head': [2], 'chin': [-1]}], [1, {}]]],
+    # He bows, the brow shuts over the eyes and the body settles into one more ridge of the range.
+    collapse=[[0, {}], [.2, {'head': [-6, -1, -2], 'chin': [7, 0, 3], 'crest': [6]}],
+              [.6, {'cliff': [2, 0, 5], 'head': [7, 3, 7], 'chin': [5, 0, 5], 'brow': [0, 1, 6], 'crest': [-7], 'grove': [-6], **apart(2)}],
+              [1, {'cliff': [3, 0, 10], 'head': [11, 5, 14], 'chin': [3, -1, 6], 'brow': [0, 1, 11], 'crest': [-3], 'grove': [-3], 'hand': [4, 0, 0], **apart(3)}]],
+    moves={
+        # The hand itself is the slab: it is peeled off the road, hangs overhead and drops.
+        'FALLING SLAB': [[0, {}],
+            [.3, {'hand': [4, 1, -2], 'cliff': [1], 'head': [3]}],
+            [.7, {'hand': [-9, -5, -29], 'cliff': [-2, -1, 0], 'head': [-6], 'crest': [5], 'grove': [4]}],
+            [.88, {'hand': [-11, -5, -32], 'cliff': [-3, -1, 0], 'head': [-7], 'crest': [6], 'grove': [5]}],
+            [1, {'hand': hit, 'cliff': [2, 1, 1], 'head': [6], 'chin': [-3], 'crest': [-8], 'grove': [-7]}],
+            [1.25, {'hand': hit, 'cliff': [2, 1, 1], 'head': [5], 'crest': [5], 'grove': [4]}], [2, {}]],
+        'FISSURE': [[0, {}],
+            [.4, {'cliff': [-1, 0, -1], 'head': [-4], **apart(1)}],
+            [.85, {'cliff': [-3, -2, -2], 'head': [-9], 'crest': [6], **apart(3.4)}],
+            [1, {'cliff': hit, 'head': [7], 'chin': [-3], 'crest': [-8], 'grove': [-7], **apart(-1.4)}],
+            [1.3, {'cliff': hit, 'head': [3], **apart(1)}], [2, {}]],
+        # The seam swells from below before it is forced open.
+        'ERUPTION': [[0, {}],
+            [.4, {'cliff': [1, 0, 1], 'head': [4], 'fault': [0, 0, 0, .04], **apart(-1)}],
+            [.85, {'cliff': [2, 1, 2], 'head': [8], 'fault': [0, 0, 0, .1], **apart(.6)}],
+            [1, {'cliff': hit, 'head': [-9], 'chin': [5], 'crest': [8], 'grove': [6], 'fault': [0, 0, -2, .12], **apart(4)}],
+            [1.3, {'cliff': hit, 'head': [-5], 'fault': [0, 0, 0, .06], **apart(2)}], [2, {}]],
+        # Two chin drops: the second starts from the first, lower and quicker.
+        'ROCK': [[0, {}],
+            [.5, {'head': [-8, -2, -12], 'chin': [3, 0, 1], 'crest': [6]}],
+            [.85, {'head': [-13, -3, -24], 'chin': [5, 0, 2], 'crest': [8]}],
+            [1, {'head': hit, 'crest': [-9], 'grove': [-6], 'brow': [0, 0, 2]}],
+            [1.3, {'head': [2, 0, 1, 0, 1], 'crest': [4]}], [2, {}]]})
+path.write_text(json.dumps(rig, indent=2)+'\n')

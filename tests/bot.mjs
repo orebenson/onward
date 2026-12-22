@@ -4153,6 +4153,16 @@ async function worldThree(){
         beginAttack(e);
         check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
         if(i===1)check(e.warnings[0]===(j?"FISSURE":"ERUPTION"),"Fault cue");
+        // Hand, fault and chin reach the hero on their own beats, the planted fist holds and everything settles back.
+        const rig=RIG.chars[id],bone=rig.stage.contact[phase.point],at=rig.points[phase.point];
+        const drawn=(t,b,q)=>RigDetail.point(rig,b,q,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+        for(const t of e.hits){
+          const [x,y]=drawn(t,bone,at),target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+          check(Math.abs(x-target)<2.5&&Math.abs(y-at[1])<.05,"Blow off the hero "+[bone,x,y,target]);
+          check(drawn(t,"fist_near",[88,188])[1]===188,"Fist left the ground");
+        }
+        const back=drawn(e.end,bone,at);
+        check(Math.hypot(back[0]-at[0],back[1]-at[1])<.05,"Slid after recovery "+bone);
         for(const at of e.hits){
           e.atk=at-.06;render();
           if(j&&e.breakable){heroHit(e,2);check(!e.atk,"Interrupt");break}
