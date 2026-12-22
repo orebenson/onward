@@ -1,7 +1,7 @@
 // Run with Node 22+, Playwright and Chromium. See tests/README.md.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
-import { readFile, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFile, readFileSync, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, dirname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -75,8 +75,8 @@ function install(seed) {
     // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
     // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
     // "flurry" taps every frame with a full bar. hz is the frame rate: at 30 a short interval can round away.
-    // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges.
-    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,hz=30,seed})=>{
+    // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges. dodgeOdds dodges whole attacks at that chance instead.
+    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,dodgeOdds=0,hz=30,seed})=>{
       let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
       Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
         hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
@@ -86,7 +86,7 @@ function install(seed) {
       const foes=[];
       for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
       const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
-      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0;
+      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0,coin=seed*104729+7;
       for(;frame<hz*LIMIT&&foes.some(e=>!e.dead);frame++){
         const e=heroTarget();
         if(e&&e.x-HX<=heroReach(e)){
@@ -94,9 +94,12 @@ function install(seed) {
           if(policy==="string"){
             if(G.stamina>=3*ATTACK_COST)holding=false;else if(G.combo===2||G.chainT<=0)holding=true;
           }
-          const f=dodgeEvery&&G.enemies.find(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk);
+          const f=(dodgeEvery||dodgeOdds)&&G.enemies.find(f=>!f.dead&&f.atk&&f.hits[f.hit]-f.atk<=.12&&f.hits[f.hit]>f.atk);
           if(f){
-            if(f.hits!==beat||f.hit!==step){beat=f.hits;step=f.hit;slip=beats++%dodgeEvery===0}
+            if(f.hits!==beat||f.hit!==step){
+              if(!dodgeOdds)slip=beats++%dodgeEvery===0;else if(f.hits!==beat){coin=(Math.imul(coin,1664525)+1013904223)>>>0;slip=coin/2**32<dodgeOdds}
+              beat=f.hits;step=f.hit;
+            }
             if(slip)dodgeTap();
           }
           if(policy==="flurry"){G.stamina=STAMINA_MAX;attackTap()}
@@ -317,6 +320,45 @@ function dodgeWindow() {
   reset(); const far = foe(false); far.x += 120; far.atk = .99; G.lastTap = G.t; dodgeTap(); update(1/30);
   check(far.hit === 1 && !G.dodged && G.stamina === 50,"Credit for a spatial miss");
   return {rates};
+}
+
+// The attack bar's flash means "dodge now": a tap at any moment of it avoids the blow, for every foe, move and phase.
+function dodgeCue() {
+  const {check} = bot, late = [], out = {foes:0,taps:0,flash:[9,0],reached:0};
+  const lit = e => { const due = blowDue(e); return due !== null && due <= DODGE_CUE; };
+  let foe = null;
+  const run = (id,boss,share,wait,hz,want) => {
+    Object.assign(G,{dist:1800,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,moon:null,
+      dodgeT:-9,dodged:false,enemies:[],shots:[],floats:[],parts:[],fx:[],hurt:0,stop:0,slowT:0,chainT:0,lastTap:-9,reveal:null,dead:0,webT:0});
+    const e = foe = makeEnemy(1,boss,id,!boss); G.enemies = [e];
+    delete e.vampiric; if (e.summoner) e.summoner = false; // one foe at a time
+    e.maxHp = 1e9; e.hp = share*1e9;
+    if (e.x > HX+320) e.x = HX+320;
+    if (e.p.chapter && RIG.chars[id].colossal) startColossal(e,RIG.chars[id].colossal);
+    let on = false, since = 0, tapped = false, length = 0;
+    for (let i=0;i<hz*60 && e.attack!==want;i++) {
+      G.enemies.length = 1; G.hp = stats.maxHp; e.hp = share*1e9; G.stop = G.slowT = 0;
+      const now = lit(e);
+      if (now && !on) { since = 0; tapped = false; length = 0; }
+      if (now && !tapped && since >= wait-1e-6) { dodgeTap(); tapped = true; check(G.hs === "dodge","Flash while the dodge rests "+[id,e.signature,e.hit]); out.taps++; out.reached += wait > 0; }
+      on = now; since += 1/hz; length += 1/hz;
+      update(1/hz);
+      if (on && !lit(e)) out.flash = [Math.min(out.flash[0],length),Math.max(out.flash[1],length)];
+      if (G.hp < stats.maxHp && tapped) { late.push([id,share,wait,hz,e.style,e.signature||e.move||"",e.hit].join(" ")); }
+      if (e.dead) break; // a detonator
+    }
+    check(e.attack === want || e.dead,"Too few attacks "+id+" "+e.attack);
+  };
+  const {small,big} = RIG.manifest.enemies;
+  for (const id of [...small,...big]) {
+    const boss = big.includes(id); out.foes++;
+    const phases = RIG.manifest.combat[id].chapter && RIG.chars[id].colossal;
+    for (const share of phases ? phases.map((p,i)=>i ? p.at*.98 : 1) : [1,.45,.15]) for (const wait of [0,.1,.2]) run(id,boss,share,wait,30,5);
+    run(id,boss,1,.3,60,5);
+  }
+  out.flash = out.flash.map(x=>+x.toFixed(2));
+  check(!late.length,late.length+" taps in the flash were hit: "+late.slice(0,6).join(", "));
+  return out;
 }
 
 // The published timing contract: contact comes from the game clock and matches the drawn art, however often frames are drawn.
@@ -812,7 +854,7 @@ function death() {
   G.dist = 650; G.dead = 0;
   S.stats = zero(); S.lvl = 1; renderStats();
   die();
-  check(G.dead > 0 && G.dist === 150 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.dead > 0 && G.dist === 400 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
   check(!S.graves.length && !S.graveId, "Starter kit left a grave");
@@ -824,13 +866,13 @@ function death() {
   return {fails:G.fails};
 }
 
-// GAME-04d: the marker prototype draws only when a fixture sets G.graveMarker.
+// BUG-04: the grave marker draws in normal play whenever a grave is waiting.
 function graveMarker() {
   const {check, step, until} = bot;
   let drawn = [];
   const fill = CanvasRenderingContext2D.prototype.fillText;
   CanvasRenderingContext2D.prototype.fillText = function(text, ...rest) {
-    if (String(text).startsWith("GRAVE")) drawn.push(text);
+    if (String(text).startsWith("🪦 GRAVE")) drawn.push(text);
     return fill.call(this, text, ...rest);
   };
   const shown = () => { drawn = []; (bot.draw || render)(); return drawn.join(); }; // the runner throttles render
@@ -838,20 +880,25 @@ function graveMarker() {
   until(() => G.hs === "home");
   G.dist = 600;
   S.graves = [{id:1,dist:900,gear:[]},{id:2,dist:700,gear:[]}]; S.graveId = 2;
-  check(shown() === "", "Marker drawn in normal play");
-  G.graveMarker = true;
-  check(shown() === "GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  check(shown() === "🪦 GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  // The tombstones stand on the road at their own distance, six pixels per metre ahead of the hero.
+  const draw = World.draw;
+  let stones;
+  World.draw = (...a) => { stones = a[6].graves; draw(...a); };
+  G.dist = 690; G.pullback = G.pan = 0; shown();
+  check(stones.length === 2 && Math.abs(stones[1] - (HX+VIEW_MARGIN+60)) < .01 && Math.abs(stones[0] - stones[1] - 1200) < .01, "Tombstones at " + stones);
   G.dist = 700; step();
-  check(shown() === "GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
+  check(shown() === "🪦 GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
   G.dist = 900; step();
-  check(!S.graves.length && shown() === "", "Marker left after recovery");
+  check(!S.graves.length && shown() === "" && !stones.length, "Marker or tombstone left after recovery");
+  World.draw = draw;
   // Leave a fight on screen for the screenshot.
   G.toastT = 0; $("#toast").style.opacity = 0;
   S.graves = [{id:3,dist:2150,gear:[]},{id:4,dist:2400,gear:[]}];
   G.dist = 1900; G.enemies.push(makeEnemy(lvlHere(), false, "hollow_strider"));
   until(() => G.enemies[0].atk);
   const marker = shown();
-  check(marker === "GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
+  check(marker === "🪦 GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
   return {marker};
 }
 
@@ -978,6 +1025,38 @@ async function colossal() {
   return {views};
 }
 
+// Blows must touch a hovering hero who holds a giant sword, and land exactly when they would on the ground.
+async function flyingHits() {
+  const {check} = bot, ids = Object.values(RIG.manifest.enemies).flat().filter(id=>!RIG.manifest.combat[id].chapter);
+  const armour = "abyssal", swords = ["gatebreaker","glacier_tomb","noonfall"];
+  for (const id of [armour,...swords]) await rigLoad(id);
+  const blow = (id,air) => {
+    RIG.chars[armour].flight = air;
+    Object.assign(G,{t:0,dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e9,stamina:120,inv:0,hs:"home",hx:HX,lift:+air,dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lastTap:-9,dead:0});
+    const e = makeEnemy(1,RIG.manifest.enemies.big.includes(id),id);
+    e.hp = e.maxHp = 1e9; e.x = HX+600; e.seed = 1; G.enemies = [e];
+    while (e.x > HX+600-1 || e.moving) update(1/60);
+    e.cd = 0; G.t = 5; e.result = null;
+    for (let i=0;i<900 && (!e.result || e.result.outcome === "launched");i++) update(1/60);
+    return {...e.result,greater:!!e.p.greater,lift:heroLift(),lands:()=>{for(let i=0;i<240;i++){e.cd=9;update(1/60)}return !e.leap}};
+  };
+  let touched = 0;
+  for (const sword of swords) {
+    S.look.armour = armour; S.look.weapon = sword;
+    for (const id of ids) {
+      const low = blow(id,false), high = blow(id,true);
+      check(low.outcome === "hit" && high.outcome === "hit","A giant sword kept the blow away "+[sword,id,low.outcome,high.outcome]);
+      if (high.x == null || G.enemies[0].style === "arrow" || G.enemies[0].style === "spell" || G.enemies[0].style === "slam") continue;
+      touched++;
+      check(GY-high.y >= high.lift-12,"Passed under the hero "+[sword,id,GY-high.y,high.lift]);
+      check(Math.abs(low.time-high.time) < .001 && Math.abs(low.x-high.x) < .5,"Leap moved the blow "+[sword,id,low.time-high.time,low.x-high.x]);
+      check(high.lands(),"Never landed "+id);
+    }
+  }
+  RIG.chars[armour].flight = true;
+  return {foes:ids.length,touched};
+}
+
 async function contacts() {
   const {check}=bot;
   await rigLoad("thorn_lance");
@@ -1084,7 +1163,7 @@ function chapterSave() {
   G.nextBoss=nextBossAt(G.dist);
   die();
   check(G.nextBoss===31500 && S.chapter.pending===31500,"Death skipped slot");
-  check(G.dist===31000 && load().dist===31000,"Retry distance");
+  check(G.dist===31250 && load().dist===31250,"Retry distance");
   G.dead=0;
   G.dist=31500;
   check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
@@ -1118,6 +1197,58 @@ function saves() {
   return {ok:true};
 }
 
+// Loads each save in old-saves.json through a real page load and save, and fails if any progress in it is gone.
+async function oldSaves(page,base){
+  const list = JSON.parse(readFileSync(new URL("old-saves.json",import.meta.url),"utf8"));
+  for (const {release,save} of list) {
+    await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},JSON.stringify(save));
+    await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+    await page.evaluate(({release,old,newest})=>{
+      for(let i=0;i<5;i++)bot.step();
+      save();
+      const now=JSON.parse(localStorage.getItem(KEY)),lost=[];
+      const same=(name,a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))lost.push(`${name} ${JSON.stringify(b)} became ${JSON.stringify(a)}`)};
+      for(const k of ["lvl","xp"])same(k,now[k],old[k]);
+      for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
+      // A reload steps back to just before a boss that still stands (safeDist).
+      const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
+      if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
+      if(!(now.best>=(old.best??old.dist)-1))lost.push(`best ${old.best} became ${now.best}`);
+      // A stat that no longer exists gives its points back.
+      for(const [k,v] of Object.entries(old.stats))if(STAT[k])same("stat "+k,now.stats[k],v);
+      if(free()<0)lost.push("points overspent");
+      for(const map of ["own","fresh","beast"])for(const [k,v] of Object.entries(old[map]||{}))same(map+" "+k,now[map][k],v);
+      for(const [k,v] of Object.entries(old.chapter||{}))same("chapter "+k,now.chapter[k],v);
+      for(const [slot,raw] of Object.entries(old.look||{})){
+        if(!raw)continue;
+        const id=raw.replace(/^\d+_/,""); // the first rig ids were numbered
+        same("worn "+slot,now.look[slot],id);
+        if(locked(slot,id))lost.push(slot+" "+id+" is locked");
+      }
+      for(const k of Object.keys(old.own||{})){const [slot,id]=k.split("|");if(!RIG.manifest.slots[slot]?.includes(id))lost.push(k+" left the game")}
+      if(newest)for(const k of Object.keys(fresh()))if(!(k in old))lost.push(`new field ${k}: add a save that holds it to old-saves.json`);
+      bot.check(!lost.length,release+": "+lost.join("; "));
+    },{release,old:save,newest:save===list.at(-1).save});
+  }
+  // A save that cannot be read is kept through the new hero's autosave and more reloads. A second one never replaces the first.
+  const cut=JSON.stringify(list.at(-1).save).slice(0,-9),broken=[cut,'{"lvl":40}'];
+  for (const text of [...broken,null]) {
+    if(text)await page.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},text);
+    await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+    await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+    await page.evaluate(({text,broken})=>{
+      for(let t=0;t<6;t+=1/30)bot.step(); // past the 5 s autosave
+      save();
+      bot.check(JSON.parse(localStorage.getItem(KEY)).lvl<40,"The new hero was not saved over the broken save");
+      const kept=Object.keys(localStorage).filter(k=>k.startsWith(KEY+"_broken")).sort().map(k=>localStorage.getItem(k));
+      const want=text===broken[0]?broken.slice(0,1):broken;
+      bot.check(JSON.stringify(kept)===JSON.stringify(want),"Broken save lost: "+JSON.stringify(kept));
+    },{text,broken});
+  }
+  return {saves:list.length};
+}
+
 function graveSave() {
   const {check} = bot;
   const [w1,w2,w3] = RIG.manifest.slots.weapon.filter(id=>locked("weapon",id)&&!chapterPiece("weapon",id)&&!RARES[id]);
@@ -1137,7 +1268,7 @@ function graveSave() {
   S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
   G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
   s=load();
-  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===200&&G.dist===200,"Live death");
+  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===450&&G.dist===450,"Live death");
   check($("#toast").textContent.includes("700 m"),"Toast hides the grave");
   S.graves=[];S.graveId=0;
   G.dead=0;G.nextBoss=Infinity;
@@ -1152,7 +1283,7 @@ function graveSave() {
   // One save holds the grave, the backup and the retry distance.
   G.dist=2300;buryGear();
   s=load();
-  check(s.dist===1800&&G.dist===1800&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
+  check(s.dist===2050&&G.dist===2050&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
   check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:2300,gear:["weapon|"+w2,"armour|"+armour]}]),"Grave "+JSON.stringify(s.graves));
   check(s.own["weapon|"+w2]&&s.chapter.marks===99&&s.chapter.cleared===33&&s.backup.weapon===w1,"Progress changed");
   // Reserved gear cannot be worn, bought or dropped again.
@@ -1164,7 +1295,7 @@ function graveSave() {
   check(G.loot.length===1&&G.loot[0].id===w3,"Reserved piece dropped again");G.loot=[];
   // A second death with the backup gone falls back to starter gear; a third drops nothing.
   G.dist=1000;buryGear();
-  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===500,"Second grave");
+  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===750,"Second grave");
   G.dist=200;buryGear();
   check(S.graves.length===2&&S.look.weapon==="samurai"&&G.dist===0,"Starter-only grave");
   s=load();
@@ -1174,7 +1305,7 @@ function graveSave() {
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
   G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
-  check(S.graves[2].dist===1000&&G.dist===500&&nextBossAt(G.dist)===1000,"Boss crossing");
+  check(S.graves[2].dist===1000&&G.dist===750&&nextBossAt(G.dist)===1000,"Boss crossing");
   S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
   check(S.graves[0].dist===1000,"Grave behind a boss still due");
   S.chapter.pending=0;
@@ -1214,6 +1345,16 @@ async function boss({name, distance, rig, expectedHeight}) {
     return dodges;
   }
   const dodges = evadeCast();
+  function evadeLight() { // one dodge slips both light blows
+    until(()=>e.atk > 0);
+    check(e.light && !e.heavy && !e.breakable && !e.ritual && e.hits.length === 2, "Expected a light attack");
+    const startHp = G.hp;
+    until(()=>e.hits[0]-e.atk <= .14 && G.hs !== "dodge");
+    tap("#dodge");
+    until(()=>!e.atk);
+    check(G.hp === startHp && G.dodged, "Light attack was not slipped");
+  }
+  evadeLight();
   until(()=>e.breakable);
   const hp = e.hp;
   tap("[data-mv=shockwave]");
@@ -1223,9 +1364,11 @@ async function boss({name, distance, rig, expectedHeight}) {
   // Skip the attrition between phases. Let beginAttack decide whether to enrage.
   e.hp = Math.min(e.hp, Math.floor(e.maxHp/2));
   const beforeCombo = e.hp;
+  evadeLight();
   until(()=>e.atk > 0);
   check(e.phase === 2 && e.hits.length === dodges+1, "Missing extra phase-two beat");
   const enragedDodges = evadeCast();
+  evadeLight();
   until(()=>e.breakable);
   for (let i=0; i<3; i++) {
     until(()=>G.hs !== "dodge" && (G.hs !== "combo" || G.hitDone) && G.t-G.lastTap >= .4);
@@ -1236,6 +1379,63 @@ async function boss({name, distance, rig, expectedHeight}) {
   check(e.hp < beforeCombo && e.staggers === 2, "Finisher did not interrupt cast");
   until(()=>e.atk > .45 || e.dead); // Capture the next warning after hit flashes clear.
   return {rig:e.rig, ratio, size:e.size, zoom:G.pullback, dodges, enragedDodges, staggers:e.staggers, damage:specialDamage+beforeCombo-e.hp};
+}
+
+// BUG-02: the four giants throw a light attack between their heavy sequences. Guard, HP and damage-taken gear count there
+// and still do nothing against a heavy.
+async function lightAttacks(){
+  const {check}=bot,out={}; // not bot.duel, which hides HP losses
+  const armour=Object.keys(ARMOUR_COMBAT).find(id=>ARMOUR_COMBAT[id].taken<1);
+  check(armour,"No damage-taken armour");await rigLoad(armour);
+  for(const [rig,at] of [["wraith_knight",9000],["dusk_wyrm",13000],["hollow_gaze",14000],["veiled_seraph",15000]]){
+    // Plays attacks one after the other and returns the share of max HP each one took.
+    const play=(points,look,{attacks=4,dodge=false,hurt=false}={})=>{
+      S.lvl=181;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
+      S.look={...RIG_DEFAULT,...look};stats=calc();
+      Object.assign(G,{hs:"home",hx:HX,dodgeT:-9,inv:0,dead:0,dist:at,nextSpawn:Infinity,nextBoss:Infinity,mod:null,moon:null,form:null,shots:[],lift:0,dpsD:0,dpsT:0});
+      const e=makeEnemy(181,true,rig);G.enemies=[e];e.x=HX+Math.min(meleeRange(e),heroReach(e)-2);e.dmg=500;if(hurt)e.hp=Math.floor(e.maxHp*.45);
+      const got=[];
+      for(let i=0;i<attacks;i++){
+        e.cd=0;G.hp=stats.maxHp;updateEnemy(e,1/30,0,null);
+        check(e.atk>0,"No attack "+rig);
+        const a={light:e.light,heavy:!!e.heavy,breakable:e.breakable,beats:e.hits.length,taps:0,results:[]};
+        for(let n=0;n<400&&e.atk;n++){
+          const last=e.result;G.t+=1/30;
+          if(dodge&&!a.taps&&e.hits[0]-e.atk<=.12){dodgeTap();a.taps++}
+          G.dodgeT-=1/30;if(G.hs==="dodge"&&G.dodgeT<=0)G.hs="home";
+          G.inv=Math.max(0,G.inv-1/30);
+          updateEnemy(e,1/30,0,null);
+          if(e.result!==last&&e.result)a.results.push([e.result.outcome,+(e.result.time-(G.t-e.atk)-e.hits[e.result.beat]).toFixed(3)]);
+          check(!G.shots.length,"A light attack launched something");
+        }
+        a.lost=(stats.maxHp-G.hp)/stats.maxHp;got.push(a);G.hs="home";G.inv=0;
+      }
+      return got;
+    };
+    const vit={vit:20},plain=play(vit,{});
+    check(plain.map(a=>a.light).join()==="false,true,false,true"&&plain.every(a=>a.light!==a.heavy),"Attack order "+rig);
+    check(plain.map(a=>a.breakable).join()==="false,false,true,false","Interruptible casts "+rig);
+    const light=a=>a.filter(x=>x.light)[0],heavy=a=>a.filter(x=>x.heavy)[0];
+    check(light(plain).results.length===2&&light(plain).results.every(([o,late])=>o==="hit"&&late<=.05),"Light blows off the beat "+rig+JSON.stringify(light(plain).results));
+    check(Math.abs(light(plain).lost*stats.maxHp-500)<=2,"Two light blows do not share the attack's damage "+rig);
+    check(Math.abs(heavy(plain).lost-HEAVY_PCT)<.01,"Heavy changed "+rig);
+    const guarded=play({...vit,guard:10},{}),worn=play(vit,{armour});
+    for(const [name,b] of Object.entries({guarded,worn})){
+      check(light(b).lost<light(plain).lost*.97,name+" does not help against a light attack "+rig);
+      check(Math.abs(heavy(b).lost-HEAVY_PCT)<.01,name+" softened a heavy "+rig);
+    }
+    check(light(play({vit:5},{})).lost>light(plain).lost,"More HP does not help "+rig);
+    const slipped=light(play(vit,{},{dodge:true}));
+    check(slipped.lost===0&&slipped.taps===1&&slipped.results.every(([o])=>o==="dodge"),"One dodge does not slip both "+rig);
+    check(play(vit,{},{hurt:true}).map(a=>a.light).join()==="false,true,false,true","Phase two order "+rig);
+    // The pose is drawn from the rig, on another limb than the heavy strike, and stops at contact exactly.
+    const c=RIG.chars[rig];
+    check(c.light.name&&["wind","hit"].every(k=>Object.keys(c.light[k]).every(b=>c.bones[b])),"Light pose names an unknown joint "+rig);
+    check(JSON.stringify(RigDetail.light(c,1))===JSON.stringify(c.light.hit),"Contact pose is not exact "+rig);
+    out[rig]={name:c.light.name,light:+light(plain).lost.toFixed(3),guarded:+light(guarded).lost.toFixed(3),worn:+light(worn).lost.toFixed(3),heavy:+heavy(plain).lost.toFixed(3)};
+  }
+  G.enemies=[];
+  return out;
 }
 
 // Drive the same relative URLs used by a GitHub Pages project deployment.
@@ -1292,7 +1492,7 @@ async function graveRecovery(page, base) {
       }else until(()=>G.enemies.some(e=>e.boss));
       check(S.chapter.pending===14500&&S.chapter.cleared===0,"Pending boss");
       G.dist=14506;buryGear();G.enemies=[];G.nextSpawn=Infinity;G.nextBoss=nextBossAt(G.dist);
-      check(S.graves.length===1&&S.graves[0].dist===14500&&G.dist===14000&&G.nextBoss===14500,"Boss retry");
+      check(S.graves.length===1&&S.graves[0].dist===14500&&G.dist===14250&&G.nextBoss===14500,"Boss retry");
     }
     check(S.chapter.marks===marks&&JSON.stringify(S.beast)===beast&&!S.chapter.pickups.length,"Recovery paid a reward");
     // Leave a grave just ahead for the reload checks.
@@ -1345,7 +1545,7 @@ async function graveRecovery(page, base) {
     G.hp=1;until(()=>G.dead>0,30);
     const text=localStorage.getItem(KEY),s=JSON.parse(text);
     check(JSON.stringify(s.graves.map(g=>[g.dist,g.gear]))===JSON.stringify([[14500,["weapon|"+w2,"armour|"+wing]]]),"Boss death "+JSON.stringify(s.graves));
-    check(s.dist===14000&&G.dist===14000&&s.chapter.pending===14500&&!s.chapter.cleared&&G.nextBoss===14500,"Boss retry state");
+    check(s.dist===14250&&G.dist===14250&&s.chapter.pending===14500&&!s.chapter.cleared&&G.nextBoss===14500,"Boss retry state");
     check(s.look.weapon===w1&&!s.look.armour&&$("#toast").textContent.includes("14500 m"),"Backup or toast");
     until(()=>!G.dead&&G.hs==="home");check(G.hp===stats.maxHp&&S.look.weapon===w1,"Respawn");
     localStorage.test_save=localStorage.getItem(KEY);resetting=true;
@@ -1354,11 +1554,11 @@ async function graveRecovery(page, base) {
   await reload();
   const second = await page.evaluate(({first,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===1&&S.chapter.pending===14500&&G.nextBoss===14500&&G.dist<14100,"Reload after a boss death");
+    check(S.graves.length===1&&S.chapter.pending===14500&&G.nextBoss===14500&&G.dist<14350,"Reload after a boss death");
     G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},60);
     const s=load(),[old,next]=s.graves,at=next?.dist;
     check(s.graves.length===2&&old.id===first&&old.dist===14500&&next.id===first+1&&next.gear.join()==="weapon|"+w1,"Stacked death "+JSON.stringify(s.graves));
-    check(at>14000&&at<14500&&s.dist===at-500&&s.look.weapon==="samurai"&&s.chapter.pending===14500,"Stacked retry");
+    check(at>14250&&at<14500&&s.dist===at-250&&s.look.weapon==="samurai"&&s.chapter.pending===14500,"Stacked retry");
     // A build without graves only reads ownership, so every reserved piece is wearable again.
     const live=S;
     S=JSON.parse(localStorage.getItem(KEY));S.graves=[];
@@ -1371,7 +1571,7 @@ async function graveRecovery(page, base) {
   await reload();
   return page.evaluate(({second,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===2&&G.dist<second-400,"Reload after stacked deaths");
+    check(S.graves.length===2&&G.dist<second-200,"Reload after stacked deaths");
     G.nextSpawn=Infinity;
     until(()=>S.graves.length===1,60);
     check(G.dist>=second&&G.dist<second+3&&S.fresh["weapon|"+w1]&&!S.fresh["weapon|"+w2],"Near grave first");
@@ -1626,12 +1826,20 @@ function mute() {
   check(m.sfx && !m.music, "New keys override the legacy key");
   check(sfxMuted && musicMuted, "Page should start muted under the legacy key");
   const save = localStorage.getItem("onward_v1");
+  // Other apps' music keeps playing only in the ambient session and with no media element.
+  const session = {type:"auto"}, play = HTMLMediaElement.prototype.play;
+  let played = 0;
+  Object.defineProperty(navigator, "audioSession", {value:session, configurable:true});
+  HTMLMediaElement.prototype.play = function() { played++; return play.call(this); };
   document.querySelector("#musicMute").click();
   check(!musicMuted && sfxMuted && localStorage.getItem("onward_mute_music")==="0", "Music toggle should only change music");
   document.querySelector("#sfxMute").click();
   check(!sfxMuted && localStorage.getItem("onward_mute_sfx")==="0", "SFX toggle should only change sfx");
+  HTMLMediaElement.prototype.play = play;
+  delete navigator.audioSession;
+  check(AC && session.type==="ambient" && !played, "Game sound must mix with other apps");
   check(localStorage.getItem("onward_v1")===save, "Mutes must not touch the campaign save");
-  return {sfxMuted, musicMuted};
+  return {sfxMuted, musicMuted, session:session.type, played};
 }
 
 function musicLogic() {
@@ -4163,6 +4371,23 @@ async function gearAudit(){
     return {dist,lvl,looks:{offence:off,defence:def},rows};
   });
 
+  // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
+  // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
+  out.giants=[["wraith_knight",9000,181],["dusk_wyrm",13000,304],["hollow_gaze",14000,319],["veiled_seraph",15000,337]].map(([rig,dist,lvl])=>{
+    const p={};let left=lvl-1;
+    for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
+      for(let more=true;left&&more;){more=false;for(const id of ids)if(left&&(p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;left--;more=true}}
+    const row={rig,dist,lvl};
+    const def=best(dist,defence,["armour","helmet","shield"]),hpGear=best(dist,look=>{S.look={...BARE,...look};return calc().maxHp},["armour","helmet","shield"]);
+    for(const [name,look] of Object.entries({bare:{},defence:def,hpGear})){
+      equip(lvl,p,look);
+      const dps=fight({dist,rig:"ghoul"}).dps*REMEMBERED,f=(o={})=>brief(fight({dist,rig,boss:true,dps,...o}));
+      row[name]={hp:stats.maxHp,guard:round(stats.guard),never:f(),half:f({dodgeOdds:.5})};
+    }
+    check(row.defence.never.hpLost<row.bare.never.hpLost,"Defence gear does not help against "+rig);
+    return row;
+  });
+
   // 4. What one more point buys against everything a loadout adds, on the same offence and defence scores.
   out.worth=stops.map(({dist,lvl},i)=>{
     const p=spread(lvl-1,["str","vit"]),{looks}=out.fights[i],score=(f,q,look)=>{equip(lvl,q);return f(look)};
@@ -4341,12 +4566,12 @@ async function regionBosses(page,base){
       check(G.enemies[0].rig===rig,"Another boss after a reload");
       G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},40);
       const s=load();
-      check(s.dist===at-500&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
+      check(s.dist===at-250&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
     },arg);
     await reload();
     await page.evaluate(({at,rig,weapon,next})=>{
       const {check,until}=bot;
-      check(G.dist<at-490&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
+      check(G.dist<at-240&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
       G.nextSpawn=Infinity;G.dist=at-3;until(()=>G.enemies[0]?.boss,30);
       check(!S.graves.length&&S.fresh["weapon|"+weapon]&&G.enemies[0].rig===rig,"Grave at "+rig);
       const e=G.enemies[0],n=S.beast[rig]|0;Math.random=()=>.97;e.plate=0;e.hp=1;heroHit(e,2);
@@ -4433,6 +4658,12 @@ function regionEffects(){
     check(key==="burn"?!off&&near(on,.001,.0002):near(on/off,...ratio[key]),key+" "+on+" against "+off);
     out[key]=[from,to];
   }
+  // BUG-06: gate bosses ignore the Blood Moon, mini-bosses do not.
+  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(1,true,rig).maxHp};
+  for(const [at,rig,gate] of [[1000,"gale_chimera",false],[2000,"ogre_brute",true],[4000,"orc_warchief",true]]){
+    const plain=bossHp(at,rig,0),lit=bossHp(at,rig,9);
+    check(gate?lit===plain:lit>plain,rig+" under the moon: "+lit+" against "+plain);
+  }
   return out;
 }
 // REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
@@ -4455,9 +4686,9 @@ function regionStatsCheck(){
   check(rows.iron_boar[0].startsWith(OPENING.large.join()+","),"Large foe in the first kilometre");
   // The boss on a boundary belongs to the region behind it.
   const bosses=Object.fromEntries(Object.entries(REGION_BOSSES).map(([at,id])=>[id,same(id,[+at,+at+3],true)]));
-  check(bosses.iron_boar.startsWith(OPENING.boss.join()+","),"First boss");
+  check(bosses.iron_boar.startsWith(OPENING.bosses[500].join()+","),"First boss");
   const hp=id=>+bosses[id].split(",")[0];
-  check(hp("gale_chimera")===Math.round(200*1.22*REGION_MINI[0])&&hp("ogre_brute")===200*REGION_GATE[0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
+  check(hp("gale_chimera")===OPENING.bosses[1000][0]&&hp("siege_tortoise")===OPENING.bosses[2500][0]&&hp("ogre_brute")===OPENING.bosses[2000][0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===OPENING.bosses[4000][0],"Boss row");
   G.dist=1500;
   const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
   check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
@@ -4512,7 +4743,7 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,first=[],taps=5,flurry,end,stuck,minutes}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -4527,7 +4758,24 @@ async function regionRun({odds,build,first=[],taps=5,flurry,end,stuck,minutes}){
     const left=f.dead||!f.atk?0:f.hits[f.hit]-f.atk,launches=!f.ritual&&!f.signature&&(ranged(f)||f.move==="slam");
     return left>0&&left<=.12&&!launches&&willDodge(f.seed+"|"+f.attack);
   })||G.shots.some(q=>(q.x-G.hx)/(q.style==="arrow"?290:190)<=.15&&willDodge(q.foe?.seed+"|"+q.attack+"|shot"));
+  // A person sees the bar flash, reacts after a while and so sometimes taps too late, or misses the flash altogether.
+  const noticed=new Set(),queue=[];
+  const reactions=()=>{
+    for(const f of G.enemies){
+      const left=f.dead?null:blowDue(f),key=f.seed+"|"+f.attack+"|"+f.hit;
+      if(left===null||left>DODGE_CUE||noticed.has(key))continue;
+      noticed.add(key);
+      if(willDodge(key)){willDodge(key+"|delay");queue.push(G.t+react[0]+(react[1]-react[0])*(policy/2**32))}
+    }
+    const ready=queue.some(t=>t<=G.t);
+    if(ready)queue.splice(0,queue.length,...queue.filter(t=>t>G.t));
+    return ready;
+  };
   const spend=()=>{
+    while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
+      const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0];
+      if(!id||!step(id,1))return;
+    }
     while(free()){
       const id=first.find(([id,n])=>S.stats[id]<n)?.[0]??(S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
         :["luck","crit","guard","fury","bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye","colossus","bastion","overlord"]
@@ -4569,28 +4817,28 @@ async function regionRun({odds,build,first=[],taps=5,flurry,end,stuck,minutes}){
       const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
       e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
       e.plain=common(e)&&!e.fodder;
-      if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist)===REGION_GATE};bosses.push(fight)}
+      if(e.boss){fight={foe:e,at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist)===REGION_GATE};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
       band().sec+=1/30;
       if(near)e.aim=(e.aim||0)+1/30;
-      if(due())dodgeTap();
+      if(react?reactions():due())dodgeTap();
       if(near&&frame%Math.round(30/taps)===0&&G.hs!=="dodge")attackTap();
       if(near&&flurry)useMove("flurry"); // the other moves land on real timers, which this loop outruns
     }
     bot.step();
-    if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
+    if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.left=fight.foe.hp/fight.foe.maxHp;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
     if(fight&&fight.won===undefined&&!G.enemies.some(e=>e.boss&&!e.dead)){fight.won=1;fight.sec=+(G.t-fight.start).toFixed(1)}
     if(G.dist>best)best=G.dist;
     if(best>reset+50){reset=best;since=0} // only real progress ends a losing streak
     while(G.dist>=marks.length*BAND)mark();
   }
-  for(const f of bosses)delete f.start;
+  for(const f of bosses){delete f.start;delete f.foe}
   return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
-const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},
+const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
   // Styles for REG-09, on top of the usual even split of Strength and Vitality. `first` is what they buy before it.
   quarter:{odds:.25,build:true},slow:{odds:.5,build:true,taps:2},flurry:{odds:.5,build:true,flurry:true,first:[["str",2],["vit",2],["flurry",5]]},
   power:{odds:.5,build:true,first:[["str",20],["luck",4],["crit",10],["fury",10]]},tank:{odds:.5,build:true,first:[["vit",20],["str",4],["guard",10],["luck",4],["leech",10]]}};
@@ -4625,7 +4873,7 @@ async function regions(page,base){
         // Totals below cover the 500 m after the mark, replays included.
         killsPerKm:round(sum("kills")/Math.max(1,b.length)*2),xpPerRun:round(sum("xp")/Math.max(1,b.length)),deaths:round(sum("deaths")/Math.max(1,b.length)),ttk:round(sum("ttk")/sum("n")),kill:round(sum("aim")/sum("n")),
         foeHp:round(sum("foeHp")/sum("n")),foeDmg:round(sum("foeDmg")/sum("n")),foeXp:round(sum("foeXp")/sum("n")),hitShare:round(sum("dmgShare")/sum("n")),
-        boss:boss.length?{runs:boss.length,gate:boss[0][0].gate||undefined,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
+        boss:boss.length?{runs:boss.length,gate:boss[0][0].gate||undefined,firstTry:boss.filter(f=>f[0].won).length,beaten:boss.filter(f=>f.some(x=>x.won)).length,left:round(mid(boss.flatMap(f=>f.filter(x=>x.won===0).map(x=>x.left)))),tries:mid(boss.filter(f=>f.some(x=>x.won)).map(f=>f.findIndex(x=>x.won)+1)),sec:round(mid(boss.flatMap(f=>f.filter(x=>x.won).map(x=>x.sec))))}:undefined};
     });
     return [name,{best:all.map(r=>r.best).sort((a,b)=>a-b),deaths:mid(all.map(r=>r.falls.length)),level:mid(all.map(r=>r.lvl)),stops:all.map(r=>r.stop).join(" "),rows}];
   }));
@@ -4633,6 +4881,7 @@ async function regions(page,base){
 // One per line, so parallel tickets merge cleanly.
 const cases = {
   attackSpeed,
+  lightAttacks,
   perkTrial,
   gearAudit,
   giantSwords,
@@ -4695,6 +4944,7 @@ const cases = {
   armourMotion,
   colossal,
   contacts,
+  flyingHits,
   schedule,
   chapterSave,
   boundaries,
@@ -4708,7 +4958,9 @@ const cases = {
   death,
   gear,
   saves,
+  oldSaves,
   dodgeWindow,
+  dodgeCue,
   contactClock,
   regionStats:regionStatsCheck,
   regionEffects,
@@ -4798,7 +5050,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","oldSaves","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());

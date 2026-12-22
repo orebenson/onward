@@ -97,6 +97,7 @@ If the owner is away or skips the questions, leave the idea in the inbox and car
 ### Verify before saying done
 
 - Run the scenarios for what you changed with `node tests/bot.mjs <names>`, and the full suite before merging a change to shared combat, saves or spawning.
+- Any change to saves, or to the id, cap or unlock of a stat, piece or boss, must pass `node tests/bot.mjs oldSaves`. Never weaken a save in it to pass.
 - Serve the root over HTTP, load `index.html` at 390x844 and check the console for errors.
 - Screenshot any visual change and look at it.
 - Say plainly what was not tested.

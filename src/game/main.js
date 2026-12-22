@@ -78,7 +78,7 @@ function frame(now){
   let dt=raw; // hit-stop freezes the world; slow-mo scales it (both run on real time)
   if(G.stop>0){G.stop-=raw;dt=0}else if(G.slowT>0){G.slowT-=raw;dt*=G.slowK}
   if(!paused)advanceScene(raw);
-  if(!paused&&!G.scene?.targets)for(let i=0;i<speed;i++)update(dt);
+  if(!paused&&!G.scene?.targets&&(RIG.ready||RIG.broken))for(let i=0;i<speed;i++)update(dt); // waits for the art: else the hero walks in unseen and pops up mid-screen
   render();moveUi();fullscreenFx();
   const best=S.best||0;
   S.best=Math.max(best,G.dist);
