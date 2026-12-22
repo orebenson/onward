@@ -43,6 +43,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `chapterRewards` checks World exclusivity, mark fallback and persisted pickups.
 - `purchases` checks offer gates, cancellation, race protection, affordability and double spend.
 - `discovery` checks spoiler hiding, automatic returns, guarantees and read-only collection progress.
+- `gearAudit` replays the same seeded fights with different gear and points at 550, 1,100 and 2,000 m and reports duplicate pieces, caps, fight seconds, HP lost (as a share of max HP, `heavy` is the part guard cannot reduce), missed swings, and each weapon and armour rule with its stats muted. It uses 12 fixed seeds of its own, so `SEED` does not change it. Nobody dodges, HP refills every frame and an unfinished fight stops at 120 s. Compare rows with each other, not with campaign runs.
 - `quarryWeapons` checks W1 tips, swings, plate wear and campaign exclusion.
 - `titanSets` checks the six independent Colossus sets, lift, stamina and signature gate.
 - `greater` verifies the first three field encounters, their tells, close hits, dodges, misses and recovery with a follower.

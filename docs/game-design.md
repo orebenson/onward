@@ -678,7 +678,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-04d | GAME-04c | Fixture-only marker prototype. Compare nearest-grave distance and stacked counts without obscuring combat. Keep the proposal out of normal play until selected. |
 | GAME-05a | GAME-00 | Complete.  P5 area selection. Map biome IDs to existing local enemies and safe fallback pools. Verify all transitions, onboarding and chapter gates. Preserve encounter frequency. |
 | GAME-05b | GAME-05a, GAME-01b | P5 large encounters. Compare the two proposed cadences, verify every eligible area and preserve boss priority. Record the selected trial separately from existing chapter pacing. |
-| GAME-06a | GAME-00 | P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
+| GAME-06a | GAME-00 | Complete.  P6 equipment audit. Measure the same fights with different gear and stats. Identify redundant sets, capped bonuses and scaling that cancels upgrades. No perk changes. |
 | GAME-06b | GAME-06a, GAME-03a | P6 trial perks. Compare one early offence and one defence option, with truthful tooltips and bounded stacking. Keep experimental values fixture-only pending gameplay evidence. |
 | GAME-07a | GAME-01b, GAME-03b, GAME-04c, GAME-05b, GAME-06a | P7 opening balance. Compare fresh, unequipped and upgraded runs against P0. Tune only the approach to 1 km and verify no forced loss. |
 | GAME-07b | GAME-07a | P7 boss trial. Measure the Dragon and Wraith Knight with deliberate dodges versus mashing. Isolate telegraph and damage changes, retain fair grounded clears and record any proposed values separately. |
@@ -818,6 +818,64 @@ Chromium at 390×844, seed 17, 30 Hz on the unchanged R5 game. Run `node tests/b
 | runBoth | 1633 m | 102 | 34 | 653 | 29 | 10 | ogre brute 6.98, dusk wyrm 20.57, wraith knight 16.32 |
 
 The fully painted runBasic result matched the paint-skipping run exactly. Keep every frame's pose sampling and visual random draws, as sampling travel at 5 Hz changed the seed stream. These are observations for one input policy and seed. Different play styles or equipment choices can diverge. Re-run multiple seeds after correcting dodge and contact before changing early difficulty.
+
+##### GAME-06a equipment audit
+
+Measured with `node tests/bot.mjs gearAudit` on unchanged rules. Each row is the mean of the same 12 seeded fights. The hero mashes five taps a second and never dodges. "Lost" is damage taken as a share of max HP, so 1.00 is one death. Loadouts use the best-scoring non-boss pieces that can drop by that distance. Points are split between Strength and Vitality unless named.
+
+| Hero | 550 m, level 9: elite / Ogre Brute | 1,100 m, level 18: elite / Dusk Wyrm | 2,000 m, level 28: elite / Wraith Knight | Wraith Knight with adaptive scaling |
+|---|---|---|---|---|
+| Points, no gear | 5.3 s, 0.18 / 8.1 s, 0.23 | 5.6 s, 0.17 / 12.2 s, 0.65 | 9.6 s, 0.53 / 16.7 s, 0.85 | 20.9 s, 1.22 |
+| + offence gear | 4.0 s, 0.13 / 6.6 s, 0.17 | 1.7 s, 0.03 / 6.9 s, 0.34 | 6.2 s, 0.34 / 7.7 s, 0.29 | 14.7 s, 0.70 |
+| + defence gear | 5.4 s, 0.14 / 8.3 s, 0.16 | 6.0 s, 0.14 / 12.3 s, 0.73 | 8.7 s, 0.41 / 16.7 s, 0.85 | 18.3 s, 1.05 |
+| + the 550 m set | — | 3.5 s, 0.08 / 17.1 s, 1.06 | 5.5 s, 0.24 / 22.6 s, 1.16 | 24.5 s, 1.28 |
+| All points in Strength | 1.1 s, 0.01 / 2.3 s, 0.05 | 0.7 s, 0.00 / 3.3 s, 0.07 | 6.7 s, 1.42 / 6.6 s, 0.29 | 15.8 s, 0.73 |
+| All points in Vitality | 27.7 s, 0.58 / 32.2 s, 0.53 | 86.2 s, 1.11 / 113 s, 8.47 | over 118 s, 7.00 / over 115 s, 6.88 | over 115 s, 6.88 |
+
+**Upgrades that cancel or do nothing**
+1. **Attack interval has no effect.** A swing lasts `min(0.28, interval × 0.8)` seconds and every weapon and armour interval (0.88 to 1.25) is far above that cap, so all give 0.28 s. The same fight with the interval forced to 0.88 and to 1.25 gives identical results. "12% shorter interval" and "25% longer interval" are both untrue, and so is the CHILL biome's slower swing. Jade Sabre is therefore a plain −8% damage (18.0 s against 16.7 s) and Storm Maul a free +20% (12.0 s). Jade Ranger's set has only its penalty, Dawn Guard's only its benefit.
+2. **Defence does nothing against the horror bosses.** Every attack of the Dusk Wyrm (1,000 m), Wraith Knight (1,500 m), Hollow Gaze and Veiled Seraph is a heavy, which takes a share of max HP and ignores guard. Vitality, HP, guard and −% damage taken pieces cannot save a single hit there. All the HP lost in those fights was heavy. Against elites with ordinary blows defence gear saves 18 to 23% of the HP lost.
+3. **Adaptive scaling hands back most of an offence upgrade past 1,500 m.** Enemy HP rises with remembered damage to the power 0.7, so once scaling applies, doubling damage shortens a fight by only about 19%. Offence gear halved the raw Wraith Knight fight (16.7 to 7.7 s) but saved 30% after scaling. It also adds ordinary enemy damage. In the seed-17 campaign runs before GAME-05a, runBoth (geared and nine levels higher) met Hollow Gaze with 1.96 times the HP, runStats with 1.28 times.
+4. **Finishers rarely happen when mashing.** Once stamina runs out the next swing comes after the 0.7 s chain window, so the string restarts. Only about 9% of landed blows are finishers against 33% when the hero waits for three swings of stamina. Finisher stats, finisher armour (Fault Knight, Thousand Blades) and Rhythm give a masher almost nothing.
+5. **HP regeneration works only while walking.** It never ticks in range of a foe, so regen gear is worth nothing inside a boss fight. The chip does not say so.
+
+**Gear is weaker than points.** The offence loadouts raise the damage stat by 9 to 14%. One Strength point adds 18% at level 9 and 12% at level 28. Most of the offence loadout's gain comes from the Storm Maul class (+20% and no real penalty).
+
+**Reach decides more than stats.** Lance and axe openers often stop short of the Wraith Knight. Thorn Lance, the guaranteed first weapon, missed 41% of swings when mashing and Tide Axe 44%, against 8% for the starter sword and 1% for Storm Maul. The higher-stat 550 m set was slower than no gear against both horror bosses for this reason. Holding for a full string mostly removes the gap (15.7 and 15.5 s against 14.4 s).
+
+**Redundant pieces.** Same stats and same rule, so only the picture differs.
+
+| Slot | Pieces | Distinct | Pieces with an exact twin | Largest group |
+|---|---|---|---|---|
+| Weapon | 73 | 64 | 15 | 3 |
+| Helmet | 53 | 25 | 42 | 4 |
+| Armour | 85 | 58 | 37 | 6 |
+| Shield | 5 | 2 | 4 | 4 |
+
+Half the armour (43 of 85) and every helmet and shield have no rule of their own. The chapter sets each have one. With stats muted, Cloudpeak (elites), Sky Leviathan, Runic Ascendant, Feathercoil, Bannerlord and Leviathan clearly shorten a matching fight. Crown Guard and Trench Warden saved about 2% of max HP per elite.
+
+**Caps**
+
+| Effect | Cap | Maxed stat tree | Best gear | Lost above the cap |
+|---|---|---|---|---|
+| Critical chance | 75% | 120% | 20% | 65% |
+| Special cooldown | 50% | 87% | 13% | 50% |
+| Guard | 60% | 44% | 33% | 17% |
+
+Crit and cooldown gear is dead weight on a maxed hero. None of these caps is reachable by 2,200 m, so they are a late-game problem.
+
+**Not measured.** Dodging, archers, healing pieces, special forms, damage above 2,000 m and human play. The adaptive column feeds back a quarter of the hero's lone-foe damage per second, which matches the values remembered at bosses in runStats and runBoth. Pieces that depend on those conditions are listed as `inert` by the scenario and are not faults.
+
+**Proposed for GAME-06b, not confirmed**
+- **Offence · Second Breath.** A landed finisher returns 10 stamina, at most once per string. It rewards playing the full string instead of mashing, and a string's net cost falls from 60 to 50. No damage number changes. It does not stack with another stamina perk and does nothing during Flurry. Adaptive scaling will take part of it back after 1,500 m, so judge it before then as well.
+- **Defence · Brace.** Heavy hits that land deal 20% less. A boss heavy falls from 30 to 24% of max HP, so a hero at full HP survives four instead of three. Deepwatch's existing 15% just misses that step (25.5%, still dead on the fourth). It does not stack with Deepwatch, and dodging stays the better answer.
+- Put both on ordinary armour or helmets that have no rule and can drop before 1,000 m, starting with exact twins.
+
+**Other recommendations, proposed**
+- Make attack interval real or remove it from the tooltips. This decides whether Jade Sabre and Storm Maul are trade-offs.
+- Check lance and axe openers against the Dusk Wyrm and Wraith Knight before tuning weapon damage in GAME-07a.
+- Label regen as "while walking", and tell the player that heavies ignore guard.
+- Consider a lower adaptive exponent, or leaving gear damage out of the remembered value, so a new weapon is felt past 1,500 m.
 
 #### Full enemy and boss art rework
 
@@ -1132,6 +1190,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-06a Audited gear and stats with the new `gearAudit` scenario. Found that attack intervals have no effect, defence cannot reduce horror boss damage, adaptive scaling returns most offence gains and many pieces are exact twins. See the [equipment audit](#game-06a-equipment-audit). No balance changes.
 - GAME-05a Ordinary enemies now come from the current biome's own set of existing rigs (`AREA_FOES` in [enemies.js](../src/game/enemies.js); lineups are a Proposed trial). Unlock distances, wave sizes, spawn gaps, the opening, bosses, field foes and swarms (still one shared list) are unchanged. An area with nothing unlocked uses the whole pool. Added the `areas` scenario.
 - GAME-02 sorts locked moves and stats by the points still needed, shows that cost, and keeps the scroll and the pressed button in place when a list change adds or removes rows (a new unlock no longer jumps to the top).
 - GAME-04b Added grave recovery. Reaching or passing a marker opens every grave there in one save, before a boss at the same crossing locks the lane. The backup stays on and recovered pieces are marked NEW in GEAR. A death past a crossing whose boss is still due is also marked at the crossing. Nothing creates graves in live play until GAME-04c. Passed graveRecovery, including real reloads.
