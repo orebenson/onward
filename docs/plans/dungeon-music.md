@@ -38,7 +38,7 @@ Boss themes still come from the boss id, played in the region's key.
 | Underworld | The Hollow Sun | Locrian | 50 | Growling drone, low choir |
 | Celestial Court | Starfall Expanse | Harmonic minor | 62 | High choir, organ, bell |
 
-**Fast area changes** · Areas still change every 120 m, about 6.5 s of walking, until REG-02. At 60 beats per minute a bar lasts 4 s. Change palette only every fourth bar and keep the drone notes closely related, so it does not lurch.
+**Fast area changes** · Beyond 4 km areas still change every 120 m, about 6.5 s of walking, until their region is converted. At 60 beats per minute a bar lasts 4 s. Change palette only every fourth bar and keep the drone notes closely related, so it does not lurch.
 
 ## Baseline (MUS-01)
 
@@ -116,7 +116,7 @@ Peaks are at `vol` 0.25, over three pitches each, with `node tests/bot.mjs music
 - **Explore** is a held drone, slow chords and up to six plucks per four bars. Two short tunes play, then one phrase rests, so the music repeats every 12 bars (35-58 s).
 - **Fight** is the same music with slow war drums, 6 beats per minute faster. Goblin Warcamp and Cinder Wastes also have one soft drum a bar while exploring.
 - **Mood.** Bandits has the lightest drone, the fastest tempo and a lute tune. Later regions use a heavier drone, darker scales, organ, bells or a rough low synth.
-- **Changing region** waits for the next four-bar phrase, up to 19 s. A fast walk can pass a whole 120 m area without hearing it. Every drone is on D or A, so any two regions share a note or a fifth, whatever order the route takes.
+- **Changing region** waits for the next four-bar phrase, up to 19 s. On the loop past 4 km, a fast walk can pass a whole 120 m area without hearing it. Every drone is on D or A, so any two regions share a note or a fifth, whatever order the route takes.
 - **Tempo** now changes on the bar line for every state, not in the middle of a bar.
 - **Drum click fixed.** The 0.8-0.9 peaks in the baseline were one loud sample at the start of some drum hits. The fix covers the boss states too, so no exception to the 0.8 limit is left.
 
@@ -124,8 +124,8 @@ Peaks are at `vol` 0.25, over three pitches each, with `node tests/bot.mjs music
 
 | State | Peak, highest | RMS | Voices, most at once | Render ms/s | Scheduling ms/s |
 |---|---|---|---|---|---|
-| Explore, before | 0.15 | .031 | 7 | 7.8 | 0.27 |
-| Explore, now | 0.24 | .038 | 19 | 28.6 | 1.41 |
+| Explore, before | 0.15 | .030 | 7 | 7.8 | 0.27 |
+| Explore, now | 0.24 | .037 | 19 | 28.6 | 1.41 |
 | Fight, before | 0.36 | .038 | 8 | 10.5 | 0.36 |
 | Fight, now | 0.30 | .041 | 21 | 34.5 | 1.52 |
 
