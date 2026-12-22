@@ -18,83 +18,143 @@
     "boot_far": {
       "bone": "boot_far",
       "size": [
-        64,
-        62
+        72,
+        65
       ],
       "anchor": [
-        27,
-        16
+        28,
+        19
       ],
       "rotation": 0
     },
     "boot_near": {
       "bone": "boot_near",
       "size": [
-        64,
-        62
+        72,
+        65
       ],
       "anchor": [
-        27,
-        16
+        28,
+        19
       ],
       "rotation": 0
     },
     "breast": {
       "bone": "breast",
       "size": [
-        126,
-        105
+        112,
+        98
       ],
       "anchor": [
-        59,
-        72
+        56,
+        66
       ],
       "rotation": 0
     },
     "helm": {
       "bone": "helm",
       "size": [
-        101,
-        87
+        117,
+        94
       ],
       "anchor": [
-        47,
+        60,
         69
+      ],
+      "rotation": 0
+    },
+    "clapper": {
+      "bone": "clapper",
+      "size": [
+        26,
+        49
+      ],
+      "anchor": [
+        13,
+        9
+      ],
+      "rotation": 0
+    },
+    "visor": {
+      "bone": "visor",
+      "size": [
+        124,
+        82
+      ],
+      "anchor": [
+        61,
+        34
+      ],
+      "rotation": 0
+    },
+    "arm_far": {
+      "bone": "arm_far",
+      "size": [
+        55,
+        64
+      ],
+      "anchor": [
+        20,
+        21
       ],
       "rotation": 0
     },
     "lance": {
       "bone": "lance",
       "size": [
-        80,
-        99
+        70,
+        102
       ],
       "anchor": [
-        10,
-        25
+        20,
+        31
+      ],
+      "rotation": 0
+    },
+    "grip": {
+      "bone": "grip",
+      "size": [
+        59,
+        54
+      ],
+      "anchor": [
+        31,
+        34
       ],
       "rotation": 0
     },
     "gauntlet": {
       "bone": "gauntlet",
       "size": [
-        74,
-        109
+        81,
+        101
       ],
       "anchor": [
-        36,
-        30
+        56,
+        34
+      ],
+      "rotation": 0
+    },
+    "fist": {
+      "bone": "fist",
+      "size": [
+        59,
+        44
+      ],
+      "anchor": [
+        29,
+        22
       ],
       "rotation": 0
     }
   },
   "bones": {
     "boot_far": [
-      128,
+      121,
       144
     ],
     "boot_near": [
-      73,
+      62,
       144
     ],
     "breast": [
@@ -105,13 +165,33 @@
       117,
       75
     ],
+    "clapper": [
+      117,
+      61
+    ],
+    "visor": [
+      117,
+      50
+    ],
+    "arm_far": [
+      140,
+      99
+    ],
     "lance": [
-      143,
-      113
+      157,
+      118
+    ],
+    "grip": [
+      157,
+      118
     ],
     "gauntlet": [
       63,
       86
+    ],
+    "fist": [
+      44,
+      147
     ]
   },
   "draw_order": [
@@ -119,49 +199,72 @@
     "boot_near",
     "breast",
     "helm",
+    "clapper",
+    "visor",
+    "arm_far",
     "lance",
-    "gauntlet"
+    "grip",
+    "gauntlet",
+    "fist"
   ],
   "motion": {
     "boot_far": [
       0,
-      -12,
+      0,
       0
     ],
     "boot_near": [
       0,
-      12,
+      0,
       0
     ],
     "breast": [
-      1,
-      4,
-      3
+      0,
+      0,
+      0
     ],
     "helm": [
-      2,
-      5,
-      6
+      0,
+      0,
+      0
+    ],
+    "clapper": [
+      0,
+      0,
+      0
+    ],
+    "visor": [
+      0,
+      0,
+      0
+    ],
+    "arm_far": [
+      0,
+      0,
+      0
     ],
     "lance": [
-      2,
-      5,
-      2
+      0,
+      0,
+      0
+    ],
+    "grip": [
+      0,
+      0,
+      0
     ],
     "gauntlet": [
-      3,
-      -10,
-      -10
+      0,
+      0,
+      0
+    ],
+    "fist": [
+      0,
+      0,
+      0
     ]
   },
-  "prepare": {
-    "boot_far": 0,
-    "boot_near": 0,
-    "breast": -4,
-    "helm": -8,
-    "lance": -32,
-    "gauntlet": 14
-  },
+  "prepare": {},
   "points": {
     "hit": [
       162,
@@ -174,6 +277,20 @@
     "strike": [
       187,
       187
+    ],
+    "look": [
+      130,
+      51
     ]
+  },
+  "parents": {
+    "helm": "breast",
+    "clapper": "helm",
+    "visor": "helm",
+    "arm_far": "breast",
+    "lance": "arm_far",
+    "grip": "lance",
+    "gauntlet": "breast",
+    "fist": "gauntlet"
   }
 }
