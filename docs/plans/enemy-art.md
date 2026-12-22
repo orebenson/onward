@@ -327,3 +327,9 @@ The worldFive scenario samples the rig on the live attack clock. Each lash tip l
 [Phone sequence](../../rig/reviews/art-24.png) · Phase one shows the anchor hauled up and dropped. Phase two shows the chain-bound fist and then the tide. The last images show the hit flash and the reveal. Both arms are solved to the anchor and the fist, so each stays flat on the road until its own blow. The falling weight drags the shoulder down, the head tips back as water gathers, and the mask spills it on the tide beat. The effects no longer draw a second, enlarged arm or chain.
 
 The idolTide scenario samples the live attack clock. The gem or the links land within 2.5 rig units of the hero on each beat with both ends of the base level, each rises at least 15 units first, and each returns to its resting spot. Warnings, hit times and the fixed ground line are unchanged. Frame cost was not measured.
+
+## Eternal King (ART-29)
+
+[Phone sequence](../../rig/reviews/art-29.png) · The king sits before a fan of surrendered swords and carries three working parts: a greatsword cut with names, a signet fist, and the crown he tears off and fights with in phase three. Stage keys drive both arms from the sword point and the fist, so the detached sword, hand and crown drawings are gone from the effects code. Only the decree rings remain. BACKSWING lifts the fist falsely on the existing feint clock before the real blow. On defeat the crown splits, both halves fall and he bows over the sword.
+
+`worldFour` now checks that each blow lands on the hero at its damage time, the sword stands flat, the boots stay planted and the limb returns to rest. Hit timing, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.

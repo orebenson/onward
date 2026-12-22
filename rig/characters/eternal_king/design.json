@@ -1,0 +1,202 @@
+{
+  "source": "e1479e7606afe9b1414ce3b00954ec5f8b4f6502b69d1e919ef21fc0ddb1b0e3",
+  "framing": {
+    "scale": 1,
+    "height": 100,
+    "chapter": "W4",
+    "points": {
+      "blade": [
+        202,
+        172
+      ],
+      "signet": [
+        176,
+        124
+      ],
+      "crown": [
+        184,
+        124
+      ]
+    },
+    "phases": [
+      [
+        "blade",
+        [],
+        {}
+      ],
+      [
+        "signet",
+        [
+          "arm_far",
+          "elbow_far",
+          "grip",
+          "sword"
+        ],
+        {}
+      ],
+      [
+        "crown",
+        [
+          "arm_far",
+          "elbow_far",
+          "grip",
+          "sword"
+        ],
+        {
+          "crown": "brow",
+          "signet": "crown_a",
+          "knuckle": "crown_b"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "67ca8abc8cca06ac849f2c535da9c75a3bc5545242fba25ee974e63c00f0bc26",
+      "result": "pass",
+      "notes": "A fan of blades rises behind the throne and a broad planted sword closes the front."
+    },
+    "greyscale": {
+      "render": "c0c245d8154854e1f3efd20c5d14b90ac8e66cad08fe1761f32830441fc952e3",
+      "result": "pass",
+      "notes": "White beard and pale face lead, with the dark throne ribs pushed behind the robe."
+    },
+    "full": {
+      "render": "674e9203f301f0cc1a0920dfcce069fb9ac831a9259bcf1f88fb7773b187eb4a",
+      "result": "pass",
+      "notes": "Throne, layered shoulder lames, robe folds, ringed fist and greatsword are separate stacked forms."
+    },
+    "phone": {
+      "render": "8087e020033e5ff2193fae373d9575ebedc745cdc00e23467b7f9f1c4fed6eae",
+      "result": "pass",
+      "notes": "Crown, beard, signet and gold crossguard all stay readable at phone size."
+    },
+    "before-after": {
+      "render": "cd1b76458f378afc382501748bb400b91cda4cbe2cbd8792dec15ba3d1925623",
+      "result": "pass",
+      "notes": "A flat block throne and slab robe become ribs, folds, armour and an aged face."
+    },
+    "phase-1": {
+      "render": "b8899f57c5a2857de06a523372b373a2843d61e0dce0b0555198df52dedd50dd",
+      "result": "pass",
+      "notes": "Gold names run down the fuller between two damascened flats with notched edges."
+    },
+    "phase-2": {
+      "render": "e4307cd8d458e7f663bc1e5e0dc5662f39ea56f252aa18411d6b4d371b7f63be",
+      "result": "pass",
+      "notes": "A milled gold bezel holds a cut ruby sealed with a small crown."
+    },
+    "phase-3": {
+      "render": "1dcc1ea649b205182a287e0e1bd23345d63db322fa92b6fd12c08a382ffee068",
+      "result": "pass",
+      "notes": "Two veined crown leaves with rubies jut forward from the plated fist."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Radiating sword points fan out above the throne"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Upright greatsword with wide crossguard stands clear of the body"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Crown band sits over hair and brow above the hanging beard"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Three lapped shoulder lames slide over the velvet sleeve"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Steel fist carries a raised octagonal ring in front of the blade"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Beard overlaps the robe while the throne ribs recede behind"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Soft scalloped velvet folds hang over hard straight greaves"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Polished blade with long flat planes beside knuckle plates"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "B2",
+          "what": "Gold runes cut into the dark central fuller"
+        },
+        {
+          "view": "phase-2",
+          "cell": "C2",
+          "what": "Crown seal inside a faceted ruby and gold bezel"
+        },
+        {
+          "view": "phase-3",
+          "cell": "A2",
+          "what": "Veined gold leaf with a set ruby at its root"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Red signet and bright blade mark the two striking parts"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Ribbed throne and sword fan replace an empty slab"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Lames, beard strands and folds replace one flat purple robe"
+        }
+      ]
+    }
+  }
+}

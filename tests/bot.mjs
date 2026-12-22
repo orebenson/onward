@@ -4085,6 +4085,17 @@ async function worldFour(){
         e.cycle=j;beginAttack(e);
         check(e.hits.length===e.warnings.length&&e.breakable===!!j,"Wrong pattern");
         check(e.warnings.join()===["DOWNWARD CUT","DECREE","GAUNTLET,BACKSWING"][i],"Cue "+e.warnings);
+        // Sword point and signet fist reach the hero on their own beats and settle back exactly where they rested.
+        const rig=RIG.chars[id],bone=i?"hand":"sword",at=rig.points[phase.point];
+        const drawn=(t,b,q)=>RigDetail.point(rig,b,q,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+        for(const t of e.hits){
+          const [x,y]=drawn(t,bone,at),target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+          check(Math.abs(x-target)<2.5&&Math.abs(y-at[1])<.05,"Blow off the hero "+[bone,x,y,target]);
+          if(!i)for(const edge of [198,206])check(Math.abs(drawn(t,"sword",[edge,188])[1]-188)<.05,"Tilted sword");
+          for(const boot of ["boot_far","boot_near"])check(drawn(t,boot,[165,188])[1]===188,"Boot left the ground");
+        }
+        const back=drawn(e.end,bone,at);
+        check(Math.hypot(back[0]-at[0],back[1]-at[1])<.05,"Slid after recovery "+bone);
         for(const [n,at] of e.hits.entries()){
           if(e.warnings[n]==="BACKSWING"){
             // The false lift: no damage, no dodge spent, never the live cue.
