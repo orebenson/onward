@@ -104,7 +104,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
   - Enemy melee damage lands when the weapon tip or leading limb touches the hero (up to 0.2 s after the windup ends, else it whiffs, so a dodge pulls you out of it). The red attack-bar flash still warns first. Contact is sampled on the game clock from the same pose that is drawn, so frame rate and skipped drawing do not change it.
   - Health bars of foes waiting at the back of the pile fade to 40%; the front and attacking foes stay solid.
   - Chained taps ease from the blade's current pose over 0.09 s instead of snapping back to the wind-up, so double and triple taps read as one flowing string.
-  - Special moves stay pinned at the top of STATS (usable ones first), so new unlocks never push them down. Order (owner, 2026-12-21): unlocked moves, then unlocked stats (newest first, base stats last), then every locked row (locked moves, then the next-up locked stats, then "more to discover"); a locked row never sits above an unlocked one.
+  - Special moves stay pinned at the top of STATS (usable ones first), so new unlocks never push them down. Order (owner, 2026-12-21): unlocked moves, then unlocked stats (newest first, base stats last), then every locked row (locked moves and next-up locked stats together, fewest points still needed first, shared prerequisites counted once, table order on ties; each shows that cost; then "more to discover"); a locked row never sits above an unlocked one.
   - A shooter only queues behind melee foes already ahead of it, so a late arrival walks past instead of teleporting it back.
   - Bot check (headless, so enemy hits use the old timing; no dodging, 300 s, balanced, tap every 0.5 s): 1.06–1.13 km, 4–7 deaths. Harder than before because waves now arrive whole.
 - Zoomed-out view (owner, 2026-12-19, proposed): the combat view shows 520 world px across (was 440), about 15% further out, so a full pile, its step-ins and the shooters behind it fit on a portrait phone with room to read them.
@@ -669,7 +669,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-00 | R5 | Complete.  P0 baseline. Commit deterministic scenarios and record fresh-run measurements separately from accelerated fixtures. No tuning. |
 | GAME-01a | GAME-00 | Complete.  P1 dodge protection. Align the visible window and protection, give success feedback once, preserve rest and later beats. Demonstrate boundary tests on original art. |
 | GAME-01b | GAME-01a | Complete.  P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
-| GAME-02 | GAME-00 | P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
+| GAME-02 | GAME-00 | Complete.  P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
 | GAME-03a | GAME-01a | P3 Flurry. Ship the learned move using the shared attack-cost calculation. Test activation at zero stamina, expiry and discounts. Keep damage and dodge unchanged. |
 | GAME-03b | GAME-03a | P3 stamina readability. Compare a threshold and readiness indicator on phone, including exhausted, discounted and free swings. Leave costs unchanged pending evidence. |
 | GAME-04a | GAME-00 | P4a save schema. Add grave IDs, gear reservations and backup validation with old-save and round-trip fixtures. Leave death behaviour inactive. |
@@ -1132,6 +1132,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- GAME-02 sorts locked moves and stats by the points still needed, shows that cost, and keeps the scroll and the pressed button in place when a list change adds or removes rows (a new unlock no longer jumps to the top).
 - ART-06 compared the three pilots against R5 at 390×844 and recorded pose, contrast, memory and renderer CPU measurements in the rig guide. Shared shape helpers now live in [vec.py](../rig/tools/vec.py). A disposable Hydra rebuild reproduced the same SVG hash, parsed rig and pixels for all 21 parts. No shipped art or combat changes.
 - ART-03 rebuilt [The Colossus](../rig/characters/the_colossus/rig.json). The foot, knuckles, jaw and hanging heart move on the combat clock. The same joint transforms place the warning, strike and spark. Damaged parts persist into the collapse. The four close views held 36.2, 47.5, 45.2 and 34.1 MiB in closeLayers. At 390×844, worldOne checked joint continuity and contact. Samurai, Thorn Lance, Gatebreaker, Glacier Tomb and Noonfall dealt damage in every phase on foot and in flight with both effects settings. At maximum reach a giant blade can still miss one of its alternating openers.
 - Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.

@@ -374,6 +374,46 @@ function statTree() {
   return {earned:earned()};
 }
 
+// Locked rows run nearest first; a re-render keeps the scroll and the pressed button in place.
+function moveOrder() {
+  const {check, zero} = bot, pg = $("#stats");
+  const locked = () => [...pg.querySelectorAll(".row.lk")];
+  const costs = () => locked().map(r => +r.querySelector("small b").textContent.split(" ")[0]);
+  const sorted = why => check(costs().every((c, i, a) => !i || c >= a[i-1]), why + " order " + costs());
+  S.lvl = 80; S.xp = 0; S.stats = zero(); S.order = []; S.chapter.cleared = 0;
+  renderStats();
+  sorted("Fresh");
+  // Tempest needs Whirlwind 4 and Barrage 4: their shared Rhythm and Luck requirements count once.
+  const want = {luck:10, str:8, crit:4, fury:3, rhythm:6, finisher:4, vit:4, tempo:4, whirlwind:4, barrage:4};
+  check(unlockCost(STAT.tempest) === Object.values(want).reduce((a, b) => a + b), "Shared prerequisites: " + unlockCost(STAT.tempest));
+  // Locked rows hide their names, so identify them by the requirement line. Five rows tie at 8 points and keep table order.
+  const line = r => r.querySelector("small").textContent.replace(/ · \d+ pts?$/, "");
+  const tie = [STAT.crit, STAT.guard, STAT.plunder, STAT.stride, STAT.blackhole].map(s => Object.entries(s.req).map(([k, n]) => `${STAT[k].name} 0/${n}`).join(" · "));
+  check(locked().slice(0, 5).map(line).join() === tie.join() && locked()[4].classList.contains("sp"), "Unstable ties " + locked().slice(0, 5).map(line));
+  check(!pg.textContent.includes("Sunder 0/3"), "Future milestone shown");
+  Object.assign(S.stats, {str:10, luck:4, crit:4, execute:4, sunder:3}); renderStats();
+  sorted("Spent");
+  const shown = () => locked().some(r => r.querySelector("small").textContent.startsWith("Sunder "));
+  check(!shown(), "Milestone leaked before victory");
+  S.chapter.cleared = 1; renderStats();
+  check(S.order.includes("quarryblow"), "Victory did not reveal the milestone move");
+  S.stats = zero(); renderStats(); // load/respec path
+  sorted("Reset");
+  check(shown() && unlockCost(STAT.quarryblow) === 3 + 10 + 4 + 4 + 4, "Nested milestone cost " + unlockCost(STAT.quarryblow));
+  Object.assign(S.stats, {str:4, luck:3}); renderStats();
+  pg.scrollTop = 120;
+  const plus = () => pg.querySelector("[data-s=luck][data-d='1']"), y = () => plus().getBoundingClientRect().top, was = y();
+  plus().click();
+  check(S.order.includes("crit"), "Critical did not unlock");
+  check(Math.abs(y() - was) < 1, "Button moved " + (y() - was));
+  const at = pg.scrollTop;
+  renderStats();
+  check(pg.scrollTop === at && at > 0, "Re-render moved the scroll");
+  $("#respec").click();
+  sorted("Respec");
+  return {locked:locked().length, scroll:at};
+}
+
 function levelup() {
   const {check} = bot;
   const need = xpNeed(1), pts = free();
@@ -3072,7 +3112,7 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke};
+const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, opening, sizing, stamina, darkness, escort, statTree, moveOrder, levelup, death, gear, saves, dodgeWindow, contactClock, smoke};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
