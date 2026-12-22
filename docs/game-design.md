@@ -71,6 +71,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - Progression is **permanent**. **No offline progression.**
 
 ### Art direction
+- **Flat bottoms (owner, 2026-12-22).** Every enemy has a flat bottom so it sits properly on the flat ground.
 - Combat shows 520 world units across, centered on the original 400. Keep the HUD at its original size and preserve existing impact punches. Boss framing follows the size of the active creature.
 - Stylised 2D cartoon fantasy, **not pixel art**.
 - Inspirations: Mini Warriors (main), Stick War, Risk of Rain.
