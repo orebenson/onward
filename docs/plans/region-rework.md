@@ -255,7 +255,7 @@ Since REG-13b. The mix is the agent's choice, not confirmed. Effects are [above]
 | 16 km, gate | Abyss Leviathan | 20,000 | 550 | 4 of 12 | 9 | 2.5 |
 
 - **The gate was softened, further than the others.** The formula gives 70,760 health and 1,989 damage. In the proportion of the 13 km gate (44,500 and 1,150) 11 of 12 human-like runs stopped there for good. At 26,000 and 650 the first six runs needed 5 tries at the median and 12 at most. Now none stops, in 8 tries at most, and the gate test passes. XP is unchanged.
-- **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. MASH No points or gear: all 12 stop at the 13 km gate, so none gets here.
+- **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. Never dodges: all 7 who got there won first time, the other 5 stopped at the 7 km gate. No points or gear: all 12 stop at the 13 km gate, so none gets here.
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 13 km: 3.68 and 3.78 (`person`, ×1.03), 1.54 and 1.19 (dodges half, ×0.77).
 - **Into the old road at 16 km** it is 3.76 and 5.48 (`person`, ×1.46), 1.07 and 1.58 (dodges half, ×1.48). That is close to the limit of 1.5, because the loop now opens with its tougher types.
 - **Level at 16 km** is 128 for the hero who dodges half and 164 for `person` (target 147).
