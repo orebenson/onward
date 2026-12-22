@@ -1,0 +1,109 @@
+{
+  "name": "Sunspire Terraces",
+  "palette": [
+    "3a5a9c",
+    "ffd9a0",
+    "b8808c",
+    "8a5a78",
+    "6a4464",
+    "4a2f4e",
+    "c89a90",
+    "fff1d2",
+    "f4dcb8",
+    "ffc84a",
+    "a87c7c",
+    "5e4058"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "cloud",
+        "rays",
+        "cloud"
+      ],
+      "scale": 1.2,
+      "density": 0.9
+    },
+    "skyline": {
+      "parts": [
+        "sunpalace",
+        "sunpalace",
+        "terrace"
+      ],
+      "scale": 1.12,
+      "density": 0.95
+    },
+    "grove": {
+      "parts": [
+        "haloarch",
+        "wingedguard",
+        "cloudtree",
+        "sundial",
+        "suncolumns"
+      ],
+      "scale": 1.15,
+      "density": 0.92
+    },
+    "edge": {
+      "parts": [
+        "laurels",
+        "laurels",
+        "pebbles"
+      ],
+      "scale": 1,
+      "density": 0.75
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "sand"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "pollen"
+      ],
+      "scale": 1,
+      "density": 0.8
+    }
+  },
+  "landmark": "dawnbell",
+  "later": {
+    "palette": [
+      "2a3470",
+      "f0a8c8",
+      "7a7cb4",
+      "5c5a94",
+      "45447a",
+      "2c2c54",
+      "8c9cd0",
+      "f0f6ff",
+      "c8d4f0",
+      "ffc84a",
+      "6c74a4",
+      "34365e"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "cloudtree",
+          "sundial",
+          "suncolumns",
+          "haloarch",
+          "wingedguard"
+        ],
+        "scale": 1.15,
+        "density": 0.92
+      }
+    }
+  },
+  "eclipse": 0.5
+}
