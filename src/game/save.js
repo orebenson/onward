@@ -94,7 +94,7 @@ function calc(){
   // % bonuses: fast tapping snowballs XP, and without the taper a level-180 hero killed 6 km bosses in under 2 s (bot run).
   // Vitality above Strength counts as part Strength for damage: bosses' heavy blows take a share of max HP, so a hero with
   // HP alone lost every long fight. Even builds get nothing from it.
-  const str=S.stats.str+VIT_STR*Math.max(0,S.stats.vit-S.stats.str);
+  const str=S.stats.str+STAT.vit.asStr*Math.max(0,S.stats.vit-S.stats.str);
   t.dmg=(t.dmg||0)+STAT.str.fx.dmg*(str-S.stats.str);
   const g=k=>t[k]||0,L=S.lvl-1,lv=1+.04*Math.min(L,50)+.015*Math.max(0,L-50),soft=p=>p/(1+p/4);
   return{
