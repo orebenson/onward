@@ -1,6 +1,6 @@
 # Dungeon music plan
 
-**Explore and fight are built (2026-12-22)** in [MUS-03](#palettes-and-explore-and-fight-mus-03). The boss states are still a plan. Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
+**All states are built (2026-12-22):** explore and fight in [MUS-03](#palettes-and-explore-and-fight-mus-03), boss to kill in [MUS-04](#boss-to-kill-mus-04). Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
 
 **Sound**
 
@@ -20,7 +20,7 @@
 | Boss | Adds hi-hat and arpeggio | Organ and boss motif over heavier drums |
 | Phase 2 | Faster, adds lead | Faster, adds choir lead |
 | Final stand | Bass only | Drone only, under the existing heartbeat |
-| Kill | Silence, rising three notes | Same, on a bell with reverb |
+| Kill | Silence, rising three notes | Same, on a bell with reverb, at once |
 
 Boss themes still come from the boss id, played in the region's key.
 
@@ -131,8 +131,30 @@ Peaks are at `vol` 0.25, over three pitches each, with `node tests/bot.mjs music
 
 Scheduling includes making the reverb once per clip, about 20 ms. In play that happens on the first frame with sound.
 
-**For MUS-04**
+## Boss to kill (MUS-04)
 
-- Boss states still use the step 4d sound, in the region's new key and slower tempo. `timbre`, `LAYERS`, `WAVE` and the `mVoice` and `mDrum` players exist only for them.
-- A state change waits for the bar line, up to 4.8 s in the Underworld and 6 s in its final stand. Check the kill cue does not feel late.
-- The step 4d test uses one boss. Sweep all boss themes against the 0.8 limit.
+**Built (2026-12-22).** Checked by numbers only, so levels and tunes are still to tune by ear in MUS-05.
+
+- **Boss** is the region's drone, a low organ chord without a third, heavier drums and the boss's own organ tune: eight notes over two bars, played at home and then moved with the chord. It runs 4-16 beats per minute above the region's tempo.
+- **Tune.** Notes, rhythm and tempo come from the boss id, always in the region's scale. All 42 bosses differ, the closest two in 3 of 8 notes. A boss sets the region as it arrives, and the key then stays until it falls.
+- **Phase 2** keeps the tune, adds a choir lead an octave up and more drums, and is 10 beats per minute faster.
+- **Final stand** is the drone alone, a fifth quieter than usual. The heartbeat is 2.6-5.7 times as loud as the drone while it beats.
+- **Kill** no longer waits for the bar line, which could take 5 s. Everything playing fades in 0.25 s and three bells ring from the next frame, over an otherwise silent bar.
+- **Dip under effects.** A slam, a roar or a critical hit lowers the music for about 0.4 s. This also applies to explore and fight. Sound effects are unchanged.
+
+**Measured** with `node tests/bot.mjs musicRender` on a busy cloud machine. Means over all palettes. The old boss sound is in the [baseline](#baseline-mus-01), taken on a quieter machine, so compare its cost only roughly.
+
+| State | Peak, highest | RMS | Voices, most at once | Render ms/s | Scheduling ms/s |
+|---|---|---|---|---|---|
+| Boss | 0.33 | .051 | 22 | 33.3 | 1.51 |
+| Phase 2 | 0.35 | .058 | 29 | 46.5 | 1.98 |
+| Final stand | 0.07 | .019 | 4 | 15.8 | 1.25 |
+| Kill (one bar) | 0.23 | .026 | 14 | 16.0 | 4.34 |
+
+**With sound effects** · every boss in both states, against a dense fight at 84 timings (hits, critical hits, slams, hurt and heartbeat).
+
+- Music alone peaks at 0.38 at most.
+- The effects alone already pass full scale in 22 of the 84, up to 1.09, when a slam, a hurt and a heartbeat meet.
+- Music adds at most 0.05 to the peak. It tips 4 more timings over, up to 1.02, all from effects at 0.97 or more. Without the dip it was 13, up to 1.10. `musicRender` fails if music adds 0.06 or more to a clipping mix.
+
+**For MUS-05** · Is the boss tune clear enough on a phone, and is the dip noticeable? If effects clip audibly, lowering the slam or the heartbeat is a sound effect change and needs its own ticket. `MUSIC_CLIPS` also saves one `<region>-whole-fight.wav` per region: boss 9 s, phase 2 8 s, final stand 8 s with its heartbeat, then the kill.
