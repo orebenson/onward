@@ -4588,7 +4588,7 @@ async function gearAudit(){
 
   // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
   // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
-  out.giants=[["wraith_knight",87],["dusk_wyrm",111],["hollow_gaze",122],["veiled_seraph",130]].map(([rig,lvl])=>{
+  out.giants=[["wraith_knight",87],["dusk_wyrm",111],["hollow_gaze",180],["veiled_seraph",186]].map(([rig,lvl])=>{
     const dist=RIG.manifest.combat[rig].unlock,p={};let left=lvl-1;
     for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
       for(let more=true;left&&more;){more=false;for(const id of ids)if(left&&(p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;left--;more=true}}

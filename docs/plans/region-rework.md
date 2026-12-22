@@ -51,7 +51,7 @@
 - Whalebone Bay is a frozen bay at dawn: whale ribs, longships caught in the ice, pressure ridges and fish racks, with icebergs behind. The light turns to dusk halfway. Its landmark is a whale's skull with a lantern in the eye.
 - Jotun Hold lies under a green aurora that turns violet halfway: stave halls, rune stones, blue fires and a toppled giant's head. Its landmark is a stone king leaning on his sword.
 
-**Siren Shallows (REG-13a)** · Region 6's third area, 15–16 km after The Sunken Crown. It plays the Sunken Coast music and waits in `held` until REG-13b.
+**Siren Shallows (REG-13a)** · Region 6's third area, 15–16 km after The Sunken Crown. It plays the Sunken Coast music. On the road since REG-13b.
 
 - A coral reef at sunset, warm against the two dark blue areas before it: sea fans, tube coral, anchors and broken galleons, with wrecks and sea arches behind and shells along the road. Halfway it turns to glowing night blue. Its landmark is a giant clam holding a pearl.
 
@@ -90,7 +90,7 @@ No new enemies are left to draw for these rows. *Italics* are today's greater en
   - `candle_wight`: the caster. It draws its censer back and flings soulfire.
   - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
 - **Region 5's new three (REG-12a).** The Glacier Lynx is the fast pack foe: it sinks back, then springs with claws and ice sabres. The Tusk Harpooner lifts his point, then charges behind it. The Hoar Yeti is the slow heavy: both ice fists go up over the horns, then down. In play since REG-12b with the multipliers they were drawn with. See them at `?practice=glacier_lynx`, `?practice=tusk_harpooner` and `?practice=hoar_yeti`.
-- **Region 6's new foe (REG-13a).** The Reef Nipper is the region's second pack enemy, at 0.8 health as [the test asks](#gentle-test): a land shark pup that rears with its jaws wide, then lunges and bites. Held until REG-13b. See it at `?practice=reef_nipper`.
+- **Region 6's new foe (REG-13a).** The Reef Nipper is the region's second pack enemy, at 0.8 health as [the test asks](#gentle-test): a land shark pup that rears with its jaws wide, then lunges and bites. In play since REG-13b with the multipliers it was drawn with. See it at `?practice=reef_nipper`.
 - **Region 7's new three (REG-14a).** All held until REG-14b, with placeholder multipliers. See them at `?practice=<id>`.
   - `soot_salamander`: the fast pack foe. It rears with the jaw open, then whips forward and bites.
   - `slag_slinger`: the shooter. A mole smelter tips his ladle back, then throws the melt.
@@ -125,22 +125,22 @@ In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.
 - **Help** called by a boss or a Summoner elite comes from the swarm column. Before 1.5 km that is Burrhog, joined by Bandit Assassin from 1 km.
 - **Large foes** come once per 200 m here and once per 100 m past 4 km, as before.
 - The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
-- The Rime Guard and Rime Archer at 900 m are gone until region 5. [Region 3](#region-3-thornwood-in-the-game), [region 4](#region-4-crypt-in-the-game) and [region 5](#region-5-frozen-north-in-the-game) have their own tables. Past them the old area pools are unchanged.
+- The Rime Guard and Rime Archer at 900 m are gone until region 5. [Region 3](#region-3-thornwood-in-the-game), [region 4](#region-4-crypt-in-the-game), [region 5](#region-5-frozen-north-in-the-game) and [region 6](#region-6-sunken-coast-in-the-game) have their own tables. Past them the old area pools are unchanged.
 
 ### What is active in each region
 
 In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). An effect starts at its metre and stays on for the rest of the road. The starting metres are the ones the game had before, still proposed.
 
-| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | 5 Frozen North, 10–13 km | Old road, from 13 km |
-|---|---|---|---|---|---|---|
-| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all | all |
-| Abilities per elite | 1 | 2 | 2 | 3 | 3 | 3 |
-| Boss plate | from 1 km, its boss included | all | all | all | all | all |
-| Blood Moon, first after 90 s | from 1 km | all | all | all | all | all |
-| Swarms, 15% of waves | from 1.5 km | all | all | all | all | all |
-| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all | all |
-| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all | all |
-| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak | Burn in Cinder Wastes, Eclipse in The Hollow Sun |
+| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | 5 Frozen North, 10–13 km | 6 Sunken Coast, 13–16 km | Old road, from 16 km |
+|---|---|---|---|---|---|---|---|
+| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all | all | all |
+| Abilities per elite | 1 | 2 | 2 | 3 | 3 | 3 | 3 |
+| Boss plate | from 1 km, its boss included | all | all | all | all | all | all |
+| Blood Moon, first after 90 s | from 1 km | all | all | all | all | all | all |
+| Swarms, 15% of waves | from 1.5 km | all | all | all | all | all | all |
+| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all |
+| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all |
+| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak | none | Burn in Cinder Wastes, Eclipse in The Hollow Sun |
 
 - **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
@@ -232,9 +232,37 @@ Since REG-12b. The mix is the agent's choice, not confirmed. Effects are [above]
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after: at 10 km 2.62 and 3.30 (`person`, ×1.26), 1.68 and 1.40 (dodges half). At 13 km 3.74 and 3.67, 1.54 and 1.41. The largest step is ×1.15 at 13 km and ×1.26 at 10 km over all four heroes. From 13.5 km the old road takes 4.43 and 1.58.
 - **Level at 13 km** is 111 for the hero who dodges half and 143 for `person` (target 128).
 
+### Region 6, Sunken Coast, in the game
+
+Since REG-13b. The mix is the agent's choice, not confirmed. Effects are [above](#what-is-active-in-each-region).
+
+| From | Full strength |
+|---|---|
+| 13,000 m, Stormbreak Coast | Reef Nipper two times in three, Salt Imp |
+| 13,500 m | Reef Nipper, Salt Imp |
+| 14,000 m, The Sunken Crown | Salt Imp, Reef Nipper |
+| 14,500 m | Salt Imp two times in three, Reef Nipper |
+| 15,000 m, Siren Shallows | Reef Nipper, Salt Imp |
+| 15,500 m | Salt Imp two times in three, Reef Nipper |
+
+- **Only two ordinary types** live here, so the areas differ by scenery, bosses and mix. **Swarms** are Reef Nippers. **Fodder** is Rime Archer, the region's only ordinary shooter, and Tusk Harpooner, with their region 5 stats.
+- **Large foes** are the greater enemies: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel, one per 100 m, now with this region's stats.
+
+| At | Boss | Health | Damage | First-try wins, `person` | By the third | Median try |
+|---|---|---:|---:|---:|---:|---:|
+| 14 km | Reef Tyrant | 17,545 | 283 | 2 of 12 | 8 | 2.5 |
+| 15 km | Sky Manta | 17,545 | 389 | 4 of 12 | 8 | 2.5 |
+| 16 km, gate | Abyss Leviathan | 20,000 | 550 | 4 of 12 | 9 | 2.5 |
+
+- **The gate was softened, further than the others.** The formula gives 70,760 health and 1,989 damage. In the proportion of the 13 km gate (44,500 and 1,150) 11 of 12 human-like runs stopped there for good. At 26,000 and 650 the first six runs needed 5 tries at the median and 12 at most. Now none stops, in 8 tries at most, and the gate test passes. XP is unchanged.
+- **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. MASH No points or gear: all 12 stop at the 13 km gate, so none gets here.
+- **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 13 km: 3.68 and 3.78 (`person`, ×1.03), 1.54 and 1.19 (dodges half, ×0.77).
+- **Into the old road at 16 km** it is 3.76 and 5.48 (`person`, ×1.46), 1.07 and 1.58 (dodges half, ×1.48). That is close to the limit of 1.5, because the loop now opens with its tougher types.
+- **Level at 16 km** is 128 for the hero who dodges half and 164 for `person` (target 147).
+
 ## Starting stats
 
-**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b, region 5 since REG-12b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
+**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b, region 5 since REG-12b, region 6 since REG-13b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
 | # | Region | Health | Damage | XP | Hero level at its end |
 |---|---|---:|---:|---:|---:|
@@ -273,7 +301,7 @@ Entering a new region, its first common enemies take at most 1.5 times as long t
 | 3 | Goblin Shaman and two Orc Warriors, 401 | Dire Wolf, 568 | 1.42 | 1.34 |
 | 4 | Thorn Sentinel, 638 | Ghoul, 950 | 1.49 | 1.12 |
 | 5 | Skeleton Guard, 1,060 | Rime Archer and Frost Seer, 1,505 | 1.42 | 0.97 |
-| 6 | Rime Guard, 1,955 | Salt Imp with a new type at 0.8, 2,784 | 1.42 | not built |
+| 6 | Rime Guard, 1,955 | Salt Imp and Reef Nipper, 2,784 | 1.42 | 0.77 |
 | 7 | Salt Imp, 3,248 | Fire Wisp, 3,185 | 0.98 | 0.48 |
 | 8 | Ash Reaver, 6,027 | New types at 1.0, 8,300 | 1.38 | not built |
 | 9 | Hollow Strider, 12,035 | Moon Duelist, 13,300 | 1.11 | 0.76 |
@@ -439,7 +467,7 @@ Same runs, first-try wins and median try of the other heroes:
 - **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
 - **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
-- **Past the regions** the other 12 bosses keep one crossing each, from 13.5 to 19 km, then take turns. Reef Tyrant, Dune Serpent and Ember Drake stand at 15, 15.5 and 16 km since REG-10b. REG-11b moved Prism Scorpion and Cinder Basilisk to 17 and 17.5 km. REG-12b moved Rift Manticore, Sky Manta, Abyss Leviathan and Blood Harbinger to 16.5, 18, 18.5 and 19 km, because their old places are now inside region 5. Region bosses do not come back later.
+- **Past the regions** the other 9 bosses keep one crossing each, from 16.5 to 20.5 km, then take turns: Rift Manticore, Prism Scorpion, Cinder Basilisk, Dune Serpent, Ember Drake, Blood Harbinger, Eclipse Devourer, Hollow Gaze and Veiled Seraph. Each converted region moves the ones whose old places it covers. Region bosses do not come back later.
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
@@ -504,10 +532,10 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
 - Beyond the named ranks, repeat the last name with a number.
 
-## While only regions 1–5 are converted
+## While only regions 1–6 are converted
 
-- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 13 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. Chill covers Frostpeak, 10–11 km. The first Burn and Eclipse stretches are past 13 km.
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 16 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. Chill covers Frostpeak, 10–11 km. The first Burn and Eclipse stretches are past 16 km.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 13 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 13 km.
-- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 8,700 m: at 13 km they read 4.3 km. It was 2,000 m while the regions ended at 4 km, 4,400 m at 7 km and 6,700 m at 10 km. Boss stats and route tiers use the shorter distance too, and tiers never count inside a region. When bosses, chapters and gear appear keeps real distance.
+- The first 16 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 16 km.
+- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 11,000 m: at 16 km they read 5 km. It was 2,000 m while the regions ended at 4 km, 4,400 m at 7 km, 6,700 m at 10 km and 8,700 m at 13 km. Boss stats and route tiers use the shorter distance too, and tiers never count inside a region. When bosses, chapters and gear appear keeps real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.
