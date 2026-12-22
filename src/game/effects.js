@@ -852,7 +852,8 @@ function drawChapterTell(c,e){
   }
   if(staged(e)&&e.p.chapter!=="W5"){
     if(e.atk)drawStageStrike(c,e);
-    if(e.p.chapter!=="L8"||e.phase===1){c.restore();return} // the idol's tide rolls over the road beside its own blow
+    // Phase two of the idol and the king adds its tide or decree rings beside the drawn blow.
+    if(!["L8","W4"].includes(e.p.chapter)||e.phase!==2){c.restore();return}
   }
   if(e.atk){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
