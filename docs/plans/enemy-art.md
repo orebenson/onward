@@ -6,6 +6,8 @@ Tickets: [art queue](../tickets.md#art-queue) and [legacy art queue](../tickets.
 
 ## Full enemy and boss art rework
 
+Every rework, including legacy rigs, needs [flat-bottom proof](flat-bottoms.md#rework-proof). Keep planted supports level throughout the strike and show the whole stance at reveal.
+
 **Direction** · Use Terraria as a reference for intricate silhouettes, moving anatomy, material detail, phase transformations and memorable attack rhythms. Keep Onward's own designs and readable outlines. Each crop should show what is alive, where the weight rests and what is about to strike. A player should be able to recognise a boss from a close-up of the attacking limb. Keep the ground fixed and the hero, target and warning clear.
 
 **Diagnosis at R5** · The 27 assembled rigs have 4–10 parts each. Several limbs and entire heads are single cutouts. In `enemy-combat.js` the focused pose is forced to zero. `drawChapterTell` and `drawWorldStrike` in `effects.js` independently enlarge and translate images of parts. The G3 and G4 change logs also record that six opponents were recoloured from G1 and G2. Of those six, prioritise Thorn Elder and Reef Widow after the pilots. Compare both against their donors as black silhouettes at gameplay size. Extra texture alone would leave the underlying problems visible. Solve motion, contact, framing and surface detail together.
