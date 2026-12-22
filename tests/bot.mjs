@@ -1819,12 +1819,20 @@ function mute() {
   check(m.sfx && !m.music, "New keys override the legacy key");
   check(sfxMuted && musicMuted, "Page should start muted under the legacy key");
   const save = localStorage.getItem("onward_v1");
+  // Other apps' music keeps playing only in the ambient session and with no media element.
+  const session = {type:"auto"}, play = HTMLMediaElement.prototype.play;
+  let played = 0;
+  Object.defineProperty(navigator, "audioSession", {value:session, configurable:true});
+  HTMLMediaElement.prototype.play = function() { played++; return play.call(this); };
   document.querySelector("#musicMute").click();
   check(!musicMuted && sfxMuted && localStorage.getItem("onward_mute_music")==="0", "Music toggle should only change music");
   document.querySelector("#sfxMute").click();
   check(!sfxMuted && localStorage.getItem("onward_mute_sfx")==="0", "SFX toggle should only change sfx");
+  HTMLMediaElement.prototype.play = play;
+  delete navigator.audioSession;
+  check(AC && session.type==="ambient" && !played, "Game sound must mix with other apps");
   check(localStorage.getItem("onward_v1")===save, "Mutes must not touch the campaign save");
-  return {sfxMuted, musicMuted};
+  return {sfxMuted, musicMuted, session:session.type, played};
 }
 
 function musicLogic() {
