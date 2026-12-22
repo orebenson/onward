@@ -29,6 +29,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `areas` checks each biome's enemy pool on both sides of every boundary over two loops, the general-pool fallback, and logs what the spawner puts on the field per area.
 - `stamina` postpones spawns, drains stamina through lunges, checks double taps, the bar, exhaustion, dodge, recovery and a new attack.
 - `flurry` learns Flurry, casts it on an empty bar and checks free swings through the whole combo, the HUD, expiry, pause, dodge, weapon and armour discounts, ranks, respec, undo and death.
+- `staminaHud` checks the next-swing threshold mark when full, exhausted, exactly affordable, discounted, chained and free, and the dodge readiness cue.
 - `dodgeWindow` checks that a hit is avoided exactly while the dodge is on screen: boundaries at 30, 60 and 120 Hz, heavy and ordinary blows, a waiting blade, an arrow, slowed time, pause, a meteor cast mid-dodge, one refund per dodge and a later beat landing.
 - `contactClock` compares the sampled strike point with the drawn one for all enemies and the hero, then checks that hits, misses and arrows give one outcome at the same time at 20, 30, 60 and 120 Hz with drawing skipped or late.
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.

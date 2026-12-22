@@ -186,6 +186,42 @@ function stamina() {
   return {accepted, recovered:STAMINA_MAX};
 }
 
+// The bar marks the next swing's cost and reads ready, exhausted or free.
+function staminaHud() {
+  const {check, step, until} = bot, atk=$("#atk"), bar=$("#stamina");
+  G.nextSpawn = 400;
+  until(()=>G.hs === "home");
+  const read = (stamina, chainT=0, combo=0) => {
+    Object.assign(G,{stamina,chainT,combo,lastTap:G.t}); moveUi(); // no step: recovery would move the value
+    return {cost:attackCost(), need:parseFloat(bar.style.getPropertyValue("--need")), tired:atk.classList.contains("tired"), free:atk.classList.contains("free")};
+  };
+  const expect = (name, got, cost, tired, free=false) => {
+    check(got.cost===cost && Math.abs(got.need-100*cost/STAMINA_MAX)<.01 && got.tired===tired && got.free===free, name+" "+JSON.stringify(got));
+    return got;
+  };
+  expect("Full", read(STAMINA_MAX), ATTACK_COST, false);
+  expect("Exhausted", read(ATTACK_COST-1), ATTACK_COST, true);
+  expect("Exact", read(ATTACK_COST), ATTACK_COST, false);
+  const weapon = S.look.weapon;
+  S.look.weapon = "scale_knife";
+  expect("Discounted opener", read(12), 12, false);
+  expect("Chained swing", read(12,.5,0), ATTACK_COST, true);
+  S.look.weapon = weapon;
+  G.flurry = {t:3,life:3};
+  expect("Free", read(0), 0, false, true);
+  check(getComputedStyle(bar,"::after").display === "none", "Threshold shown while free");
+  G.flurry = null;
+  expect("After free", read(0), ATTACK_COST, true);
+  const resting = () => $("#dodge").classList.contains("resting");
+  check(!resting(), "Dodge resting before use");
+  bot.tap("#dodge"); step();
+  check(resting(), "Dodge cue missing");
+  until(()=>G.dodgeT <= -DODGE_REST); step();
+  check(!resting(), "Dodge cue stuck");
+  read(8);
+  return {threshold:ATTACK_COST};
+}
+
 // The visible hop and the protection share one window. Drives update() directly at several frame rates.
 function dodgeWindow() {
   const {check} = bot;
@@ -3698,7 +3734,7 @@ async function perkTrial(){
   out.tooltips=Object.values(PERK).map(p=>p.note);
   return out;
 }
-const cases = {perkTrial, gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, flurry, graveMarker};
+const cases = {perkTrial, gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, flurry, staminaHud, graveMarker};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
