@@ -218,6 +218,7 @@ function update(dt){
       G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
     }else toast("Enemy unavailable","#ffb04a");
   }
+  recoverGraves(); // before a boss at the same crossing locks the lane
   if(!practice&&RIG.ready)spawnEncounter(dt);
   // A shooter queues behind the hindmost melee foe even when it arrived first, so the hero's walk never shoves it into the pile.
   // Only melee foes already ahead of it count: one arriving later walks past instead of teleporting the shooter back.

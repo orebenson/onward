@@ -96,6 +96,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `graveSave` checks the inactive grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and unchanged live death.
+- `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation.
 - `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
 
 These are targeted feature checks. They read internal state and dispatch synthetic input through DOM handlers. They do not measure human reaction time, progression balance, touch target placement or visual quality.
