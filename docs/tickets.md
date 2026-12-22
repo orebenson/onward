@@ -40,7 +40,15 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](../AGENTS.md#new-ideas-and-bugs) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- 2026-12-22: "Create a high priority ticket for looking into how to optimise the various workflows when using agents to develop the game"
+- None.
+
+## Workflow queue
+
+How agents build the game. Scope agreed with the owner on 2026-12-22.
+
+| ID | Pri | State | Requires | Model | Mergeable outcome and proof |
+|---|---|---|---|---|---|
+| FLOW-01 | P0 | Open | None | Opus | Make creature art tickets use fewer tokens and come out right first time. Study how ART-03 to 06 were made, from their PRs, commits and available session records: tokens and time per step, what was redrawn and why, what was read or rerun needlessly. Make the small, safe fixes to guides, tools and checks in the same PR, and give the owner a ranked list of bigger ones with expected savings to choose from. Art stays paused: no creature is drawn or changed, and trials use a disposable copy. The [art standard](../rig/AGENTS.md#art-detail-standard-owner-mandatory) and design gate stay as strict. Proof: a step-by-step cost table that marks measured and estimated figures, a before and after for each fix, and rig validation passing with unchanged output. |
 
 ## Region rework queue
 
