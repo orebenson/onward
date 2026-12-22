@@ -115,7 +115,7 @@ Most of the cost of ART-03 to 05 was a large context carried through many small 
 4. **Check each draft** with `--inspect-large` and open `sheet.png`. Red marks are noise, amber marks are blotches. Clear every listed fault in one edit, including the `rig:` ones, before animating. Aim two points past each limit so later touches do not fail it.
 5. **Finish the still**: judge it by eye against all pass conditions, record the [gate](README.md#pass-the-design-gate) and push a checkpoint. Motion and tuning keep the pass. Changed art needs its changed views inspected again.
 6. **Then animate**, using [keyed poses](#keyed-poses) as data where they can express the motion. Read only the game code the motion touches.
-7. **Test in order**: the scenarios for this creature while working, then merge main, then the full suite once. Run it in the background and check it at least every four minutes. A longer silent wait can make the model process its whole context again.
+7. **Test in order**: the scenarios for this creature while working, then merge main, then `node tools/test_all.mjs --changed <scenario>`. Do not run the full suite. Wait for slow runs with `tools/wait.sh`, as the [token budget](../AGENTS.md#token-budget) explains.
 
 ### Who follows which rules
 

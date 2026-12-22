@@ -26,7 +26,7 @@ How to resume: [AGENTS.md](../AGENTS.md#resume-work). How tickets are ordered: [
 4. **REG-15a** (P2, Opus) Region 8, Underworld: art.
 5. **REG-16a** (P2, Opus) Region 9, Celestial Court: art.
 6. **REG-21** (P2, Opus) Gear pacing.
-7. **ART-76** (P2, Opus) Document flat-bottom proof in the rig guides.
+7. **ART-76** (P2, Sonnet) Document flat-bottom proof in the rig guides.
 8. **ART-28** (P3, Opus) Rebuild Living Mountain.
 
 And 52 more in [tickets](tickets.md).
