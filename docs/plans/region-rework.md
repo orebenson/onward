@@ -9,7 +9,7 @@
 | 1 | Bandits | 0–2 km | Emerald Meadows, Blossom Vale | 0 |
 | 2 | Goblin Warcamp | 2–4 km | Ember Woods, Skullpike Camp | 0 |
 | 3 | Thornwood | 4–7 km | Mire Hollow, Toadstool Deep, Briarheart | 0 |
-| 4 | Crypt | 7–10 km | Twilight Grotto, new ×2 | 2 |
+| 4 | Crypt | 7–10 km | Twilight Grotto, Gravemoor, Ossuary Deep | 0 |
 | 5 | Frozen North | 10–13 km | Frostpeak, new ×2 | 2 |
 | 6 | Sunken Coast | 13–16 km | Stormbreak Coast, The Sunken Crown, new | 1 |
 | 7 | Cinder Wastes | 16–19 km | Amber Reach, Cinder Wastes, new | 1 |
@@ -40,6 +40,12 @@
 - **Briarheart, 6–7 km.** Thorn brambles, giant roses and ruins held up by canes. Red roses turn pale halfway. Landmark: a thorned tree with a cracked heart.
 - Both have their own skyline, road-edge detail and ambient motes, and play Thornwood's music.
 
+**Gravemoor and Ossuary Deep (REG-11a)** · Region 4's second and third areas, on the held list for 8–9 and 9–10 km. Walk them with `?held`.
+
+- **Gravemoor:** a teal graveyard under a gutted cathedral. Headstones, iron fences with lamps, stone mourners. Halfway it turns to blue moonlight. Landmark: a lit mausoleum.
+- **Ossuary Deep:** burial tiers in plum and candle amber. Skull walls, open coffins, candelabra. Halfway the fires turn to green soulfire. Landmark: a giant ribcage.
+- Both play the Crypt music. REG-11b still needs their pools, large foes and lengths on the road.
+
 ## Enemies per region
 
 | # | Existing | New art needed |
@@ -47,7 +53,7 @@
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
 | 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
 | 3 | Thorn Sentinel, Dire Wolf, Sporecap Hermit, Snapvine, *Thorn Elder*, *Root Ox* | 0 |
-| 4 | Ghoul, Skeleton Guard | 4 |
+| 4 | Ghoul, Skeleton Guard, Crypt Bat, Gravedigger, Candle Wight, Pallbearer | 0 |
 | 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
 | 6 | Salt Imp, *Coil Archer*, *Reed Hydra*, *Reef Widow*, *Lantern Eel* | 1 |
 | 7 | Ash Reaver, Fire Wisp, *Cinder Drake* | 3 |
@@ -59,6 +65,16 @@ Total 16 new enemies still to draw. *Italics* are today's greater enemies.
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
 - **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
 - **Region 3's new pair (REG-10a).** The hermit is its caster: a toadstool elder who raises a spore lantern, then sweeps it down and the spell leaves the light. The snapvine is its bruiser: a walking flytrap whose neck coils back with the trap open, then whips forward. It bites faster when hurt. Both are held until REG-10b, with placeholder multipliers. See them at `?practice=sporecap_hermit` and `?practice=snapvine`.
+
+Total 12 new enemies still to draw. *Italics* are today's greater enemies.
+
+- **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. In play since REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. In play since REG-03. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`.
+- **Region 4's new four (REG-11a).** All held until REG-11b, which sets their real numbers. Suggested order: bat first, digger and wight in Gravemoor, pallbearer last. See them at `?practice=<id>`.
+  - `crypt_bat`: the quick one. It hovers, rears, then dives behind its skull mask. Light and frail, meant for packs and swarms.
+  - `gravedigger`: plain melee. He hauls the shovel back over his hood, then brings it down.
+  - `candle_wight`: the caster. It draws its censer back and flings soulfire.
+  - `pallbearer`: the shield. A coffin lid covers him between blows and swings aside when the headstone hammer goes up.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
