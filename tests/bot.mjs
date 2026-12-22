@@ -1706,9 +1706,6 @@ async function musicRender() {
   // RATE and REPEATS are part of the method: changing either makes numbers incomparable with the recorded baseline.
   const RATE = 44100, REPEATS = 5, PEAK_LIMIT = .8, QUIET = .001;
   const states = ["explore","fight","boss","phase2","final","kill"];
-  // The sound as measured by MUS-01 already breaks the queue's peak limit here. Listed, not fixed, because MUS-01 changes no
-  // sound. They are still reported in overLimit, and any other combination over the limit fails. Remove entries as they are fixed.
-  const KNOWN_LOUD = ["Blossom Vale phase2","Ember Woods boss","Ember Woods phase2","Starfall Expanse phase2","The Hollow Sun boss"];
   const boss = RIG.manifest.enemies.big[2];
   // The bot freezes performance.now, but event timestamps still come from the real clock.
   const clock = () => new Event("t").timeStamp;
@@ -1747,7 +1744,7 @@ async function musicRender() {
     // The look-ahead also queues the next bar, which falls outside the clip.
     return {x:buf.getChannelData(0), renderMs:clock() - t0, updateMs, voices:voices.filter(v => v.start < secs - .01)};
   }
-  const out = {}, seen = new Set(), bad = [], overLimit = [];
+  const out = {}, seen = new Set(), bad = [];
   let clips = 0;
   try {
     for (const [index, {name:area}] of worldRig.biomes.entries()) {
@@ -1783,10 +1780,7 @@ async function musicRender() {
         if (invalid) bad.push("Invalid samples: " + at);
         if (peak <= .01) bad.push("Silent: " + at);
         if (clipped) bad.push("Clipping: " + at);
-        if (peak >= PEAK_LIMIT) {
-          overLimit.push(at + " " + peak.toFixed(3));
-          if (!KNOWN_LOUD.includes(at)) bad.push("Peak " + peak.toFixed(3) + " over the limit: " + at);
-        }
+        if (peak >= PEAK_LIMIT) bad.push("Peak " + peak.toFixed(3) + " over the limit: " + at);
         if (window.saveClip) {
           // Explore and fight repeat after three phrases, so their clips hold all three.
           const whole = intensity==="explore" || intensity==="fight" ? (await render(dist, intensity, secs*3)).x : x;
@@ -1800,7 +1794,7 @@ async function musicRender() {
   }
   check(Object.keys(PALETTES).every(n => seen.has(n)), "A palette was never rendered");
   check(!bad.length, bad.join("; "));
-  return {rate:RATE, repeats:REPEATS, boss, clips, overLimit, results:out};
+  return {rate:RATE, repeats:REPEATS, boss, clips, results:out};
 }
 
 // Plays each dungeon instrument alone through the real nodes, then the shared reverb, the mute and the clean-up after a note.

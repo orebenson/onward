@@ -5,7 +5,7 @@
 // scenarios in tests/bot.mjs can check it without an audio context.
 const FIGHT_RANGE=260;      // a living foe this close to the hero counts as a fight (game px)
 const FINAL_HP=.2;          // matches the boss "FINAL STAND" threshold in audio.js
-// One palette per region, in route order: the first is gentle and light, and each one after it sinks further.
+// One palette per region, in route order. The first is gentle and only slightly mysterious; the ones after it are darker.
 // root: tonic in Hz. Only D and A are used, so any two palettes share a note or a fifth and may follow each other.
 // mode: semitones from the root; bpm: explore tempo; chords: one per bar of a phrase, as scale degrees.
 // drone, pads, tune: `oct` multiplies the root; `wave` and `lp` (low-pass, Hz) recolour the instrument.
@@ -17,8 +17,8 @@ const PALETTES={
     drone:{oct:1,vol:.022},pads:[{inst:"pad",oct:4,vol:.016}],drum:{hz:62,vol:.1},
     tune:{inst:"lute",oct:4,vol:.075,phrases:[[[1,4],[2,2],[3,0],[6,5],[12,4],[13,0]],[[2,0],[3,2],[5,3],[9,3],[10,1],[12,0]]]}},
   "Goblin Warcamp":{root:110,mode:[0,1,3,5,7,8,10],bpm:74,timbre:"pluck",chords:[0,1,0,6],
-    drone:{oct:.5,vol:.04},pads:[{inst:"pad",oct:1,vol:.03,notes:[0,4],wave:"sawtooth",lp:650}],drum:{hz:55,vol:.17,calm:true},
-    tune:{inst:"lute",oct:2,vol:.06,phrases:[[[2,0],[3,1],[10,2],[10.5,1],[11,0]],[[6,3],[7,1],[14,3],[15,1]]]}},
+    drone:{oct:.5,vol:.04},pads:[{inst:"pad",oct:1,vol:.036,notes:[0,4],wave:"sawtooth",lp:800}],drum:{hz:55,vol:.17,calm:true},
+    tune:{inst:"lute",oct:2,vol:.075,phrases:[[[2,0],[3,1],[10,2],[10.5,1],[11,0]],[[6,3],[7,1],[14,3],[15,1]]]}},
   "Thornwood":{root:73.42,mode:[0,2,3,5,7,8,10],bpm:64,timbre:"wet",chords:[0,5,3,4],
     drone:{oct:1,vol:.035},pads:[{inst:"pad",oct:2,vol:.022,wave:"square",lp:600}],drum:{hz:52,vol:.14},
     tune:{inst:"lute",oct:4,vol:.07,wave:"triangle",phrases:[[[0,4],[3,2],[5,5],[9,3],[14,4]],[[2,0],[6,2],[11,5],[15,1]]]}},
@@ -29,11 +29,11 @@ const PALETTES={
     drone:{oct:1,vol:.035},pads:[{inst:"pad",oct:4,vol:.016}],drum:{hz:50,vol:.14},
     tune:{inst:"bell",oct:8,vol:.045,phrases:[[[1,4],[2,2],[9,0]],[[5,2],[6,0],[13,4]]]}},
   "Sunken Coast":{root:73.42,mode:[0,2,3,5,7,9,10],bpm:60,timbre:"wet",chords:[0,2,0,6],
-    drone:{oct:1,vol:.05},pads:[{inst:"pad",oct:2,vol:.035,lp:450}],drum:{hz:46,vol:.15},
+    drone:{oct:1,vol:.04},pads:[{inst:"pad",oct:2,vol:.03,lp:500}],drum:{hz:46,vol:.15},
     tune:{inst:"bell",oct:4,vol:.04,phrases:[[[2,4],[11,0]],[[6,4],[13,6]]]}},
   "Cinder Wastes":{root:110,mode:[0,1,4,5,7,8,10],bpm:68,timbre:"heavy",chords:[0,1,3,1],
-    drone:{oct:.5,vol:.05},pads:[{inst:"pad",oct:1,vol:.035,notes:[0,4],wave:"sawtooth",lp:800}],drum:{hz:48,vol:.18,calm:true},
-    tune:{inst:"lute",oct:2,vol:.05,phrases:[[[2,2],[3,1],[8,0]],[[6,3],[7,1],[13,1]]]}},
+    drone:{oct:.5,vol:.045},pads:[{inst:"pad",oct:1,vol:.036,notes:[0,4],wave:"sawtooth",lp:950}],drum:{hz:48,vol:.18,calm:true},
+    tune:{inst:"lute",oct:2,vol:.07,phrases:[[[2,2],[3,1],[8,0]],[[6,3],[7,1],[13,1]]]}},
   "Underworld":{root:73.42,mode:[0,1,3,5,6,8,10],bpm:50,timbre:"drone",chords:[0,1,0,4],
     drone:{oct:.5,vol:.06,wave:"sawtooth",lp:320},pads:[{inst:"pad",oct:2,vol:.028,lp:800}],drum:{hz:42,vol:.17},
     tune:{inst:"bell",oct:2,vol:.05,phrases:[[[6,1]],[]]}},
@@ -141,12 +141,14 @@ function mVoice(type,freq,t,dur,vol,attack,lp){
   let n=o;if(lp){const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=lp;o.connect(f);n=f}
   n.connect(g).connect(musicOut());o.start(t);o.stop(t+dur+.02);
 }
+// Gains start at 0 here and in dVoice: a new gain is 1 until its first event, and a start between two samples let one sample
+// of noise through at full level, a click of up to 0.9.
 function mDrum(freq,t,dur,vol){
-  if(freq<=KICK){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(130,t);
+  if(freq<=KICK){const o=AC.createOscillator(),g=AC.createGain();g.gain.value=0;o.type="sine";o.frequency.setValueAtTime(130,t);
     o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
     o.connect(g).connect(musicOut());o.start(t);o.stop(t+dur+.02);return}
   const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
-  n.buffer=NOISE;f.type=freq>=HAT?"highpass":"bandpass";f.frequency.value=freq;
+  g.gain.value=0;n.buffer=NOISE;f.type=freq>=HAT?"highpass":"bandpass";f.frequency.value=freq;
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
   n.connect(f).connect(g).connect(musicOut());n.start(t,Math.random()*.5);n.stop(t+dur+.02);
 }
@@ -174,8 +176,6 @@ function musicUpdate(dt){
   const st={intensity,region:null,boss:bossFoe?String(bossFoe.rig):null,bar:0};
   // A boss corpse lasts well under a bar, so remember the kill until the next bar is generated.
   if(intensity==="kill"&&MUS.last!=="kill")MUS.killPending=true;
-  MUS.pos+=Math.max(0,dt)*MUS.bpm/60;
-  if(MUS.pos>=MUS.line)MUS.bpm=MUS.lineBpm;
   const lookBeats=LOOKAHEAD*MUS.bpm/60;
   while(MUS.next*4<=MUS.pos+lookBeats){
     const bar=MUS.next++;st.bar=bar;
@@ -194,6 +194,8 @@ function musicUpdate(dt){
     MUS.pending.splice(i,1);
     mPlay(e,AC.currentTime+Math.max(0,(e.beat-MUS.pos)*60/MUS.bpm));
   }
+  MUS.pos+=Math.max(0,dt)*MUS.bpm/60;
+  if(MUS.pos>=MUS.line)MUS.bpm=MUS.lineBpm;
 }
 
 /* ============ dungeon instruments and the shared reverb (MUS-02; the boss states use them from MUS-04) ============ */
@@ -236,7 +238,7 @@ function dVoice(t,vol,{tones=[],attack,hold=0,fall,lp,lpTo,bend}){
   });
   if(!src.length){const n=AC.createBufferSource();n.buffer=NOISE;n.loop=true;src.push(n)}
   const top=vol/src.length;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+attack);g.gain.setValueAtTime(top,held);
+  g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+attack);g.gain.setValueAtTime(top,held);
   g.gain.exponentialRampToValueAtTime(top*.001,end);g.gain.linearRampToValueAtTime(0,end+.02);
   if(f){f.type="lowpass";f.Q.value=0;f.frequency.setValueAtTime(lp,t);if(lpTo)f.frequency.exponentialRampToValueAtTime(lpTo,end);f.connect(g)}
   g.connect(bus);
