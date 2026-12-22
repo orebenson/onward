@@ -1,0 +1,112 @@
+{
+  "name": "Whalebone Bay",
+  "palette": [
+    "4a4d92",
+    "ffc4a6",
+    "a992bd",
+    "8d88b4",
+    "60719b",
+    "3b3558",
+    "7f6b8b",
+    "ffdccf",
+    "fff3ec",
+    "a4b9d9",
+    "576993",
+    "2a2c50"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "cloud",
+        "mist"
+      ],
+      "scale": 1.2,
+      "density": 0.85
+    },
+    "skyline": {
+      "parts": [
+        "iceberg",
+        "iceberg",
+        "glacier"
+      ],
+      "scale": 1.12,
+      "density": 0.92
+    },
+    "grove": {
+      "parts": [
+        "longship",
+        "whaleribs",
+        "whaleribs",
+        "floe",
+        "floe",
+        "fishrack"
+      ],
+      "scale": 1.15,
+      "density": 0.94
+    },
+    "edge": {
+      "parts": [
+        "ice",
+        "bones",
+        "pebbles",
+        "ice"
+      ],
+      "scale": 1,
+      "density": 0.72
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "snow"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "flakes"
+      ],
+      "scale": 1.05,
+      "density": 0.8
+    }
+  },
+  "landmark": "leviathanskull",
+  "later": {
+    "palette": [
+      "2c3478",
+      "f2949c",
+      "7c74ae",
+      "646a9c",
+      "485a88",
+      "2a2a50",
+      "5c628f",
+      "d6e4ff",
+      "edf4ff",
+      "86a8d2",
+      "4a5c8a",
+      "22264a"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "whaleribs",
+          "longship",
+          "floe",
+          "pine",
+          "floe",
+          "monolith"
+        ],
+        "scale": 1.15,
+        "density": 0.94
+      }
+    }
+  },
+  "eclipse": 0.25
+}

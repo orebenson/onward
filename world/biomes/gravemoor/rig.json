@@ -1,0 +1,117 @@
+{
+  "name": "Gravemoor",
+  "palette": [
+    "12363f",
+    "b4dca4",
+    "5e9088",
+    "3f6d6c",
+    "2b4c50",
+    "1d2b39",
+    "52707a",
+    "c8f58a",
+    "7fa583",
+    "3d5f5a",
+    "4b5560",
+    "1a2430"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "mist",
+        "smoke"
+      ],
+      "scale": 1.2,
+      "density": 0.85
+    },
+    "skyline": {
+      "parts": [
+        "cathedral",
+        "cathedral",
+        "terrace",
+        "cliff"
+      ],
+      "scale": 1.12,
+      "density": 0.9
+    },
+    "grove": {
+      "parts": [
+        "headstones",
+        "headstones",
+        "headstones",
+        "gravefence",
+        "gravefence",
+        "mourner",
+        "deadwood",
+        "willow"
+      ],
+      "scale": 1.12,
+      "density": 0.94
+    },
+    "edge": {
+      "parts": [
+        "grass",
+        "grass",
+        "pebbles",
+        "candles",
+        "bones"
+      ],
+      "scale": 1,
+      "density": 0.65
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "sod"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "fireflies",
+        "pollen"
+      ],
+      "scale": 1,
+      "density": 0.6
+    }
+  },
+  "landmark": "mausoleum",
+  "later": {
+    "palette": [
+      "1b2350",
+      "b3b8d8",
+      "66749f",
+      "4b5684",
+      "39416a",
+      "1f1f3e",
+      "59618c",
+      "d9e6ff",
+      "8790ae",
+      "474d70",
+      "4c5068",
+      "1d1e34"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "gravefence",
+          "gravefence",
+          "mourner",
+          "headstones",
+          "headstones",
+          "deadwood"
+        ],
+        "scale": 1.12,
+        "density": 0.94
+      }
+    }
+  },
+  "eclipse": 0.35
+}

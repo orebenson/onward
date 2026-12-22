@@ -8,6 +8,17 @@
     {"biome": "autumn", "length": 1000},
     {"biome": "warcamp", "length": 1000}
   ],
+  "held": [
+    {"biome": "swamp", "length": 1000},
+    {"biome": "toadstool", "length": 1000},
+    {"biome": "briarheart", "length": 1000},
+    {"biome": "crystal", "length": 1000},
+    {"biome": "gravemoor", "length": 1000},
+    {"biome": "ossuary", "length": 1000},
+    {"biome": "tundra", "length": 1000},
+    {"biome": "whalebone", "length": 1000},
+    {"biome": "jotun", "length": 1000}
+  ],
   "route": [
     "meadow",
     "blossom",
@@ -69,7 +80,13 @@
         "citadel",
         "glacier",
         "island",
-        "warfort"
+        "warfort",
+        "cathedral",
+        "catacomb",
+        "capridge",
+        "thorncrown",
+        "iceberg",
+        "jotunfort"
       ]
     },
     "grove": {
@@ -93,7 +110,34 @@
         "palisade",
         "watchtower",
         "totem",
-        "bonfire"
+        "bonfire",
+        "headstones",
+        "mausoleum",
+        "gravefence",
+        "mourner",
+        "ribarch",
+        "skullwall",
+        "coffin",
+        "candelabra",
+        "toadstool",
+        "lampcap",
+        "rootarch",
+        "shelfstump",
+        "witchcap",
+        "bramble",
+        "giantrose",
+        "briargate",
+        "hearttree",
+        "whaleribs",
+        "longship",
+        "floe",
+        "fishrack",
+        "leviathanskull",
+        "stavehall",
+        "runestone",
+        "coldfire",
+        "jotunhead",
+        "jotunking"
       ]
     },
     "edge": {
@@ -107,7 +151,10 @@
         "ice",
         "slag",
         "footprint",
-        "bones"
+        "bones",
+        "candles",
+        "shrooms",
+        "thorns"
       ]
     },
     "body": {
