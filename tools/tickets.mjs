@@ -41,9 +41,12 @@ const order = (a, b) => a.rank - b.rank || bug(a) - bug(b) || b.unblocks - a.unb
 const met = t => t.needs.every(n => tickets.get(n)?.state === 'Complete');
 const ready = all.filter(t => t.state === 'Open' && met(t)).sort(order);
 const owner = all.filter(t => t.state === 'Owner' && met(t)).sort(order);
-// Skip anything stuck behind paused work.
-const stuck = t => t.state === 'Paused' || (live(t) && t.needs.some(n => tickets.has(n) && stuck(tickets.get(n))));
-const later = errors.length ? [] : all.filter(t => t.state === 'Open' && !met(t) && !stuck(t)).sort(order);
+// Work the queue on paper to show the real order. Anything behind paused or owner tickets never comes up.
+const finished = new Set(all.filter(t => t.state === 'Complete').map(t => t.id)), later = [];
+for (let next; (next = all.filter(t => t.state === 'Open' && !finished.has(t.id) && t.needs.every(n => finished.has(n))).sort(order)[0]);) {
+  finished.add(next.id);
+  if (!ready.includes(next)) later.push(next);
+}
 
 const active = all.filter(t => t.state !== 'Retired');
 const done = active.filter(t => !live(t));
