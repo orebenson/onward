@@ -225,7 +225,7 @@
   ],
   "combat": {
     "family": "veiled_seraph",
-    "unlock": 15000,
+    "unlock": 14500,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

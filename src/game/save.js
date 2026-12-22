@@ -8,14 +8,16 @@ let S;
 const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,helmet:null,armour:null,accessory:null};
 // Only victories advance the chapter. Distance alone never awards a milestone.
 // The cleared prefix identifies both the next encounter and all prior milestones.
-const CHAPTER_START=14500, CHAPTER_SLOTS=33;
+// It follows region 9 (owner, 2026-12-22). Before REG-17 it began at 14.5 km: a save from then keeps its wins, and a boss it
+// left standing there is still fought there. The next slot then waits for the chapter's own road.
+const CHAPTER_ROAD=25000,CHAPTER_START=CHAPTER_ROAD+500,OLD_CHAPTER_START=14500,CHAPTER_SLOTS=33;
 function chapterState(raw){
   const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
   const last=raw?.last;
   const at=raw?.pending;
   const marks=Number.isSafeInteger(raw?.marks)&&raw.marks>=0?raw.marks:0;
   const pickups=Array.isArray(raw?.pickups)?raw.pickups.filter(k=>typeof k==="string").slice(0,2):[];
-  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=CHAPTER_START&&at%500===0?at:0};
+  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
 }
 function chapterProgress(){
   const n=S.chapter.cleared;

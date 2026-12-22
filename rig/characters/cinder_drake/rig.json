@@ -6,7 +6,7 @@
     "windup": 1.44,
     "greater": 1,
     "style": "chop",
-    "unlock": 12000,
+    "unlock": 16000,
     "health": 1.5,
     "speed": 1.4,
     "recovery": 0.88,
