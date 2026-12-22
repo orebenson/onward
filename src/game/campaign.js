@@ -6,17 +6,19 @@ function addXp(n){
   while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++;stats=calc();G.hp=stats.maxHp;G.xpShow=0;G.lvlFlash=.6;toast("LEVEL "+S.lvl+"! +1 stat point","#ffd95a");burst(HX,GY-30,"#ffd95a",20);renderStats()}
 }
 function die(){
-  G.form=G.choir=G.royal=G.dawn=null;G.iceT=G.webT=G.trenchT=0;lootFlush();G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
+  const from=G.dist;
+  G.form=G.choir=G.royal=G.dawn=null;G.iceT=G.webT=G.trenchT=0;lootFlush();const grave=buryGear();G.dead=2;G.chainT=0;burst(HX,GY-40,"#cfeeff",16);G.enemies.length=0;G.shots.length=0;G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;
   if(practice){toast("Try again","#ffb04a");return}
-  const zone=Math.floor(G.dist/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
-  G.dist=Math.max(0,G.dist-50);G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=nextBossAt(G.dist);
+  const zone=Math.floor(from/500);G.fails=zone===G.failZone?(G.fails||0)+1:1;G.failZone=zone; // repeated deaths in one 500 m stretch mean the build is stuck
+  G.nextSpawn=G.dist+18;G.waveLeft=G.waveDelay=0;G.nextBoss=nextBossAt(G.dist);
   let n=free();
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
     for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
     stats=calc();G.hp=stats.maxHp;renderStats();save();
-    toast("You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
+    toast(grave?"Gear left at "+Math.floor(grave.dist)+" m. Points spent: see STATS":"You fell! Unspent points went to Strength, Vitality and Luck (change them in STATS)","#ff8a7a");G.toastT=4;n=-1;
   }else
-  toast(n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -50m","#ff8a7a");
+  toast(grave?"You fell! Gear left at "+Math.floor(grave.dist)+" m":n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -"+Math.round(from-G.dist)+" m","#ff8a7a");
+  if(grave)G.toastT=4;
   if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
 }
 
