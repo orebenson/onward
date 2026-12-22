@@ -422,7 +422,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","crypt_bat","gravedigger","pallbearer","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -462,9 +462,9 @@ async function contactClock() {
   return {rigs:all.length,drawn,spread,arrow:shot.map(r=>+r.late.toFixed(3))};
 }
 
-// REG-05 and 06: the wheel, bolt, bomb and lance do what the art shows. Their stretches of road are checked in areas.
+// REG-05, 06 and 11a: the wheel, bolt, bomb, lance and coffin lid do what the art shows. Stretches of road are checked in areas.
 function regionFoes() {
-  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider"], out = {};
+  const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider","crypt_bat","gravedigger","candle_wight","pallbearer"], out = {};
   // Finished art can still wait for its region: a held rig never rolls, in a region or past it.
   const archer = RIG.manifest.combat.goblin_archer;
   for (const d of [2100,4200]) {
@@ -484,6 +484,7 @@ function regionFoes() {
   e.cd = 1; updateEnemy(e,.01,0,null); check(e.guarding,"Wheel down at rest"); out.blocked = hit();
   beginAttack(e); check(!e.guarding,"Wheel up in the wind-up"); out.open = hit(); Math.random = roll;
   check(out.blocked < out.open*.5,"Wheel did not block "+JSON.stringify(out));
+  const p = reset("pallbearer"); p.cd = 1; updateEnemy(p,.01,0,null); check(p.guarding,"Lid down at rest"); beginAttack(p); check(!p.guarding,"Lid up in the wind-up");
   // The sapper dies with his bomb. Killed while the fuse burns, he never sets it off.
   const s = reset("goblin_sapper"); beginAttack(s);
   while (s.atk < s.wind-.1) update(1/120);
