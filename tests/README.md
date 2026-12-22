@@ -36,7 +36,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
 - `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.
 - `boundaries` checks travel and combat at fixed stats across four kits and the 27th boss rollover.
-- `death` checks the 50 m penalty, boss reset, auto-spend of unspent points and the floor at 0 m.
+- `death` checks the 500 m setback, boss reset, that the starter kit leaves no grave, auto-spend of unspent points and the floor at 0 m.
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
 - `rarities` checks nine tiers, bounded stats, ownership and source isolation.
 - `forms` checks the four-second special-triggered form and isolated echo.
@@ -98,8 +98,8 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `musicRender` renders each intensity offline and fails on silence, NaN or clipping.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
-- `graveSave` checks the inactive grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and unchanged live death.
-- `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation.
+- `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
+- `graveRecovery` crosses fixture graves: stacked, coincident, overshot, airborne and at a repeated boss crossing, then reloads before and on the marker. It checks one return per piece, the kept backup, deliberate re-equip, unchanged rewards and Practice isolation. It then plays a chapter boss death and a stacked field death from a campaign save, reloading after each, and checks the pending boss, the 500 m retry and that gear is wearable without graves.
 - `dragon` (1,000 m, 5×), `knight` (1,500 m, 4×), `eye` (2,000 m, 5×), `angel` (3,000 m, 6×) start a level 31 fixture one metre before each milestone. The game spawns the boss. The bot times dodges from the cast state, breaks the next cast with Shockwave, sets boss HP to half, dodges the longer second phase and interrupts a cast with a three-hit combo. Height ratios use the rig bar-to-ground measurement relative to Samurai.
 
 These are targeted feature checks. They read internal state and dispatch synthetic input through DOM handlers. They do not measure human reaction time, progression balance, touch target placement or visual quality.
