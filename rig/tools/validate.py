@@ -330,6 +330,7 @@ anatomy={
  'root_ox':{'hind','fore','hump','head'},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','pick'},
  'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance'},
+ 'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
  'briar_warden':{'antler_far','antler','foot_far','foot_near','hammer_arm','trunk','mask','canopy','robin','knuckle_arm','moss'},
  'burrhog':{'hind_far','fore_far','belly','quills','hind','fore','snout','ear','sprig'},
  'hollow_strider':{'shroud','leg_far','arm_far','spine','leg_near','ribcage','arm_near','mask','mandible'},

@@ -34,7 +34,7 @@ function enemyRig(boss){
   const m=RIG.manifest;
   if(!m)return null;
   const reserved=boss?Object.values(CHAPTER_RIGS):[];
-  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&RIG.chars[id]&&m.combat[id].unlock<=G.dist);
+  const pool=m.enemies[boss?"big":"small"].filter(id=>!reserved.includes(id)&&!m.combat[id].greater&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock<=G.dist); // held: finished art waiting for its region (REG-03)
   if(!pool.length)return null;
   if(boss){
     pool.sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);

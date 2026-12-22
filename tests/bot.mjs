@@ -438,7 +438,8 @@ function escort() {
 function areas() {
   const {check} = bot;
   const {length, blend, biomes} = worldRig, combat = RIG.manifest.combat;
-  const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter);
+  // Held rigs wait for their region. The rolls below prove that no distance spawns them.
+  const small = RIG.manifest.enemies.small.filter(id=>!combat[id].greater && !combat[id].chapter && !combat[id].held);
   const unlocked = d => small.filter(id=>combat[id].unlock <= d);
   const roll = () => [...new Set(Array.from({length:200}, ()=>enemyRig(false)))].sort().join();
   const expected = (name, d) => {
