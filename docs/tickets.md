@@ -108,7 +108,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| MUS-01 | P2 | Open | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table in the [music plan](plans/dungeon-music.md). |
+| MUS-01 | P2 | Complete | None | Sonnet | Baseline. Extend `musicRender` to cover every palette and state, report peak and average loudness, and save audio clips outside the repo on request. Record today's CPU cost and voice count. No sound change. Proof: a results table in the [music plan](plans/dungeon-music.md). |
 | MUS-02 | P2 | Open | MUS-01 | Opus | Instruments: drone, pad, organ, bell, lute, war drum and the shared reverb. Not used in play yet. Proof: each renders cleanly alone. One reverb per audio context, and voices are released. |
 | MUS-03 | P2 | Open | MUS-02 | Opus | Nine palettes, the area map and four-bar palette changes. Explore and fight states use the new sound. Proof: all 12 areas resolve to a palette, unknown names fall back safely, and a fast walk through all 12 never lurches mid-phrase. |
 | MUS-04 | P2 | Open | MUS-03 | Opus | Boss, phase 2, final stand and kill states. Proof: each boss keeps a stable, distinct theme, the heartbeat stays audible and boss peaks do not clip with sound effects on. |
