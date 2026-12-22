@@ -300,3 +300,9 @@ Seed 17, fixed camera with particles cleared, starter gear and Gatebreaker with 
 At seed 17, reedFoes checked the strings against the live transforms at eight samples from rest to recovery, both ends of the base at y=190 and arrow visibility either side of release. HP stayed unchanged before contact. A step crossing the end of the windup registered a single hit, with no damage on a dodge or miss.
 
 At 390×844 with particles cleared and the camera fixed, 60 readback samples per version covered starter gear and a reduced-effects Gatebreaker with Aether Seraph. Median draw time moved from 49.9 to 37.1 ms and p95 from 127.7 to 206.3 ms. Sampled JS heap peaked at 7,884,513 and 7,734,205 bytes respectively. The tail worsened on a shared CPU during concurrent test runs. These timings include canvas readback.
+
+## Astral Ram (ART-17)
+
+[Phone sequence](../../rig/reviews/art-17.png) · Rest, two stages of the crouch, the bound, contact, two stages of recovery, then a hit and the defeat. The ram lowers its head over four planted hooves, leaves the ground only during the bound and lands flat on the damage beat. The horn is a spiral of overlapping sheaths around a star, set over a layered fleece.
+
+The abyssFoes scenario checks that the muzzle meets the unchanged rush contact point and that all four soles stay at y=190 at five moments of the attack. It also passed the hit, dodge, out-of-range and stepping-back cases. Frame cost was not measured.
