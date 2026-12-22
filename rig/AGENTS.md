@@ -15,7 +15,7 @@ Large creatures must also pass the [large enemy design standard](OUTLINE.md#larg
 
 ### Pilot comparison (ART-06)
 
-Use [ART-00 at R5](../docs/game-design.md#art-00-baseline-at-r5) as the control. Compare commit `2e3ff20` with `5db5f22`. The three pilots pass visual review. Reuse their construction and motion techniques. Check rendering cost separately, especially when a large crop fills the screen.
+Use [ART-00 at R5](../docs/plans/enemy-art.md#art-00-baseline-at-r5) as the control. Compare commit `2e3ff20` with `5db5f22`. The three pilots pass visual review. Reuse their construction and motion techniques. Check rendering cost separately, especially when a large crop fills the screen.
 
 | Pilot | What the 390×844 still and attack sequence show | Interior contrast at 192 / 96 px, R5 → rebuilt | Mean CPU ms per frame, R5 → rebuilt in phase order |
 |---|---|---|---|

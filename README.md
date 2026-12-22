@@ -16,16 +16,12 @@ Run `python3 -m http.server 8000` from the repository root. Open [the game](http
 - [styles/game.css](styles/game.css) contains the layout and embedded font.
 - [src/game/](src/game/) contains gameplay, rendering, audio, saves and UI. [main.js](src/game/main.js) loads last.
 - [rig/](rig/) and [world/](world/) contain the studios, source data, tools and generated assets.
-- [docs/game-design.md](docs/game-design.md) records design decisions.
-
-## Migration
-
-For branch-based GitHub Pages, select `main` and `/ (root)` in Settings → Pages. The public game and studio URLs stay the same.
-
-Older plans in `docs/superpowers/` refer to the previous layout. The markup from `docs/index.html` moved to the root, its styles to `styles/game.css` and its scripts to `src/game/`. The former `docs/weapon-moves.js` is now `src/game/weapon-moves.js`. Drop the `docs/` prefix from character and world asset paths.
+- [docs/](docs/) holds the current [status](docs/STATUS.md), [tickets](docs/tickets.md), [design](docs/game-design.md), plans and archive.
 
 ## Browser tests
 
-Run `node tests/bot.mjs` for all 15 scenarios, `node tests/bot.mjs opening sizing smoke` for the opening lineup and preview scales, or `node tests/bot.mjs knight dragon` to target two bosses. See the [bot guide](tests/README.md) for setup, seeds, screenshots and new scenarios.
+Run `node tests/bot.mjs` for the full suite, `node tests/bot.mjs opening sizing smoke` for the opening lineup and preview scales, or `node tests/bot.mjs knight dragon` to target two bosses. See the [bot guide](tests/README.md) for setup, seeds, screenshots and new scenarios.
 
-Rules and a fuller repo map for agents: [`CLAUDE.md`](CLAUDE.md).
+## Agents
+
+Say "resume work on onward". Every agent starts at [AGENTS.md](AGENTS.md).

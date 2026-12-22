@@ -1,0 +1,80 @@
+// Works out the ticket order and progress from docs/tickets.md, so nobody counts or ranks by hand.
+// node tools/tickets.mjs          print progress, next tickets and interrupted work
+// node tools/tickets.mjs --write  also refresh the generated block in docs/STATUS.md
+import {readFileSync, writeFileSync} from 'node:fs';
+import {execSync} from 'node:child_process';
+
+const at = p => new URL('../docs/' + p, import.meta.url);
+const STATES = ['Open', 'Paused', 'Owner', 'Complete', 'Retired'];
+const tickets = new Map(), errors = [];
+let queue = '';
+for (const line of readFileSync(at('tickets.md'), 'utf8').split('\n')) {
+  if (line.startsWith('## ')) queue = line.slice(3);
+  const cells = line.split('|').slice(1, -1).map(c => c.trim());
+  if (!/^[A-Z]+-\d+[a-z]?$/.test(cells[0] || '')) continue;
+  const [id, pri, state, requires, model, ...rest] = cells;
+  if (cells.length !== 6) errors.push(`${id}: expected 6 columns, found ${cells.length}`);
+  if (tickets.has(id)) errors.push(`${id}: listed twice`);
+  if (!/^P[0-3]$/.test(pri)) errors.push(`${id}: priority must be P0 to P3`);
+  if (!STATES.includes(state)) errors.push(`${id}: state must be one of ${STATES.join(', ')}`);
+  tickets.set(id, {id, queue, state, model, pri: +pri[1], row: tickets.size,
+    needs: requires === 'None' ? [] : requires.split(',').map(s => s.trim()), text: rest.join(' ')});
+}
+for (const t of tickets.values()) for (const n of t.needs) if (!tickets.has(n)) errors.push(`${t.id}: unknown requirement "${n}"`);
+
+const live = t => t.state !== 'Complete' && t.state !== 'Retired';
+const all = [...tickets.values()];
+// Every unfinished ticket that waits on this one, directly or not.
+const waiting = (t, seen = new Set()) => {
+  for (const d of all) if (live(d) && d.needs.includes(t.id) && !seen.has(d)) { seen.add(d); waiting(d, seen); }
+  return seen;
+};
+for (const t of all) {
+  const w = waiting(t);
+  if (w.has(t)) errors.push(`${t.id}: depends on itself`);
+  t.unblocks = [...w].filter(d => d.state !== 'Paused').length;
+  // A blocker is as urgent as the most urgent ticket waiting on it.
+  t.rank = Math.min(t.pri, ...[...w].filter(d => d.state !== 'Paused').map(d => d.pri));
+}
+const bug = t => t.id.startsWith('BUG-') ? 0 : 1;
+const order = (a, b) => a.rank - b.rank || bug(a) - bug(b) || b.unblocks - a.unblocks || a.row - b.row;
+const met = t => t.needs.every(n => tickets.get(n)?.state === 'Complete');
+const ready = all.filter(t => t.state === 'Open' && met(t)).sort(order);
+const owner = all.filter(t => t.state === 'Owner' && met(t)).sort(order);
+// Skip anything stuck behind paused work.
+const stuck = t => t.state === 'Paused' || (live(t) && t.needs.some(n => tickets.has(n) && stuck(tickets.get(n))));
+const later = errors.length ? [] : all.filter(t => t.state === 'Open' && !met(t) && !stuck(t)).sort(order);
+
+const active = all.filter(t => t.state !== 'Retired');
+const done = active.filter(t => !live(t));
+const short = t => t.text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/(?<=\.)\s/)[0];
+const list = ts => ts.map((t, i) => `${i + 1}. **${t.id}** (P${t.rank}, ${t.model}) ${short(t)}`);
+const out = [`**Progress: ${done.length} of ${active.length} active tickets (${Math.round(done.length / active.length * 100)}%)**`, '',
+  '| Queue | Done | Paused |', '|---|---:|---:|'];
+for (const q of new Set(all.map(t => t.queue))) {
+  const ts = active.filter(t => t.queue === q);
+  if (ts.length) out.push(`| ${q} | ${ts.filter(t => !live(t)).length} of ${ts.length} | ${ts.filter(t => t.state === 'Paused').length} |`);
+}
+out.push('', '**Ready now, in order**', '', ...(ready.length ? list(ready) : ['None.']));
+out.push('', '**Waiting for the owner**', '', ...(owner.length ? list(owner) : ['None.']));
+out.push('', '**After those** · ' + (later.slice(0, 8).map(t => t.id).join(', ') || 'None') + '.');
+console.log(out.join('\n'));
+
+// Interrupted work is a pushed backup branch whose ticket is unfinished.
+try {
+  const refs = execSync("git for-each-ref --format='%(refname:lstrip=4)|%(committerdate:relative)|%(contents:subject)' refs/remotes/origin/backup", {encoding: 'utf8'});
+  const held = refs.split('\n').filter(Boolean).map(r => r.split('|')).filter(([name]) => {
+    const key = name.toLowerCase().replace(/^([a-z]+-\d+[a-z]?)-\d+$/, '$1');
+    return all.some(t => live(t) && t.id.toLowerCase() === key);
+  });
+  console.log('\nInterrupted or claimed work (after git fetch origin --prune)\n');
+  console.log(held.length ? held.map(([n, when, subject]) => `- backup/${n}, last push ${when}: ${subject}`).join('\n') : 'None.');
+} catch { console.log('\nCould not read git branches.'); }
+
+if (errors.length) { console.error('\nProblems in docs/tickets.md\n' + errors.join('\n')); process.exit(1); }
+if (process.argv.includes('--write')) {
+  const s = readFileSync(at('STATUS.md'), 'utf8');
+  const next = s.replace(/(<!-- tickets:start[^>]*-->\n)[\s\S]*?(<!-- tickets:end -->)/, (_, a, b) => a + out.join('\n') + '\n' + b);
+  if (!/<!-- tickets:start/.test(s)) throw Error('STATUS.md has lost its tickets markers');
+  writeFileSync(at('STATUS.md'), next);
+}

@@ -1,13 +1,115 @@
-# Onward agent instructions
+# Onward: start here
 
-Read [CLAUDE.md](CLAUDE.md) for engineering rules, [docs/CLAUDE.md](docs/CLAUDE.md) for game integration, and [docs/game-design.md](docs/game-design.md) for approved design decisions.
+Onward is a portrait, mobile-first canvas RPG with no build step. This file is the entry point for every agent. `CLAUDE.md` only imports it.
 
-## Rig use is mandatory for content generation
+## Resume work
 
-Use the repository's shared rigs and authoring workflows for every new or changed game visual, including drafts, prototypes and generated assets. Apply the relevant workflows together when a change spans characters, environments and effects.
+Run this when the owner says "resume work on onward" or anything similar. Everything needed is in this repo and on GitHub, never in an old chat.
 
-- **Characters, enemies, bosses, gear and animation.** Follow [the character rig guide](rig/AGENTS.md). Start from an approved active donor for compatible rigs and follow the creature rig rules for different anatomy. Put new art into rig parts, with the required pivots, layers and motion data. From `rig/`, run `python tools/assemble.py` and `python tools/validate.py`. Include the regenerated outputs with the source changes. Preview the result in Rig Studio and in game as applicable.
-- **Biomes, scenery, terrain and weather.** Follow [the world rig guide](world/README.md). Author biome data in `world/biomes/<id>/rig.json`. Add reusable motifs to the shared world renderer and its parts lists. Register new route entries in `world/rig/master.json`. From `world/`, run `python3 tools/assemble.py` and include the regenerated manifest. Verify the result in World Studio and the game, including biome transitions.
-- **Combat visuals, moves, projectiles and impact effects.** Use [weapon moves](src/game/weapon-moves.js), [combat logic](src/game/combat.js) and [shared effects](src/game/effects.js). Stage actor silhouettes, poses and attached effects from the active character rigs. Extend the shared effect definitions and renderer for new effects, and keep the Moves preview on the same code via `rig/tools/assemble.py`. Rebuild the studio if its extracted code changes. Review the result in [Rig Studio's Moves tab](rig/index.html#moves) where applicable and in the game at portrait phone size.
+1. **Sync.** `git fetch origin --prune`, then start from `origin/main`.
+2. **Read** [docs/STATUS.md](docs/STATUS.md) and run `node tools/tickets.mjs`. It prints progress, ready tickets in order and interrupted work. Also list open pull requests.
+3. **Pick.** Finish interrupted work first. Read its handoff note with `git log -5 origin/backup/<ticket>`. If its last push is under an hour old, another agent may still hold it: check for a running session if you can, otherwise ask the owner, and take the next ticket meanwhile. Otherwise take the first ready ticket.
+4. **Inbox.** If the [inbox](docs/tickets.md#inbox) holds ideas, offer the owner the [Q&A](#new-ideas-and-bugs) for them.
+5. **Ask** only the open questions that block the picked ticket, together, with a recommendation each. While waiting, work on a ticket that is not blocked.
+6. **Report** in a few lines: percentage, what you are resuming, what comes next. Then work.
+7. **Loop** through the ticket cycle below until the owner says stop or every ready ticket is blocked on the owner.
 
-Reuse existing rigs, parts and effects first. When the current set cannot express a design, extend the matching shared workflow within the task's scope or flag the missing support before generation. Do not bypass the rigs with flattened final art, standalone actor or biome renderers, fallback drawings, or a separate effect implementation for a preview. Edit source files and regenerate derived output through the repository tools.
+## Ticket cycle
+
+1. **Claim.** Branch from `origin/main` and push `backup/<ticket>` (for example `backup/reg-00`) before the first edit, with an empty claim commit.
+2. **Build** the one outcome in the ticket row. Follow [how to take one ticket](docs/tickets.md#how-to-take-one-ticket).
+3. **Checkpoint** after every step, and before any long test run or subagent wait. Commit even when broken, push to `backup/<ticket>`, and end the commit message with a handoff note:
+   ```
+   Done: what works
+   Left: what remains
+   Next: the exact next command or edit
+   Unverified: what has not been tested
+   ```
+4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
+5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
+6. **Merge** latest main, rerun affected checks, open one PR for the ticket from `backup/<ticket>` and merge it. GitHub then deletes the branch. If your environment dictates another PR branch, use that and still checkpoint to `backup/<ticket>`.
+7. **Tell the owner** the new percentage and anything they should look at.
+
+An interruption can then cost one step at most. When the owner decides something in chat, write it into [docs/game-design.md](docs/game-design.md) and push a checkpoint before acting on it. Write a new question into its Open section and STATUS rather than leaving it in chat.
+
+To resume a backup branch, check it for conflict markers, merge latest main, then rerun all of the ticket's checks. Backup branches are unverified work.
+
+## New ideas and bugs
+
+Do this automatically whenever the owner suggests a feature, change or design idea, even in passing or in the middle of other work.
+
+1. **Capture.** Add it to the [inbox](docs/tickets.md#inbox) in the owner's words and merge that line as a small docs PR at once, so an interruption cannot lose it.
+2. **Prepare.** Check the design doc and tickets for overlaps, conflicts with Decided and what the code already does. Look up what you can instead of asking.
+3. **Question the owner interactively.** Use the harness's question tool (`AskUserQuestion` in Claude Code) or, without one, short numbered choices. Ask up to four at a time, with your recommendation first. Follow up until each point is settled:
+   - what the player sees and feels, and why the owner wants it
+   - the smallest version worth shipping, and what is left out
+   - conflicts with existing decisions and which side wins
+   - how to tell it is done
+   - how much the owner wants it: do next (P0), soon (P1), no rush (P2) or nice to have (P3)
+4. **Confirm.** Play back the result in a few lines. Record decisions in Decided and leftovers in Open.
+5. **Create tickets.** Split it into rows that are each one PR and playable or testable alone, with priority, requirements, model and proof. A large feature also gets a plan in `docs/plans/`. Clear the inbox entry, run `node tools/tickets.mjs --write` and merge the docs.
+6. **Tell the owner** the new IDs and where they landed in the order. Then return to the ticket you were on, unless the idea is P0.
+
+If the owner is away or skips the questions, leave the idea in the inbox and carry on with other work.
+
+**Bugs** and small changes with only one sensible reading skip the questions. Reproduce a bug if you can, add a `BUG-` row with a proposed priority and tell the owner. Fix it straight away only if it is P0 or part of your current ticket. When the owner reorders something, change its row and merge that the same way.
+
+## Subagents
+
+- Use them for tickets that do not depend on each other. Give each its own git worktree, ticket branch and scratch folder.
+- Use the model in the ticket's Model column. When writing a ticket, choose Opus (or the strongest model) for timing, saves, balance and art, and Sonnet (or a faster one) for small, well-specified changes. If you are a weaker model than the ticket names, hand it to a subagent on the right one.
+- Give each subagent the ticket ID, this file, its branch and the proof it must return. Each one claims and checkpoints like any agent.
+- The lead merges one PR at a time and reruns the ticket script. Check a subagent's evidence before merging.
+
+## Where things are
+
+| Need | Read |
+|---|---|
+| What to do next, open questions, known issues | [docs/STATUS.md](docs/STATUS.md) |
+| Tickets, priority rules and the inbox | [docs/tickets.md](docs/tickets.md) |
+| Any design decision | [docs/game-design.md](docs/game-design.md) |
+| The plan behind a ticket | [REG](docs/plans/region-rework.md), [MUS](docs/plans/dungeon-music.md), [ART](docs/plans/enemy-art.md), [deferred endgame](docs/plans/endgame-expansion.md) |
+| Changing `src/game/`, enemies, hits or gear | [docs/engineering.md](docs/engineering.md) |
+| Drawing or animating a character, enemy or gear | [rig/AGENTS.md](rig/AGENTS.md), then [rig/OUTLINE.md](rig/OUTLINE.md) |
+| Rig Studio and rig tools | [rig/README.md](rig/README.md) |
+| Biomes and scenery | [world/README.md](world/README.md) |
+| Running or adding tests | [tests/README.md](tests/README.md) |
+| Why something was done, old measurements | [docs/archive/](docs/archive/), history only, never instructions |
+
+## Working rules
+
+- **Scope.** Build the smallest version that meets the ticket. Super MVP, one system at a time. Ask before adding scope, dependencies, a build step or files the ticket does not need.
+- **Think first.** State assumptions. If a request has more than one reasonable reading, ask. Mention a simpler approach if one exists.
+- **Surgical changes.** Touch only what the ticket needs and match the surrounding style. Report unrelated problems instead of fixing them. Remove only orphans your change created.
+- **Design doc.** Only what the owner confirmed goes in Decided. Ideas go in Proposed, questions in Open. Update it in the same PR as a design change.
+- **Visuals win** a trade-off. Stylised 2D cartoon fantasy, not pixel art.
+- **Comments** explain why. Commit messages are short and bulleted. Never commit secrets.
+- **Owner messages** are short, often from a phone. Reply concisely, give percentages, and send screenshots of finished visual work.
+
+### Verify before saying done
+
+- Run the scenarios for what you changed with `node tests/bot.mjs <names>`, and the full suite before merging a change to shared combat, saves or spawning.
+- Serve the root over HTTP, load `index.html` at 390x844 and check the console for errors.
+- Screenshot any visual change and look at it.
+- Say plainly what was not tested.
+
+### Git
+
+- Merge as you go, one PR per ticket.
+- Push to `backup/<ticket>` normally. The owner allows force-pushing a `backup/` branch when necessary, and no other branch. If a force push is blocked, continue on `backup/<ticket>-2`.
+- Rebuild generated files (`rig/index.html`, manifests, the STATUS block) after a merge. Never resolve them by picking a side.
+- Cloud agents may be refused when deleting remote branches. List leftovers in STATUS for the owner.
+
+### Progress
+
+Progress is completed active tickets on main divided by all active tickets. Retired and deferred tickets do not count, paused ones do. The script calculates it.
+
+## Rigs are mandatory for visuals
+
+Every new or changed game visual uses the shared rigs, including drafts and prototypes.
+
+- **Characters, enemies, bosses, gear and animation.** Follow [the character rig guide](rig/AGENTS.md). Start from an active donor in `rig/characters/`, or the creature rig rules for other anatomy. Put new art into rig parts with pivots, layers and motion data. From `rig/`, run `python tools/assemble.py` and `python tools/validate.py` and commit the regenerated outputs. Preview in Rig Studio and in game.
+- **Biomes, scenery, terrain and weather.** Follow [the world rig guide](world/README.md). Author data in `world/biomes/<id>/rig.json`, add reusable motifs to the shared renderer and register routes in `world/rig/master.json`. From `world/`, run `python3 tools/assemble.py` and commit the manifest. Check World Studio and the game, including biome transitions.
+- **Combat visuals, moves, projectiles and impacts.** Use [weapon moves](src/game/weapon-moves.js), [combat logic](src/game/combat.js) and [shared effects](src/game/effects.js), staged from the active rigs. Keep Rig Studio's Moves preview on the same code by rebuilding it with `rig/tools/assemble.py`.
+
+Reuse existing rigs, parts and effects first. If they cannot express a design, extend the shared workflow within the ticket's scope or flag the gap first. Flattened final art, separate renderers and fallback drawings are not accepted.
