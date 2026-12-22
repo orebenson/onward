@@ -94,6 +94,8 @@ def test_gate(frozen):
    only('frost_wyrm');wyrm=chars['frost_wyrm'];folder=assemble.root/'characters/frost_wyrm'
    shutil.rmtree(folder/'parts');shutil.copytree(home/'characters/dusk_wyrm/parts',folder/'parts')
    wyrm.update({k:copy.deepcopy(keep['dusk_wyrm'][k]) for k in ('parts','bones','draw_order','motion','prepare')})
+   for key in ('close','parents'):wyrm.pop(key,None)
+   wyrm['colossal'][1].pop('swap',None);shutil.rmtree(folder/'close',ignore_errors=True);(folder/'design.json').unlink(missing_ok=True)
    wyrm['combat']['height']=9;wyrm['points']={'tail':[112,150],'jaw':[150,110]}
    others={k:v for k,v in frozen.items() if k!='dusk_wyrm'};assemble.design_baseline=lambda:others
    failures,_=check_designs();assert len(failures)==2 and 'no recorded image inspection' in failures[0],failures
@@ -357,7 +359,7 @@ anatomy={
  'mountain_troll':{'leg_far','arm_far','leg_near','belly','head','arm_near'},
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
- 'frost_wyrm':{'spines','breast','jaw','tail'},
+ 'frost_wyrm':{'back','coil','flank','loop','breast','neck','throat','spines','skull','shelf','crest','maw','gular','jaw_far','jaw','tail','tail_mid','tail_tip','fan_low','fan_top','fan_mid','cuff'},
  'the_colossus':{'arm_far','boot_far','boot_near','cuirass','fist_far','crown','jaw','heart','arm_near','fist_near'},
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
@@ -521,10 +523,10 @@ for id,c in chars.items():
   if skin.getpixel(cheek):ImageDraw.floodfill(skin,cheek,128)
   check(skin.getpixel(tuple(c['ear_sample']))==128,'ear must join cheek without a closed outline')
  else:check(False,'set ear_sample and skin_sample in head texture coordinates')
- silhouette=head.getchannel('A').point(lambda a:255 if a>=128 else 0)
- check(abs(silhouette.getbbox()[3]-431)<=4,'chin height outside tolerance')
+ head_shape=head.getchannel('A').point(lambda a:255 if a>=128 else 0)
+ check(abs(head_shape.getbbox()[3]-431)<=4,'chin height outside tolerance')
  for y,edge in [(300,438),(350,431),(380,418),(400,401)]:
-  span=silhouette.crop((0,y,silhouette.width,y+1)).getbbox()
+  span=head_shape.crop((0,y,head_shape.width,y+1)).getbbox()
   check(span and abs(span[2]-edge)<=4,'cheek contour at row '+str(y))
  # Sample through the trim and the ink below it, independent of fabric colour.
  cuff=Image.open(parts/'sleeve_right.png')
