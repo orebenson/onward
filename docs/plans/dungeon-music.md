@@ -1,6 +1,6 @@
 # Dungeon music plan
 
-**Proposed (2026-12-22).** The [instruments](#instruments-mus-02) are built but not in play. The rest is a plan. Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
+**Explore and fight are built (2026-12-22)** in [MUS-03](#palettes-and-explore-and-fight-mus-03). The boss states are still a plan. Follows the [decisions](../game-design.md#dungeon-music) and keeps the engine from step 4d in `src/game/music.js`: bar scheduler, fight states, separate mutes. Every value is a placeholder to tune by the owner's ear.
 
 **Sound**
 
@@ -24,7 +24,7 @@
 
 Boss themes still come from the boss id, played in the region's key.
 
-**Palettes** · Nine region palettes replace the 12 area palettes. Each of today's areas maps to one, so music does not wait for the regions. New areas use their region's palette.
+**Palettes** · Nine region palettes replace the 12 area palettes. Each of today's areas maps to one, so music does not wait for the regions. New areas use their region's palette and need a line in `AREA_REGION`.
 
 | Region | Today's areas | Mode | Explore tempo | Colour |
 |---|---|---|---:|---|
@@ -91,7 +91,7 @@ All 72 combinations: no invalid samples, no clipped samples, none silent.
 
 ## Instruments (MUS-02)
 
-**Built (2026-12-22), not used in play.** In `src/game/music.js`: call `INSTRUMENTS[name](hz, t, dur, vol)` with the start on the audio clock and the length in seconds. `vol` is roughly the peak before the reverb and `MUSIC_VOL`. Nobody has listened, so every value is still to tune by ear.
+**Built (2026-12-22).** In `src/game/music.js`: call `INSTRUMENTS[name](hz, t, dur, vol)` with the start on the audio clock and the length in seconds. `vol` is roughly the peak before the reverb and `MUSIC_VOL`. Nobody has listened, so every value is still to tune by ear.
 
 | Instrument | Sound | Rings after `dur` | Voices | Peak, raw |
 |---|---|---:|---:|---|
@@ -109,7 +109,30 @@ Peaks are at `vol` 0.25, over three pitches each, with `node tests/bot.mjs music
 - **Mute** now cuts the sound inside the button press. Before, a pause delayed it until play resumed.
 - **Cost** in cloud Chromium, two runs: the idle reverb 3.7-3.8 ms/s (0.4 with nothing), all six playing 60 voices in 9 s about 26 ms/s.
 
-**For MUS-03**
+## Palettes, and explore and fight (MUS-03)
 
-- Making the shared set takes about 25 ms once in cloud Chromium. Do it on the first tap, not in the middle of a fight.
-- The fake audio contexts in `musicPlay` and `musicFixes` lack `createConvolver`, `createPeriodicWave`, `sampleRate`, `detune` and `Q`. Add them when play uses the instruments, because `musicTick` hides exceptions.
+**Built (2026-12-22).** Checked by numbers only, so levels and tunes are still to tune by ear in MUS-05.
+
+- **Explore** is a held drone, slow chords and up to six plucks per four bars. Two short tunes play, then one phrase rests, so the music repeats every 12 bars (35-58 s).
+- **Fight** is the same music with slow war drums, 6 beats per minute faster. Goblin Warcamp and Cinder Wastes also have one soft drum a bar while exploring.
+- **Mood.** Bandits has the lightest drone, the fastest tempo and a lute tune. Later regions use a heavier drone, darker scales, organ, bells or a rough low synth.
+- **Changing region** waits for the next four-bar phrase, up to 19 s. On the loop past 4 km, a fast walk can pass a whole 120 m area without hearing it. Every drone is on D or A, so any two regions share a note or a fifth, whatever order the route takes.
+- **Tempo** now changes on the bar line for every state, not in the middle of a bar.
+- **Drum click fixed.** The 0.8-0.9 peaks in the baseline were one loud sample at the start of some drum hits. The fix covers the boss states too, so no exception to the 0.8 limit is left.
+
+**Measured** with `node tests/bot.mjs musicRender` on a busy cloud machine, both versions back to back. Compare the columns, not the baseline table. Means over all palettes.
+
+| State | Peak, highest | RMS | Voices, most at once | Render ms/s | Scheduling ms/s |
+|---|---|---|---|---|---|
+| Explore, before | 0.15 | .030 | 7 | 7.8 | 0.27 |
+| Explore, now | 0.24 | .037 | 19 | 28.6 | 1.41 |
+| Fight, before | 0.36 | .038 | 8 | 10.5 | 0.36 |
+| Fight, now | 0.30 | .041 | 21 | 34.5 | 1.52 |
+
+Scheduling includes making the reverb once per clip, about 20 ms. In play that happens on the first frame with sound.
+
+**For MUS-04**
+
+- Boss states still use the step 4d sound, in the region's new key and slower tempo. `timbre`, `LAYERS`, `WAVE` and the `mVoice` and `mDrum` players exist only for them.
+- A state change waits for the bar line, up to 4.8 s in the Underworld and 6 s in its final stand. Check the kill cue does not feel late.
+- The step 4d test uses one boss. Sweep all boss themes against the 0.8 limit.
