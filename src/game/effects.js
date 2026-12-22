@@ -374,7 +374,7 @@ function drawKillFlash(c){
 const AMBIENT={"Emerald Meadows":["#e8ff7a",4,-6,12,1.6,1],"Blossom Vale":["#ffb3cf",-25,22,14,2.4,0],"Ember Woods":["#ff8a3a",6,-40,16,1.6,1],"Skullpike Camp":["#ffd061",38,-64,18,1.3,1],
   "Amber Reach":["#e8c88a",-35,2,14,1.4,0],"Stormbreak Coast":["#cfe8ff",-90,30,12,1.2,0],"Frostpeak":["#ffffff",-12,28,20,1.8,0],"Whalebone Bay":["#fff1e2",-34,18,16,1.6,0],"Jotun Hold":["#a9fff0",6,-12,16,1.6,1],"Siren Shallows":["#d8fff4",4,-24,14,2,1],
   "Mire Hollow":["#8cff9a",3,-8,10,2,1],"Toadstool Deep":["#9fffe0",5,-14,16,2,1],"Briarheart":["#ff9db0",-22,20,14,2.2,0],"The Sunken Crown":["#aef0ff",2,-30,12,2.2,0],"Twilight Grotto":["#c7a0ff",0,-10,12,1.8,1],"Gravemoor":["#c8f58a",9,-5,14,1.7,1],"Ossuary Deep":["#ffb054",3,-26,12,1.5,1],
-  "Starfall Expanse":["#fff6b0",-60,50,8,1.4,1],"Cinder Wastes":["#bdb5b0",-18,14,16,1.5,0],"Slagworks":["#ffc14d",10,-46,16,1.5,1],"The Hollow Sun":["#ffe08a",0,-14,12,1.8,1]};
+  "Starfall Expanse":["#fff6b0",-60,50,8,1.4,1],"Cinder Wastes":["#bdb5b0",-18,14,16,1.5,0],"Slagworks":["#ffc14d",10,-46,16,1.5,1],"The Hollow Sun":["#ffe08a",0,-14,12,1.8,1],"Asphodel Fields":["#f6ecff",-8,-10,14,1.7,1],"Pandemonium":["#ff6fb0",6,-30,14,1.5,1]};
 function drawAmbient(c){
   if(reducedEffects)return;
   const cfg=AMBIENT[biomeName()];if(!cfg)return;

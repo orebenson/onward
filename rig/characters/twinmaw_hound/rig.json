@@ -1,0 +1,24 @@
+{
+ "id": "twinmaw_hound",
+ "enemy": "small",
+ "combat": {"family": "twinmaw_hound", "style": "pounce", "unlock": 19000, "scale": 1.12, "health": 0.85, "speed": 1.45, "windup": 0.5, "recovery": 0.4, "cooldown": 0.95, "power": 0.95, "held": true},
+ "bones": {"tail": [58, 106], "hind_far": [96, 120], "fore_far": [138, 120], "neck_far": [130, 108], "jaw_far": [157.72892558768368, 59.62306660313927], "head_far": [147.8004041902813, 55.811864317596914], "body": [98, 120], "hind": [62, 122], "fore": [112, 120], "neck": [126, 114], "jaw": [169.37611636274235, 109.01816488159285], "head": [162.02265584111018, 99.25979317537073]},
+ "parts": {
+  "tail": {"bone": "tail", "size": [93, 97], "anchor": [74, 80], "rotation": 0},
+  "hind_far": {"bone": "hind_far", "size": [48, 91], "anchor": [29, 21], "rotation": 0},
+  "fore_far": {"bone": "fore_far", "size": [43, 93], "anchor": [16, 23], "rotation": 0},
+  "neck_far": {"bone": "neck_far", "size": [58, 92], "anchor": [24, 68], "rotation": 0},
+  "jaw_far": {"bone": "jaw_far", "size": [56, 37], "anchor": [11.728925587683676, 23.62306660313928], "rotation": 0},
+  "head_far": {"bone": "head_far", "size": [97, 51], "anchor": [42.80040419028131, 30.811864317596914], "rotation": 0},
+  "body": {"bone": "body", "size": [105, 61], "anchor": [49, 32], "rotation": 0},
+  "hind": {"bone": "hind", "size": [48, 91], "anchor": [31, 23], "rotation": 0},
+  "fore": {"bone": "fore", "size": [43, 93], "anchor": [18, 23], "rotation": 0},
+  "neck": {"bone": "neck", "size": [87, 76], "anchor": [36, 50], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [65, 29], "anchor": [13.376116362742351, 7.018164881592838], "rotation": 0},
+  "head": {"bone": "head", "size": [96, 77], "anchor": [28.02265584111018, 47.25979317537073], "rotation": 0}
+ },
+ "parents": {"tail": "body", "hind_far": "body", "fore_far": "body", "neck_far": "body", "jaw_far": "head_far", "head_far": "neck_far", "hind": "body", "fore": "body", "neck": "body", "jaw": "head", "head": "neck"},
+ "draw_order": ["tail", "hind_far", "fore_far", "neck_far", "jaw_far", "head_far", "body", "hind", "fore", "neck", "jaw", "head"],
+ "prepare": {"tail": -16, "hind_far": 14, "fore_far": -24, "body": -12, "hind": 14, "fore": -18, "neck_far": -16, "jaw_far": 26, "head_far": -8, "neck": -20, "jaw": 28, "head": 4},
+ "motion": {"tail": [5, 10, -20], "hind_far": [0, 28, 30], "fore_far": [0, -28, -50], "body": [0.8, 2.5, 6], "hind": [0, -28, 36], "fore": [0, 28, -42], "neck_far": [2, -4, 24], "jaw_far": [3, 6, 4], "head_far": [-2, 3, 10], "neck": [-1.5, 4, 8], "jaw": [1.5, 4, 10], "head": [1, -3, -8]}
+}

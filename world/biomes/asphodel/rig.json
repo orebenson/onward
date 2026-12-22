@@ -1,0 +1,109 @@
+{
+  "name": "Asphodel Fields",
+  "palette": [
+    "1e1d42",
+    "cf9fc4",
+    "7a6a9c",
+    "574e80",
+    "3d3966",
+    "211f42",
+    "625a90",
+    "f8ecdc",
+    "6e6894",
+    "dcd0e6",
+    "423e66",
+    "18172f"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "mist",
+        "mist",
+        "stars"
+      ],
+      "scale": 1.1,
+      "density": 0.8
+    },
+    "skyline": {
+      "parts": [
+        "sleepers",
+        "sleepers",
+        "terrace"
+      ],
+      "scale": 1.5,
+      "density": 1
+    },
+    "grove": {
+      "parts": [
+        "asphodel",
+        "handtree",
+        "weepinghead",
+        "asphodel",
+        "veilstones"
+      ],
+      "scale": 1.15,
+      "density": 0.9
+    },
+    "edge": {
+      "parts": [
+        "asphodels",
+        "asphodels",
+        "grass"
+      ],
+      "scale": 1,
+      "density": 0.95
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "sod"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "petals"
+      ],
+      "scale": 0.9,
+      "density": 0.6
+    }
+  },
+  "landmark": "gatehound",
+  "later": {
+    "palette": [
+      "2c1026",
+      "e0708a",
+      "8a4560",
+      "663250",
+      "48233e",
+      "280f26",
+      "7a3a56",
+      "ffe0cc",
+      "7c4a64",
+      "f0a8a8",
+      "4c2840",
+      "1c0b1a"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "handtree",
+          "weepinghead",
+          "veilstones",
+          "handtree",
+          "asphodel"
+        ],
+        "scale": 1.15,
+        "density": 0.92
+      }
+    }
+  },
+  "eclipse": 0.5
+}

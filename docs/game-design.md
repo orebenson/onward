@@ -47,6 +47,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
 - **Sunken Coast (2026-12-22, same).** Its new area is Siren Shallows. Its new foe is the Reef Nipper. Names can still change.
 - **Cinder Wastes (2026-12-22, same).** Its new area is Slagworks. Its new foes are the Soot Salamander, Slag Slinger and Kiln Golem. Names can still change.
+- **Underworld (2026-12-22, same).** Its new areas are Asphodel Fields and Pandemonium. Its new foes are the Twinmaw Hound, Dirge Moth, Pitfork Fiend, Gibbet Crawler and Gorge Devil. Names can still change.
 - **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.

@@ -21,7 +21,9 @@
     {"biome": "stormcoast", "length": 1000},
     {"biome": "sunken", "length": 1000},
     {"biome": "reef", "length": 1000},
-    {"biome": "slagworks", "length": 1000}
+    {"biome": "slagworks", "length": 1000},
+    {"biome": "asphodel", "length": 1000},
+    {"biome": "pandemonium", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -98,7 +100,9 @@
         "iceberg",
         "jotunfort",
         "wreckline",
-        "foundry"
+        "foundry",
+        "sleepers",
+        "pandemonium"
       ]
     },
     "grove": {
@@ -160,7 +164,18 @@
         "anvilstone",
         "chainpylon",
         "slagheap",
-        "greatcrucible"
+        "greatcrucible",
+        "asphodel",
+        "weepinghead",
+        "handtree",
+        "veilstones",
+        "gatehound",
+        "hangcages",
+        "soulscales",
+        "devilgate",
+        "brasstower",
+        "spikewheel",
+        "hornedthrone"
       ]
     },
     "edge": {
@@ -178,7 +193,9 @@
         "candles",
         "shrooms",
         "thorns",
-        "shells"
+        "shells",
+        "asphodels",
+        "spikes"
       ]
     },
     "body": {
