@@ -524,10 +524,43 @@ function death() {
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
   check(!S.graves.length && !S.graveId, "Starter kit left a grave");
+  const box = $("#toast").getBoundingClientRect();
+  check(box.left >= 0 && box.right <= innerWidth, "Death toast clipped: " + box.width);
   G.dist = 20; G.dead = 0;
   die();
   check(G.dist === 0, "Distance went below zero");
   return {fails:G.fails};
+}
+
+// GAME-04d: the marker prototype draws only when a fixture sets G.graveMarker.
+function graveMarker() {
+  const {check, step, until} = bot;
+  let drawn = [];
+  const fill = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function(text, ...rest) {
+    if (String(text).startsWith("GRAVE")) drawn.push(text);
+    return fill.call(this, text, ...rest);
+  };
+  const shown = () => { drawn = []; (bot.draw || render)(); return drawn.join(); }; // the runner throttles render
+  G.nextSpawn = G.nextBoss = Infinity;
+  until(() => G.hs === "home");
+  G.dist = 600;
+  S.graves = [{id:1,dist:900,gear:[]},{id:2,dist:700,gear:[]}]; S.graveId = 2;
+  check(shown() === "", "Marker drawn in normal play");
+  G.graveMarker = true;
+  check(shown() === "GRAVE 100 m ×2 ▶", "Stacked marker: " + drawn);
+  G.dist = 700; step();
+  check(shown() === "GRAVE " + Math.ceil(900-G.dist) + " m ▶", "Marker after the near grave: " + drawn);
+  G.dist = 900; step();
+  check(!S.graves.length && shown() === "", "Marker left after recovery");
+  // Leave a fight on screen for the screenshot.
+  G.toastT = 0; $("#toast").style.opacity = 0;
+  S.graves = [{id:3,dist:2150,gear:[]},{id:4,dist:2400,gear:[]}];
+  G.dist = 1900; G.enemies.push(makeEnemy(lvlHere(), false, "hollow_strider"));
+  until(() => G.enemies[0].atk);
+  const marker = shown();
+  check(marker === "GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
+  return {marker};
 }
 
 function gear() {
@@ -3518,7 +3551,7 @@ async function gearAudit(){
   return out;
 }
 
-const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
+const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, graveMarker};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

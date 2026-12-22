@@ -195,5 +195,10 @@ function hud(c){
     c.save();c.strokeStyle="#24162c";c.lineWidth=3;c.lineJoin="round";c.strokeText(label,W/2,43);
     c.fillStyle="#fff4cc";c.fillText(label,W/2,43);c.restore();
   }
+  if(G.graveMarker&&S.graves.length){ // GAME-04d fixture prototype: only the bot sets the flag, so it is off in play until selected
+    const n=S.graves.length,t="GRAVE "+Math.ceil(Math.min(...S.graves.map(g=>g.dist))-G.dist)+" m"+(n>1?" ×"+n:"")+" ▶";
+    c.font="400 11px 'Russo One',sans-serif";const tw=c.measureText(t).width+12;
+    c.fillStyle="#000a";c.fillRect(W-8-tw,48,tw,16);c.fillStyle="#ffdc92";c.fillText(t,W-8-tw/2,56.5); // right edge, ahead of the hero; above the toast and boss cues
+  }
   c.textBaseline="alphabetic";
 }
