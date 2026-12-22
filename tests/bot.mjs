@@ -4673,7 +4673,7 @@ function regionStatsCheck(){
   const bosses=Object.fromEntries(Object.entries(REGION_BOSSES).map(([at,id])=>[id,same(id,[+at,+at+3],true)]));
   check(bosses.iron_boar.startsWith(OPENING.bosses[500].join()+","),"First boss");
   const hp=id=>+bosses[id].split(",")[0];
-  check(hp("gale_chimera")===OPENING.bosses[1000][0]&&hp("ogre_brute")===200*REGION_GATE[0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
+  check(hp("gale_chimera")===OPENING.bosses[1000][0]&&hp("ogre_brute")===OPENING.bosses[2000][0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===Math.round(340*1.12*REGION_GATE[0]),"Boss row");
   G.dist=1500;
   const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
   check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
