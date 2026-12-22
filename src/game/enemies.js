@@ -19,6 +19,13 @@ const AREA_FOES={
   "Starfall Expanse":["sun_knight","fire_wisp","moon_duelist","hollow_strider"],
   "Cinder Wastes":["ash_reaver","fire_wisp","orc_warrior"],
   "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"]};
+// One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig, nor one of
+// the first four bosses, so nothing spoils a chapter or the approach to 2 km. Unlock distances still gate the boss version.
+const AREA_SIGNATURE={
+  "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Amber Reach":"dune_serpent",
+  "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Mire Hollow":"mire_king","The Sunken Crown":"reef_tyrant",
+  "Twilight Grotto":"prism_scorpion","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","The Hollow Sun":"eclipse_devourer"};
+const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 function biomeName(){ // the biome under the hero, on the same boundary as the world's colour blend
   if(typeof worldRig==="undefined")return null;
   return worldRig.biomes[Math.max(0,Math.floor((G.dist-worldRig.blend/2)/worldRig.length))%worldRig.biomes.length]?.name;
