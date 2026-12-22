@@ -33,6 +33,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `darkness` checks the world darkness curve and samples rendered sky brightness on four passes through the same meadow.
 - `escort` crosses 900 m and checks the Rime Guard and Rime Archer spawn together in melee and ranged formation.
 - `statTree` spends points, checks the point cap, unlock and relock refunds, the MAX multiplier, respec and undo.
+- `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
 - `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.
 - `boundaries` checks travel and combat at fixed stats across four kits and the 27th boss rollover.
 - `death` checks the 50 m penalty, boss reset, auto-spend of unspent points and the floor at 0 m.

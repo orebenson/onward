@@ -3,6 +3,12 @@
 /* ============ UI: stats ============ */
 const GLOW=4000,glowAt={}; // ms an unlocked row glows; not saved
 const names=a=>a.slice(0,2).map(s=>s.name).join(", ")+(a.length>2?" +"+(a.length-2):"");
+// Fewest points that open a locked row. Keyed by stat, so a prerequisite shared by two branches is paid once.
+function unlockCost(s){
+  const need={},walk=r=>{for(const[k,n]of Object.entries(r.req||{}))if((S.stats[k]||0)<n){need[k]=Math.max(need[k]||0,n);walk(STAT[k])}};
+  walk(s);
+  return Object.entries(need).reduce((t,[k,n])=>t+n-(S.stats[k]||0),0);
+}
 function renderStats(){
   const{found,lost}=enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
   const now=Date.now();
@@ -26,21 +32,20 @@ function renderStats(){
   // Special moves stay pinned on top (owner, 2026-12-19) so new unlocks never push them out of thumb reach: usable ones
   // first, then the rest of the moves, then the other stats newest first.
   const order=[...S.order].reverse().filter(id=>STAT[id].kind!=="base"),mvs=order.filter(id=>STAT[id].kind==="move");
-  // Locked rows show only the frontier (every prerequisite stat already open) so the list hints at more without listing the whole tree.
-  const lockRow=s=>`<div class="row lk${s.kind==="move"?" sp":""}"><div class="ic"><b>${s.ic}</b></div><div class="nm">???<small>${Object.entries(s.req).map(([k,n])=>{const c=Math.min(S.stats[k]||0,n);return`<span class="${c>=n?"met":""}">${STAT[k].name} ${c}/${n}</span>`}).join(" · ")}</small></div><div class="lock">🔒</div></div>`;
-  const lockedMv=STATS.filter(s=>s.kind==="move"&&milestoneMet(s)&&!unlocked(s));
+  // Locked stats show only the frontier (every prerequisite stat already open) so the list hints at more without listing the whole tree.
+  const lockRow=([s,cost])=>`<div class="row lk${s.kind==="move"?" sp":""}"><div class="ic"><b>${s.ic}</b></div><div class="nm">???<small>${Object.entries(s.req).map(([k,n])=>{const c=Math.min(S.stats[k]||0,n);return`<span class="${c>=n?"met":""}">${STAT[k].name} ${c}/${n}</span>`}).join(" · ")} · <b>${cost} pt${cost>1?"s":""}</b></small></div><div class="lock">🔒</div></div>`;
   // Every locked special still shows, greyed and tagged, so players know there is a move to chase (owner, 2026-12-20), but below the unlocked rows.
   for(const id of[...mvs.filter(id=>S.stats[id]>0),...mvs.filter(id=>!(S.stats[id]>0))])h+=row(STAT[id]);
   for(const id of order.filter(id=>STAT[id].kind!=="move"))h+=row(STAT[id]);
   for(const s of STATS)if(s.kind==="base")h+=row(s);
-  for(const s of lockedMv)h+=lockRow(s); // every locked row sits below every unlocked one (owner, 2026-12-21)
-  const next=STATS.filter(s=>!unlocked(s)&&Object.keys(s.req).every(k=>S.order.includes(k)));
-  const nextRest=next.filter(s=>s.kind!=="move");
-  for(const s of nextRest)h+=lockRow(s);
-  const hid=STATS.filter(milestoneMet).length-S.order.length-nextRest.length-lockedMv.length;
+  // Every locked row sits below every unlocked one (owner, 2026-12-21), nearest first; the stable sort keeps table order on ties.
+  const locked=STATS.filter(s=>milestoneMet(s)&&!unlocked(s)&&(s.kind==="move"||Object.keys(s.req).every(k=>S.order.includes(k))))
+    .map(s=>[s,unlockCost(s)]).sort((a,b)=>a[1]-b[1]);
+  for(const l of locked)h+=lockRow(l);
+  const hid=STATS.filter(milestoneMet).length-S.order.length-locked.length;
   if(hid>0)h+=`<div class="empty">+${hid} more to discover</div>`;
   h+=`<div class="empty">Stats are free to reallocate any time. Stuck on a boss? Rebuild.</div>`;
-  const pg=$("#stats");pg.innerHTML=h;if(found.length)pg.scrollTop=0;save();
+  const pg=$("#stats");pg.innerHTML=h;save();
 }
 // x1 / x5 / MAX buys or refunds several points per tap; holding a +/- button repeats it (the list is long).
 // RESPEC keeps one undo snapshot until the next manual change, so a mis-tap costs nothing.
@@ -49,7 +54,9 @@ function step(id,d){
   const s=STAT[id],v=S.stats[id];let n=mult==="max"?99:mult;
   n=d>0?Math.min(n,free(),s.cap-v):Math.min(n,v);
   if(n<=0)return false;
-  S.stats[id]+=d*n;undoSnap=null;renderStats();return true;
+  // An unlock or relock adds or removes rows above; scroll by the same amount so the button stays under the thumb.
+  const pg=$("#stats"),top=()=>pg.querySelector(`[data-s=${id}][data-d="${d}"]`).offsetTop,was=top();
+  S.stats[id]+=d*n;undoSnap=null;renderStats();pg.scrollTop+=top()-was;return true;
 }
 const holdStop=()=>{clearTimeout(holdT);clearInterval(holdI)};
 $("#stats").addEventListener("pointerdown",e=>{
