@@ -117,13 +117,14 @@ function openingReward(e){
   else save();
   return true;
 }
-const FORESHADOW_FROM=12000;
+// The first family shows up 2.5 km before the chapter. A hero who already won in it keeps seeing it wherever they stand.
+const FORESHADOW_FROM=23000,foreshadowed=()=>S.chapter.cleared>0||Math.max(S.best||0,G.dist)>=FORESHADOW_FROM;
 function chapterVisible(slot,id){
   const piece=chapterPiece(slot,id);
   if(!piece)return true;
   if(!piece.released||practice)return false;
   if(!locked(slot,id))return true;
-  if(piece.foreshadow)return piece.world===1?Math.max(S.best||0,G.dist)>=FORESHADOW_FROM:S.chapter.cleared>=(piece.world-1)*4;
+  if(piece.foreshadow)return piece.world===1?foreshadowed():S.chapter.cleared>=(piece.world-1)*4;
   return S.chapter.cleared>=piece.world*4;
 }
 function dropGear(boss,x=HX+120){
@@ -271,7 +272,7 @@ function chapterPrice(slot,id){
   const p=chapterPiece(slot,id);
   if(!p?.released||practice||!chapterAvailable(slot+"|"+id))return 0;
   const {cycle,slot:index}=chapterProgress();
-  const open=p.world===1?Math.max(S.best||0,G.dist)>=FORESHADOW_FROM:cycle>0||index>=(p.world-1)*4;
+  const open=p.world===1?foreshadowed():cycle>0||index>=(p.world-1)*4;
   if(!open)return 0;
   if(slot==="weapon")return p.ordinal===1?6:0;
   return slot==="armour"?[0,4,6,8][p.ordinal]||0:0;

@@ -12,7 +12,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 ### Endgame expansion — approved direction
 
-Five blocks are playable through 24 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](plans/endgame-expansion.md#agent-handoff-after-r5), [playtest response](archive/completed-tickets.md#playtest-response) and [enemy art rework](plans/enemy-art.md#full-enemy-and-boss-art-rework). See the [delivery order](STATUS.md) and [acceptance checks](tickets.md#how-to-take-one-ticket). This governs new endgame content only. How it fits the new [regions](#regions-and-fixed-enemy-stats) is [Open](#open).
+Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and repeat cycles remain. See the [R5 handoff](plans/endgame-expansion.md#agent-handoff-after-r5), [playtest response](archive/completed-tickets.md#playtest-response) and [enemy art rework](plans/enemy-art.md#full-enemy-and-boss-art-rework). See the [delivery order](STATUS.md) and [acceptance checks](tickets.md#how-to-take-one-ticket). This governs new endgame content only. How it fits the new [regions](#regions-and-fixed-enemy-stats) is [Open](#open).
 
 - Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Keep 13 greater enemies, 10 recurring Lesser Colossals, eight named World encounters and one ultimate boss in the completed chapter. Follow the [approved creature budget](#approved-creature-budget). Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
 - Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
@@ -22,7 +22,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 
 ### Regions and fixed enemy stats
 
-**Decided (owner, 2026-12-22).** Fixed stats, areas, enemy pools and bosses are built for the first 4 km, the rest is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
+**Decided (owner, 2026-12-22).** Fixed stats, areas, enemy pools and bosses are built for the first 4 km, and fixed stats for the World boss chapter. The road between is not. Plan and tickets: [region rework plan](plans/region-rework.md#region-rework-plan) and [REG queue](tickets.md#region-rework-queue).
 
 - **Fixed stats.** Each enemy type has its own fixed health, damage and XP. No level, depth curve, early ease, route tier or adaptive scaling, and no random ±10% on health or damage. This reverses the 2026-12-21 choice of uncapped adaptive scaling.
 - **One forward road.** Near-endless, never replayable levels. Areas may be added or changed freely.
@@ -31,7 +31,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Death** sets the hero back 250 m (owner, 2026-12-22: halved from 500 m). Replaying it gives XP.
 - **Strong builds** may one-hit a region. That is a reward, not a fault.
 - **Buffs** are elite spice only, never the difficulty curve.
-- **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9.
+- **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
@@ -221,6 +221,12 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** stand at 0.5, 1, 2, 2.5, 3 and 4 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). Past 4 km there is one every 500 m, taking turns through the other 21 bosses in unlock order. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
+  - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
+  - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
+  - Greater enemies stand by distance: 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
+  - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.
+  - An old save with a chapter boss still waiting fights it where it stands, at its old strength. After that it meets ordinary bosses until 25.5 km, where the chapter goes on from its next boss. Wins, marks, gear and moves stay.
 - **Stamina tuning.** Six segments hold 120 points. Accepted attacks spend 20, including misses and lunges. After 0.4 s without a swing, 44 points return per second. Respawning or starting a practice round refills the bar.
 - **Flurry numbers (placeholders).** Flurry opens at Strength 2 and Vitality 2, five points in all, so a new hero can learn it from level 3. Attacks cost no stamina for 3 s, plus 0.5 s per rank up to 5 s. The cooldown is 14 s, plus 2 s per rank up to 22 s, before cooldown stats. It starts when the window ends. Damage, swing speed and dodge are unchanged. Like every special, casting it interrupts a breakable boss cast.
 - **Stamina readability (GAME-03b trial).** A white mark on the ATTACK bar shows what the next swing costs, so it moves with weapon and armour discounts and between openers and chained swings. When the hero cannot pay, the button dims and the bar turns amber. During Flurry the bar is solid gold with no mark, even if stamina is empty. DODGE dims while it is hopping or resting. Compared at 390×844: the mark alone does not show Flurry and dimming alone does not show how far the next swing is, so both are kept. Costs and recovery are unchanged.
