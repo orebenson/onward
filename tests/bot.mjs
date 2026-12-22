@@ -74,8 +74,9 @@ function install(seed) {
     };
     // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
     // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
+    // "flurry" taps every frame with a full bar. hz is the frame rate: at 30 a short interval can round away.
     // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges.
-    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,seed})=>{
+    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,hz=30,seed})=>{
       let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
       Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
         hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
@@ -86,7 +87,7 @@ function install(seed) {
       for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
       const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
       G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0;
-      for(;frame<30*LIMIT&&foes.some(e=>!e.dead);frame++){
+      for(;frame<hz*LIMIT&&foes.some(e=>!e.dead);frame++){
         const e=heroTarget();
         if(e&&e.x-HX<=heroReach(e)){
           start??=G.t;
@@ -98,9 +99,10 @@ function install(seed) {
             if(f.hits!==beat||f.hit!==step){beat=f.hits;step=f.hit;slip=beats++%dodgeEvery===0}
             if(slip)dodgeTap();
           }
-          if(frame%6===0&&!(policy==="string"&&holding))attackTap();
+          if(policy==="flurry"){G.stamina=STAMINA_MAX;attackTap()}
+          else if(frame%(hz/5)===0&&!(policy==="string"&&holding))attackTap();
         }
-        G.hp=stats.maxHp;G.dist=dist;update(1/30);
+        G.hp=stats.maxHp;G.dist=dist;update(1/hz);
         if(!fell&&taken>=stats.maxHp)fell=G.t-start; // HP refills, so record when this hero would have died
       }
       check(!G.dead&&start!==null,"Broken fight "+rig);
@@ -359,7 +361,7 @@ async function contactClock() {
   rigDraw = (c,x,y,k,L,o) => rig(c,x,y,k,L,L === S.look && o.weaponTip ? {...o,weaponTip:p=>{tip = p; o.weaponTip(p)}} : o);
   for (let i=0;i<14;i++) {
     if (i === 6) { G.hitDone = true; G.lastTap = -9; attackTap(); check(G.blendPose !== null,"Chain lost its blend"); }
-    G.swT += .015; G.atkAnim = clamp(G.swT/Math.min(.28,G.exchangeInterval*.8),.01,1); tip = null;
+    G.swT += .015; G.atkAnim = clamp(G.swT/G.exchangeInterval,.01,1); tip = null;
     render();
     const want = lane.transformPoint(tip), got = heroTip(G.atkAnim);
     check(near(want.x,got.x,.05) && near(want.y,got.y,.05),"Hero sample left the drawing "+[i,want.x,got.x]);
@@ -4051,6 +4053,53 @@ async function freshRun({name,fast}){
   return out;
 }
 
+// Attack-interval bonuses apply in full: the swing, its contact, the recovery and the next accepted tap all scale together.
+async function attackSpeed(){
+  const {check}=bot,round=x=>+x.toFixed(3),out={swing:{},gear:{}};
+  const {BARE}=bot.duel();
+  const hz=2000,dt=1/hz,none=Object.keys(ARMOUR_COMBAT).find(id=>ARMOUR_COMBAT[id].interval===undefined);
+  // Mash one full string at a foe that never dies or acts. Times are the hero's own clock, with impact pauses left out.
+  const string=(look,mod=null)=>{
+    S.look={...BARE,...look};stats=calc();
+    Object.assign(G,{t:10,hs:"home",hx:HX,combo:0,chainT:0,lastTap:-9,hitDone:true,atkAnim:0,swT:0,dodgeT:-9,lunge:0,mod,lift:0,hurt:0,form:null,flurry:null,enemies:[],shots:[],cd:{},counterT:0});
+    G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.exchangeInterval=G.blendPose=G.blendRot=undefined;
+    const e=makeEnemy(lvlHere(),false,"ghoul");e.x=HX+40;e.unyielding=true;G.enemies=[e];
+    const taps=[],hits=[];let end=0,done=true;
+    for(let i=0;i<hz*3&&!end;i++){
+      e.hp=e.maxHp=1e9;e.ko=e.atk=0;G.stamina=STAMINA_MAX;
+      if(taps.length<3){const last=G.lastTap;attackTap();if(G.lastTap!==last){taps.push(G.t);done=false}}
+      G.t+=dt;heroCombat(e,dt);
+      if(!done&&G.hitDone){done=true;hits.push(G.t)}
+      if(taps.length===3&&G.hs==="home")end=G.t;
+    }
+    check(end&&hits.length===3,"Unfinished string "+JSON.stringify(look));
+    return {gaps:[taps[1]-taps[0],taps[2]-taps[1]],hits:hits.map((t,i)=>t-taps[i]),last:end-taps[2]};
+  };
+  const pace=(a,b,k,name)=>{
+    const from=[...a.gaps,...a.hits,a.last],to=[...b.gaps,...b.hits,b.last];
+    from.forEach((t,i)=>check(Math.abs(to[i]-t*k)<=2.5*dt,name+" part "+i+" took "+round(to[i])+" s, expected "+round(t*k)));
+  };
+  // The rule alone, on the starter sword, so reach and choreography stay the same.
+  const rule=WEAPON_COMBAT.samurai,plain=string({armour:none});
+  for(const k of [.88,1.25]){
+    rule.interval=k;const t=string({armour:none});delete rule.interval;
+    pace(plain,t,k,"Interval "+k);out.swing[k]={gaps:t.gaps.map(round),finisher:round(t.last)};
+  }
+  out.swing[1]={gaps:plain.gaps.map(round),finisher:round(plain.last)};
+  // Armour stacks with the weapon, and Chill slows swings as its message says.
+  rule.interval=.88;ARMOUR_COMBAT[none].interval=1.12;pace(plain,string({armour:none}),.88*1.12,"Weapon and armour");delete rule.interval;delete ARMOUR_COMBAT[none].interval;
+  pace(plain,string({armour:none},"chill"),1.2,"Chill");
+  // Every tooltip that gives an interval percentage states the real one, and every interval is mentioned.
+  for(const [id,p] of [...Object.entries(WEAPON_COMBAT),...Object.entries(ARMOUR_COMBAT)]){
+    const m=/(\d+)% (shorter|longer|slower)(?: attack)?(?: interval)?/.exec(p.note),k=p.interval??1;
+    if(m)check(Math.abs(1+(m[2]==="shorter"?-1:1)*m[1]/100-k)<1e-9,"False tooltip "+id+": "+p.note);
+    else check(k===1||/quick/.test(p.note)&&k<1,"Interval missing from tooltip "+id);
+    if(k!==1)out.gear[id]=k;
+  }
+  out.gear=Object.keys(out.gear).length;
+  return out;
+}
+
 // GAME-06a: the same seeded fights with different gear and stats. Measures only; it changes no rule or saved item.
 async function gearAudit(){
   const {check}=bot;
@@ -4144,8 +4193,15 @@ async function gearAudit(){
   Object.assign(gearCache,kept);
   // The interval rule alone: the same sword and boss with the quickest and slowest interval in the tables.
   const rule=WEAPON_COMBAT.samurai,had=rule.interval;
-  const same=[.88,1.25].map(i=>{rule.interval=i;equip(lvl,even);return JSON.stringify(fight({dist,rig:boss,boss:true}))});
-  rule.interval=had;out.intervalMatters=same[0]!==same[1];
+  // "flurry" is the boss with free swings and a tap every frame, so nothing but the swing sets the pace.
+  out.interval=Object.fromEntries([.88,1,1.25].map(i=>{
+    rule.interval=i;equip(lvl,even);
+    const s=o=>round(fight({dist,rig:boss,boss:true,hz:120,...o}).ttk);
+    return [i,{boss:s(),bossString:s({policy:"string"}),pack:s({rig:"ghoul",boss:false,count:3}),flurry:s({policy:"flurry"})}];
+  }));
+  rule.interval=had;
+  const [fast,base,slow]=[.88,1,1.25].map(i=>out.interval[i]);
+  check(fast.flurry<base.flurry&&base.flurry<slow.flurry,"Attack interval does not change free-swing fights "+JSON.stringify(out.interval));
   return out;
 }
 
@@ -4500,6 +4556,7 @@ async function regions(page,base){
 }
 // One per line, so parallel tickets merge cleanly.
 const cases = {
+  attackSpeed,
   perkTrial,
   gearAudit,
   giantSwords,
