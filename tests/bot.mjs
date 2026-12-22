@@ -436,10 +436,11 @@ function moveOrder() {
   // Tempest needs Whirlwind 4 and Barrage 4: their shared Rhythm and Luck requirements count once.
   const want = {luck:10, str:8, crit:4, fury:3, rhythm:6, finisher:4, vit:4, tempo:4, whirlwind:4, barrage:4};
   check(unlockCost(STAT.tempest) === Object.values(want).reduce((a, b) => a + b), "Shared prerequisites: " + unlockCost(STAT.tempest));
-  // Locked rows hide their names, so identify them by the requirement line. Five rows tie at 8 points and keep table order.
+  // Locked rows hide their names, so identify them by the requirement line. Flurry is nearest at 4 points; five rows then tie at 8 and keep table order.
   const line = r => r.querySelector("small").textContent.replace(/ · \d+ pts?$/, "");
   const tie = [STAT.crit, STAT.guard, STAT.plunder, STAT.stride, STAT.blackhole].map(s => Object.entries(s.req).map(([k, n]) => `${STAT[k].name} 0/${n}`).join(" · "));
-  check(locked().slice(0, 5).map(line).join() === tie.join() && locked()[4].classList.contains("sp"), "Unstable ties " + locked().slice(0, 5).map(line));
+  check(costs()[0] === 4 && locked()[0].classList.contains("sp"), "Flurry not nearest " + costs());
+  check(locked().slice(1, 6).map(line).join() === tie.join() && locked()[5].classList.contains("sp"), "Unstable ties " + locked().slice(1, 6).map(line));
   check(!pg.textContent.includes("Sunder 0/3"), "Future milestone shown");
   Object.assign(S.stats, {str:10, luck:4, crit:4, execute:4, sunder:3}); renderStats();
   sorted("Spent");
@@ -1954,6 +1955,53 @@ async function royalGuard(){
   $("#respec").click();check(!stats.moves.royalguard,"Respec");
   chapterPiece("armour",id).released=false;
   return {cd,counter:guard.dmg};
+}
+
+function flurry(){
+  const {check,step,until,tap}=bot,wait=()=>until(()=>G.hitDone&&G.t-G.lastTap>=TAP_GAP);
+  G.nextSpawn=400;until(()=>G.hs==="home");
+  S.lvl=30;Object.assign(S.stats,{str:2,vit:1});renderStats();
+  check(!unlocked(STAT.flurry),"Premature flurry");
+  $("button[data-s=vit][data-d='1']").click();$("button[data-s=flurry][data-d='1']").click();
+  check(stats.moves.flurry===1,"Cannot learn");
+  // Cast on an empty bar: the button, the cost and the spend all read the same zero.
+  const dmg=stats.dmg,tired=()=>$("#atk").classList.contains("tired"),bar=$("#stamina");
+  G.stamina=0;G.lastTap=G.t;step();G.stamina=0;step();check(tired(),"Empty bar not tired");
+  G.inv=0;tap("#stats [data-mv=flurry]");
+  check(G.flurry?.t===3&&G.inv<=0&&G.buff<=0&&stats.dmg===dmg,"Cast");
+  G.lastTap=G.t-TAP_GAP;step();check(!tired()&&bar.dataset.cost==="0","HUD ignored flurry");
+  let swings=0,most=0;const seen=new Set();
+  while(G.flurry){
+    const before=G.stamina,at=G.lastTap;tap("#atk");
+    if(G.lastTap>at){swings++;seen.add(G.combo);check(G.stamina===before,"Free swing charged")}
+    most=Math.max(most,G.stamina);step();
+    if(G.flurry)check(G.cd.flurry===moveCd("flurry"),"Cooldown ran during the window");
+  }
+  check(swings>=6&&seen.size===3&&most<ATTACK_COST,"Swings "+swings+" combo "+seen.size+" stamina "+most);
+  // The last free swing finishes unpaid, and the next one is refused.
+  check(attackCost()===ATTACK_COST,"Cost after expiry");step();check(tired(),"Not tired after expiry");
+  wait();const last=G.lastTap,left=G.stamina;tap("#atk");check(G.lastTap===last&&G.stamina===left,"Free swing after expiry");
+  // Dodge stays free of stamina and keeps its own window; pause holds the timer.
+  until(()=>G.hs==="home");G.cd.flurry=0;useMove("flurry");const w=G.flurry;
+  useMove("flurry");check(G.flurry===w,"Recast during window");
+  $("#pause").onclick();step(30);check(w.t===w.life,"Ran while paused");$("#pause").onclick();
+  tap("#dodge");check(G.dodgeT===DODGE_T&&G.inv===DODGE_T,"Dodge changed");step();
+  // Weapon and armour discounts never push the cost below zero, and return afterwards.
+  G.chainT=0;const look={...S.look},costs=[];
+  for(const [weapon,armour] of [["scale_knife",look.armour],["scale_knife","feathercoil"],[look.weapon,"gale_viper"]]){
+    Object.assign(S.look,{weapon,armour});check(attackCost()===0,"Discounted flurry "+attackCost());
+    const f=G.flurry;G.flurry=null;costs.push(attackCost());G.flurry=f;
+  }
+  check(costs.join()==="12,8,15","Discounts "+costs);Object.assign(S.look,look);
+  // Ranks lengthen the window and the wait; death and respec end it.
+  const cds=[],lives=[];
+  for(let r=1;r<=5;r++){S.stats.flurry=r;stats=calc();fireMove("flurry",r);lives.push(G.flurry.t);cds.push(moveCd("flurry"))}
+  check(lives.every((v,i)=>!i||v>lives[i-1])&&cds.every((v,i)=>!i||v>cds[i-1]),"Ranks "+lives+" / "+cds);
+  $("#respec").click();check(!stats.moves.flurry&&!G.flurry&&attackCost()===ATTACK_COST,"Respec");
+  $("#respec").click();check(stats.moves.flurry===5&&!G.flurry&&G.cd.flurry>0,"Undo");
+  fireMove("flurry",1);die();check(!G.flurry,"Death");
+  until(()=>!G.dead&&G.hs==="home");G.cd.flurry=0;useMove("flurry");step(40); // leave the live tell on screen
+  return {swings,lives,cds,costs};
 }
 
 async function iceMantle(){
@@ -3518,7 +3566,7 @@ async function gearAudit(){
   return out;
 }
 
-const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
+const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery, flurry};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.

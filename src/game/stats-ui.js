@@ -11,6 +11,7 @@ function unlockCost(s){
 }
 function renderStats(){
   const{found,lost}=enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
+  if(!stats.moves.flurry)G.flurry=null; // unlearning it ends the free swings
   const now=Date.now();
   if(found.length){
     for(const s of found)glowAt[s.id]=now;

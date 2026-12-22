@@ -92,6 +92,19 @@ function render(){
     c.fillStyle="#ffcf6a44";c.beginPath();c.arc(0,0,58,-Math.PI*.42*f,Math.PI*.42*f);c.lineTo(0,0);c.fill();
     c.restore();
   }
+  if(G.flurry&&!ink){
+    // Wind streaks trail the hero; the ring at the feet drains with the time left.
+    c.save();c.lineCap="round";
+    for(const [ink,w] of [["#5a3a10",8],["#ffe96a",4.5]]){ // dark edge first, so the yellow reads on bright skies
+      c.strokeStyle=ink;c.lineWidth=w;
+      for(let i=0;i<5;i++){
+        const q=reducedEffects?.3:(G.t*2.6+i*.37)%1,sx=hx-30-40*q,sy=hy-14-i*17;
+        c.globalAlpha=1-q;c.beginPath();c.moveTo(sx,sy);c.lineTo(sx-30,sy);c.stroke();
+      }
+      c.globalAlpha=1;c.beginPath();c.ellipse(hx,GY-8,48,10,0,-Math.PI/2,-Math.PI/2+TAU*G.flurry.t/G.flurry.life);c.stroke();
+    }
+    c.restore();
+  }
   if(G.webT>0&&!ink){
     c.save();c.translate(hx,GY-4);c.globalAlpha=Math.min(1,G.webT*2)*.85;
     c.strokeStyle="#e8e2ff";c.lineWidth=2;
