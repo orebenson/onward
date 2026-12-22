@@ -78,6 +78,7 @@ function dodgeTap(){
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
 function attackCost(){
+  if(G.flurry)return 0; // before the discounts, so none can take the cost below zero
   const opener=G.chainT<=0||G.combo===2;
   const base=opener?WEAPON_COMBAT[S.look.weapon]?.openerCost??ATTACK_COST:ATTACK_COST;
   if(opener&&S.look.armour==="feathercoil")return base-4;
@@ -314,6 +315,7 @@ const MOVES={
   dawnshield:{m:1,t:"DAWN SHIELD"},
   royalguard:{m:1,t:"ROYAL GUARD"},
   icemantle:{m:0,t:"ICE MANTLE"},
+  flurry:{m:0,t:"FLURRY"},
   rootchoir:{m:1.5,t:"ROOT CHOIR"},
   threadcutter:{m:1.2,a:1,arcs:2,t:"THREAD CUTTER"},
   serpentwake:{m:1.8,a:1,returnTime:.42,t:"SERPENT WAKE"},
@@ -325,7 +327,8 @@ const MOVES={
   timeslip:{m:1.2,inv:2,slow:1,t:"TIME SLIP"},cataclysm:{a:1,m:2,hp:.06,ko:50,t:"CATACLYSM",s:1},storm:{a:1,m:5,slow:1,ko:60,t:"STORM",s:1,big:1}};
 // Moves are tapped in the STATS list. Each has its own cooldown (stronger moves wait longer, shortened by the same
 // cooldown stats as before); G.cd holds seconds left per move and is not saved.
-const moveCd=id=>(id==="tempest"?14:5+2*MOVES[id].m)*stats.moveCooldown/3;
+// Flurry waits longer per rank, so a longer window stays a burst.
+const moveCd=id=>(id==="tempest"?14:id==="flurry"?12+2*stats.moves.flurry:5+2*MOVES[id].m)*stats.moveCooldown/3;
 // Forms are encounter-local. Only an accepted player cast can start one.
 // Keep the current encounter references out of the campaign save.
 function startForm(){
@@ -415,6 +418,10 @@ function fireMove(id,L,landing=false){
   if(id==="icemantle"){
     G.iceT=2+.5*(L-1);
     toast(M.t,"#9fefff");sfx("bell");return;
+  }
+  if(id==="flurry"){
+    const life=3+.5*(L-1);G.flurry={t:life,life};
+    floatText(G.hx,GY-heroLift()-120,M.t,"#ffe96a",true);toast(M.t,"#ffe96a");sfx("bell");return;
   }
   const base=stats.dmg*M.m*(1+.3*(L-1));
   floatText(W/2,GY-130,M.t,"#ff9a3a",true);toast(M.t+"!","#ff9a3a");sfx(M.s?"slam":"crit");

@@ -5,6 +5,7 @@ const GLOW=4000,glowAt={}; // ms an unlocked row glows; not saved
 const names=a=>a.slice(0,2).map(s=>s.name).join(", ")+(a.length>2?" +"+(a.length-2):"");
 function renderStats(){
   const{found,lost}=enforceUnlocks();stats=calc();G.hp=Math.min(G.hp,stats.maxHp);
+  if(!stats.moves.flurry)G.flurry=null; // unlearning it ends the free swings
   const now=Date.now();
   if(found.length){
     for(const s of found)glowAt[s.id]=now;
