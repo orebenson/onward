@@ -112,9 +112,37 @@ const RANK=48; // extra reach for a melee foe standing behind another, so a pack
 const PILE_WAIT=45; // melee foes wait this far behind their spot and step in to swing
 const HOP_T=.4,HOP_V=300,HOP_REST=2.6,HOP_MAX=2; // shooter retreat hop: duration, speed, rest, and hops per shooter (unlimited hops made a chase take 10 to 20 s in bot runs)
 const ranged=e=>e.style==="arrow"||e.style==="spell";
+// Regions (owner, 2026-12-22): every type has one fixed health, damage and XP, whatever the hero's level or the metre it
+// stands on. A row is for a type with multipliers of 1. `foes` are the types at home there: they keep that row in later
+// regions, as fodder. A type met before its home, or without one yet, takes the row it stands in.
+const REGIONS=[
+  {name:"Bandits",end:2000,hp:200,dmg:12,xp:40,foes:["burrhog","bandit_raider","briar_warden","bandit_assassin","bandit_marksman","bandit_bruiser"]},
+  {name:"Goblin Warcamp",end:4000,hp:340,dmg:24,xp:55,foes:["goblin_scout","goblin_archer","goblin_shaman","orc_warrior","goblin_sapper","goblin_outrider"]}];
+// The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
+// fodder. `large` is the area's large foe (owner: weaker here only). `other` is for types that REG-03 moves out of this
+// kilometre: a Raider's values times their own multipliers, because a level 5 hero cannot fight a full region row.
+const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},other:[16,2,12],large:[16,2,15],boss:[320,14,250]};
+const REGION_BOSS=[5,2.2,25]; // times the row and the boss's own multipliers
+// Fixed [health, damage, XP] of a type at a distance, or null past the last region. kind is "boss", "large" or nothing.
+function regionStats(id,p,at,kind){
+  const boss=kind==="boss",early=at<OPENING.end;
+  if(boss)at=Math.floor(at/500)*500-1; // the boss on a boundary closes the region behind it
+  const here=REGIONS.findIndex(r=>at<r.end);
+  if(here<0)return null;
+  if(!boss&&OPENING.foes[id])return OPENING.foes[id];
+  const times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
+  if(early)return boss?OPENING.boss:kind==="large"?OPENING.large:times(OPENING.other,[1,1,1]);
+  const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
+  return times([row.hp,row.dmg,row.xp],boss?REGION_BOSS:[1,1,1]);
+}
+// Where Practice and Rig Studio meet a type: its home region, or a boss's own crossing. Infinity means it has no fixed stats yet.
+function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))?.end??Infinity)-1}
+// Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
+// Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
+const OLD_SHIFT=2000;
+const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:G.dist-OLD_SHIFT;
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
-// grow faster than the level roll, so a build has to keep improving. Zero up to about 1 km, so the early game is unchanged.
-const EASE_LO=.45,EASE_END=900;
+// grow faster than the level roll, so a build has to keep improving.
 const depthHp=d=>1+Math.pow(Math.max(0,d-500)/1100,1.5),depthDmg=d=>1+Math.pow(Math.max(0,d-500)/3000,1.3);
 // Counter-archetypes (difficulty plan step 3): stats alone should not answer every foe. Armour takes a flat bite out of every
 // hit, so a few big hits (finisher, crit, specials) beat many small ones; bruisers hit for a share of max HP, so stacking
@@ -134,7 +162,7 @@ function addAffixes(e){
   if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
 }
 function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);if(RIG.chars[foe.rig].motion)foe.size*=.85}
-const ADAPT_FROM=1500,ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
+const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit above the 15 s / 8 s goals: trash-measured DPS undershoots a boss fight's
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Biome modifiers (difficulty plan step 7): four biomes punish one way of stacking, so where a
@@ -142,10 +170,10 @@ const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 const BIOME_MOD_FROM=1440;
-// Route tiers (difficulty plan step 8): difficulty still steps up at 7,000 m and every 6,500 m thereafter. Each step is a tier that makes
+// Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist. Each step is a tier that makes
 // every foe tougher and elites stranger, so a hero who has stacked everything still meets new pressure.
 const TIER_FIRST=7000,TIER_LEN=6500,TIER_HP=1.5,TIER_DMG=1.25,TIER_XP=1.2;
-const routeTier=()=>practice||G.dist<TIER_FIRST?0:1+Math.floor((G.dist-TIER_FIRST)/TIER_LEN);
+const routeTier=()=>practice||scaleDist()<TIER_FIRST?0:1+Math.floor((scaleDist()-TIER_FIRST)/TIER_LEN);
 function biomeMod(){
   if(practice||G.dist<BIOME_MOD_FROM)return null;
   const name=biomeName();
@@ -173,25 +201,37 @@ function makeEnemy(lvl,boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies from 700 m, worth more XP
-  const ease=practice?1:EASE_LO+(1-EASE_LO)*clamp(G.dist/EASE_END,0,1); // early forgiveness: enemies start softer and reach full strength at EASE_END
-  const dh=practice?1:depthHp(G.dist),baseHp=rnd(.9,1.1)*(boss?3.5:el?2.2:1)*p.health,tier=routeTier(),hpM=baseHp*dh*ease*TIER_HP**tier*(G.moon?MOON_HP:1),dmM=(G.moon?MOON_DMG:1)*ease*rnd(.9,1.1)*(boss?1.3:el?1.35:1)*p.power*(practice?1:depthDmg(G.dist))*TIER_DMG**tier;
+  const fixed=regionStats(rig,p,practice?practiceAt(rig,p,boss):G.dist,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
+  const bulk=boss?(fixed?REGION_BOSS[0]:3.5):el?2.2:1,might=boss?(fixed?1:1.3):el?1.35:1;
+  const moon=G.moon?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
+  let hp,dmg,xp;
+  if(fixed){ // nothing but an elite and the Blood Moon changes these
+    const b=el?bulk:1;
+    hp=fixed[0]*b*moon[0];dmg=fixed[1]*might*moon[1];xp=fixed[2]*b*moon[2];lvl=1; // the level roll would only shorten cooldowns
+  }else{
+    const at=scaleDist(),dh=practice?1:depthHp(at),baseHp=rnd(.9,1.1)*bulk*p.health,tier=routeTier();
+    hp=(16+lvl*9)*baseHp*dh*TIER_HP**tier*moon[0];
+    dmg=(3+lvl*.7)*moon[1]*rnd(.9,1.1)*might*p.power*(practice?1:depthDmg(at))*TIER_DMG**tier;
+    xp=(6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier*moon[2]; // XP follows only the square root of the depth HP, so levels do not run away
+  }
   const e={boss,horror:HORRORS[rig],elite:el,lvl,size,hue:rint(0,359),rig,p,style:p.style,
-    maxHp:Math.round((16+lvl*9)*hpM),
-    dmg:Math.max(1,Math.round((3+lvl*.7)*dmM)),
+    maxHp:Math.round(hp),
+    dmg:Math.max(1,Math.round(dmg)),
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
-    xp:Math.round((6+lvl*4)*(boss?6:1)*baseHp*Math.sqrt(dh)*TIER_XP**tier*(G.moon?MOON_XP:1))}; // XP follows only the square root of the depth HP, so levels do not run away
+    xp:Math.round(xp)};
   if(e.style==="block")e.cd=1.1;
   e.arch=ARCH[rig];
   if(boss||p.greater)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);
-  if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*(boss?3.5:el?2.2:1))); // about a quarter of an on-curve hit
+  if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*bulk)); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   // Soft adaptive scaling (difficulty plan step 6): a boss or elite that the hero's measured damage per second would drop
   // faster than the target gets more HP (and a little more damage), so stacking still shows but never trivialises
   // it. Driven by real damage dealt, because tap rate, not stats, made 6 km bosses fall in 2 s in bot runs.
   // Uncapped, with trash included (owner, 2026-12-21): stat levels are unlimited, so enemies must keep pace with any build.
+  // Never inside a region: fixed stats there (owner, 2026-12-22).
   const dps=heroDps();
-  if(!practice&&G.dist>=ADAPT_FROM&&dps>0){
+  if(!practice&&!fixed&&dps>0){
     const target=boss?ADAPT_BOSS_TTK:el?ADAPT_ELITE_TTK:ADAPT_TRASH_TTK,fast=e.maxHp/dps;
     if(fast<target){const m=Math.pow(target/fast,.7);e.maxHp=Math.round(e.maxHp*m);e.dmg=Math.round(e.dmg*(1+(m-1)/6));e.adapt=m}
   }

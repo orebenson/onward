@@ -1146,6 +1146,7 @@ async function boss({name, distance, rig, expectedHeight}) {
   const {check, step, until, tap} = bot;
   Object.assign(S.stats, {str:10, vit:12, guard:6, bulwark:4, shockwave:1});
   S.lvl = 31;
+  summon = () => {}; // the half-health adds land their own blows between the boss's beats
   renderStats();
   G.hp = stats.maxHp;
   G.dist = distance - 1;
@@ -1379,19 +1380,26 @@ async function smoke(page, base) {
   const scales = await page.evaluate(()=>Object.fromEntries(
     Object.entries(RIG.manifest.enemies).flatMap(([pool,ids])=>
       ids.map(id=>[id, makeEnemy(1,pool==="big",id).size]))));
+  // Practice is the reference for the studio's fixed stats. The other types roll theirs.
+  const fixedStats = await page.evaluate(()=>Object.fromEntries(Object.entries(RIG.manifest.enemies).flatMap(([pool,ids])=>
+    ids.filter(id=>regionStats(id,RIG.manifest.combat[id],practiceAt(id,RIG.manifest.combat[id],pool==="big"),pool==="big"?"boss":""))
+      .map(id=>{const e=makeEnemy(1,pool==="big",id);return [id,[e.maxHp,e.dmg]]}))));
   await page.goto(base+"rig/");
   await page.waitForSelector("#look .card[data-id=iona]", {state:"attached"});
-  await page.evaluate(expected=>{
+  await page.evaluate(([expected,fixedStats])=>{
     for (const [id,scale] of Object.entries(expected)) {
       foe.value=id;
       battleReset();
       if (B.id !== id || Math.abs(B.sc-scale)>1e-6 || !Number.isFinite(B.sc))
         throw Error(id+" preview scale "+B.sc+" vs campaign "+scale);
+      const fixed=fixedStats[id];
+      if (foeLvl.disabled !== !!fixed || fixed && (B.fMax !== fixed[0] || Math.round(B.fDmg) !== fixed[1]))
+        throw Error(id+" preview stats "+B.fMax+"/"+B.fDmg+" vs Practice "+fixed);
     }
-  },scales);
+  },[scales,fixedStats]);
   await page.goto(base+"world/");
   await page.waitForFunction(()=>document.querySelector("#biome")?.options.length && document.querySelector("#location").textContent);
-  return {gear:gear.map(([,id])=>id), reload:true, practice:true, previewSizes:Object.keys(scales).length, studios:["rig","world"]};
+  return {gear:gear.map(([,id])=>id), reload:true, practice:true, previewSizes:Object.keys(scales).length, fixedStats:Object.keys(fixedStats).length, studios:["rig","world"]};
 }
 
 const bosses = {
@@ -3947,7 +3955,7 @@ async function gearAudit(){
   const {equip,fight,BARE,LIMIT,REMEMBERED}=bot.duel();
   equip(9,{str:4,vit:4});
   const probe={dist:2000,rig:"wraith_knight",boss:true},again=JSON.stringify(fight(probe));
-  fight({dist:550,rig:"bandit_raider",count:3});
+  fight({dist:550,rig:"ghoul",count:3});
   check(JSON.stringify(fight(probe))===again,"The same fight gave two results");
   const brief=f=>({s:round(f.ttk,1),hpLost:round(f.taken),heavy:round(f.heavy)});
   const out={};
@@ -3990,11 +3998,11 @@ async function gearAudit(){
     const rows={};
     for(const [name,[points,look]] of Object.entries(loads)){
       equip(lvl,points,look);
-      const raw=fight({dist,rig:"bandit_raider"}),dps=raw.dps*REMEMBERED;
-      const trash=fight({dist,rig:"bandit_raider",dps}),elite=fight({dist,rig:"bandit_raider",elite:true,dps}),big=fight({dist,rig:boss,boss:true}),scaled=fight({dist,rig:boss,boss:true,dps});
+      const raw=fight({dist,rig:"ghoul"}),dps=raw.dps*REMEMBERED;
+      const trash=fight({dist,rig:"ghoul",dps}),elite=fight({dist,rig:"ghoul",elite:true,dps}),big=fight({dist,rig:boss,boss:true}),scaled=fight({dist,rig:boss,boss:true,dps});
       rows[name]={dmg:stats.dmg,hp:stats.maxHp,guard:round(stats.guard),dps:round(raw.dps,1),strikes:round(raw.strikes,1),miss:round(big.miss),trash:brief(raw),elite:brief(elite),boss:brief(big),
-        ...(dist>=ADAPT_FROM?{trashAdapted:brief(trash),bossAdapted:brief(scaled),adapt:round(scaled.adapt)}:{})};
-      if(dist<ADAPT_FROM)check(trash.adapt===1&&scaled.adapt===1,"Early adaptive scaling");
+      };
+      check(trash.adapt===1&&scaled.adapt===1,"Adaptive scaling inside a region");
     }
     check(rows.offence.dmg>=rows.bare.dmg&&rows.defence.hp>=rows.bare.hp,"Gear lost its stats");
     check(["bare","offence","defence","both","strength"].every(k=>rows[k].boss.s<LIMIT*.9),"Unfinished boss");
@@ -4018,7 +4026,7 @@ async function gearAudit(){
   const trial=look=>{
     for(const slot in look)mute(slot,look[slot]);
     equip(lvl,even,look);
-    const b=fight({dist,rig:boss,boss:true}),s=fight({dist,rig:boss,boss:true,policy:"string"}),p=fight({dist,rig:"bandit_raider",count:3}),e=fight({dist,rig:"bandit_raider",elite:true});
+    const b=fight({dist,rig:boss,boss:true}),s=fight({dist,rig:boss,boss:true,policy:"string"}),p=fight({dist,rig:"ghoul",count:3}),e=fight({dist,rig:"ghoul",elite:true});
     return {boss:round(b.ttk,1),bossString:round(s.ttk,1),pack:round(p.ttk,1),bossLost:round(b.taken),elite:round(e.ttk,1),eliteLost:round(e.taken),miss:round(b.miss),fin:round(b.fin),finString:round(s.fin)};
   };
   out.weapons=Object.fromEntries(["samurai","jade_sabre","thorn_lance","storm_maul","tide_axe"].map(id=>[id,trial({weapon:id})]));
@@ -4063,7 +4071,7 @@ async function perkTrial(){
   // 1. Rules and stacking.
   const back=(armour,stamina,swing=2,more={})=>{
     equip(9,{str:4,vit:4},{armour});settle(armour,more);
-    const e=makeEnemy(lvlHere(),false,"bandit_raider");e.hp=e.maxHp=1e6;G.enemies=[e];G.stamina=stamina;
+    const e=makeEnemy(lvlHere(),false,"ghoul");e.hp=e.maxHp=1e6;G.enemies=[e];G.stamina=stamina;
     heroHit(e,swing);return G.stamina-stamina;
   };
   G.dist=550;
@@ -4097,9 +4105,9 @@ async function perkTrial(){
       wear(id,on);equip(lvl,points,{armour:id});
       const row=rows[name+(on?"":"Off")]={};
       for(const [mode,o] of Object.entries(modes)){
-        const raw=fight({dist,rig:"bandit_raider",...o}),dps=raw.dps*REMEMBERED;
-        row[mode]={foe:round(raw.ttk,1),elite:cols(fight({dist,rig:"bandit_raider",elite:true,dps,...o})),boss:cols(fight({dist,rig:boss,boss:true,...o})),
-          ...(dist>=ADAPT_FROM?{bossAdapted:cols(fight({dist,rig:boss,boss:true,dps,...o}))}:{})};
+        const raw=fight({dist,rig:"ghoul",...o}),dps=raw.dps*REMEMBERED;
+        row[mode]={foe:round(raw.ttk,1),elite:cols(fight({dist,rig:"ghoul",elite:true,dps,...o})),boss:cols(fight({dist,rig:boss,boss:true,...o})),
+          };
       }
     }
     // Brace has nothing to act on before the first heavy hits at 1,000 m.
@@ -4122,6 +4130,40 @@ async function perkTrial(){
   back(breath,40);
   out.tooltips=Object.values(PERK).map(p=>p.note);
   return out;
+}
+// REG-01: fixed stats inside the regions, old scaling with a shorter distance after them.
+function regionStatsCheck(){
+  const {check}=bot,m=RIG.manifest,small=m.enemies.small.filter(id=>!m.combat[id].greater),END=REGIONS.at(-1).end;
+  const heroes={weak:()=>{S.lvl=1;for(const s of STATS)S.stats[s.id]=0;G.dpsD=G.dpsT=0},
+    maxed:()=>{S.lvl=600;for(const s of STATS)S.stats[s.id]=s.cap;G.dpsD=6e7;G.dpsT=60}};
+  const read=(at,id,boss=false)=>{G.dist=at;const e=makeEnemy(lvlHere(),boss,id);return [e.maxHp,e.dmg,e.xp,e.lvl,e.armor||0].join()};
+  const same=(id,ats,boss)=>{ // one answer for every distance, hero and roll
+    const seen=new Set();
+    for(const hero of Object.values(heroes)){hero();for(const at of ats)for(let i=0;i<5;i++)seen.add(read(at,id,boss))}
+    check(seen.size===1,id+" varies: "+[...seen].slice(0,4).join(" | "));
+    return [...seen][0];
+  };
+  const spans=[[0,500,OPENING.end-.1],[OPENING.end,1500,1999.9],[2000,3000,END-.1]],rows={};
+  for(const id of small)rows[id]=spans.map(ats=>same(id,ats));
+  for(const [id,v] of Object.entries(OPENING.foes))check(rows[id].every(r=>r.startsWith(v.join()+",")),id+" opening values");
+  for(const id of REGIONS[0].foes)check(rows[id][1]===rows[id][2],id+" changed after its home region");
+  rows.iron_boar=spans.map(ats=>same("iron_boar",ats)); // an area's large foe, before spawnSignature doubles its health and XP
+  check(rows.iron_boar[0].startsWith(OPENING.large.join()+","),"Large foe in the first kilometre");
+  // The boss on a boundary belongs to the region behind it.
+  const bosses=Object.fromEntries([[500,"ogre_brute"],[1000,"dusk_wyrm"],[2000,"hollow_gaze"],[2500,"siege_tortoise"],[4000,"sky_manta"]].map(([at,id])=>[id,same(id,[at,at+3],true)]));
+  check(bosses.ogre_brute.startsWith(OPENING.boss.join()+","),"First boss");
+  check(+bosses.hollow_gaze.split(",")[0]===Math.round(200*1.12*5)&&+bosses.sky_manta.split(",")[0]===Math.round(340*1.21*5),"Boss row");
+  G.dist=1500;
+  const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
+  check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
+  // Past the regions the old formula runs on the shorter distance, still rolls and still follows a strong hero.
+  const mean=(at,id)=>{G.dist=at;let t=[0,0,0];for(let i=0;i<200;i++){const e=makeEnemy(lvlHere(),false,id);t=[t[0]+e.maxHp/200,t[1]+e.dmg/200,t[2]+e.xp/200]}return t.map(x=>+x.toPrecision(3))};
+  heroes.weak();
+  const last=mean(END-1,"skeleton_guard"),first=mean(END,"skeleton_guard"),later=mean(END+1000,"skeleton_guard");
+  check(first[0]/last[0]<1.5&&first[0]>last[0]&&later[0]>first[0]*1.2,"Cliff at "+END+": "+last+" to "+first);
+  check(lvlHere()===1+Math.floor((END+1000-OLD_SHIFT)/150),"Shift");
+  heroes.maxed();check(mean(END+1000,"skeleton_guard")[0]>later[0]*2,"Adaptive scaling lost past the regions");
+  return {rows,bosses,seam:{last,first,later}};
 }
 // REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
 // Real play: no injected XP, HP, kills or distance, and deaths use the game's own setback.
@@ -4218,7 +4260,10 @@ async function regionRun({odds,build,end,stuck,minutes}){
   for(;frame<30*60*minutes&&G.dist<end&&since<stuck;frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
-      seen.add(e);e.plain=common(e)&&!e.fodder;
+      seen.add(e);
+      const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
+      e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
+      e.plain=common(e)&&!e.fodder;
       if(e.boss){fight={at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
@@ -4356,6 +4401,7 @@ const cases = {
   saves,
   dodgeWindow,
   contactClock,
+  regionStats:regionStatsCheck,
   heldFoes,
   smoke,
   moveOrder,

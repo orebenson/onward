@@ -12,7 +12,7 @@ const G={stamina:STAMINA_MAX,cd:{},chainT:0,lastTap:-9,dodgeT:-9,inv:0,buff:0,hp
   shots:[],floats:[],loot:[],parts:[],t:0,dead:0,toastT:0,regen:0,walk:true,lift:0,shake:0,
   hx:-50,hs:"enter",combo:0,swT:0,fx:[],stop:0,slowT:0,slowK:1,pullback:0,pan:0,zoom:0,zx:0,zy:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,xpShow:0,lvlFlash:0,lines:[],dustT:0,lineT:0,bestStart:S.best||0,recordDone:false,nextMile:(Math.floor(S.dist/100)+1)*100};
 let stats;
-function lvlHere(){return 1+Math.floor(G.dist/150)}
+function lvlHere(){return 1+Math.floor(scaleDist()/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
 // Combat text stacks (owner, 2026-12-19: they like it and want more): each pop near still-fresh ones starts a row higher,
 // zigzagging, so a busy fight builds a tower of numbers up the screen instead of hiding them.
