@@ -466,26 +466,26 @@ Why: owner asked for Terraria-style boss battles and a cooler, more immersive lo
 
 #### Current handoff (start here)
 
-**ART-03 verification.** On `backup/art-03` the Colossus passes inspection, assembly, validation, the three validator fixtures and the worldOne, closeLayers, nestedJoints, firstBlock and smoke bots. Peak close art is 47.5 MiB. Review the final fight captures and weapon matrix before merging. Then ART-06. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
+**Next up · ART-06.** Compare the three completed pilots against ART-00, record the results in the rig guide and move the reusable Reed Hydra drawing helpers into rig/tools. See [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 **Updated 2026-12-21.** A fresh agent needs only this repo. Check `git log origin/main` and the ticket rows before starting. A ticket is done only when its row says Complete on main.
 
-**Progress · 10 of 79 active tickets (13%).** Art 7 of 61 (ART-00, 00b, 00c, 01, 02, 04, 05). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
+**Progress · 11 of 79 active tickets (14%).** Art 8 of 61 (ART-00, 00b, 00c, 01, 02, 03, 04, 05). The [legacy art queue](#legacy-art-queue) holds 27 tickets for older bosses. Gameplay 3 of 18 (GAME-00, 01a, 01b). Deferred new-creature tickets (G5, W6–W9, R6–R11 and their releases) are not counted.
 
 **In progress, not merged.** Workflow: [handoff and backups](../CLAUDE.md#8-handoff-and-backups-owner-2026-12-21).
 
 | Work | Backup branch | State at last update |
 |---|---|---|
-| ART-03 | `backup/art-03` | Unfinished, not mergeable yet |
+| — | — | No active ticket |
 
-**Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). Effect strikes in `effects.js` still draw ordinary part images; ART-03 should replace that. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
+**Known issues.** Attack-only runs die sooner on some seeds since GAME-01b, and some limb rigs fall short of the hero (Thunder Revenant about 36 px; art rebuilds should close the gap). For GAME-07a. The design gate reads close-up layers and phase swaps, so chapter redraws can now pass the enlargement check. It cannot tell a redrawn close layer from an upscaled copy of the ordinary part (an upscaled test fixture passes). The agent inspecting the crop must reject copies. `backup/art-00c` is stale. Backups use normal pushes (auto mode blocks force pushes); check `backup/<ticket>-2` for newer work. `backup/art-02` is stale (ART-02 is merged). The staged Colossus uses the live rig for strikes. Unmigrated effect strikes still draw ordinary images. `rig/boss-poses.png` does not match what its tool generates (found in ART-01, not fixed).
 
 **Owner art wishes.** Much more enemy art detail, and proper combat animations for the large creatures. The close-up creatures are currently frozen poses with moving cut-outs.
 
 **Priority order (proposed).** Art detail is the owner's stated priority.
 
 1. Done: GAME-01b and the close-layer design gate.
-2. ART-03, 04, 05 pilots, then ART-06.
+2. ART-06 pilot comparison.
 3. The 24 creature rebuilds, starting with Thorn Elder (ART-12) and Reef Widow (ART-15), then the large creatures.
 4. Giant swords: done (not counted as a ticket). Owner decided to keep their long reach.
 5. Gameplay: GAME-04a–04c (graves), 03a (Flurry), 02, 05a–05b, 06a–06b, 03b, 04d, 07a–07b, 08.
@@ -572,7 +572,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 | ART-00c | ART-00b | **Complete.** See [the gate](../rig/README.md#pass-the-design-gate) and [calibration](#art-00c-gate-calibration). Enforce the [six visual tests](../rig/OUTLINE.md#required-pass-conditions) for new and changed large rigs during generation. The generating agent inspects actual images and redraws failures without user input. Bind per-view results to source and render hashes. Block release validation on missing, stale or failed checks. Allow draft rendering for retries. Prove a changed crop invalidates an earlier pass and that adding noise or splitting layers cannot rescue a rejected design. Deterministic checks catch mechanical defects. Semantic design judgments require agent image inspection. |
 | ART-01 | ART-00 | **Complete.** See [parented joints](../rig/AGENTS.md#parented-creature-joints). Add optional parented creature joints and deterministic pose sampling in the shared rig and Studio. Reject cycles and disconnected pivots. Compare unchanged legacy poses and measured strike points with a nested-joint fixture. |
 | ART-02 | ART-01 | **Complete.** See [close-up layers](../rig/AGENTS.md#close-up-layers-and-phase-swaps). Support authored close-up layers, phase swaps and bounded loading. Show one fixture at reveal and maximum crop, including missing-layer fallback, unloading and stable memory across retries. No live replacement yet. |
-| ART-03 | ART-00c, ART-02, GAME-01b | Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
+| ART-03 | ART-00c, ART-02, GAME-01b | **Complete.** Rebuild The Colossus per V1. Show a monumental ruined guardian with a load-bearing bronze frame, carved processional reliefs, broken stairs on the greaves and ribs built around a suspended reliquary. Follow one recurring seal from ankle to exposed heart. Verify all four phases and reveal. |
 | ART-04 | ART-00c, ART-02 | **Complete.** See [keyed poses](../rig/AGENTS.md#keyed-poses). Rebuild Reed Hydra per V2a. Differentiate the heads through a split reed crown and a low, shovel-like jaw. Show how woven root fibres meet throat membranes and a hollow reed bed. Verify alternating contacts. |
 | ART-05 | ART-00c, ART-02, GAME-01b | **Complete.** Rebuild Frost Wyrm per V2b. Give it a glacial shelf brow, translucent ice wedges over dark whale-like ribs, and trapped air pockets around a split ivory jaw. Preserve both targets and prove stagger clears frost. |
 | ART-06 | ART-03, ART-04, ART-05 | Compare three stills, clips and performance deltas against ART-00. Document the accepted examples in the rig guide. Correct any failing pilot in its own follow-up before propagating the pattern. |
@@ -1132,6 +1132,7 @@ Features are being discussed in a separate planning chat; nothing here is added 
 - Monetisation
 
 ## Change log
+- ART-03 rebuilt [The Colossus](../rig/characters/the_colossus/rig.json). The foot, knuckles, jaw and hanging heart move on the combat clock. The same joint transforms place the warning, strike and spark. Damaged parts persist into the collapse. The four close views held 36.2, 47.5, 45.2 and 34.1 MiB in closeLayers. At 390×844, worldOne checked joint continuity and contact. Samurai, Thorn Lance, Gatebreaker, Glacier Tomb and Noonfall dealt damage in every phase on foot and in flight with both effects settings. At maximum reach a giant blade can still miss one of its alternating openers.
 - Planning only. Added motion-only tickets ART-72 to 74 and wrapped up the session.
 - Planning only. Owner limited art rebuilds to bosses and mini bosses; 16 human-sized tickets dropped.
 - ART-05 rebuilt Frost Wyrm as 22 jointed parts with authored close-up art. Tail rake, frost breath, stagger, flinch and defeat now move the joints during focused fights (`wyrmPose` in `effects.js`), replacing the frozen pose and the detached tail cutout. Frost climbs the throat with the charge and falls off on a stagger. Timing, damage, contact points, rewards and saves are unchanged. The `behemoth` scenario checks that a stagger clears frost. Fixed a validator crash on real close layers.
