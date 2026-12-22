@@ -583,7 +583,10 @@ function updateEnemy(e,dt,scroll,front){
     }
     if(e.rig==="bell_knight"&&e.chimes<2&&e.atk>=e.wind*(.15+.38*e.chimes)){
       e.chimes++;sfx("bell");
-      G.fx.push({k:"chime",...fieldPoint(e,"bell"),t:0});
+      // Follow the clapper through both sides of the swing, including a turn of the helm.
+      const [cx,cy]=RigDetail.point(RIG.chars[e.rig],"clapper",[117,88],{...actPose(e),clip:"strike",t:G.t+e.seed});
+      const [gx,gy]=RIG.master.ground,k=foeScale(e);
+      G.fx.push({k:"chime",x:e.x+e.ko+(e.step||0)-(cx-gx)*k,y:GY+(cy-gy)*k,t:0});
     }
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
       // Melee damage lands when the weapon tip or limb touches the hero (owner, 2026-12-19); it waits up to CONTACT_WAIT
