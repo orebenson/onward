@@ -197,7 +197,7 @@
   ],
   "combat": {
     "family": "thunder_revenant",
-    "unlock": 10000,
+    "unlock": 9000,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,

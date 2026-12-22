@@ -129,7 +129,7 @@
   "combat": {
     "family": "storm_roc",
     "style": "flurry",
-    "unlock": 8000,
+    "unlock": 16500,
     "scale": 1.18,
     "health": 1.21,
     "speed": 0.97,
