@@ -1,11 +1,10 @@
 import math,random,os
 O=lambda k,d:os.environ.get(k,d)
-from functools import partial
 from pathlib import Path
+from functools import partial
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'tools'))
 from vec import *
-
 leaf=partial(leaf,mid=O('mid','0')=='1')
 culm_plate=partial(culm_plate,band=O('band','#1b4f7c'),hi=float(O('hi','2.6')))
 # palettes: shade, base, light
@@ -20,18 +19,6 @@ parts=[]
 def new(name,pivot=None,parent=None):
     p=Part(name,pivot or J[name],parent);parts.append(p);return p
 
-# ---------- hollow reed helpers ----------
-def culm(p,pts,w,pal,nodes=(),cut=None,ink=2.6):
-    """Hollow stalk with node collars. cut opens the tip to show the bore."""
-    p.cel(tube(pts,w,False),pal,s=(1.6,.6),h=(1.1,.3),ink=ink)
-    c=sample(pts,12);m=len(c)
-    for q in nodes:
-        i=int(q*(m-1));x,y=c[i];a=c[max(0,i-1)];b=c[min(m-1,i+1)];dx,dy=b[0]-a[0],b[1]-a[1];l=math.hypot(dx,dy);k=min(len(w)-2,int(q*(len(w)-1)));r=w[k]/2+1.1
-        nx,ny=-dy/l,dx/l
-        p.ln([(x-nx*r,y-ny*r),(x+dx/l*1,y+dy/l*1),(x+nx*r,y+ny*r)],INK,3.6);p.ln([(x-nx*(r-.6),y-ny*(r-.6)),(x+dx/l*1,y+dy/l*1),(x+nx*(r-.8),y+ny*(r-.8))],pal[2],1.3)
-    if cut:
-        (x,y),(u,v)=c[-1],c[-3];a=math.degrees(math.atan2(y-v,x-u))+90;r=w[-1]/2
-        p.fill(ell(x,y,r+.9,r*.55+.7,a),INK);p.fill(ell(x,y,r-.2,r*.42,a),pal[2]);p.fill(ell(x+.3,y+.3,r-1.4,r*.26,a),DARK)
 # ================= BED, BACK: standing hollow reeds =================
 p=new('stalks',(34,168),'roots')
 leaf(p,[(16,166),(2,140),(-6,124),(-18,120)],8,OLIVE)
@@ -58,14 +45,6 @@ def far_seg(name,A,B,w,i,parent):
         p.cel(cat([f(s0,r0*.04,1),f(s0-1.4,r0*.3),f(s0+.6,r0*.52,1),f(s1-.8,r1*.50,1),f(s1-3,r1*.26),f(s1-1.6,r1*.04,1)]),BELLY if k%2==0 else ('#7c7a4a','#b6b765','#e9efab'),(1.4,1.2),(.8,.5),1.7)
     # dorsal leaf sheath behind the culm plate
     return p,f,L,a,b
-def smoothseg(f,a,b,L,e0,e1):
-    return cat([f(-e0,0),f(-e0*.7,a*.36),f(0,a/2),f(L*.5,(a+b)/4),f(L,b/2),f(L+e1*.7,b*.36),f(L+e1,0),f(L+e1*.7,-b*.36),f(L,-b/2),f(L*.5,-(a+b)/4),f(0,-a/2),f(-e0*.7,-a*.36)])
-def node_ring(p,f,s,a,pal,k=1.0):
-    d=cat([f(s-2.4,-a*.60*k,1),f(s-3.4,-a*.2*k),f(s-2.2,a*.2*k,1),f(s+1.4,a*.24*k,1),f(s+.8,-a*.2*k),f(s+2,-a*.62*k,1)])
-    p.cel(d,pal,(1.5,.9),(1,.7),2.4)
-def sheath(p,f,pts,pal,ink=2.8):
-    d=cat([f(*q) for q in pts]);p.cel(d,pal,(1.8,1.6),(1.1,.9),ink)
-
 FJ=[J['reed_far'],J['far1'],J['far2'],J['far3'],J['far4'],J['skull_far']]
 FW=[(31,27),(27,25),(25,23),(23,21),(21,19)];FN=['reed_far','far1','far2','far3','far4']
 for i in range(5):
