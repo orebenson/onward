@@ -18,84 +18,196 @@
     "coils": {
       "bone": "coils",
       "size": [
-        165,
-        77
+        176,
+        103
       ],
       "anchor": [
-        83,
-        48
+        85,
+        76
       ],
       "rotation": 0
     },
     "torso": {
       "bone": "torso",
       "size": [
-        91,
-        81
+        81,
+        83
       ],
       "anchor": [
-        47,
-        76
+        44,
+        64
       ],
       "rotation": 0
     },
     "hood": {
       "bone": "hood",
       "size": [
-        127,
-        98
+        129,
+        101
       ],
       "anchor": [
         68,
-        78
+        74
       ],
       "rotation": 0
     },
     "bow": {
       "bone": "bow",
       "size": [
-        105,
-        153
+        79,
+        83
       ],
       "anchor": [
-        58,
-        78
+        12,
+        18
+      ],
+      "rotation": 0
+    },
+    "upper": {
+      "bone": "upper",
+      "size": [
+        59,
+        103
+      ],
+      "anchor": [
+        9,
+        94
+      ],
+      "rotation": 0
+    },
+    "cord_upper": {
+      "bone": "cord_upper",
+      "size": [
+        112,
+        45
+      ],
+      "anchor": [
+        2,
+        43
+      ],
+      "rotation": 0
+    },
+    "lower": {
+      "bone": "lower",
+      "size": [
+        72,
+        48
+      ],
+      "anchor": [
+        63,
+        9
+      ],
+      "rotation": 0
+    },
+    "cord_lower": {
+      "bone": "cord_lower",
+      "size": [
+        31,
+        81
+      ],
+      "anchor": [
+        2,
+        2
+      ],
+      "rotation": 0
+    },
+    "arrow": {
+      "bone": "arrow",
+      "size": [
+        153,
+        94
+      ],
+      "anchor": [
+        26,
+        22
+      ],
+      "rotation": 0
+    },
+    "elbow": {
+      "bone": "elbow",
+      "size": [
+        67,
+        49
+      ],
+      "anchor": [
+        57,
+        13
       ],
       "rotation": 0
     },
     "draw": {
       "bone": "draw",
       "size": [
-        90,
-        38
+        75,
+        39
       ],
       "anchor": [
-        22,
-        15
+        7,
+        22
+      ],
+      "rotation": 0
+    },
+    "fingers": {
+      "bone": "fingers",
+      "size": [
+        33,
+        31
+      ],
+      "anchor": [
+        20,
+        16
       ],
       "rotation": 0
     }
   },
   "bones": {
     "coils": [
-      93,
-      160
+      90,
+      163
     ],
     "torso": [
-      97,
-      141
+      92,
+      125
     ],
     "hood": [
-      102,
-      90
+      87,
+      78
     ],
     "bow": [
-      170,
-      113
+      114,
+      92
+    ],
+    "upper": [
+      166,
+      143
+    ],
+    "cord_upper": [
+      83,
+      97
+    ],
+    "lower": [
+      166,
+      143
+    ],
+    "cord_lower": [
+      83,
+      97
+    ],
+    "arrow": [
+      83,
+      97
+    ],
+    "elbow": [
+      69,
+      82
     ],
     "draw": [
-      74,
-      110
+      25,
+      106
+    ],
+    "fingers": [
+      83,
+      97
     ]
   },
   "draw_order": [
@@ -103,41 +215,82 @@
     "torso",
     "hood",
     "bow",
-    "draw"
+    "upper",
+    "cord_upper",
+    "lower",
+    "cord_lower",
+    "arrow",
+    "elbow",
+    "draw",
+    "fingers"
   ],
   "motion": {
     "coils": [
-      1,
-      2,
-      3
+      0,
+      0,
+      0
     ],
     "torso": [
-      2,
-      -4,
-      6
+      0.6,
+      1,
+      0
     ],
     "hood": [
-      -3,
-      5,
-      10
+      1.6,
+      3,
+      0
     ],
     "bow": [
-      3,
-      5,
-      9
+      0,
+      0,
+      0
+    ],
+    "upper": [
+      0,
+      0,
+      0
+    ],
+    "cord_upper": [
+      0,
+      0,
+      0
+    ],
+    "lower": [
+      0,
+      0,
+      0
+    ],
+    "cord_lower": [
+      0,
+      0,
+      0
+    ],
+    "arrow": [
+      0,
+      0,
+      0
+    ],
+    "elbow": [
+      -1,
+      2,
+      0
     ],
     "draw": [
-      2,
-      -8,
-      14
+      0,
+      0,
+      0
+    ],
+    "fingers": [
+      0,
+      0,
+      0
     ]
   },
   "prepare": {
-    "coils": -2,
-    "torso": -8,
-    "hood": -8,
-    "bow": -12,
-    "draw": -24
+    "upper": -8,
+    "lower": 6,
+    "elbow": 20,
+    "draw": -10
   },
   "points": {
     "hit": [
@@ -151,6 +304,241 @@
     "nock": [
       208,
       167
+    ],
+    "look": [
+      110,
+      54
     ]
+  },
+  "parents": {
+    "torso": "coils",
+    "hood": "torso",
+    "bow": "torso",
+    "upper": "bow",
+    "cord_upper": "fingers",
+    "lower": "bow",
+    "cord_lower": "fingers",
+    "arrow": "fingers",
+    "elbow": "torso",
+    "draw": "elbow",
+    "fingers": "draw"
+  },
+  "tension": {
+    "cord_upper": {
+      "bone": "upper",
+      "tip": [
+        191,
+        56
+      ]
+    },
+    "cord_lower": {
+      "bone": "lower",
+      "tip": [
+        110,
+        174
+      ]
+    },
+    "arrow": {
+      "bone": "bow",
+      "tip": [
+        166,
+        143
+      ],
+      "rigid": true
+    }
+  },
+  "acts": {
+    "idle": {
+      "lag": {
+        "hood": 0.5,
+        "elbow": 0.7
+      },
+      "breath": {},
+      "track": {
+        "hood": 0.32
+      }
+    },
+    "loose": {
+      "rests": "bow",
+      "release": "arrow",
+      "track": {
+        "hood": 0.3
+      },
+      "swell": {},
+      "at": [
+        0,
+        0.27,
+        0.62,
+        0.84,
+        0.96,
+        1,
+        1.16,
+        1.39,
+        1.85,
+        2
+      ],
+      "turn": {
+        "torso": [
+          0,
+          3,
+          -3,
+          -4,
+          -3,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        "hood": [
+          0,
+          -5,
+          3,
+          5,
+          4,
+          0,
+          -4,
+          -2,
+          0,
+          0
+        ],
+        "elbow": [
+          0,
+          -5,
+          14,
+          21,
+          20,
+          0,
+          4,
+          -5,
+          0,
+          0
+        ],
+        "draw": [
+          0,
+          4,
+          -11,
+          -17,
+          -16,
+          0,
+          -9,
+          -4,
+          0,
+          0
+        ],
+        "fingers": [
+          0,
+          2,
+          -3,
+          -4,
+          -4,
+          0,
+          9,
+          8,
+          0,
+          0
+        ],
+        "bow": [
+          0,
+          -5,
+          1,
+          4,
+          3,
+          0,
+          3,
+          -2,
+          0,
+          0
+        ],
+        "upper": [
+          0,
+          2,
+          -6,
+          -9,
+          -9,
+          0,
+          4,
+          -1,
+          0,
+          0
+        ],
+        "lower": [
+          0,
+          -2,
+          5,
+          8,
+          8,
+          0,
+          -3,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "stagger": {
+      "at": [
+        0,
+        0.28,
+        0.7,
+        1
+      ],
+      "turn": {
+        "torso": [
+          0,
+          -9,
+          3,
+          0
+        ],
+        "hood": [
+          0,
+          -9,
+          4,
+          0
+        ],
+        "elbow": [
+          0,
+          12,
+          3,
+          0
+        ]
+      },
+      "swell": {}
+    },
+    "defeat": {
+      "at": [
+        0,
+        0.2,
+        0.75,
+        1
+      ],
+      "turn": {
+        "torso": [
+          0,
+          -6,
+          12,
+          19
+        ],
+        "hood": [
+          0,
+          -8,
+          15,
+          22
+        ],
+        "bow": [
+          0,
+          4,
+          -21,
+          -33
+        ],
+        "elbow": [
+          0,
+          -2,
+          9,
+          17
+        ]
+      },
+      "swell": {}
+    }
   }
 }
