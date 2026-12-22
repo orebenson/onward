@@ -104,6 +104,34 @@ p.fill(poly([(166,56),(173,49),(185,55),(181,67)]),INK)
 p.ln([(172,56),(177,58)],'#ffd881',3)
 
 
+def animate(rig):
+    rig['points']['look'] = [106,105]
+    rig['motion'].update(mantle=[1,2,0],face=[-2,-3,0],shoulder=[2,3,0],
+                         wrist=[-2,-4,0],hook=[1,2,0])
+    lag = dict(face=.3, shoulder=.2, wrist=.45, hook=.68)
+    for i in range(4):
+        hip, leg = 'hip'+str(i), 'leg'+str(i)
+        lag[hip] = lag[leg] = 3.14 if i in (0,3) else 0
+        rig['motion'][hip] = [0,8,0]
+        rig['motion'][leg] = [0,-14,0]
+    # The first coil loads the shoulder, the second locks the wrist.
+    # At contact the claw point (176,181) falls on the original (190,181).
+    rig['acts'] = dict(
+        idle=dict(lag=lag,breath=dict(mantle=.013),track=dict(face=.6)),
+        reap=dict(rests='mantle',track={},at=[0,.15,.35,.5,.74,.89,1,1.19,1.55,2],
+                  turn=dict(mantle=[0,-3,-3,-5,-6,-3,0,2,0,0],
+                            face=[0,2,5,6,9,8,4,3,-4,0],
+                            shoulder=[0,-14,-10,-14,-9,8,18,13,-6,0],
+                            wrist=[0,8,5,-6,-14,-23,-24.85,-22,3,0],
+                            hook=[0,3,1,6,-9,-11,7.83,5,-5,0]),
+                  swell={}),
+        stagger=dict(at=[0,.27,.64,1],turn=dict(mantle=[0,-9,3,0],face=[0,-12,3,0],
+                     shoulder=[0,-10,6,0],hook=[0,12,-3,0]),swell={}),
+        defeat=dict(at=[0,.2,.68,1],turn=dict(mantle=[0,-7,19,16],face=[0,0,24,21],
+                    shoulder=[0,-19,35,40],wrist=[0,25,-21,-16],hook=[0,9,43,51],
+                    leg0=[0,0,-36,-30],leg1=[0,0,45,40],leg2=[0,0,-40,-35],leg3=[0,0,42,37]),swell={}))
+
+
 def build():
     data = {p.name: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="-40 -40 300 240">'+''.join(p.out)+'</svg>' for p in parts}
     rig = json.loads((ROOT/'rig.json').read_text())
@@ -127,6 +155,7 @@ def build():
             rig['motion'][n] = [0,0,0]
             if p.parent:
                 rig['parents'][n] = p.parent
+    animate(rig)
     (ROOT/'rig.json').write_text(json.dumps(rig,indent=2)+'\n')
 
 
