@@ -96,7 +96,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-07 | P1 | Open | None | Sonnet | On opening the game, characters are invisible while art loads, then pop in mid-screen. Keep them off screen until loaded, then walk them in from the side (owner's suggestion; priority proposed by the agent). Proof: throttled-network phone screenshots showing the walk-in, no console errors. |
+| BUG-07 | P0 | Open | None | Sonnet | On opening the game, characters are invisible while art loads, then pop in mid-screen. Keep them off screen until loaded, then walk them in from the side (owner's suggestion; high priority). Proof: throttled-network phone screenshots showing the walk-in, no console errors. |
 | BUG-05 | P0 | Complete | None | Sonnet | A death sets the hero back 250 m instead of 500 m (owner request, high priority). Proof: full bot suite. |
 | BUG-04 | P0 | Complete | None | Sonnet | After a death that leaves gear behind, a marker shows how far the grave is (owner request, high priority). It existed only behind a test flag. Proof: the `graveMarker` scenario, a real death and a phone screenshot. |
 | BUG-01 | P1 | Complete | REG-04 | Opus | Attack-interval bonuses change attack speed. Today a 0.28 s swing floor hides them all. Landed: the swing floor and tap gap now scale in full. Free-swing boss fight 7.3 s at 0.88, 8.3 s plain and 10.3 s at 1.25. Fights limited by stamina or by five taps a second change by about 2%. Proof: `gearAudit` shows different fight times for the 0.88 and 1.25 intervals, and tooltips are true. |
