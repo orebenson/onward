@@ -3190,7 +3190,12 @@ async function abyssFoes(){
       beginAttack(e);
       const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
       while(e.atk<e.wind*.35)advance(.02);
-      if(id==="reef_widow")check(e.breakable&&e.coils===1&&G.fx.some(f=>f.k==="coil"),"No coil");
+      if(id==="reef_widow"){
+        check(e.breakable&&e.coils===1&&G.fx.some(f=>f.k==="coil"),"No coil");
+        const rig=RIG.chars[id],end=rigPt(id,"strike");
+        const tip=RigDetail.point(rig,"hook",[176,181],{clip:"strike",amp:1,beat:1});
+        check(Math.hypot(tip[0]-end[0],tip[1]-end[1])<.1,"Hook missed the fixed G4 contact");
+      }
       if(id==="astral_ram")check(e.lowered,"Horns not lowered");
       while(e.atk<e.wind*.65)advance(.02);
       if(id==="reef_widow")check(e.coils===2,"Second coil");

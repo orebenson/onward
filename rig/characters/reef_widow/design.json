@@ -1,0 +1,151 @@
+{
+ "source": "b3dd271f49b5e827bd1bd16662e926c88e95639552f9757395236f9c5fa1b44a",
+ "framing": {
+  "scale": 5.3,
+  "height": null,
+  "chapter": null,
+  "points": {
+   "hit": [
+    151,
+    177
+   ],
+   "strike": [
+    190,
+    181
+   ],
+   "look": [
+    106,
+    105
+   ],
+   "bar": [
+    106,
+    -17
+   ]
+  },
+  "phases": []
+ },
+ "views": {
+  "silhouette": {
+   "render": "9e42521a1cf368c27a8022c4cc4691977750d80ae070a5c3e07ac25031ba2791",
+   "result": "pass",
+   "notes": "Four separate spikes plant under a deep shell. An arch isolates the hook inside edge."
+  },
+  "greyscale": {
+   "render": "38b2640e9498eae1b9ef51b25b7095ce542a3a2acfe03067c007b7f389a38fbb",
+   "result": "pass",
+   "notes": "Pale enamel and the bright slanted eye stand apart from the plates. Rib shadows separate the belly."
+  },
+  "full": {
+   "render": "7cb5b93920091b84863f8ec65baad084d2fdf447ff6a78464fce626f57bae4bf",
+   "result": "pass",
+   "notes": "Three coral tubes project above a shingled mantle. The segmented arm folds over the face."
+  },
+  "phone": {
+   "render": "78f37c39e51264e8e166b177112f030602bb7449f1f656c562da56491d41fa66",
+   "result": "pass",
+   "notes": "The glowing eye and three inner teeth of the curved hook survive the reduction."
+  },
+  "before-after": {
+   "render": "e15cae57833fde879fb9df5088c27d85b7cfb6746c32011ff7fc68d68f91b696",
+   "result": "pass",
+   "notes": "The coiled archer base gives way to stilt legs and the straight bow becomes a hinged scythe."
+  }
+ },
+ "tests": {
+  "identity": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "silhouette",
+     "cell": "A3",
+     "what": "Forked stance on needle feet replaces the single broad foot of the archer."
+    },
+    {
+     "view": "silhouette",
+     "cell": "C2",
+     "what": "The serrated inner edge of the scythe surrounds open water, unlike the short jaws of Amber Stag."
+    }
+   ]
+  },
+  "construction": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "A rim of teal shell frames the recessed black eye band. The orange lens beneath catches a pinpoint of light."
+    },
+    {
+     "view": "full",
+     "cell": "A2",
+     "what": "A bright cap peeks from beneath the pointed back plate above a violet leg with a narrow facet."
+    },
+    {
+     "view": "full",
+     "cell": "C1",
+     "what": "A coral collar encloses a dark socket and gold slit on the hooked teal arm plate."
+    }
+   ]
+  },
+  "depth": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "B2",
+     "what": "The mask sits over the segmented underbelly. The luminous eye draws attention above the short fangs."
+    }
+   ]
+  },
+  "material": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "greyscale",
+     "cell": "C2",
+     "what": "A long pale ridge follows the continuous sharpened curve past the saw teeth."
+    },
+    {
+     "view": "greyscale",
+     "cell": "A1",
+     "what": "A cluster of flared tube mouths shows dark hollows recessed inside thick blunt rims."
+    }
+   ]
+  },
+  "crop": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "full",
+     "cell": "C2",
+     "what": "The single field view shows the toothed blade emerge from its projecting socket beneath the arched elbow."
+    }
+   ]
+  },
+  "readability": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "B2",
+     "what": "The wedge of the eye and mouth fangs remain separate from the hooked limb on the right."
+    }
+   ]
+  },
+  "gain": {
+   "result": "pass",
+   "examples": [
+    {
+     "view": "phone",
+     "cell": "C1",
+     "what": "An angular ring and inset pin replace the round bow end."
+    },
+    {
+     "view": "phone",
+     "cell": "A2",
+     "what": "A keeled shield and joint cap replace the flat rear of the archer torso."
+    }
+   ]
+  }
+ }
+}

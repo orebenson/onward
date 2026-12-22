@@ -1,0 +1,170 @@
+{
+  "source": "8edc9c9683963d336fb1f26eea3bcbd5be372416cfea66059ce8270b0539371f",
+  "framing": {
+    "scale": 5.2,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        162,
+        178
+      ],
+      "strike": [
+        187,
+        187
+      ],
+      "bud": [
+        157,
+        44
+      ],
+      "body": [
+        27.2,
+        -0.5,
+        212.8,
+        189.8
+      ],
+      "bar": [
+        120,
+        -0.5
+      ],
+      "core": [
+        120,
+        94.7
+      ],
+      "feet": [
+        48,
+        164,
+        189.8
+      ],
+      "look": [
+        86,
+        78
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "0bf8bc2abf870c480e2d17f55eb06e7e89b061c13ff74aa46d06f3df99d17ece",
+      "result": "pass",
+      "notes": "Two prongs of the crown rise above a split root arch and a forked hand."
+    },
+    "greyscale": {
+      "render": "1c859b0877c20988845e87400309b8644ce1b16bd7eef1414515e3ea8e2a68d1",
+      "result": "pass",
+      "notes": "Bright eye and seed stand apart from the dark recesses in the bark."
+    },
+    "full": {
+      "render": "4d5cddee7c3f88e1e960e5874a669b2a367e93d666d2b6f9fb4310fce3e90a41",
+      "result": "pass",
+      "notes": "Sap knots repeat from the spreading roots to the knuckles around the flower."
+    },
+    "phone": {
+      "render": "5829299bfb09d480fea20ca46010e1bef582e512c7f432b0a380e693eb2490f8",
+      "result": "pass",
+      "notes": "The bright seed sits above the swept thorn with open space under the wrist."
+    },
+    "before-after": {
+      "render": "31ed55bf8e240ee9c0e3738b6c6514223018abf8d5b235cdd37e6f0a69b943fd",
+      "result": "pass",
+      "notes": "Split toes replace boots and a forked bud replaces the separate short lance."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Branch forks spread above the head in place of a helmet dome."
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Pointed buttresses fan out under the trunk instead of square boots."
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "A ring of cut wood exposes green sap through the overlapping trunk plates."
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Rose petals nest in green sepals between two hooked finger tips."
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "The knotted wrist forks below the flower into a thorn with a peeled light edge."
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "A dark hollow sets off the eye under the overlapping brow scales."
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Split bark follows each load bearing root to a dark pointed tip."
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "The luminous kernel has a pale oval reflection inside the darker petal cup."
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "The tapering contact thorn runs from the knotted wrist to the ground beside the right roots."
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "The pink bud is held clear of the crown above the forward hook."
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Forks and leaf clusters rise from separate overlapping brow scales."
+        },
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Individual split toes and recessed knots replace the plain boot."
+        }
+      ]
+    }
+  }
+}

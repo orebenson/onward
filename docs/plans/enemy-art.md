@@ -200,6 +200,14 @@ For the CPU sample, use Chromium software Canvas at the same viewport, five warm
 
 Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from 12,220,976 to 13,609,536 bytes. Estimated decoded ordinary RGBA grew from 237.24 to 242.90 MiB. Additional peak close art was zero for Hydra, 45.56 MiB for Wyrm and 47.46 MiB for Colossus against a 48 MiB cap.
 
+### Reef Widow (ART-15)
+
+The spider crab carries a segmented mantle on four spiked legs. The first coil loads the shoulder and the second folds the wrist. The ivory tip reaches [190, 181] when the 1.78 s wind-up ends, then curls inward. A finisher breaks the load. The art keeps the original G4 hit and strike points. No new contact, phase or close layer.
+
+- Rebuild from the repository root with `CHROMIUM=/usr/bin/chromium python rig/characters/reef_widow/source/build.py` and follow the rig assembly instructions. Run `node tests/bot.mjs abyssFoes` to check the moving point, both cues, interruption, recovery and dodging.
+- At 390×844, seed 17, set distance to 22,500 m and place the Widow at `HX + heroReach(e) - 2`. With the starter weapon, HP held at 40 before contact and reached 35 on the contact frame. With Gatebreaker and Aether Seraph in reduced motion, HP stayed at 40 at the longer distance, as before. Checked the loaded wrist against both HUD bars, paused at half wind-up, and compared the black outline with Coil Archer.
+- The ordinary cutouts grew from 111,151 to 261,195 compressed bytes and 3,328,448 to 3,662,528 decoded RGBA bytes. In a shared Chromium worker with software rendering, median draw time over 40 calls went from 11 to 30 ms grounded and 26 to 49 ms airborne. Concurrent builds and stalls over one second make those timings noisy. The higher sampled JS heap across the two cases went from 7.58 to 5.09 MB. This omits GPU memory and is not a device peak.
+
 ## What the pilots cost (FLOW-01)
 
 Study of 2026-12-22 from the build session's own records, commits and PRs. The session record covers ART-03 (up to its unfinished handoff), ART-04 and ART-05 completely: 196 model calls and 396 tool uses. ART-03 was finished and ART-06 done in another tool that left no record. Their commits and PRs span about 11 and 3 minutes. Their tokens are unknown and not included.
@@ -258,3 +266,11 @@ The before and after outputs are measured on those drafts in a disposable copy. 
 | 5 | **Stop committing `rig/index.html`** (31 MB, rebuilt by every art ticket). | under 1% | Mainly fewer merge conflicts and a smaller repo. The hosted Rig Studio link needs another way to be built |
 
 Recommended: 2 now, since it is free, then 3 and 1 before the next creature ticket. Doing similar creatures in one long session is not recommended, because context size is the main cost.
+
+### Thorn Elder (ART-12)
+
+At 96 px the split roots and raised fork read separately from the Guard's boots and helmet. The kernel swells between hooked fingers, then the petals fold across it on a finisher. The ring tracks the drawn kernel through the wrist turn. The original body bounds, strike and hit points stay fixed.
+
+In muted 390×844 Chromium comparisons at 30 Hz, both grounded knife runs took one 5 HP hit on frame 50 at 1.50 s. The reduced-effects flying spear run stayed out of range and dealt 3 damage. Interruption and defeat during wind-up cancelled contact. Checked pause, reload, a fixed camera with particles hidden, Studio and Moves. The boss sheet covers big enemies only, so the field encounter supplied the motion review.
+
+Median renderer task CPU at 65% wind-up was 22.52 ms before and 22.64 ms after over 12 alternating samples per rig with pixel readback. Separate 210-frame runs peaked at 15.24 and 7.82 MB of JS heap. Collection timing varies and those figures exclude decoded textures. Shared host contention made wall-clock timing unreliable.
