@@ -1,6 +1,7 @@
 {
   "id": "reef_widow",
   "combat": {
+    "region": 6,
     "family": "reef_widow",
     "scale": 5.3,
     "windup": 1.78,

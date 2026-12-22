@@ -215,6 +215,7 @@
     "near_pedipalp": -23
   },
   "combat": {
+    "region": 9,
     "family": "prism_scorpion",
     "style": "chop",
     "unlock": 17000,

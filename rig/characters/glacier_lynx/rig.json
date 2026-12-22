@@ -1,7 +1,7 @@
 {
  "id": "glacier_lynx",
  "enemy": "small",
- "combat": {"family": "glacier_lynx", "style": "pounce", "unlock": 10000, "scale": 1.08, "health": 0.95, "speed": 1.45, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0},
+ "combat": {"region": 5, "family": "glacier_lynx", "style": "pounce", "unlock": 10000, "scale": 1.08, "health": 0.95, "speed": 1.45, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0},
  "bones": {"tail": [54, 134], "hind_far": [88, 150], "fore_far": [148, 150], "body": [70, 146], "hind": [62, 148], "ridge": [84, 118], "fore": [126, 148], "ruff": [140, 122], "jaw": [160, 126], "head": [150, 114]},
  "parts": {
   "tail": {"bone": "tail", "size": [65, 107], "anchor": [50, 96], "rotation": 0},

@@ -164,6 +164,7 @@
     ]
   },
   "combat": {
+    "region": 2,
     "family": "standard_bearer",
     "style": "command",
     "unlock": 4000,

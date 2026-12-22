@@ -104,6 +104,7 @@
     "wing": 10
   },
   "combat": {
+    "region": 6,
     "family": "sky_manta",
     "style": "pounce",
     "unlock": 15000,

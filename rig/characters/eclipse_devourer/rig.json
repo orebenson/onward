@@ -219,6 +219,7 @@
     "claw"
   ],
   "combat": {
+    "region": 8,
     "family": "eclipse_devourer",
     "unlock": 19500,
     "scale": 1.25,

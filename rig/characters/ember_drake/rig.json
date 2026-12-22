@@ -164,6 +164,7 @@
   "id": "ember_drake",
   "enemy": "big",
   "combat": {
+    "region": 7,
     "family": "ember_drake",
     "style": "pounce",
     "unlock": 18500,

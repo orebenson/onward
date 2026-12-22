@@ -265,6 +265,7 @@
     "moss"
   ],
   "combat": {
+    "region": 1,
     "family": "briar_warden",
     "unlock": 0,
     "style": "chop",

@@ -294,6 +294,7 @@
   "scale_template": "samurai",
   "enemy": "small",
   "combat": {
+    "region": 2,
     "family": "small",
     "style": "dash",
     "unlock": 2000,

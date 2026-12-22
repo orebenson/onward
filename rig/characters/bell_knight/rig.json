@@ -1,6 +1,7 @@
 {
   "id": "bell_knight",
   "combat": {
+    "region": 9,
     "family": "bell_knight",
     "scale": 4.8,
     "windup": 1.27,

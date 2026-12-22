@@ -127,6 +127,7 @@
     "tusk": 21
   },
   "combat": {
+    "region": 1,
     "family": "iron_boar",
     "style": "dash",
     "unlock": 500,

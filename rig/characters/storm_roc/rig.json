@@ -127,6 +127,7 @@
     "pinion": 26
   },
   "combat": {
+    "region": 5,
     "family": "storm_roc",
     "style": "flurry",
     "unlock": 11000,

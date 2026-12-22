@@ -270,6 +270,7 @@
     "skull"
   ],
   "combat": {
+    "region": 5,
     "family": "dusk_wyrm",
     "unlock": 13000,
     "scale": 1.25,

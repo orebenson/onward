@@ -219,6 +219,7 @@
     "mask"
   ],
   "combat": {
+    "region": 8,
     "family": "hollow_strider",
     "unlock": 1750,
     "scale": 1.626,

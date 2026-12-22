@@ -173,6 +173,7 @@
     "pincer"
   ],
   "combat": {
+    "region": 5,
     "family": "frost_harrow",
     "unlock": 12000,
     "scale": 1.25,

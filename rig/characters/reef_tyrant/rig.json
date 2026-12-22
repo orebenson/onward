@@ -127,6 +127,7 @@
     "front_legs": 8
   },
   "combat": {
+    "region": 6,
     "family": "reef_tyrant",
     "style": "flurry",
     "unlock": 14000,

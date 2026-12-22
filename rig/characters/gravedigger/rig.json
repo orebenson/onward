@@ -1,7 +1,7 @@
 {
  "id": "gravedigger",
  "enemy": "small",
- "combat": {"family": "gravedigger", "style": "chop", "unlock": 8000, "scale": 1.15, "health": 1.05, "speed": 0.88, "windup": 0.74, "recovery": 0.46, "cooldown": 1.05, "power": 1.2},
+ "combat": {"region": 4, "family": "gravedigger", "style": "chop", "unlock": 8000, "scale": 1.15, "health": 1.05, "speed": 0.88, "windup": 0.74, "recovery": 0.46, "cooldown": 1.05, "power": 1.2},
  "bones": {"arm_far": [126, 126], "shovel": [156, 126], "hand_far": [156, 126], "foot_far": [124, 158], "foot_near": [82, 158], "coat": [102, 162], "head": [118, 122], "arm_near": [82, 124], "lamp": [66, 149], "hand_near": [66, 146]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [52, 35], "anchor": [13, 13], "rotation": 0},

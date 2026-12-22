@@ -76,6 +76,7 @@
   "id": "fire_wisp",
   "enemy": "small",
   "combat": {
+    "region": 7,
     "family": "flying",
     "style": "detonate",
     "unlock": 830,

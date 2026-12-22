@@ -104,6 +104,7 @@
     "shell": -12
   },
   "combat": {
+    "region": 2,
     "family": "siege_tortoise",
     "style": "dash",
     "unlock": 2500,

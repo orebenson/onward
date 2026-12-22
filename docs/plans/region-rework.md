@@ -112,6 +112,17 @@ No new enemies are left to draw for these rows. *Italics* are today's greater en
 - **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
 - **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
 
+### Give a new enemy or boss its region
+
+Owner, 2026-12-22. Do all four for new art, in the same ticket.
+
+1. **Theme fit.** Pick the region whose [theme](#regions) it belongs to by eye, and write its number as `combat.region` in its rig.json.
+2. **Roster slot.** Say what it adds to that row of the table above (pack, shooter, caster, shield, slow heavy, large foe or boss) and add its name to the row.
+3. **Pool or boss schedule.** In a converted region, add an ordinary or large foe to the region's `foes` in `REGIONS` and set `unlock` to its first distance: for an ordinary foe the `from` of its first `REGION_POOLS` stretch, for a large one its `GREATER_FOES` entry. A boss goes in the region's `bosses` at its crossing, with `unlock` equal to it.
+4. **`held` until then.** A region not in `REGIONS` yet lists nothing: set `"held": true`, and the ticket that converts the region removes it and does step 3.
+
+The `smoke` scenario checks every non-chapter enemy: it has a region, a converted region lists it (and no other does), its pools hold only their own region's types (fodder and swarms may be older), and nothing else is listed. It cannot check theme fit, or `held` in an unconverted region, where older art still walks the old road.
+
 ### Who walks where in regions 1–2
 
 In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.js)). The mix is proposed, not confirmed.
