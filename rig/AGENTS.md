@@ -37,7 +37,7 @@ Run the Hydra builder from `rig/characters/reed_hydra/source/` with `python buil
 
 ## Choose a template
 
-Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals are read-only examples under references/originals/. Keep their IDs reserved. They supply historical comparisons and hand masks, never selectable characters or authoring donors.
+Use samurai for a clothed base or crescent_samurai for modular armour. Keep samurai as scale_template. The 18 purchased originals were removed on 2026-12-22 and remain only in git history. Their hand shapes stay in references/hand_masks/, which the tools need. Keep their IDs reserved.
 
 ## Active proportions
 
@@ -45,7 +45,7 @@ Keep the approved wrist, hand mask and 94% display scale. Use master.shoulders, 
 
 ## Art brief for a new design
 
-Read OUTLINE.md before authoring or accepting new art. It defines the mandatory outer stroke, material shading and four-way comparison. Its visual checks supplement the current geometry validator. Preserve the original 18 native assets and the current calibrated eyes. Use the donor sheet, assembled view and matching references together.
+Read OUTLINE.md before authoring or accepting new art. It defines the mandatory outer stroke, material shading and four-way comparison. Its visual checks supplement the current geometry validator. Preserve the hand masks and the current calibrated eyes. Use the donor sheet, assembled view and matching references together.
 
 Keep eye sockets blank on the head. Include no baked equipment on newly modular bodies. Complete covered shapes. Supply separate helmet and armour overlays only when requested. Fit the helmet opening above and around all expression states. Draw a weapon horizontally with grip at left, tip at right. Do not paint the hand onto it. The game uses the weapon's farthest opaque pixel from the grip as its contact point: `tools/assemble.py` publishes it as `manifest.tips`, and it sets reach and the moment a hit lands. Keep nothing opaque beyond the real tip. Do not redraw existing assets for assembly.
 

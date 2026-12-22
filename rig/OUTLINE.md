@@ -1,6 +1,6 @@
 # Outline and visual consistency
 
-Applies to newly authored characters. Preserve the original 18 and their source files. Use the chosen donor for geometry and the shared line specification for rendering. The legacy samurai is a fit reference, not an approved line-weight sample.
+Applies to newly authored characters. Use the chosen donor for geometry and the shared line specification for rendering. The legacy samurai is a fit reference, not an approved line-weight sample.
 
 ## Large enemy design standard
 

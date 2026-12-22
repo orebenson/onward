@@ -4,7 +4,6 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 load=lambda p:json.loads(p.read_text())
 master=load(root/'rig/master.json')
-archive=root/'references'/'originals'
 chars={p.parent.name:load(p) for p in sorted((root/'characters').glob('*/rig.json'),key=lambda p:(p.parent.name!='samurai',p.parent.name))}
 gear={p.parent.name:load(p) for p in sorted((root/'equipment').glob('*/rig.json'))}
 if gear.keys() & chars.keys():raise ValueError('Equipment and character IDs must be distinct')
@@ -463,8 +462,7 @@ def build():
    positions[key]={'canvas':p.size,'ground':[master['ground'][0]*S+x,master['ground'][1]*S+y]}
   (d/'exports.json').write_text(json.dumps(positions,indent=2))
   donor=c['template']
-  reference=base[donor] if donor in base else (Image.open(archive/donor/'assembled.png').convert('RGBA'),0,0)
-  row([reference,*states]).save(d/'comparison.png')
+  row([*([base[donor]] if donor in base else []),*states]).save(d/'comparison.png')
  # Compare each group on a common baseline, base clothing above equipment.
  cols=min(3,len(chars))
  groups=[list(chars)[i:i+cols] for i in range(0,len(chars),cols)]
