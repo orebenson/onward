@@ -3,6 +3,20 @@ const worldRig = {
   "seed": 73,
   "length": 120,
   "blend": 40,
+  "opening": [
+    {
+      "biome": "meadow",
+      "length": 1000
+    },
+    {
+      "biome": "blossom",
+      "length": 1000
+    },
+    {
+      "biome": "autumn",
+      "length": 2000
+    }
+  ],
   "route": [
     "meadow",
     "blossom",

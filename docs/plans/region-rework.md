@@ -16,14 +16,22 @@
 | 8 | Underworld | 19–22 km | The Hollow Sun, new ×2 | 2 |
 | 9 | Celestial Court | 22–25 km | Starfall Expanse, new ×2 | 2 |
 
-**Repetition risk** · A biome now lasts 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
+**Repetition risk** · A biome used to last 120 m. At 1 km the same scenery runs over eight times longer, about 55 s of walking plus fights. Before drawing 13 new areas, REG-02 tests one 1 km area. Cheap fixes come first: a palette shift or different part weights halfway through, or one landmark per area.
+
+**What REG-02 showed** · It does repeat. Judged from stills every 250 m, not from play.
+
+- In Emerald Meadows the captures at 250, 500 and 750 m are hard to tell apart: same sky, sun, hills and oaks. Only the order of trees and gates changes. Blossom Vale is the same with one willow shape.
+- Ember Woods holds up better over its 2 km, because its grove mixes three tree shapes.
+- So variety comes from the number of grove and skyline shapes, not from length. New areas should list at least three grove shapes and two skylines.
+- **Proposed fix, not built:** let an area change its part weights and shift its palette halfway, with one landmark near the middle. Try it on Emerald Meadows before REG-07.
+- The large area foe repeats too: Iron Boar about 10 times in the first kilometre and Amber Stag about 20 times in Ember Woods. REG-03 decides the mix.
 
 ## Enemies per region
 
 | # | Existing | New art needed |
 |---|---|---:|
 | 1 | Burrhog, Bandit Raider, Bandit Assassin, Briar Warden, Bandit Marksman, Bandit Bruiser | 0 |
-| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior | 2 |
+| 2 | Goblin Scout, Goblin Archer, Goblin Shaman, Orc Warrior, Goblin Sapper, Goblin Outrider | 0 |
 | 3 | Thorn Sentinel, Dire Wolf, *Thorn Elder*, *Root Ox* | 2 |
 | 4 | Ghoul, Skeleton Guard | 4 |
 | 5 | Rime Guard, Rime Archer, Frost Seer | 3 |
@@ -32,9 +40,10 @@
 | 8 | Hollow Strider | 5 |
 | 9 | Sun Knight, Moon Duelist, *Bell Knight*, *Quarry Guard*, *Bronze Herald*, *Crown Sentinel*, *Astral Ram* | 0 |
 
-Total 20 new enemies still to draw. *Italics* are today's greater enemies.
+Total 18 new enemies still to draw. *Italics* are today's greater enemies.
 
 - **Region 1's new pair (REG-05).** The marksman is the region's only shooter: a slow, readable crossbow shot. The bruiser is its shield: a stolen cart wheel blocks between blows and swings aside when the club goes up. Both carry `combat.held`, so no distance spawns them until REG-03. See them at `?practice=bandit_marksman` and `?practice=bandit_bruiser`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
+- **Region 2's new pair (REG-06).** The sapper is its bomber: a long fuse, then the bomb goes off in front of him and he dies with it, giving no XP. Kill him first or dodge. The outrider is its cavalry: a lancer on a war badger that rears, then lunges with the point level. Both are held like region 1's pair. See them at `?practice=goblin_sapper` and `?practice=goblin_outrider`. Their unlocks and multipliers are placeholders for REG-01 and REG-03.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
 - **Pack shortage.** Region 6 has only Salt Imp for packs and region 9 only two types. Region 6 needs a second new pack enemy, or fodder from older regions.
@@ -145,6 +154,8 @@ All 27 non-chapter bosses are used once. Weak fits: Gale Chimera, Tempest Hydra 
 
 ## While only regions 1–2 are converted
 
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 4 km the old loop carries on with Amber Reach, 120 m each. A converted region adds its areas to that list. Until then the first Chill, Mire, Burn or Eclipse stretch is past 4 km instead of 1.4 km.
+- **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
 - The first 4 km use regions. Beyond that the old enemies, biomes, bosses, chapters and scaling run as today. No flag or build step: the region table simply ends at 4 km.
 - Without help the hero would hit a cliff at 4 km, where today's common foe has about 1,700 health. The old stat formulas therefore read a shorter distance, using one constant set in REG-01 so the first old enemy is about one gentle step above region 2. REG-00 suggests 1,500 m: the game at 4 km would then read 2.5 km, where a common enemy has about 583 health, 24 damage and 137 XP. Bosses, chapters and gear keep real distance.
 - Each later region extends the table and re-sets that constant. REG-20 deletes it.
