@@ -672,8 +672,6 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | GAME-01a | GAME-00 | Complete.  P1 dodge protection. Align the visible window and protection, give success feedback once, preserve rest and later beats. Demonstrate boundary tests on original art. |
 | GAME-01b | GAME-01a | Complete.  P1 contact. Share one simulation-time sample for weapon, projectile and limb contact. Preserve prior rigs and test low frame rates, misses and delayed or skipped renders. Publish the timing contract for A. |
 | GAME-02 | GAME-00 | Complete.  P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
-| GAME-03a | GAME-01a | P3 Flurry. Ship the learned move using the shared attack-cost calculation. Test activation at zero stamina, expiry and discounts. Keep damage and dodge unchanged. |
-| GAME-02 | GAME-00 | P2 move ordering. Verify nearest locked prerequisite, stable ties, respec, milestone hiding and scroll position. |
 | GAME-03a | GAME-01a | Complete.  P3 Flurry. Ship the learned move using the shared attack-cost calculation. Test activation at zero stamina, expiry and discounts. Keep damage and dodge unchanged. |
 | GAME-03b | GAME-03a | P3 stamina readability. Compare a threshold and readiness indicator on phone, including exhausted, discounted and free swings. Leave costs unchanged pending evidence. |
 | GAME-04a | GAME-00 | Complete.  P4a save schema. Add grave IDs, gear reservations and backup validation with old-save and round-trip fixtures. Leave death behaviour inactive. |
