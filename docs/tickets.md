@@ -73,7 +73,7 @@ How agents build the game. Scope agreed with the owner on 2026-12-22.
 | REG-10b | P2 | Open | REG-10a, REG-09, REG-19 | Opus | Region 3, Thornwood: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
 | REG-11a | P2 | Open | REG-09 | Opus | Region 4, Crypt: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-11b | P2 | Open | REG-11a, REG-10b | Opus | Region 4, Crypt: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
-| REG-12a | P2 | Open | REG-09 | Opus | Region 5, Frozen North: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
+| REG-12a | P2 | Complete | REG-09 | Opus | Region 5, Frozen North: art. [Three enemies and two areas](plans/region-rework.md#enemies-per-region), held until REG-12b. Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-12b | P2 | Open | REG-12a, REG-11b, REG-17 | Opus | Region 5, Frozen North: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |
 | REG-13a | P2 | Open | REG-09 | Opus | Region 6, Sunken Coast: art. New enemies and areas from the [region plan](plans/region-rework.md). Same proof as REG-05 and REG-07. Split the row if it is too big for one PR. |
 | REG-13b | P2 | Open | REG-13a, REG-12b, REG-17 | Opus | Region 6, Sunken Coast: convert stats, areas, pools, bosses, gate and effects. Proof: the gentle and gate tests, and no cliff into old content. |

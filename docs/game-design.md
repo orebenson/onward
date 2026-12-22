@@ -39,6 +39,7 @@ Five blocks are playable through 24 km. Three World blocks, the finale and repea
 - **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
 - **Area variety (2026-12-22, recommended option taken: the owner asked not to be questioned).** New long areas shift their palette and scenery halfway and have one landmark in the middle. Thornwood's new areas are the first. Older areas stay as they are.
+- **Frozen North (2026-12-22, same).** Its new areas are Whalebone Bay and Jotun Hold. Its new foes are the Glacier Lynx, Tusk Harpooner and Hoar Yeti. Names can still change.
 - **Darkness pace (2026-12-22, same).** Keep it: full daylight to 1 km, 26% dark at 4 km, 91% at 25 km.
 - **Percentage hits (owner, 2026-12-22).** Heavies and bruisers keep hitting for a share of the hero's max HP.
 - **Giants mix in ordinary attacks (owner, 2026-12-22).** Dusk Wyrm, Wraith Knight, Hollow Gaze and Veiled Seraph add ordinary attacks to their fights, where defence and HP gear count. Their heavy blows stay as they are, and only a dodge avoids those.
