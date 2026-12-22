@@ -99,7 +99,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `musicBars` checks the layers, note events and tempo for every intensity and biome.
 - `musicPlay` drives the player against a fake audio clock: look-ahead, bar-line changes, suspended or muted contexts and odd boss ids.
 - `musicFixes` checks that music tempo ignores game speed, that a one-frame boss corpse still gets the victory bar, and that audio exceptions never reach the game loop.
-- `musicRender` renders each intensity offline and fails on silence, NaN or clipping.
+- `musicRender` renders every area palette in every music state (explore, fight, boss, phase2, final, kill) offline. It fails on silence, invalid samples or a peak of 0.8 or more, and reports loudness, longest quiet gap, voices and CPU cost. The [method](../docs/plans/dungeon-music.md#baseline-mus-01) is in the music plan. `MUSIC_CLIPS=/tmp/onward-clips node tests/bot.mjs musicRender` also saves one WAV per combination there. The folder must be outside any git checkout.
 - `chapterSave` checks migration, pending crossings, duplicate victory, cycle rollover and reset.
 - `saves` checks save round trip, old save migration and corrupt save fallback.
 - `graveSave` checks the grave save: old and damaged saves, round trip, backup and starter fallback, reserved gear that cannot be worn, bought or dropped, a boss crossing and a live death.
