@@ -121,3 +121,36 @@ def spine(p,f,s,t,h,pal,w=9):
     """Raised vertebral spur seated in a socket."""
     p.fill(ell(*f(s,t+1.5),w*.62,3.6,math.degrees(math.atan2(f.u[1],f.u[0]))),INK)
     p.cel(cat([f(s-w*.45,t+2,1),f(s-w*.2,t-h*.5),f(s+w*.35,t-h,1),f(s+w*.42,t-h*.4),f(s+w*.5,t+2,1)]),pal,(1.6,1.4),(.9,.7),2.6,S([f(s+w*.1,t-h*.6),f(s+w*.2,t)],pal[0],1.1))
+
+# ---------- writing a finished creature ----------
+def publish(root,parts,order,close=(),fine=None,scale=20):
+    """Raster every part, then write its bones, parents and layers into rig.json. Parts named in close are drawn again at
+    scale pixels per unit after fine(part) has added its close marks. Motion and stage keys are left for the caller."""
+    import io,json,os
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    rig=json.loads((root/'rig.json').read_text())
+    rig.update(parts={},bones={},parents={},draw_order=list(order),motion={},prepare={},close={})
+    for folder in ('parts','close'):
+        (root/folder).mkdir(exist_ok=True)
+        for old in (root/folder).glob('*.png'):old.unlink()
+    with sync_playwright() as driver:
+        browser=driver.chromium.launch(executable_path=os.getenv('CHROMIUM'));page=browser.new_page()
+        def shot(p,w,h,box):
+            page.set_viewport_size(dict(width=w,height=h))
+            page.set_content(f'<style>body{{margin:0}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{box}">'+''.join(p.out)+'</svg>')
+            return page.screenshot(omit_background=True)
+        for p in parts:
+            im=Image.open(io.BytesIO(shot(p,1040,880,'-20 -20 260 220')));l,t,r,b=im.getbbox()
+            l,t,r,b=l//4,t//4,(r+3)//4,(b+3)//4;name=p.name;bone=getattr(p,'slot',name)
+            im.crop((4*l,4*t,4*r,4*b)).save(root/'parts'/(name+'.png'),optimize=True)
+            rig['parts'][name]=dict(bone=bone,size=[r-l,b-t],anchor=[p.pivot[0]+20-l,p.pivot[1]+20-t],rotation=0)
+            if bone==name:
+                rig['bones'][name]=list(p.pivot);rig['motion'][name]=[0,0,0]
+                if p.parent:rig['parents'][name]=p.parent
+            if name in close:
+                if fine:fine(p)
+                (root/'close'/(name+'.png')).write_bytes(shot(p,(r-l)*scale,(b-t)*scale,f'{l-20} {t-20} {r-l} {b-t}'))
+                rig['close'][name]=dict(scale=scale)
+        browser.close()
+    return rig
