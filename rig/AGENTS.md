@@ -15,7 +15,7 @@ Large creatures must also pass the [large enemy design standard](OUTLINE.md#larg
 
 ## Keep the art scripts (owner)
 
-Keep the script that draws a creature in `characters/<id>/source/` and commit it. Start from the Reed Hydra's: `source/vec.py` (curves, tubes and fill helpers) and `source/art.py` (leaves, braids, plates and spines). Reuse these shapes before writing new ones. No hardcoded paths. `build.py` overwrites `parts/` and `rig.json`, and has not been rerun since it was restored, so check the diff after running it. ART-06 moves the shared helpers to `tools/`.
+Keep the script that draws a creature in `characters/<id>/source/` and commit it. Reuse [tools/vec.py](tools/vec.py) for curves, tubes, leaf blades, braids, plates and spines. [Reed Hydra](characters/reed_hydra/source/art.py) binds its own palette and joint positions. Run its build script on a scratch copy and compare outputs before replacing any parts.
 
 ## Choose a template
 
