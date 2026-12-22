@@ -3313,7 +3313,151 @@ async function freshRun({name,fast}){
   return out;
 }
 
-const cases = {giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
+// GAME-06a: the same seeded fights with different gear and stats. Measures only; it changes no rule or saved item.
+async function gearAudit(){
+  const {check}=bot;
+  const slots=RIG.manifest.slots,round=(x,n=2)=>+x.toFixed(n),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  for(const id of new Set(LOOK_OPT.flatMap(s=>slots[s])))await rigLoad(id);
+  // Isolate the fight: no spawns, XP, loot or respawn, and every loss is measured from the same HP.
+  let taken=0,heavy=0,misses=0,landed=[0,0,0];
+  const contact=hitHero,strike=heroHit,miss=whiff;
+  killEnemy=e=>{e.dead=.001;e.hp=0};
+  hitHero=(amount,src)=>{const hp=G.hp;G.hp=1e9;contact(amount,src);const lost=1e9-G.hp;G.hp=hp;if(lost>0){taken+=lost;if(src?.heavy)heavy+=lost}};
+  whiff=()=>{misses++;miss()};
+  heroHit=(e,i)=>{landed[i]++;strike(e,i)};
+  const SEEDS=12,LIMIT=120,BARE={...RIG_DEFAULT};
+  // Remembered damage per second at a boss was 0.56 to 0.78 of the damage stat in runStats and runBoth (seed 17), about a
+  // quarter of what a fresh hero does to one lone foe. Adaptive scaling reads the remembered value, so scale by that.
+  const REMEMBERED=.25;
+  const equip=(lvl,points,look={})=>{
+    S.lvl=lvl;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
+    S.look={...BARE,...look};stats=calc();
+  };
+  // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
+  // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
+  const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",seed})=>{
+    let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
+    Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
+      hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
+      meteorCast:null,scene:null,lunge:0,dead:0,dpsD:dps*60,dpsT:dps?60:0});
+    G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.blendPose=G.blendRot=undefined;
+    taken=heavy=misses=0;landed=[0,0,0];
+    const foes=[];
+    for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
+    const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
+    G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false;
+    for(;frame<30*LIMIT&&foes.some(e=>!e.dead);frame++){
+      const e=heroTarget();
+      if(e&&e.x-HX<=heroReach(e)){
+        start??=G.t;
+        if(policy==="string"){
+          if(G.stamina>=3*ATTACK_COST)holding=false;else if(G.combo===2||G.chainT<=0)holding=true;
+        }
+        if(frame%6===0&&!(policy==="string"&&holding))attackTap();
+      }
+      G.hp=stats.maxHp;G.dist=dist;update(1/30);
+    }
+    check(!G.dead&&start!==null,"Broken fight "+rig);
+    const strikes=landed[0]+landed[1]+landed[2];
+    return {ttk:G.t-start,taken:taken/stats.maxHp,heavy:heavy/stats.maxHp,dps:G.dpsD/G.dpsT,hp,adapt,strikes,fin:landed[2]/strikes,miss:misses/(misses+strikes)};
+  };
+  const fight=o=>{
+    const all=Array.from({length:SEEDS},(_,seed)=>once({...o,seed}));
+    return Object.fromEntries(Object.keys(all[0]).map(k=>[k,mean(all.map(r=>r[k]))]));
+  };
+  equip(9,{str:4,vit:4});
+  const probe={dist:2000,rig:"wraith_knight",boss:true},again=JSON.stringify(fight(probe));
+  fight({dist:550,rig:"bandit_raider",count:3});
+  check(JSON.stringify(fight(probe))===again,"The same fight gave two results");
+  const brief=f=>({s:round(f.ttk,1),hpLost:round(f.taken),heavy:round(f.heavy)});
+  const out={};
+
+  // 1. Redundant pieces: same stats and same combat rule, so a swap changes only the picture.
+  const profile={weapon:WEAPON_COMBAT,armour:ARMOUR_COMBAT};
+  const sig=(slot,id)=>JSON.stringify([gearStats(slot,id).fx,profile[slot]?.[id]??null,slot==="armour"&&!!RIG.chars[id].flight]);
+  out.redundant={};
+  for(const slot of LOOK_OPT){
+    const groups={};for(const id of slots[slot])(groups[sig(slot,id)]??=[]).push(id);
+    const sizes=Object.values(groups).map(g=>g.length);
+    out.redundant[slot]={pieces:slots[slot].length,distinct:sizes.length,twins:sizes.filter(n=>n>1).reduce((a,b)=>a+b,0),largest:Math.max(...sizes),
+      withRule:profile[slot]?slots[slot].filter(id=>profile[slot][id]).length:0};
+  }
+
+  // 2. Caps: every stat maxed plus the strongest worn value of each capped effect.
+  equip(60,Object.fromEntries(STATS.filter(s=>s.kind!=="move").map(s=>[s.id,s.cap])));
+  const tree=k=>STATS.reduce((n,s)=>n+(s.fx?.[k]||0)*(s.cap+1),0);
+  const worn=k=>LOOK_OPT.reduce((n,slot)=>n+Math.max(0,...slots[slot].map(id=>gearStats(slot,id).fx[k]||0)),0);
+  out.caps=Object.fromEntries([["guard",.6],["crit",.75],["move",.5]].map(([k,cap])=>[k,{cap,tree:round(tree(k)),gear:round(worn(k)),lost:round(Math.max(0,tree(k)+worn(k)-cap))}]));
+  check(stats.crit===.75&&stats.guard<=.6,"Caps moved");
+
+  // 3. Matched fights at about the level, distance and boss of the measured campaign runs.
+  const stops=[{dist:550,lvl:9,boss:"ogre_brute"},{dist:1100,lvl:18,boss:"dusk_wyrm"},{dist:2000,lvl:28,boss:"wraith_knight"}];
+  const spread=(n,ids)=>{const p={};for(let i=0,k=0;k<n&&i<999;i++){const id=ids[i%ids.length];if((p[id]||0)<STAT[id].cap){p[id]=(p[id]||0)+1;k++}}
+    for(let i=0,left=n-Object.values(p).reduce((a,b)=>a+b,0);i<left;i++)p.luck=(p.luck||0)+1;return p};
+  const reachable=(slot,dist)=>slots[slot].filter(id=>gate(slot,id)<=dist&&!Object.hasOwn(RARES,id));
+  const offence=look=>{S.look={...BARE,...look};const s=calc();return s.dmg*(1+s.crit*(s.critX-1))*(1+s.fin/3)*(WEAPON_COMBAT[S.look.weapon]?.damage??1)*(ARMOUR_COMBAT[S.look.armour]?.damage??1)};
+  const defence=look=>{S.look={...BARE,...look};const s=calc();return s.maxHp/(1-s.guard)/(ARMOUR_COMBAT[S.look.armour]?.taken??1)};
+  const best=(dist,score,of)=>{const look={};for(const slot of of)look[slot]=reachable(slot,dist).reduce((a,id)=>a===null||score({...look,[slot]:id})>score({...look,[slot]:a})+1e-9?id:a,null);return look};
+  let first;
+  out.fights=stops.map(({dist,lvl,boss},i)=>{
+    const even=spread(lvl-1,["str","vit"]);
+    equip(lvl,even);check(!biomeMod(),"Biome modifier at "+dist);
+    const off=best(dist,offence,["weapon","helmet"]),def=best(dist,defence,["armour","helmet","shield"]);
+    const both={...best(dist,defence,["armour","shield"]),...best(dist,offence,["weapon","helmet"])};
+    first??=both;
+    const loads={bare:[even],offence:[even,off],defence:[even,def],both:[even,both],...(i?{firstSet:[even,first]}:{}),
+      noPoints:[{}],strength:[spread(lvl-1,["str"])],vitality:[spread(lvl-1,["vit"])]};
+    const rows={};
+    for(const [name,[points,look]] of Object.entries(loads)){
+      equip(lvl,points,look);
+      const raw=fight({dist,rig:"bandit_raider"}),dps=raw.dps*REMEMBERED;
+      const trash=fight({dist,rig:"bandit_raider",dps}),elite=fight({dist,rig:"bandit_raider",elite:true,dps}),big=fight({dist,rig:boss,boss:true}),scaled=fight({dist,rig:boss,boss:true,dps});
+      rows[name]={dmg:stats.dmg,hp:stats.maxHp,guard:round(stats.guard),dps:round(raw.dps,1),strikes:round(raw.strikes,1),miss:round(big.miss),trash:brief(raw),elite:brief(elite),boss:brief(big),
+        ...(dist>=ADAPT_FROM?{trashAdapted:brief(trash),bossAdapted:brief(scaled),adapt:round(scaled.adapt)}:{})};
+      if(dist<ADAPT_FROM)check(trash.adapt===1&&scaled.adapt===1,"Early adaptive scaling");
+    }
+    check(rows.offence.dmg>=rows.bare.dmg&&rows.defence.hp>=rows.bare.hp,"Gear lost its stats");
+    check(["bare","offence","defence","both","strength"].every(k=>rows[k].boss.s<LIMIT*.9),"Unfinished boss");
+    check(rows.strength.boss.s<rows.noPoints.boss.s,"Strength did not shorten a boss");
+    return {dist,lvl,looks:{offence:off,defence:def},rows};
+  });
+
+  // 4. What one more point buys against everything a loadout adds, on the same offence and defence scores.
+  out.worth=stops.map(({dist,lvl},i)=>{
+    const p=spread(lvl-1,["str","vit"]),{looks}=out.fights[i],score=(f,q,look)=>{equip(lvl,q);return f(look)};
+    const gain=(f,q,look)=>round(score(f,q,look)/score(f,p,{})-1);
+    return {dist,strengthPoint:gain(offence,{...p,str:(p.str||0)+1},{}),offenceGear:gain(offence,p,looks.offence),offenceStatsOnly:round((()=>{equip(lvl,p,looks.offence);const d=calc().dmg;equip(lvl,p);return d/calc().dmg-1})()),
+      vitalityPoint:gain(defence,{...p,vit:(p.vit||0)+1},{}),defenceGear:gain(defence,p,looks.defence)};
+  });
+
+  // 5. Weapon and armour rules alone: the same hero with every piece's stats removed.
+  const kept={...gearCache};
+  const mute=(slot,id)=>{gearCache[slot+"|"+id]={r:0,fx:{}}};
+  const {dist,lvl,boss}=stops[2],even=spread(lvl-1,["str","vit"]);
+  mute("weapon","samurai");
+  const trial=look=>{
+    for(const slot in look)mute(slot,look[slot]);
+    equip(lvl,even,look);
+    const b=fight({dist,rig:boss,boss:true}),s=fight({dist,rig:boss,boss:true,policy:"string"}),p=fight({dist,rig:"bandit_raider",count:3}),e=fight({dist,rig:"bandit_raider",elite:true});
+    return {boss:round(b.ttk,1),bossString:round(s.ttk,1),pack:round(p.ttk,1),bossLost:round(b.taken),elite:round(e.ttk,1),eliteLost:round(e.taken),miss:round(b.miss),fin:round(b.fin),finString:round(s.fin)};
+  };
+  out.weapons=Object.fromEntries(["samurai","jade_sabre","thorn_lance","storm_maul","tide_axe"].map(id=>[id,trial({weapon:id})]));
+  // Armour changes the silhouette, so compare with Titan and Mosswing: with stats muted their rules cannot act in these fights.
+  // Inert means no number moved for a hero who never dodges, meets no archer, uses no special and has HP refilled every frame.
+  const plain={false:trial({armour:"titan"}),true:trial({armour:"mosswing"})};out.plain={grounded:plain.false,flying:plain.true};out.inert=[];out.armour={};
+  for(const id of Object.keys(ARMOUR_COMBAT)){
+    const t=trial({armour:id});
+    if(JSON.stringify(t)===JSON.stringify(plain[!!RIG.chars[id].flight]))out.inert.push(id);else out.armour[id]=t;
+  }
+  Object.assign(gearCache,kept);
+  // The interval rule alone: the same sword and boss with the quickest and slowest interval in the tables.
+  const rule=WEAPON_COMBAT.samurai,had=rule.interval;
+  const same=[.88,1.25].map(i=>{rule.interval=i;equip(lvl,even);return JSON.stringify(fight({dist,rig:boss,boss:true}))});
+  rule.interval=had;out.intervalMatters=same[0]!==same[1];
+  return out;
+}
+
+const cases = {gearAudit, giantSwords, closeLayers, nestedJoints, fifthBlock, dawnShield, deepCurrent, worldFive, moonEclipse, sphinxFeint, abyssFoes, abyssWeapons, abyssSets, fourthBlock, royalGuard, worldFour, idolTide, golemArcs, kingWeapons, kingSets, thirdBlock, threadCutter, rootChoir, worldThree, trollRecovery, spiderWeb, mountainFoes, mountainSets, summitWeapons, secondBlock, worldTwo, reedFoes, iceMantle, serpentWake, serpentSets, serpentWeapons, firstBlock, worldOne, giantPalm, quarryBlow, behemoth, musicFixes, musicRender, musicPlay, musicBars, musicLogic, mute, foreshadow, greater, titanSets, quarryWeapons, discovery, purchases, chapterRewards, forms, rarities, armourMotion, colossal, contacts, schedule, chapterSave, boundaries, areas, opening, sizing, stamina, darkness, escort, statTree, levelup, death, gear, saves, dodgeWindow, contactClock, smoke, moveOrder, graveSave, graveRecovery};
 for (const name of Object.keys(bosses)) cases[name] = boss;
 const selected = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cases);
 // Opt-in longitudinal scenarios take longer than isolated checks.
