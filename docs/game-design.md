@@ -385,6 +385,8 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
 - [ ] **9. Area modifiers and Blood Moon.** Do Chill, Mire, Burn and Eclipse cover a whole region, one area or nothing? Blood Moon also raises health (×1.3) and damage (×1.2). Is that allowed with fixed stats? The same goes for swarm copies at 30% health. REG-00 recommends Blood Moon for drops and XP only, and keeping swarm copies as their own fixed values. It has no data on area modifiers.
 - [ ] **10. Percentage hits.** Heavies and bruisers hit for a share of the hero's max HP, so they scale with the hero. Keep them as skill checks? REG-00 recommends keeping them: from region 4 the trial's gates stopped being a threat, so nothing that rewards dodging should go.
+- [ ] **12. Area variety.** A 1 km area [looks repetitive](plans/region-rework.md#region-rework-plan). May each long area shift its palette and part weights halfway, with one landmark? REG-02 recommends yes, tried on Emerald Meadows before new areas are drawn.
+- [ ] **13. Darkness pace.** Now full daylight to 1 km, 26% dark at 4 km and 91% at 25 km. It was 87% at 4 km. Is that the right pace? REG-02 recommends keeping it until regions 1–2 are played.
 
 **Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))
 
