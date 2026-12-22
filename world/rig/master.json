@@ -20,7 +20,8 @@
   "held": [
     {"biome": "stormcoast", "length": 1000},
     {"biome": "sunken", "length": 1000},
-    {"biome": "reef", "length": 1000}
+    {"biome": "reef", "length": 1000},
+    {"biome": "slagworks", "length": 1000}
   ],
   "route": [
     "meadow",
@@ -96,7 +97,8 @@
         "thorncrown",
         "iceberg",
         "jotunfort",
-        "wreckline"
+        "wreckline",
+        "foundry"
       ]
     },
     "grove": {
@@ -152,7 +154,13 @@
         "tubecoral",
         "galleon",
         "anchor",
-        "pearlclam"
+        "pearlclam",
+        "smelter",
+        "pourgantry",
+        "anvilstone",
+        "chainpylon",
+        "slagheap",
+        "greatcrucible"
       ]
     },
     "edge": {
