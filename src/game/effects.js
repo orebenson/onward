@@ -850,7 +850,7 @@ function drawChapterTell(c,e){
       c.beginPath();c.ellipse(HX,GY-5,r+12,.2*r+6,0,0,TAU);c.stroke();
     }
   }
-  if(staged(e)){if(e.atk)drawStageStrike(c,e);c.restore();return}
+  if(staged(e)&&e.p.chapter!=="W5"){if(e.atk)drawStageStrike(c,e);c.restore();return}
   if(e.atk){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
     const retract=elapsed>=0&&elapsed<.24;
@@ -896,21 +896,19 @@ function drawWorldStrike(c,e,move,q){
   c.save();
   if(e.p.chapter==="W5"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};
-    const piece=(part,x,y,s)=>{const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];if(!im)return;
-      c.save();c.translate(x,y);c.scale(-s,s);c.drawImage(im,-v.size[0]*.5,-v.size[1],...v.size);c.restore()};
     if(move==="LASH"){
       // Four suckers close in order; the lash falls when the last one shuts.
       for(let i=0;i<4;i++){const shut=q>.15+.18*i,x=HX+150-38*i,y=GY-250+18*i;
         c.fillStyle=shut?"#7a3c6a":"#f0b8d8";c.strokeStyle="#21182a";c.lineWidth=4;
         c.beginPath();c.ellipse(x,y,16,shut?4:12,0,0,TAU);c.fill();c.stroke()}
-      piece("limb_near",HX+20,GY-560*(1-drop),4);ring("#ff4df5");
+      ring("#ff4df5");
     }else if(move==="INK JET"){
       c.fillStyle="rgba(42,26,78,"+(.3+.6*q)+")";c.beginPath();c.arc(HX+230,GY-150,14+30*q,0,TAU);c.fill();ring("#7ff0e0");
     }else if(move==="FIRST LIMB"||move==="SECOND LIMB"){
       // Offset plants: the second limb's shadow is already on the road while the first is still down.
       const second=move==="SECOND LIMB",x=HX+(second?24:-24);
       c.fillStyle="rgba(16,6,24,.6)";c.beginPath();c.ellipse(x,GY-6,26+70*q,7+11*q,0,0,TAU);c.fill();
-      piece(second?"limb_far":"limb_near",x,GY-600*(1-drop),4);ring(second?"#ffad33":"#ff4df5");
+      ring(second?"#ffad33":"#ff4df5");
     }else if(move==="SURGE"){
       const x=HX+380*(1-q);
       c.fillStyle="rgba(60,40,120,.7)";c.strokeStyle="#21182a";c.lineWidth=5;c.beginPath();c.moveTo(x+260,GY);
