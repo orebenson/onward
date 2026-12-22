@@ -687,6 +687,19 @@
    "secondMove": "frenzy",
    "airborne": false
   },
+  "kiln_golem": {
+   "family": "kiln_golem",
+   "style": "chop",
+   "unlock": 18000,
+   "scale": 1.42,
+   "health": 1.6,
+   "speed": 0.75,
+   "windup": 0.8,
+   "recovery": 0.6,
+   "cooldown": 1.3,
+   "power": 1.4,
+   "held": true
+  },
   "lantern_eel": {
    "family": "lantern_eel",
    "scale": 5.3,
@@ -983,6 +996,19 @@
    "secondMove": "flurry",
    "airborne": true
   },
+  "slag_slinger": {
+   "family": "slag_slinger",
+   "style": "spell",
+   "unlock": 17000,
+   "scale": 1.2,
+   "health": 0.9,
+   "speed": 0.85,
+   "windup": 0.85,
+   "recovery": 0.46,
+   "cooldown": 1.3,
+   "power": 1.3,
+   "held": true
+  },
   "snapvine": {
    "family": "snapvine",
    "style": "frenzy",
@@ -1009,6 +1035,19 @@
    "recovery": 0.78,
    "cooldown": 1.25,
    "frontExtent": 110
+  },
+  "soot_salamander": {
+   "family": "soot_salamander",
+   "style": "pounce",
+   "unlock": 16000,
+   "scale": 1.12,
+   "health": 0.95,
+   "speed": 1.4,
+   "windup": 0.5,
+   "recovery": 0.42,
+   "cooldown": 1.0,
+   "power": 1.0,
+   "held": true
   },
   "sporecap_hermit": {
    "family": "sporecap_hermit",
@@ -3198,6 +3237,31 @@
     158.8
    ]
   },
+  "kiln_golem": {
+   "body": [
+    26.2,
+    1.5,
+    199.0,
+    190.0
+   ],
+   "bar": [
+    112.6,
+    1.5
+   ],
+   "hit": [
+    199.0,
+    95.8
+   ],
+   "core": [
+    112.6,
+    95.8
+   ],
+   "feet": [
+    56.2,
+    158.8,
+    190.0
+   ]
+  },
   "lantern_eel": {
    "body": [
     4.2,
@@ -3898,6 +3962,31 @@
     151.0
    ]
   },
+  "slag_slinger": {
+   "body": [
+    6.5,
+    38.2,
+    220.8,
+    190.0
+   ],
+   "bar": [
+    113.7,
+    38.2
+   ],
+   "hit": [
+    220.8,
+    114.1
+   ],
+   "core": [
+    113.7,
+    114.1
+   ],
+   "feet": [
+    64.2,
+    148.8,
+    190.0
+   ]
+  },
   "snapvine": {
    "body": [
     -5.8,
@@ -4008,6 +4097,31 @@
     82.8,
     126.2,
     190.0
+   ]
+  },
+  "soot_salamander": {
+   "body": [
+    1.5,
+    36.5,
+    221.2,
+    189.8
+   ],
+   "bar": [
+    111.3,
+    36.5
+   ],
+   "hit": [
+    221.2,
+    113.2
+   ],
+   "core": [
+    111.3,
+    113.2
+   ],
+   "feet": [
+    42.5,
+    167.5,
+    189.8
    ]
   },
   "sporecap_hermit": {
@@ -4955,6 +5069,7 @@
    "gravedigger",
    "hoar_yeti",
    "hollow_strider",
+   "kiln_golem",
    "lantern_eel",
    "moon_duelist",
    "orc_warrior",
@@ -4967,7 +5082,9 @@
    "root_ox",
    "salt_imp",
    "skeleton_guard",
+   "slag_slinger",
    "snapvine",
+   "soot_salamander",
    "sporecap_hermit",
    "sun_knight",
    "thorn_elder",

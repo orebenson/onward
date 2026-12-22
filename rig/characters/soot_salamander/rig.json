@@ -1,0 +1,22 @@
+{
+ "id": "soot_salamander",
+ "enemy": "small",
+ "combat": {"family": "soot_salamander", "style": "pounce", "unlock": 16000, "scale": 1.12, "health": 0.95, "speed": 1.4, "windup": 0.5, "recovery": 0.42, "cooldown": 1.0, "power": 1.0, "held": true},
+ "bones": {"tail": [56, 144], "hind_far": [92, 150], "fore_far": [140, 150], "body": [80, 148], "hind": [64, 150], "coals": [98, 118], "fore": [122, 150], "gills": [150, 122], "jaw": [156, 134], "head": [148, 118]},
+ "parts": {
+  "tail": {"bone": "tail", "size": [81, 130], "anchor": [55, 108], "rotation": 0},
+  "hind_far": {"bone": "hind_far", "size": [53, 55], "anchor": [27, 15], "rotation": 0},
+  "fore_far": {"bone": "fore_far", "size": [47, 55], "anchor": [19, 15], "rotation": 0},
+  "body": {"bone": "body", "size": [119, 65], "anchor": [38, 40], "rotation": 0},
+  "hind": {"bone": "hind", "size": [53, 55], "anchor": [33, 15], "rotation": 0},
+  "coals": {"bone": "coals", "size": [102, 75], "anchor": [56, 60], "rotation": 0},
+  "fore": {"bone": "fore", "size": [47, 55], "anchor": [19, 15], "rotation": 0},
+  "gills": {"bone": "gills", "size": [72, 95], "anchor": [52, 62], "rotation": 0},
+  "jaw": {"bone": "jaw", "size": [71, 30], "anchor": [12, 10], "rotation": 0},
+  "head": {"bone": "head", "size": [88, 75], "anchor": [14, 50], "rotation": 0}
+ },
+ "parents": {"tail": "body", "hind_far": "body", "fore_far": "body", "hind": "body", "coals": "body", "fore": "body", "gills": "body", "jaw": "head", "head": "gills"},
+ "draw_order": ["tail", "hind_far", "fore_far", "body", "hind", "coals", "fore", "gills", "jaw", "head"],
+ "prepare": {"tail": -20, "hind_far": 12, "fore_far": -20, "body": -12, "hind": 12, "coals": -4, "fore": -14, "gills": -8, "jaw": 20, "head": -4},
+ "motion": {"tail": [5, 12, 26], "hind_far": [0, 26, 28], "fore_far": [0, -26, -48], "body": [0.8, 2.5, 5], "hind": [0, -26, 34], "coals": [0.6, 1.5, 4], "fore": [0, 26, -40], "gills": [2, -4, 4], "jaw": [1.5, 4, 14], "head": [-1, 2, -4]}
+}
