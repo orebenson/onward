@@ -168,9 +168,9 @@ const REGIONS=[
     bosses:{8000:"bone_colossus",9000:"thunder_revenant",10000:"wraith_knight"},
     effects:{},affixes:3}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
-// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5 and 6 km.
+// fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8 and 9 km.
 const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_warden:[30,3,20]},large:[16,2,15],
-  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392]}}; // 1, 2, 2.5, 4 and 7 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
+  bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[14000,650,5824]}}; // 1, 2, 2.5, 4, 7 and 10 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22)
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.
@@ -235,7 +235,7 @@ const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit abo
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
-// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, the other three are past the regions.
+// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, the other three are past the regions. The Crypt has none.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 // Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist. Each step is a tier that makes
