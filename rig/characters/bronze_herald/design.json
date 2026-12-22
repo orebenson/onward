@@ -1,0 +1,151 @@
+{
+  "source": "11d1c80bdd40edbece6545c2bbe4ee2ad18cd6dbf3dd433d965f93ebc8b2be45",
+  "framing": {
+    "scale": 5.2,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "hit": [
+        162,
+        178
+      ],
+      "strike": [
+        187,
+        187
+      ],
+      "look": [
+        116,
+        55
+      ],
+      "bar": [
+        109,
+        -14
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "b2b56560d1d73b64f7d45d7146bd1bbc7fc60fe302bc5b4991c7f452594973aa",
+      "result": "pass",
+      "notes": "A swept comb cuts a wedge of sky over the rear shoulder."
+    },
+    "greyscale": {
+      "render": "2fbd0a79bfb9d221db0feae624fb99506f0abbbf3b7b881f60583548e46033b7",
+      "result": "pass",
+      "notes": "Bright boss facets stand out inside the dark shield socket."
+    },
+    "full": {
+      "render": "fabda3e3d4e0f51772edb8a7d687c3a651ff4ed970b958aaad24c2ffcc566f9b",
+      "result": "pass",
+      "notes": "Slotted cheek plates and twin straps join the shield to the bracing shoulder."
+    },
+    "phone": {
+      "render": "0255c202783596a2c032e9e4c6980a2da4fa06995ee9d58d457f65085589e2be",
+      "result": "pass",
+      "notes": "Enamel straps, crest and stepped shield outline survive reduction."
+    },
+    "before-after": {
+      "render": "34e4a0b78b2516b75b474f3ba12d15e0abbf06feaa17a071bf2201e813519025",
+      "result": "pass",
+      "notes": "A new curved sun shield and two articulated forearm bands replace the small round boss."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Swept comb clears the jagged shoulder"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Tall oval shield projects ahead of the greave"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Brass pivot sits in a recessed green shoulder socket beneath a raised chevron"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Two patinated straps wrap the bronze bracer under separate clasp plates"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Raised bronze rays nest behind the bevel surrounding the inset diamond"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "C2",
+          "what": "Bright glass catches the eye inside a stepped dark ring ahead of the far foot"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Broad highlight runs over the hard lip of the bronze crest fastener"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "A diagonal reflection divides the two faces of the enamel jewel"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Chased rays and a raised flange continue around the bottom striking edge"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "A thin blue eye shines under the slanted brow"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "The old small tuft becomes a full segmented horsehair crest"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "A bright faceted boss replaces the plain disk"
+        }
+      ]
+    }
+  }
+}
