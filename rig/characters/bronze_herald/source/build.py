@@ -134,4 +134,31 @@ with sync_playwright() as driver:
             rig['parents'][name] = p.parent
         rig['motion'][name] = [0,0,0]
     browser.close()
+rig['points'].update(look=[116,55], bar=[109,-14])
+rig['motion'].update(breast=[.6,2,8], helm=[1,1,-5], crest=[2,3,4],
+                     standard=[2,5,6], gauntlet=[-1,2,-10], elbow=[.6,-2,9], lance=[-.5,-1,-6])
+# Guard until .55, compress toward the rear boot, release into the outer rim.
+# At contact, rim pixel (179,181) meets the original field point (187,187).
+rig['acts'] = dict(
+    idle=dict(lag=dict(crest=.7,standard=.9,elbow=.45), breath={}, track=dict(helm=.3)),
+    bash=dict(rests='lance',track={},swell={},
+              at=[0,.2,.45,.55,.76,.90,1,1.14,1.45,2],
+              turn=dict(breast=[0,-3,-4,-4,-8,-3,8,6,-1,0],
+                        helm=[0,6,7,7,9,6,-5,-5,2,0],
+                        crest=[0,-6,-4,0,-6,-3,4,8,-3,0],
+                        standard=[0,8,10,9,15,3,6,-6,-4,0],
+                        gauntlet=[0,8,10,9,17,7,-10,-6,4,0],
+                        elbow=[0,-16,-21,-19,-16,-4,9,8,-4,0],
+                        strap_91=[0,6,8,7,10,8,-4,-6,2,0],
+                        strap_111=[0,4,6,7,9,10,-3,-4,2,0],
+                        lance=[0,6,8,10,14,5,-6,-6,1,0])),
+    stagger=dict(at=[0,.2,.65,1],swell={},
+                 turn=dict(breast=[0,-6,2,0],helm=[0,-8,4,0],crest=[0,12,-6,0],
+                           gauntlet=[0,8,-2,0],elbow=[0,-5,2,0],lance=[0,6,-3,0])),
+    defeat=dict(at=[0,.3,.7,1],swell={},
+                turn=dict(breast=[0,-5,-17,-26],helm=[0,-5,10,22],
+                          crest=[0,12,-8,-18],gauntlet=[0,8,25,34],elbow=[0,0,-4,-7],
+                          lance=[0,4,19,39],standard=[0,8,18,24])))
+bash=rig['acts']['bash']
+rig['prepare']={k:v[4] for k,v in bash['turn'].items()}
 (root / 'rig.json').write_text(json.dumps(rig, indent=2)+'\n')
