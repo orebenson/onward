@@ -1,0 +1,113 @@
+{
+  "name": "Jotun Hold",
+  "palette": [
+    "11174a",
+    "57cdb0",
+    "47699f",
+    "375488",
+    "2a3f6f",
+    "171b42",
+    "40538c",
+    "b4f7e0",
+    "dcf3f7",
+    "6da6c2",
+    "41528a",
+    "1a1f44"
+  ],
+  "slots": {
+    "clouds": {
+      "parts": [
+        "aurora",
+        "stars",
+        "aurora"
+      ],
+      "scale": 1.2,
+      "density": 0.9
+    },
+    "skyline": {
+      "parts": [
+        "jotunfort",
+        "jotunfort",
+        "peak"
+      ],
+      "scale": 1.12,
+      "density": 0.92
+    },
+    "grove": {
+      "parts": [
+        "stavehall",
+        "runestone",
+        "pine",
+        "jotunhead",
+        "coldfire",
+        "pine"
+      ],
+      "scale": 1.15,
+      "density": 0.94
+    },
+    "edge": {
+      "parts": [
+        "ice",
+        "pebbles",
+        "bones",
+        "ice"
+      ],
+      "scale": 1,
+      "density": 0.7
+    },
+    "body": {
+      "parts": [
+        "slate"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "surface": {
+      "parts": [
+        "snow"
+      ],
+      "scale": 1,
+      "density": 1
+    },
+    "weather": {
+      "parts": [
+        "flakes",
+        "sparks"
+      ],
+      "scale": 1.05,
+      "density": 0.85
+    }
+  },
+  "landmark": "jotunking",
+  "later": {
+    "palette": [
+      "1c1250",
+      "b48be6",
+      "5c5aa4",
+      "4a4a8c",
+      "373a70",
+      "1d1846",
+      "4f4b8e",
+      "e0ccff",
+      "eae8fb",
+      "8d95cf",
+      "4b4c86",
+      "1e1a44"
+    ],
+    "slots": {
+      "grove": {
+        "parts": [
+          "runestone",
+          "jotunhead",
+          "coldfire",
+          "stavehall",
+          "monolith",
+          "coldfire"
+        ],
+        "scale": 1.15,
+        "density": 0.94
+      }
+    }
+  },
+  "eclipse": 0.35
+}

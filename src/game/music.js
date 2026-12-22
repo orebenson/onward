@@ -42,7 +42,7 @@ const PALETTES={
 };
 // Which region's music each area of the route plays. A new area needs a line here.
 const AREA_REGION={"Emerald Meadows":"Bandits","Blossom Vale":"Bandits","Ember Woods":"Goblin Warcamp","Skullpike Camp":"Goblin Warcamp","Mire Hollow":"Thornwood","Toadstool Deep":"Thornwood","Briarheart":"Thornwood",
-  "Twilight Grotto":"Crypt","Frostpeak":"Frozen North","Stormbreak Coast":"Sunken Coast","The Sunken Crown":"Sunken Coast",
+  "Twilight Grotto":"Crypt","Frostpeak":"Frozen North","Whalebone Bay":"Frozen North","Jotun Hold":"Frozen North","Stormbreak Coast":"Sunken Coast","The Sunken Crown":"Sunken Coast",
   "Amber Reach":"Cinder Wastes","Cinder Wastes":"Cinder Wastes","The Hollow Sun":"Underworld","Starfall Expanse":"Celestial Court"};
 const regionOf=area=>PALETTES[AREA_REGION[area]]?AREA_REGION[area]:"Bandits";
 // Anything odd falls back to the first biome, because music must never throw.

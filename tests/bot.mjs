@@ -422,7 +422,7 @@ async function contactClock() {
     return {...e.result,late:e.result.time-t0-beat.at,span:beat.until-beat.at,calls};
   };
   const spread = {};
-  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","thunder_revenant"]) {
+  for (const id of ["bandit_raider","ghoul","skeleton_guard","burrhog","briar_warden","bandit_bruiser","goblin_outrider","hoar_yeti","thunder_revenant"]) {
     const runs = [20,30,60,120].map(hz=>blow(id,hz));
     for (const r of runs) check(r.outcome === "hit" && r.calls === 1 && r.beat === 0 && r.late >= -.001 && r.late <= r.span+.001,"Contact "+id+" "+JSON.stringify(r));
     const late = runs.map(r=>r.late);
@@ -465,6 +465,9 @@ async function contactClock() {
 // REG-05 and 06: the wheel, bolt, bomb and lance do what the art shows. Their stretches of road are checked in areas.
 function regionFoes() {
   const {check} = bot, ids = ["bandit_marksman","bandit_bruiser","goblin_sapper","goblin_outrider"], out = {};
+  // REG-12a: region 5's new foes hit and dodge like the rest, but wait for their region.
+  const frozen = ["glacier_lynx","tusk_harpooner","hoar_yeti"]; ids.push(...frozen);
+  for (const id of frozen) check(RIG.chars[id] && RIG.manifest.combat[id].held,"Not held "+id);
   // Finished art can still wait for its region: a held rig never rolls, in a region or past it.
   const archer = RIG.manifest.combat.goblin_archer;
   for (const d of [2100,4200]) {
