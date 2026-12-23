@@ -1630,6 +1630,26 @@ async function lightAttacks(){
     const e=makeEnemy(true,"iron_boar");
     for(const move of ["dash","frenzy"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Boar leaves the ground in "+move)}
   }
+  { // ART-58: Amber Stag's six feet stay flat on the ground through idle, walk, clamp, hits and defeat, its legs stay in their sockets and nothing sinks below
+    const c=RIG.chars.amber_stag,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={back:[64,48,126],centre:[121,104,126],front:[173,130,122],hind:[34,58,126],mid:[90,84,126],fore:[147,116,118]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(feet)){
+        const sole=[-8,11].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven stag leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const rest=[["trunk",36,143],["trunk",70,152],["trunk",108,152],["trunk",138,140],["jaw_near",180,152],["jaw_near",204,152],["jaw_near",222,140],["case_near",34,129],["head",160,138]].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Stag sinks below its feet "+JSON.stringify({...p,rest}));
+    }
+    const jaws=beat=>{const p={clip:"strike",t:0,amp:0,wind:.45,beat,hold:1},[a,b]=[at("jaw_far",232,70,p),at("jaw_near",227,98,p)];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+    check(jaws(.85)>jaws(0)&&jaws(1)<jaws(0)*.7,"Stag jaws do not open and shut "+[0,.85,1].map(jaws));
+    const e=makeEnemy(true,"amber_stag");
+    for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Stag leaves the ground in "+move)}
+  }
   G.enemies=[];
   return out;
 }
