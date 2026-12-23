@@ -5117,6 +5117,9 @@ async function regions(page,base){
       // A separate context per run: localStorage is shared between the pages of one.
       const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true}),tab=await context.newPage();
       const errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+      // A broken page only shows as a timeout here, so every failure carries what the page itself said.
+      const failed=why=>Error(job.name+" seed "+job.seed+": "+[...errors,...why].join(" | "));
+      try {
       await tab.addInitScript(install,job.seed*7919+17);
       await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
       const ready=()=>tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
@@ -5132,11 +5135,12 @@ async function regions(page,base){
       const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,scale:job.scale});
       if(REGION_SAVE){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
       delete job.scale;
-      if(errors.length)throw Error(job.name+" seed "+job.seed+": "+errors[0]);
+      if(errors.length)throw failed([]);
       runs.push({...job,...run});
       console.error(`${job.name} seed ${job.seed}${job.sweep?" at "+job.sweep:""}: ${run.stop} at ${run.best} m, level ${run.lvl}, ${run.falls.length} deaths, ${run.min} min`);
       if(process.env.REGION_RAW)writeFileSync(process.env.REGION_RAW,JSON.stringify(runs));
       await context.close();
+      } catch(e) { throw e.message.startsWith(job.name+" seed ")?e:failed([e.message]) }
     }
   }));
   const mid=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null},round=x=>x===null?null:+x.toPrecision(3);
