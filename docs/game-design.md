@@ -86,10 +86,11 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 **Decided (owner, 2026-12-23), not built (END-01, END-02).**
 
 - **No restart.** After the finale (The First Being and the story ending) the hero stays on an endless road. Ranks are removed, and heroes already in a rank move onto this road.
-- **Blocks.** Normal enemies, then a World boss. When all nine World bosses have been fought, the same ones return in order, stronger.
+- **Blocks.** Normal enemies, then a World boss. When all six World bosses (the five built and The First Being) have been fought, the same ones return in order, stronger.
 - **Scaling.** Each 2 km block adds to every foe's health, damage and XP, compounding. +6%, +5% and +6% to start, tuned by balance runs.
 - **Diminishing returns.** Damage reduction and cooldown reduction keep improving but never reach 100%. This replaces the 2026-12-21 choice to uncap them fully.
-- **Build order.** The remaining World bosses and the finale come first (priority P4).
+- **Build order.** The finale comes first (priority P4).
+- **Scope cut (owner, 2026-12-23).** The Celestial Watcher, The First Dragon and The Devourer of Worlds are dropped with their armour, weapons, specials and road blocks, as is the Ash Wyvern. The finale follows the five built blocks. Only ten creature art tickets stay: ART-13, 40, 50, 51, 55, 64, 66, 70, 72 and 73. The rest keep their current art. This replaces the counts in the approved direction and creature budget.
 
 The 2026-12-21 decisions below stand except where the list above replaces them.
 

@@ -128,6 +128,22 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-07 | P3 | Complete | ART-06 | Opus | Rebuilt [Quarry Guard](../../rig/characters/quarry_guard/design.json). Both grips follow the pick, the warning clears its raised head and the tip returns to (190, 182) at contact. Proof in the greater scenario and [phone review](../plans/enemy-art.md#quarry-guard-art-07). |
 | ART-09 | P3 | Complete | ART-06 | Opus | Rebuilt [Cinder Drake](../plans/enemy-art.md#cinder-drake-art-09). Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-11 | P3 | Complete | ART-06 | Opus | Rebuild Root Ox. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-77 | P3 | Retired | ART-75 | Opus | Level the coils for Coil Archer, Lantern Eel, Frost Wyrm, World Serpent. Replace the rounded or tilted resting arc with a straight bearing edge. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-78 | P3 | Retired | ART-75 | Opus | Plant the tips for Reef Widow, Abyssal One, Abyssal Spider. Broaden pointed or dangling ends into pads on one line. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-79 | P3 | Retired | ART-75 | Opus | Flatten hooves and paws for Briar Warden. Give the pointed or rounded feet level soles. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-80 | P3 | Retired | ART-75 | Opus | Seat the bases for Thorn Elder, Drowned Idol, Living Mountain, Solar Sphinx, Thunder Golem. Align raised, uneven or sloping bases with the floor. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-81 | P3 | Retired | ART-75 | Opus | Level the hovering silhouettes for Fire Wisp, Veiled Seraph. Flatten the lowest contour while preserving flight height and motion. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-16 | P3 | Retired | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-18 | P3 | Retired | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-19 | P3 | Retired | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-20 | P3 | Retired | ART-06 | Opus | Rebuild Infernal Titan. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-21 | P3 | Retired | ART-06 | Opus | Rebuild Abyssal Spider. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-22 | P3 | Retired | ART-06 | Opus | Rebuild Mountain Troll. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-23 | P3 | Retired | ART-06 | Opus | Rebuild Thunder Golem. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-25 | P3 | Retired | ART-06 | Opus | Rebuild Solar Sphinx. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-26 | P3 | Retired | ART-06 | Opus | Rebuild Hollow Moon. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-27 | P3 | Retired | ART-06 | Opus | Rebuild World Serpent. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-31 | P3 | Retired | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Sonnet | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 
@@ -145,6 +161,12 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-67 | P2 | Complete | ART-06 | Opus | Rebuild Abyss Leviathan (first seen 11,500 m). Deep-sea body with gill frills, translucent teeth, light organs and real fins in place of the claw. Joints: Spine chain, jaw and fins. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-68 | P2 | Complete | ART-06 | Opus | Rebuild Frost Harrow (first seen 12,000 m). Ice-furred harvester with raking forelimbs, frosted plates and its own head. Joints: Raking limbs and leg segments. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-69 | P2 | Complete | ART-06 | Opus | Rebuild Blood Harbinger (first seen 12,500 m). Carrion bird with a beaked skull, bare neck vertebrae, matted feathers and hanging sinew. Joints: Wing joints, neck chain and beak. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-56 | P3 | Retired | ART-06 | Opus | Rebuild Ember Drake (first seen 6,000 m). Scale rows, a heated throat, folded wing ribs, haunches and clawed toes. Keep it distinct from Cinder Drake (ART-09). Joints: Haunches, jaw, wing and tail. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-61 | P3 | Retired | ART-06 | Opus | Rebuild Prism Scorpion (first seen 8,500 m). Crystal plates breaking through the shell, separate leg pairs, toothed pincers and a faceted stinger. Joints: Tail chain, pincers and legs. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-63 | P3 | Retired | ART-06 | Opus | Rebuild Cinder Basilisk (first seen 9,500 m). A low crested lizard with cooled lava plates over glowing seams and its own skull. Joints: Spine, jaw and legs. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-65 | P3 | Retired | ART-06 | Opus | Rebuild Rift Manticore (first seen 10,500 m). A maned beast with muscled forelegs, a rift-split hide and its own barbed tail. Joints: Tail chain, forelegs and jaw. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-71 | P3 | Retired | ART-06 | Opus | Rebuild Eclipse Devourer (first seen 13,500 m). One creature built around a layered maw, with an eclipse ring recessed in its chest and its own grasping limbs. Joints: Maw, elbows and claws. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-74 | P3 | Retired | ART-06 | Opus | Veiled Seraph. Motion only: chain wing segments and arms. Keep the art. Track silhouette repair in ART-81. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
@@ -176,3 +198,19 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
 | R10 | P4 | Retired | R9 | Opus | Endless cycles. Replaced by ranks (REG-18), owner 2026-12-22. |
+| G5 | P4 | Retired | REG-17 | Opus | New greater enemy, Ash Wyvern: it lifts a wing before a sweep. Greater enemies now live in regions, so aim it at region 7 and keep it distinct from Cinder Drake. Proof: rig validation, the large enemy gate, and a clear hit and miss at contact. |
+| W6 | P4 | Retired | REG-17, ART-49 | Opus | World boss, The Celestial Watcher. Reuses the rebuilt Hollow Gaze art under its own encounter key. Proof: both fights work in one save, plus the World checks in the plan. |
+| W7 | P4 | Retired | REG-17 | Opus | World boss, The First Dragon. New rig. Proof: the large enemy gate and the World checks in the plan. |
+| W8 | P4 | Retired | REG-17 | Opus | World boss, The Devourer of Worlds. New rig. Same proof as W7. |
+| A6 | P4 | Retired | REG-21 | Opus | Six Celestial Watcher armour sets. An earlier attempt was lost, so start from scratch. Proof: the armour handoff checks in the plan, compared with same-tier gear after gear pacing. |
+| A7 | P4 | Retired | REG-21 | Opus | Six First Dragon armour sets. Same proof as A6. |
+| A8 | P4 | Retired | REG-21 | Opus | Six Devourer of Worlds armour sets. Same proof as A6. |
+| K6 | P4 | Retired | REG-21 | Opus | Prism Sword, Lens Lance and Orbit Blade. Proof: the weapon checks in the plan, compared with same-tier gear after gear pacing. |
+| K7 | P4 | Retired | REG-21 | Opus | Ember Fang, Wing Cleaver and Sunspike. Same proof as K6. |
+| K8 | P4 | Retired | REG-21 | Opus | Night Shard, Horizon Pike and Starfall Reaper. Same proof as K6. |
+| S9 | P4 | Retired | REG-17 | Opus | Special move Prism Rain, learned after W6. Marks, then fires three rays. Proof: the move checks in the plan. It stops when the encounter ends. |
+| S11 | P4 | Retired | REG-17 | Opus | Special move Dragon Choir, learned after W7. Breathes through a pack. Proof: the move checks in the plan. It never hides a warning ring. |
+| S12 | P4 | Retired | REG-17 | Opus | Special move Last Star, learned after W8. A delayed nova. Proof: the move checks in the plan. It cancels on death. |
+| R6 | P4 | Retired | W6, A6, K6, S9 | Opus | Put the sixth World block on the road, about 35.5 to 37 km. Proof: a `sixthBlock` scenario, with Hollow Gaze and W6 both reachable. |
+| R7 | P4 | Retired | R6, W7, A7, K7, G5, S11 | Opus | Put the seventh World block on the road, about 37.5 to 39 km, and Ash Wyvern in its region. Proof: a `seventhBlock` scenario. |
+| R8 | P4 | Retired | R7, W8, A8, K8, S12 | Opus | Put the eighth World block on the road, about 39.5 to 41 km. Proof: an `eighthBlock` scenario. |
