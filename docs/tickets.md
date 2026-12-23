@@ -41,7 +41,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- 2026-12-23: "I want to change the end game. I want to make it so that instead of the game looping back in the end game, once the player reaches the end game, they just stay there and they get infinitely harder bosses. And when the bosses run out in the end game, just loop back the same end game bosses but stronger."
+- None.
 
 ## Workflow queue
 
@@ -161,7 +161,8 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 | R6 | P4 | Open | W6, A6, K6, S9 | Opus | Put the sixth World block on the road, about 35.5 to 37 km. Proof: a `sixthBlock` scenario, with Hollow Gaze and W6 both reachable. |
 | R7 | P4 | Open | R6, W7, A7, K7, G5, S11 | Opus | Put the seventh World block on the road, about 37.5 to 39 km, and Ash Wyvern in its region. Proof: a `seventhBlock` scenario. |
 | R8 | P4 | Open | R7, W8, A8, K8, S12 | Opus | Put the eighth World block on the road, about 39.5 to 41 km. Proof: an `eighthBlock` scenario. |
-| R9 | P4 | Open | R8, W9 | Opus | Story ending at about 41.5 km. Records completion once, gives its reward and lets the road continue into the next rank. Proof: interrupted reveal and returning veteran. |
-| R11 | P4 | Open | R9, REG-18 | Sonnet | Release audit of the finished chapter, including its return in the next rank. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
-
+| R9 | P4 | Open | R8, W9 | Opus | Story ending at about 41.5 km. Records completion once, gives its reward and lets the road continue. Proof: interrupted reveal and returning veteran. |
+| END-01 | P4 | Open | R9 | Opus | Endless road after the finale replaces ranks: 2 km blocks ending in a World boss, all nine in order then again, each block stronger. A save in a rank moves to the matching block. Keep the mark and signature chance per repeat win. [Rules](game-design.md#unlimited-endgame). Proof: walk one full loop and the start of the next, plus `oldSaves` with a rank save. |
+| END-02 | P4 | Open | R9 | Opus | Once every stat and move is maxed, remove the caps. Damage and cooldown reduction get diminishing returns and never reach 100%. [Rules](game-design.md#unlimited-endgame). Proof: a maxed save keeps buying, both reductions stay under 100%, `oldSaves`, and a balance run on the endless scaling. |
+| R11 | P4 | Open | R9, END-01, END-02 | Sonnet | Release audit of the finished chapter, including the endless road. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
 ART-32 to 39 and ART-41 to 48 were dropped and stay dropped.
