@@ -325,21 +325,22 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 |---|---|---:|---:|---:|---:|
 | 20 km | Blood Harbinger | 50,630 | 554 | 12 of 12 | 1 |
 | 21 km | Rift Manticore | 50,630 | 554 | 12 of 12 | 1 |
-| 22 km, gate | Eclipse Devourer | 420,000 | 18,000 | 6 of 12 | 1.5, at most 7 |
+| 22 km, gate | Eclipse Devourer | 420,000 | 23,400 | 0 of 12 | 3, at most 11 |
 
 - **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. All 35 heroes who got there won first time on those. XP is unchanged.
-- **The gate test is only just missed** (it wants most to lose the first try and a median of 2 to 5). Tuning stopped there on the owner's cap. The rest is BUG-21. 12 seeds each, first tries, median and most tries:
+- **The gate test passes for `person`.** Seven of 12 win by try 3 and all win. First tries won, then median and most tries, 12 seeds each:
 
 | Health, damage | `person` | Dodges half | Never dodges |
 |---|---|---|---|
-| 420,000, 5,000 | 12, 1, 1 | not run | not run |
 | 420,000, 14,000 | 8, 1, 2 | not run | not run |
-| **420,000, 18,000** | 6, 1.5, 7 | 8, 1, 10 | 3 of 11, 2, 11 |
+| 420,000, 18,000 | 6, 1.5, 7 | 8, 1, 10 | 3 of 11, 2, 11 |
+| **420,000, 23,400** | 0, 3, 11 | 8, 1, 14 | stopped before a result |
 | 520,000, 18,500 | 7, 1, 5 | 8, 1, 12 | 8 of 11, 1, 12 |
 | 650,000, 14,000 | 10, 1, 4 | 8, 1, 9 | 9 of 11, 1, 10 |
 
-- **Level decides it.** The four half-dodging heroes who arrive near level 200, close to the target of 190, lose the first try and win on try 3 to 10. The eight who arrive near 245 win first time. One number cannot suit both.
-- **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 19 km: 1.65 and 1.73 (`person`, ×1.05), 1.18 and 1.45 (dodges half, ×1.23), 1.60 and 1.54 (never dodges, ×0.96).
+- **Damage decides it, not health.** In sweeps of 6 saved `person` heroes, damage 27,000 left one hero stuck, and up to twice the health changed little.
+- **Under-levelled heroes suffer, ticket BUG-21.** Eight of 12 half-dodging heroes arrive near level 245 and win first time. The other four need 12 to 14 tries, and one of them was still stuck after 12.
+- **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 19 km: 1.65 and 1.73 (`person`, ×1.05), 1.18 and 1.45 (dodges half, ×1.23), 1.72 and 1.60 (never dodges, ×0.93).
 - **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.16 and 1.01 (never dodges, ×0.87). Measured with the formula's gate.
 - **Level at 22 km** is 245 for the hero who dodges half and 282 for `person` (target 190).
 
