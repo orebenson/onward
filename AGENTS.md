@@ -62,6 +62,7 @@ Check these before writing a new script.
 | `node tools/stage.mjs <folder> 8300:ghoul,crypt_bat 10000:boss` | Phone screenshots of any foes or region boss at any metre |
 | `node tools/heroes.mjs <metre...>` | Saved bot heroes, built once, for tuning with `REGION_LOAD` |
 | `tools/agent_check.sh <ticket>` | The lead's check on a running ticket agent |
+| `node tools/gates.mjs [gate metre...]` | Fights the boss gates in main's game and yours with the same heroes and compares them |
 | `python3 tools/region_report.py <raw.json> [from metre]` | Kill times, levels, deaths and boss tries from a `regions` bot run (`REGION_RAW`) |
 | `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
 | `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
@@ -109,7 +110,7 @@ Speed comes before coverage (owner, 2026-12-22): bugs that slip through are fixe
 
 - Per ticket, run only `node tools/test_all.mjs --changed <the ticket's proof scenario>`. Do not run the full suite.
 - A change to saves, or to the id, cap or unlock of a stat, piece or boss, must still pass `oldSaves`. Never weaken a save in it to pass.
-- Balance runs: only the bot heroes the ticket needs. Sweep gates with both `person` and `half`: `person` alone hides stuck heroes. Stop your own runs by PID, never `pkill`. Tune a boss from [saved heroes with a sweep](tests/README.md), on 6 seeds, for at most 3 rounds, then confirm once on 12 seeds. If it still misses, keep the closest value, add a `BUG-` row and land (owner, 2026-12-23).
+- Balance runs: only the bot heroes the ticket needs. Compare gates with `node tools/gates.mjs`, not one bot run per gate; it uses both `person` and `half`, as `person` alone hides stuck heroes. Stop your own runs by PID, never `pkill`. Tune a boss from [saved heroes with a sweep](tests/README.md), on 6 seeds, for at most 3 rounds, then confirm once on 12 seeds. If it still misses, keep the closest value, add a `BUG-` row and land (owner, 2026-12-23).
 - Screenshot only a visual change, one sheet, and look at it.
 - Say plainly what was not tested.
 - The lead runs the full suite (`node tools/test_all.mjs`) once on main after a batch of merges, in the background. Each real failure becomes a `BUG-` row.
