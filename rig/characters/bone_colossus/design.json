@@ -1,0 +1,166 @@
+{
+  "source": "0cd191d2db6395801ed7e9881a1a32197a9a4033118108a759edfd3498d18ab1",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        11.2,
+        16.2,
+        196.8,
+        188.8
+      ],
+      "bar": [
+        104.0,
+        9
+      ],
+      "hit": [
+        196.8,
+        102.5
+      ],
+      "core": [
+        104.0,
+        102.5
+      ],
+      "feet": [
+        55.2,
+        141.8,
+        188.8
+      ],
+      "low": [
+        196.5,
+        164.0
+      ],
+      "look": [
+        150,
+        54
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "8aa0ca1593d9c36b56b585e8f841c7409e263a66ae223ef688c366a205899d49",
+      "result": "pass",
+      "notes": "A hunched skeleton: seven separate spurs fan off the back, daylight passes under the belly, between the legs and through the far forearm, and four supports stand apart on one line."
+    },
+    "greyscale": {
+      "render": "2748f420c259c74270c8310eac55dfe41fa45b547f96987ec13417c6966bcfac",
+      "result": "pass",
+      "notes": "Pale bone, mid grey iron and the dark chest cavity stay apart without colour. The far limbs sit back in a darker tone. The eyes and black sockets remain the strongest point."
+    },
+    "full": {
+      "render": "871fe090b37d288d815eb6cb81d9d2011a774b7b854725a0d15709b7395309f8",
+      "result": "pass",
+      "notes": "The skull shows a zigzag seam between two plates, two staples across it, a deep socket under a brow ledge and a cheek arch. Four curved ribs cross a dark cavity with far ribs behind. Finger bones come out under the gauntlet's toothed brass rim."
+    },
+    "phone": {
+      "render": "004675fe59ff1a8e81a0aa211bd3148773f82fc7f5973c76dbb2962168928ef9",
+      "result": "pass",
+      "notes": "Skull, both eyes, teeth, separate ribs, back spurs, pauldron and the riveted gauntlet all read at 96 px. The rivets are small but clean."
+    },
+    "before-after": {
+      "render": "b8ccdc464fd80752709812dfd873c7db92ad6831da6e0e9c0ec1102dff15bb90",
+      "result": "pass",
+      "notes": "The old smooth head, cape and mitten hands become a stapled skull on a spined back, bare legs, separate ribs and jointed fingers."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "A fan of separate vertebral spurs along an arched back, where the donor has a solid shoulder block"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Open gaps between two bony legs and two planted hands, where the donor stands on a slab"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Skull plates meet on a zigzag seam clamped by brass staples, with the eye recessed under the brow ledge"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Ribs hook off spurred vertebrae and overlap a dark cavity that shows the far ribs"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Finger bones slot under the gauntlet's toothed brass rim, and the forearm bone enters its flared cuff"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Near ribs, dark cavity and dim far ribs make three planes, all quieter than the lit eyes"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Smooth domed iron with a hard brass edge and one rivet"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Pale bone with cracks, a jagged seam and knobbed ends"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "The gauntlet with its three flat fingertips on the ground, carried by the humerus and shoulder plate above"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The green eyes in black sockets and the forward jaw show where it faces against the mid tone ground"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Separate ribs and back spurs replace the plain cape and pauldron"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Jointed finger bones replace a mitten with drawn lines"
+        }
+      ]
+    }
+  }
+}

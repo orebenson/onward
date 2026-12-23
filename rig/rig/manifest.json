@@ -873,6 +873,7 @@
    "family": "standard_bearer",
    "style": "command",
    "unlock": 4000,
+   "height": 5.7,
    "scale": 1.18,
    "health": 1.12,
    "speed": 1,
@@ -2287,7 +2288,7 @@
    ],
    "bar": [
     104.0,
-    16.2
+    9
    ],
    "hit": [
     196.8,
@@ -2305,6 +2306,10 @@
    "low": [
     196.5,
     164.0
+   ],
+   "look": [
+    150,
+    54
    ]
   },
   "briar_warden": {

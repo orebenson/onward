@@ -72,13 +72,13 @@ const RigDetail=(()=>{
       ["jaw","horn","bone",127,100,19,.43,2,8,0,-13,-.06]
     ];
   }
-  for(const id of ["bone_colossus","thunder_revenant"]){
-    const key=id==="bone_colossus"?"brass":"ice";
+  for(const id of ["thunder_revenant"]){
+    const key="ice";
     mounts[id]=[
       ["skull","horn",key,106,57,135,.88,2,13,-9,13,-.12],
       ["skull","pendant",key,105,76,4,.72],
-      [id==="bone_colossus"?"gauntlet":"anchor_fist","plate",key,64,140,25,.77,3,13,0,-13,0],
-      [id==="bone_colossus"?"ribcage":"chest","plate",key,112,117,4,.96]
+      ["anchor_fist","plate",key,64,140,25,.77,3,13,0,-13,0],
+      ["chest","plate",key,112,117,4,.96]
     ];
   }
   for(const id of ["eclipse_devourer"]){

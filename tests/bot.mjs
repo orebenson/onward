@@ -1815,6 +1815,34 @@ async function lightAttacks(){
     e.hp=e.maxHp;e.cycle=1;beginAttack(e);check(e.restNeck==="axe"&&e.hits.length===1,"Warchief's opening blow is not the chop");
     e.hp=e.maxHp*.4;e.cycle=1;beginAttack(e);check(e.restNeck==="grip"&&e.hits.length===2,"Enraged warchief does not cut twice "+e.hits);
   }
+  { // ART-55: Bone Colossus's feet and planted hands stay flat on the ground through idle, walk, slam, hits and defeat, its legs stay in their sockets, nothing sinks below, and the gauntlet drops on the beat, then its fingers lift in turn
+    const c=RIG.chars.bone_colossus,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),fist=beat=>at("gauntlet",148,165,strike(beat));
+    for(let i=0;i<=80;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.085,amp:0,wind:.45});
+      poses.push(strike(i*.025),{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/80},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/80});
+    }
+    for(const p of poses){
+      for(const [k,a,b,hx,hy] of [["near",42,77,55,138],["far",80,115,82,137]]){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("pelvis",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven colossus leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      for(const [k,x,y] of [["gauntlet",148,165],["hand_far",196,157]]){
+        if(k==="gauntlet"&&p.beat>.15&&p.beat<1.8&&(p.beat<1||p.beat>1.5))continue;
+        const palm=[x-16,x+16].map(q=>at(k,q,y,p)[1]);
+        check(palm.every(v=>Math.abs(v-y)<1.5),"Colossus hand off the ground "+JSON.stringify({...p,k,palm}));
+      }
+      const low=[["mandible",140,108],["mandible",170,108],["pelvis",62,153],["rib_4",69,129],...[["near",132,16,5.4],["far",183,13,4.4]].flatMap(([k,x,gap,w])=>[0,1,2].flatMap(i=>[-w,w].map(q=>[`tip${i}_${k}`,x+i*gap+q,188])))].map(q=>at(...q,p)[1]);
+      check(Math.max(...low)<189.5,"Colossus sinks below its feet "+JSON.stringify({...p,low}));
+    }
+    check(fist(.84)[1]<20&&fist(.955)[1]<140&&Math.abs(fist(1)[1]-165)<.5,"Colossus gauntlet does not fall on the beat "+[.84,.955,1].map(b=>fist(b)[1]));
+    for(const [i,lift] of [[0,1.14],[1,1.2],[2,1.26]]){
+      const bend=[0,1,2].map(j=>Math.abs(RigDetail.angle(c,`finger${j}_near`,strike(lift))));
+      check(bend[i]>20&&bend[i]===Math.max(...bend),"The jolt does not run through the colossus's fingers "+[i,bend]);
+    }
+    const e=makeEnemy(true,"bone_colossus");
+    for(const pose of [-1,-.5,0,.5,1])check(!actorShift(e,pose,0,false).f,"Bone Colossus leaves the ground");
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};
