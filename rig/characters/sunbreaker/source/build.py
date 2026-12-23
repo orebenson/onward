@@ -8,9 +8,9 @@ from vec import INK, Frame, Part, circle, poly, publish, tube
 
 gold = ('#a8571c', '#f0a62f', '#ffe791')
 far_gold = ('#7f3d1c', '#c47a26', '#efb552')
-bronze = ('#6e2a22', '#b4532b', '#ea8c4a')
-far_bronze = ('#51202a', '#87392a', '#bd663a')
-slag = ('#2a2136', '#51455f', '#8d7f9c')
+bronze = ('#85301f', '#d96a32', '#ffb070')
+far_bronze = ('#5e2328', '#a3482c', '#dc8248')
+slag = ('#33283f', '#5f5270', '#a596b5')
 far_slag = ('#221b2e', '#40364d', '#6d607d')
 ember = ('#c22f1d', '#ff7a1f', '#ffd257')
 SOLE = 188  # the straight underside of both feet
@@ -38,18 +38,17 @@ def ray(p, c, a, r0, r1, w, pal, ink=2.6):
     block(p, [f(r0, -w/2), f(r1, 0), f(r0, w/2)], pal, ink, 1.8, 1.4)
 
 
-# ---- Halo: a cast sun wheel on his back, its lower half snapped away ----
-HUB = (110, 44)
+# ---- Halo: a cast sun plate on his back. One ray has snapped and slag has set in the break ----
+HUB = (112, 46)
 p = part('halo', *HUB, 'chest')
 at = lambda a, r: (HUB[0]+r*math.sin(math.radians(a)), HUB[1]-r*math.cos(math.radians(a)))
-for i, a in enumerate((-92, -62, -31, 0, 31, 62, 92)):
+for i, a in enumerate((-100, -67, -33, 0, 33, 67, 100)):
     if i == 1:
-        block(p, [at(a-11, 32), at(a-7, 41), at(a+1, 38), at(a+6, 43), at(a+11, 32)], slag)
+        block(p, [at(a-15, 28), at(a-11, 46), at(a, 41), at(a+9, 48), at(a+15, 28)], slag)
     else:
-        w = 9 if i % 2 else 11
-        block(p, [at(a-w, 32), at(a, 53 if i % 2 else 48), at(a+w, 32)], gold if i % 2 else ember, 2.8, 3, 2)
-ring = [at(a, 36) for a in range(-112, 113, 14)]+[at(a, 22) for a in range(112, -113, -14)]
-block(p, ring, bronze, 3, 3, 2.4)
+        block(p, [at(a-15, 34), at(a, 60 if i % 2 else 55), at(a+15, 34)], ember if i == 3 else gold, 2.8, 3.8, 2.6)
+block(p, [at(a, 37) for a in range(0, 360, 18)], gold, 3, 3.4, 2.8)
+block(p, [at(a, 27) for a in range(0, 360, 24)], bronze, 2.8, 3, 2.4)
 
 # ---- Legs: stepped bronze greaves in slag boots ----
 LEGS = {'far': ((132, 136), (147, 153), (134, 169)), 'near': ((86, 136), (99, 153), (80, 169))}
@@ -57,13 +56,15 @@ for k, (hip, knee, ankle) in LEGS.items():
     a, b, c = (gold, bronze, slag) if k == 'near' else (far_gold, far_bronze, far_slag)
     x, y = ankle
     p = part('foot_'+k, x, y)
-    block(p, [(x-13, y-5), (x+11, y-5), (x+18, y+4), (x+25, y+7), (x+28, SOLE), (x-16, SOLE)], c, 3)
+    block(p, [(x-13, y-5), (x+11, y-5), (x+18, y+4), (x+25, y+7), (x+28, SOLE), (x-16, SOLE)], c, 3, 3, 2.6)
+    block(p, [(x-15, y+1), (x+16, y+1), (x+19, y+8), (x-16, y+8)], b, 2.6)
     block(p, [(x+8, y+3), (x+23, y+5), (x+28, SOLE), (x+6, SOLE)], a, 2.8, 2.8, 2.4)
     p = part('shin_'+k, x, y, 'foot_'+k)
     block(p, [(knee[0]-15, knee[1]-6), (knee[0]+10, knee[1]-6), (x+15, y+4), (x-15, y+4)], b, 2.8)
     p = part('thigh_'+k, *knee, 'shin_'+k)
     u, v = hip
     block(p, [(u-15, v-8), (u+15, v-8), (knee[0]+13, knee[1]-2), (knee[0]+9, knee[1]+7), (knee[0]-12, knee[1]+7), (knee[0]-15, knee[1]-2)], a)
+    block(p, [(u-16, v), (u+17, v), (u+20, v+9), (u-12, v+9)], c, 2.6)
 
 # ---- Trunk: a slag hearth with hung plates ----
 p = part('trunk', 86, 136, 'thigh_near')
@@ -80,10 +81,11 @@ block(p, [(64, 124), (110, 128), (156, 124), (156, 137), (110, 142), (64, 137)],
 
 # ---- Chest: a hooped bronze furnace ----
 p = part('chest', 108, 124, 'trunk')
+block(p, [(100, 62), (103, 40), (121, 40), (124, 62)], slag)
 block(p, [(62, 74), (82, 58), (146, 58), (162, 76), (162, 106), (150, 128), (78, 128), (62, 110)], bronze, 3, 3.6, 3)
 for y in (84, 105):
     block(p, [(61, y), (90, y+2), (90, y+13), (63, y+10)], gold, 2.6, 2.4, 1.8)
-    block(p, [(146, y+2), (163, y), (161, y+10), (146, y+13)], far_gold, 2.6, 2.4, 1.8)
+    block(p, [(146, y+1), (163, y+1), (161, y+13), (146, y+13)], far_gold, 2.6, 2.4, 1.8)
 block(p, [(83, 131), (83, 90), (96, 71), (138, 71), (151, 90), (151, 131)], slag, 3, 3, 2.6)
 p.fill(poly([(90, 127), (90, 92), (100, 78), (134, 78), (144, 92), (144, 127)]), INK)
 p.fill(poly([(93, 126), (93, 93), (102, 81), (132, 81), (141, 93), (141, 126)]), '#8c1f22')
@@ -91,15 +93,17 @@ p = part('fire', 117, 127, 'chest')
 block(p, [(94, 127), (94, 104), (101, 111), (106, 90), (113, 101), (119, 83), (125, 101), (131, 91), (134, 110), (140, 103), (140, 127)], ember, 2.6, 0, 0)
 p.fill(poly([(100, 125), (102, 116), (107, 119), (110, 105), (115, 113), (120, 98), (124, 113), (129, 106), (131, 119), (135, 116), (135, 125)]), '#ffd257')
 p.fill(poly([(108, 125), (112, 117), (115, 120), (120, 109), (123, 120), (127, 117), (128, 125)]), '#fff7d0')
-SUN = (117, 104)
+SUN = (117, 90)
 for k, s in (('near', -1), ('far', 1)):
-    p = part('door_'+k, 117+s*24, 125, 'chest')
+    p = part('door_'+k, 117+s*23, 124, 'chest')
     pal, trim = (slag, gold) if s < 0 else (far_slag, far_gold)
-    block(p, [(117, 77), (117+s*17, 77), (117+s*27, 91), (117+s*27, 128), (117, 128)], pal, 2.8)
-    for a in (28, 90, 152):
-        ray(p, SUN, s*a, 9, 23, 13, trim)
-    r = [(SUN[0]+s*12*math.sin(math.radians(a)), SUN[1]-12*math.cos(math.radians(a))) for a in range(0, 181, 30)]
-    block(p, r, ember, 2.8, 2, 1.8)
+    block(p, [(117, 76), (117+s*18, 76), (117+s*28, 91), (117+s*28, 129), (117, 129)], pal, 2.8, 3, 2.4)
+    ray(p, SUN, s*90, 9, 24, 15, trim)
+    for r, tone in ((12.5, trim), (7.5, ember)):
+        half = [(SUN[0]+s*r*math.sin(math.radians(a)), SUN[1]-r*math.cos(math.radians(a))) for a in range(0, 181, 30)]
+        block(p, half, tone, 2.6, 2, 1.8)
+    block(p, [(117, 103), (117+s*28, 103), (117+s*28, 113), (117, 113)], gold, 2.8, 2.6, 2.2)
+    block(p, [(117+s*3, 118), (117+s*25, 118), (117+s*25, 125), (117+s*3, 125)], ember, 2.6, 0, 2)  # draught slot
 
 # ---- Far arm ----
 SHOULDER, ELBOW, GRIP = (150, 88), (169, 127), (193, 140)
@@ -109,21 +113,21 @@ block(p, [f(-6, -13), f(f.L+4, -10), f(f.L+9, 0), f(f.L+4, 11), f(-6, 13)], far_
 block(p, [f(20, -14), f(29, -14), f(29, 14), f(20, 14)], far_gold, 2.6, 2, 1.6)
 p = part('pauldron_far', 150, 80, 'chest')
 block(p, [(140, 68), (158, 64), (173, 78), (177, 96), (160, 101), (140, 96)], far_gold)
-block(p, [(136, 72), (143, 57), (152, 61), (160, 53), (168, 66), (176, 70), (177, 84), (160, 86), (140, 84)], far_slag)
+block(p, [(138, 74), (146, 58), (153, 62), (163, 52), (168, 66), (177, 74), (173, 84), (164, 78), (156, 90), (148, 78)], slag)
 
 # ---- Head: a small cast mask sunk between the shoulders, over a beard of cooled drips ----
 p = part('head', 118, 66, 'chest')
 block(p, [(101, 32), (112, 19), (138, 19), (149, 32), (150, 56), (140, 66), (110, 66), (101, 56)], gold, 3, 3.2, 2.6)
-p.fill(poly([(107, 38), (128, 44), (150, 37), (151, 52), (134, 52), (129, 60), (122, 52), (108, 50)]), INK)
-for pts, core in (([(110, 41), (124, 46), (123, 50.5), (111, 48)], [(113, 44), (122, 47.4), (121, 49), (114, 47)]),
-                  ([(149, 40.5), (133, 46), (134, 50.5), (149, 48)], [(147, 43.5), (135, 47.4), (136, 49), (147, 46.6)])):
+p.fill(poly([(107, 38), (128, 44), (150, 36), (151, 56), (134, 56), (129, 60), (123, 56), (108, 54)]), INK)
+for pts, core in (([(109, 41), (125, 46), (123, 54), (110, 52)], [(112, 44.5), (122, 48), (121, 51.5), (113, 50)]),
+                  ([(150, 40), (133, 46), (134, 54), (149, 52)], [(147.5, 43.5), (135.5, 48), (136, 51.5), (147, 50)])):
     p.fill(poly(pts), '#ff6a1c')
     p.fill(poly(core), '#fff0a0')
 block(p, [(124, 14), (133, 14), (134, 40), (128.5, 47), (123, 40)], ember, 2.6, 2.4, 1.6)
 p = part('brow', 116, 34, 'head')
-block(p, [(97, 38), (102, 24), (124, 34), (128, 41), (133, 34), (147, 25), (153, 36), (131, 48), (126, 48)], slag, 2.8)
+block(p, [(97, 36), (102, 23), (124, 32), (128, 39), (133, 32), (147, 23), (153, 34), (131, 46), (126, 46)], slag, 2.8)
 p = part('jaw', 114, 60, 'head')
-block(p, [(100, 52), (114, 57), (122, 57), (128, 64), (135, 57), (152, 53), (152, 70), (145, 76), (139, 72), (132, 86), (125, 75), (118, 82), (112, 73), (104, 76)], slag, 2.8, 3, 2.4)
+block(p, [(100, 52), (114, 57), (122, 57), (128, 64), (135, 57), (152, 53), (152, 66), (145, 71), (139, 68), (131, 78), (124, 70), (117, 76), (111, 69), (103, 71)], slag, 2.8, 3, 2.4)
 
 # ---- Maul: a banded slag block, forge-hot on the striking face, with sun rays for a back spike ----
 H = Frame((188.5, 180), (203, 36))
@@ -157,9 +161,10 @@ p = part('fist', *WRIST, 'lower_near')
 x = WRIST[0]
 block(p, [(x-14, 142), (x+15, 142), (x+20, 154), (x+18, 170), (x-16, 170), (x-20, 156)], slag, 2.8)
 for i in range(3):
-    a = x-20+i*13
-    block(p, [(a+1, 157), (a+12, 157), (a+12.6, 172), (a+9, 179), (a+4, 179), (a+.4, 172)], bronze, 2.8, 2.6, 2)
-block(p, [(x-18, 148), (x+18, 148), (x+22, 160), (x-22, 160)], gold, 2.8, 2.4, 2)
+    a = x-19+i*12.6
+    block(p, [(a+1, 164), (a+12, 164), (a+12, 175), (a+9, 180), (a+4, 180), (a+1, 175)], bronze, 2.8, 2.6, 2)
+block(p, [(x-22, 160), (x+22, 160), (x+21, 170), (x-21, 170)], slag, 2.8, 2.4, 2)
+block(p, [(x-18, 147), (x+18, 147), (x+22, 161), (x-22, 161)], gold, 2.8, 2.6, 2.2)
 p = part('lower_near', *BEND, 'upper_near')
 f = Frame(BEND, WRIST)
 block(p, [f(-6, -14), f(4, -19), f(28, -16), f(28, 16), f(4, 19), f(-6, 14)], slag, 3)
@@ -177,9 +182,11 @@ p = part('lames', 68, 92, 'chest')
 block(p, [(32, 96), (88, 92), (92, 108), (62, 117), (28, 113)], bronze)
 block(p, [(33, 82), (90, 78), (93, 96), (62, 104), (28, 100)], gold, 2.8, 3, 2.4)
 p = part('crust', 66, 82, 'lames')
-block(p, [(28, 88), (30, 66), (40, 58), (38, 42), (52, 53), (62, 46), (70, 34), (77, 52), (90, 58), (96, 76), (91, 90), (83, 82), (76, 96), (66, 85), (55, 98), (46, 86), (37, 96)], slag, 3, 3.6, 3)
-crack(p, [(44, 66), (54, 71), (57, 80)])
-crack(p, [(69, 56), (72, 66), (82, 72)])
+block(p, [(28, 86), (34, 56), (52, 42), (76, 42), (92, 56), (96, 84), (62, 92)], gold, 3, 4, 3)
+block(p, [(64, 62), (69, 32), (80, 47), (92, 56), (98, 76), (90, 86), (78, 92), (67, 80)], slag, 2.8, 3.4, 2.8)
+block(p, [(26, 90), (30, 66), (39, 60), (36, 40), (52, 54), (62, 60), (60, 78), (48, 94), (38, 84)], slag, 2.8, 3.4, 2.8)
+crack(p, [(41, 66), (48, 70), (46, 79)], 3.4)
+crack(p, [(76, 58), (80, 66), (77, 75)], 3.4)
 
 if __name__ == '__main__':
     order = ['halo', 'foot_far', 'shin_far', 'thigh_far', 'upper_far', 'foot_near', 'shin_near', 'thigh_near',
