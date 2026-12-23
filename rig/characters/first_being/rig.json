@@ -1,0 +1,852 @@
+{
+  "id": "first_being",
+  "parts": {
+    "halo": {
+      "bone": "halo",
+      "size": [
+        108,
+        108
+      ],
+      "anchor": [
+        54,
+        74
+      ],
+      "rotation": 0
+    },
+    "mantle": {
+      "bone": "mantle",
+      "size": [
+        113,
+        120
+      ],
+      "anchor": [
+        71,
+        116
+      ],
+      "rotation": 0
+    },
+    "foot": {
+      "bone": "foot",
+      "size": [
+        52,
+        26
+      ],
+      "anchor": [
+        22,
+        14
+      ],
+      "rotation": 0
+    },
+    "knee": {
+      "bone": "knee",
+      "size": [
+        81,
+        53
+      ],
+      "anchor": [
+        21,
+        31
+      ],
+      "rotation": 0
+    },
+    "torso": {
+      "bone": "torso",
+      "size": [
+        72,
+        92
+      ],
+      "anchor": [
+        31,
+        90
+      ],
+      "rotation": 0
+    },
+    "antler": {
+      "bone": "antler",
+      "size": [
+        94,
+        62
+      ],
+      "anchor": [
+        73,
+        49
+      ],
+      "rotation": 0
+    },
+    "neck": {
+      "bone": "neck",
+      "size": [
+        44,
+        34
+      ],
+      "anchor": [
+        20,
+        26
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        58,
+        71
+      ],
+      "anchor": [
+        20,
+        51
+      ],
+      "rotation": 0
+    },
+    "arm": {
+      "bone": "arm",
+      "size": [
+        75,
+        65
+      ],
+      "anchor": [
+        17,
+        48
+      ],
+      "rotation": 0
+    },
+    "forearm": {
+      "bone": "forearm",
+      "size": [
+        70,
+        42
+      ],
+      "anchor": [
+        15,
+        22
+      ],
+      "rotation": 0
+    },
+    "pauldron": {
+      "bone": "pauldron",
+      "size": [
+        58,
+        50
+      ],
+      "anchor": [
+        28,
+        24
+      ],
+      "rotation": 0
+    },
+    "finger_0": {
+      "bone": "finger_0",
+      "size": [
+        31,
+        57
+      ],
+      "anchor": [
+        20,
+        15
+      ],
+      "rotation": 0
+    },
+    "tip_0": {
+      "bone": "tip_0",
+      "size": [
+        22,
+        31
+      ],
+      "anchor": [
+        11,
+        5
+      ],
+      "rotation": 0
+    },
+    "finger_1": {
+      "bone": "finger_1",
+      "size": [
+        26,
+        53
+      ],
+      "anchor": [
+        15,
+        15
+      ],
+      "rotation": 0
+    },
+    "tip_1": {
+      "bone": "tip_1",
+      "size": [
+        22,
+        35
+      ],
+      "anchor": [
+        11,
+        5
+      ],
+      "rotation": 0
+    },
+    "finger_2": {
+      "bone": "finger_2",
+      "size": [
+        22,
+        52
+      ],
+      "anchor": [
+        11,
+        15
+      ],
+      "rotation": 0
+    },
+    "tip_2": {
+      "bone": "tip_2",
+      "size": [
+        22,
+        36
+      ],
+      "anchor": [
+        11,
+        5
+      ],
+      "rotation": 0
+    },
+    "finger_3": {
+      "bone": "finger_3",
+      "size": [
+        27,
+        56
+      ],
+      "anchor": [
+        11,
+        15
+      ],
+      "rotation": 0
+    },
+    "tip_3": {
+      "bone": "tip_3",
+      "size": [
+        22,
+        32
+      ],
+      "anchor": [
+        11,
+        5
+      ],
+      "rotation": 0
+    },
+    "thumb": {
+      "bone": "thumb",
+      "size": [
+        43,
+        54
+      ],
+      "anchor": [
+        29,
+        16
+      ],
+      "rotation": 0
+    },
+    "palm": {
+      "bone": "palm",
+      "size": [
+        76,
+        78
+      ],
+      "anchor": [
+        38,
+        7
+      ],
+      "rotation": 0
+    },
+    "seed": {
+      "bone": "seed",
+      "size": [
+        22,
+        22
+      ],
+      "anchor": [
+        11,
+        11
+      ],
+      "rotation": 0
+    },
+    "husk": {
+      "bone": "husk",
+      "size": [
+        26,
+        26
+      ],
+      "anchor": [
+        13,
+        13
+      ],
+      "rotation": 0
+    },
+    "husk_open": {
+      "bone": "husk",
+      "size": [
+        38,
+        44
+      ],
+      "anchor": [
+        19,
+        22
+      ],
+      "rotation": 0
+    },
+    "seal_serpent": {
+      "bone": "seal_serpent",
+      "size": [
+        24,
+        23
+      ],
+      "anchor": [
+        11.550000000000011,
+        10.550000000000011
+      ],
+      "rotation": 0
+    },
+    "seal_mountain": {
+      "bone": "seal_mountain",
+      "size": [
+        24,
+        19
+      ],
+      "anchor": [
+        12.0,
+        10.400000000000006
+      ],
+      "rotation": 0
+    },
+    "seal_king": {
+      "bone": "seal_king",
+      "size": [
+        23,
+        23
+      ],
+      "anchor": [
+        12.449999999999989,
+        10.550000000000011
+      ],
+      "rotation": 0
+    },
+    "seal_abyss": {
+      "bone": "seal_abyss",
+      "size": [
+        19,
+        24
+      ],
+      "anchor": [
+        8.599999999999994,
+        12.0
+      ],
+      "rotation": 0
+    },
+    "seal_moon": {
+      "bone": "seal_moon",
+      "size": [
+        23,
+        23
+      ],
+      "anchor": [
+        12.449999999999989,
+        12.450000000000003
+      ],
+      "rotation": 0
+    },
+    "seal_sun": {
+      "bone": "seal_sun",
+      "size": [
+        24,
+        19
+      ],
+      "anchor": [
+        12.0,
+        8.599999999999994
+      ],
+      "rotation": 0
+    },
+    "seal_colossus": {
+      "bone": "seal_colossus",
+      "size": [
+        23,
+        23
+      ],
+      "anchor": [
+        10.550000000000011,
+        12.450000000000003
+      ],
+      "rotation": 0
+    },
+    "seal_watcher": {
+      "bone": "seal_watcher",
+      "size": [
+        19,
+        24
+      ],
+      "anchor": [
+        10.400000000000006,
+        12.0
+      ],
+      "rotation": 0
+    },
+    "lens": {
+      "bone": "seal_watcher",
+      "size": [
+        22,
+        24
+      ],
+      "anchor": [
+        11.400000000000006,
+        12.0
+      ],
+      "rotation": 0
+    }
+  },
+  "bones": {
+    "halo": [
+      76,
+      76
+    ],
+    "mantle": [
+      74,
+      186
+    ],
+    "foot": [
+      112,
+      178
+    ],
+    "knee": [
+      74,
+      158
+    ],
+    "torso": [
+      78,
+      160
+    ],
+    "antler": [
+      88,
+      34
+    ],
+    "neck": [
+      82,
+      88
+    ],
+    "head": [
+      88,
+      72
+    ],
+    "arm": [
+      102,
+      104
+    ],
+    "forearm": [
+      146,
+      70
+    ],
+    "pauldron": [
+      98,
+      98
+    ],
+    "finger_0": [
+      156,
+      134
+    ],
+    "tip_0": [
+      146,
+      164
+    ],
+    "finger_1": [
+      171,
+      134
+    ],
+    "tip_1": [
+      166,
+      160
+    ],
+    "finger_2": [
+      187,
+      134
+    ],
+    "tip_2": [
+      187,
+      159
+    ],
+    "finger_3": [
+      202,
+      134
+    ],
+    "tip_3": [
+      208,
+      163
+    ],
+    "thumb": [
+      152,
+      112
+    ],
+    "palm": [
+      179,
+      76
+    ],
+    "seed": [
+      179,
+      107
+    ],
+    "husk": [
+      179,
+      107
+    ],
+    "seal_serpent": [
+      195.55,
+      123.55
+    ],
+    "seal_mountain": [
+      179.0,
+      130.4
+    ],
+    "seal_king": [
+      162.45,
+      123.55
+    ],
+    "seal_abyss": [
+      155.6,
+      107.0
+    ],
+    "seal_moon": [
+      162.45,
+      90.45
+    ],
+    "seal_sun": [
+      179.0,
+      83.6
+    ],
+    "seal_colossus": [
+      195.55,
+      90.45
+    ],
+    "seal_watcher": [
+      202.4,
+      107.0
+    ]
+  },
+  "parents": {
+    "halo": "torso",
+    "knee": "torso",
+    "antler": "head",
+    "neck": "torso",
+    "head": "neck",
+    "arm": "torso",
+    "forearm": "arm",
+    "pauldron": "torso",
+    "finger_0": "palm",
+    "tip_0": "finger_0",
+    "finger_1": "palm",
+    "tip_1": "finger_1",
+    "finger_2": "palm",
+    "tip_2": "finger_2",
+    "finger_3": "palm",
+    "tip_3": "finger_3",
+    "thumb": "palm",
+    "palm": "forearm",
+    "seed": "palm",
+    "husk": "palm",
+    "seal_serpent": "palm",
+    "seal_mountain": "palm",
+    "seal_king": "palm",
+    "seal_abyss": "palm",
+    "seal_moon": "palm",
+    "seal_sun": "palm",
+    "seal_colossus": "palm",
+    "seal_watcher": "palm"
+  },
+  "draw_order": [
+    "halo",
+    "mantle",
+    "foot",
+    "knee",
+    "torso",
+    "neck",
+    "antler",
+    "head",
+    "arm",
+    "thumb",
+    "finger_0",
+    "tip_0",
+    "finger_1",
+    "tip_1",
+    "finger_2",
+    "tip_2",
+    "finger_3",
+    "tip_3",
+    "forearm",
+    "palm",
+    "seed",
+    "husk",
+    "seal_serpent",
+    "seal_mountain",
+    "seal_king",
+    "seal_abyss",
+    "seal_moon",
+    "seal_sun",
+    "seal_colossus",
+    "seal_watcher",
+    "pauldron"
+  ],
+  "motion": {
+    "halo": [
+      0,
+      0,
+      0
+    ],
+    "mantle": [
+      0,
+      0,
+      0
+    ],
+    "foot": [
+      0,
+      0,
+      0
+    ],
+    "knee": [
+      0,
+      0,
+      0
+    ],
+    "torso": [
+      0,
+      0,
+      0
+    ],
+    "antler": [
+      0,
+      0,
+      0
+    ],
+    "neck": [
+      0,
+      0,
+      0
+    ],
+    "head": [
+      0,
+      0,
+      0
+    ],
+    "arm": [
+      0,
+      0,
+      0
+    ],
+    "forearm": [
+      0,
+      0,
+      0
+    ],
+    "pauldron": [
+      0,
+      0,
+      0
+    ],
+    "finger_0": [
+      0,
+      0,
+      0
+    ],
+    "tip_0": [
+      0,
+      0,
+      0
+    ],
+    "finger_1": [
+      0,
+      0,
+      0
+    ],
+    "tip_1": [
+      0,
+      0,
+      0
+    ],
+    "finger_2": [
+      0,
+      0,
+      0
+    ],
+    "tip_2": [
+      0,
+      0,
+      0
+    ],
+    "finger_3": [
+      0,
+      0,
+      0
+    ],
+    "tip_3": [
+      0,
+      0,
+      0
+    ],
+    "thumb": [
+      0,
+      0,
+      0
+    ],
+    "palm": [
+      0,
+      0,
+      0
+    ],
+    "seed": [
+      0,
+      0,
+      0
+    ],
+    "husk": [
+      0,
+      0,
+      0
+    ],
+    "seal_serpent": [
+      0,
+      0,
+      0
+    ],
+    "seal_mountain": [
+      0,
+      0,
+      0
+    ],
+    "seal_king": [
+      0,
+      0,
+      0
+    ],
+    "seal_abyss": [
+      0,
+      0,
+      0
+    ],
+    "seal_moon": [
+      0,
+      0,
+      0
+    ],
+    "seal_sun": [
+      0,
+      0,
+      0
+    ],
+    "seal_colossus": [
+      0,
+      0,
+      0
+    ],
+    "seal_watcher": [
+      0,
+      0,
+      0
+    ]
+  },
+  "prepare": {},
+  "close": {
+    "tip_2": {
+      "scale": 20
+    },
+    "finger_3": {
+      "scale": 20
+    },
+    "tip_3": {
+      "scale": 20
+    },
+    "palm": {
+      "scale": 20
+    },
+    "seed": {
+      "scale": 20
+    },
+    "husk": {
+      "scale": 20
+    },
+    "husk_open": {
+      "scale": 20
+    },
+    "seal_serpent": {
+      "scale": 20
+    },
+    "seal_mountain": {
+      "scale": 20
+    },
+    "seal_king": {
+      "scale": 20
+    },
+    "seal_abyss": {
+      "scale": 20
+    },
+    "seal_moon": {
+      "scale": 20
+    },
+    "seal_sun": {
+      "scale": 20
+    },
+    "seal_colossus": {
+      "scale": 20
+    },
+    "lens": {
+      "scale": 20
+    }
+  },
+  "enemy": "big",
+  "combat": {
+    "family": "first_being",
+    "chapter": "W9",
+    "height": 104,
+    "unlock": 36500,
+    "scale": 1,
+    "style": "slam",
+    "health": 1.8,
+    "power": 1.8,
+    "speed": 1,
+    "windup": 1.3,
+    "recovery": 0.75,
+    "cooldown": 1.25,
+    "frontExtent": 128
+  },
+  "points": {
+    "fingers": [
+      208,
+      186
+    ],
+    "lens": [
+      202.4,
+      115
+    ],
+    "seed": [
+      179,
+      116
+    ]
+  },
+  "colossal": [
+    {
+      "at": 1,
+      "point": "fingers",
+      "pattern": "touch",
+      "label": "GROUNDED FINGERTIPS"
+    },
+    {
+      "at": 0.65,
+      "point": "lens",
+      "pattern": "focus",
+      "label": "BROKEN SEAL",
+      "swap": {
+        "seal_watcher": "lens"
+      }
+    },
+    {
+      "at": 0.3,
+      "point": "seed",
+      "pattern": "creation",
+      "label": "SEED OF THE WORLD",
+      "swap": {
+        "seal_watcher": "lens",
+        "husk": "husk_open"
+      }
+    }
+  ]
+}
