@@ -172,7 +172,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
 | Iron Boar | Rebuilt | [Lapped bristle rows, riveted face irons, ringed tusks on a hinged jaw and planted split hooves](#iron-boar-art-57) | ART-57 |
 | Amber Stag | Rebuilt | [Hinged amber wing cases with a trapped fern and ant, opposed toothed jaws and six planted jointed legs](#amber-stag-art-58) | ART-58 |
-| Mire King | Does not fit | Strong face and teeth. The body and foreleg are smooth and unworked. | ART-59 |
+| Mire King | Rebuilt | [Domed warts on wet hide, a ribbed throat sac, a corroded crown sunk in the scalp and four planted webbed feet](#mire-king-art-59) | ART-59 |
 | Storm Roc | Does not fit | Wing is one jagged shape with a few lines. Round body, spiky feet. | ART-60 |
 | Prism Scorpion | Does not fit | Segmented tail reads well. The body is smooth, the legs merge and crystal appears only at the tips. | ART-61 |
 | Gale Chimera | Does not fit | Reuses the Iron Boar head and Storm Roc wing in teal. | ART-62 |
@@ -374,3 +374,9 @@ Each leg is a chain that starts at its hoof, and the trunk rides on the near for
 [Phone sequence](../../rig/reviews/art-58.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The beetle loads its weight back, gapes its jaws and flares its wing cases off the folded hind wings. Then it drives forward, the cases drop and the jaws shut, with a second bite after.
 
 Each of the six legs is a chain that starts at its foot, and the body rides on the near middle leg. The [pose script](../../rig/characters/amber_stag/source/pose.py) solves every leg from the sole up, as for the Iron Boar, and the body no longer hops during its dash. The lightAttacks scenario checks the soles, the hip sockets, the jaws opening and shutting, and that nothing sinks below the feet, through idle, walk, clamp, hits and defeat. The feet do not step while it walks in, and they slide with the dash. The new jaws are longer, so the hero stands about 18 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Mire King (ART-59)
+
+[Phone sequence](../../rig/reviews/art-59.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The toad sinks back onto its folded hind legs while its throat sac fills in gulps, and it gapes just before the blow. Then the hind legs spring open, the sac empties and the jaws shut, with a second snap after.
+
+Each leg is a chain that starts at its foot, and the body rides on the near foreleg. The [pose script](../../rig/characters/mire_king/source/pose.py) solves every leg from the sole up, as for the Iron Boar, and the body no longer hops during its pounce. The lightAttacks scenario checks the soles, the hip sockets, the hind legs folding and springing, the sac filling and emptying, and that nothing sinks below the feet, through idle, walk, lunge, hits and defeat. The feet do not step while it walks in, and they slide with the pounce. The new snout is longer, so the hero stands about 10 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.

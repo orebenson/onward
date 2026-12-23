@@ -1,0 +1,161 @@
+{
+  "source": "9a5ee95cdbdf5ff3a8fe5295a338ac43a8b96d2f457b01550bca9f378c4f046e",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        12,
+        2,
+        215,
+        189.8
+      ],
+      "bar": [
+        112,
+        0
+      ],
+      "hit": [
+        215,
+        102
+      ],
+      "core": [
+        112,
+        108
+      ],
+      "low": [
+        180,
+        158
+      ],
+      "look": [
+        164,
+        72
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ea4673841938c2f62077ad7fb6acc7a5a5647bd70bb0af04ae73eda5db20b607",
+      "result": "pass",
+      "notes": "A low slumped back with a row of wart humps, a leaning five-tined crown, two eye bulges, a heavy snout and four separate level feet show in the outline."
+    },
+    "greyscale": {
+      "render": "26d77b5d7fb384cf09d4cb1418dc8c0653ac2fcef87c9d20ffea43cddaa33094",
+      "result": "pass",
+      "notes": "The lit eyes, pale lip, teeth and sac panels carry the strongest contrast. Domed warts, angular metal and smooth hide separate by edge and shading."
+    },
+    "full": {
+      "render": "a0fd14e907a6dcd6360e8d57e80a430abfe1a49272ca5d0ce3e231e74301e668",
+      "result": "pass",
+      "notes": "Fused scalp folds climb the crown's band, whose tips have gone to verdigris. A ribbed sac hangs under a hinged jaw with broken pegs. The folded hind leg overlaps a creased pale belly, and toe bones fan through webbed flat feet."
+    },
+    "phone": {
+      "render": "cdbd8729f0577c086b32f4661014733f78b43b53d32b87aa135eb7622c04cf38",
+      "result": "pass",
+      "notes": "Crown, eye, open mouth, orange sac, warts and pale knuckles still read at 96 px. The mouth points at the target."
+    },
+    "before-after": {
+      "render": "7afcdfd53b9f28dba3e65308df6b4153cc1e8f02b9bc16785c5aa5f974381836",
+      "result": "pass",
+      "notes": "The smooth ball, single foreleg and fin spikes are now a jointed toad with four legs, a throat sac, raised warts and a crown sunk in the scalp."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Row of round wart humps on a low sloping back, where the old king had fin spikes"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Four separate flat feet under a raised belly, where the old body sat on the ground"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Two scalp folds lap over the crown's band, with far tines behind the near ones"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "The ribbed sac hangs behind the jaw rim, over the far foreleg"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "The ham folds over the shank, which wraps into a webbed foot with toe bones"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Teeth in front, tongue behind them and a black mouth, under a pale lip and the lit eye"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Crown has straight edges, sharp tines, flat facets and a cut stone"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Hide is rounded, with wet glints and domed warts"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Eye, lip, teeth, jaw and the top of the sac are all visible"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "The open mouth and bright sac point towards the target, clear of the green body"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Folded thigh with raised warts and a glint, where there was a smooth ball"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Ribbed glowing sac over a webbed foot, where there was one plain brown curve"
+        }
+      ]
+    }
+  }
+}
