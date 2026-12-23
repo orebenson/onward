@@ -1,0 +1,166 @@
+{
+  "source": "d03731a308f55242aee1f5672ce89dc98d5cf141c47e0dda54d503db7b8d2045",
+  "framing": {
+    "scale": 1.18,
+    "height": 5.7,
+    "chapter": null,
+    "points": {
+      "body": [
+        27.2,
+        5.2,
+        215.8,
+        189.8
+      ],
+      "bar": [
+        121.5,
+        -20
+      ],
+      "hit": [
+        215.8,
+        97.5
+      ],
+      "core": [
+        121.5,
+        97.5
+      ],
+      "feet": [
+        59.2,
+        159.2,
+        189.8
+      ],
+      "low": [
+        160.2,
+        180.5
+      ],
+      "look": [
+        156,
+        84
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "742ceff3ff6374824b55deff22fc30ad5f661bfba72a7922c5ffe50e506e223f",
+      "result": "pass",
+      "notes": "A wide block with a spear-tipped standard and torn cloth at the back, a horn curling out over the shoulder, five crest spikes and a notched axe standing clear in front. A narrow gap parts the two short boots."
+    },
+    "greyscale": {
+      "render": "ea7774be8acfc72060205e778a8c8bc826b82aa00b0611928b474e1279c50fb9",
+      "result": "pass",
+      "notes": "The pale skull and the axe blade are the lightest shapes and sit either side of the darker face. Helm bands, lames and belt stay separate in tone."
+    },
+    "full": {
+      "render": "2d1dfc4e23314bb9126f4e1dab9e12d88ad2fc7915f64c237882d926cfa28c84",
+      "result": "pass",
+      "notes": "Horned beast skull with a war stripe sits on lapped shoulder lames under the standard. Iron, steel and gold helm bands shade red eyes, a long ringed tusk and a broken one. Three fingers close round a red-bound haft."
+    },
+    "phone": {
+      "render": "7758f64ca7403fed2619866f52d9c47846e7bf3342a09ae230ce142e75c65e1f",
+      "result": "pass",
+      "notes": "The skull, crest, banner and axe still read as separate things. The far tusk and the clasp fang shrink to small light marks."
+    },
+    "before-after": {
+      "render": "186b0de0d486942594268d8a8882985a6106cdb12739edab5fab50ca1521a61f",
+      "result": "pass",
+      "notes": "The old one is a flat round face with a mitten hand and a plain axe. The new one is broader and armoured in layers, with a gripped, bound axe and a torn banner."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "spear tip and torn banner cloth over the shoulder"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "row of crest spikes along the helm"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "beast skull with a curled horn hung over lapped shoulder lames"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "helm band overhangs the red eye slits, with a ringed tusk rising from the jaw"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "three separate fingers closed in front of the bound haft"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "skull in front, lames behind it, standard pole and banner behind both"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "smooth pale bone with dark sockets against hard-edged dark plate"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "sharp bristle spikes above flat metal bands"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "the striped horned skull alone names the warchief"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "the bright blade stands clear of the face, towards the hero"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "a horned skull where a small red shoulder pad was"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "a hand gripping the haft where a round mitten was"
+        }
+      ]
+    }
+  }
+}

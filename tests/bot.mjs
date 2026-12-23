@@ -1787,6 +1787,34 @@ async function lightAttacks(){
     const e=makeEnemy(true,"ogre_brute");
     for(const pose of [-1,-.5,0,.5,1])check(!actorShift(e,pose,0,false).f,"Ogre Brute leaves the ground");
   }
+  { // ART-51: Orc Warchief's boots stay flat through idle, walk, chop, double cut, hits and defeat, its legs and axe arm stay joined, nothing sinks below, and the blade falls on each beat with the standard whipping after it
+    const c=RIG.chars.orc_warchief,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=(beat,restBone)=>({clip:"strike",t:0,amp:0,wind:.85,beat,hold:1,restBone}),blade=(beat,rest)=>at("axe",236,75,strike(beat,rest));
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.85});
+      for(const rest of ["axe","grip"])poses.push(strike(i*.05,rest));
+      poses.push({clip:"idle",t:i*.17,amp:0,wind:.85,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.85,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,a,b,hx,hy] of [["near",50,84,86,140],["far",98,132,132,140]]){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven warchief leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const low=[["axe",236,60],["axe",238,75],["axe",236,90],["axe",188.5,178],["fist",44,176],["fist",64,176]].map(q=>at(...q,p)[1]);
+      check(Math.max(...low)<190.5,"Warchief sinks below its feet "+JSON.stringify({...p,low}));
+    }
+    for(const [rest,up,hits] of [["axe",.88,[1]],["grip",.88,[1,1.4]]]){
+      check(blade(up,rest)[1]<40,"Warchief does not raise the axe in "+rest+" "+blade(up,rest));
+      for(const b of hits)check(blade(b,rest)[1]>140&&blade(b,rest)[0]>200,"Warchief's blade misses the beat "+[rest,b,blade(b,rest)]);
+    }
+    check(blade(1.2,"grip")[1]<100,"Warchief does not lift between cuts "+blade(1.2,"grip"));
+    const flag=b=>RigDetail.angle(c,"banner",strike(b,"axe"));
+    check(flag(1)>15&&flag(1.16)<-10,"The banner does not whip after the blow "+[1,1.16].map(flag));
+    const e=makeEnemy(true,"orc_warchief");
+    check(Math.abs(e.size-4.175)<.01,"The raised health bar changed the warchief's size "+e.size); // boss size is measured up to the bar
+    e.hp=e.maxHp;e.cycle=1;beginAttack(e);check(e.restNeck==="axe"&&e.hits.length===1,"Warchief's opening blow is not the chop");
+    e.hp=e.maxHp*.4;e.cycle=1;beginAttack(e);check(e.restNeck==="grip"&&e.hits.length===2,"Enraged warchief does not cut twice "+e.hits);
+  }
   { // ART-55: Bone Colossus's feet and planted hands stay flat on the ground through idle, walk, slam, hits and defeat, its legs stay in their sockets, nothing sinks below, and the gauntlet drops on the beat, then its fingers lift in turn
     const c=RIG.chars.bone_colossus,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),fist=beat=>at("gauntlet",148,165,strike(beat));

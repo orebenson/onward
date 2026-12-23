@@ -85,7 +85,7 @@ The game (`src/game/rig.js`, `rigDraw`) draws the hero and enemies from these ri
 
 - `tips`: each weapon's contact point (farthest opaque pixel from the grip). It sets reach, the moment a hit lands and where arrows and spells leave a bow or staff.
 - `trails`: swing trail colour per weapon, from the tip half of the blade.
-- `points` per character, in logical canvas units: `body` box (hurtbox), `bar` (health bar), `hit` (spark point, the body's leading edge), `core` (buff glow), `feet` (left x, right x, ground y). Override any of them with a `points` object in `rig.json` when the measurement misreads the art.
+- `points` per character, in logical canvas units: `body` box (hurtbox), `bar` (health bar), `hit` (spark point, the body's leading edge), `core` (buff glow), `feet` (left x, right x, ground y). Override any of them with a `points` object in `rig.json` when the measurement misreads the art. A boss is scaled by its height up to `bar`, so moving `bar` resizes it: set `height` in `combat` to keep its size.
 - `gear_stats`: optional `"stats": {"rarity": "Rare", "fx": {"dmgP": 0.1}}` in `equipment/<id>/rig.json` fixes a piece's rarity and stats; without it the game picks them by unlock depth.
 - Optional `combat.standoff` (game px) sets how far back a ranged enemy holds; the default is 280 for arrows and 260 for spells.
 

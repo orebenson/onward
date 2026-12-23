@@ -873,6 +873,7 @@
    "family": "standard_bearer",
    "style": "command",
    "unlock": 4000,
+   "height": 5.7,
    "scale": 1.18,
    "health": 1.12,
    "speed": 1,
@@ -3769,7 +3770,7 @@
    ],
    "bar": [
     121.5,
-    5.2
+    -20
    ],
    "hit": [
     215.8,
@@ -3787,6 +3788,10 @@
    "low": [
     160.2,
     180.5
+   ],
+   "look": [
+    156,
+    84
    ]
   },
   "orc_warrior": {

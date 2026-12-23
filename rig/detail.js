@@ -89,15 +89,12 @@ const RigDetail=(()=>{
       ["claw","plate",key,48,148,38,.74,3,12,-5,-21,.03]
     ];
   }
-  for(const id of ["orc_warchief","sunbreaker"]){
-    const key=id==="orc_warchief"?"ruby":"amber";
-    mounts[id]=[
-      ["standard","plume",key,70,71,142,1.1,4,11,-5,7,-.09],
-      ["spiked_guard","plate","brass",40,116,26,.74,3,15,3,-17,0],
-      ["cuirass","pendant","brass",113,151,-5,.73],
-      ["axe_arm","pendant",key,173,71,8,.7,2,-8,3,13,-.2]
-    ];
-  }
+  mounts.sunbreaker=[
+    ["standard","plume","amber",70,71,142,1.1,4,11,-5,7,-.09],
+    ["spiked_guard","plate","brass",40,116,26,.74,3,15,3,-17,0],
+    ["cuirass","pendant","brass",113,151,-5,.73],
+    ["axe_arm","pendant","amber",173,71,8,.7,2,-8,3,13,-.2]
+  ];
   for(const id of ["prism_scorpion","rift_manticore"]){
     const key=id==="prism_scorpion"?"silver":"ruby";
     mounts[id]=[
