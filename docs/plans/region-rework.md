@@ -325,9 +325,9 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 |---|---|---:|---:|---:|---:|
 | 20 km | Blood Harbinger | 50,630 | 554 | 12 of 12 | 1 |
 | 21 km | Rift Manticore | 50,630 | 554 | 12 of 12 | 1 |
-| 22 km, gate | Eclipse Devourer | 126,000 | 19,900 | 7 of 11 | 1, at most 8 |
+| 22 km, gate | Eclipse Devourer | 315,000 | 19,900 | 6 of 12 | 1.5, at most 3 |
 
-- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. BUG-21 [retuned it](#gate-at-22-km-retuned), and the bullets below are from before that. All 35 heroes who got there won first time on those. XP is unchanged.
+- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. BUG-21 and BUG-27 [retuned it](#gate-at-22-km-again), and the bullets below are from before that. All 35 heroes who got there won first time on those. XP is unchanged.
 - **The gate test passes for `person`.** Seven of 12 win by try 3 and all win. First tries won, then median and most tries, 12 seeds each:
 
 | Health, damage | `person` | Dodges half | Never dodges |
@@ -476,7 +476,7 @@ Since BUG-21 (2026-12-23). Eclipse Devourer went from 420,000 health and 23,400 
 | Dodges half | 12 | 12 | 1, 1 | 0 |
 | Never dodges | 6 | 6 | 1, 1 | 0 |
 
-- **The wall is gone, but the gate is now soft for `person`.** The proof asked for a median of 2 to 5. BUG-27 follows up.
+- **The wall is gone, but the gate is now soft for `person`.** The proof asked for a median of 2 to 5. BUG-27 [followed up](#gate-at-22-km-again).
 - **Everyone missing was stopped at 10 km,** one `person` and six who never dodge.
 - **One blow seems to decide it.** Losses come after the same 3 to 14 seconds whatever the damage or health. `person` heroes near level 285 win first time up to about 22,200 damage and lose first at 23,400. Those near 230 need about 30 more levels even at 19,900, at 3 to 5 levels a try.
 - **So no pair of numbers passes for both groups.** Tries for six saved `person` heroes, arriving at level 281, 285, 281, 256, 232 and 229 (minus is stuck):
@@ -490,6 +490,34 @@ Since BUG-21 (2026-12-23). Eclipse Devourer went from 420,000 health and 23,400 
 | **126,000, 19,890** | 1, 1, 1, 3, 7, 8 |
 | 420,000, 16,380 | 1, 1, 1, 1, 8, 6 |
 | 84,000, 20,592 | 1, 1, 1, 3, 2, 11 |
+
+### Gate at 22 km, again
+
+BUG-27 (2026-12-23). Eclipse Devourer went from 126,000 health to **315,000**. Damage stays 19,900 and XP is unchanged. One full-road run of 12 seeds, all 36 heroes past the gate:
+
+| Hero | First-try wins | Tries, median and most | Stuck |
+|---|---:|---:|---:|
+| `person` | 6 of 12 | 1.5, 3 | 0 |
+| Dodges half | 7 of 12 | 1, 5 | 0 |
+| Never dodges | 4 of 12 | 2, 5 | 0 |
+
+- **Just short of the proof,** which asked for a `person` median of 2 to 5. The one confirming run is used up, so BUG-34 follows up.
+- **It still needed work.** Before the change, 36 fights with 12 saved `person` heroes gave 27 first-try wins and a median of 1.
+- **Health works better than damage.** More damage hurts the heroes who arrive near level 265 far more than those near 295. More health costs both a little.
+
+Two sweeps with 6 saved `person` heroes, 5 fights each. Factors are on 126,000 and 19,900, and stuck means the run gave up after 12 or 13 losses:
+
+| Health x damage | First-try wins of 30 | Tries, median and most | Stuck |
+|---|---:|---:|---:|
+| 2 x 1 | 12 | 2, 5 | 0 |
+| **2.5 x 1** | 8 | 2.5, 5 | 0 |
+| 3 x 1 | 10 | 2, 5 | 0 |
+| 2 x 1.05 | 8 | 3, 7 | 0 |
+| 1 x 1.15 | 9 | 2.5, 7 | 0 |
+| 1.5 x 1.15 | 8 | 3, 8 | 0 |
+| 2 x 1.15 | 8 | 5, 10 | 0 |
+| 1 x 1.3 | 6 | 3, 12 | 2 |
+| 1.5 x 1.3 | 3 | 6, 13 | 2 |
 
 ## Starting stats
 
@@ -834,7 +862,7 @@ At 37.6 km four of the `person` heroes had not met the last chapter boss. Three 
 - **A Blood Moon empties the chapter road (BUG-30).** A chapter boss waits for the moon to set, and no foe spawns once its crossing is passed. So the hero walks on alone for up to 60 seconds: about 0.5 to 3 km without a foe, a boss or XP. It hit 11 of 12 `person` heroes, who walk fastest, and 5 of the 8 others checked. It pushes the first rank from 35.5 km to as far as 41 km. The regions are not affected. Fixed since: the moon now sets when a chapter boss is due.
 - **Nothing after 25 km is dangerous (BUG-31).** Nobody died there in 36 runs, nor in 12 to 42 km. World bosses fall first time, in 26 to 46 s at the median for the Colossus and 33 to 96 s for the Abyssal One.
 - **The first rank is as easy.** Eleven of 12 `person` heroes won the chapter, at level 444 to 589, and those who got to the rank's bosses won all of them first time, Orc Warchief at the latest in 14 s. `half` and `mash` enter near level 315 and need 50 to 67 s for Ogre Brute. Kill times are 0.8 to 1.5 s for most `person` heroes and 2 to 3 s for the others.
-- **Gates.** Only 4, 13 and 25 km pass the gate test for `person`. 25 km now passes with new heroes and no change, which is evidence for BUG-23. 10, 16 and 19 km stay soft (BUG-29), and so does 22 km (BUG-27). 2 and 7 km are soft too, as accepted when they were built, so they have no ticket.
+- **Gates.** Only 4, 13 and 25 km pass the gate test for `person`. 25 km now passes with new heroes and no change, which is evidence for BUG-23. 10, 16 and 19 km stay soft (BUG-29), and so does 22 km (BUG-27, now [nearly there](#gate-at-22-km-again)). 2 and 7 km are soft too, as accepted when they were built, so they have no ticket.
 - **13 km is the hardest place** for heroes who never dodge: 49 of their 91 deaths.
 - **Gentle test: all nine borders pass** for all three heroes, 25 km included. The largest step is ×1.41, `half` into region 4.
 - **The road itself is safe after 8 km.** All 27 deaths to ordinary foes came before that, 18 of them `person` before 3.2 km, 7 of those to Bandit Bruiser.
