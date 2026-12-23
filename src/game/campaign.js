@@ -50,12 +50,12 @@ const CHAPTER_RIGS={L1:"iron_behemoth",L2:"stone_giant",W1:"the_colossus",
   L3:"frost_wyrm",L4:"infernal_titan",W2:"world_serpent",
   L5:"abyssal_spider",L6:"mountain_troll",W3:"living_mountain",
   L7:"thunder_golem",L8:"drowned_idol",W4:"eternal_king",
-  L9:"solar_sphinx",L10:"hollow_moon",W5:"abyssal_one"};
-// How many slots of the chapter exist: whole blocks in release order, then the finale.
+  L9:"solar_sphinx",L10:"hollow_moon",W5:"abyssal_one",W9:"first_being"};
+// How many slots of the chapter exist: whole blocks in release order, the finale last.
 function chapterLength(){
   let blocks=0;
-  while(blocks<8&&CHAPTER_RIGS["W"+(blocks+1)])blocks++;
-  return blocks===8&&CHAPTER_RIGS.W9?CHAPTER_SLOTS:4*blocks;
+  while(CHAPTER_RIGS["W"+CHAPTER_WORLDS[blocks]])blocks++;
+  return 4*blocks;
 }
 const chapterEnd=()=>CHAPTER_START+500*chapterLength(); // the crossing after its last boss
 // A rank begins once the chapter is won, never by distance alone. A hero already in a rank stays there when the chapter grows.
@@ -70,12 +70,22 @@ function startRank(at){
   S.dist=safeDist();S.best=Math.max(S.best||0,roadMetre());
   sfx("record");save();
 }
+// The story ending (R9), once per save. It follows the First Being's reveal, or the next start if the game closed before its last line.
+const ENDING_T=11;
+const endingDue=()=>S.chapter.finale===1&&!practice&&G.hs==="home"&&G.dead<=0&&!G.enemies.length;
+function endingUpdate(dt){
+  G.ending+=dt/speed; // reading time, so fast play does not shorten it
+  G.walk=true;G.dist=Math.min(G.dist+WALK*dt/speed/6,G.nextBoss-1);
+  updateFx(dt);
+  if(G.ending>=ENDING_T){G.ending=0;S.chapter.finale=2;G.nextSpawn=G.dist+18}
+  S.dist=safeDist();
+  if(!G.ending)save();
+}
 function chapterEncounter({cycle,slot}){
-  if(slot===32)return "W9";
   const block=Math.floor(slot/4);
-  if(slot%4===3)return "W"+(block+1);
+  if(slot%4===3)return "W"+CHAPTER_WORLDS[block];
   if(slot%4===1)return "legacy";
-  return "L"+(1+(cycle*16+block*2+slot%4/2)%10);
+  return "L"+(1+(cycle*2*CHAPTER_WORLDS.length+block*2+slot%4/2)%10);
 }
 function chapterBoss(at){
   if(practice||at<CHAPTER_START&&S.chapter.pending!==at)return null; // an older save may still have a boss due on the old road
@@ -224,6 +234,8 @@ function update(dt){
     }
     return;
   }
+  if(!G.ending&&endingDue())G.ending=.001;
+  if(G.ending){endingUpdate(dt);return}
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   // The cooldown waits for the window to end, so landed hits cannot charge the next Flurry during this one.
   if(G.flurry){G.cd.flurry=moveCd("flurry");if((G.flurry.t-=dt)<=0)G.flurry=null}

@@ -273,7 +273,7 @@ rig_file = root / 'rig.json'
 if not rig_file.exists():
     rig_file.write_text('{"id":"first_being"}')
 rig = publish(root, list(parts.values()), order, ['tip_2', 'tip_3', 'finger_3', 'palm', 'lens', *('seal_'+n for n in SEALS[:-1]), 'seed', 'husk', 'husk_open'], fine)
-rig.update(enemy='big', combat=dict(family='first_being', chapter='W9', height=104, unlock=36500, scale=1, style='slam', health=1.8, power=1.8,
+rig.update(enemy='big', combat=dict(family='first_being', chapter='W9', height=104, unlock=37000, scale=1, style='slam', health=1.8, power=1.8,
                                     speed=1, windup=1.3, recovery=.75, cooldown=1.25, frontExtent=128),
            points=dict(fingers=[208, 186], lens=[202.4, 115], seed=[CX, 116]))
 rig['colossal'] = [dict(at=1, point='fingers', pattern='touch', label='GROUNDED FINGERTIPS'),

@@ -10,14 +10,15 @@ const RIG_DEFAULT={body:"samurai",head:"samurai",weapon:"samurai",shield:null,he
 // The cleared prefix identifies both the next encounter and all prior milestones.
 // It follows region 9 (owner, 2026-12-22). Before REG-17 it began at 14.5 km: a save from then keeps its wins, and a boss it
 // left standing there is still fought there. The next slot then waits for the chapter's own road.
-const CHAPTER_START=25500,OLD_CHAPTER_START=14500,CHAPTER_SLOTS=33;
+const CHAPTER_START=25500,OLD_CHAPTER_START=14500,CHAPTER_WORLDS=[1,2,3,4,5,9],CHAPTER_SLOTS=4*CHAPTER_WORLDS.length; // 9 is the finale. 6 to 8 are in the backlog (owner, 2026-12-23)
 function chapterState(raw){
   const cleared=Number.isSafeInteger(raw?.cleared)&&raw.cleared>=0?raw.cleared:0;
   const last=raw?.last;
   const at=raw?.pending;
   const marks=Number.isSafeInteger(raw?.marks)&&raw.marks>=0?raw.marks:0;
   const pickups=Array.isArray(raw?.pickups)?raw.pickups.filter(k=>typeof k==="string").slice(0,2):[];
-  return {cleared,marks,pickups,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
+  const finale=[1,2].includes(raw?.finale)?raw.finale:0; // 1: won, but its ending has not been read to the end. 2: read
+  return {cleared,marks,pickups,finale,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
 }
 // Ranks (owner, 2026-12-22): after the chapter the same road starts again from region 1, harder. `n` is the rank, `road` the metres
 // walked before it began and `slot` its own place in the chapter. dist, graves and pending all count from the rank's start, so a
@@ -40,6 +41,7 @@ function beginChapterSlot(at){
 // The caller records victory and Bestiary credit together in the same save.
 function finishChapterSlot(at){
   if(practice||resetting||!at||S.chapter.pending!==at)return false;
+  if(!S.chapter.finale&&chapterEncounter(chapterProgress())==="W9")S.chapter.finale=1;
   S.chapter.last=at;
   S.chapter.pending=0;
   if(S.rank.n)S.chapter.cleared=Math.max(S.chapter.cleared,++S.rank.slot);
