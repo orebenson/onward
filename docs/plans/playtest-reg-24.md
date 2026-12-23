@@ -27,4 +27,7 @@ Play on your phone, then reply in chat with any notes, by number. "Fine" is a us
 
 ## Answers
 
-Waiting for the owner. Each finding becomes a row in [tickets](../tickets.md).
+2026-12-23, first findings:
+
+- "Death should only take you back 200m not 250": GAME-10.
+- "We need a health regen skill (a balanced one)": GAME-11.

@@ -223,7 +223,7 @@ function lookFix(){
   const a=JSON.stringify(S.look);S.look=lookSanitize(S.look);
   if(JSON.stringify(S.look)!==a){save();renderLook()}
 }
-const SETBACK=250; // metres a death costs (owner, 2026-12-22)
+const SETBACK=200; // metres a death costs (owner, 2026-12-23)
 // Moves the worn gear into a grave and the hero back SETBACK in one save. Free kit pieces stay on, so a starter-only hero leaves
 // no grave. Each emptied slot takes the last piece swapped out of it, else the starter gear. Returns the new grave, if any.
 // Call it before the lane is cleared: a death to a boss, or to a foe
