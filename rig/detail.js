@@ -64,8 +64,8 @@ const RigDetail=(()=>{
   };
   // Fan overlapping plates from the load-bearing part, not a screen position.
   // Related anatomies share sockets but carry different crests and materials.
-  for(const id of ["cinder_basilisk","tempest_hydra"]){
-    const key={cinder_basilisk:"amber",tempest_hydra:"ice"}[id];
+  for(const id of ["cinder_basilisk"]){
+    const key="amber";
     mounts[id]=[
       ["hood","plate",key,70,73,61,.86,5,4,11,-6,-.05],
       ["hood","horn",key,93,52,142,.71,3,11,-3,8,-.08],
