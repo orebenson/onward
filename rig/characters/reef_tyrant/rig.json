@@ -1,145 +1,625 @@
 {
-  "parts": {
-    "carapace": {
-      "bone": "carapace",
-      "size": [
-        152,
-        98
-      ],
-      "anchor": [
-        82,
-        65
-      ],
-      "rotation": 0
-    },
-    "pincer": {
-      "bone": "pincer",
-      "size": [
-        81,
-        105
-      ],
-      "anchor": [
-        10,
-        86
-      ],
-      "rotation": 0
-    },
-    "claw": {
-      "bone": "claw",
-      "size": [
-        75,
-        79
-      ],
-      "anchor": [
-        64,
-        59
-      ],
-      "rotation": 0
-    },
-    "rear_legs": {
-      "bone": "rear_legs",
-      "size": [
-        72,
-        58
-      ],
-      "anchor": [
-        55,
-        11
-      ],
-      "rotation": 0
-    },
-    "front_legs": {
-      "bone": "front_legs",
-      "size": [
-        72,
-        58
-      ],
-      "anchor": [
-        17,
-        11
-      ],
-      "rotation": 0
-    }
+ "parts": {
+  "foot_a": {
+   "bone": "foot_a",
+   "size": [
+    28,
+    21
+   ],
+   "anchor": [
+    14,
+    8
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "carapace": [
-      99,
-      125
-    ],
-    "pincer": [
-      146,
-      130
-    ],
-    "claw": [
-      74,
-      135
-    ],
-    "rear_legs": [
-      65,
-      140
-    ],
-    "front_legs": [
-      126,
-      140
-    ]
+  "shin_a": {
+   "bone": "shin_a",
+   "size": [
+    28,
+    46
+   ],
+   "anchor": [
+    8,
+    38
+   ],
+   "rotation": 0
   },
-  "draw_order": [
-    "rear_legs",
-    "front_legs",
-    "carapace",
-    "pincer",
-    "claw"
-  ],
-  "motion": {
-    "carapace": [
-      2,
-      5,
-      6
-    ],
-    "pincer": [
-      5,
-      10,
-      31
-    ],
-    "claw": [
-      -4,
-      -9,
-      49
-    ],
-    "rear_legs": [
-      0,
-      -11,
-      6
-    ],
-    "front_legs": [
-      0,
-      11,
-      -6
-    ]
+  "thigh_a": {
+   "bone": "thigh_a",
+   "size": [
+    46,
+    38
+   ],
+   "anchor": [
+    9,
+    29
+   ],
+   "rotation": 0
   },
-  "id": "reef_tyrant",
-  "enemy": "big",
-  "prepare": {
-    "carapace": -4,
-    "pincer": -6,
-    "claw": -22,
-    "rear_legs": -8,
-    "front_legs": 8
+  "foot_b": {
+   "bone": "foot_b",
+   "size": [
+    28,
+    21
+   ],
+   "anchor": [
+    14,
+    8
+   ],
+   "rotation": 0
   },
-  "combat": {
-    "region": 6,
-    "family": "reef_tyrant",
-    "style": "flurry",
-    "unlock": 14000,
-    "scale": 1.18,
-    "health": 1.21,
-    "speed": 0.97,
-    "windup": 0.69,
-    "recovery": 0.52,
-    "cooldown": 1.23,
-    "power": 1.15,
-    "frontExtent": 60,
-    "secondMove": "chop",
-    "airborne": false
+  "shin_b": {
+   "bone": "shin_b",
+   "size": [
+    22,
+    38
+   ],
+   "anchor": [
+    8,
+    30
+   ],
+   "rotation": 0
+  },
+  "thigh_b": {
+   "bone": "thigh_b",
+   "size": [
+    33,
+    40
+   ],
+   "anchor": [
+    11,
+    31
+   ],
+   "rotation": 0
+  },
+  "foot_c": {
+   "bone": "foot_c",
+   "size": [
+    28,
+    21
+   ],
+   "anchor": [
+    14,
+    8
+   ],
+   "rotation": 0
+  },
+  "shin_c": {
+   "bone": "shin_c",
+   "size": [
+    21,
+    38
+   ],
+   "anchor": [
+    13,
+    30
+   ],
+   "rotation": 0
+  },
+  "thigh_c": {
+   "bone": "thigh_c",
+   "size": [
+    33,
+    40
+   ],
+   "anchor": [
+    22,
+    31
+   ],
+   "rotation": 0
+  },
+  "foot_d": {
+   "bone": "foot_d",
+   "size": [
+    28,
+    21
+   ],
+   "anchor": [
+    14,
+    8
+   ],
+   "rotation": 0
+  },
+  "shin_d": {
+   "bone": "shin_d",
+   "size": [
+    28,
+    46
+   ],
+   "anchor": [
+    20,
+    38
+   ],
+   "rotation": 0
+  },
+  "thigh_d": {
+   "bone": "thigh_d",
+   "size": [
+    46,
+    38
+   ],
+   "anchor": [
+    37,
+    29
+   ],
+   "rotation": 0
+  },
+  "coral": {
+   "bone": "coral",
+   "size": [
+    84,
+    53
+   ],
+   "anchor": [
+    43,
+    36
+   ],
+   "rotation": 0
+  },
+  "carapace": {
+   "bone": "carapace",
+   "size": [
+    179,
+    113
+   ],
+   "anchor": [
+    112,
+    98
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    26,
+    46
+   ],
+   "anchor": [
+    10,
+    11
+   ],
+   "rotation": 0
+  },
+  "jaw_1": {
+   "bone": "jaw_1",
+   "size": [
+    26,
+    46
+   ],
+   "anchor": [
+    16,
+    11
+   ],
+   "rotation": 0
+  },
+  "eye_far": {
+   "bone": "eye_far",
+   "size": [
+    35,
+    41
+   ],
+   "anchor": [
+    21,
+    34
+   ],
+   "rotation": 0
+  },
+  "eye": {
+   "bone": "eye",
+   "size": [
+    35,
+    41
+   ],
+   "anchor": [
+    14,
+    34
+   ],
+   "rotation": 0
+  },
+  "arm_1": {
+   "bone": "arm_1",
+   "size": [
+    48,
+    34
+   ],
+   "anchor": [
+    37,
+    11
+   ],
+   "rotation": 0
+  },
+  "wrist_1": {
+   "bone": "wrist_1",
+   "size": [
+    33,
+    41
+   ],
+   "anchor": [
+    21,
+    29
+   ],
+   "rotation": 0
+  },
+  "claw_1": {
+   "bone": "claw_1",
+   "size": [
+    60,
+    81
+   ],
+   "anchor": [
+    38,
+    73
+   ],
+   "rotation": 0
+  },
+  "finger_1": {
+   "bone": "finger_1",
+   "size": [
+    31,
+    53
+   ],
+   "anchor": [
+    12.758073580374358,
+    44.31156569650385
+   ],
+   "rotation": 0
+  },
+  "arm": {
+   "bone": "arm",
+   "size": [
+    54,
+    37
+   ],
+   "anchor": [
+    12,
+    12
+   ],
+   "rotation": 0
+  },
+  "wrist": {
+   "bone": "wrist",
+   "size": [
+    36,
+    45
+   ],
+   "anchor": [
+    14,
+    31
+   ],
+   "rotation": 0
+  },
+  "claw": {
+   "bone": "claw",
+   "size": [
+    69,
+    94
+   ],
+   "anchor": [
+    26,
+    85
+   ],
+   "rotation": 0
+  },
+  "finger": {
+   "bone": "finger",
+   "size": [
+    34,
+    61
+   ],
+   "anchor": [
+    20.83625335270625,
+    51.340603377223985
+   ],
+   "rotation": 0
   }
+ },
+ "bones": {
+  "foot_a": [
+   27,
+   177
+  ],
+  "shin_a": [
+   27,
+   177
+  ],
+  "thigh_a": [
+   38,
+   148
+  ],
+  "foot_b": [
+   70,
+   177
+  ],
+  "shin_b": [
+   70,
+   177
+  ],
+  "thigh_b": [
+   75,
+   156
+  ],
+  "foot_c": [
+   141,
+   177
+  ],
+  "shin_c": [
+   141,
+   177
+  ],
+  "thigh_c": [
+   137,
+   156
+  ],
+  "foot_d": [
+   185,
+   177
+  ],
+  "shin_d": [
+   185,
+   177
+  ],
+  "thigh_d": [
+   174,
+   148
+  ],
+  "coral": [
+   82,
+   66
+  ],
+  "carapace": [
+   126,
+   136
+  ],
+  "jaw": [
+   99,
+   124
+  ],
+  "jaw_1": [
+   129,
+   124
+  ],
+  "eye_far": [
+   96,
+   122
+  ],
+  "eye": [
+   132,
+   122
+  ],
+  "arm_1": [
+   62,
+   122
+  ],
+  "wrist_1": [
+   36,
+   134
+  ],
+  "claw_1": [
+   26,
+   116
+  ],
+  "finger_1": [
+   35.75807358037436,
+   85.31156569650385
+  ],
+  "arm": [
+   148,
+   122
+  ],
+  "wrist": [
+   178,
+   135
+  ],
+  "claw": [
+   188,
+   116
+  ],
+  "finger": [
+   175.83625335270625,
+   80.34060337722399
+  ]
+ },
+ "draw_order": [
+  "thigh_b",
+  "foot_b",
+  "shin_b",
+  "thigh_c",
+  "foot_c",
+  "shin_c",
+  "thigh_a",
+  "foot_a",
+  "shin_a",
+  "thigh_d",
+  "foot_d",
+  "shin_d",
+  "coral",
+  "arm_1",
+  "arm",
+  "carapace",
+  "jaw",
+  "jaw_1",
+  "eye_far",
+  "eye",
+  "claw_1",
+  "finger_1",
+  "wrist_1",
+  "claw",
+  "finger",
+  "wrist"
+ ],
+ "motion": {
+  "foot_a": [
+   0,
+   0,
+   0
+  ],
+  "shin_a": [
+   0,
+   0,
+   0
+  ],
+  "thigh_a": [
+   0,
+   0,
+   0
+  ],
+  "foot_b": [
+   0,
+   0,
+   0
+  ],
+  "shin_b": [
+   0,
+   0,
+   0
+  ],
+  "thigh_b": [
+   0,
+   0,
+   0
+  ],
+  "foot_c": [
+   0,
+   0,
+   0
+  ],
+  "shin_c": [
+   0,
+   0,
+   0
+  ],
+  "thigh_c": [
+   0,
+   0,
+   0
+  ],
+  "foot_d": [
+   0,
+   0,
+   0
+  ],
+  "shin_d": [
+   0,
+   0,
+   0
+  ],
+  "thigh_d": [
+   0,
+   0,
+   0
+  ],
+  "coral": [
+   0,
+   0,
+   0
+  ],
+  "carapace": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "jaw_1": [
+   0,
+   0,
+   0
+  ],
+  "eye_far": [
+   0,
+   0,
+   0
+  ],
+  "eye": [
+   0,
+   0,
+   0
+  ],
+  "arm_1": [
+   0,
+   0,
+   0
+  ],
+  "wrist_1": [
+   0,
+   0,
+   0
+  ],
+  "claw_1": [
+   0,
+   0,
+   0
+  ],
+  "finger_1": [
+   0,
+   0,
+   0
+  ],
+  "arm": [
+   0,
+   0,
+   0
+  ],
+  "wrist": [
+   0,
+   0,
+   0
+  ],
+  "claw": [
+   0,
+   0,
+   0
+  ],
+  "finger": [
+   0,
+   0,
+   0
+  ]
+ },
+ "id": "reef_tyrant",
+ "enemy": "big",
+ "prepare": {},
+ "combat": {
+  "region": 6,
+  "family": "reef_tyrant",
+  "style": "flurry",
+  "unlock": 14000,
+  "scale": 1.18,
+  "health": 1.21,
+  "speed": 0.97,
+  "windup": 0.69,
+  "recovery": 0.52,
+  "cooldown": 1.23,
+  "power": 1.15,
+  "frontExtent": 60,
+  "secondMove": "chop",
+  "airborne": false
+ },
+ "parents": {
+  "shin_a": "foot_a",
+  "thigh_a": "shin_a",
+  "shin_b": "foot_b",
+  "thigh_b": "shin_b",
+  "shin_c": "foot_c",
+  "thigh_c": "shin_c",
+  "shin_d": "foot_d",
+  "thigh_d": "shin_d",
+  "coral": "carapace",
+  "carapace": "thigh_c",
+  "jaw": "carapace",
+  "jaw_1": "carapace",
+  "eye_far": "carapace",
+  "eye": "carapace",
+  "arm_1": "carapace",
+  "wrist_1": "arm_1",
+  "claw_1": "wrist_1",
+  "finger_1": "claw_1",
+  "arm": "carapace",
+  "wrist": "arm",
+  "claw": "wrist",
+  "finger": "claw"
+ }
 }
