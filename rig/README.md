@@ -31,6 +31,8 @@ Use Python 3.10+ with Pillow. Run these from `rig/`. New creatures draw with `to
 | `node tools/capture.mjs frost_wyrm /tmp/fight.png [metres] [--boss] [--baseline]` | Phone sheet from the real game. Chapter bosses show every phase, warning, hurt flash and defeat, others one attack, stagger and defeat. `--baseline` adds the ground line for the [flat-bottom check](AGENTS.md#flat-bottoms). |
 | `python tools/boss_poses.py` | Writes the boss motion sheet. Run it after assembling |
 
+`draft.py` and `build.py` need Python Playwright. If it is missing, run `pip install --target <scratch>/py playwright` and set `PYTHONPATH=<scratch>/py`.
+
 `lineup.png` (all active characters) and `boss-poses.png` are contact sheets for looking at. They are not committed, so build them when you need them.
 
 Assembly gives each new character `assembled.png` (idle pose at 4×, on a canvas that grows from 896 × 832 for large wings and weapons), `armed.png`, `unarmed.png`, `unequipped.png`, `exports.json` and `comparison.png`. The comparison columns are donor, armed, unarmed and unequipped, without the donor when it is no longer active. Ground coordinates in `exports.json` include expansion for long weapons.
