@@ -179,7 +179,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Cinder Basilisk | Does not fit | Reuses the Siege Tortoise shell and Dune Serpent head in orange. | ART-63 |
 | Thunder Revenant | Rebuilt | [Burnt skeleton in storm iron with a caged core, wound copper forearms, finger bones and two insulator rods](#thunder-revenant-art-64) | ART-64 |
 | Rift Manticore | Does not fit | Ember Drake head on the Prism Scorpion body, recoloured. | ART-65 |
-| Sunbreaker | Does not fit | Ogre Brute head on the Orc Warchief body and gear, recoloured. | ART-66 |
+| Sunbreaker | Rebuilt | [Sun-forged giant with furnace doors, slag-crusted plates, a sun plate and a forge-hot maul](#sunbreaker-art-66) | ART-66 |
 | Abyss Leviathan | Rebuilt | [Arched eel body with muscle bands and light organs, gill plumes, see-through fangs and webbed fins](#abyss-leviathan-art-67) | ART-67 |
 | Frost Harrow | Rebuilt | [Lapped frost shields with raked spines, rows of parted ice fur, a wedge head with a saw jaw and two toothed rakes](#frost-harrow-art-68) | ART-68 |
 | Blood Harbinger | Rebuilt | [Beaked skull on bare spurred vertebrae, bone wing arms with torn feathers hanging like a cloak, open ribs and hanging sinew](#blood-harbinger-art-69) | ART-69 |
@@ -460,3 +460,9 @@ The near foot is the root and carries the pelvis. The [pose script](../../rig/ch
 [Phone sequence](../../rig/reviews/art-64.png) · Rest, two stages of the chop's wind-up, contact and recovery, then the two-fisted slam overhead and on the beat, a hit and the defeat. The cyan line is the ground. The lead arm folds overhead with its finger bones splayed, swings over the top, closes and drops onto the hero. Below half health, and for every third attack, both fists come down flat and stay planted while the core pulses three times. The insulator rods whip after each blow. In defeat the core gutters out, the knees fold and both fists drop to the ground.
 
 The near foot is the root and carries the pelvis. The [pose script](../../rig/characters/thunder_revenant/source/pose.py) solves both arms from the shoulder to a level fist, and `beginAttack` picks the chop or the slam. The body no longer hops during its slam. The old fist stopped 36 px short of the hero on the beat. The new one reaches 30 px past his front, and the reach credit fell from 92 px to 3. The lightAttacks scenario checks the soles, the hip sockets, that reach, the drop on the beat, the planted fists and that nothing sinks below the feet, through idle, walk, both attacks, hits and defeat. The feet do not step while it walks in. Size, health, damage and timing are unchanged. A hero with a very long weapon meets it up to 23 px closer. Frame cost and boss win rates were not measured.
+
+### Sunbreaker (ART-66)
+
+[Phone sequence](../../rig/reviews/art-66.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. His chest doors are shut while he guards. They burst open as the maul climbs, the fire swells and the sun plate on his back turns. The maul lands flat on the beat, then the doors clap shut. In defeat his knees fold and the doors drop open on a dying fire.
+
+The near foot is the root and carries the trunk. The [pose script](../../rig/characters/sunbreaker/source/pose.py) solves the maul arm from the shoulder to the grip. The lightAttacks scenario checks the soles, the hip sockets, the doors, the maul on the beat, its reach and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while he walks in. Raising the health bar over the sun plate needed `height` 4.165 to keep his size. Health, damage and timing are unchanged. Frame cost was not measured.

@@ -375,7 +375,7 @@ anatomy={
  'cinder_basilisk':set(['stride', 'brace', 'hood', 'shell', 'jaw', 'fangs']),
  'thunder_revenant':{'pelvis','lumbar','ribcage','core','cage','yoke','neck','skull','mandible'}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','hand','thumb','pauldron','mast','finger0','finger1','finger2','tip0','tip1','tip2') for k in ('near','far')},
  'rift_manticore':set(['metasoma', 'far_rear', 'far_front', 'carapace', 'near_rear', 'near_front', 'jaw', 'snout']),
- 'sunbreaker':set(['standard', 'foot_far', 'foot_near', 'axe_arm', 'cuirass', 'cyclops', 'spiked_guard']),
+ 'sunbreaker':{'halo','trunk','apron','belt','chest','fire','head','brow','jaw','maul','grip','fist','cop','lames','crust','pauldron_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','door','tasset') for k in ('near','far')},
  'abyss_leviathan':{'pad','hump','hump_1','hump_2','crest','crest_1','fluke','chest','neck','head','jaw','barbel','fin','fin_far','gill','gill_1','gill_2','gill_far'},
  'frost_harrow':{'trunk','skirt','plate_1','plate_2','plate_3','head','jaw','beard','mane','arm','elbow','rake','arm_far','elbow_far','rake_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'blood_harbinger':{'tail','hand_far','wing_far','gut','trunk','neck_1','neck_2','neck_3','drape','ruff','jaw','head','hand','elbow','arm'}|{f'{n}_{k}' for n in ('thigh','shin','foot','toes') for k in ('near','far')},

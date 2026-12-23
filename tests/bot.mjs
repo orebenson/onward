@@ -1885,6 +1885,31 @@ async function lightAttacks(){
     check(p.x<=heroFront()&&limbCredit(e)<5,"Revenant fist stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
     for(const pose of [-1,-.5,0,.5,1])check(!actorShift({...e,style:"slam"},pose,0,false).f,"Thunder Revenant leaves the ground");
   }
+  { // ART-66: Sunbreaker's feet stay flat on the ground through idle, walk, strike, hits and defeat, his legs and maul arm stay joined and nothing sinks below. The chest doors are shut on guard, open for the strike and shut again, and the maul lands flat on the beat
+    const c=RIG.chars.sunbreaker,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.89,beat,hold:1}),face=p=>[at("maul",228,96.5,p),at("maul",233,47,p)],doors=b=>["near","far"].map(k=>RigDetail.angle(c,"door_"+k,strike(b)));
+    for(let i=0;i<=80;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.085,amp:0,wind:.89});
+      poses.push(strike(i*.025),{clip:"idle",t:i*.17,amp:0,wind:.89,stagger:i/80},{clip:"idle",t:i*.17,amp:0,wind:.89,fall:i/80});
+    }
+    for(const p of poses){
+      for(const [k,a,b,hx,hy] of [["near",64,108,86,136],["far",118,162,132,136]]){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven Sunbreaker leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const low=[...face(p),at("maul",189,184.5,p),at("fist",30,180,p),at("fist",58,180,p)].map(q=>q[1]);
+      check(Math.max(...low)<190.5,"Sunbreaker sinks below its feet "+JSON.stringify({...p,low}));
+    }
+    const y=[.88,1].map(b=>face(strike(b)).map(q=>q[1]));
+    check(Math.max(...y[0])<110&&y[1].every(v=>v>184),"The maul does not fall flat on the beat "+JSON.stringify(y));
+    for(const b of [0,.2,1.75,2])check(doors(b).every(a=>Math.abs(a)<8),"Furnace doors open on guard "+[b,doors(b)]);
+    for(const b of [.5,.88,1,1.3])check(doors(b)[0]<-45&&doors(b)[1]>45,"Furnace doors shut in the strike "+[b,doors(b)]);
+    const e=makeEnemy(true,"sunbreaker");e.x=G.hx+heroReach(e)-2;e.seed=0;
+    check(Math.abs(e.size-3.079)<.01,"The raised health bar changed Sunbreaker's size "+e.size); // boss size is measured up to the bar
+    e.cycle=0;beginAttack(e);
+    const p=strikePoint(e,e.wind);
+    check(p.x+limbCredit(e)<=heroFront(),"Sunbreaker's maul stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};

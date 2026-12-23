@@ -1,0 +1,166 @@
+{
+  "source": "2f6ce7ebe3563a865f10b66bbcd47b035c589c5efa6cd24bcb76e1a17b54f310",
+  "framing": {
+    "scale": 1.25,
+    "height": 4.165,
+    "chapter": null,
+    "points": {
+      "body": [
+        27.2,
+        5.2,
+        215.8,
+        189.8
+      ],
+      "bar": [
+        121.5,
+        -18
+      ],
+      "hit": [
+        215.8,
+        97.5
+      ],
+      "core": [
+        121.5,
+        97.5
+      ],
+      "feet": [
+        62,
+        163,
+        189.8
+      ],
+      "low": [
+        159.2,
+        153.2
+      ],
+      "look": [
+        128,
+        49
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "3d2d4ec0e6838589f74038412d7a7bcb9fafa5685566f01b7c5c1eeb8e753b74",
+      "result": "pass",
+      "notes": "Tall rayed sun plate over a small head, square maul on the right with rays off its back, spiky slag shoulder, open gaps under both arms."
+    },
+    "greyscale": {
+      "render": "76a909c8276b9d3bf16dcb9a0b44c8adbe63d53bec341ebe7c6fbebb38b9aef5",
+      "result": "pass",
+      "notes": "Light cast metal and dark slag stay apart. The burning eyes are the brightest marks, then the maul face."
+    },
+    "full": {
+      "render": "e07d310274acacc7bbd0630b3e06b43ebd87432356f91074c820ae87f3582e75",
+      "result": "pass",
+      "notes": "Furnace doors with a split sun, a gold bar and glowing slots sit between a slag-crusted shoulder and the maul. Both soles are flat."
+    },
+    "phone": {
+      "render": "593933d21b503c2d4f4ece4ee12de14e31bb2717d7f23e6ca34e6241dd3050af",
+      "result": "pass",
+      "notes": "Eyes, sun rays, door bars and maul all read at 96 px. The split sun on the doors is small but still a ring."
+    },
+    "before-after": {
+      "render": "d3bea6d81a702671420f6f6765345391eccb76c94871bba7b1d6731b4d84e9ed",
+      "result": "pass",
+      "notes": "Nothing of the one-eyed orc is left. New head, sun plate, doors, plated arms, legs and maul."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "five sun rays standing clear above a small sunken head, where the warchief has a banner and bristles"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "square maul head with a flared face, not a crescent blade"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "two furnace doors meet on a seam through a split sun, set in a slag arch in the hooped chest"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "jagged slag cap lies over two gold lames that overlap the plated arm"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "slag block held by gold bands, with a flared hot face on one side and rays on the other"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "sun plate behind, helm in front of it, dark brow over glowing eyes in front of both"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A1",
+          "what": "jagged slag with split seams over smooth broad cast plates"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "flat straight door bars beside the curved sun ring"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "the split sun and slotted doors name him without head or maul, and the belt and hips carry them"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "the bright maul face points at the hero, clear of the body"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "barred furnace doors where a plain jaw was"
+        },
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "plated gauntlet with a slag knuckle bar where a blank yellow fist was"
+        }
+      ]
+    }
+  }
+}
