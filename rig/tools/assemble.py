@@ -272,14 +272,15 @@ def review_issues(report,record):
   if test=='crop' and set(phases)-{k[0] for k in good}:out.append('crop: every phase needs a located example')
  return out
 
-def check_designs():
+def check_designs(only=()):
  # Returns blocking failures and the unchanged legacy rigs that are still exempt.
  frozen=design_baseline();sources={id:art_source(id) for id in chars if gated(id,frozen)}
  legacy=[id for id in sources if id in frozen and sources[id]==frozen[id]['source']]
  changed=[id for id in sources if id not in legacy];failures=[]
  if changed:
   pool=design_pool(frozen,changed);h=master['ground'][1]-body_points('samurai')['bar'][1]
-  for id in changed:
+  # The pool still holds every changed rig, so a copy of another one is caught.
+  for id in [i for i in changed if not only or i in only]:
    report=inspect_design(id,render(id),pool,h,old=frozen.get(id,{}).get('still'))
    path=root/'characters'/id/'design.json'
    found=report['issues'] or review_issues(report,load(path) if path.exists() else None)
