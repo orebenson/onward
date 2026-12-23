@@ -4,7 +4,34 @@
     "scale": 1.25,
     "height": null,
     "chapter": null,
-    "points": null,
+    "points": {
+      "body": [
+        -14,
+        -6,
+        214,
+        189.8
+      ],
+      "bar": [
+        106,
+        -14
+      ],
+      "hit": [
+        210,
+        74
+      ],
+      "core": [
+        112,
+        108
+      ],
+      "low": [
+        178,
+        158
+      ],
+      "look": [
+        188,
+        38
+      ]
+    },
     "phases": []
   },
   "views": {
