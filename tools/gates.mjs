@@ -3,7 +3,8 @@
 // Every gate is screened with 2 fights per hero, given up after 6 lost tries. Only where the two games differ clearly does it
 // go on to REGION_REPEATS (4) fights and 12 tries. --full does that everywhere. Main means the commit this branch stems from.
 // Results are kept per game, so main's fights, and a value tried before, are never fought twice.
-// Runs with the same seeds play out exactly alike, so "same" means the change does not reach that gate at all.
+// Runs with the same seeds play out exactly alike, so "same" (every first fight alike to the last detail) means the
+// change does not reach that gate at all.
 // The heroes walked main's road: this does not show what a change does to the road before a gate.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -61,8 +62,10 @@ async function play(rows, stage) {
   const runs = existsSync(raw) ? JSON.parse(readFileSync(raw)) : [];
   sides.forEach((side, i) => {
     side.done = read(side);
-    for (const r of runs) if (r.root === i)
-      side.done[key(r.gate, r.name, r.seed, r.luck)] = { tries: r.bosses.filter(b => b.at === r.gate).findIndex(b => b.won) + 1, stuck: r.stuck };
+    for (const r of runs) if (r.root === i) {
+      const tried = r.bosses.filter(b => b.at === r.gate);
+      side.done[key(r.gate, r.name, r.seed, r.luck)] = { tries: tried.findIndex(b => b.won) + 1, stuck: r.stuck, first: hash(JSON.stringify(tried[0] ?? null)) };
+    }
     writeFileSync(store(side) + process.pid, JSON.stringify(side.done)); renameSync(store(side) + process.pid, store(side));
   });
   for (const f of [list, raw]) rmSync(f, { force: true });
@@ -78,14 +81,16 @@ const tries = (side, [gate, name], stage) => fights(gate, name, stage).map(({ se
 function verdict(row, stage) {
   if (sides.length < 2) return '';
   const [a, b] = sides.map(s => tries(s, row, stage)), d = b.map((t, i) => t - a[i]), sum = d.reduce((x, y) => x + y, 0);
-  return d.every(x => !x) ? 'same' : sum ** 2 > d.reduce((x, y) => x + y * y, 0) ? sum > 0 ? 'harder' : 'easier' : 'no clear change';
+  const firsts = side => fights(...row, stage).map(({ seed, luck }) => side.done[key(...row, seed, luck)].first).join();
+  return d.every(x => !x) && firsts(sides[0]) === firsts(sides[1]) ? 'same' : sum ** 2 > d.reduce((x, y) => x + y * y, 0) ? sum > 0 ? 'harder' : 'easier' : 'no clear change';
 }
 const mid = a => { a = [...a].sort((x, y) => x - y); return (a[(a.length - 1) >> 1] + a[a.length >> 1]) / 2; };
 const cell = (t, { stuck }) => `${t.filter(x => x === 1).length}/${t.length}, ${mid(t)}, ${Math.max(...t) > stuck ? `${t.filter(x => x > stuck).length} lost ${stuck}` : Math.max(...t)}`;
 
 const rows = gates.flatMap(g => profiles.split(',').map(name => [g, name]));
 let count = await play(rows, full ? FULL : SCREEN);
-const moved = full ? rows : rows.filter(r => ['harder', 'easier'].includes(verdict(r, SCREEN)));
+const shifted = gates.filter(g => rows.some(r => r[0] === g && ['harder', 'easier'].includes(verdict(r, SCREEN))));
+const moved = full ? rows : rows.filter(r => shifted.includes(r[0]));
 if (!full) count += await play(moved, FULL);
 console.log(`First-try wins, median tries, worst. ${count} fights played, ${Math.round((Date.now() - start) / 1000)} s`);
 for (const row of rows) {
