@@ -325,9 +325,9 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 |---|---|---:|---:|---:|---:|
 | 20 km | Blood Harbinger | 50,630 | 554 | 12 of 12 | 1 |
 | 21 km | Rift Manticore | 50,630 | 554 | 12 of 12 | 1 |
-| 22 km, gate | Eclipse Devourer | 315,000 | 19,900 | 6 of 12 | 1.5, at most 3 |
+| 22 km, gate | Eclipse Devourer | 315,000 | 20,500 | 6 of 12 | 2, at most 9 |
 
-- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. BUG-21 and BUG-27 [retuned it](#gate-at-22-km-again), and the bullets below are from before that. All 35 heroes who got there won first time on those. XP is unchanged.
+- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. BUG-21, BUG-27 and BUG-34 [retuned it](#22-km-gate-slightly-harder), and the bullets below are from before that. All 35 heroes who got there won first time on those. XP is unchanged.
 - **The gate test passes for `person`.** Seven of 12 win by try 3 and all win. First tries won, then median and most tries, 12 seeds each:
 
 | Health, damage | `person` | Dodges half | Never dodges |
@@ -518,6 +518,35 @@ Two sweeps with 6 saved `person` heroes, 5 fights each. Factors are on 126,000 a
 | 2 x 1.15 | 8 | 5, 10 | 0 |
 | 1 x 1.3 | 6 | 3, 12 | 2 |
 | 1.5 x 1.3 | 3 | 6, 13 | 2 |
+
+### 22 km gate, slightly harder
+
+BUG-34 (2026-12-23). Eclipse Devourer went from 19,900 damage to **20,500**. Health stays 315,000 and XP is unchanged.
+
+`person`, 12 saved heroes with 10 fights each, giving up after 12 or 13 lost tries. Factors are on 315,000 and 19,900:
+
+| Health x damage | First-try wins of 120 | Median tries | Gave up |
+|---|---:|---:|---:|
+| 1 x 1, before | 54 | 2 | 1 |
+| **1 x 1.03** | 43 | 3 | 3 |
+| 1 x 1.05 | 42 | 3 | 2 |
+| 1.15 x 1.05 | 46 | 3 | 3 |
+| 1 x 1.1 | 41 | 4.5 | 10 |
+| 1.25 x 1 | 55 | 2 | 1 |
+| 1.5 x 1 | 48 | 2 | 3 |
+| 1.5 x 0.95 | 64 | 1 | 0 |
+
+One full-road run of 12 seeds with the new value, all 36 heroes past the gate:
+
+| Hero | First-try wins | Tries, median and most | Stuck |
+|---|---:|---:|---:|
+| `person` | 6 of 12 | 2, 9 | 0 |
+| Dodges half | 7 of 12 | 1, 2 | 0 |
+| Never dodges | 2 of 12 | 4.5, 7 | 0 |
+
+- **The smallest step was enough.** 1.03 and 1.05 x damage are within chance of each other. More health alone did not move the median.
+- **The full run only just passes.** Six heroes won first time, so its median of 2 falls between a 1 and a 3. The 120 fights are the firmer proof.
+- **The odds stay uneven.** Some heroes nearly always win first time and others need about 10 tries, before and after the change. More damage mostly adds tries for the second group.
 
 ## Starting stats
 
