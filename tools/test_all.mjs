@@ -10,7 +10,7 @@ const run = args => new Promise(done => execFile("node", ["tests/bot.mjs", ...ar
 // Deliberately small (owner: speed over coverage, bugs are fixed as they turn up). First match wins.
 const RULES = [
   [/^(docs\/|tools\/|\.github\/)|\.md$/, []],
-  [/^rig\//, ["smoke", "contactClock"]],
+  [/^rig\//, ["smoke", "contactClock", "lightAttacks"]],
   [/^world\//, ["smoke", "areas"]],
   [/^src\/game\/(audio|music)\.js$/, ["smoke", "mute"]],
   [/^src\/game\/(save|stats|gear|state)\.js$/, ["smoke", "oldSaves"]],
