@@ -352,7 +352,7 @@ anatomy={
  'hollow_strider':{'shroud','leg_far','arm_far','spine','leg_near','ribcage','arm_near','mask','mandible'},
  'dusk_wyrm':{'tail','wing_far','wing','neck','hind_far','hind','talon_far','talon','jaw','skull','halo'},
  'wraith_knight':{'cloak','plume','cuirass','helm','runeblade','gauntlet','greave','far_greave','chain','vambrace','tassets','spaulder','crown','far_arm'},
- 'hollow_gaze':set(['diadem', 'siphon', 'tendril', 'coil', 'shell', 'iris', 'fang', 'hook']),
+ 'hollow_gaze':{'keel','siphon','siphon_1','siphon_2','coil','coil_1','coil_2','far','far_1','far_2','tendril','tendril_1','tendril_2','diadem','shell','iris','pupil','lid_in','lid','lid_low_in','lid_low','brow','fang','arm','hook'},
  'veiled_seraph':set(['pinion_far', 'quills_far', 'quills', 'pinion', 'robe', 'halo', 'veil', 'pauldron', 'glaive']),
  'quadruped':{'skull','body','tail','hind','fore','hind_far','fore_far'},
  'flying':{'core','flame','spark'},

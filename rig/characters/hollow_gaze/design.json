@@ -1,0 +1,166 @@
+{
+  "source": "0b6fc5274d93c6f87093d6ae082aa354347bd88986a43794890c40d9f69f3d19",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        10.2,
+        7.2,
+        205.2,
+        187.8
+      ],
+      "bar": [
+        107.7,
+        7.2
+      ],
+      "hit": [
+        205.2,
+        97.5
+      ],
+      "core": [
+        107.7,
+        97.5
+      ],
+      "low": [
+        176.2,
+        173.8
+      ],
+      "look": [
+        133,
+        80
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "f189c12a739ad43e0d9262471e71defa2e4a8c3a3a51a5661bac1fd432f8661f",
+      "result": "pass",
+      "notes": "Six horns around the rim, the free-standing hook and four separate curled tendrils with flat soles and open gaps."
+    },
+    "greyscale": {
+      "render": "27fcfad451c510682b99402ddc8e7653f4b2fd64671461cfb7cb427cc1c03f7d",
+      "result": "pass",
+      "notes": "The eye is the brightest and strongest contrast. Pearl claws, dark plates and mid-tone tendrils stay apart without colour."
+    },
+    "full": {
+      "render": "3aec6f74f826f27d077e4ab5a31b21a7887b2a1db8a7ffee72dfd983627a04fe",
+      "result": "pass",
+      "notes": "Domed shell of six lapped plates with branching pink veins, ringed horns, a scute ring around two pairs of lids, slit eye, segmented mandible, jointed hook arm and four suckered tendrils standing on one level."
+    },
+    "phone": {
+      "render": "43a8c580db7e27197359a0dc1d8c157b5ddd645e51076e2ce0fa4b1aaf50d4d1",
+      "result": "pass",
+      "notes": "The slit eye, the scute ring, the pale mandible and hook, the vein lines and the cups on the tendrils all still read at 96 px."
+    },
+    "before-after": {
+      "render": "9db2473028258a8f781f1f76b1fb390f7e882a7ba8282537c4f8af08a9f87b2a",
+      "result": "pass",
+      "notes": "The old flat shell with triangle spikes and three plain hooks is replaced by lapped plates, folded lids and four jointed suckered tendrils."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "C1",
+          "what": "Tendrils bend at a knee and end in curled tips on flat pads, unlike any legs in the pool"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "A hook claw on an elbow stands clear of the shell"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Iris sits in a wet pink socket under an inner and an outer lid that slide beneath a ring of scutes"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Shell plates overlap from brow to tail, each showing the vein in its exposed strip"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Cups are set into the inside of each tendril bend and in a row along the sole"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Hook turns in a ringed joint on a plated arm"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Scute ring casts a dark edge on the lids, the lids overlap the ball and the slit is deepest"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Mandible is smooth pale horn split by growth lines"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "Tendrils are soft rounded tubes pitted with cups, against the hard-edged plates above"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "No phase crops. The whole creature is always shown, with the eye and mandible as its landmark"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Bright eye looks right and the hook and mandible point to the same side"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Vein branches and plate edges where the old shell was one dark mass"
+        },
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "Knee, cups and curled tip where the old tendril was a flat hook"
+        }
+      ]
+    }
+  }
+}

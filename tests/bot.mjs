@@ -1554,6 +1554,18 @@ async function lightAttacks(){
     const c=RIG.chars[rig];
     check(c.light.name&&["wind","hit"].every(k=>Object.keys(c.light[k]).every(b=>c.bones[b])),"Light pose names an unknown joint "+rig);
     check(JSON.stringify(RigDetail.light(c,1))===JSON.stringify(c.light.hit),"Contact pose is not exact "+rig);
+    if(rig==="hollow_gaze"){ // ART-49: every tendril pad keeps its sole straight and on one level through idle, walk, cast and hook
+      const soles=pose=>["far","siphon","coil","tendril"].flatMap(k=>{
+        const [x]=c.bones[k+"_2"],d=k==="far"||k==="tendril"?1:-1;
+        return [-9,13].map(n=>RigDetail.point(c,k+"_2",[x+n*d,187],pose)[1]);
+      }),poses=[];
+      for(let i=0;i<40;i++){
+        for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+        poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1});
+        poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,joints:RigDetail.light(c,-.45+i*1.45/39)});
+      }
+      for(const p of poses){const y=soles(p);check(Math.max(...y)-Math.min(...y)<=.8,"Uneven tendril pads "+JSON.stringify({...p,y}))}
+    }
     out[rig]={name:c.light.name,light:+light(plain).lost.toFixed(3),guarded:+light(guarded).lost.toFixed(3),worn:+light(worn).lost.toFixed(3),heavy:+heavy(plain).lost.toFixed(3)};
   }
   G.enemies=[];

@@ -67,7 +67,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 50 | Frost Harrow | Fail | ART-79 · Give the pointed or rounded feet level soles. |
 | 51 | Frost Wyrm | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
 | 52 | Gale Chimera | Fail | ART-79 · Give the pointed or rounded feet level soles. |
-| 53 | Hollow Gaze | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 53 | Hollow Gaze | Pass | Repaired in ART-49: four level tendril pads, [phone proof](enemy-art.md#hollow-gaze-art-49) |
 | 54 | Hollow Moon | Pass | Level support |
 | 55 | Infernal Titan | Pass | Level support |
 | 56 | Iron Behemoth | Pass | Level support |
