@@ -5299,11 +5299,16 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     }
   };
   const rarity=(slot,id)=>gearStats(slot,id)?.r??-1;
+  // "Gear recovered! Put it back on in GEAR": without this a hero walks on with another piece of the same rarity.
+  let back=[];const recover=recoverGraves;
+  recoverGraves=()=>{const found=S.graves.filter(g=>g.dist<=G.dist).flatMap(g=>g.gear);recover();back.push(...found)};
   const wear=async()=>{
+    const returned=back;back=[];
     for(const slot of LOOK_OPT){
-      const best=Object.keys(S.own).map(k=>k.split("|")).filter(([s,id])=>s===slot&&!buried(s,id)&&rarity(s,id)>rarity(slot,S.look[slot]))
-        .sort((a,b)=>rarity(slot,b[1])-rarity(slot,a[1]))[0]?.[1];
-      if(!best)continue;
+      const own=returned.filter(k=>k.startsWith(slot+"|")).map(k=>k.split("|")[1]).findLast(id=>!buried(slot,id)&&rarity(slot,id)>=rarity(slot,S.look[slot]));
+      const best=Object.keys(S.own).map(k=>k.split("|")).filter(([s,id])=>s===slot&&!buried(s,id)&&rarity(s,id)>rarity(slot,own??S.look[slot]))
+        .sort((a,b)=>rarity(slot,b[1])-rarity(slot,a[1]))[0]?.[1]??own;
+      if(!best||best===S.look[slot])continue;
       await rigLoad(best);
       $('#look button[data-slot="'+slot+'"][data-id="'+best+'"]').click();
       check(S.look[slot]===best,"Equip "+best);
