@@ -861,6 +861,24 @@ One full-road run to 37.6 km, 12 seeds per hero. All 36 arrived, so nobody was s
 - **It is a cliff.** A missed dodge either kills or heals at once. `person` has about 11,000 to 27,000 HP there and the other two 15,000 to 32,000, so the damage that threatens one spares the other. At 10 x damage the Abyssal One beat every `mash` hero.
 - The ordinary chapter bosses are unchanged and still killed nobody.
 
+### World bosses again
+
+BUG-35 (2026-12-23, the agent's choice). Twelve heroes of each profile, saved at 26.9 km, walked on to 37.6 km three times each. In brackets, fights lost 12 times in a row:
+
+| World boss | Health x damage | `person`: first-try wins, median | `half`, median | `mash`, median | Seconds to win, `person` |
+|---|---|---|---|---|---|
+| Colossus | 0.5 x 6, unchanged | 36%, 3 | 1 | 1 | 15 |
+| World Serpent | 0.8 x 6, unchanged | 42%, 3 | 1 | 1 | 17 |
+| Living Mountain | 0.7 x 7.15, was 6.5 | 17%, 3 (1 of 36) | 1 | 1 | 20 |
+| Eternal King | 0.55 x 9.1, was 7 | 31%, 3 (1 of 35) | 1 | 1 | 17 |
+| Abyssal One | 0.7 x 8, was 9 | 97%, 1 | 1 | 1 | 13 |
+
+- **The first two already passed.** Their 3.5 and 1.5 in BUG-31 were chance: 12 fights say little.
+- **Abyssal One trapped `half`.** At 9 x damage it lost 12 times in a row in 3 of 31 fights, at 8 x never. At 9.9 x `mash` lost every fight, while `person` still won 94% first time.
+- **A Leech cap does not work.** At 2% of max HP a hit or less, `mash` lost nearly every fight from 31 km. Caps of 5 and 10% were tried on `person` only, who still won 79 and 98% first time at 35 km. Leech is unchanged.
+- **More health mostly traps weak heroes.** At 1.5 x (31 km) and 1.8 x (33 km) `person` lost 12 times in a row in 5 and 4 of 36 fights. So fights stay short.
+- The rest is BUG-36.
+
 ### Regen in fights
 
 GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
