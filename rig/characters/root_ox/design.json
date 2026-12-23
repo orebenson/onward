@@ -1,0 +1,184 @@
+{
+  "source": "e84663922e13dea205fb9152dd2f95608e51780bdae59b8323de958952f5488c",
+  "framing": {
+    "scale": 5.3,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        7.2,
+        8.2,
+        211.8,
+        189.8
+      ],
+      "bar": [
+        109.5,
+        3
+      ],
+      "hit": [
+        159,
+        177
+      ],
+      "strike": [
+        191,
+        181
+      ],
+      "core": [
+        109.5,
+        99
+      ],
+      "feet": [
+        33,
+        157,
+        189.8
+      ],
+      "paw": [
+        132,
+        187
+      ],
+      "paw_far": [
+        168,
+        187
+      ],
+      "look": [
+        187,
+        109
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "0168cda43d3b17ebbd289c8616be03a8e638fc51d6ca0a0f37fd4a28329a806e",
+      "result": "pass",
+      "notes": "A towering hump with four raised leaves, a low head framed by a horn that hooks under the jaw, four separate flat hooves and a tufted tail. Nothing like the tortoise's closed dome."
+    },
+    "greyscale": {
+      "render": "4c0cef80e7d145dfded62fe03a81334d2790bbb1572e7c008b9bf4e2ebe34b40",
+      "result": "pass",
+      "notes": "Pale root bands, mid bark and dark hollows separate without colour. The braid stays lighter than the skull it frames and the eye is the brightest small shape on the head."
+    },
+    "full": {
+      "render": "9be91716afff47b18b827326f505f64642165dbc2f4b3f5795aa0ab8b07d4d55",
+      "result": "pass",
+      "notes": "Bark hide split over a dark hollow, held by pale root ribs. A cut burl shows its rings on the shoulder. Three interlocked bands on the brow run into a plaited horn that ends in one clean point."
+    },
+    "phone": {
+      "render": "cd0bb0e506ed7e1ca1efa05b687f0803529342be9edfa151df7c850ffdbdd18e",
+      "result": "pass",
+      "notes": "At 96 px the hump, leaves, ribs, burl rings, braid, green eye and four hooves all still read."
+    },
+    "before-after": {
+      "render": "df77f9f073a8503d0da27dc8d1d4716bfdb92b3e5b3f029321769329d022670f",
+      "result": "pass",
+      "notes": "The old ox had a flat faceted body with two lines, two feet and plain horns. The new one adds ribs, burl, plaited horns, mane, jointed legs and a tail."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Horn loops down the cheek and hooks up in front of the muzzle, leaving a gap, unlike any donor"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "Steep hump carrying a fan of four separate leaves"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Three root bands interlock across the brow and pass into the plaited horn, over a recessed eye socket"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Pale ribs lap over a dark split in the hide, beside a burl cut open to its growth rings"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "A root winds round the fetlock between the bark shin and the cloven hoof"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Near horn, skull, mane and darker far horn sit in four clear layers around the lit eye"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Hollow behind the ribs is the darkest plane and the burl stands forward of it"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Knotted braid edge with short crossing strands against the smooth nose and flat cheek plate"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Leaves folded along a midrib with sharp tips against the broad rounded bark hump"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Horn point, brow bands and eye are all legible, with the mane and neck leading into them"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Green eye and pale horn point face right, clear of the body"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Four dark hooves stand apart on one level line"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Braided horn, brow bands and mane replace plain horns and a gem"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Ribs, hollow and burl rings replace a flat flank with two lines"
+        }
+      ]
+    }
+  }
+}
