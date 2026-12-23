@@ -1051,11 +1051,13 @@ async function flyingHits() {
     RIG.chars[armour].flight = air;
     Object.assign(G,{t:0,dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e9,stamina:120,inv:0,hs:"home",hx:HX,lift:+air,dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lastTap:-9,dead:0});
     const e = makeEnemy(RIG.manifest.enemies.big.includes(id),id);
-    e.hp = e.maxHp = 1e9; e.x = HX+600; e.seed = 1; G.enemies = [e];
-    while (e.x > HX+600-1 || e.moving) update(1/60);
+    e.hp = e.maxHp = 1e9; e.x = HX+900; e.seed = 1; G.enemies = [e]; // a giant sword holds the largest foes just over 600 away
+    let steps = 0;
+    do update(1/60); while (e.moving && ++steps < 3600);
+    check(!e.moving && e.x < HX+900,"Never walked up to fight "+[S.look.weapon,id,air,e.x-HX]);
     e.cd = 0; G.t = 5; e.result = null;
     for (let i=0;i<900 && (!e.result || e.result.outcome === "launched");i++) update(1/60);
-    return {...e.result,greater:!!e.p.greater,lift:heroLift(),lands:()=>{for(let i=0;i<240;i++){e.cd=9;update(1/60)}return !e.leap}};
+    return {...e.result,reach:e.x-e.result?.x,scale:foeScale(e),greater:!!e.p.greater,lift:heroLift(),lands:()=>{for(let i=0;i<240;i++){e.cd=9;update(1/60)}return !e.leap}};
   };
   let touched = 0;
   for (const sword of swords) {
@@ -1066,7 +1068,8 @@ async function flyingHits() {
       if (high.x == null || G.enemies[0].style === "arrow" || G.enemies[0].style === "spell" || G.enemies[0].style === "slam") continue;
       touched++;
       check(GY-high.y >= high.lift-12,"Passed under the hero "+[sword,id,GY-high.y,high.lift]);
-      check(Math.abs(low.time-high.time) < .001 && Math.abs(low.x-high.x) < .5,"Leap moved the blow "+[sword,id,low.time-high.time,low.x-high.x]);
+      // Measured from where the foe stopped. Its head turns up to a hovering hero, which may shift the contact by under one rig pixel.
+      check(Math.abs(low.time-high.time) < .001 && Math.abs(low.reach-high.reach) < high.scale,"Leap moved the blow "+[sword,id,low.time-high.time,low.reach-high.reach]);
       check(high.lands(),"Never landed "+id);
     }
   }
