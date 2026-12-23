@@ -1671,6 +1671,27 @@ async function lightAttacks(){
     const e=makeEnemy(true,"mire_king");
     for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Mire King leaves the ground in "+move)}
   }
+  { // ART-62: Gale Chimera's four paws stay flat on the ground through idle, walk, strike, hits and defeat, its legs stay in their sockets, nothing sinks below, its wings rise and beat and its neck coils and whips out
+    const c=RIG.chars.gale_chimera,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={hind:[48,60,128],back:[87,92,126],fore:[125,122,122],front:[161,148,123]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(feet)){
+        const sole=[-12,23].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven chimera leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const rest=[["plume",2,152],["plume",3,96],["hand",10,64],["wing",22,92],["wing",44,113],["wing",70,101],["trunk",126,154],["trunk",148,146],["jaw",176,95],["jaw",196,97],["tusk",201,99]].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Chimera sinks below its paws "+JSON.stringify({...p,rest}));
+    }
+    const tip=beat=>at("hand",24,14,{clip:"strike",t:0,amp:0,wind:.45,beat,hold:1})[1],skull=beat=>at("head",208,54,{clip:"strike",t:0,amp:0,wind:.45,beat,hold:1})[0];
+    check(tip(.85)<tip(0)-15&&tip(1)>tip(0)+15,"Gale Chimera's wings do not rise and beat "+[0,.85,1].map(tip));
+    check(skull(.85)<skull(0)-15&&skull(1)>skull(0)+15,"Gale Chimera's neck does not coil and whip "+[0,.85,1].map(skull));
+    const e=makeEnemy(true,"gale_chimera");
+    for(const move of ["pounce","dash"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Gale Chimera leaves the ground in "+move)}
+  }
   { // ART-60: Storm Roc's two feet stay level at one height through idle, walk, stoop, hits and defeat with nothing below them, its wings rise and beat and the talons open and grip
     const c=RIG.chars.storm_roc,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
     for(let i=0;i<40;i++){

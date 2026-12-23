@@ -370,7 +370,7 @@ anatomy={
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
  'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'},
  # Titans
- 'gale_chimera':set(['tail', 'stride', 'brace', 'breast', 'helm', 'tusk', 'pinion']),
+ 'gale_chimera':{'trunk','neck','ruff','head','jaw','tusk','crest','wing','hand','wing_far','tail','plume'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'cinder_basilisk':set(['stride', 'brace', 'hood', 'shell', 'jaw', 'fangs']),
  'thunder_revenant':set(['mantle', 'greave_far', 'greave_near', 'chest', 'hammer_fist', 'mandible', 'skull', 'anchor_fist']),
  'rift_manticore':set(['metasoma', 'far_rear', 'far_front', 'carapace', 'near_rear', 'near_front', 'jaw', 'snout']),

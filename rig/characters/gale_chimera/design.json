@@ -1,0 +1,161 @@
+{
+  "source": "8aa621da3df82b516040e8b38c19680c6c5dc69518a6425be69aefbabd023ca3",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        3,
+        2,
+        219,
+        189.8
+      ],
+      "bar": [
+        112,
+        -12
+      ],
+      "hit": [
+        219,
+        66
+      ],
+      "core": [
+        116,
+        108
+      ],
+      "low": [
+        186,
+        158
+      ],
+      "look": [
+        176,
+        52
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "21e2a774c87a136496d4f82abb82fd4b384c5144d2fa1e3bcc05e142f731c219",
+      "result": "pass",
+      "notes": "Upright four-legged beast. Ragged wing blades sweep back, a horned skull sits high on the neck with a tusk loop in front, a torn plume hangs off the whip tail and four paws stand level."
+    },
+    "greyscale": {
+      "render": "1fe2f993807188e5684b4dc3a0ae2cbef3a93b51e900239d0addeef7eee16af3",
+      "result": "pass",
+      "notes": "The pale skull with its black eye socket reads first, then the light breast plumes, the mid wing rows and the dark far wing."
+    },
+    "full": {
+      "render": "7ab74615006f6f49baaed888b2716c2e3f51f3979b9f84475dc2cca855e029ca",
+      "result": "pass",
+      "notes": "Torn plume rows lap over a jointed wing, vertebrae and throat sinew join the bone skull to the downy shoulders, and downy cuffs break over clawed paws."
+    },
+    "phone": {
+      "render": "d073afee8959514b30958cfbe2d3243c0dd6a5729afef573f32374eb91104bb9",
+      "result": "pass",
+      "notes": "Skull, eye, tusk, wing rows, breast and all four flat paws stay separate at 96 px."
+    },
+    "before-after": {
+      "render": "fd833da9f3ec9326d7174dca92417799af39ff29d76afb1ad3eafa0dbc3c6a79",
+      "result": "pass",
+      "notes": "The old boar head, single jagged wing and round feet are gone. The new one has its own neck, skull, plume rows and four legs."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Fan of separate ripped wing blades with gaps between their tips"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Skull held high with an open gap between the jaw and a tall upturned tusk"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Brow ridge overhangs a sunken eye socket, with a hollow cheek below the bone arch"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Bone elbow links the two wing lengths, with downy scapulars lapping the shoulder"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Downy cuff hangs over the ankle and the paw with two bone claws comes out from under it"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Bright near wing coverts, darker flight plumes and a darkest far wing form three clear planes"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Skull is one smooth plane with hard cut openings and stepped teeth"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Plumes are swept blades with torn notches in the trailing edge, unlike the smooth hide of the haunch"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Skull, eye and tusk are whole, with the neck that drives them leading in from the shoulder"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Pale tusk and skull stand clear of the dark plumage and face the target"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Rows of separate torn plumes where the old wing was one jagged shape with three lines"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Jointed legs with cuffs and clawed paws where the old feet were plain round stumps"
+        }
+      ]
+    }
+  }
+}
