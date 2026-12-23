@@ -435,7 +435,7 @@ It flies as Storm Roc does, so its [pose script](../../rig/characters/blood_harb
 
 The shell has to leave its feet, so the limbs hang from it instead of carrying it. A hidden two-link arm places the shell, and the [pose script](../../rig/characters/siege_tortoise/source/pose.py) keeps its lowest corner on the ground through the turn and solves each standing leg back to its own spot. The whole turn is taken up in one unseen 360 degree jump, so every joint still ends at rest. Reuse this for any creature that rolls or curls up. The lightAttacks scenario checks the soles, the tuck, the full turn and that nothing sinks below the ground.
 
-The feet do not step while it walks in. The new head is longer, so the hero stands about 23 rig units further out to keep the old overlap. The old hanging charms are gone. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+The feet do not step while it walks in. The new head is longer, so the hero stands about 23 rig units further out to keep the old overlap. The old hanging charms are gone. Size, health, damage and timing are unchanged. As the feet come back out, one near fore shin dips about 4 rig units below the ground line for a moment (beat 1.36), which the test does not catch. Frame cost and boss win rates were not measured.
 
 ### Ogre Brute (ART-40)
 
