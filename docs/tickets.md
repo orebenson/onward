@@ -73,6 +73,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
 | BUG-38 | P3 | Open | ART-50 | Opus | Siege Tortoise: one front shin dips about 4 rig units below the ground at beat 1.36 of its recovery. Keep it on the ground and make its test catch this. |
+| BUG-39 | P1 | Open | ART-51 | Opus | `regionBosses` fails on main: boss heights no longer grow with distance (2.03, 2.37, 3.03, 3.37, 3.7, 5.7, 5.68, …) since ART-51 set Orc Warchief's height to 5.7. Size him between his neighbours; proof: `regionBosses` passes. |
 
 ## Dungeon music queue
 
