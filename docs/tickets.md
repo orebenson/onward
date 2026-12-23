@@ -105,7 +105,6 @@ Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](p
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| ART-70 | P3 | Open | ART-06 | Opus | Rebuild Tempest Hydra (first seen 6,500 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-73 | P3 | Open | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue

@@ -1,0 +1,166 @@
+{
+  "source": "034ae134544e4df7946908f4ac382eb58f4fc0de1e4b74c971a5f3ffc3ff7da2",
+  "framing": {
+    "scale": 1.25,
+    "height": 6.667,
+    "chapter": null,
+    "points": {
+      "body": [
+        3,
+        2,
+        219,
+        189.8
+      ],
+      "bar": [
+        108.8,
+        -10
+      ],
+      "hit": [
+        219,
+        110
+      ],
+      "core": [
+        104,
+        110
+      ],
+      "low": [
+        206,
+        153
+      ],
+      "look": [
+        150,
+        60
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "d03cd176649db0cc7d21656054432664b97ece246c649f7ad4a62f4ee9f4f426",
+      "result": "pass",
+      "notes": "A tall crook neck with bolt horns, a low hump with a flat-topped head, a forked tail and four separate feet."
+    },
+    "greyscale": {
+      "render": "6f18d15aabef330403d7f4a91b61f5beb6da2b256d988a91f964d77e9d8f0be2",
+      "result": "pass",
+      "notes": "The pale crown and mane split the heavy head from its neck. Belly scutes trace the slim neck. Eyes and teeth are the brightest marks in each face."
+    },
+    "full": {
+      "render": "1b903fc0dc706fa205dcf11ef0d32dd04cff44904e498712814455dc6fd0c173",
+      "result": "pass",
+      "notes": "Slim horned head on a tall chevron neck behind, blunt cloud-crowned head on a humped neck in front, both out of one plated four-legged body. All four soles are flat with gaps between."
+    },
+    "phone": {
+      "render": "7a5baae63ab7cd23bf966b8ba567eaa8d84e78f6e6c926176ae63c09a8ccd37a",
+      "result": "pass",
+      "notes": "Both faces, both eyes, the horns, the cloud crown, the tusk and the lapped leg scutes read at 96 px."
+    },
+    "before-after": {
+      "render": "482ac3f6b58dbb532a202091ebd0a77f014dce908ddd07841bca6418d66c7266",
+      "result": "pass",
+      "notes": "Nothing of the old pair is left. New heads, two full necks, body, legs and tail."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "bolt horns swept back off a slim skull on a tall crooked neck, where the old one had a rounded hood"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "flat-topped anvil crown jutting back and forward over a blunt head"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C1",
+          "what": "tail lash ending in a forked bolt behind four separate feet, not a reed bed"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "cheek plate laps the jaw hinge, with the horn roots seated behind it and the lip folding over the mouth"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "three scutes lap down the foreleg where it meets the chest and the humped neck"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "cloud crown lies over a lower billow and the brow, with the tusk outside the lip"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "tall neck behind, humped neck in front of it, mane lobes in front of both"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "smooth round cloud lobes against straight-edged neck bands"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "hard lapped scutes over a plain rounded haunch"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "blunt head, tusk and cloud crown name the beast and the humped neck leads into the bite"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "the fangs and the tusk below them both point at the hero, clear of the body"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "banded neck with a pale scuted throat where a blank hood was"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "lapped leg scutes and a plated shoulder where a plain block was"
+        }
+      ]
+    }
+  }
+}

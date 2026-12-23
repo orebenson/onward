@@ -2012,6 +2012,38 @@ async function lightAttacks(){
     const e=makeEnemy(true,"abyss_leviathan");
     for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Leviathan leaves the ground in "+move)}
   }
+  { // ART-70: Tempest Hydra's four paws stay flat on the ground through idle, walk, bites, wave, hits and defeat, its legs stay in their sockets and nothing sinks below. The slim head bites on the first beat and the heavy one on the second, and both rear and fall together in the wave
+    const c=RIG.chars.tempest_hydra,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=(beat,restBone)=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1,restBone});
+    const legs={hind:[31,40,146],back:[64,70,148],fore:[97,100,148],front:[130,124,148]};
+    for(let i=0;i<=80;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.085,amp:0,wind:.45});
+      for(const act of ["anvil_head","trunk"])poses.push(strike(i*.025,act));
+      poses.push({clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/80},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/80});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(legs)){
+        const sole=[-11,14].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven hydra leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const low=[["anvil_jaw",160,146],["anvil_jaw",185,148],["anvil_jaw",208,144],["fork_jaw",150,58],["prong",2,60]].map(q=>at(...q,p)[1]);
+      check(Math.max(...low)<189.5,"Hydra sinks below its paws "+JSON.stringify({...p,low}));
+    }
+    const gape=(h,x,y,b,act="anvil_head")=>at(h+"_jaw",x,y,strike(b,act))[1]-at(h+"_head",x,y,strike(b,act))[1];
+    const fork=b=>gape("fork",150,50,b),anvil=b=>gape("anvil",205,130,b),nose=(k,x,y,b,act="anvil_head")=>at(k,x,y,strike(b,act));
+    check(fork(.93)>10&&fork(1)<0,"The slim jaw does not shut on the first beat "+[.93,1].map(fork));
+    check(anvil(1.2)>8&&anvil(1.28)<0,"The heavy jaw does not shut on the second beat "+[1.2,1.28].map(anvil));
+    check(nose("fork_head",150,45,1)[0]>nose("fork_head",150,45,.85)[0]+70&&nose("anvil_head",215,120,1.28)[0]>nose("anvil_head",215,120,1.15)[0]+40,"Hydra heads do not lunge in turn");
+    for(const q of [["fork_head",150,45],["anvil_head",215,120]])check(nose(...q,.85,"trunk")[1]<nose(...q,0,"trunk")[1]-20&&nose(...q,1,"trunk")[1]>nose(...q,0,"trunk")[1]+30,"Hydra heads do not rear and fall together "+q);
+    const e=makeEnemy(true,"tempest_hydra");e.x=G.hx+heroReach(e)-2;e.seed=0;
+    check(Math.abs(e.size*180-6*(RIG.master.ground[1]-rigPt("samurai","bar")[1]))<2,"Hydra size changed "+e.size); // 180 is the bar height of the art before ART-70
+    const acts=[1,2,3].map(()=>{e.ritual=false;beginAttack(e);return e.restNeck});
+    check(acts.join()==="anvil_head,anvil_head,trunk","Hydra acts "+acts);
+    e.cycle=0;beginAttack(e);
+    check(Math.abs(1+(e.hits[1]-e.wind)/(e.end-e.wind)-1.28)<.01,"Hydra's second bite is off its beat "+JSON.stringify([e.hits,e.end]));
+    for(const hit of e.hits){const p=strikePoint(e,hit);check(p.x<=heroFront()&&limbCredit(e)<40,"Hydra bite stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}))}
+    for(const pose of [-1,-.5,0,.5,1])check(!actorShift({...e,style:"slam"},pose,0,false).f,"Tempest Hydra leaves the ground");
+  }
   { // ART-69: Blood Harbinger's two feet stay level at one height through idle, walk, dive, hits and defeat with nothing below them, its wings rise and sweep, its bare neck folds and reaches out, and its bill opens and shuts
     const c=RIG.chars.blood_harbinger,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     for(let i=0;i<40;i++){
