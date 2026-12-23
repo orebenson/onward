@@ -368,7 +368,7 @@ anatomy={
  'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},
  'storm_roc':{'trunk','neck','head','jaw','crest','tail','arm','elbow','hand','wing_far','hand_far'}|{f'{n}_{k}' for n in ('thigh','shin','foot','toes') for k in ('near','far')},
  'ogre_brute':{'trunk','slab_mid','slab_top','crown','sprig','head','eye','jaw','brow'}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','fist','finger0','finger1','finger2') for k in ('near','far')},
- 'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'},
+ 'standard_bearer':{'trunk','chest','rag','trophy','standard','banner','tail_back','tail_front','axe','grip','head','ear','brow','crest','jaw','fist','lames','skull'}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower') for k in ('near','far')},
  # Titans
  'cinder_drake':{'trunk','spine','chest','neck','nape','head','horn','horn_far','jaw','jaw_far','maw','tail','brand','coal_chest','coal_neck','coal_nape'}|{f'rib_{i}' for i in range(1,6)}|{f'coal_{i}' for i in range(2,6)}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'gale_chimera':{'trunk','neck','ruff','head','jaw','tusk','crest','wing','hand','wing_far','tail','plume'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},

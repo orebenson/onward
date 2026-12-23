@@ -267,6 +267,7 @@ function beginAttack(e){
   if(e.boss&&!practice&&e.hp<=e.maxHp*.2){e.tempo*=.85;if(!e.last){e.last=true;floatText(e.x,GY-140*Math.min(e.size,1.6),"FINAL STAND!","#ff4a3a",true)}} // low-HP enrage (plan step 2): a little faster
   e.light=false;if(lightRig(e)&&e.cycle%2===0)return lightAttack(e);
   e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
+  if(e.rig==="orc_warchief")e.restNeck="axe"; // the overhead chop
   if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
   // Every third attack of a boss or elite is a heavy once regions switch them on: a longer, magenta windup that guard and armour do
@@ -286,6 +287,7 @@ function beginAttack(e){
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
   if(e.rig==="root_ox")e.paws=0;
   if(e.rig==="reed_hydra"||e.rig==="lantern_eel")e.restNeck=e.cycle%2?"reed_far":"reed_near";
+  if(e.rig==="orc_warchief"&&e.hits.length>1)e.restNeck="grip"; // the enraged double cut
   if(e.rig==="bell_knight")e.chimes=0;
   // G3 tells. The bud is open for the whole windup, the feint deals nothing, the shield drops before the bash.
   if(e.rig==="thorn_elder"){e.breakable=true;e.bloomed=false}
