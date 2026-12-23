@@ -41,7 +41,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- 2026-12-23, after a playtest: "we need a health regen skill (a balanced one) and death should only take you back 200m not 250"
+- None.
 
 ## Workflow queue
 
@@ -266,6 +266,7 @@ Finished. Full rows and results: [completed tickets](archive/completed-tickets.m
 | GAME-08 | P1 | Retired | GAME-02, GAME-04d, GAME-06b, GAME-07b | Opus | Replaced by the REG queue. |
 | GAME-09 | P1 | Retired | None | Opus | Final joint check, covered by REG-22 and ART-31. |
 | GAME-10 | P0 | Complete | None | Sonnet | Death sets the hero back 200 m, not 250 m (owner, 2026-12-23). Proof: the `death` scenario. |
+| GAME-11 | P1 | Open | BUG-31, GAME-10 | Opus | Recovery heals mid-fight too, slowly, and faster while walking (owner, 2026-12-23: a balanced health regen; no new skill). Mire and heal gear still apply. The agent sets the in-fight rate. Proof: a test scenario for both rates, `oldSaves`, and 6-seed gate runs with `person` and `half` showing no gate gets more than slightly easier. |
 
 ## Endgame queue
 
