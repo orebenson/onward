@@ -109,7 +109,7 @@ Speed comes before coverage (owner, 2026-12-22): bugs that slip through are fixe
 
 - Per ticket, run only `node tools/test_all.mjs --changed <the ticket's proof scenario>`. Do not run the full suite.
 - A change to saves, or to the id, cap or unlock of a stat, piece or boss, must still pass `oldSaves`. Never weaken a save in it to pass.
-- Balance runs: only the bot heroes the ticket needs. Tune a boss from [saved heroes with a sweep](tests/README.md), on 6 seeds, for at most 3 rounds, then confirm once on 12 seeds. If it still misses, keep the closest value, add a `BUG-` row and land (owner, 2026-12-23).
+- Balance runs: only the bot heroes the ticket needs. Sweep gates with both `person` and `half`: `person` alone hides stuck heroes. Stop your own runs by PID, never `pkill`. Tune a boss from [saved heroes with a sweep](tests/README.md), on 6 seeds, for at most 3 rounds, then confirm once on 12 seeds. If it still misses, keep the closest value, add a `BUG-` row and land (owner, 2026-12-23).
 - Screenshot only a visual change, one sheet, and look at it.
 - Say plainly what was not tested.
 - The lead runs the full suite (`node tools/test_all.mjs`) once on main after a batch of merges, in the background. Each real failure becomes a `BUG-` row.
