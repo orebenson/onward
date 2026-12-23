@@ -816,6 +816,28 @@ One full-road run to 37.6 km, 12 seeds per hero. All 36 arrived, so nobody was s
 - **It is a cliff.** A missed dodge either kills or heals at once. `person` has about 11,000 to 27,000 HP there and the other two 15,000 to 32,000, so the damage that threatens one spares the other. At 10 x damage the Abyssal One beat every `mash` hero.
 - The ordinary chapter bosses are unchanged and still killed nobody.
 
+### Regen in fights
+
+GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
+
+First-try wins of 24 (6 saved heroes, 4 fights each) and median tries, same heroes and luck in each column:
+
+| Gate | `person`: none, 0.1, 0.2 | `half`: none, 0.1, 0.2 |
+|---|---|---|
+| 2 km | 19, 21, 22; all 1 | 24, 24, 24; all 1 |
+| 4 km | 11, 11, 16; 2, 2, **1** | 22, 23, 24; all 1 |
+| 7 km | 18, 20, 21; all 1 | 24, 24, 24; all 1 |
+| 10 km | 12, 13, 13; 1.5, 1, 1 | 21, 21, 21; all 1 |
+| 13 km | 8, 8, 8; all 2 | 12, 12, 12; all 1.5 |
+| 16 km | 7, 8, 9; 3.5, 3.5, 3 | 20, 21, 22; all 1 |
+| 19 km | 2, 2, 2; 4, 3.5, 4 | 20, 21, 21; all 1 |
+| 22 km | 7, 7, 7; all 5 | 15, 15, 16; all 1 |
+
+- **0.2 was rejected** because it makes 4 km clearly easier. Its run was stopped after 24.9 km.
+- **At 0.1 the 25 km gate and the World bosses gave the same results as before** (World bosses with `person` only). One missed dodge decides those fights.
+- **Full road to 25 km, 12 seeds per hero, with and without it:** nobody was stuck, and each gate had at most two more or fewer first-try wins. The `person` median moved from 3 to 1.5 at 19 km and from 2 to 3.5 at 25 km, on one and two more first-try wins, so that is mostly chance.
+- **Several gates read softer than their sections above,** with or without regen: at 16 km `person` took a median of 1.5 tries on main in this run, against 3.5 in BUG-29's.
+
 ## Ranks
 
 Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.

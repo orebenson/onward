@@ -890,6 +890,36 @@ function death() {
   return {fails:G.fails};
 }
 
+// GAME-11: HP regen heals on the walk and, at a tenth of that, in a fight. Mire and healing gear change both.
+function regen() {
+  const {check, step} = bot, armour = S.look.armour, look = renderLook, out = {};
+  renderLook = () => {}; // a new distance record redraws GEAR, which would undo the fixed stats below
+  const healed = (fight, mod, wear = armour) => {
+    S.look.armour = wear; stats = calc(); Object.assign(stats, {maxHp:1e5, regen:.02, leech:0});
+    Object.assign(G, {dist:100, nextSpawn:Infinity, nextBoss:Infinity, enemies:[], shots:[], dead:0, hs:"home", hx:HX, regen:0, hp:1e4, inv:fight ? 60 : 0, webT:0, moon:0}); // no blow may land in the count
+    if (fight) { const e = makeEnemy(false, "ghoul"); Object.assign(e, {x:HX + 20, cd:1e9, hp:1e9}); G.enemies = [e]; }
+    const area = biomeMod; biomeMod = () => mod && {key:mod, text:""};
+    let walked = 0;
+    for (let i = 0; i < 180; i++) { step(1); walked += G.walk; }
+    biomeMod = area;
+    check(fight ? !walked : walked === 180, (fight ? "Walked in the fight " : "Stopped on the walk ") + walked);
+    return G.hp - 1e4;
+  };
+  const near = (a, b, why) => check(Math.abs(a - b) < 1, why + ": " + a + " against " + b);
+  out.walk = healed(false, null); out.fight = healed(true, null);
+  check(out.fight > 0, "No regen in a fight");
+  near(out.fight, out.walk * FIGHT_REGEN, "Fight rate");
+  for (const [name, fight] of [["walk", false], ["fight", true]]) {
+    near(healed(fight, "mire"), out[name] * .5, "Mire, " + name);
+    near(healed(fight, null, "mosswing"), out[name] * 1.25, "Mosswing, " + name);
+  }
+  renderLook = look; S.look.armour = armour; stats = calc();
+  // Never above full health, and nothing while the hero is down.
+  G.hp = stats.maxHp; step(60); check(G.hp === stats.maxHp, "Healed past full");
+  die(); const down = G.hp; step(30); check(G.dead > 0 && G.hp === down, "Healed while dead");
+  return out;
+}
+
 // BUG-04: the grave marker draws in normal play whenever a grave is waiting.
 function graveMarker() {
   const {check, step, until} = bot;
@@ -5569,6 +5599,7 @@ const cases = {
   statTree,
   levelup,
   death,
+  regen,
   gear,
   saves,
   oldSaves,
