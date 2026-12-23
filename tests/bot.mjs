@@ -1671,6 +1671,24 @@ async function lightAttacks(){
     const e=makeEnemy(true,"mire_king");
     for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Mire King leaves the ground in "+move)}
   }
+  { // ART-68: Frost Harrow's four feet stay flat on the ground through idle, walk, strike, hits and defeat, its legs stay in their sockets, nothing sinks below, and its near rake lifts, then comes down and drags back
+    const c=RIG.chars.frost_harrow,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={hind:[36,70,138],back:[80,92,136],fore:[124,112,140],front:[164,132,134]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(feet)){
+        const sole=[-13,20].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven harrow leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const rest=[["rake",225,98],["rake",207,107],["rake",207,90],["rake",204,72],["rake",198,54],["rake_far",232,176],["rake_far",213,176],["elbow_far",186,166],["trunk",82,167],["trunk",54,164],["skirt",98,157],["skirt",58,160],["beard",164,154],["jaw",196,139]].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Harrow sinks below its feet "+JSON.stringify({...p,rest}));
+    }
+    const tooth=beat=>at("rake",207,107,{clip:"strike",t:0,amp:0,wind:.45,beat,hold:1});
+    check(tooth(.85)[1]<tooth(0)[1]-15&&tooth(1)[1]>tooth(0)[1]+25&&tooth(1.18)[0]<tooth(1)[0]-15,"Frost Harrow's rake does not lift, fall and drag "+[0,.85,1,1.18].map(tooth));
+  }
   { // ART-62: Gale Chimera's four paws stay flat on the ground through idle, walk, strike, hits and defeat, its legs stay in their sockets, nothing sinks below, its wings rise and beat and its neck coils and whips out
     const c=RIG.chars.gale_chimera,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[48,60,128],back:[87,92,126],fore:[125,122,122],front:[161,148,123]};

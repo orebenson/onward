@@ -1,0 +1,191 @@
+{
+  "source": "42618e096369a88427a15c2fa59fb008b14b299442cf6d5febca469944487fdd",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        2,
+        1,
+        240,
+        189.8
+      ],
+      "bar": [
+        112,
+        -12
+      ],
+      "hit": [
+        238,
+        112
+      ],
+      "core": [
+        110,
+        108
+      ],
+      "low": [
+        214,
+        146
+      ],
+      "look": [
+        178,
+        104
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "1659a28030c5293eb6ed58cd712e44a9e3872d5ea06cabe505ef5a76d8964f5b",
+      "result": "pass",
+      "notes": "Three back spines, the hooked arm with open gaps between the teeth, the low head and the second rake below it are all distinct in black."
+    },
+    "greyscale": {
+      "render": "2d8c61886cf2e15da2e674c663426f7497d9fa435ebced73609c18df58d88260",
+      "result": "pass",
+      "notes": "White fur, mid-tone plates, dark skin and the rake beams keep separate values. The eye sits in the darkest socket."
+    },
+    "full": {
+      "render": "a16ae0c4be4e377d280e329672dc11ecafb54baeac3fce6e8259e703afa894c0",
+      "result": "pass",
+      "notes": "A hunched, high-shouldered harvester: three lapped frost shields with raked spines, combed fur in rows, a wedge head under an ice brow, and two toothed rakes in front. Four separate flat feet."
+    },
+    "phone": {
+      "render": "6f30e5d5f2f54e4bee86ba5c322fa9e8b1cbb23a20873e1972a93a84e98e4341",
+      "result": "pass",
+      "notes": "The raised horn rake with its row of teeth, red eye, saw jaw, plates and fur rows all still read at 96 px."
+    },
+    "before-after": {
+      "render": "8b6139cfa0f0801b34b2f18ed096d536f86cc955ed4a49b41e0a7dc53f652843",
+      "result": "pass",
+      "notes": "The old smooth shell, single eye plate and one grey pincer beside a furred, plated body with four legs, a saw jaw and two rakes. Nothing is reused."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "A raised arm bends down into a toothed rake with open gaps between the teeth"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Three swept spines stand along a falling back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "The low wedge head sits between two rakes, where the old art had one pincer"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "A split frost cuff grips the horn beam and the teeth are let into its inner edge"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "An ice brow laps a dark socket and eye above a hinged saw jaw"
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "The front shield laps the next one and the shoulder fur breaks over it"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "The greave and fur cuff lap a dark shin over a horn toe with a flat sole"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "White fur rows fall in front of blue under-fur and dark hide"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "The bright eye is the strongest accent, inside the darkest recess"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "The far rake and far leg are darker and sit behind the jaw"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Ice shields have hard chipped edges and flat facets"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Fur is rounded at the skin and parts into swept points"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Horn teeth are smooth curves with paler iced tips"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "The head crop holds the eye, brow and saw jaw, with the neck fur leading into it and both rakes framing the contact side"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The teeth point down and in, so the raking blow reads"
+        },
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "The red eye and orange jaw mark the target against light and dark"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "A cuffed beam with four teeth stands where nothing was drawn before"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Parted fur locks in rows replace a flat blue shell"
+        }
+      ]
+    }
+  }
+}
