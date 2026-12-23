@@ -46,6 +46,7 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 | Is "Skullpike Camp" the right name for the new goblin area (14)? | Nothing |
 | Which bigger creature workflow changes to make. Recommended: two agents per creature, then a shared capture tool and one pose player ([options](plans/enemy-art.md#what-the-pilots-cost-flow-01)) | Nothing. Best settled before the next creature ticket (ART-12) |
 | Abyssal One (35 km) now also stops most heroes who dodge only half the blows: 20 of 36 lost 12 times in a row. Is that fine? Recommended: keep it ([numbers](plans/region-rework.md#world-bosses-again)) | Nothing |
+| May unchanged art be split into more joints, so motion-only rebuilds can bend necks, wings and tails? Recommended: yes, let the design gate pass an identical split | Nothing |
 | Reference track: what you like about it | Nothing. Final listening is MUS-05 |
 
 ## Known issues
