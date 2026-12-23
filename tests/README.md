@@ -15,7 +15,7 @@ Read one JSON line per scenario on stdout. Each includes the name, seed, pass fl
 
 ### Fresh campaign profiles
 
-Run `SEED=17 node tests/bot.mjs runBasic runDodge runStats runGear runBoth` explicitly. These longer scenarios stop at the first death or 2,200 m. Each starts a new page, spends no time or resources outside play, attacks in range at five taps per second, and uses no specials. All except runBasic attempt a dodge within 120 ms of a scheduled beat. RunStats spends earned points alternating Strength and Vitality. RunGear equips a drop when its slot is empty or rarity increases. RunBoth does both.
+Run `SEED=17 node tests/bot.mjs runBasic runDodge runStats runGear runBoth` explicitly. These longer scenarios stop at the first death or 2,200 m. They fail after a minute with no new ground and no foe hurt (a stall), or after 1,500 s of play. Each starts a new page, spends no time or resources outside play, attacks in range at five taps per second, and uses no specials. All except runBasic attempt a dodge within 120 ms of a scheduled beat. RunStats spends earned points alternating Strength and Vitality. RunGear equips a drop when its slot is empty or rarity increases. RunBoth does both.
 
 `runDodgeAll` and `runDodgeHalf` spend nothing, like runDodge, but also dodge arrows, spells and ground waves as they arrive. The half profile dodges each attack with 50% odds. runDodge hops when a wave launches, so the Ogre Brute always hits it.
 
