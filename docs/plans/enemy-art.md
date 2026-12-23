@@ -142,7 +142,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 |---|---|---|---|
 | Briar Warden | Fits | Layered canopy, bark mask, stone fists and blossoms. Bark, leaf and stone read apart. | None |
 | Hollow Strider | Fits | Jagged outline, open ribcage, jointed-looking limbs and separate claws. | None |
-| Dusk Wyrm | Fits | Quality reference. | None |
+| Dusk Wyrm | Fits | Quality reference. [Motion rebuilt](#dusk-wyrm-art-72), art kept. | ART-72 |
 | Wraith Knight | Fits | Quality reference. | None |
 | Veiled Seraph | Fits | Feather rows, recessed veil, halo and glaive overlap clearly. The plainest of the five. | None |
 | Bandit Raider | Does not fit | Hero body in leather with a plain knife. Face, hair and blade are flat fills. | ART-32 |
@@ -466,3 +466,9 @@ The near foot is the root and carries the pelvis. The [pose script](../../rig/ch
 [Phone sequence](../../rig/reviews/art-66.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. His chest doors are shut while he guards. They burst open as the maul climbs, the fire swells and the sun plate on his back turns. The maul lands flat on the beat, then the doors clap shut. In defeat his knees fold and the doors drop open on a dying fire.
 
 The near foot is the root and carries the trunk. The [pose script](../../rig/characters/sunbreaker/source/pose.py) solves the maul arm from the shoulder to the grip. The lightAttacks scenario checks the soles, the hip sockets, the doors, the maul on the beat, its reach and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while he walks in. Raising the health bar over the sun plate needed `height` 4.165 to keep his size. Health, damage and timing are unchanged. Frame cost was not measured.
+
+#### Dusk Wyrm (ART-72)
+
+[Phone sequence](../../rig/reviews/art-72.png) · Rest, three stages of the wind-up, contact, four of recovery, three of the talon rake, then a hit and the defeat. The cyan line is the ground. Motion only: every part image and pivot is unchanged. The head, wings, tail and talons now ride the chest and the jaw rides the head. The wyrm rears in two hitches with its wings hauled up and its jaw gaping, then the head whips down, the jaw shuts and the wings slam, with a shorter snap after.
+
+Its [pose script](../../rig/characters/dusk_wyrm/source/pose.py) never turns the hind feet, and the shared hop on the pounce is off, so both soles stay flat. The lightAttacks scenario checks the soles, that nothing hangs below them, the jaw, wings and head, and that the stance has not moved, through idle, walk, both attacks, hits and defeat. Size, health, damage and timing are unchanged. Two limits come from keeping the art. The neck and chest are one image, as is each wing and the tail, so they turn whole and do not bend along their length: cutting them would send unchanged art through the design gate, which demands new detail. The head's fire has no art under its pivot, so it cannot be parented and turns with the head from its own place.

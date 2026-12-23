@@ -381,7 +381,7 @@ function actorShift(e,pose,t,focused){
     // forward, landing flat at the same rush distance on the contact frame.
     const bound=Math.max(0,pose);
     M.translateSelf((RAM_RUSH/e.size+14)*bound,-9*Math.sin(Math.PI*bound));
-  }else if(e.move==="pounce"||e.move==="dash")M.translateSelf(14*pose,["root_ox","dune_serpent","iron_boar","amber_stag","siege_tortoise","mire_king","gale_chimera","abyss_leviathan"].includes(e.rig)?0:-Math.max(0,pose)*10);
+  }else if(e.move==="pounce"||e.move==="dash")M.translateSelf(14*pose,["root_ox","dune_serpent","iron_boar","amber_stag","siege_tortoise","mire_king","gale_chimera","abyss_leviathan","dusk_wyrm"].includes(e.rig)?0:-Math.max(0,pose)*10);
   M.translateSelf(0,-leapNow(e)/s);
   if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
   if(!focused&&e.style==="slam"&&!["ogre_brute","bone_colossus","thunder_revenant"].includes(e.rig))M.translateSelf(0,Math.min(0,pose)*12);
