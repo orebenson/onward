@@ -81,12 +81,12 @@ const RigDetail=(()=>{
       [id==="bone_colossus"?"ribcage":"chest","plate",key,112,117,4,.96]
     ];
   }
-  for(const id of ["ogre_brute","eclipse_devourer"]){
-    const key=id==="ogre_brute"?"leaf":"indigo";
+  for(const id of ["eclipse_devourer"]){
+    const key="indigo";
     mounts[id]=[
       ["crags","plume",key,69,91,147,.74,4,7,-7,8,-.04],
       ["chest","pendant","brass",93,129,16,.72,3,14,4,-16,.03],
-      [id==="ogre_brute"?"anchor_fist":"claw","plate",key,48,148,38,.74,3,12,-5,-21,.03]
+      ["claw","plate",key,48,148,38,.74,3,12,-5,-21,.03]
     ];
   }
   for(const id of ["orc_warchief","sunbreaker"]){

@@ -153,7 +153,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Skeleton Guard | Does not fit | Smooth head with lines for a skull, human eyes, a tunic and a flat shield. No bones visible. | ART-37 |
 | Bandit Assassin | Does not fit | Shared tunic recoloured. Flat hood, mask and blade. | ART-38 |
 | Thorn Sentinel | Does not fit | Shared tunic in green with a leaf crown and a plain spear. | ART-39 |
-| Ogre Brute | Does not fit | Good stone silhouette. Fists and body are plain boulders with a few bolt marks, and the feet are blocks. | ART-40 |
+| Ogre Brute | Rebuilt | [Bedded rock slabs under turf, roots sunk in the seams, jointed fingers and lit cracks that run into both fists](#ogre-brute-art-40) | ART-40 |
 | Dire Wolf | Does not fit | Flat blue shapes with straight peg legs. No fur structure. | ART-41 |
 | Ash Reaver | Does not fit | Shared tunic with horns and a studded club. Skin and hair are single fills. | ART-42 |
 | Fire Wisp | Does not fit | Three shapes. The sparsest art in the field pool. | ART-43 |
@@ -436,3 +436,9 @@ It flies as Storm Roc does, so its [pose script](../../rig/characters/blood_harb
 The shell has to leave its feet, so the limbs hang from it instead of carrying it. A hidden two-link arm places the shell, and the [pose script](../../rig/characters/siege_tortoise/source/pose.py) keeps its lowest corner on the ground through the turn and solves each standing leg back to its own spot. The whole turn is taken up in one unseen 360 degree jump, so every joint still ends at rest. Reuse this for any creature that rolls or curls up. The lightAttacks scenario checks the soles, the tuck, the full turn and that nothing sinks below the ground.
 
 The feet do not step while it walks in. The new head is longer, so the hero stands about 23 rig units further out to keep the old overlap. The old hanging charms are gone. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Ogre Brute (ART-40)
+
+[Phone sequence](../../rig/reviews/art-40.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near fingers dig in and the sheets of rock rear back one after another while the front fist climbs overhead, opens and clenches. It drops on the beat. Its fingers then lift in turn as the ground wave leaves them, and the jolt runs back up through the sheets to the stump.
+
+The near foot is the root and carries the trunk. The [pose script](../../rig/characters/ogre_brute/source/pose.py) solves both arms from the shoulder to a level fist, and the body no longer hops during its slam. The lightAttacks scenario checks the soles, the hip sockets, the planted fists, the drop on the beat, the finger wave and that nothing sinks below the feet, through idle, walk, slam, hits and defeat. The feet do not step while it walks in. Size, reach, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
