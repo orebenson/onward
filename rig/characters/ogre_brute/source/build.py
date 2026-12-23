@@ -103,8 +103,8 @@ for k, (hip, knee, ankle) in LEGS.items():
 (a, b, c) = ARMS['far']
 p = part('upper_far', *a, 'slab_mid')
 beds(p, (a[0]-6, a[1]-4), (b[0], b[1]), [34, 36, 34, 28], [far_sand, far_slate, far_sand])
-fist('far', 192, slate, sand, 'fore_far')
-p = part('fore_far', *b, 'upper_far')
+fist('far', 192, slate, sand, 'lower_far')
+p = part('lower_far', *b, 'upper_far')
 beds(p, (b[0], b[1]-8), (c[0], c[1]-6), [26, 34, 38, 34], [slate, sand, slate])
 crack(p, [(200, 106), (204, 120), (194, 131), (190, 143)], 6.4)
 
@@ -155,8 +155,8 @@ turf(p, [(118, 68), (130, 57), (158, 55), (180, 62), (193, 71)], [(117, 76), (13
 
 # ---- Near arm: the prop. The root sling carries the shoulder ----
 (a, b, c) = ARMS['near']
-fist('near', 42, slate, sand, 'fore_near')
-p = part('fore_near', *b, 'upper_near')
+fist('near', 42, slate, sand, 'lower_near')
+p = part('lower_near', *b, 'upper_near')
 beds(p, (b[0], b[1]-8), (c[0], c[1]-6), [30, 38, 43, 36], [slate, sand, slate])
 crack(p, [(37, 106), (47, 118), (36, 131), (40, 143)], 7)
 p = part('upper_near', *a, 'slab_mid')
@@ -167,7 +167,7 @@ crack(p, [(92, 84), (76, 91), (66, 101), (46, 109)], 7)
 turf(p, [(50, 82), (64, 68), (84, 60), (102, 64)], [(52, 92), (62, 90), (84, 78), (92, 84), (104, 74)])
 
 if __name__ == '__main__':
-    limb = lambda s: ['fist_'+s, *(f'finger{i}_{s}' for i in range(3)), 'fore_'+s]
+    limb = lambda s: ['fist_'+s, *(f'finger{i}_{s}' for i in range(3)), 'lower_'+s]
     order = ['foot_far', 'shin_far', 'thigh_far', 'upper_far', *limb('far'), 'foot_near', 'shin_near', 'thigh_near', 'trunk', 'slab_mid', 'slab_top',
              'sprig', 'crown', 'head', 'eye', 'jaw', 'brow', 'upper_near', *limb('near')]
     rig = publish(root, parts.values(), order)

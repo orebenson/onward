@@ -1,0 +1,171 @@
+{
+  "source": "e0db02f93e7ad9447f20cf166f049f5919e6bd044698acfbce2a4865e9ba2952",
+  "framing": {
+    "scale": 1.24,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        7.2,
+        18.2,
+        218.8,
+        189.8
+      ],
+      "bar": [
+        113,
+        3
+      ],
+      "hit": [
+        218.8,
+        104
+      ],
+      "core": [
+        113,
+        104
+      ],
+      "feet": [
+        59.8,
+        150.5,
+        189.8
+      ],
+      "low": [
+        216.5,
+        155.5
+      ],
+      "look": [
+        167,
+        99
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ebe4a3a64f52e148ff4717891480797470d777d73f0a5d1c14646cae65372537",
+      "result": "pass",
+      "notes": "A long wedge of rock on four props: broken stump and leaves over the back, sloping turf line, square brow ledge, two fingered fists set wide of two short legs with three clear gaps between."
+    },
+    "greyscale": {
+      "render": "69576272f9c89cd24b1bdeb7e76ef6fe091f615ae17984fef8346483e017031c",
+      "result": "pass",
+      "notes": "Light and dark beds still alternate in jaw, body and forearms. The eye and tusks stay the brightest marks in the darkest recess."
+    },
+    "full": {
+      "render": "9ad1ac9740ab2853be345a8e01a0e43b8875deba0401d3a8509c6a323ad4c7cc",
+      "result": "pass",
+      "notes": "Bedded slabs with stepped ends stack through body, jaw and arms. Turf and a stump sit on top, roots run down into the seams, and lit fissures cross shoulder, flank and forearm into fingers with light between them."
+    },
+    "phone": {
+      "render": "08fd3a14e92224efd513e35d64ba04966f7c79721481f58d9a269068cb01b10b",
+      "result": "pass",
+      "notes": "One orange eye under a turfed ledge, tusks, banded jaw, separate fingers and the lit forearm crack all read."
+    },
+    "before-after": {
+      "render": "ce26062eaf5ba869d3ec93c093788bfcaed6d945176334297f5ec12f89c7c872",
+      "result": "pass",
+      "notes": "The old plain boulder fists with bolts, blank torso and block feet become banded arms, fingered hands, a fissured body and an underbite. The one-eyed, turfed stone ogre is still the same character."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "broken stump with a leafy sprig rises off the hunched back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C3",
+          "what": "far fist stands on three separate fingers in front of the body"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "square brow ledge juts past the jaw"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "eye set in a dark socket under an overhanging ledge, tusks rising from the jaw bed"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "root runs from the turf behind the head, and a lit fissure splits the stacked body beds"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "slab palm overlaps three jointed fingers with light showing in the gaps"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "shoulder in front, body beds behind it, fissure cut into them, far leg in shade"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A1",
+          "what": "smooth fluted stump and saw-edged turf against square chipped slabs"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "rounded finger columns against broken bed ends"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "the far fist has flat finger tips and a lit forearm leading into it"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "the bright eye faces the hero and the heavy fist stands below it"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "three fingers with light between them where a plain boulder was"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "stepped beds and a fissure where the torso was blank"
+        }
+      ]
+    }
+  }
+}
