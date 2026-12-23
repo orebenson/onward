@@ -65,7 +65,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-36 | P3 | Open | BUG-35 | Opus | The last World boss, Abyssal One, is still too easy for `person`, and Living Mountain and Eternal King can trap one (found in BUG-35, which reached its tuning cap; priority proposed by the agent). At 35 km `person` wins first time in 33 of 34 fights: it has as much HP as `half` and `mash` there, and far more Leech, so damage that threatens it leaves `mash` without a win ([numbers](plans/region-rework.md#world-bosses-again)). A cap on Leech per hit does not separate them either. At 31 and 33 km `person` lost 12 times in a row in 1 of 36 and 1 of 35 fights. Proof: `person`, `half` and `mash` from saved heroes with `REGION_REPEATS=3`, where `person` takes a median of 2 to 3 tries at 35 km and nobody loses 12 times in a row at any World boss. |
+| BUG-37 | P4 | Open | BUG-36 | Opus | Settle Abyssal One (35 km), which `person` beats first time in every fight (found in BUG-36; priority proposed by the agent). Fixed numbers cannot do it ([numbers](plans/region-rework.md#world-bosses-again)), so first ask the owner the [open question](game-design.md#open). Eternal King also still trapped `person` in 1 of 36 fights in one run. Proof: what the owner picks, shown with `person`, `half` and `mash` from saved heroes with `REGION_REPEATS=3`. |
 
 ## Dungeon music queue
 

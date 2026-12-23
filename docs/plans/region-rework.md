@@ -877,7 +877,19 @@ BUG-35 (2026-12-23, the agent's choice). Twelve heroes of each profile, saved at
 - **Abyssal One trapped `half`.** At 9 x damage it lost 12 times in a row in 3 of 31 fights, at 8 x never. At 9.9 x `mash` lost every fight, while `person` still won 94% first time.
 - **A Leech cap does not work.** At 2% of max HP a hit or less, `mash` lost nearly every fight from 31 km. Caps of 5 and 10% were tried on `person` only, who still won 79 and 98% first time at 35 km. Leech is unchanged.
 - **More health mostly traps weak heroes.** At 1.5 x (31 km) and 1.8 x (33 km) `person` lost 12 times in a row in 5 and 4 of 36 fights. So fights stay short.
-- The rest is BUG-36.
+- The rest is BUG-36, below.
+
+BUG-36 (2026-12-23, the agent's choice). Twelve heroes of each profile, saved 100 m before each boss, in 36 to 192 fights per row. Damage is unchanged.
+
+| World boss | Health x damage | `person`: first-try wins, median | Lost 12 times in a row | Seconds to win, `person` |
+|---|---|---|---|---|
+| Living Mountain | 0.39 x 7.15, was 0.7 | 34%, 2 | 0 of 192, was 3 of 72 | 10, was 18 |
+| Eternal King | 0.3 x 9.1, was 0.55 | 50%, 1.5 | 0 of 192, was 2 of 192 | 9, was 17 |
+| Abyssal One | 0.7 x 8, unchanged | 100%, 1 | 0 of 36 | 14 |
+
+- **Why heroes were trapped.** One ordinary blow kills most `person` heroes at 31 and 33 km, so a win needs every such blow dodged. Less damage did not free the weakest: at 0.87 x (31 km) 2 of 72 fights were still lost 12 times in a row. Less health means fewer blows to dodge.
+- **Not quite gone.** Walking on from 30.9 to 35.1 km in one run, 1 of 36 `person` fights was still lost 12 times in a row, at Eternal King. `half` and `mash` never lost more than twice in a row anywhere in that run.
+- **Abyssal One cannot meet the target with fixed numbers.** `person` arrives about 180 levels above `half` and `mash`, with as much HP, and kills three times as fast. At 1.3 x damage `person` still wins 92% first time, `half` 8% and `mash` never. At 1.8 x `person` reaches a median of 2. With a Leech cap of 3 or 5% for this boss, `mash` never won, even at 0.8 x damage. The choice left is the owner's, in BUG-37.
 
 ### Regen in fights
 
