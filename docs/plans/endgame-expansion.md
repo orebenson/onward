@@ -30,10 +30,10 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
-| 23 km | An ordinary boss, as every 500 m from 19.5 km. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
+| 23 km | An ordinary boss, as every 500 m from 22.5 km. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
 | 25 km | Veiled Seraph | Ordinary boss until region 9 is converted, then its gate boss. |
 | 25.5 km | Iron Behemoth | 1 mark. Quarry Blow can be learned with Sunder 3. |
-| 26 km | Rift Manticore, ordinary | 1 mark total. The ordinary bosses move on by one. |
+| 26 km | Prism Scorpion, ordinary | 1 mark total. The ordinary bosses move on by one. |
 | 26.5 km | Stone Giant | 2 marks total. |
 | 27 km | The Colossus | 5 marks total before spending. Guaranteed unowned regular armour if available, separate Primordial Giant roll. Giant’s Palm can be learned with Shockwave 3. |
 
@@ -42,7 +42,7 @@ The firstBlock fixture advances to each crossing and checks an actual rendered b
 | Next crossing | Encounter | Progress after the win |
 |---|---|---|
 | 27.5 km | Frost Wyrm | 6 marks total before spending. Ice Mantle opens with Bulwark 4. |
-| 28 km | Prism Scorpion, ordinary | 6 marks. |
+| 28 km | Hollow Gaze, ordinary | 6 marks. |
 | 28.5 km | Infernal Titan | 7 marks. Its delayed lava strike ends on defeat. |
 | 29 km | World Serpent | 10 marks. Guaranteed unowned regular armour if available, separate Ouroboros roll. Serpent Wake opens with Shockwave 4. |
 

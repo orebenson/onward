@@ -1,7 +1,7 @@
 {
  "id": "twinmaw_hound",
  "enemy": "small",
- "combat": {"region": 8, "family": "twinmaw_hound", "style": "pounce", "unlock": 19000, "scale": 1.12, "health": 0.85, "speed": 1.45, "windup": 0.5, "recovery": 0.4, "cooldown": 0.95, "power": 0.95, "held": true},
+ "combat": {"region": 8, "family": "twinmaw_hound", "style": "pounce", "unlock": 19000, "scale": 1.12, "health": 0.85, "speed": 1.45, "windup": 0.5, "recovery": 0.4, "cooldown": 0.95, "power": 0.95},
  "bones": {"tail": [58, 106], "hind_far": [96, 120], "fore_far": [138, 120], "neck_far": [130, 108], "jaw_far": [157.72892558768368, 59.62306660313927], "head_far": [147.8004041902813, 55.811864317596914], "body": [98, 120], "hind": [62, 122], "fore": [112, 120], "neck": [126, 114], "jaw": [169.37611636274235, 109.01816488159285], "head": [162.02265584111018, 99.25979317537073]},
  "parts": {
   "tail": {"bone": "tail", "size": [93, 97], "anchor": [74, 80], "rotation": 0},

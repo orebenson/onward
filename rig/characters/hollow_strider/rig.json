@@ -221,7 +221,7 @@
   "combat": {
     "region": 8,
     "family": "hollow_strider",
-    "unlock": 1750,
+    "unlock": 20500,
     "scale": 1.626,
     "health": 1.45,
     "speed": 1.09,

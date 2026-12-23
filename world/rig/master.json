@@ -21,11 +21,12 @@
     {"biome": "reef", "length": 1000},
     {"biome": "desert", "length": 1000},
     {"biome": "volcano", "length": 1000},
-    {"biome": "slagworks", "length": 1000}
+    {"biome": "slagworks", "length": 1000},
+    {"biome": "hellscape", "length": 1000},
+    {"biome": "asphodel", "length": 1000},
+    {"biome": "pandemonium", "length": 1000}
   ],
   "held": [
-    {"biome": "asphodel", "length": 1000},
-    {"biome": "pandemonium", "length": 1000},
     {"biome": "sunspire", "length": 1000},
     {"biome": "orrery", "length": 1000}
   ],
@@ -49,8 +50,10 @@
     "desert",
     "volcano",
     "slagworks",
-    "starfall",
-    "hellscape"
+    "hellscape",
+    "asphodel",
+    "pandemonium",
+    "starfall"
   ],
   "layers": {
     "clouds": {
