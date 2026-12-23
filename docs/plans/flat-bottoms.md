@@ -78,7 +78,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 61 | Ogre Brute | Pass | Level support |
 | 62 | Orc Warchief | Pass | Level support |
 | 63 | Prism Scorpion | Pass | Level support |
-| 64 | Reef Tyrant | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 64 | Reef Tyrant | Pass | Repaired in ART-54: four planted flat feet, [phone proof](enemy-art.md#reef-tyrant-art-54) |
 | 65 | Rift Manticore | Pass | Level support |
 | 66 | Siege Tortoise | Pass | Level support |
 | 67 | Sky Manta | Pass | Repaired in ART-52: level belly plates at hover height, [phone proof](enemy-art.md#sky-manta-art-52) |

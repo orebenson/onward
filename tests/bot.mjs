@@ -1594,6 +1594,24 @@ async function lightAttacks(){
     const e=makeEnemy(true,"dune_serpent");
     for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Serpent coil leaves the ground in "+move)}
   }
+  { // ART-54: Reef Tyrant's four soles stay flat on the ground through idle, walk, chop, hits and defeat, its legs stay in their sockets and nothing sinks below
+    const c=RIG.chars.reef_tyrant,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={a:[28,64,130],b:[68,86,135],c:[143,126,135],d:[184,148,130]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(feet)){
+        const sole=[-12,12].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("carapace",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven tyrant leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const rest=[["carapace",106,149],["jaw",107,156],["jaw_1",121,156],["claw",197,34],["claw",224,95],["claw_1",18,44],["claw_1",0,95],["wrist",178,145],["wrist_1",36,144]].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Tyrant sinks below its soles "+JSON.stringify({...p,rest}));
+    }
+    const e=makeEnemy(true,"reef_tyrant");
+    for(const move of ["flurry","chop"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Tyrant leaves the ground in "+move)}
+  }
   G.enemies=[];
   return out;
 }

@@ -167,7 +167,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
 | Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
 | Dune Serpent | Rebuilt | [Two scaled loops, ribbed hood, venom glands and a hinged jaw](#dune-serpent-art-53) | ART-53 |
-| Reef Tyrant | Does not fit | Broad flat claws and shell. Legs are thin spikes. | ART-54 |
+| Reef Tyrant | Rebuilt | [Lapped spined shell, coral and barnacles, hinged claws and planted jointed legs](#reef-tyrant-art-54) | ART-54 |
 | Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
 | Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
 | Iron Boar | Does not fit | Five parts. Large empty mane and helmet, and stub feet. | ART-57 |
@@ -356,3 +356,9 @@ The belly plates are the lowest part and never turn. The lightAttacks scenario c
 [Phone sequence](../../rig/reviews/art-53.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. Three lapped neck lengths draw back into an S while the hood ribs fan and the gland swells. They unroll from the coil up, and the jaw shuts on the bite. Each hood rib is a joint that carries its own web, tucked under the next.
 
 The lower loop never turns, and the body no longer hops during its lunge, so the flat belly stays planted. The lightAttacks scenario checks both through idle, walk, bite, hits and defeat, and that nothing sinks below the coil. Size, reach, damage and timing are unchanged. Frame cost was not measured.
+
+### Reef Tyrant (ART-54)
+
+[Phone sequence](../../rig/reviews/art-54.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near claw rears open over the shell, chops and snaps, then snaps again for the second blow of its double strike. The mouth doors and the far claw's finger work against it.
+
+Each leg is a chain that starts at its foot, and the shell rides on one of them. The [pose script](../../rig/characters/reef_tyrant/source/pose.py) solves every leg from the sole up, so the weight shifts and the belly drops while all four flat soles stay still. The lightAttacks scenario checks the soles, the hip sockets and that nothing sinks below them, through idle, walk, chop, hits and defeat. The feet do not step while it walks in. Size, damage and timing are unchanged. Frame cost was not measured.
