@@ -1,145 +1,579 @@
 {
-  "parts": {
-    "stride": {
-      "bone": "stride",
-      "size": [
-        42,
-        54
-      ],
-      "anchor": [
-        21,
-        15
-      ],
-      "rotation": 0
-    },
-    "brace": {
-      "bone": "brace",
-      "size": [
-        42,
-        54
-      ],
-      "anchor": [
-        21,
-        15
-      ],
-      "rotation": 0
-    },
-    "mane": {
-      "bone": "mane",
-      "size": [
-        128,
-        135
-      ],
-      "anchor": [
-        76,
-        93
-      ],
-      "rotation": 0
-    },
-    "helm": {
-      "bone": "helm",
-      "size": [
-        135,
-        109
-      ],
-      "anchor": [
-        56,
-        65
-      ],
-      "rotation": 0
-    },
-    "tusk": {
-      "bone": "tusk",
-      "size": [
-        68,
-        63
-      ],
-      "anchor": [
-        21,
-        41
-      ],
-      "rotation": 0
-    }
+ "parts": {
+  "foot_hind": {
+   "bone": "foot_hind",
+   "size": [
+    39,
+    23
+   ],
+   "anchor": [
+    18,
+    7
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "stride": [
-      58,
-      151
-    ],
-    "brace": [
-      130,
-      151
-    ],
-    "mane": [
-      90,
-      127
-    ],
-    "helm": [
-      125,
-      120
-    ],
-    "tusk": [
-      122,
-      145
-    ]
+  "shin_hind": {
+   "bone": "shin_hind",
+   "size": [
+    33,
+    43
+   ],
+   "anchor": [
+    19,
+    34
+   ],
+   "rotation": 0
   },
-  "draw_order": [
-    "stride",
-    "brace",
-    "mane",
-    "helm",
-    "tusk"
-  ],
-  "motion": {
-    "stride": [
-      0,
-      14,
-      5
-    ],
-    "brace": [
-      0,
-      -14,
-      -5
-    ],
-    "mane": [
-      2,
-      7,
-      8
-    ],
-    "helm": [
-      3,
-      7,
-      -11
-    ],
-    "tusk": [
-      2,
-      4,
-      -32
-    ]
+  "thigh_hind": {
+   "bone": "thigh_hind",
+   "size": [
+    59,
+    75
+   ],
+   "anchor": [
+    13,
+    62
+   ],
+   "rotation": 0
   },
-  "id": "iron_boar",
-  "enemy": "big",
-  "prepare": {
-    "stride": -9,
-    "brace": 9,
-    "mane": -9,
-    "helm": 18,
-    "tusk": 21
+  "foot_back": {
+   "bone": "foot_back",
+   "size": [
+    35,
+    23
+   ],
+   "anchor": [
+    16,
+    7
+   ],
+   "rotation": 0
   },
-  "combat": {
-    "region": 1,
-    "family": "iron_boar",
-    "style": "dash",
-    "unlock": 500,
-    "scale": 1.18,
-    "health": 1.21,
-    "speed": 0.97,
-    "windup": 0.72,
-    "recovery": 0.52,
-    "cooldown": 1.23,
-    "power": 1.58,
-    "frontExtent": 57,
-    "secondMove": "frenzy",
-    "airborne": false
+  "shin_back": {
+   "bone": "shin_back",
+   "size": [
+    31,
+    41
+   ],
+   "anchor": [
+    18,
+    33
+   ],
+   "rotation": 0
+  },
+  "thigh_back": {
+   "bone": "thigh_back",
+   "size": [
+    42,
+    60
+   ],
+   "anchor": [
+    13,
+    47
+   ],
+   "rotation": 0
+  },
+  "foot_fore": {
+   "bone": "foot_fore",
+   "size": [
+    39,
+    23
+   ],
+   "anchor": [
+    18,
+    7
+   ],
+   "rotation": 0
+  },
+  "shin_fore": {
+   "bone": "shin_fore",
+   "size": [
+    30,
+    45
+   ],
+   "anchor": [
+    14,
+    36
+   ],
+   "rotation": 0
+  },
+  "thigh_fore": {
+   "bone": "thigh_fore",
+   "size": [
+    63,
+    94
+   ],
+   "anchor": [
+    39,
+    80
+   ],
+   "rotation": 0
+  },
+  "foot_front": {
+   "bone": "foot_front",
+   "size": [
+    35,
+    23
+   ],
+   "anchor": [
+    16,
+    7
+   ],
+   "rotation": 0
+  },
+  "shin_front": {
+   "bone": "shin_front",
+   "size": [
+    26,
+    43
+   ],
+   "anchor": [
+    13,
+    35
+   ],
+   "rotation": 0
+  },
+  "thigh_front": {
+   "bone": "thigh_front",
+   "size": [
+    46,
+    66
+   ],
+   "anchor": [
+    33,
+    53
+   ],
+   "rotation": 0
+  },
+  "tail": {
+   "bone": "tail",
+   "size": [
+    31,
+    52
+   ],
+   "anchor": [
+    20,
+    10
+   ],
+   "rotation": 0
+  },
+  "mane_far": {
+   "bone": "mane_far",
+   "size": [
+    110,
+    74
+   ],
+   "anchor": [
+    64,
+    49
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    138,
+    104
+   ],
+   "anchor": [
+    94,
+    57
+   ],
+   "rotation": 0
+  },
+  "mane_back": {
+   "bone": "mane_back",
+   "size": [
+    64,
+    53
+   ],
+   "anchor": [
+    50,
+    32
+   ],
+   "rotation": 0
+  },
+  "mane": {
+   "bone": "mane",
+   "size": [
+    88,
+    59
+   ],
+   "anchor": [
+    42,
+    45
+   ],
+   "rotation": 0
+  },
+  "flank": {
+   "bone": "flank",
+   "size": [
+    78,
+    52
+   ],
+   "anchor": [
+    44,
+    36
+   ],
+   "rotation": 0
+  },
+  "tusk_far": {
+   "bone": "tusk_far",
+   "size": [
+    55,
+    52
+   ],
+   "anchor": [
+    10,
+    35
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    68,
+    57
+   ],
+   "anchor": [
+    15,
+    11
+   ],
+   "rotation": 0
+  },
+  "ear_far": {
+   "bone": "ear_far",
+   "size": [
+    24,
+    36
+   ],
+   "anchor": [
+    8,
+    30
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    109,
+    81
+   ],
+   "anchor": [
+    20,
+    41
+   ],
+   "rotation": 0
+  },
+  "ear": {
+   "bone": "ear",
+   "size": [
+    34,
+    41
+   ],
+   "anchor": [
+    23,
+    29
+   ],
+   "rotation": 0
+  },
+  "tusk": {
+   "bone": "tusk",
+   "size": [
+    47,
+    61
+   ],
+   "anchor": [
+    14,
+    43
+   ],
+   "rotation": 0
   }
+ },
+ "bones": {
+  "foot_hind": [
+   35,
+   174
+  ],
+  "shin_hind": [
+   35,
+   174
+  ],
+  "thigh_hind": [
+   28,
+   152
+  ],
+  "foot_back": [
+   75,
+   174
+  ],
+  "shin_back": [
+   75,
+   174
+  ],
+  "thigh_back": [
+   68,
+   152
+  ],
+  "foot_fore": [
+   114,
+   174
+  ],
+  "shin_fore": [
+   114,
+   174
+  ],
+  "thigh_fore": [
+   118,
+   150
+  ],
+  "foot_front": [
+   155,
+   174
+  ],
+  "shin_front": [
+   155,
+   174
+  ],
+  "thigh_front": [
+   156,
+   150
+  ],
+  "tail": [
+   22,
+   106
+  ],
+  "mane_far": [
+   81,
+   73
+  ],
+  "trunk": [
+   112,
+   112
+  ],
+  "mane_back": [
+   56,
+   92
+  ],
+  "mane": [
+   93,
+   76
+  ],
+  "flank": [
+   78,
+   100
+  ],
+  "tusk_far": [
+   182,
+   140
+  ],
+  "jaw": [
+   146,
+   128
+  ],
+  "ear_far": [
+   146,
+   74
+  ],
+  "head": [
+   132,
+   104
+  ],
+  "ear": [
+   127,
+   85
+  ],
+  "tusk": [
+   172,
+   138
+  ]
+ },
+ "draw_order": [
+  "foot_back",
+  "shin_back",
+  "thigh_back",
+  "foot_front",
+  "shin_front",
+  "thigh_front",
+  "mane_far",
+  "tail",
+  "trunk",
+  "foot_hind",
+  "shin_hind",
+  "thigh_hind",
+  "mane_back",
+  "mane",
+  "flank",
+  "foot_fore",
+  "shin_fore",
+  "thigh_fore",
+  "tusk_far",
+  "ear_far",
+  "jaw",
+  "head",
+  "tusk",
+  "ear"
+ ],
+ "motion": {
+  "foot_hind": [
+   0,
+   0,
+   0
+  ],
+  "shin_hind": [
+   0,
+   0,
+   0
+  ],
+  "thigh_hind": [
+   0,
+   0,
+   0
+  ],
+  "foot_back": [
+   0,
+   0,
+   0
+  ],
+  "shin_back": [
+   0,
+   0,
+   0
+  ],
+  "thigh_back": [
+   0,
+   0,
+   0
+  ],
+  "foot_fore": [
+   0,
+   0,
+   0
+  ],
+  "shin_fore": [
+   0,
+   0,
+   0
+  ],
+  "thigh_fore": [
+   0,
+   0,
+   0
+  ],
+  "foot_front": [
+   0,
+   0,
+   0
+  ],
+  "shin_front": [
+   0,
+   0,
+   0
+  ],
+  "thigh_front": [
+   0,
+   0,
+   0
+  ],
+  "tail": [
+   0,
+   0,
+   0
+  ],
+  "mane_far": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "mane_back": [
+   0,
+   0,
+   0
+  ],
+  "mane": [
+   0,
+   0,
+   0
+  ],
+  "flank": [
+   0,
+   0,
+   0
+  ],
+  "tusk_far": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "ear_far": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "ear": [
+   0,
+   0,
+   0
+  ],
+  "tusk": [
+   0,
+   0,
+   0
+  ]
+ },
+ "id": "iron_boar",
+ "enemy": "big",
+ "prepare": {},
+ "combat": {
+  "region": 1,
+  "family": "iron_boar",
+  "style": "dash",
+  "unlock": 500,
+  "scale": 1.18,
+  "health": 1.21,
+  "speed": 0.97,
+  "windup": 0.72,
+  "recovery": 0.52,
+  "cooldown": 1.23,
+  "power": 1.58,
+  "frontExtent": 57,
+  "secondMove": "frenzy",
+  "airborne": false
+ },
+ "parents": {
+  "shin_hind": "foot_hind",
+  "thigh_hind": "shin_hind",
+  "shin_back": "foot_back",
+  "thigh_back": "shin_back",
+  "shin_fore": "foot_fore",
+  "thigh_fore": "shin_fore",
+  "shin_front": "foot_front",
+  "thigh_front": "shin_front",
+  "tail": "trunk",
+  "mane_far": "trunk",
+  "trunk": "thigh_fore",
+  "mane_back": "trunk",
+  "mane": "trunk",
+  "flank": "trunk",
+  "tusk_far": "jaw",
+  "jaw": "head",
+  "ear_far": "head",
+  "head": "trunk",
+  "ear": "head",
+  "tusk": "jaw"
+ }
 }
