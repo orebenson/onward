@@ -160,7 +160,7 @@ function collect(id,sel,clipName,amp,ms,only,flap,staged){ // only: draw just th
  const acted={clip:clipName,t:ms/1000,amp,detailed:true,turn:F?F.n||0:motion?Math.floor(ms/1000/motion.seconds):0,
   beat:F&&F.ph!=='idle'?{wind:.7*F.t/(B.f.windup||.6),swing:.7+.3*F.t/.16,rec:1+F.t/(B.f.recovery||.4)}[F.ph]:undefined}
  // Giants take turns between their heavy strike and their light one, as in the game.
- const light=clipName==='strike'&&c.light&&acted.turn%2?RigDetail.light(c,amp):null;if(light)acted.amp=0
+ const light=clipName==='strike'&&c.light&&acted.turn%2?RigDetail.light(c,amp):null;if(light){acted.amp=0;acted.beat=undefined}
  let ready=true
  ctx.setTransform(1,0,0,1,0,0)
  function bone(k){

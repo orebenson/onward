@@ -48,16 +48,6 @@ const RigDetail=(()=>{
     cache.set(id,im);return im;
   }
   const mounts={
-    hollow_gaze:[
-      ["diadem","horn","indigo",83,55,146,.72,4,16,-2,20,.03],
-      ["shell","eye","amber",59,79,-21,.78],
-      ["shell","eye","ruby",72,58,-14,.58],
-      ["shell","eye","amber",75,105,-10,.47],
-      ["hook","plate","pearl",170,130,-37,.69,3,9,-10,-8,-.07],
-      ["fang","plate","pearl",65,124,32,.61,3,11,5,-8,-.05],
-      ["siphon","pendant","indigo",69,138,30,.8],
-      ["coil","eye","ruby",114,137,14,.7]
-    ],
     veiled_seraph:[
       ["pinion_far","plume","brass",148,94,-124,.91,5,6,-2,12,-.04],
       ["quills_far","plume","pearl",153,118,-93,.96,5,4,0,13,-.04],

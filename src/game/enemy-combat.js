@@ -401,6 +401,7 @@ function actPose(e,atk=e.atk){
   let beat=atk?atk<e.wind?atk/e.wind:1+clamp((atk-e.wind)/(e.end-e.wind),0,1):undefined,hold=1;
   // An interrupted attack relaxes from where it was cut instead of snapping back to rest.
   if(!atk){hold=e.lastPose?.beat<1.9?clamp(1-(G.t-e.lastPose.t)/LET_GO,0,1):0;hold*=hold*(3-2*hold);if(hold)beat=e.lastPose.beat}
+  else if(e.light)beat=undefined; // a light attack moves its own joints and never the heavy's
   else if(atk===e.atk)e.lastPose={beat,neck:e.restNeck,t:G.t};
   return {beat,hold,restBone:atk?e.restNeck:e.lastPose?.neck,
     stagger:flinch<1?flinch:undefined,fall:e.dead>0?Math.min(1,e.dead/.6):undefined,
