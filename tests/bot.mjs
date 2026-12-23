@@ -13,9 +13,14 @@ const output = process.env.SHOTS;
 // Runs before game scripts in an isolated browser context. Keep the real frame
 // function and renderer so that hit detection still uses the drawn weapon tip.
 // walk:start (tools/heroes.mjs rebuilds its saved heroes when code between these marks changes)
-function install({seed, save}) {
+function install({seed, save, blank}) {
   if (!["/onward/", "/onward/index.html"].includes(location.pathname)) return;
   if (!sessionStorage.botStarted) { localStorage.clear(); sessionStorage.botStarted = "1"; if (save) localStorage.setItem("onward_v1", save); }
+  // The game loads over 1,300 images at the start. Runs that never draw need them to arrive, not to show anything.
+  if (blank) {
+    const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+    Object.defineProperty(HTMLImageElement.prototype, "src", {...src, set(url) { src.set.call(this, /\/parts\/[\w-]+\.png$/.test(url) ? "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" : url); }});
+  }
   localStorage.setItem("onward_mute", "1");
   Math.random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2**32);
   let now = 0, pending;
@@ -5466,14 +5471,14 @@ async function gateJobs(page,base){
 // Takes jobs off one queue on every core. `play` opens its page with `open` and returns what to do once the page proved free of errors.
 async function regionPages(page,jobs,play){
   await Promise.all(Array.from({length:availableParallelism()},async()=>{
-    // One context per worker, as loading the game afresh takes about 4 s and from the browser's cache under 1 s. Each page
+    // One context per worker, as loading the game afresh takes longer than from the browser's cache. Each page
     // has its own sessionStorage, so `install` wipes what the last run saved. Two workers must not share: they would wipe each other.
     const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true});
     for(let job;job=jobs.shift();){
       const tab=await context.newPage(),errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
       // walk:start
       const open=async(base,luck,save)=>{
-        await tab.addInitScript(install,{seed:luck*7919+17,save});
+        await tab.addInitScript(install,{seed:luck*7919+17,save,blank:true});
         await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
         await tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
         // Drawing would fetch the worn gear, but these runs do not draw, and a weapon without its art loses most of its reach.
