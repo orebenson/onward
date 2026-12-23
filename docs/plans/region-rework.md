@@ -440,8 +440,31 @@ Tries in the same run, median and most. All 36 heroes reached 22.1 km, so nobody
 | 22 km | 1, 5 | 1, 3 | 1, 3 |
 
 - **The gates did not change.** 10, 16 and 19 km miss the target median of 2 to 3 because they are now too easy. That is BUG-29.
-- **Stronger numbers do not give 2 to 3 tries.** On six saved `person` heroes, 22 other pairs at 16 km (1 to 3.8 x health, 1 to 2.2 x damage) and 7 at 19 km all kept a median of 1. From about 1.4 x damage one hero at 16 km could stay stuck after 13 or more tries. With health alone, even 3.8 x, nearly every hero still won first time. Heroes who dodge half won first time at every pair.
+- **Stronger numbers do not give 2 to 3 tries** (wrong, see [BUG-29](#lucky-first-fights-and-the-10-16-and-19-km-gates-again)). On six saved `person` heroes, 22 other pairs at 16 km (1 to 3.8 x health, 1 to 2.2 x damage) and 7 at 19 km all kept a median of 1. From about 1.4 x damage one hero at 16 km could stay stuck after 13 or more tries. With health alone, even 3.8 x, nearly every hero still won first time. Heroes who dodge half won first time at every pair.
 - **13 km is now the hardest gate,** above all for heroes who never dodge.
+
+### Lucky first fights, and the 10, 16 and 19 km gates again
+
+BUG-29 (2026-12-23). A lost first fight was rarely won later because of the test, not the game.
+
+- **Every saved hero began with the same dodge luck.** After a reload the bot's dodge rolls restarted at one fixed point, where only 1 of the first 25 is a miss. So first fights in every sweep were too easy, whatever the boss's numbers, and later tries showed the real odds. Full-road runs were not affected.
+- **Nothing gets worse after a death.** The hero meets the boss again with the same gear, full health and about half a level more. Only the weaker heroes ever had later tries, which made those look worse still.
+- **With separate luck, stronger numbers do work.** Each saved hero now has their own, and `REGION_REPEATS` fights each one several times.
+- **Sweeps made before this ticket overstate first-try wins,** including those above and the 22 km table below.
+
+New health and damage, XP unchanged: 10 km 10,500 and 7,300 to **12,600 and 7,300**, 16 km 102,000 and 2,940 to **56,000 and 6,300**, 19 km 83,000 and 6,600 to **116,000 and 9,900**. At 16 km two heavy blows in a row now fell any hero, not only the weaker ones.
+
+One full-road run of 12 seeds, tries at the median and most. All 36 heroes reached 19.1 km, so nobody was stuck:
+
+| Gate | `person` | Dodges half | Never dodges |
+|---|---|---|---|
+| 10 km | 2, 3 | 1, 2 | 2, 4 |
+| 13 km, unchanged | 2, 5 | 2, 5 | 5.5, 7 |
+| 16 km | 3.5, 9 | 1, 2 | 4, 7 |
+| 19 km | 2.5, 5 | 1, 2 | 3.5, 5 |
+
+- **10 and 19 km pass. 16 km is now slightly too hard:** the target was 2 to 3. The three tuning rounds are used up, so BUG-33 follows up.
+- **At 16 km the odds stay uneven.** In the last sweep, 30 fights per pair with 6 saved heroes, 0.5, 0.6 and 0.7 x the old health at 6,300 damage gave medians of 2.5, 3 and 3.5, with 1, 2 and 0 heroes giving up after 12 losses. In the full run 5 of 6 Gatebreaker heroes won first time, while the 6 with Rift Splitter needed 3 to 9 tries.
 
 ### Gate at 22 km, retuned
 
