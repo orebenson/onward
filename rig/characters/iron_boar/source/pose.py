@@ -9,7 +9,7 @@ HOOK = {
     'x': {0: 0, .3: -5, .45: -6, .6: -9, .85: -11, 1: 11, 1.12: 11, 1.2: 7, 1.3: 10, 1.55: 5, 2: 0},
     'y': {0: 0, .45: 4, .85: 7, 1: 5, 1.12: 5, 1.2: 6, 1.3: 5, 1.55: 3, 2: 0},
     'lean': {0: 0, .45: 2, .85: 4, 1: -3, 1.12: -3, 1.2: 0, 1.3: -2, 1.55: 0, 2: 0},
-    'head': {0: 0, .15: -4, .45: 10, .6: 8, .85: 15, .92: 15, 1: -21, 1.05: -25, 1.12: -22, 1.2: -5, 1.3: -19, 1.4: -14, 1.55: 3, 2: 0},
+    'head': {0: 0, .15: -4, .45: 10, .6: 8, .85: 12, .92: 12, 1: -21, 1.05: -25, 1.12: -22, 1.2: -5, 1.3: -19, 1.4: -14, 1.55: 3, 2: 0},
     'jaw': {0: 0, .15: 3, .3: 9, .45: 2, .6: 9, .85: 4, 1: -2, 1.12: 11, 1.2: 5, 1.3: -2, 1.4: 9, 1.55: 4, 1.75: -1, 2: 0},
     'ear': {0: 0, .45: -10, .85: -18, 1: -6, 1.05: 8, 1.12: 12, 1.2: -6, 1.3: 9, 1.55: -4, 2: 0},
     'mane': {0: 0, .45: 6, .85: 13, 1: -5, 1.05: -9, 1.12: 3, 1.3: -5, 1.55: 3, 2: 0},
@@ -20,7 +20,7 @@ FLINCH = {'x': [0, -9, -7, -2, 1, 0], 'y': [0, 5, 5, 2, 1, 0], 'lean': [0, -4, -
           'jaw': [0, 14, 9, 2, 0, 0], 'ear': [0, -20, -8, 6, -2, 0], 'mane': [0, 12, 6, -4, 1, 0], 'tail': [0, 20, -10, 6, -2, 0]}
 # The knees fold until the belly tufts reach the ground and the chin settles between the hooves.
 FALL = [0, .15, .3, .45, .6, .8, 1]
-DEFEAT = {'x': [0, -7, -4, 0, 2, 2, 2], 'y': [0, 4, 8, 12, 15, 14, 15], 'lean': [0, -4, -1, 3, 3, 2, 2], 'head': [0, -18, -10, -2, 2, 0, 1],
+DEFEAT = {'x': [0, -7, -4, 0, 2, 2, 2], 'y': [0, 4, 8, 12, 15, 14, 15], 'lean': [0, -4, -1, 3, 3, 2, 2], 'head': [0, -18, -10, -5, -5, -6, -5],
           'jaw': [0, 14, 10, 5, 2, 5, 4], 'ear': [0, -18, -6, 12, 20, 16, 18], 'mane': [0, 12, 4, -10, -18, -14, -16], 'tail': [0, 22, 6, -14, -20, -16, -18]}
 # One sway standing and moving. Everything that carries weight keeps one beat, so the legs stay joined.
 IDLE = {'y': 1, 'x': .5}
@@ -96,6 +96,6 @@ def write(rig, legs):
         'stagger': {'at': HURT, 'turn': track(rig, legs, FLINCH, len(HURT)), 'swell': {}},
         'defeat': {'at': FALL, 'turn': track(rig, legs, DEFEAT, len(FALL)), 'swell': {}},
     }
-    # Hurtbox, stance and hit centre keep the values the fight was tuned with. The bar clears the taller bristles.
-    rig['points'] = {'body': [14.2, 34.2, 203.8, 189.8], 'bar': [109, 22], 'hit': [203.8, 112], 'core': [109, 112],
-                     'low': [155.2, 158.8], 'look': [166, 104]}
+    # The stance moves out with the longer snout, so the hero keeps the old overlap. The bar clears the taller bristles.
+    rig['points'] = {'body': [14.2, 34.2, 214, 189.8], 'bar': [109, 22], 'hit': [214, 112], 'core': [109, 112],
+                     'low': [174, 158.8], 'look': [166, 104]}

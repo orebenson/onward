@@ -170,7 +170,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Reef Tyrant | Rebuilt | [Lapped spined shell, coral and barnacles, hinged claws and planted jointed legs](#reef-tyrant-art-54) | ART-54 |
 | Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
 | Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
-| Iron Boar | Does not fit | Five parts. Large empty mane and helmet, and stub feet. | ART-57 |
+| Iron Boar | Rebuilt | [Lapped bristle rows, riveted face irons, ringed tusks on a hinged jaw and planted split hooves](#iron-boar-art-57) | ART-57 |
 | Amber Stag | Does not fit | Good beetle idea. The wing case and plates are flat and the three legs are identical spikes. | ART-58 |
 | Mire King | Does not fit | Strong face and teeth. The body and foreleg are smooth and unworked. | ART-59 |
 | Storm Roc | Does not fit | Wing is one jagged shape with a few lines. Round body, spiky feet. | ART-60 |
@@ -362,3 +362,9 @@ The lower loop never turns, and the body no longer hops during its lunge, so the
 [Phone sequence](../../rig/reviews/art-54.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near claw rears open over the shell, chops and snaps, then snaps again for the second blow of its double strike. The mouth doors and the far claw's finger work against it.
 
 Each leg is a chain that starts at its foot, and the shell rides on one of them. The [pose script](../../rig/characters/reef_tyrant/source/pose.py) solves every leg from the sole up, so the weight shifts and the belly drops while all four flat soles stay still. The lightAttacks scenario checks the soles, the hip sockets and that nothing sinks below them, through idle, walk, chop, hits and defeat. The feet do not step while it walks in. Size, damage and timing are unchanged. Frame cost was not measured.
+
+### Iron Boar (ART-57)
+
+[Phone sequence](../../rig/reviews/art-57.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The boar loads its weight back over its hams and drops its snout, then drives off its shoulders and hooks both tusks up, with a second, smaller toss. The tusks sit on the jaw, and each bristle row trails the trunk.
+
+Each leg is a chain that starts at its hoof, and the trunk rides on the near foreleg. The [pose script](../../rig/characters/iron_boar/source/pose.py) solves every leg from the sole up, as for the Reef Tyrant, and the body no longer hops during its dash. The lightAttacks scenario checks the soles, the hip sockets and that nothing sinks below the hooves, through idle, walk, hook, hits and defeat. The hooves do not step while it walks in, and they slide with the dash. The new snout is longer, so the hero stands about 19 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
