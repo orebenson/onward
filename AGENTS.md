@@ -60,6 +60,8 @@ Check these before writing a new script.
 | `python3 tools/merge_main.py` | Merges main and settles the usual conflicts |
 | `node tools/test_all.mjs --changed [scenario...]` | Runs the few tests a diff needs; no arguments runs the full suite in parallel |
 | `node tools/stage.mjs <folder> 8300:ghoul,crypt_bat 10000:boss` | Phone screenshots of any foes or region boss at any metre |
+| `node tools/heroes.mjs <metre...>` | Saved bot heroes, built once, for tuning with `REGION_LOAD` |
+| `tools/agent_check.sh <ticket>` | The lead's check on a running ticket agent |
 | `python3 tools/region_report.py <raw.json> [from metre]` | Kill times, levels, deaths and boss tries from a `regions` bot run (`REGION_RAW`) |
 | `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
 | `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
