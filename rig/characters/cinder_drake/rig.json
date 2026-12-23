@@ -2,7 +2,7 @@
  "id": "cinder_drake",
  "combat": {
   "region": 7,
-  "family": "ember_drake",
+  "family": "cinder_drake",
   "scale": 4.6,
   "windup": 1.44,
   "greater": 1,
@@ -889,6 +889,14 @@
   "mouth": [
    189,
    126
+  ],
+  "core": [
+   110,
+   99
+  ],
+  "look": [
+   180,
+   64
   ]
  },
  "parents": {

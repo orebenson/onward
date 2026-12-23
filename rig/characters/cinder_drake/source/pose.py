@@ -122,6 +122,7 @@ def sizes(channels, at):
 
 
 def write(rig, legs):
+    rig['combat']['family'] = 'cinder_drake'
     aim = reach(rig['bones'])
     cone = track(rig, legs, {k: {t: aim.get(n, n) for t, n in v.items()} for k, v in CONE.items()}, AT)
     sway = []
@@ -141,4 +142,4 @@ def write(rig, legs):
         'defeat': {'at': FALL, 'turn': track(rig, legs, DEFEAT, FALL), 'swell': sizes(FADE, FALL)},
     }
     # Contact, spacing and the breath line stay where the old art had them. The bar clears the sail.
-    rig['points'] = {'body': [10.2, 9.2, 209.8, 188.8], 'bar': [110, 1], 'hit': [167, 179], 'strike': [192, 190], 'mouth': list(MOUTH)}
+    rig['points'] = {'body': [10.2, 9.2, 209.8, 188.8], 'bar': [110, 1], 'hit': [167, 179], 'strike': [192, 190], 'mouth': list(MOUTH), 'core': [110, 99], 'look': [180, 64]}
