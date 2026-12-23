@@ -20,20 +20,20 @@ How to resume: [AGENTS.md](../AGENTS.md#resume-work). How tickets are ordered: [
 
 **Ready now, in order**
 
-1. **REG-24** (P2, Sonnet) Hands-on playtest of regions 1–5 on a real phone (owner, 2026-12-22).
-2. **BUG-31** (P3, Opus) Nothing after 25 km is dangerous (found in REG-22; priority proposed by the agent).
-3. **BUG-33** (P3, Opus) The 16 km gate, Abyss Leviathan, is slightly too hard for `person` (found in BUG-29, which reached its tuning cap; priority proposed by the agent).
-4. **BUG-34** (P3, Opus) The 22 km gate, Eclipse Devourer, is still slightly soft for `person` (found in BUG-27, which used up its confirming run; priority proposed by the agent).
-5. **ART-09** (P3, Opus) Rebuild Cinder Drake.
-6. **ART-11** (P3, Opus) Rebuild Root Ox.
-7. **ART-13** (P3, Opus) Rebuild Crown Sentinel.
-8. **ART-16** (P3, Opus) Rebuild Lantern Eel.
+1. **BUG-31** (P3, Opus) Nothing after 25 km is dangerous (found in REG-22; priority proposed by the agent).
+2. **BUG-33** (P3, Opus) The 16 km gate, Abyss Leviathan, is slightly too hard for `person` (found in BUG-29, which reached its tuning cap; priority proposed by the agent).
+3. **BUG-34** (P3, Opus) The 22 km gate, Eclipse Devourer, is still slightly soft for `person` (found in BUG-27, which used up its confirming run; priority proposed by the agent).
+4. **ART-09** (P3, Opus) Rebuild Cinder Drake.
+5. **ART-11** (P3, Opus) Rebuild Root Ox.
+6. **ART-13** (P3, Opus) Rebuild Crown Sentinel.
+7. **ART-16** (P3, Opus) Rebuild Lantern Eel.
+8. **ART-18** (P3, Opus) Rebuild Iron Behemoth.
 
-And 43 more in [tickets](tickets.md).
+And 42 more in [tickets](tickets.md).
 
 **Waiting for the owner**
 
-None.
+1. **REG-24** (P2, Sonnet) Hands-on playtest of regions 1–5 on a real phone (owner, 2026-12-22).
 
 **After those** · ART-31, R6, R7, R8, R9, R11.
 <!-- tickets:end -->
