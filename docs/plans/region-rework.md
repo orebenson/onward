@@ -353,13 +353,13 @@ Since BUG-20 (2026-12-23). These values replace the gate rows in the region tabl
 | 10 km, Wraith Knight | 14,000, 650 | 21,000, 9,100 | 5.5, 11 at 24,500 health | 2, 8 at 24,500 health |
 | 13 km, Dusk Wyrm | 24,000, 840 | 52,800, 10,000 | 2, 7 | 1, 5 |
 | 16 km, Abyss Leviathan | 17,000, 490 | 102,000, 2,940 | 1, 2 | 1, 1 |
-| 19 km, Ember Drake | 118,580, 2,654 | 83,000, 6,600 | 1.5, 8 | 1, 2 |
+| 19 km, Ember Drake | 118,580, 2,654 | 83,000, 6,600 | 1, 8 | 1, 2 |
 
 - **Only 13 km passes.** Nobody of these two heroes was stuck at any of the four, but 16 and 19 km are still soft. BUG-22 follows up.
 - **10 km was lowered after that run,** because 24,500 health was too hard. At 21,000 six saved `person` heroes needed 1, 1, 1, 8, 1 and 1 tries, and six who dodge half 4, 1, 1, 1, 12 and 1. Not confirmed on 12 seeds.
 - **Never dodging now stops at 10 km.** Of 11 such heroes who fought there at 24,500 health, 9 gave up and 2 won on tries 9 and 13. Not measured at 21,000, but the damage that decides it is the same.
-- **Heroes come in two groups.** Most reach 16 km near level 175 and a few near 130. Longer fights with moderate damage stop only the second group, while the first still wins first time. Damage that kills either in one or two blows, with less health, narrows the gap.
-- **22 km in the same run,** unchanged: `person` needs 5.5 tries at the median and 1 of 12 stayed stuck. Dodging half wins 10 of 12 first tries, 3 at most.
+- **Heroes come in two groups.** Of the saved ones, most reach 16 km near level 175 and a few near 130. Longer fights with moderate damage stop only the second group, while the first still wins first time. Damage that kills either in one or two blows, with less health, narrows the gap.
+- **22 km in the same run,** unchanged: the 11 `person` heroes who won needed 5 tries at the median and the other stayed stuck. Dodging half wins 10 of 12 first tries, 3 at most.
 - **Saved heroes were wrong before this ticket.** After a reload the bot never loaded the worn gear's art, so weapon reach fell from 284 to 110 px and heroes levelled too slowly. Sweeps from saved heroes made earlier, including those for 22 km, understate the hero. Full-road runs were not affected.
 
 ## Starting stats
