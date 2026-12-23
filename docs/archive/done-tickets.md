@@ -128,6 +128,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-07 | P3 | Complete | ART-06 | Opus | Rebuilt [Quarry Guard](../../rig/characters/quarry_guard/design.json). Both grips follow the pick, the warning clears its raised head and the tip returns to (190, 182) at contact. Proof in the greater scenario and [phone review](../plans/enemy-art.md#quarry-guard-art-07). |
 | ART-09 | P3 | Complete | ART-06 | Opus | Rebuilt [Cinder Drake](../plans/enemy-art.md#cinder-drake-art-09). Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-11 | P3 | Complete | ART-06 | Opus | Rebuild Root Ox. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-13 | P3 | Complete | ART-06 | Opus | Rebuild Crown Sentinel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 

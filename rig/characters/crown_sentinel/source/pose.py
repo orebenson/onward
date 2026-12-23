@@ -99,7 +99,6 @@ def write(rig, edge):
     for channels in (IDLE, WALK):
         a, b = (joints(rig, {k: s*v for k, v in channels.items()}) for s in (1, -1))
         sway.append({k: round((a[k]-b[k])/2, 2)+0 for k in a})
-    sway[1].update(boot_far=-10, boot_near=10)
     for k in turns:
         idle, walk, _ = LOOSE.get(k, (sway[0][k], sway[1][k], 0))
         rig['motion'][k] = [idle, walk, turns[k][AT.index(1)]]
@@ -111,5 +110,5 @@ def write(rig, edge):
         'defeat': {'at': FALL, 'turn': track(rig, DEFEAT, FALL), 'swell': {}},
     }
     # Contact and spacing stay where the old art had them. Only the health bar moves, up to clear the crest.
-    rig['points'] = {'body': [27.2, 18.2, 230.8, 189.8], 'bar': [112, -20], 'hit': [162, 178], 'strike': list(STRIKE), 'core': [129, 104],
+    rig['points'] = {'body': [27.2, 18.2, 230.8, 189.8], 'bar': [112, -32], 'hit': [162, 178], 'strike': list(STRIKE), 'core': [129, 104],
                      'feet': [31, 164, 189.8], 'look': [132, 53]}
