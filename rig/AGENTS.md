@@ -192,3 +192,5 @@ Run `python tools/validate.py --test-close` and `node tests/bot.mjs closeLayers`
 5. After assembly and validation run python tools/boss_poses.py. Inspect the boss-poses.png it writes (not committed) at rest, full preparation, halfway through the swing and at contact. Keep eyes readable and joints connected. Check that planted limbs meet the baseline. Test every phase for root movement, HUD clearance, damage timing and spacing. For chapter encounters excluded from Practice, use internal campaign fixtures without exposing a boss selector. The sheet isolates joint rotation and omits whole-body movement.
 
 For a threatening expression, shape the eye socket and brow around the direction of attack. Keep a small catchlight visible. Use the jaw, horns, tusks or claws to reinforce the pose. Keep teeth grouped and readable. For bites, give the lower jaw its own pivot near the hinge and inspect its overlap with the head throughout the attack. Keep moving crowns and horns attached through the full arc.
+
+In creature rigs, `validate.py` treats any part whose name starts with `fore` as a foot that must touch the ground, so never name a forearm that way.
