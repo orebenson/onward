@@ -246,7 +246,28 @@ function regionStats(id,p,at,kind){
 // Where Practice and Rig Studio meet a type: its home region, or a boss's own crossing. A type with no home yet shows the last region's row.
 function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))??REGIONS.at(-1)).end-1}
 const REGION_BOSSES=Object.assign({},...REGIONS.map(r=>r.bosses));
-const EFFECT_FROM=Object.assign({},...REGIONS.map(r=>r.effects)),effectOn=k=>G.dist>=EFFECT_FROM[k];
+const EFFECT_FROM=Object.assign({},...REGIONS.map(r=>r.effects)),effectOn=k=>S.rank.n>0||G.dist>=EFFECT_FROM[k]; // a rank starts with all of them
+// Ranks: the whole road again after the chapter (see rankState in save.js). The last named rank repeats with a number.
+// Each has one tint and one elite ability that every foe carries, bosses too.
+const RANKS=[{name:"Veteran",tint:"#3f8cff",affix:"shielded",text:"Every foe wears armour"},
+  {name:"Ancient",tint:"#ffb000",affix:"vampiric",text:"Every foe heals with its hits"}];
+const rankOf=(n=S.rank.n)=>n?RANKS[Math.min(n,RANKS.length)-1]:null;
+const rankName=(n=S.rank.n)=>n?rankOf(n).name+(n>RANKS.length?" "+(n-RANKS.length+1):""):"";
+// Every foe takes the stretch's row, one gentle step above the last, starting from the end of the chapter. The regions' own steps
+// (x1.7 health) would outgrow any hero within a rank. A longer chapter raises the start by itself.
+const RANK_STEP={hp:1.08,dmg:1.05,xp:1.06};
+function rankRow(n,at){
+  const end=chapterEnd(),step=d=>{
+    const i=REGIONS.findIndex(r=>d<r.end);
+    return i<0?REGIONS.length+Math.floor((Math.min(d,end-1)-CHAPTER_ROAD)/CHAPTER_BLOCK):i;
+  };
+  const k=(n-1)*(step(end-1)+1)+step(at)+1,last=chapterRow(end-1);
+  return Object.fromEntries(Object.keys(last).map(key=>[key,last[key]*RANK_STEP[key]**k]));
+}
+function rankStats(p,at,boss){
+  const tier=boss?regionBoss(at,p):[1,1,1],row=rankRow(S.rank.n,boss?Math.floor(at/500)*500-1:at); // as in regionStats
+  return [row.hp*p.health*tier[0],row.dmg*p.power*tier[1],row.xp*p.health*tier[2]];
+}
 // The next boss crossing after a distance, chapters aside.
 function bossAfter(at){
   let next=Math.max(500,(Math.floor(at/500)+1)*500);
@@ -263,13 +284,14 @@ const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",
 const AFFIXES=["shielded","hasted","vampiric","warded","summoner","unyielding"];
 const AFFIX_NAME={shielded:"SHIELDED",hasted:"HASTED",vampiric:"VAMPIRIC",warded:"WARDED",summoner:"SUMMONER",unyielding:"UNYIELDING"};
 function addAffixes(e){
-  const n=REGIONS.find(r=>G.dist<r.end)?.affixes??3, // past the regions
-    pool=AFFIXES.slice();e.affix=[];
+  const n=S.rank.n?3:REGIONS.find(r=>G.dist<r.end)?.affixes??3, // past the regions
+    pool=AFFIXES.filter(a=>a!==rankOf()?.affix);e.affix=[]; // the rank's own ability is on every foe already
   while(e.affix.length<n){const a=pool.splice(rint(0,pool.length-1),1)[0];e.affix.push(a);e[a]=true}
-  if(e.shielded)e.armor=(e.armor||0)+Math.round(e.maxHp/(ARMOUR_K*2.2)); // as much again as an armoured foe
+  if(e.shielded)shieldFoe(e,2.2);
   if(e.hasted){e.spd*=1.4;e.haste=.7}
   if(e.unyielding){e.maxHp=Math.round(e.maxHp*1.25)}
 }
+const shieldFoe=(e,bulk)=>{e.armor=(e.armor||0)+Math.round(e.maxHp/(ARMOUR_K*bulk))}; // as much again as an armoured foe
 function swarmify(foe){foe.maxHp=foe.hp=Math.max(1,Math.round(foe.maxHp*SWARM_HP));foe.dmg=Math.max(1,Math.round(foe.dmg*SWARM_DMG));foe.xp=Math.round(foe.xp*SWARM_HP);if(RIG.chars[foe.rig].motion)foe.size*=.85}
 // Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
 // scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, Chill region 5's, Burn region 7's and Eclipse region 8's. The Crypt and the Celestial Court have none.
@@ -302,7 +324,7 @@ function makeEnemy(boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
-  const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
+  const at=practice?practiceAt(rig,p,boss):G.dist,rank=practice?null:rankOf(),fixed=rank?rankStats(p,at,boss):regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
   const bulk=boss?regionBoss(at,p)[0]:el?2.2:1,might=el?1.35:1;
   const gate=boss&&regionBoss(at,p)===REGION_GATE; // gate bosses are exempt from the Blood Moon (owner, 2026-12-22)
   const moon=G.moon&&!gate?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
@@ -319,6 +341,7 @@ function makeEnemy(boss,rig=enemyRig(boss),elite=false){
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*bulk)); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   if(el&&!practice)addAffixes(e);
+  if(rank){e.tint=rank.tint;e[rank.affix]=true;if(rank.affix==="shielded")shieldFoe(e,2.2*bulk)} // half an armoured foe's: each hit is felt, none is wasted
   // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): once regions switch it on, a boss wears a plate worth
   // PLATE_HP of its max HP. While it holds, hits do only PLATE_TAKEN of their damage to the boss but wear the plate down in full;
   // breaking it staggers the boss. One generic rule for all 27 bosses, so no per-boss art is needed.

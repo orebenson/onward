@@ -116,7 +116,7 @@ function cmpLabel(gs,worn){
 const chipText=(k,v)=>"+"+(k==="regen"?+(v*100).toFixed(1):Math.round(v*100))+"% "+GEAR_CHIP[k];
 const OPENING_WEAPON="thorn_lance";
 function openingReward(e){
-  if(e.boss||e.elite||Math.max(S.best||0,G.dist)>=250||S.openingKills>=2||!locked("weapon",OPENING_WEAPON))return false;
+  if(e.boss||e.elite||Math.max(S.best||0,roadMetre())>=250||S.openingKills>=2||!locked("weapon",OPENING_WEAPON))return false;
   if(!RIG.manifest.slots.weapon.includes(OPENING_WEAPON)||RIG.failed[OPENING_WEAPON])return false;
   S.openingKills=(S.openingKills||0)+1;
   impactFrame("blade",e.x,GY-50*Math.min(e.size,1.6));
@@ -125,7 +125,7 @@ function openingReward(e){
   return true;
 }
 // The first family shows up 2.5 km before the chapter. A hero who already won in it keeps seeing it wherever they stand.
-const FORESHADOW_FROM=23000,foreshadowed=()=>S.chapter.cleared>0||Math.max(S.best||0,G.dist)>=FORESHADOW_FROM;
+const FORESHADOW_FROM=23000,foreshadowed=()=>S.chapter.cleared>0||Math.max(S.best||0,roadMetre())>=FORESHADOW_FROM;
 function chapterVisible(slot,id){
   const piece=chapterPiece(slot,id);
   if(!piece)return true;
@@ -135,7 +135,7 @@ function chapterVisible(slot,id){
   return S.chapter.cleared>=piece.world*4;
 }
 function dropGear(boss,x=HX+120){
-  const best=Math.max(S.best||0,G.dist),pool=[];
+  const best=Math.max(S.best||0,roadMetre()),pool=[];
   for(const s of LOOK_OPT)for(const id of RIG.manifest.slots[s]||[])if(locked(s,id)&&!RIG.failed[id]&&(gate(s,id)<=best||chapterPiece(s,id)?.foreshadow&&chapterVisible(s,id))&&!G.loot.some(l=>l.s===s&&l.id===id))pool.push([s,id]);
   // rare pieces only come from bosses, and a boss prefers one
   const rare=pool.filter(([,id])=>Object.hasOwn(RARES,id)),pick=boss&&rare.length?rare:pool.filter(([,id])=>!Object.hasOwn(RARES,id));
@@ -278,8 +278,7 @@ function gearBadge(){
 function chapterPrice(slot,id){
   const p=chapterPiece(slot,id);
   if(!p?.released||practice||!chapterAvailable(slot+"|"+id))return 0;
-  const {cycle,slot:index}=chapterProgress();
-  const open=p.world===1?foreshadowed():cycle>0||index>=(p.world-1)*4;
+  const open=p.world===1?foreshadowed():S.chapter.cleared>=(p.world-1)*4;
   if(!open)return 0;
   if(slot==="weapon")return p.ordinal===1?6:0;
   return slot==="armour"?[0,4,6,8][p.ordinal]||0:0;
@@ -388,7 +387,7 @@ function chapterRecord(id,n){
   const signature=items.find(([,p])=>p.ordinal===6);
   let line="";
   if(signature)line=S.own[signature[0]]?"Signature owned" :n>=4?"Signature guaranteed next win":`Signature guaranteed in ${Math.max(1,5-n)} wins or fewer`;
-  return `<div class="record"><span>Returns automatically in later chapter cycles</span>
+  return `<div class="record"><span>Returns in every rank</span>
     ${line?`<strong>${line}</strong>`:""}
     ${items.map(([k])=>`<span class="${S.own[k]?"owned":""}">${S.own[k]?"✓":"○"} ${k.split("|")[1].replaceAll("_"," ")}</span>`).join("")}</div>`;
 }
@@ -411,9 +410,10 @@ function chapterAvailable(key){
 function chapterReward(e,wins){
   if(practice||!e.chapterKey||e.chapterKey==="legacy")return;
   const c=S.chapter;
-  if(e.chapterKey.startsWith("L")){c.marks++;return}
+  const {cycle}=chapterProgress(); // each rank adds a mark to every win
+  if(e.chapterKey.startsWith("L")){c.marks+=1+cycle;return}
   const world=Number(e.chapterKey.slice(1));
-  c.marks+=3;
+  c.marks+=3+cycle;
   const family=Object.keys(CHAPTER_GEAR).filter(k=>(world===9||CHAPTER_GEAR[k].world===world)&&chapterAvailable(k));
   const regular=family.filter(k=>CHAPTER_GEAR[k].ordinal!==6);
   const armour=regular.filter(k=>k.startsWith("armour|"));
@@ -421,7 +421,7 @@ function chapterReward(e,wins){
   const awards=[];
   if(regular.length)awards.push(pick(wins===1&&armour.length?armour:regular));
   else c.marks++;
-  const chance=Math.min(.3,.1+.05*chapterProgress().cycle);
+  const chance=Math.min(.3,.1+.05*cycle);
   if(signature&&(wins>=5||Math.random()<chance))awards.push(signature);
   // Commit ownership with Bestiary credit. Pickup is only a presentation retry.
   c.pickups=[];
