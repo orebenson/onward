@@ -175,7 +175,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Mire King | Rebuilt | [Domed warts on wet hide, a ribbed throat sac, a corroded crown sunk in the scalp and four planted webbed feet](#mire-king-art-59) | ART-59 |
 | Storm Roc | Rebuilt | [Rows of separate feathers on a three-joint wing, a hooked beak with a tongue, banded legs and level gripping talons](#storm-roc-art-60) | ART-60 |
 | Prism Scorpion | Does not fit | Segmented tail reads well. The body is smooth, the legs merge and crystal appears only at the tips. | ART-61 |
-| Gale Chimera | Does not fit | Reuses the Iron Boar head and Storm Roc wing in teal. | ART-62 |
+| Gale Chimera | Rebuilt | [Bare tusked skull on a neck of vertebrae and sinew, wind-torn plume rows on a jointed wing and four planted paws](#gale-chimera-art-62) | ART-62 |
 | Cinder Basilisk | Does not fit | Reuses the Siege Tortoise shell and Dune Serpent head in orange. | ART-63 |
 | Thunder Revenant | Does not fit | Reuses the Bone Colossus skull on the Ogre Brute body and fists. Its reach also falls about 36 px short. | ART-64 |
 | Rift Manticore | Does not fit | Ember Drake head on the Prism Scorpion body, recoloured. | ART-65 |
@@ -386,3 +386,9 @@ Each leg is a chain that starts at its foot, and the body rides on the near fore
 [Phone sequence](../../rig/reviews/art-60.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground, and the roc hovers just above it. It hauls its wings up in two strokes, draws its neck back and spreads its toes. Then the wings beat down, the beak shuts and the feet swing forward and grip, with a shorter peck after.
 
 The roc flies, so its trunk is the root and the feet hang from it. The [pose script](../../rig/characters/storm_roc/source/pose.py) solves each leg from the hip and turns the foot back, so both soles stay level at one height. Only the toes lift, in the wind-up, hits and defeat. The lightAttacks scenario checks the soles, the wings rising and beating, the talons opening and gripping, and that nothing hangs below the feet, through idle, walk, stoop, hits and defeat. The new beak is longer, so the hero stands about 18 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Gale Chimera (ART-62)
+
+[Phone sequence](../../rig/reviews/art-62.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The body sinks back while the neck coils and the wings haul up. Then the wings slam down, the neck whips out and the skull hooks both tusks through the hero, with a shorter toss after.
+
+Each leg is a chain that starts at its paw, and the body rides on the near foreleg. The [pose script](../../rig/characters/gale_chimera/source/pose.py) solves every leg from the sole up, as for the Iron Boar, and the body no longer hops during its pounce. The lightAttacks scenario checks the soles, the hip sockets, the wings rising and beating, the neck coiling and whipping out, and that nothing sinks below the paws, through idle, walk, strike, hits and defeat. The feet do not step while it walks in, and they slide with the pounce. The tusks reach further, so the hero stands about 15 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
