@@ -453,7 +453,7 @@ function fireMove(id,L,landing=false){
 }
 // Foes pay more the more road the hero walked to reach them, or a short weapon, which meets fewer foes per km, falls far behind
 // in level (BUG-28). The road is averaged over about ROAD_FOES kills, so one gap between waves does not make one foe worth a fortune.
-const ROAD_PER_FOE=3.4,ROAD_XP_MAX=3,ROAD_FOES=20; // metres per foe that pay plain XP: what a long weapon walks. A maximum of 1 turns this off
+const ROAD_PER_FOE=4.5,ROAD_XP_MAX=3,ROAD_FOES=20; // metres per foe that pay plain XP: what a long weapon walks. A maximum of 1 turns this off
 function roadXp(e){
   if(practice)return 1;
   const walked=G.dist-G.roadFrom;G.roadFrom=G.dist;
