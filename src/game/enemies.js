@@ -229,7 +229,7 @@ function chapterRow(at){
   const n=Math.min(CHAPTER_BLOCKS-1,Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK));
   return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n]));
 }
-// World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). First road only, ranks keep the plain gate.
+// World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). W5 is meant to stop a hero who never dodges (owner, BUG-37). First road only, ranks keep the plain gate.
 const WORLD_TUNE={W1:[.5,6],W2:[.8,6],W3:[.39,7.15],W4:[.3,9.1],W5:[.62,16.8]};
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
 const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins

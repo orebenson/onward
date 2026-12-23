@@ -891,6 +891,18 @@ BUG-36 (2026-12-23, the agent's choice). Twelve heroes of each profile, saved 10
 - **Not quite gone.** Walking on from 30.9 to 35.1 km in one run, 1 of 36 `person` fights was still lost 12 times in a row, at Eternal King. `half` and `mash` never lost more than twice in a row anywhere in that run.
 - **Abyssal One cannot meet the target with fixed numbers.** `person` arrives about 180 levels above `half` and `mash`, with as much HP, and kills three times as fast. At 1.3 x damage `person` still wins 92% first time, `half` 8% and `mash` never. At 1.8 x `person` reaches a median of 2. With a Leech cap of 3 or 5% for this boss, `mash` never won, even at 0.8 x damage. The choice left is the owner's, in BUG-37.
 
+BUG-37 (2026-12-23). The owner chose to make Abyssal One harder and to let a hero who never dodges fail. It is now 0.62 x health and 16.8 x damage, was 0.7 x 8 (values chosen by the agent). "Stuck" means lost 12 times in a row:
+
+| Profile | Saved at 34.9 km: first-try wins, median, stuck | Walked on from 30.9 km: first-try wins, median, stuck | Seconds to win |
+|---|---|---|---|
+| `person` | 38%, 2, 3 of 60 | 26%, 3, 1 of 35 | 11 |
+| `half` | 6%, over 12, 31 of 54 | 3%, over 12, 20 of 36 | 32 |
+| `mash` | never, 51 of 51 | never, 36 of 36 | none |
+
+- **`half` pays too.** It kills three times as slowly, so it must dodge more blows in a row. Even at 11.6 x damage 24 of 54 were stuck, while `person` won 75% first time.
+- **Not more damage.** At 24 x damage and 0.49 x health `person` was stuck in 6 of 60 fights.
+- **Eternal King** still trapped `person` in 1 of 36 fights on the same walk. Nothing changed there.
+
 ### Regen in fights
 
 GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
