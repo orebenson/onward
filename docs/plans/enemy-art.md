@@ -467,7 +467,7 @@ The near foot is the root and carries the pelvis. The [pose script](../../rig/ch
 
 The near foot is the root and carries the trunk. The [pose script](../../rig/characters/sunbreaker/source/pose.py) solves the maul arm from the shoulder to the grip. The lightAttacks scenario checks the soles, the hip sockets, the doors, the maul on the beat, its reach and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while he walks in. Raising the health bar over the sun plate needed `height` 4.165 to keep his size. Health, damage and timing are unchanged. Frame cost was not measured.
 
-#### Dusk Wyrm (ART-72)
+### Dusk Wyrm (ART-72)
 
 [Phone sequence](../../rig/reviews/art-72.png) · Rest, three stages of the wind-up, contact, four of recovery, three of the talon rake, then a hit and the defeat. The cyan line is the ground. Motion only: every part image and pivot is unchanged. The head, wings, tail and talons now ride the chest and the jaw rides the head. The wyrm rears in two hitches with its wings hauled up and its jaw gaping, then the head whips down, the jaw shuts and the wings slam, with a shorter snap after.
 
