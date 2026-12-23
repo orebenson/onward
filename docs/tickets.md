@@ -41,7 +41,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- None.
+- Owner, 2026-12-23, from a dev tester at 30 km: "He has 101000 health and isnt even threatened by anthing". The tester is level 1380; saved bot heroes won the chapter at level 444–589.
 
 ## Workflow queue
 
