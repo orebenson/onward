@@ -1241,7 +1241,7 @@ async function oldSaves(page,base){
       const now=JSON.parse(localStorage.getItem(KEY)),lost=[];
       const same=(name,a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))lost.push(`${name} ${JSON.stringify(b)} became ${JSON.stringify(a)}`)};
       for(const k of ["lvl","xp"])same(k,now[k],old[k]);
-      for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
+      for(const k of ["openingKills","graves","graveId","backup","rank"])if(k in old)same(k,now[k],old[k]);
       // A reload steps back to just before a boss that still stands (safeDist).
       const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
       if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
