@@ -41,7 +41,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- None.
+- 2026-12-23, after a playtest: "we need a health regen skill (a balanced one) and death should only take you back 200m not 250"
 
 ## Workflow queue
 
