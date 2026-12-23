@@ -73,15 +73,12 @@ const RigDetail=(()=>{
     ];
     if(id==="abyss_leviathan")mounts[id].push(["coil","plate",key,56,158,21,.7,5,14,3,-9,0]);
   }
-  for(const id of ["amber_stag","frost_harrow"]){
-    const key=id==="amber_stag"?"brass":"ice";
-    mounts[id]=[
-      ["elytra","plate",key,41,106,62,.85,4,11,-9,-4,.04],
-      ["elytra","plate",key,53,125,69,.65,4,11,-9,-6,.02],
-      ["pronotum","horn",key,103,55,134,.74,3,12,1,12,-.05],
-      [id==="amber_stag"?"near_jaw":"pincer","plate",key,167,132,-52,.7,3,10,-11,7,-.05]
-    ];
-  }
+  mounts.frost_harrow=[
+    ["elytra","plate","ice",41,106,62,.85,4,11,-9,-4,.04],
+    ["elytra","plate","ice",53,125,69,.65,4,11,-9,-6,.02],
+    ["pronotum","horn","ice",103,55,134,.74,3,12,1,12,-.05],
+    ["pincer","plate","ice",167,132,-52,.7,3,10,-11,7,-.05]
+  ];
   for(const id of ["storm_roc","gale_chimera","blood_harbinger"]){
     const key={storm_roc:"silver",gale_chimera:"ice",blood_harbinger:"dusk"}[id];
     mounts[id]=[
