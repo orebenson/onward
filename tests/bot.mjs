@@ -5277,13 +5277,14 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,scale=null}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
   if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e}}
   // Own random stream, so the bot's choices never shift the game's rolls. One choice per attack.
-  let policy=17;const picks=new Map();
+  // A saved hero starts it at its own place: from 17 only 1 of the first 25 rolls is a miss, so every first fight was a lucky one (BUG-29).
+  let policy=17+(resumed?luck*104729:0);const picks=new Map();
   const willDodge=key=>{
     if(!picks.has(key)){policy=(Math.imul(policy,1664525)+1013904223)>>>0;picks.set(key,policy/2**32<odds)}
     return picks.get(key);
@@ -5402,8 +5403,10 @@ async function regions(page,base){
     if(!saved.length||saved.length<want)throw Error("Only "+saved.length+" saved "+name+" heroes, wanted "+want);
     return saved.slice(0,want);
   };
+  // REGION_REPEATS fights each saved hero's boss that many times with other luck: one fight says little.
+  const repeats=loaded?Number(process.env.REGION_REPEATS??1):1;
   // REGION_SEED_FROM starts the seeds higher, for heroes.mjs to try new ones.
-  const first=Number(process.env.REGION_SEED_FROM??1),jobs=scales.flatMap(s=>names.flatMap(name=>heroes(name).map(seed=>({name,seed:loaded?seed:seed+first-1,...s})))),runs=[];
+  const first=Number(process.env.REGION_SEED_FROM??1),jobs=scales.flatMap(s=>names.flatMap(name=>heroes(name).map(seed=>({name,seed:loaded?seed:seed+first-1,...s})))).flatMap(j=>Array.from({length:repeats},(_,again)=>({...j,luck:j.seed+1000*again}))),runs=[];
   if(REGION_SAVE)writeFileSync(REGION_SAVE,"{}");
   await Promise.all(Array.from({length:availableParallelism()},async()=>{
     for(let job;job=jobs.shift();){
@@ -5413,7 +5416,7 @@ async function regions(page,base){
       // A broken page only shows as a timeout here, so every failure carries what the page itself said.
       const failed=why=>Error(job.name+" seed "+job.seed+": "+[...errors,...why].join(" | "));
       try {
-      await tab.addInitScript(install,job.seed*7919+17);
+      await tab.addInitScript(install,job.luck*7919+17);
       await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
       const ready=()=>tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
       await ready();
@@ -5425,7 +5428,7 @@ async function regions(page,base){
         await tab.evaluate(()=>Promise.all(Object.values(S.look).filter(Boolean).map(rigLoad)));
       }
       if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
-      const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,scale:job.scale});
+      const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,luck:job.luck,scale:job.scale});
       if(REGION_SAVE&&run.stop==="end"){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
       delete job.scale;
       if(errors.length)throw failed([]);
