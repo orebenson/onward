@@ -253,7 +253,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
   | 10 km | Thunder Revenant | Storm | Stone fists conduct three bolts around a skeletal core. |
   | 10.5 km | Rift Manticore | Phantom Barrage | A scorpion tail curls over snapping dragon jaws. |
   | 11 km | Sunbreaker | Last Stand | A cyclops braces behind a shield and swings an axe. |
-  | 11.5 km | Abyss Leviathan | Black Hole | A coiled serpent sweeps its claw under a raised fin. |
+  | 11.5 km | Abyss Leviathan | Black Hole | A finned deep-sea serpent coils its neck, opens its jaws and snaps them shut on the hero. |
   | 12 km | Frost Harrow | Guillotine | Beetle legs support a raptor and its shearing pincer. |
   | 12.5 km | Blood Harbinger | Blood Rite | A winged skull dives and heals 5% on a successful cast. |
   | 13 km | Tempest Hydra | Tempest | Two separate necks open their jaws in a double strike. |
