@@ -55,7 +55,7 @@ def finger(side, i, x, w, pal):
 
 # ---- Legs: bare bone, the near shin still in its iron greave ----
 LEGS = {'far': ((82, 137), (110, 148), (94, 173)), 'near': ((55, 138), (82, 149), (56, 173))}
-ARMS = {'far': ((136, 90), (178, 115), (195, 147)), 'near': ((108, 86), (117, 126), (148, 145))}
+ARMS = {'far': ((136, 90), (187, 107), (195, 147)), 'near': ((108, 86), (113, 128), (148, 145))}
 for k, (hip, knee, ankle) in LEGS.items():
     near, pal = k == 'near', bone if k == 'near' else far_bone
     x, y = ankle
@@ -160,6 +160,7 @@ block(p, [f(9, -18), f(17, -20), f(18, 0), f(17, 19), f(9, 17), f(10, 0)], brass
 rivet(p, *f(26, -7)); rivet(p, *f(26, 7))
 p = part('upper_near', *a, 'ribcage')
 longbone(p, a, b, 12, 21, bone)
+p = part('pauldron', 104, 82, 'ribcage')
 p.cel(cat([(86, 82, 1), (94, 69), (108, 65), (121, 71), (128, 85, 1), (117, 92, 1), (108, 100, 1), (96, 93, 1)]), iron, 4, 3.4, 3.2)
 block(p, [(84, 80), (97, 88), (108, 94), (118, 86), (130, 82), (127, 93), (109, 106), (92, 96)], brass, 2.8, 2.6, 2.4)
 rivet(p, 107, 78, 3)
@@ -167,7 +168,7 @@ rivet(p, 107, 78, 3)
 if __name__ == '__main__':
     fingers = lambda s: [f'{n}{i}_{s}' for i in range(3) for n in ('tip', 'finger')]
     order = ['upper_far', *fingers('far'), 'hand_far', 'lower_far', 'foot_far', 'shin_far', 'thigh_far', 'lumbar', 'pelvis', 'foot_near', 'shin_near', 'thigh_near',
-             'neck', 'ribcage', 'rib_4', 'rib_3', 'rib_2', 'rib_1', 'mandible', 'skull', *fingers('near'), 'lower_near', 'gauntlet', 'upper_near']
+             'neck', 'ribcage', 'rib_4', 'rib_3', 'rib_2', 'rib_1', 'mandible', 'skull', *fingers('near'), 'lower_near', 'gauntlet', 'upper_near', 'pauldron']
     rig = publish(root, parts.values(), order)
     if not rig['close']:
         del rig['close']

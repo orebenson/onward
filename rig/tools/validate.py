@@ -360,7 +360,7 @@ anatomy={
  'sky_manta':{'far_fin','far_fin_1','far_fin_2','tail','tail_1','tail_2','tail_3','keel','disc','head','jaw','horn','horn_far','lure','lure_1','lure_2','lure_3','wing','wing_1','wing_2'},
  'dune_serpent':{'tail','tail_1','tail_2','tail_3','coil','rim','loop','neck','neck_1','neck_2','hood','hood_1','hood_2','hood_3','hood_4','veil','veil_1','head','jaw','tongue','gland','horn','horn_far'},
  'reef_tyrant':{'coral','carapace','jaw','jaw_1','eye','eye_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in 'abcd'}|{n+k for n in ('arm','wrist','claw','finger') for k in ('','_1')},
- 'bone_colossus':{'pelvis','lumbar','ribcage','neck','skull','mandible','gauntlet','hand_far'}|{f'rib_{i}' for i in range(1,5)}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','finger0','finger1','finger2','tip0','tip1','tip2') for k in ('near','far')},
+ 'bone_colossus':{'pelvis','lumbar','ribcage','neck','skull','mandible','gauntlet','pauldron','hand_far'}|{f'rib_{i}' for i in range(1,5)}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','finger0','finger1','finger2','tip0','tip1','tip2') for k in ('near','far')},
  'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout', 'jaw']),
  'iron_boar':{'trunk','tail','mane','mane_far','mane_back','flank','head','ear','ear_far','jaw','tusk','tusk_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'amber_stag':{'trunk','wing','case_near','case_far','pronotum','head','jaw_near','jaw_far','antenna','antenna_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('back','centre','front','hind','mid','fore')},

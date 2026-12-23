@@ -168,7 +168,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
 | Dune Serpent | Rebuilt | [Two scaled loops, ribbed hood, venom glands and a hinged jaw](#dune-serpent-art-53) | ART-53 |
 | Reef Tyrant | Rebuilt | [Lapped spined shell, coral and barnacles, hinged claws and planted jointed legs](#reef-tyrant-art-54) | ART-54 |
-| Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
+| Bone Colossus | Rebuilt | [Hunched skeleton with a stapled skull, spurred vertebrae, loose ribs and finger bones out of a riveted gauntlet](#bone-colossus-art-55) | ART-55 |
 | Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
 | Iron Boar | Rebuilt | [Lapped bristle rows, riveted face irons, ringed tusks on a hinged jaw and planted split hooves](#iron-boar-art-57) | ART-57 |
 | Amber Stag | Rebuilt | [Hinged amber wing cases with a trapped fern and ant, opposed toothed jaws and six planted jointed legs](#amber-stag-art-58) | ART-58 |
@@ -442,3 +442,9 @@ The feet do not step while it walks in. The new head is longer, so the hero stan
 [Phone sequence](../../rig/reviews/art-40.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near fingers dig in and the sheets of rock rear back one after another while the front fist climbs overhead, opens and clenches. It drops on the beat. Its fingers then lift in turn as the ground wave leaves them, and the jolt runs back up through the sheets to the stump.
 
 The near foot is the root and carries the trunk. The [pose script](../../rig/characters/ogre_brute/source/pose.py) solves both arms from the shoulder to a level fist, and the body no longer hops during its slam. The lightAttacks scenario checks the soles, the hip sockets, the planted fists, the drop on the beat, the finger wave and that nothing sinks below the feet, through idle, walk, slam, hits and defeat. The feet do not step while it walks in. Size, reach, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Bone Colossus (ART-55)
+
+[Phone sequence](../../rig/reviews/art-55.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The bare far hand digs in and the spine rears back one length after another while the gauntlet climbs over the skull and its finger bones clench. It opens as it falls and lands flat on the beat. The jolt then lifts its fingers in turn, ripples up the loose ribs and rattles the jaw. In defeat the knees fold and the skull nods down onto the gauntlet.
+
+The near foot is the root and carries the pelvis. The [pose script](../../rig/characters/bone_colossus/source/pose.py) solves both arms from the shoulder to a level hand, and the body no longer hops during its slam. The lightAttacks scenario checks the soles, the hip sockets, the planted hands, the drop on the beat, the finger ripple and that nothing sinks below the feet, through idle, walk, slam, hits and defeat. The feet do not step while it walks in. Size, reach, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
