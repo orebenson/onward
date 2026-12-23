@@ -2,6 +2,7 @@
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile, readFileSync, existsSync, realpathSync, mkdirSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, dirname } from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -5004,10 +5005,11 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,scale=null}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
-  check(!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
+  check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
+  if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e}}
   // Own random stream, so the bot's choices never shift the game's rolls. One choice per attack.
   let policy=17;const picks=new Map();
   const willDodge=key=>{
@@ -5073,7 +5075,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
   mark();
   let frame=0;
-  for(;frame<30*60*minutes&&G.dist<end&&since<stuck;frame++){
+  // A boss met just short of the goal is still fought out, or its result would be missing.
+  for(;frame<30*60*minutes&&(G.dist<end||fight&&fight.won===undefined)&&since<stuck;frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
       seen.add(e);
@@ -5098,7 +5101,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     while(G.dist>=marks.length*BAND)mark();
   }
   for(const f of bosses){delete f.start;delete f.foe}
-  return {best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
+  save();
+  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
@@ -5108,25 +5112,48 @@ const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfec
 async function regions(page,base){
   const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:Number(process.env.REGION_SEEDS??12)},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
-  const jobs=names.flatMap(name=>seeds.map(seed=>({name,seed}))),runs=[];
-  await Promise.all(Array.from({length:3},async()=>{
+  // Balance shortcuts: REGION_SAVE keeps each hero where its run ended, REGION_LOAD starts from those heroes and
+  // REGION_SWEEP tries several boss strengths (health x damage) on them in one go.
+  const {REGION_SAVE,REGION_LOAD,REGION_SWEEP}=process.env,saves={},loaded=REGION_LOAD&&JSON.parse(readFileSync(REGION_LOAD));
+  if(REGION_SWEEP&&!loaded)throw Error("REGION_SWEEP needs REGION_LOAD");
+  const scales=REGION_SWEEP?REGION_SWEEP.split(",").map(s=>({sweep:s,scale:s.split("x").map(Number)})):[{}];
+  if(scales.some(s=>s.scale&&!(s.scale.length===2&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage pairs, like 1x1,1.2x1");
+  const jobs=scales.flatMap(s=>names.flatMap(name=>seeds.map(seed=>({name,seed,...s})))),runs=[];
+  if(loaded)for(const {name,seed} of jobs)if(!loaded[name+"|"+seed])throw Error("No saved hero for "+name+" seed "+seed);
+  await Promise.all(Array.from({length:availableParallelism()},async()=>{
     for(let job;job=jobs.shift();){
       // A separate context per run: localStorage is shared between the pages of one.
       const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true}),tab=await context.newPage();
       const errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
       await tab.addInitScript(install,job.seed*7919+17);
       await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
-      await tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+      const ready=()=>tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+      await ready();
+      if(loaded){
+        await tab.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},loaded[job.name+"|"+job.seed]);
+        await tab.reload({waitUntil:"domcontentloaded",timeout:60000});
+        await ready();
+      }
       if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
-      const run=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits});
+      const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,scale:job.scale});
+      if(REGION_SAVE){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
+      delete job.scale;
       if(errors.length)throw Error(job.name+" seed "+job.seed+": "+errors[0]);
       runs.push({...job,...run});
-      console.error(`${job.name} seed ${job.seed}: ${run.stop} at ${run.best} m, level ${run.lvl}, ${run.falls.length} deaths, ${run.min} min`);
+      console.error(`${job.name} seed ${job.seed}${job.sweep?" at "+job.sweep:""}: ${run.stop} at ${run.best} m, level ${run.lvl}, ${run.falls.length} deaths, ${run.min} min`);
       if(process.env.REGION_RAW)writeFileSync(process.env.REGION_RAW,JSON.stringify(runs));
       await context.close();
     }
   }));
   const mid=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null},round=x=>x===null?null:+x.toPrecision(3);
+  // A resumed run is only about the bosses it met.
+  if(loaded)return Object.fromEntries(scales.flatMap(({sweep="1x1"})=>names.map(name=>{
+    const all=runs.filter(r=>r.name===name&&(r.sweep??"1x1")===sweep),ats=[...new Set(all.flatMap(r=>r.bosses.map(f=>f.at)))];
+    return [name+" "+sweep,Object.fromEntries(ats.map(at=>{
+      const met=all.map(r=>r.bosses.filter(f=>f.at===at)).filter(f=>f.length),won=met.filter(f=>f.some(x=>x.won));
+      return [at,{runs:met.length,firstTry:met.filter(f=>f[0].won).length,beaten:won.length,tries:mid(won.map(f=>f.findIndex(x=>x.won)+1))}];
+    }))];
+  })));
   return Object.fromEntries(names.map(name=>{
     const all=runs.filter(r=>r.name===name),far=Math.max(...all.map(r=>r.marks.length));
     const rows=Array.from({length:far},(_,i)=>{

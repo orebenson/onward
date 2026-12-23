@@ -28,6 +28,7 @@ Read `distance` as the distance before respawn and `firstDeath` as absent for a 
 - `REGION_SEEDS=40` sets the seeds per hero.
 - `REGION_PROFILES=person` adds a human-like hero, off by default: 0.2 to 0.4 s reaction to the attack-bar flash, a quarter of the flashes missed, four taps a second, points spread over the basic stats and, once those are full, over every open one. Tune first-time difficulty with it.
 - `REGION_RAW=/tmp/regions.json` saves every run as it finishes. Each run lists the gear it picked up (`gear`) and each death with its killer and the foes in play (`falls`), and `region_report.py` prints how many new pieces each 500 m gave.
+- Tune a boss without replaying the road. `REGION_END=21900 REGION_SAVE=h.json` keeps each hero just short of it, then `REGION_LOAD=h.json REGION_END=22100 REGION_SWEEP=1x1,1.2x1,1.2x1.1` fights it at each health x damage factor and reports first-try wins and tries. Save again after changing anything before that metre. Heavy blows that take a share of max HP ignore the damage factor. Confirm the chosen value with one full 12-seed run.
 - `REGION_TRIAL=1` plays the proposed region table instead of the game's stats. It replaces the enemy, pool and boss functions in the test page only. Past 25 km it hands over to the real World boss chapter, so `REGION_END=35600` tests that on the finished road. The game never reads the table.
 
 All four heroes to 25 km take about 10 minutes, so run it in the background. For the gentle test compare `kill` (seconds to kill an ordinary foe) on both sides of a region boundary.
