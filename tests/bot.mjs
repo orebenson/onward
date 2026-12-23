@@ -4453,7 +4453,13 @@ async function freshRun({name,fast}){
   };
   out.misses={};const judge=settle;
   settle=(e,mark,strike)=>{judge(e,mark,strike);if(e.result?.outcome==="miss"){const k=e.rig+(e.rank?"+rank":"");out.misses[k]=(out.misses[k]||0)+1}};
-  for(let frame=0;frame<30*(shots?1500:900)&&!G.dead&&G.dist<2200;frame++){
+  // A stall is a minute with no new ground and no foe hurt. A slow run is not one: a giant sword's reach draws in twice the foes.
+  let far=0,foeHp=0,gained=0;
+  for(let frame=0;frame<30*1500&&!G.dead&&G.dist<2200;frame++){
+    const hp=G.enemies.reduce((sum,e)=>sum+Math.max(0,e.hp),0);
+    if(G.dist>=far+1||hp<foeHp)gained=frame;
+    far=Math.max(far,Math.floor(G.dist));foeHp=hp;
+    check(frame-gained<30*60,"Campaign stalled at "+far+" m");
     if(points&&free()){
       const id=S.stats.str<=S.stats.vit?"str":"vit";
       if(step(id,1))out.points++;
@@ -4494,7 +4500,7 @@ async function freshRun({name,fast}){
   }
   out.distance=out.firstDeath??Math.floor(G.dist);
   out.level=S.lvl;
-  check(G.dead||G.dist>=2200,"Campaign stalled");
+  check(G.dead||G.dist>=2200,"Out of time at "+out.distance+" m");
   check(!!out.points===points&&(!out.swaps||gear)&&(!out.avoided||dodge),"Profile changed");
   return out;
 }
