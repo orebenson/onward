@@ -1,192 +1,720 @@
 {
-  "id": "sunbreaker",
-  "enemy": "big",
-  "bones": {
-    "standard": [
-      72,
-      132
-    ],
-    "foot_far": [
-      128,
-      154
-    ],
-    "foot_near": [
-      79,
-      154
-    ],
-    "axe_arm": [
-      141,
-      122
-    ],
-    "cuirass": [
-      105,
-      137
-    ],
-    "cyclops": [
-      109,
-      102
-    ],
-    "spiked_guard": [
-      77,
-      119
-    ]
-  },
-  "parts": {
-    "standard": {
-      "bone": "standard",
-      "size": [
-        75,
-        139
-      ],
-      "anchor": [
-        43,
-        127
-      ],
-      "rotation": 0
-    },
-    "foot_far": {
-      "bone": "foot_far",
-      "size": [
-        51,
-        47
-      ],
-      "anchor": [
-        24,
-        11
-      ],
-      "rotation": 0
-    },
-    "foot_near": {
-      "bone": "foot_near",
-      "size": [
-        51,
-        47
-      ],
-      "anchor": [
-        24,
-        11
-      ],
-      "rotation": 0
-    },
-    "axe_arm": {
-      "bone": "axe_arm",
-      "size": [
-        89,
-        117
-      ],
-      "anchor": [
-        14,
-        79
-      ],
-      "rotation": 0
-    },
-    "cuirass": {
-      "bone": "cuirass",
-      "size": [
-        103,
-        75
-      ],
-      "anchor": [
-        49,
-        39
-      ],
-      "rotation": 0
-    },
-    "cyclops": {
-      "bone": "cyclops",
-      "size": [
-        126,
-        121
-      ],
-      "anchor": [
-        63,
-        83
-      ],
-      "rotation": 0
-    },
-    "spiked_guard": {
-      "bone": "spiked_guard",
-      "size": [
-        65,
-        107
-      ],
-      "anchor": [
-        50,
-        43
-      ],
-      "rotation": 0
-    }
-  },
-  "motion": {
-    "standard": [
-      2,
-      6,
-      -9
-    ],
-    "foot_far": [
-      0,
-      13,
-      0
-    ],
-    "foot_near": [
-      0,
-      -13,
-      0
-    ],
-    "axe_arm": [
-      2,
-      8,
-      77
-    ],
-    "cuirass": [
-      1,
-      4,
-      6
-    ],
-    "cyclops": [
-      3,
-      -5,
-      10
-    ],
-    "spiked_guard": [
-      -2,
-      -12,
-      -14
-    ]
-  },
-  "prepare": {
-    "standard": 10,
-    "foot_far": 0,
-    "foot_near": 0,
-    "axe_arm": -13,
-    "cuirass": 0,
-    "cyclops": -12,
-    "spiked_guard": 13
-  },
-  "draw_order": [
-    "standard",
-    "foot_far",
-    "foot_near",
-    "axe_arm",
-    "cuirass",
-    "cyclops",
-    "spiked_guard"
+ "id": "sunbreaker",
+ "enemy": "big",
+ "bones": {
+  "halo": [
+   110,
+   44
   ],
-  "combat": {
-    "region": 2,
-    "family": "sunbreaker",
-    "unlock": 3000,
-    "scale": 1.25,
-    "health": 1.22,
-    "speed": 1.08,
-    "windup": 0.89,
-    "recovery": 0.56,
-    "cooldown": 1.24,
-    "power": 1.48,
-    "frontExtent": 122,
-    "style": "block",
-    "secondMove": "chop",
-    "signature": "laststand",
-    "airborne": false
+  "foot_far": [
+   134,
+   169
+  ],
+  "shin_far": [
+   134,
+   169
+  ],
+  "thigh_far": [
+   147,
+   153
+  ],
+  "foot_near": [
+   80,
+   169
+  ],
+  "shin_near": [
+   80,
+   169
+  ],
+  "thigh_near": [
+   99,
+   153
+  ],
+  "trunk": [
+   86,
+   136
+  ],
+  "tasset_far": [
+   141,
+   136
+  ],
+  "tasset_near": [
+   78,
+   136
+  ],
+  "apron": [
+   111,
+   138
+  ],
+  "belt": [
+   110,
+   132
+  ],
+  "chest": [
+   108,
+   124
+  ],
+  "fire": [
+   117,
+   127
+  ],
+  "door_near": [
+   93,
+   125
+  ],
+  "door_far": [
+   141,
+   125
+  ],
+  "upper_far": [
+   150,
+   88
+  ],
+  "pauldron_far": [
+   150,
+   80
+  ],
+  "head": [
+   118,
+   66
+  ],
+  "brow": [
+   116,
+   34
+  ],
+  "jaw": [
+   114,
+   60
+  ],
+  "lower_far": [
+   169,
+   127
+  ],
+  "maul": [
+   193,
+   140
+  ],
+  "grip": [
+   193,
+   140
+  ],
+  "fist": [
+   44,
+   146
+  ],
+  "lower_near": [
+   36,
+   118
+  ],
+  "upper_near": [
+   64,
+   90
+  ],
+  "cop": [
+   36,
+   118
+  ],
+  "lames": [
+   68,
+   92
+  ],
+  "crust": [
+   66,
+   82
+  ]
+ },
+ "parts": {
+  "halo": {
+   "bone": "halo",
+   "size": [
+    100,
+    70
+   ],
+   "anchor": [
+    50,
+    55
+   ],
+   "rotation": 0
+  },
+  "foot_far": {
+   "bone": "foot_far",
+   "size": [
+    48,
+    28
+   ],
+   "anchor": [
+    18,
+    7
+   ],
+   "rotation": 0
+  },
+  "shin_far": {
+   "bone": "shin_far",
+   "size": [
+    42,
+    30
+   ],
+   "anchor": [
+    17,
+    24
+   ],
+   "rotation": 0
+  },
+  "thigh_far": {
+   "bone": "thigh_far",
+   "size": [
+    47,
+    36
+   ],
+   "anchor": [
+    32,
+    27
+   ],
+   "rotation": 0
+  },
+  "foot_near": {
+   "bone": "foot_near",
+   "size": [
+    48,
+    28
+   ],
+   "anchor": [
+    18,
+    7
+   ],
+   "rotation": 0
+  },
+  "shin_near": {
+   "bone": "shin_near",
+   "size": [
+    48,
+    30
+   ],
+   "anchor": [
+    17,
+    24
+   ],
+   "rotation": 0
+  },
+  "thigh_near": {
+   "bone": "thigh_near",
+   "size": [
+    45,
+    36
+   ],
+   "anchor": [
+    30,
+    27
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    94,
+    36
+   ],
+   "anchor": [
+    24,
+    18
+   ],
+   "rotation": 0
+  },
+  "tasset_far": {
+   "bone": "tasset_far",
+   "size": [
+    37,
+    42
+   ],
+   "anchor": [
+    19,
+    8
+   ],
+   "rotation": 0
+  },
+  "tasset_near": {
+   "bone": "tasset_near",
+   "size": [
+    43,
+    42
+   ],
+   "anchor": [
+    22,
+    8
+   ],
+   "rotation": 0
+  },
+  "apron": {
+   "bone": "apron",
+   "size": [
+    35,
+    46
+   ],
+   "anchor": [
+    17,
+    8
+   ],
+   "rotation": 0
+  },
+  "belt": {
+   "bone": "belt",
+   "size": [
+    96,
+    22
+   ],
+   "anchor": [
+    48,
+    10
+   ],
+   "rotation": 0
+  },
+  "chest": {
+   "bone": "chest",
+   "size": [
+    106,
+    77
+   ],
+   "anchor": [
+    49,
+    68
+   ],
+   "rotation": 0
+  },
+  "fire": {
+   "bone": "fire",
+   "size": [
+    50,
+    48
+   ],
+   "anchor": [
+    25,
+    46
+   ],
+   "rotation": 0
+  },
+  "door_near": {
+   "bone": "door_near",
+   "size": [
+    32,
+    55
+   ],
+   "anchor": [
+    5,
+    50
+   ],
+   "rotation": 0
+  },
+  "door_far": {
+   "bone": "door_far",
+   "size": [
+    32,
+    55
+   ],
+   "anchor": [
+    27,
+    50
+   ],
+   "rotation": 0
+  },
+  "upper_far": {
+   "bone": "upper_far",
+   "size": [
+    48,
+    62
+   ],
+   "anchor": [
+    16,
+    13
+   ],
+   "rotation": 0
+  },
+  "pauldron_far": {
+   "bone": "pauldron_far",
+   "size": [
+    45,
+    52
+   ],
+   "anchor": [
+    16,
+    29
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    53,
+    56
+   ],
+   "anchor": [
+    19,
+    54
+   ],
+   "rotation": 0
+  },
+  "brow": {
+   "bone": "brow",
+   "size": [
+    60,
+    28
+   ],
+   "anchor": [
+    21,
+    12
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    56,
+    38
+   ],
+   "anchor": [
+    16,
+    10
+   ],
+   "rotation": 0
+  },
+  "lower_far": {
+   "bone": "lower_far",
+   "size": [
+    46,
+    39
+   ],
+   "anchor": [
+    14,
+    14
+   ],
+   "rotation": 0
+  },
+  "maul": {
+   "bone": "maul",
+   "size": [
+    80,
+    159
+   ],
+   "anchor": [
+    38,
+    109
+   ],
+   "rotation": 0
+  },
+  "grip": {
+   "bone": "grip",
+   "size": [
+    28,
+    38
+   ],
+   "anchor": [
+    15,
+    19
+   ],
+   "rotation": 0
+  },
+  "fist": {
+   "bone": "fist",
+   "size": [
+    48,
+    41
+   ],
+   "anchor": [
+    24,
+    6
+   ],
+   "rotation": 0
+  },
+  "lower_near": {
+   "bone": "lower_near",
+   "size": [
+    46,
+    48
+   ],
+   "anchor": [
+    19,
+    12
+   ],
+   "rotation": 0
+  },
+  "upper_near": {
+   "bone": "upper_near",
+   "size": [
+    60,
+    58
+   ],
+   "anchor": [
+    41,
+    19
+   ],
+   "rotation": 0
+  },
+  "cop": {
+   "bone": "cop",
+   "size": [
+    36,
+    28
+   ],
+   "anchor": [
+    19,
+    15
+   ],
+   "rotation": 0
+  },
+  "lames": {
+   "bone": "lames",
+   "size": [
+    69,
+    43
+   ],
+   "anchor": [
+    42,
+    16
+   ],
+   "rotation": 0
+  },
+  "crust": {
+   "bone": "crust",
+   "size": [
+    72,
+    68
+   ],
+   "anchor": [
+    40,
+    50
+   ],
+   "rotation": 0
   }
+ },
+ "motion": {
+  "halo": [
+   0,
+   0,
+   0
+  ],
+  "foot_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_far": [
+   0,
+   0,
+   0
+  ],
+  "thigh_far": [
+   0,
+   0,
+   0
+  ],
+  "foot_near": [
+   0,
+   0,
+   0
+  ],
+  "shin_near": [
+   0,
+   0,
+   0
+  ],
+  "thigh_near": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "tasset_far": [
+   0,
+   0,
+   0
+  ],
+  "tasset_near": [
+   0,
+   0,
+   0
+  ],
+  "apron": [
+   0,
+   0,
+   0
+  ],
+  "belt": [
+   0,
+   0,
+   0
+  ],
+  "chest": [
+   0,
+   0,
+   0
+  ],
+  "fire": [
+   0,
+   0,
+   0
+  ],
+  "door_near": [
+   0,
+   0,
+   0
+  ],
+  "door_far": [
+   0,
+   0,
+   0
+  ],
+  "upper_far": [
+   0,
+   0,
+   0
+  ],
+  "pauldron_far": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "brow": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "lower_far": [
+   0,
+   0,
+   0
+  ],
+  "maul": [
+   0,
+   0,
+   0
+  ],
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "fist": [
+   0,
+   0,
+   0
+  ],
+  "lower_near": [
+   0,
+   0,
+   0
+  ],
+  "upper_near": [
+   0,
+   0,
+   0
+  ],
+  "cop": [
+   0,
+   0,
+   0
+  ],
+  "lames": [
+   0,
+   0,
+   0
+  ],
+  "crust": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {},
+ "draw_order": [
+  "halo",
+  "foot_far",
+  "shin_far",
+  "thigh_far",
+  "upper_far",
+  "foot_near",
+  "shin_near",
+  "thigh_near",
+  "apron",
+  "trunk",
+  "tasset_far",
+  "tasset_near",
+  "belt",
+  "chest",
+  "fire",
+  "door_far",
+  "door_near",
+  "pauldron_far",
+  "head",
+  "jaw",
+  "brow",
+  "lower_far",
+  "maul",
+  "grip",
+  "upper_near",
+  "lower_near",
+  "fist",
+  "cop",
+  "lames",
+  "crust"
+ ],
+ "combat": {
+  "region": 2,
+  "family": "sunbreaker",
+  "unlock": 3000,
+  "scale": 1.25,
+  "health": 1.22,
+  "speed": 1.08,
+  "windup": 0.89,
+  "recovery": 0.56,
+  "cooldown": 1.24,
+  "power": 1.48,
+  "frontExtent": 122,
+  "style": "block",
+  "secondMove": "chop",
+  "signature": "laststand",
+  "airborne": false
+ },
+ "parents": {
+  "halo": "chest",
+  "shin_far": "foot_far",
+  "thigh_far": "shin_far",
+  "shin_near": "foot_near",
+  "thigh_near": "shin_near",
+  "trunk": "thigh_near",
+  "tasset_far": "trunk",
+  "tasset_near": "trunk",
+  "apron": "trunk",
+  "belt": "trunk",
+  "chest": "trunk",
+  "fire": "chest",
+  "door_near": "chest",
+  "door_far": "chest",
+  "upper_far": "chest",
+  "pauldron_far": "chest",
+  "head": "chest",
+  "brow": "head",
+  "jaw": "head",
+  "lower_far": "upper_far",
+  "maul": "lower_far",
+  "grip": "maul",
+  "fist": "lower_near",
+  "lower_near": "upper_near",
+  "upper_near": "chest",
+  "cop": "lower_near",
+  "lames": "chest",
+  "crust": "lames"
+ }
 }
