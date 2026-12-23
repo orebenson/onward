@@ -237,7 +237,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
-  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-retuned) (BUG-31, chosen by the agent).
+  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31 and BUG-35, chosen by the agent).
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
   - Greater enemies stand by distance: 4–7 km, 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
   - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.
