@@ -375,7 +375,7 @@ anatomy={
  'thunder_revenant':set(['mantle', 'greave_far', 'greave_near', 'chest', 'hammer_fist', 'mandible', 'skull', 'anchor_fist']),
  'rift_manticore':set(['metasoma', 'far_rear', 'far_front', 'carapace', 'near_rear', 'near_front', 'jaw', 'snout']),
  'sunbreaker':set(['standard', 'foot_far', 'foot_near', 'axe_arm', 'cuirass', 'cyclops', 'spiked_guard']),
- 'abyss_leviathan':set(['coil', 'hood', 'jaw', 'fangs', 'sail', 'claw']),
+ 'abyss_leviathan':{'pad','hump','hump_1','hump_2','crest','crest_1','fluke','chest','neck','head','jaw','barbel','fin','fin_far','gill','gill_1','gill_2','gill_far'},
  'frost_harrow':set(['rear_leg', 'middle_leg', 'front_leg', 'elytra', 'pronotum', 'crest', 'pincer']),
  'blood_harbinger':set(['talons', 'plumes', 'chest', 'mandible', 'skull', 'pinion']),
  'tempest_hydra':set(['stride', 'brace', 'breast', 'hood', 'upper_jaw', 'fangs', 'jaw', 'snout']),

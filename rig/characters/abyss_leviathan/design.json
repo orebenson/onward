@@ -1,0 +1,161 @@
+{
+  "source": "8802526deded05a43f2831f5a6fb9b566f27923a44ade878617ef10f7c72afe4",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        -10,
+        4,
+        213,
+        189.8
+      ],
+      "bar": [
+        112,
+        0
+      ],
+      "hit": [
+        213,
+        92
+      ],
+      "core": [
+        116,
+        110
+      ],
+      "low": [
+        198,
+        158
+      ],
+      "look": [
+        172,
+        64
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "cf462b713ed966b054e3499b3a91aa8e1571bdfebf881e474391e074bdea7607",
+      "result": "pass",
+      "notes": "A finned sea serpent. The body arches clear of the ground between a tail pad and the chest, the fluke and dorsal fins are webbed points, gill plumes fan off the nape and a long underslung jaw carries a tall fang and a hanging lure. Two flat bases sit level."
+    },
+    "greyscale": {
+      "render": "d830914364f64888889c99debb9ca946736fb985f3a0d277e06e96efb7deb287",
+      "result": "pass",
+      "notes": "The pale eye, fangs and jaw rim read first against a dark mouth, then the light gill stalks and fin webs, then the banded back over a pale belly."
+    },
+    "full": {
+      "render": "a2396a5e0ae1b742f1768b954f26809ff36af59ec89adf06e229caa8c2b0221b",
+      "result": "pass",
+      "notes": "Lapped muscle bands run into a pleated belly, ribbed webbing hangs between tapering fin rays, three gill slits overlap behind the jaw and glass fangs show pink pulp at the root."
+    },
+    "phone": {
+      "render": "d1166b83a5946b6f64eb24a792e3fd994acf4afe8fea9bafe7702943625fa62f",
+      "result": "pass",
+      "notes": "Eye, brow, fangs, gill plumes, near fin and the open arch stay separate at 96 px."
+    },
+    "before-after": {
+      "render": "f3106a02cdfabeec957034598892ce36afdf7d1e9e391b80d91c55be33a981c8",
+      "result": "pass",
+      "notes": "The cobra hood, single wing, loose claw and round coil are gone. The new one has its own arched body, jaw, gills and webbed fins."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "C1",
+          "what": "Open arch under the body between a flat tail pad and the chest"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Long underslung jaw with a gap behind its front fang and a lure hanging below"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Hooked brow overhangs the lens and lapped plates cover the crown"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Three gill slits overlap behind the jaw hinge, with the plumes rooted under them"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Fin rays grow out of a notched muscle lobe that laps the chest, with webbing slung between them"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Light gill stalks in front, the dark back behind them, and a darker far plume behind the skull"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Smooth pointed fangs with a see-through pale fill against the dark mouth"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Webbing with a dark scalloped rim between thin stiff rays, unlike the lapped bands of the back"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Eye, snout, fangs and lower jaw are whole, with the gill cover leading back to the neck"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Pale fangs and jaw rim stand clear of the dark mouth and face the target"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Separate gill filaments and slits where the old hood was one plain curve"
+        },
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "Banded arch, light organs and a ribbed fluke where the old coil was a flat oval"
+        }
+      ]
+    }
+  }
+}
