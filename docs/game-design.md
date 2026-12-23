@@ -33,6 +33,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Strong builds** may one-hit a region. That is a reward, not a fault.
 - **Buffs** are elite spice only, never the difficulty curve.
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
+- **Abyssal One (owner, 2026-12-23, BUG-37).** Make it harder and keep fixed stats. A hero who dodges should need about 2 tries; one who never dodges cannot pass it. [Numbers](plans/region-rework.md#world-bosses-again).
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
@@ -237,7 +238,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
-  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31, BUG-35 and BUG-36, chosen by the agent).
+  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31 and BUG-35 to BUG-37, chosen by the agent).
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
   - Greater enemies stand by distance: 4–7 km, 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
   - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.
@@ -437,7 +438,6 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 **Region rework** (see the [plan](plans/region-rework.md#region-rework-plan))
 
-- [ ] **Abyssal One (BUG-37).** With fixed stats it is either easy for a human-like hero or unbeatable for one who never dodges. Keep it easy, let heroes who never dodge fail there, or let a World boss weaken a little after each loss? The last would be an exception to fixed stats. Recommended: keep it easy until a hands-on playtest.
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
@@ -451,6 +451,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 **Everything else**
 
 - Endgame tuning after playtests — confirm chapter gates, power budgets, purchase prices, signature guarantee interval and endless difficulty curve against E01 and R11. Scope and controls are decided.
+- **Abyssal One and half-dodgers (BUG-37).** It now stops most heroes who dodge only half the blows, not just those who never dodge. Recommended: keep it. [Numbers](plans/region-rework.md#world-bosses-again).
 
 - [ ] **Improve visual combat and impact.** Develop clearer visual feedback for hits and attacks, including brief impact frames, hit pauses, strong hit flashes or effects, and readable anticipation and follow-through. Special moves should feel distinct and dynamic, with the hero leaping into the air before a dramatic strike and landing impact. Keep effects readable on a portrait phone screen and consistent with the rigged character art.
 - [ ] **Research the opening hook and return loop.** Compare the first minute of three mobile auto-battlers. Note when players make their first choice and see it pay off. Watch new players try Onward and identify the first exciting moment and where attention drops. Propose two experiments, such as an early upgrade with a visible impact on the next fight or a preview of the next boss. Measure how many players continue to the next fight and return the next day.
