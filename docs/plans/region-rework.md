@@ -325,9 +325,9 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 |---|---|---:|---:|---:|---:|
 | 20 km | Blood Harbinger | 50,630 | 554 | 12 of 12 | 1 |
 | 21 km | Rift Manticore | 50,630 | 554 | 12 of 12 | 1 |
-| 22 km, gate | Eclipse Devourer | 420,000 | 23,400 | 0 of 12 | 3, at most 11 |
+| 22 km, gate | Eclipse Devourer | 126,000 | 19,900 | 7 of 11 | 1, at most 8 |
 
-- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. All 35 heroes who got there won first time on those. XP is unchanged.
+- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. BUG-21 [retuned it](#gate-at-22-km-retuned), and the bullets below are from before that. All 35 heroes who got there won first time on those. XP is unchanged.
 - **The gate test passes for `person`.** Seven of 12 win by try 3 and all win. First tries won, then median and most tries, 12 seeds each:
 
 | Health, damage | `person` | Dodges half | Never dodges |
@@ -339,7 +339,7 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 | 650,000, 14,000 | 10, 1, 4 | 8, 1, 9 | 9 of 11, 1, 10 |
 
 - **Damage decides it, not health.** In sweeps of 6 saved `person` heroes, damage 27,000 left one hero stuck, and up to twice the health changed little.
-- **Under-levelled heroes suffer, ticket BUG-21.** Eight of 12 half-dodging heroes arrive near level 245 and win first time. The other four need 12 to 14 tries, and one of them was still stuck after 12.
+- **Under-levelled heroes suffered** until BUG-21. Eight of 12 half-dodging heroes arrive near level 245 and win first time. The other four need 12 to 14 tries, and one of them was still stuck after 12.
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 19 km: 1.65 and 1.73 (`person`, ×1.05), 1.18 and 1.45 (dodges half, ×1.23), 1.72 and 1.60 (never dodges, ×0.93).
 - **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.16 and 1.01 (never dodges, ×0.87). Measured with the formula's gate.
 - **Level at 22 km** is 245 for the hero who dodges half and 282 for `person` (target 190).
@@ -383,11 +383,37 @@ Since BUG-20 (2026-12-23). These values replace the gate rows in the region tabl
 | 19 km, Ember Drake | 118,580, 2,654 | 83,000, 6,600 | 1, 8 | 1, 2 |
 
 - **Only 13 km passes.** Nobody of these two heroes was stuck at any of the four, but 16 and 19 km are still soft. BUG-22 follows up.
-- **10 km was lowered after that run,** because 24,500 health was too hard. At 21,000 six saved `person` heroes needed 1, 1, 1, 8, 1 and 1 tries, and six who dodge half 4, 1, 1, 1, 12 and 1. Not confirmed on 12 seeds.
-- **Never dodging now stops at 10 km.** Of 11 such heroes who fought there at 24,500 health, 9 gave up and 2 won on tries 9 and 13. Not measured at 21,000, but the damage that decides it is the same.
+- **10 km at 21,000 health, 12 seeds (BUG-21's run, 2026-12-23).** `person` wins in a median of 2 tries, 10 at most, but one of 12 stays stuck. Dodging half: 4 and 10, nobody stuck. Never dodging: 6 of 12 stay stuck.
+- **10 km was lowered after that run,** because 24,500 health was too hard. At 21,000 six saved `person` heroes needed 1, 1, 1, 8, 1 and 1 tries, and six who dodge half 4, 1, 1, 1, 12 and 1.
+- **Never dodging now stops at 10 km.** Of 11 such heroes who fought there at 24,500 health, 9 gave up and 2 won on tries 9 and 13.
 - **Heroes come in two groups.** Of the saved ones, most reach 16 km near level 175 and a few near 130. Longer fights with moderate damage stop only the second group, while the first still wins first time. Damage that kills either in one or two blows, with less health, narrows the gap.
 - **22 km in the same run,** unchanged: the 11 `person` heroes who won needed 5 tries at the median and the other stayed stuck. Dodging half wins 10 of 12 first tries, 3 at most.
 - **Saved heroes were wrong before this ticket.** After a reload the bot never loaded the worn gear's art, so weapon reach fell from 284 to 110 px and heroes levelled too slowly. Sweeps from saved heroes made earlier, including those for 22 km, understate the hero. Full-road runs were not affected.
+
+### Gate at 22 km, retuned
+
+Since BUG-21 (2026-12-23). Eclipse Devourer went from 420,000 health and 23,400 damage to **126,000 and 19,900**. XP is unchanged. One full-road run of 12 seeds, counting the heroes who arrived:
+
+| Hero | Arrived | First-try wins | Tries, median and most | Stuck |
+|---|---:|---:|---|---:|
+| `person` | 11 | 7 | 1, 8 | 0 |
+| Dodges half | 12 | 12 | 1, 1 | 0 |
+| Never dodges | 6 | 6 | 1, 1 | 0 |
+
+- **The wall is gone, but the gate is now soft for `person`.** The proof asked for a median of 2 to 5. BUG-27 follows up.
+- **Everyone missing was stopped at 10 km,** one `person` and six who never dodge.
+- **One blow seems to decide it.** Losses come after the same 3 to 14 seconds whatever the damage or health. `person` heroes near level 285 win first time up to about 22,200 damage and lose first at 23,400. Those near 230 need about 30 more levels even at 19,900, at 3 to 5 levels a try.
+- **So no pair of numbers passes for both groups.** Tries for six saved `person` heroes, arriving at level 281, 285, 281, 256, 232 and 229 (minus is stuck):
+
+| Health, damage | Tries |
+|---|---|
+| 420,000, 23,400 | 2, 3, 2, 9, -12, 12 |
+| 126,000, 26,910 | 3, 9, 2, 3, 11, 12 |
+| 420,000, 19,890 | 1, 1, 1, 4, -12, 9 |
+| 126,000, 21,528 | 1, 1, 1, 3, 11, 16 |
+| **126,000, 19,890** | 1, 1, 1, 3, 7, 8 |
+| 420,000, 16,380 | 1, 1, 1, 1, 8, 6 |
+| 84,000, 20,592 | 1, 1, 1, 3, 2, 11 |
 
 ## Starting stats
 
