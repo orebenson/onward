@@ -1,0 +1,176 @@
+{
+  "source": "0d33cf2f49d3be74f90359476ace6df0979d2603a505b37abcc7f1a2763f8a56",
+  "framing": {
+    "scale": 5.2,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        27.2,
+        18.2,
+        230.8,
+        189.8
+      ],
+      "bar": [
+        112,
+        -32
+      ],
+      "hit": [
+        162,
+        178
+      ],
+      "strike": [
+        190,
+        182
+      ],
+      "core": [
+        129,
+        104
+      ],
+      "feet": [
+        31,
+        164,
+        189.8
+      ],
+      "look": [
+        132,
+        53
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ca693e11de990e6450fdd63260a0e7b1d72a2f454cf209947c448b9997b562a8",
+      "result": "pass",
+      "notes": "Raked crown blades, a crowned shoulder to the left and a raised axe to the right break the old block outline. A gap stays open between the boots."
+    },
+    "greyscale": {
+      "render": "9949585130bcba8ddab15d1df0a990f7f8a599e349d0deb905d534348f94bee1",
+      "result": "pass",
+      "notes": "Eyes are the brightest marks inside the darkest socket. Pale axe edge and banded shoulder lames separate from the mid-grey body."
+    },
+    "full": {
+      "render": "5aba8ae52e7f8cf3a75b41207e9426c79f46ae9e5f9e650d1138ff78904c2678",
+      "result": "pass",
+      "notes": "Both fists sit on the haft, the pauldron stacks over two sliding lames and the visor hangs from a round hinge below the eye socket."
+    },
+    "phone": {
+      "render": "741fd1b320105e2b91d7a7e4041824e9caa33dba78a39fb6b49923b257ccbc0c",
+      "result": "pass",
+      "notes": "Crest, eyes, shoulder gem, haft and axe edge each stay separate at 96 px."
+    },
+    "before-after": {
+      "render": "3479e6c17c91519fa003b923d992e51ee16753359baeb3aecb925bfbb3a38073",
+      "result": "pass",
+      "notes": "The old small crown, blank chest and thin blade give way to a full crest, hinged visor, tiered shoulder and a two-handed axe."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Crowned shoulder spikes stand beside a raked comb of crown blades; the Orc Warchief has a flat brow and banner here"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Raised axe with a toothed poll held away from the body, with open space under it"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Steel visor hinged at the temple overlaps a recessed eye socket under the gold brow band"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Upper shoulder plate with an inset gem panel overlaps two gold-rimmed lames"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Blade seated through a gold collar on the haft, with a violet crown inlay and a bright ground edge"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Eyes glow inside a dark socket between brow band and visor"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Fists in front of the haft, haft in front of the chest, forearm behind the lames"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Polished blade with one broad bright bevel"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "Torn cloak with long soft folds and a ragged hem beside hard banded plates"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Axe edge is the contact surface, with collar, haft and two fists leading back to the body"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Axe edge faces the hero and stays clear of the body"
+        },
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Eyes and visor point the same way as the axe"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Four inlaid crest blades and a hinged visor where a flat helmet had one small crown"
+        },
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Tiered shoulder with rims and a gem panel where one plain plate stood"
+        }
+      ]
+    }
+  }
+}

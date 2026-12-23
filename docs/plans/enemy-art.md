@@ -313,6 +313,12 @@ Each of the five ribs carries the panel behind it, so the fan folds without tear
 
 The hind hooves are the roots and carry the trunk. Each foreleg hangs from its own shoulder, and the [pose script](../../rig/characters/root_ox/source/pose.py) solves it down to a level hoof, so it can lift and slide. The two scrapes fall on the game's existing beats, and each raises its dust under its own hoof. The reedFoes scenario checks the soles, both scrapes, the shoulder load, the low horn and the toss, and hit, dodge and miss. Spacing, health, damage and timing are unchanged. Frame cost was not measured.
 
+## Crown Sentinel (ART-13)
+
+[Phone sequence](../../rig/reviews/art-13.png) · Rest, the draw back, the shoulder feint, the raised axe, contact, two stages of recovery, then a hit and the defeat. The cyan line is the ground. The feint throws the crowned pauldron forward while the axe stays up. The real chop goes overhead first, with the visor hanging open until the blow lands.
+
+The boots and hips stay planted. The [pose script](../../rig/characters/crown_sentinel/source/pose.py) keys the near grip and the axe, then solves both arms from their shoulders, so neither hand leaves the haft. The boots do not swing on the walk either, because a swing tilts the soles. The feint falls on the game's existing beat. The mountainFoes scenario checks the soles, the far hand, the feint, the edge at the unchanged strike point, and hit, dodge and miss. Spacing, health, damage and timing are unchanged. Frame cost was not measured.
+
 ## Bronze Herald (ART-14)
 
 [Phone sequence](../../rig/reviews/art-14.png) · Rest, the guard, the draw back, the drive, contact, two stages of recovery, then a hit and the defeat. A sun shield with a dished rim hangs from a hinged forearm by two separate straps. The arm lifts it for the guard and slams the rim down on the damage beat while both boots stay planted.
