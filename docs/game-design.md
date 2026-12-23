@@ -86,7 +86,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 **Decided (owner, 2026-12-23), not built (END-01, END-02).**
 
 - **No restart.** After the finale (The First Being and the story ending) the hero stays on an endless road. Ranks are removed, and heroes already in a rank move onto this road.
-- **Blocks.** Normal enemies, then a World boss. When all six World bosses (the five built and The First Being) have been fought, the same ones return in order, stronger.
+- **Blocks.** Like the chapter today: normal enemies and two mini-bosses, then a World boss (mini-bosses confirmed 2026-12-23). When all six World bosses (the five built and The First Being) have been fought, the same ones return in order, stronger.
 - **Scaling.** Each 2 km block adds to every foe's health, damage and XP, compounding. +6%, +5% and +6% to start, tuned by balance runs.
 - **Diminishing returns.** Damage reduction and cooldown reduction keep improving but never reach 100%. This replaces the 2026-12-21 choice to uncap them fully.
 - **Build order.** The finale comes first (priority P4).
