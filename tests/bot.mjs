@@ -2141,7 +2141,7 @@ async function discovery(){
   check(!$("#beast img[data-id=ogre_brute]")&&!$("#beast .record"),"Spoiler");
   S.beast[id]=4;renderBeast();
   const record=()=>$("#beast .record").textContent;
-  check(record().includes("next win")&&record().includes("automatically"),"Missing protection");
+  check(record().includes("next win")&&record().includes("every rank"),"Missing protection");
   S.own[key]=1;renderBeast();
   check(record().includes("Signature owned")&&!$("#beast button, #beast a"),"Picker or wrong ownership");
   $("#gearTab").click();check(!$("#beast").classList.contains("on"),"Trapped in Bestiary");
