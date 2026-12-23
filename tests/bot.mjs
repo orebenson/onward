@@ -892,7 +892,8 @@ function death() {
 
 // GAME-11: HP regen heals on the walk and, at a tenth of that, in a fight. Mire and healing gear change both.
 function regen() {
-  const {check, step} = bot, armour = S.look.armour, out = {};
+  const {check, step} = bot, armour = S.look.armour, look = renderLook, out = {};
+  renderLook = () => {}; // a new distance record redraws GEAR, which would undo the fixed stats below
   const healed = (fight, mod, wear = armour) => {
     S.look.armour = wear; stats = calc(); Object.assign(stats, {maxHp:1e5, regen:.02, leech:0});
     Object.assign(G, {dist:100, nextSpawn:Infinity, nextBoss:Infinity, enemies:[], shots:[], dead:0, hs:"home", hx:HX, regen:0, hp:1e4, inv:fight ? 60 : 0, webT:0, moon:0}); // no blow may land in the count
@@ -912,7 +913,7 @@ function regen() {
     near(healed(fight, "mire"), out[name] * .5, "Mire, " + name);
     near(healed(fight, null, "mosswing"), out[name] * 1.25, "Mosswing, " + name);
   }
-  S.look.armour = armour; stats = calc();
+  renderLook = look; S.look.armour = armour; stats = calc();
   // Never above full health, and nothing while the hero is down.
   G.hp = stats.maxHp; step(60); check(G.hp === stats.maxHp, "Healed past full");
   die(); const down = G.hp; step(30); check(G.dead > 0 && G.hp === down, "Healed while dead");
