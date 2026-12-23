@@ -1,0 +1,171 @@
+{
+  "source": "cd2271891dda077cc3a9a6535d1a24b4bb0b395a5fdde66dca97d61329982f66",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        10.2,
+        44.2,
+        216.8,
+        189.8
+      ],
+      "bar": [
+        113.5,
+        20
+      ],
+      "hit": [
+        216.8,
+        115.5
+      ],
+      "core": [
+        113.5,
+        115.5
+      ],
+      "low": [
+        180.5,
+        185
+      ],
+      "look": [
+        116,
+        107
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "ffeb3cf4e36bd7c17bc7755151f79e61b989f27f9c1c3639a151308721445970",
+      "result": "pass",
+      "notes": "Two open claws rise clear of a domed back with coral branches and spines, over four legs with gaps between flat feet."
+    },
+    "greyscale": {
+      "render": "1ed2ddaa011d1d71cbbccec31d7656686ca5b8436d7becc54ce9b86d79a77319",
+      "result": "pass",
+      "notes": "Pale belly plates, eyes, hinges and claw tips stand out from the mid-tone shell and its dark underside."
+    },
+    "full": {
+      "render": "6de0ca76a9580526416f984b4ee4b35360c89409826c7fb6f94765c9f5eee586",
+      "result": "pass",
+      "notes": "Crab squared up on four jointed legs. Lapped domed shell with growth lines, coral, barnacles and spines, amber eyes under spurred lids, toothed mouth doors, two raised serrated claws on pale hinges."
+    },
+    "phone": {
+      "render": "c6784f412a9da616e2d273fe65600b9843a573b35e2a05f73e856bc1207dbc2a",
+      "result": "pass",
+      "notes": "At 96 px both claws, their hinges and teeth, the eyes, the mouth doors, the coral and four flat feet stay separate."
+    },
+    "before-after": {
+      "render": "5f48e46d48e3f43a01cd9a2df0f2ca9d254e9c9ec250f1c7f55aa7cdcae65b3a",
+      "result": "pass",
+      "notes": "The old crab had two smooth claws, a flat jagged shell and spike legs. The redraw has lapped plates, growths, working hinges, a mouth and segmented legs."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Open claw with a separate hooked finger beside branching coral, unlike the beetle's smooth back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Four splayed legs with wide gaps and flat hoofed feet instead of short points"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Toothed doors hinge below stalked eyes and part over a dark throat"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Movable finger turns on a bare ball hinge against the serrated palm, which sits in a dark cuff"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Shin plate laps a dark cuff over the split hoof, and the thigh tucks under the belly plates"
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Brow plate laps the flank plates, which lap the darker rim, with coral rooted behind"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "Eyes and lids sit in front of the brow plate, the belly behind and the throat darkest"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Claw stands in front of the barnacle and the shell plates behind it"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Smooth rounded coral branches against ribbed barnacle cones and hard lapped shell"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C2",
+          "what": "Pale jointed belly plates against dark glossy leg shell"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "No phase crops. The whole creature is shown, and the striking claw keeps its hinge, teeth and pale tips"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Pale claw tips and dark gape show the striking claw against the light backdrop, and the outline holds on dark"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Growth lines, lapped plates, coral and barnacles where the old shell was flat"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Mouth doors, throat and ribbed belly where the old face had a single line"
+        }
+      ]
+    }
+  }
+}

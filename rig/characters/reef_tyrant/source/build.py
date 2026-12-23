@@ -45,8 +45,8 @@ def hinge(p, x, y, r):
 
 # ---- Legs: planted foot, shin and thigh, so the shell can shift over soles that never move ----
 LEGS = {  # hip, knee, ankle
-    'a': ((64, 130), (38, 148), (27, 177)), 'b': ((86, 136), (75, 156), (70, 177)),
-    'c': ((126, 136), (137, 156), (141, 177)), 'd': ((148, 130), (174, 148), (185, 177)),
+    'a': ((64, 130), (36, 146), (28, 177)), 'b': ((86, 135), (69, 154), (68, 177)),
+    'c': ((126, 135), (143, 154), (143, 177)), 'd': ((148, 130), (176, 146), (184, 177)),
 }
 for k, (hip, knee, ankle) in LEGS.items():
     side = -1 if k in 'ab' else 1
@@ -74,7 +74,7 @@ p.cel(tube([(98, 72), (104, 56), (101, 42)], [12, 10, 8]), coral, 2.4, 1.8, 3.1)
 p.cel(tube([(104, 57), (115, 50), (118, 40)], [9, 8, 7]), coral, 2.2, 1.6, 3)
 
 # ---- Shell: pale sternum below, then plates lapped from the flanks in to the brow ----
-p = part('carapace', 126, 136, 'thigh_c')
+p = part('carapace', 126, 135, 'thigh_c')
 for x, y, dx, dy, w in ((62, 74, -14, -18, 7), (44, 90, -19, -12, 7), (36, 106, -20, -2, 6), (122, 62, 5, -22, 7), (143, 68, 12, -21, 7), (162, 84, 19, -15, 7), (174, 102, 17, -5, 6)):
     spike(p, x, y, dx, dy, w)
 ribs = F(cat([(40, 116, 1), (76, 124), (106, 126), (136, 124), (172, 116, 1), (166, 152, 1), (46, 152, 1)]), cream[1])
@@ -154,7 +154,7 @@ def claw(n, shoulder, elbow, wrist, tip, k, s):
                g(64, 19), g(46, 24), g(24, 25), g(6, 19), g(-3, 8, 1)]), shell, 3.4, 2.4, 3.6, inside)
     p.cel(cat([g(56, 6, 1), g(61, 10, 1), g(72, 6, 1), g(65, 18), g(56, 22, 1), g(59, 13)]), ivory, 2, 1.4, 2.7)
     p.cel(cat([g(-5, -9, 1), g(7, -17, 1), g(10, -4), g(9, 6), g(6, 18, 1), g(-5, 9, 1)]), plum, 2.4, 1.8, 3)
-    p = part('finger'+n, *g(29, -14), 'claw'+n)
+    p = part('finger'+n, *(round(v, 2) for v in g(29, -14)), 'claw'+n)
     p.cel(cat([g(24, -21, 1), g(38, -31), g(56, -28), g(72, -10, 1), g(61, -13, 1), g(58, -8, 1), g(52, -15, 1), g(48, -9, 1), g(43, -14, 1), g(37, -7, 1), g(27, -8, 1)]), shell, 3, 2.2, 3.5,
           F(cat([g(36, -28, 1), g(52, -26), g(56, -20, 1), g(38, -21, 1)]), shell[2]))
     p.cel(cat([g(57, -27, 1), g(66, -20), g(72, -10, 1), g(61, -13, 1), g(60, -18)]), ivory, 2, 1.4, 2.7)
@@ -170,9 +170,6 @@ if __name__ == '__main__':
     rig = publish(root, parts.values(), order)
     if not rig['close']:
         del rig['close']
-    try:
-        import pose
-        pose.write(rig)
-    except ModuleNotFoundError:
-        pass
+    import pose
+    pose.write(rig, LEGS)
     (root/'rig.json').write_text(json.dumps(rig, indent=1)+'\n')
