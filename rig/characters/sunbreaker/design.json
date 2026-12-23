@@ -1,5 +1,5 @@
 {
-  "source": "fc460a207f6240cf56dc26d567bd74aa12daf9fad3923adc484d6935920abb0a",
+  "source": "2f6ce7ebe3563a865f10b66bbcd47b035c589c5efa6cd24bcb76e1a17b54f310",
   "framing": {
     "scale": 1.25,
     "height": 4.165,
@@ -41,27 +41,27 @@
   },
   "views": {
     "silhouette": {
-      "render": "649b03adce45e41a72527e9c8887ad94daf3bdc3ab6eb8627f483c5a7afbce74",
+      "render": "3d2d4ec0e6838589f74038412d7a7bcb9fafa5685566f01b7c5c1eeb8e753b74",
       "result": "pass",
       "notes": "Tall rayed sun plate over a small head, square maul on the right with rays off its back, spiky slag shoulder, open gaps under both arms."
     },
     "greyscale": {
-      "render": "877f3f4196deb84db1dcf2923570e23c4b1a8228cdf79e26b70326b666c4e182",
+      "render": "76a909c8276b9d3bf16dcb9a0b44c8adbe63d53bec341ebe7c6fbebb38b9aef5",
       "result": "pass",
       "notes": "Light cast metal and dark slag stay apart. The burning eyes are the brightest marks, then the maul face."
     },
     "full": {
-      "render": "96929bc59461582b545739b85d1961373bb77158b162ac0b0447ba6389e73308",
+      "render": "e07d310274acacc7bbd0630b3e06b43ebd87432356f91074c820ae87f3582e75",
       "result": "pass",
       "notes": "Furnace doors with a split sun, a gold bar and glowing slots sit between a slag-crusted shoulder and the maul. Both soles are flat."
     },
     "phone": {
-      "render": "85e471738b7ae3097f8001ebbc13b2f7c6c21287fd790f202c483f112b76c325",
+      "render": "593933d21b503c2d4f4ece4ee12de14e31bb2717d7f23e6ca34e6241dd3050af",
       "result": "pass",
       "notes": "Eyes, sun rays, door bars and maul all read at 96 px. The split sun on the doors is small but still a ring."
     },
     "before-after": {
-      "render": "4b1273999a909865f9ae8912b0b327fd25422c05f3418174f0bda1a5e18fddda",
+      "render": "d3bea6d81a702671420f6f6765345391eccb76c94871bba7b1d6731b4d84e9ed",
       "result": "pass",
       "notes": "Nothing of the one-eyed orc is left. New head, sun plate, doors, plated arms, legs and maul."
     }
