@@ -1,0 +1,176 @@
+{
+  "source": "5a45f81059e59e82fb6dcd1d7d8916ea77042a291dbc5a201d564bc9bb8d057d",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        18.2,
+        31,
+        188.8,
+        189.8
+      ],
+      "bar": [
+        103.5,
+        8
+      ],
+      "hit": [
+        188.8,
+        110.4
+      ],
+      "core": [
+        103.5,
+        110.4
+      ],
+      "low": [
+        169.5,
+        163
+      ],
+      "look": [
+        140,
+        72
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "8fd0d85a8cfeb8f520d40ab616dde8a296af8c0e8107700d81e17e3c10af26dd",
+      "result": "pass",
+      "notes": "Five spiked hood ribs with sagging web between them, a hooked stinger on a raised tail, two swept horns, an open mouth with fangs and forked tongue, and a wide coil with a straight underside."
+    },
+    "greyscale": {
+      "render": "c2cb83d037e9b5637da76c987d660fe625761dacd69ad1c38c2cd05b02549ffd",
+      "result": "pass",
+      "notes": "Pale ribs, belly plates and fangs separate from the dark web and pit. The dark far horn sits behind the pale near one, and the eye keeps the strongest contrast on the head."
+    },
+    "full": {
+      "render": "5ec7415cd1eb12044754685aed44b4e067915c5722da21a9d63f4268827a6437",
+      "result": "pass",
+      "notes": "Two stacked coils of lapped back plates over broad pale belly plates, a neck rising from a dark pit, a five-ribbed hood, a hinged jaw with sheathed fangs and tongue, a venom gland behind the hinge, plated crown, horns and a ringed tail with a bone stinger."
+    },
+    "phone": {
+      "render": "87a5bfb70a6824ce4b01a3ac0927145a4da0b7f968676991a94245f362d90072",
+      "result": "pass",
+      "notes": "Hood ribs, eye, fangs, green gland, horn and both coils with their belly plates all still read at 96 px, and the base stays straight."
+    },
+    "before-after": {
+      "render": "56dd1c23a0436e7a29daf4dbc9a1269f76bcff6a926db377259d0896a4ccce6e",
+      "result": "pass",
+      "notes": "The flat oval coil, plain fan hood and smooth head are replaced by two scaled loops, a ribbed web, a plated horned head and an open hinged mouth."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Spiked hood ribs with web sagging between them instead of a smooth cowl"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B1",
+          "what": "Raised jointed tail with a hooked stinger and an open gap beside the hood"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Neck lengths lap like scutes over each other, and the gland sits recessed behind the jaw hinge"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Fangs sit in gum sheaths under the lip, over a separate hinged jaw with an inner lining"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Upper loop rests on the lower one and the neck comes out of the dark pit between far rim and near side"
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Bone ribs carry the web, each panel tucked under the next"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "C2",
+          "what": "Lower loop, upper loop, pit and neck step back in four tones"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Pale near horn in front of the dark far horn, above the slit eye"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "Hard lapped back plates with lit upper edges against smooth pale belly plates"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A1",
+          "what": "Soft two-tone web against stiff pale ribs"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "No phase crops. The whole creature is always shown, with the eye, fangs and hood as its landmark"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Open mouth and two white fangs point at the hero"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Forked tongue and gaping jaw show the direction of the bite"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Ribs and lit web where the old hood was a plain fan"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Lapped plates and belly scutes on two loops where the old coil was a flat oval"
+        }
+      ]
+    }
+  }
+}

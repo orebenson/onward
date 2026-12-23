@@ -64,14 +64,14 @@ const RigDetail=(()=>{
   };
   // Fan overlapping plates from the load-bearing part, not a screen position.
   // Related anatomies share sockets but carry different crests and materials.
-  for(const id of ["abyss_leviathan","dune_serpent","cinder_basilisk","tempest_hydra"]){
-    const key={abyss_leviathan:"indigo",dune_serpent:"brass",cinder_basilisk:"amber",tempest_hydra:"ice"}[id];
+  for(const id of ["abyss_leviathan","cinder_basilisk","tempest_hydra"]){
+    const key={abyss_leviathan:"indigo",cinder_basilisk:"amber",tempest_hydra:"ice"}[id];
     mounts[id]=[
       ["hood","plate",key,70,73,61,.86,5,4,11,-6,-.05],
       ["hood","horn",key,93,52,142,.71,3,11,-3,8,-.08],
       ["jaw","horn","bone",127,100,19,.43,2,8,0,-13,-.06]
     ];
-    if(id==="abyss_leviathan"||id==="dune_serpent")mounts[id].push(["coil","plate",key,56,158,21,.7,5,14,3,-9,0]);
+    if(id==="abyss_leviathan")mounts[id].push(["coil","plate",key,56,158,21,.7,5,14,3,-9,0]);
   }
   for(const id of ["amber_stag","frost_harrow"]){
     const key=id==="amber_stag"?"brass":"ice";

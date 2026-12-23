@@ -1580,6 +1580,20 @@ async function lightAttacks(){
       check(Math.abs(belly[0]-belly[1])<=.8&&Math.max(...rest)<=belly[0]+.8,"Uneven manta belly "+JSON.stringify({...p,belly,rest}));
     }
   }
+  { // ART-53: Dune Serpent's lower coil stays flat on the ground through idle, walk, bite, hits and defeat, with nothing below it
+    const c=RIG.chars.dune_serpent,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      const base=[31,178].map(x=>at("coil",x,188,p)),rest=[["jaw",178,113],["jaw",150,121],["tongue",195,101],["head",187,84],["loop",106,166],["loop",36,146],
+        ["loop",174,144],["tail",15,137],["tail_3",42,76],["hood",45,122],["veil",150,128]].map(q=>at(...q,p));
+      check(Math.abs(base[0]-188)<.05&&Math.abs(base[1]-188)<.05&&Math.max(...rest)<=188,"Uneven serpent coil "+JSON.stringify({...p,base,rest}));
+    }
+    const e=makeEnemy(true,"dune_serpent");
+    for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Serpent coil leaves the ground in "+move)}
+  }
   G.enemies=[];
   return out;
 }

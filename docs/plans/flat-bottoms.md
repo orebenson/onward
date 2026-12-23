@@ -59,7 +59,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 42 | Bone Colossus | Pass | Level support |
 | 43 | Cinder Basilisk | Pass | Level support |
 | 44 | Drowned Idol | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
-| 45 | Dune Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 45 | Dune Serpent | Pass | Repaired in ART-53: planted flat coil, [phone proof](enemy-art.md#dune-serpent-art-53) |
 | 46 | Dusk Wyrm | Pass | Level support |
 | 47 | Eclipse Devourer | Pass | Level support |
 | 48 | Ember Drake | Pass | Level support |
