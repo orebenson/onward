@@ -304,7 +304,7 @@ def phase_crop(id,phase,index,points,hero_height):
  # world-to-canvas matrix in frameLane and focusColossal, without HUD or FX.
  c=chars[id];p=c['combat'];chapter=p['chapter'];ground=master['ground'][1]
  size=max(p['scale'],p['height']*hero_height/(ground-points['bar'][1]))
- pull=(1.7 if index==0 else 2.25) if chapter=='W1' else 1.5 if chapter in ('W2','W3','W4','W5') else .65
+ pull=(1.7 if index==0 else 2.25) if chapter=='W1' else 1.5 if chapter in ('W2','W3','W4','W5','W9') else .65
  camera=390/520/(1+pull)
  zoom=camera*.75*size/S
  x,y=points[phase['point']]

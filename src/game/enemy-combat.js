@@ -95,6 +95,9 @@ const HORROR_CASTS={
   arcs:[["barrage",1.28,.98],["barrage",1.8,1.02]],
   anchor:[["meteor",1.42],["meteor",1.82]],
   tide:[["shockwave",1.3,1.06],["shockwave",1.84,1.1]],
+  touch:[["meteor",1.4,1.1],["meteor",1.8]],
+  focus:[["storm",1.45,1.25],["bloodrite",1.9]],
+  creation:[["guillotine",2],["cataclysm",1.6,1.2]],
   slab:[["meteor",1.42],["meteor",1.82]],
   fissure:[["cataclysm",1.36],["cataclysm",1.86]],
   collapse:[["guillotine",1.4,1.1],["guillotine",1.84,1.16]],
@@ -125,6 +128,8 @@ const HORROR_CASTS={
 // A heavy takes the same share of max HP from everyone, and late heroes heal that at once. So World bosses alternate: the sequence
 // that cannot be interrupted is an ordinary blow, where their damage and the hero's HP and guard count (BUG-31).
 const worldBoss=p=>!!p.chapter?.startsWith("W");
+// The First Being lights one more seal with every attack, and its chord gains that voice.
+const litSeals=e=>Math.min(8,e.attack||0);
 function horrorCast(e){
   const turn=lightRig(e)?(e.cycle+1)/2:e.cycle; // every other attack of a giant is a light one
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(turn-1)%2];
@@ -145,6 +150,11 @@ function horrorCast(e){
     e.pebbles=0;sfx("choir");
     // The ridge wakes: wind stops and birds scatter once per encounter.
     if(e.cycle===1&&!reducedEffects)for(const x of [W*.55,W*.75,W*.9])burst(x,GY-260,"#2a2236",5);
+  }
+  if(e.p.chapter==="W9"){
+    e.warnings={touch:[["STOMP","QUAKE"],["FINGERFALL"]],focus:[["FOCUS","RETURN"],["LENS FLARE"]],
+      creation:[["BACKSWING"],["CREATION","CREATION"]]}[e.horror][(e.cycle-1)%2];
+    sfx("chord",litSeals(e));
   }
   if(e.p.chapter==="L10")e.warnings=e.phase===1?["FALLING SHARD"]:["ECLIPSE","LENS FLARE"];
   if(e.p.chapter==="L9")e.warnings=e.phase===1?["PAW SWIPE"]:["CHARGE","BEAM"];
@@ -182,7 +192,7 @@ function lightAttack(e){
 // The bowing king lifts his gauntlet early between the slam and the real backswing,
 // and the sphinx raises its paw before the real swipe.
 // The false lift has no ring, no sound and no damage; it only tests patience.
-const FEINTS={W4:"BACKSWING",L9:"PAW SWIPE"};
+const FEINTS={W4:"BACKSWING",W9:"BACKSWING",L9:"PAW SWIPE"};
 function kingFeint(e){
   if(!e.atk||!FEINTS[e.p.chapter]||e.warnings?.[e.hit]!==FEINTS[e.p.chapter])return 0;
   const f=(castProgress(e)-.15)/.4;

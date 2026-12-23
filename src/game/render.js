@@ -64,6 +64,7 @@ function render(){
   if(accent){accent.shown=true;drawImpactFrame(c,accent)}
   for(const e of [...G.enemies].sort(pileOrder))if(!leapNow(e))drawEnemy(c,e,G.t,false,ink);
   if(G.reveal?.p.chapter==="W5")drawDrain(c,G.reveal);
+  if(G.reveal?.p.chapter==="W9")drawDawn(c,G.reveal);
   for(const e of G.enemies)if(e.colossal&&e.p.chapter&&!e.dead)drawChapterTell(c,e);
   // hero
   const swingTrail=G.hs==="combo"&&G.atkAnim>.18&&G.atkAnim<.82&&G.dead<=0&&!ink;

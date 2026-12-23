@@ -479,6 +479,15 @@ Its [pose script](../../rig/characters/dusk_wyrm/source/pose.py) never turns the
 
 The fore paw is the root and carries the trunk. The [pose script](../../rig/characters/tempest_hydra/source/pose.py) solves each leg from its sole and each neck from the chest to a wanted head position. `beginAttack` picks the bites or the wave, and the body no longer hops during the wave. The lightAttacks scenario checks the soles, the hip sockets, both jaws on their beats, the reach, the wave, the size and that nothing sinks below the paws, through idle, walk, both attacks, hits and defeat. The paws do not step while it walks in. Raising the health bar over the horns needed `height` 6.667 to keep its size. Health, damage and timing are unchanged. Frame cost was not measured.
 
+### The First Being (W9)
+
+A pale maker kneels behind one great hand. Its palm holds eight wedge seals: the five World bosses, the Watcher, a sun and a moon. Each seal is its own part with its own idle, so it can swell, turn and go dark alone.
+
+- **Poses.** The palm is a limb end, so the arm is solved to it and the fingertips stay on the road. The exposed part keeps its size at contact, or the blow lands off the hero.
+- **Phases.** Fingertip (stomp and quake, or one fingerfall), lens (focus and delayed return, or lens flare), seed (false lift and backswing, or two creation pulses). The second sequence of each can be interrupted.
+- **Reveal.** Seals go dark in turn, the seed rises from the hand and dawn lifts off the road.
+- **Not on the road yet.** R9 adds it to `CHAPTER_RIGS`, Practice, rewards and `WORLD_TUNE`. Sheet: `rig/reviews/w9.png`.
+
 ### Wraith Knight (ART-73)
 
 [Phone sequence](../../rig/reviews/art-73.png) · Rest, the double cut, the walk, the kick and a hit, with each base enlarged beneath. The cyan line is the ground. Motion only: the art is untouched. The sword arm hangs from the breastplate and carries the hand and the runeblade, so he lifts the blade overhead for each cut instead of turning it at the wrist. The near forearm follows its pauldron. Bending the sword arm in the middle would need its single cutout split. That counts as new art in the design gate, even with an identical still.
