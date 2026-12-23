@@ -602,11 +602,11 @@ function areas() {
   }
   check(names.slice(0,26).join() === "Emerald Meadows,Blossom Vale,Ember Woods,Skullpike Camp,Mire Hollow,Toadstool Deep,Briarheart,Twilight Grotto,Gravemoor,Ossuary Deep,Frostpeak,Whalebone Bay,Jotun Hold,Stormbreak Coast,The Sunken Crown,Siren Shallows,Amber Reach,Cinder Wastes,Slagworks,The Hollow Sun,Asphodel Fields,Pandemonium,Starfall Expanse,Sunspire Terraces,Orrery Heights,Emerald Meadows" && road.slice(0,26).join() === "1000,".repeat(25)+"120", "Opening road " + names.slice(0,26) + " " + road.slice(0,26));
   check(names.every((n,i)=>n === biomes[i%biomes.length].name) && World.area(-5).index === 0 && World.area(NaN).index === 0, "Route order " + names);
-  const reach = AREA_FOES["Starfall Expanse"];
-  delete AREA_FOES["Starfall Expanse"];
   G.dist = END+30;
+  const unmapped = biomeName(), reach = AREA_FOES[unmapped];
+  delete AREA_FOES[unmapped];
   check(roll() === unlocked(G.dist).sort().join(), "Unmapped area lost the general pool");
-  AREA_FOES["Starfall Expanse"] = reach;
+  AREA_FOES[unmapped] = reach;
 
   // Walk the real spawner, clearing each finished wave. Regions are logged per stretch and later road per area, with
   // chapter bosses and field foes aside.
@@ -647,7 +647,7 @@ async function signatures() {
   check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && names.every((n,i)=>!names.slice(i+1,i+4).some(o=>AREA_SIGNATURE[o] === AREA_SIGNATURE[n])), "Unmapped signature, or one repeated within three areas");
   check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater &&
     !Object.values(CHAPTER_RIGS).includes(id)), "Chapter or field rig as a signature");
-  const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
+  const fresh = (dist, extra={}) => (S.chapter = chapterState()) && Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
     nextSpawn:dist, nextBoss:nextBossAt(dist), moon:0, moonIn:1e9, signatureBand:undefined, greaterBand:undefined, ...extra});
 
   // Greater foes take the large foe's place wherever they live, so they stand aside until every area has shown its own.
