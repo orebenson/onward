@@ -41,7 +41,7 @@ To reorder work, change **Pri** or **Requires**, never the script's output.
 
 Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newest last. Remove an entry when its tickets exist or the owner drops it.
 
-- None.
+- 2026-12-23: "I want to change the end game. I want to make it so that instead of the game looping back in the end game, once the player reaches the end game, they just stay there and they get infinitely harder bosses. And when the bosses run out in the end game, just loop back the same end game bosses but stronger."
 
 ## Workflow queue
 
