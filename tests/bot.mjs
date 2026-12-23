@@ -1204,7 +1204,7 @@ function chapterSave() {
   G.nextBoss=nextBossAt(G.dist);
   die();
   check(G.nextBoss===31500 && S.chapter.pending===31500,"Death skipped slot");
-  check(G.dist===31250 && load().dist===31250,"Retry distance");
+  check(G.dist===31300 && load().dist===31300,"Retry distance");
   G.dead=0;
   G.dist=31500;
   check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
@@ -1451,7 +1451,7 @@ function graveSave() {
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
   G.enemies=[makeEnemy(true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
-  check(S.graves[2].dist===1000&&G.dist===807&&nextBossAt(G.dist)===1000,"Boss crossing");
+  check(S.graves[2].dist===1000&&G.dist===800&&nextBossAt(G.dist)===1000,"Boss crossing");
   S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
   check(S.graves[0].dist===1000,"Grave behind a boss still due");
   S.chapter.pending=0;
@@ -1866,7 +1866,7 @@ async function graveRecovery(page, base) {
       }else until(()=>G.enemies.some(e=>e.boss));
       check(S.chapter.pending===25500&&S.chapter.cleared===0,"Pending boss");
       G.dist=25506;buryGear();G.enemies=[];G.nextSpawn=Infinity;G.nextBoss=nextBossAt(G.dist);
-      check(S.graves.length===1&&S.graves[0].dist===25500&&G.dist===25250&&G.nextBoss===25500,"Boss retry");
+      check(S.graves.length===1&&S.graves[0].dist===25500&&G.dist===25300&&G.nextBoss===25500,"Boss retry");
     }
     check(S.chapter.marks===marks&&JSON.stringify(S.beast)===beast&&!S.chapter.pickups.length,"Recovery paid a reward");
     // Leave a grave just ahead for the reload checks.
@@ -1919,7 +1919,7 @@ async function graveRecovery(page, base) {
     G.hp=1;until(()=>G.dead>0,30);
     const text=localStorage.getItem(KEY),s=JSON.parse(text);
     check(JSON.stringify(s.graves.map(g=>[g.dist,g.gear]))===JSON.stringify([[25500,["weapon|"+w2,"armour|"+wing]]]),"Boss death "+JSON.stringify(s.graves));
-    check(s.dist===25250&&G.dist===25250&&s.chapter.pending===25500&&!s.chapter.cleared&&G.nextBoss===25500,"Boss retry state");
+    check(s.dist===25300&&G.dist===25300&&s.chapter.pending===25500&&!s.chapter.cleared&&G.nextBoss===25500,"Boss retry state");
     check(s.look.weapon===w1&&!s.look.armour&&$("#toast").textContent.includes("25500 m"),"Backup or toast");
     until(()=>!G.dead&&G.hs==="home");check(G.hp===stats.maxHp&&S.look.weapon===w1,"Respawn");
     localStorage.test_save=localStorage.getItem(KEY);resetting=true;
@@ -1928,11 +1928,11 @@ async function graveRecovery(page, base) {
   await reload();
   const second = await page.evaluate(({first,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===1&&S.chapter.pending===25500&&G.nextBoss===25500&&G.dist<25350,"Reload after a boss death");
+    check(S.graves.length===1&&S.chapter.pending===25500&&G.nextBoss===25500&&G.dist<25400,"Reload after a boss death");
     G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},60);
     const s=load(),[old,next]=s.graves,at=next?.dist;
     check(s.graves.length===2&&old.id===first&&old.dist===25500&&next.id===first+1&&next.gear.join()==="weapon|"+w1,"Stacked death "+JSON.stringify(s.graves));
-    check(at>25250&&at<25500&&s.dist===at-250&&s.look.weapon==="samurai"&&s.chapter.pending===25500,"Stacked retry");
+    check(at>25200&&at<25500&&s.dist===at-200&&s.look.weapon==="samurai"&&s.chapter.pending===25500,"Stacked retry");
     // A build without graves only reads ownership, so every reserved piece is wearable again.
     const live=S;
     S=JSON.parse(localStorage.getItem(KEY));S.graves=[];
@@ -1945,7 +1945,7 @@ async function graveRecovery(page, base) {
   await reload();
   return page.evaluate(({second,w1,w2,wing,own})=>{
     const {check,until} = bot;
-    check(S.graves.length===2&&G.dist<second-200,"Reload after stacked deaths");
+    check(S.graves.length===2&&G.dist<second-150,"Reload after stacked deaths");
     G.nextSpawn=Infinity;
     until(()=>S.graves.length===1,60);
     check(G.dist>=second&&G.dist<second+3&&S.fresh["weapon|"+w1]&&!S.fresh["weapon|"+w2],"Near grave first");
@@ -5060,12 +5060,12 @@ async function regionBosses(page,base){
       check(G.enemies[0].rig===rig,"Another boss after a reload");
       G.hp=1;until(()=>{G.hp=Math.min(G.hp,1);return G.dead>0},40);
       const s=load();
-      check(s.dist===at-250&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
+      check(s.dist===at-200&&G.nextBoss===at&&s.graves.length===1&&s.graves[0].dist===at&&s.graves[0].gear.join()==="weapon|"+weapon,"Death at "+rig+" "+JSON.stringify([s.dist,G.nextBoss,s.graves]));
     },arg);
     await reload();
     await page.evaluate(({at,rig,weapon,next})=>{
       const {check,until}=bot;
-      check(G.dist<at-240&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
+      check(G.dist<at-190&&G.nextBoss===at&&S.graves.length===1,"Reload after the death");
       G.nextSpawn=Infinity;G.dist=at-3;until(()=>G.enemies[0]?.boss,30);
       check(!S.graves.length&&S.fresh["weapon|"+weapon]&&G.enemies[0].rig===rig,"Grave at "+rig);
       const e=G.enemies[0],n=S.beast[rig]|0;Math.random=()=>.97;e.plate=0;e.hp=1;heroHit(e,2);
