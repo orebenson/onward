@@ -1756,7 +1756,7 @@ async function lightAttacks(){
     // BUG-38: limbs fold and unfold within a few frames, so every hundredth of the attack is checked, soles and knees alike.
     for(let i=0;i<=200;i++){
       const p=strike(i/100);
-      for(const [k,x,size] of [["hind",44,1],["back",78,.86],["fore",128,1],["front",160,.86]]){
+      for(const [k,size] of [["hind",1],["back",.86],["fore",1],["front",.86]]){
         const grow=RigDetail.swell(c,"shin_"+k,p),[ax,ay]=c.bones["foot_"+k],knee=at("shin_"+k,...c.bones["shin_"+k],p)[1]+14.5*size*grow;
         const low=Math.max(knee,...[-17,19].map(d=>at("foot_"+k,ax+d*size*grow,ay+15*grow,p)[1]));
         check(low<=189.6,"Tortoise leg sinks into the ground "+JSON.stringify({beat:p.beat,k,low}));
