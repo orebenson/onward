@@ -297,9 +297,9 @@ Since REG-14b. The mix is the agent's choice, not confirmed. Effects are [above]
 | 18 km | Cinder Basilisk | 29,890 | 456 | 12 of 12 | 1 |
 | 19 km, gate | Ember Drake | 118,580 | 2,654 | 11 of 12, the other on try 4 | 1 |
 
-- **The gate is not softened.** It is the first gate to keep the formula. It is still easier than the gate test asks: at 70,000 and 1,600 all 12 won first time.
+- **The gate was not softened in REG-14b** ([retuned since](#gates-at-10-13-16-and-19-km-retuned)). It was the first gate to keep the formula. It is still easier than the gate test asks: at 70,000 and 1,600 all 12 won first time.
 - **The `person` hero was wrong before this ticket.** It stopped spending once its four basic stats were full, at about level 80, so half its points lay unused at 16 km. With that fault nobody got past region 7, even at 4,500 health and 115 damage with softer bosses. It now goes on to whichever open stat has the least points, and all 12 runs finish.
-- **So the earlier gates are probably too soft.** The 10, 13 and 16 km gates were tuned with the faulty hero. The corrected one wins 11, 12 and 12 of 12 first tries there, and every mini-boss from 11 km first time. Not retuned here.
+- **So the earlier gates are probably too soft.** The 10, 13 and 16 km gates were tuned with the faulty hero. The corrected one wins 11, 12 and 12 of 12 first tries there, and every mini-boss from 11 km first time. [Retuned in BUG-20](#gates-at-10-13-16-and-19-km-retuned).
 - **Other heroes at the gate, 12 seeds.** Dodges half: 12 first-try wins. Never dodges: all 11 who got there won first time, the other stopped at the 7 km gate.
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 16 km: 1.38 and 1.53 (`person`, ×1.11), 1.00 and 1.11 (dodges half, ×1.11), 1.11 and 1.27 (never dodges, ×1.14).
 - **Into the old road at 19 km** it is 1.18 and 1.42 (dodges half, ×1.20), 1.27 and 1.47 (never dodges, ×1.16).
@@ -343,6 +343,24 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 19 km: 1.65 and 1.73 (`person`, ×1.05), 1.18 and 1.45 (dodges half, ×1.23), 1.72 and 1.60 (never dodges, ×0.93).
 - **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.16 and 1.01 (never dodges, ×0.87). Measured with the formula's gate.
 - **Level at 22 km** is 245 for the hero who dodges half and 282 for `person` (target 190).
+
+### Gates at 10, 13, 16 and 19 km, retuned
+
+Since BUG-20 (2026-12-23). These values replace the gate rows in the region tables above. XP is unchanged. Tries to win for each seed that arrived, from one full-road run of 12 seeds:
+
+| Gate | Health, damage before | Now | `person`, median and most | Dodges half, median and most |
+|---|---|---|---|---|
+| 10 km, Wraith Knight | 14,000, 650 | 21,000, 9,100 | 5.5, 11 at 24,500 health | 2, 8 at 24,500 health |
+| 13 km, Dusk Wyrm | 24,000, 840 | 52,800, 10,000 | 2, 7 | 1, 5 |
+| 16 km, Abyss Leviathan | 17,000, 490 | 102,000, 2,940 | 1, 2 | 1, 1 |
+| 19 km, Ember Drake | 118,580, 2,654 | 83,000, 6,600 | 1, 8 | 1, 2 |
+
+- **Only 13 km passes.** Nobody of these two heroes was stuck at any of the four, but 16 and 19 km are still soft. BUG-22 follows up.
+- **10 km was lowered after that run,** because 24,500 health was too hard. At 21,000 six saved `person` heroes needed 1, 1, 1, 8, 1 and 1 tries, and six who dodge half 4, 1, 1, 1, 12 and 1. Not confirmed on 12 seeds.
+- **Never dodging now stops at 10 km.** Of 11 such heroes who fought there at 24,500 health, 9 gave up and 2 won on tries 9 and 13. Not measured at 21,000, but the damage that decides it is the same.
+- **Heroes come in two groups.** Of the saved ones, most reach 16 km near level 175 and a few near 130. Longer fights with moderate damage stop only the second group, while the first still wins first time. Damage that kills either in one or two blows, with less health, narrows the gap.
+- **22 km in the same run,** unchanged: the 11 `person` heroes who won needed 5 tries at the median and the other stayed stuck. Dodging half wins 10 of 12 first tries, 3 at most.
+- **Saved heroes were wrong before this ticket.** After a reload the bot never loaded the worn gear's art, so weapon reach fell from 284 to 110 px and heroes levelled too slowly. Sweeps from saved heroes made earlier, including those for 22 km, understate the hero. Full-road runs were not affected.
 
 ## Starting stats
 
