@@ -358,7 +358,7 @@ anatomy={
  'flying':{'core','flame','spark'},
  'siege_tortoise':set(['stride', 'brace', 'beak', 'shell']),
  'sky_manta':{'far_fin','far_fin_1','far_fin_2','tail','tail_1','tail_2','tail_3','keel','disc','head','jaw','horn','horn_far','lure','lure_1','lure_2','lure_3','wing','wing_1','wing_2'},
- 'dune_serpent':set(['coil', 'hood', 'jaw', 'fangs']),
+ 'dune_serpent':{'tail','tail_1','tail_2','tail_3','coil','rim','loop','neck','neck_1','neck_2','hood','hood_1','hood_2','hood_3','hood_4','veil','veil_1','head','jaw','tongue','gland','horn','horn_far'},
  'reef_tyrant':set(['rear_legs', 'front_legs', 'carapace', 'pincer', 'claw']),
  'bone_colossus':{'mantle','greave_far','greave_near','far_arm','ribcage','mandible','skull','gauntlet','pauldron'},
  'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout', 'jaw']),
