@@ -237,7 +237,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
-  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31 and BUG-35, chosen by the agent).
+  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31, BUG-35 and BUG-36, chosen by the agent).
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
   - Greater enemies stand by distance: 4–7 km, 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
   - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.
@@ -437,6 +437,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 **Region rework** (see the [plan](plans/region-rework.md#region-rework-plan))
 
+- [ ] **Abyssal One (BUG-37).** With fixed stats it is either easy for a human-like hero or unbeatable for one who never dodges. Keep it easy, let heroes who never dodge fail there, or let a World boss weaken a little after each loss? The last would be an exception to fixed stats. Recommended: keep it easy until a hands-on playtest.
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
