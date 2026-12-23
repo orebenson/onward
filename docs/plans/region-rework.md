@@ -386,9 +386,33 @@ Since BUG-20 (2026-12-23). These values replace the gate rows in the region tabl
 - **10 km at 21,000 health, 12 seeds (BUG-21's run, 2026-12-23).** `person` wins in a median of 2 tries, 10 at most, but one of 12 stays stuck. Dodging half: 4 and 10, nobody stuck. Never dodging: 6 of 12 stay stuck.
 - **10 km was lowered after that run,** because 24,500 health was too hard. At 21,000 six saved `person` heroes needed 1, 1, 1, 8, 1 and 1 tries, and six who dodge half 4, 1, 1, 1, 12 and 1.
 - **Never dodging now stops at 10 km.** Of 11 such heroes who fought there at 24,500 health, 9 gave up and 2 won on tries 9 and 13.
+- **Since changed:** 10 km has new values and the bot was fixed, see [below](#why-some-heroes-arrive-45-levels-behind).
 - **Heroes come in two groups.** Of the saved ones, most reach 16 km near level 175 and a few near 130. Longer fights with moderate damage stop only the second group, while the first still wins first time. Damage that kills either in one or two blows, with less health, narrows the gap.
 - **22 km in the same run,** unchanged: the 11 `person` heroes who won needed 5 tries at the median and the other stayed stuck. Dodging half wins 10 of 12 first tries, 3 at most.
 - **Saved heroes were wrong before this ticket.** After a reload the bot never loaded the worn gear's art, so weapon reach fell from 284 to 110 px and heroes levelled too slowly. Sweeps from saved heroes made earlier, including those for 22 km, understate the hero. Full-road runs were not affected.
+
+### Why some heroes arrive 45 levels behind
+
+BUG-22 (2026-12-23). **The weapon decides it.** Gatebreaker reaches 282 px and Rift Splitter 197 px, against the same foe. Both are Legendary drops from the early bosses. A new wave only comes once the last is dead, and the hero walks on until a foe is in reach. A shorter weapon therefore spends more road on every wave and meets fewer foes. From 8 to 10 km, in stretches without a death, a hero who dodges half killed 340 foes and earned 45,000 XP per km with Gatebreaker, and 172 foes and 24,000 XP with Rift Splitter.
+
+- **The bot blurred this.** After a death it never put its recovered gear back on, though the game says "Put it back on in GEAR". It kept whichever Legendary the death left it with, so heroes changed group at random. It now puts the gear back on, and every hero behind the rest carries Rift Splitter.
+- **Changed: only Wraith Knight at 10 km,** from 21,000 health and 9,100 damage to **10,500 and 7,300**. XP is unchanged.
+
+One full-road run of 12 seeds with the fixed bot. Tries are median and most among heroes who arrived, with the stuck count after the slash:
+
+| Gate | `person` | Dodges half | Never dodges |
+|---|---|---|---|
+| 10 km, old values (separate run) | 6, 11 / 1 | 8, 11 / 0 | 9.5, 12 / 4 |
+| **10 km, new values** | 2, 7 / 0 | 1, 2 / 0 | 2, 5 / 0 |
+| 13 km | 2, 9 / 0 | 2, 11 / 0 | 7, 9 / 0 |
+| 16 km | 2.5, 14 / 1 | 1, 8 / 0 | 1, 3 / 0 |
+| 19 km | 2, 12 / 0 | 1, 3 / 0 | 3.5, 6 / 0 |
+| 22 km | 2, 10 / 0 | 2, 3 / 0 | 2, 5 / 0 |
+
+- **10 and 19 km pass. 16 km misses by one stuck hero.** The medians mix two groups: Gatebreaker heroes nearly always win first time, Rift Splitter heroes often need 5 to 12 tries.
+- **Never dodging no longer stops anyone at 10 km** (0 of 12, was 4 of 12 with the old values). The numbers that stop such heroes also stop `person` heroes with Rift Splitter.
+- **A softer 10 km costs levels later.** Every lost fight pays XP, so Rift Splitter heroes now reach 16 km at level 136 to 166, not 153 to 166. With the old 10 km values nobody was stuck at 16 km (median 2, most 5).
+- **No numbers fix 16 km for both groups.** Eighteen pairs were tried on six saved `person` heroes. Gatebreaker heroes won first time at all of them. The Rift Splitter ones mostly win at once or not at all: at 0.8 x health and 0.7 x damage all six win first time, at 0.8 x health and full damage two are stuck. The values stay until BUG-28 has closed the gap.
 
 ### Gate at 22 km, retuned
 
