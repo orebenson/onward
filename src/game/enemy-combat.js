@@ -39,7 +39,7 @@ function hitHero(amount,src){
   G.struck=true;
   if(G.hs==="dodge"){dodgeSuccess(!!src?.heavy);return} // the visible hop is the whole protection window
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
-    let dmg=Math.max(1,Math.round(stats.maxHp*(WORLD_HEAVY[src.p?.chapter]??(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT))/(src.pulses||1)));
+    let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
     if(S.look.armour==="deepwatch")dmg=Math.max(1,Math.round(dmg*.85));
     dmg=Math.max(1,Math.round(dmg*(ARMOUR_COMBAT[S.look.armour]?.heavyTaken??1))); // GAME-06b trial hook: set only by the bot fixture
     if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
@@ -122,6 +122,9 @@ const HORROR_CASTS={
   eye:[["barrage",.95,1.22],["blackhole",1.55,.84]],
   angel:[["guillotine",.88,.82,1.24],["storm",1.5,1.16,.83]]
 };
+// A heavy takes the same share of max HP from everyone, and late heroes heal that at once. So World bosses alternate: the sequence
+// that cannot be interrupted is an ordinary blow, where their damage and the hero's HP and guard count (BUG-31).
+const worldBoss=p=>!!p.chapter?.startsWith("W");
 function horrorCast(e){
   const turn=lightRig(e)?(e.cycle+1)/2:e.cycle; // every other attack of a giant is a light one
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(turn-1)%2];
@@ -158,7 +161,7 @@ function horrorCast(e){
     if(!reducedEffects&&e.warnings[0].includes("FIST"))burst(HX,GY-290,"#edca8a",22);
   }
   e.breakable=turn%2===0;
-  e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
+  e.signature=e.horror?id:e.p.signature||id;e.heavy=!(worldBoss(e.p)&&turn%2); // see worldBoss
   e.wind=wind;e.hits=[wind];
   if(!e.colossal&&e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
   for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
@@ -529,7 +532,7 @@ function enemyContact(e,touched){
     if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
     burst(HX,GY-55,SPECIAL_INK[e.signature],12);
     const hp=G.hp;
-    hitHero(e.dmg,e);
+    hitHero(e.heavy?e.dmg:e.dmg/e.pulses,e);
     // A landed needle leaves a web that pauses stamina recovery. It never blocks a dodge.
     if(e.warnings?.[e.hit-1]==="NEEDLE LEG"&&G.hp<hp&&!G.dead)G.webT=1.6;
     if(e.signature==="bloodrite"&&G.hp<hp){
@@ -600,7 +603,7 @@ function updateEnemy(e,dt,scroll,front){
     // The ink leaves early and is timed to reach the hero on the beat, so the ring and the impact agree.
     if(e.p.chapter==="W5"&&!e.inked&&e.warnings?.[e.hit]==="INK JET"&&castProgress(e)>=.6){
       e.inked=true;const left=e.hits[e.hit]-e.atk;
-      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true,p:e.p},foe:e,attack:e.attack,beat:e.hit});
+      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true},foe:e,attack:e.attack,beat:e.hit});
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");

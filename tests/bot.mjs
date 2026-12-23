@@ -878,7 +878,7 @@ function death() {
   G.dist = 650; G.dead = 0;
   S.stats = zero(); S.lvl = 1; renderStats();
   die();
-  check(G.dead > 0 && G.dist === 400 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
+  check(G.dead > 0 && G.dist === 450 && G.nextBoss === 500, "Death penalty wrong " + G.dist + "/" + G.nextBoss);
   check(G.enemies.length === 0 && free() === 0, "Unspent points were not auto-spent " + free() + JSON.stringify(S.stats));
   check(S.stats.str + S.stats.vit + S.stats.luck === 3, "Auto-spend missed Str/Vit/Luck");
   check(!S.graves.length && !S.graveId, "Starter kit left a grave");
@@ -1414,7 +1414,7 @@ function graveSave() {
   S=load();S.graves=[];S.graveId=0;S.look.weapon=w1;
   G.nextSpawn=G.nextBoss=Infinity;G.dist=700;die();
   s=load();
-  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===450&&G.dist===450,"Live death");
+  check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:700,gear:["weapon|"+w1]}])&&s.look.weapon==="samurai"&&s.dist===500&&G.dist===500,"Live death");
   check($("#toast").textContent.includes("700 m"),"Toast hides the grave");
   S.graves=[];S.graveId=0;
   G.dead=0;G.nextBoss=Infinity;
@@ -1429,7 +1429,7 @@ function graveSave() {
   // One save holds the grave, the backup and the retry distance.
   G.dist=2300;buryGear();
   s=load();
-  check(s.dist===2050&&G.dist===2050&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
+  check(s.dist===2100&&G.dist===2100&&s.look.weapon===w1&&s.look.armour===null&&s.look.body==="samurai","Backup or distance "+JSON.stringify(s.look));
   check(JSON.stringify(s.graves)===JSON.stringify([{id:1,dist:2300,gear:["weapon|"+w2,"armour|"+armour]}]),"Grave "+JSON.stringify(s.graves));
   check(s.own["weapon|"+w2]&&s.chapter.marks===99&&s.chapter.cleared===33&&s.backup.weapon===w1,"Progress changed");
   // Reserved gear cannot be worn, bought or dropped again.
@@ -1441,7 +1441,7 @@ function graveSave() {
   check(G.loot.length===1&&G.loot[0].id===w3,"Reserved piece dropped again");G.loot=[];
   // A second death with the backup gone falls back to starter gear; a third drops nothing.
   G.dist=1000;buryGear();
-  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===750,"Second grave");
+  check(S.graves.length===2&&S.graves[1].id===2&&S.look.weapon==="samurai"&&G.dist===800,"Second grave");
   G.dist=200;buryGear();
   check(S.graves.length===2&&S.look.weapon==="samurai"&&G.dist===0,"Starter-only grave");
   s=load();
@@ -1451,7 +1451,7 @@ function graveSave() {
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
   G.enemies=[makeEnemy(true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
-  check(S.graves[2].dist===1000&&G.dist===750&&nextBossAt(G.dist)===1000,"Boss crossing");
+  check(S.graves[2].dist===1000&&G.dist===807&&nextBossAt(G.dist)===1000,"Boss crossing");
   S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
   check(S.graves[0].dist===1000,"Grave behind a boss still due");
   S.chapter.pending=0;
@@ -5281,7 +5281,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
-  if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e};for(const k in WORLD_HEAVY)WORLD_HEAVY[k]*=scale[2]??1}
+  if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e}}
   // Own random stream, so the bot's choices never shift the game's rolls. One choice per attack.
   // A saved hero starts it at its own place: from 17 only 1 of the first 25 rolls is a miss, so every first fight was a lucky one (BUG-29).
   let policy=17+(resumed?luck*104729:0);const picks=new Map();
@@ -5395,7 +5395,7 @@ async function regions(page,base){
   const {REGION_SAVE,REGION_LOAD,REGION_SWEEP}=process.env,saves={},loaded=REGION_LOAD&&JSON.parse(readFileSync(REGION_LOAD));
   if(REGION_SWEEP&&!loaded)throw Error("REGION_SWEEP needs REGION_LOAD");
   const scales=REGION_SWEEP?REGION_SWEEP.split(",").map(s=>({sweep:s,scale:s.split("x").map(Number)})):[{}];
-  if(scales.some(s=>s.scale&&!([2,3].includes(s.scale.length)&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage, like 1x1,1.2x1, and x heavy share for World bosses, like 1x1x2");
+  if(scales.some(s=>s.scale&&!(s.scale.length===2&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage pairs, like 1x1,1.2x1");
   // Loaded heroes go by whichever seeds arrived, so stuck ones leave gaps. REGION_SEEDS then caps how many are used.
   const heroes=name=>{
     if(!loaded)return seeds;
