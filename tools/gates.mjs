@@ -52,7 +52,7 @@ async function play(rows, stage) {
     return known && (known.tries || known.stuck >= stage.stuck) ? [] : [{ root: i, file: gates.indexOf(gate), gate, name, seed, luck, end: gate + 100, stuck: stage.stuck }];
   })));
   if (!jobs.length) return 0;
-  const list = resolve(shared, 'gates', `${process.pid}.jobs`), raw = resolve(shared, 'gates', `${process.pid}.raw`), log = resolve(shared, 'gates', 'last.log');
+  const list = resolve(tmp, 'jobs.json'), raw = resolve(tmp, 'raw.json'), log = resolve(shared, 'gates', 'last.log');
   const roots = sides.map((s, i) => typeof s.folder !== 'function' ? s.folder : jobs.some(j => j.root === i) ? s.folder() : root);
   writeFileSync(list, JSON.stringify({ roots, heroes: gates.map(g => files[g - 100]), jobs }));
   const out = openSync(log, 'w'), env = { ...process.env, REGION_JOBS: list, REGION_RAW: raw };
