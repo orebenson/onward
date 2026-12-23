@@ -35,7 +35,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
 - **Abyssal One (owner, 2026-12-23, BUG-37).** Make it harder and keep fixed stats. A hero who dodges should need about 2 tries; one who never dodges cannot pass it. [Numbers](plans/region-rework.md#world-bosses-again).
 - **Over-levelled heroes (owner, 2026-12-23).** Leave it. A tester far ahead of the road, on a save from many versions ago, is not a reason to change stats; the Eternal King and Abyssal One will deal with him.
-- **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
+- **After the chapter** the road becomes [endless](#unlimited-endgame) (owner, 2026-12-23). This replaces the looping ranks built in REG-18, which stay in the game until END-01.
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
 - **Old saves (REG-19, agent decision, owner asked not to be consulted).** An old hero stays at the distance, level and gear they saved, in the converted world, with no reset or refund. Graves open where they lie. A chapter boss already pending keeps its saved distance until it is beaten, even after the chapter moves.
@@ -83,7 +83,15 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 
 ### Unlimited endgame
 
-**Partly superseded (owner, 2026-12-22).** Removing the stat caps stands. "Enemies keep scaling without limit" is replaced by [regions and ranks](#regions-and-fixed-enemy-stats).
+**Decided (owner, 2026-12-23), not built (END-01, END-02).**
+
+- **No restart.** After the finale (The First Being and the story ending) the hero stays on an endless road. Ranks are removed, and heroes already in a rank move onto this road.
+- **Blocks.** Normal enemies, then a World boss. When all nine World bosses have been fought, the same ones return in order, stronger.
+- **Scaling.** Each 2 km block adds to every foe's health, damage and XP, compounding. +6%, +5% and +6% to start, tuned by balance runs.
+- **Diminishing returns.** Damage reduction and cooldown reduction keep improving but never reach 100%. This replaces the 2026-12-21 choice to uncap them fully.
+- **Build order.** The remaining World bosses and the finale come first (priority P4).
+
+The 2026-12-21 decisions below stand except where the list above replaces them.
 
 **Decided (owner, 2026-12-21), not built.** Once every stat and special move is fully maxed, the player unlocks unlimited stats: all caps are removed. Enemies keep scaling without limit. This replaces the fixed stat caps after that point only.
 

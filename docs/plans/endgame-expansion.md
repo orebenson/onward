@@ -6,7 +6,7 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 - The chapter follows region 9. REG-17 moved it 11 km further: 25.5 km for the first boss, 41.5 km for the finale. The [live route](#live-route-through-r5) has the new distances. Add 11 km to any other below.
 - Enemy stats are [fixed](../game-design.md#regions-and-fixed-enemy-stats). Ignore depth, adaptive and per-cycle scaling.
-- Ranks (REG-18) replace R10. The World bosses return in every rank.
+- The [endless road](../game-design.md#unlimited-endgame) (END-01) replaces R10 and the REG-18 ranks.
 - Greater enemies belong to regions and no longer wait for chapter wins. That includes G5.
 - W6 waits for the Hollow Gaze redraw (ART-49), so its poses are made once. Hollow Gaze itself becomes a region 9 mini-boss.
 
