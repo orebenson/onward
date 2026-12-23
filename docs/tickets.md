@@ -43,6 +43,13 @@ Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newe
 
 - None.
 
+## Backlog
+
+Owner, 2026-12-23: work in agile steps. These tickets were cut from the active scope, not abandoned. Do not start them or count them until every active ticket is Complete. Then offer the owner the backlog; a ticket picked up moves back from the [archive](archive/done-tickets.md) into its queue as Open, with its requirements restored.
+
+- **Endgame:** G5, W6, W7, W8, A6, A7, A8, K6, K7, K8, S9, S11, S12, R6, R7, R8.
+- **Art:** ART-16, 18 to 23, 25 to 27, 31, 56, 61, 63, 65, 71, 74, 77 to 81.
+
 ## Workflow queue
 
 How agents build the game. Scope agreed with the owner on 2026-12-22.
