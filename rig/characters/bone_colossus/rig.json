@@ -1,237 +1,811 @@
 {
-  "parts": {
-    "mantle": {
-      "bone": "mantle",
-      "size": [
-        110,
-        109
-      ],
-      "anchor": [
-        73,
-        21
-      ],
-      "rotation": 0
-    },
-    "greave_far": {
-      "bone": "greave_far",
-      "size": [
-        44,
-        54
-      ],
-      "anchor": [
-        18,
-        10
-      ],
-      "rotation": 0
-    },
-    "greave_near": {
-      "bone": "greave_near",
-      "size": [
-        44,
-        54
-      ],
-      "anchor": [
-        18,
-        10
-      ],
-      "rotation": 0
-    },
-    "far_arm": {
-      "bone": "far_arm",
-      "size": [
-        91,
-        94
-      ],
-      "anchor": [
-        12,
-        11
-      ],
-      "rotation": 0
-    },
-    "ribcage": {
-      "bone": "ribcage",
-      "size": [
-        85,
-        82
-      ],
-      "anchor": [
-        38,
-        61
-      ],
-      "rotation": 0
-    },
-    "mandible": {
-      "bone": "mandible",
-      "size": [
-        66,
-        38
-      ],
-      "anchor": [
-        24,
-        10
-      ],
-      "rotation": 0
-    },
-    "skull": {
-      "bone": "skull",
-      "size": [
-        107,
-        78
-      ],
-      "anchor": [
-        37,
-        63
-      ],
-      "rotation": 0
-    },
-    "gauntlet": {
-      "bone": "gauntlet",
-      "size": [
-        93,
-        97
-      ],
-      "anchor": [
-        14,
-        14
-      ],
-      "rotation": 0
-    },
-    "pauldron": {
-      "bone": "pauldron",
-      "size": [
-        79,
-        76
-      ],
-      "anchor": [
-        40,
-        53
-      ],
-      "rotation": 0
-    }
+ "parts": {
+  "foot_far": {
+   "bone": "foot_far",
+   "size": [
+    40,
+    24
+   ],
+   "anchor": [
+    17,
+    7
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "mantle": [
-      84,
-      96
-    ],
-    "greave_far": [
-      116,
-      145
-    ],
-    "greave_near": [
-      71,
-      145
-    ],
-    "far_arm": [
-      118,
-      99
-    ],
-    "ribcage": [
-      94,
-      134
-    ],
-    "mandible": [
-      131,
-      83
-    ],
-    "skull": [
-      113,
-      79
-    ],
-    "gauntlet": [
-      57,
-      105
-    ],
-    "pauldron": [
-      57,
-      102
-    ]
+  "shin_far": {
+   "bone": "shin_far",
+   "size": [
+    38,
+    47
+   ],
+   "anchor": [
+    11,
+    36
+   ],
+   "rotation": 0
   },
-  "draw_order": [
-    "mantle",
-    "greave_far",
-    "greave_near",
-    "far_arm",
-    "ribcage",
-    "mandible",
-    "skull",
-    "gauntlet",
-    "pauldron"
-  ],
-  "motion": {
-    "mantle": [
-      4,
-      9,
-      -15
-    ],
-    "greave_far": [
-      0,
-      11,
-      3
-    ],
-    "greave_near": [
-      0,
-      -11,
-      -3
-    ],
-    "far_arm": [
-      3,
-      -10,
-      6
-    ],
-    "ribcage": [
-      2,
-      4,
-      9
-    ],
-    "mandible": [
-      2,
-      5,
-      4
-    ],
-    "skull": [
-      2,
-      5,
-      11
-    ],
-    "gauntlet": [
-      3,
-      10,
-      6
-    ],
-    "pauldron": [
-      2,
-      6,
-      10
-    ]
+  "thigh_far": {
+   "bone": "thigh_far",
+   "size": [
+    50,
+    35
+   ],
+   "anchor": [
+    39,
+    23
+   ],
+   "rotation": 0
   },
-  "id": "bone_colossus",
-  "enemy": "big",
-  "prepare": {
-    "mantle": 14,
-    "greave_far": -6,
-    "greave_near": 6,
-    "far_arm": -22,
-    "ribcage": -10,
-    "mandible": 11,
-    "skull": -12,
-    "gauntlet": -30,
-    "pauldron": -19
+  "foot_near": {
+   "bone": "foot_near",
+   "size": [
+    40,
+    24
+   ],
+   "anchor": [
+    17,
+    7
+   ],
+   "rotation": 0
   },
-  "combat": {
-    "region": 4,
-    "family": "bone_colossus",
-    "style": "slam",
-    "unlock": 8000,
-    "scale": 1.18,
-    "health": 1.21,
-    "speed": 0.97,
-    "windup": 1.03,
-    "recovery": 0.52,
-    "cooldown": 1.23,
-    "power": 1.58,
-    "frontExtent": 58,
-    "secondMove": "flurry",
-    "airborne": false
+  "shin_near": {
+   "bone": "shin_near",
+   "size": [
+    48,
+    46
+   ],
+   "anchor": [
+    11,
+    35
+   ],
+   "rotation": 0
+  },
+  "thigh_near": {
+   "bone": "thigh_near",
+   "size": [
+    51,
+    35
+   ],
+   "anchor": [
+    39,
+    23
+   ],
+   "rotation": 0
+  },
+  "upper_far": {
+   "bone": "upper_far",
+   "size": [
+    66,
+    49
+   ],
+   "anchor": [
+    12,
+    12
+   ],
+   "rotation": 0
+  },
+  "hand_far": {
+   "bone": "hand_far",
+   "size": [
+    42,
+    24
+   ],
+   "anchor": [
+    20,
+    7
+   ],
+   "rotation": 0
+  },
+  "tip0_far": {
+   "bone": "tip0_far",
+   "size": [
+    14,
+    22
+   ],
+   "anchor": [
+    7,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger0_far": {
+   "bone": "finger0_far",
+   "size": [
+    16,
+    29
+   ],
+   "anchor": [
+    8,
+    9
+   ],
+   "rotation": 0
+  },
+  "tip1_far": {
+   "bone": "tip1_far",
+   "size": [
+    14,
+    22
+   ],
+   "anchor": [
+    7,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger1_far": {
+   "bone": "finger1_far",
+   "size": [
+    16,
+    29
+   ],
+   "anchor": [
+    8,
+    9
+   ],
+   "rotation": 0
+  },
+  "tip2_far": {
+   "bone": "tip2_far",
+   "size": [
+    14,
+    22
+   ],
+   "anchor": [
+    7,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger2_far": {
+   "bone": "finger2_far",
+   "size": [
+    16,
+    29
+   ],
+   "anchor": [
+    8,
+    9
+   ],
+   "rotation": 0
+  },
+  "lower_far": {
+   "bone": "lower_far",
+   "size": [
+    39,
+    52
+   ],
+   "anchor": [
+    9,
+    11
+   ],
+   "rotation": 0
+  },
+  "pelvis": {
+   "bone": "pelvis",
+   "size": [
+    61,
+    42
+   ],
+   "anchor": [
+    21,
+    25
+   ],
+   "rotation": 0
+  },
+  "lumbar": {
+   "bone": "lumbar",
+   "size": [
+    40,
+    42
+   ],
+   "anchor": [
+    29,
+    35
+   ],
+   "rotation": 0
+  },
+  "ribcage": {
+   "bone": "ribcage",
+   "size": [
+    125,
+    101
+   ],
+   "anchor": [
+    25,
+    65
+   ],
+   "rotation": 0
+  },
+  "rib_1": {
+   "bone": "rib_1",
+   "size": [
+    42,
+    46
+   ],
+   "anchor": [
+    7,
+    7
+   ],
+   "rotation": 0
+  },
+  "rib_2": {
+   "bone": "rib_2",
+   "size": [
+    47,
+    52
+   ],
+   "anchor": [
+    7,
+    7
+   ],
+   "rotation": 0
+  },
+  "rib_3": {
+   "bone": "rib_3",
+   "size": [
+    46,
+    51
+   ],
+   "anchor": [
+    7,
+    7
+   ],
+   "rotation": 0
+  },
+  "rib_4": {
+   "bone": "rib_4",
+   "size": [
+    40,
+    46
+   ],
+   "anchor": [
+    7,
+    7
+   ],
+   "rotation": 0
+  },
+  "neck": {
+   "bone": "neck",
+   "size": [
+    40,
+    35
+   ],
+   "anchor": [
+    7,
+    20
+   ],
+   "rotation": 0
+  },
+  "mandible": {
+   "bone": "mandible",
+   "size": [
+    64,
+    42
+   ],
+   "anchor": [
+    10,
+    3
+   ],
+   "rotation": 0
+  },
+  "skull": {
+   "bone": "skull",
+   "size": [
+    86,
+    78
+   ],
+   "anchor": [
+    17,
+    51
+   ],
+   "rotation": 0
+  },
+  "tip0_near": {
+   "bone": "tip0_near",
+   "size": [
+    16,
+    22
+   ],
+   "anchor": [
+    8,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger0_near": {
+   "bone": "finger0_near",
+   "size": [
+    18,
+    29
+   ],
+   "anchor": [
+    9,
+    9
+   ],
+   "rotation": 0
+  },
+  "tip1_near": {
+   "bone": "tip1_near",
+   "size": [
+    16,
+    22
+   ],
+   "anchor": [
+    8,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger1_near": {
+   "bone": "finger1_near",
+   "size": [
+    18,
+    29
+   ],
+   "anchor": [
+    9,
+    9
+   ],
+   "rotation": 0
+  },
+  "tip2_near": {
+   "bone": "tip2_near",
+   "size": [
+    16,
+    22
+   ],
+   "anchor": [
+    8,
+    5
+   ],
+   "rotation": 0
+  },
+  "finger2_near": {
+   "bone": "finger2_near",
+   "size": [
+    18,
+    29
+   ],
+   "anchor": [
+    9,
+    9
+   ],
+   "rotation": 0
+  },
+  "gauntlet": {
+   "bone": "gauntlet",
+   "size": [
+    60,
+    36
+   ],
+   "anchor": [
+    30,
+    11
+   ],
+   "rotation": 0
+  },
+  "lower_near": {
+   "bone": "lower_near",
+   "size": [
+    53,
+    47
+   ],
+   "anchor": [
+    12,
+    13
+   ],
+   "rotation": 0
+  },
+  "upper_near": {
+   "bone": "upper_near",
+   "size": [
+    50,
+    75
+   ],
+   "anchor": [
+    26,
+    23
+   ],
+   "rotation": 0
   }
+ },
+ "bones": {
+  "foot_far": [
+   94,
+   173
+  ],
+  "shin_far": [
+   94,
+   173
+  ],
+  "thigh_far": [
+   110,
+   148
+  ],
+  "foot_near": [
+   56,
+   173
+  ],
+  "shin_near": [
+   56,
+   173
+  ],
+  "thigh_near": [
+   82,
+   149
+  ],
+  "upper_far": [
+   136,
+   90
+  ],
+  "hand_far": [
+   195,
+   147
+  ],
+  "tip0_far": [
+   183,
+   173
+  ],
+  "finger0_far": [
+   183,
+   157
+  ],
+  "tip1_far": [
+   196,
+   173
+  ],
+  "finger1_far": [
+   196,
+   157
+  ],
+  "tip2_far": [
+   209,
+   173
+  ],
+  "finger2_far": [
+   209,
+   157
+  ],
+  "lower_far": [
+   178,
+   115
+  ],
+  "pelvis": [
+   55,
+   138
+  ],
+  "lumbar": [
+   49,
+   124
+  ],
+  "ribcage": [
+   45,
+   93
+  ],
+  "rib_1": [
+   82,
+   60
+  ],
+  "rib_2": [
+   67,
+   68
+  ],
+  "rib_3": [
+   56,
+   80
+  ],
+  "rib_4": [
+   49,
+   94
+  ],
+  "neck": [
+   86,
+   53
+  ],
+  "mandible": [
+   125,
+   71
+  ],
+  "skull": [
+   113,
+   62
+  ],
+  "tip0_near": [
+   132,
+   173
+  ],
+  "finger0_near": [
+   132,
+   157
+  ],
+  "tip1_near": [
+   148,
+   173
+  ],
+  "finger1_near": [
+   148,
+   157
+  ],
+  "tip2_near": [
+   164,
+   173
+  ],
+  "finger2_near": [
+   164,
+   157
+  ],
+  "gauntlet": [
+   148,
+   145
+  ],
+  "lower_near": [
+   117,
+   126
+  ],
+  "upper_near": [
+   108,
+   86
+  ]
+ },
+ "draw_order": [
+  "upper_far",
+  "tip0_far",
+  "finger0_far",
+  "tip1_far",
+  "finger1_far",
+  "tip2_far",
+  "finger2_far",
+  "hand_far",
+  "lower_far",
+  "foot_far",
+  "shin_far",
+  "thigh_far",
+  "lumbar",
+  "pelvis",
+  "foot_near",
+  "shin_near",
+  "thigh_near",
+  "neck",
+  "ribcage",
+  "rib_4",
+  "rib_3",
+  "rib_2",
+  "rib_1",
+  "mandible",
+  "skull",
+  "tip0_near",
+  "finger0_near",
+  "tip1_near",
+  "finger1_near",
+  "tip2_near",
+  "finger2_near",
+  "lower_near",
+  "gauntlet",
+  "upper_near"
+ ],
+ "motion": {
+  "foot_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_far": [
+   0,
+   0,
+   0
+  ],
+  "thigh_far": [
+   0,
+   0,
+   0
+  ],
+  "foot_near": [
+   0,
+   0,
+   0
+  ],
+  "shin_near": [
+   0,
+   0,
+   0
+  ],
+  "thigh_near": [
+   0,
+   0,
+   0
+  ],
+  "upper_far": [
+   0,
+   0,
+   0
+  ],
+  "hand_far": [
+   0,
+   0,
+   0
+  ],
+  "tip0_far": [
+   0,
+   0,
+   0
+  ],
+  "finger0_far": [
+   0,
+   0,
+   0
+  ],
+  "tip1_far": [
+   0,
+   0,
+   0
+  ],
+  "finger1_far": [
+   0,
+   0,
+   0
+  ],
+  "tip2_far": [
+   0,
+   0,
+   0
+  ],
+  "finger2_far": [
+   0,
+   0,
+   0
+  ],
+  "lower_far": [
+   0,
+   0,
+   0
+  ],
+  "pelvis": [
+   0,
+   0,
+   0
+  ],
+  "lumbar": [
+   0,
+   0,
+   0
+  ],
+  "ribcage": [
+   0,
+   0,
+   0
+  ],
+  "rib_1": [
+   0,
+   0,
+   0
+  ],
+  "rib_2": [
+   0,
+   0,
+   0
+  ],
+  "rib_3": [
+   0,
+   0,
+   0
+  ],
+  "rib_4": [
+   0,
+   0,
+   0
+  ],
+  "neck": [
+   0,
+   0,
+   0
+  ],
+  "mandible": [
+   0,
+   0,
+   0
+  ],
+  "skull": [
+   0,
+   0,
+   0
+  ],
+  "tip0_near": [
+   0,
+   0,
+   0
+  ],
+  "finger0_near": [
+   0,
+   0,
+   0
+  ],
+  "tip1_near": [
+   0,
+   0,
+   0
+  ],
+  "finger1_near": [
+   0,
+   0,
+   0
+  ],
+  "tip2_near": [
+   0,
+   0,
+   0
+  ],
+  "finger2_near": [
+   0,
+   0,
+   0
+  ],
+  "gauntlet": [
+   0,
+   0,
+   0
+  ],
+  "lower_near": [
+   0,
+   0,
+   0
+  ],
+  "upper_near": [
+   0,
+   0,
+   0
+  ]
+ },
+ "id": "bone_colossus",
+ "enemy": "big",
+ "prepare": {},
+ "combat": {
+  "region": 4,
+  "family": "bone_colossus",
+  "style": "slam",
+  "unlock": 8000,
+  "scale": 1.18,
+  "health": 1.21,
+  "speed": 0.97,
+  "windup": 1.03,
+  "recovery": 0.52,
+  "cooldown": 1.23,
+  "power": 1.58,
+  "frontExtent": 58,
+  "secondMove": "flurry",
+  "airborne": false
+ },
+ "parents": {
+  "shin_far": "foot_far",
+  "thigh_far": "shin_far",
+  "shin_near": "foot_near",
+  "thigh_near": "shin_near",
+  "upper_far": "ribcage",
+  "hand_far": "lower_far",
+  "tip0_far": "finger0_far",
+  "finger0_far": "hand_far",
+  "tip1_far": "finger1_far",
+  "finger1_far": "hand_far",
+  "tip2_far": "finger2_far",
+  "finger2_far": "hand_far",
+  "lower_far": "upper_far",
+  "pelvis": "thigh_near",
+  "lumbar": "pelvis",
+  "ribcage": "lumbar",
+  "rib_1": "ribcage",
+  "rib_2": "ribcage",
+  "rib_3": "ribcage",
+  "rib_4": "ribcage",
+  "neck": "ribcage",
+  "mandible": "skull",
+  "skull": "neck",
+  "tip0_near": "finger0_near",
+  "finger0_near": "gauntlet",
+  "tip1_near": "finger1_near",
+  "finger1_near": "gauntlet",
+  "tip2_near": "finger2_near",
+  "finger2_near": "gauntlet",
+  "gauntlet": "lower_near",
+  "lower_near": "upper_near",
+  "upper_near": "ribcage"
+ }
 }
