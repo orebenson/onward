@@ -1,215 +1,811 @@
 {
-  "id": "tempest_hydra",
-  "enemy": "big",
-  "bones": {
-    "stride": [
-      72,
-      149
-    ],
-    "brace": [
-      133,
-      149
-    ],
-    "breast": [
-      110,
-      135
-    ],
-    "hood": [
-      54,
-      126
-    ],
-    "jaw": [
-      135,
-      134
-    ],
-    "fangs": [
-      67,
-      64
-    ],
-    "snout": [
-      125,
-      132
-    ],
-    "upper_jaw": [
-      78,
-      70
-    ]
-  },
-  "parts": {
-    "stride": {
-      "bone": "stride",
-      "size": [
-        57,
-        61
-      ],
-      "anchor": [
-        22,
-        21
-      ],
-      "rotation": 0
-    },
-    "brace": {
-      "bone": "brace",
-      "size": [
-        57,
-        61
-      ],
-      "anchor": [
-        22,
-        21
-      ],
-      "rotation": 0
-    },
-    "breast": {
-      "bone": "breast",
-      "size": [
-        111,
-        98
-      ],
-      "anchor": [
-        59,
-        64
-      ],
-      "rotation": 0
-    },
-    "hood": {
-      "bone": "hood",
-      "size": [
-        108,
-        136
-      ],
-      "anchor": [
-        47,
-        116
-      ],
-      "rotation": 0
-    },
-    "jaw": {
-      "bone": "jaw",
-      "size": [
-        90,
-        44
-      ],
-      "anchor": [
-        20,
-        4
-      ],
-      "rotation": 0
-    },
-    "fangs": {
-      "bone": "fangs",
-      "size": [
-        96,
-        72
-      ],
-      "anchor": [
-        18,
-        38
-      ],
-      "rotation": 0
-    },
-    "snout": {
-      "bone": "snout",
-      "size": [
-        157,
-        121
-      ],
-      "anchor": [
-        72,
-        84
-      ],
-      "rotation": 0
-    },
-    "upper_jaw": {
-      "bone": "upper_jaw",
-      "size": [
-        71,
-        33
-      ],
-      "anchor": [
-        9,
-        5
-      ],
-      "rotation": 0
-    }
-  },
-  "motion": {
-    "stride": [
-      0,
-      12,
-      4
-    ],
-    "brace": [
-      0,
-      -12,
-      -4
-    ],
-    "breast": [
-      2,
-      4,
-      5
-    ],
-    "hood": [
-      3,
-      7,
-      13
-    ],
-    "jaw": [
-      2,
-      5,
-      8
-    ],
-    "fangs": [
-      3,
-      6,
-      9
-    ],
-    "snout": [
-      2,
-      5,
-      10
-    ],
-    "upper_jaw": [
-      1,
-      3,
-      9
-    ]
-  },
-  "prepare": {
-    "stride": -8,
-    "brace": 8,
-    "breast": -6,
-    "hood": -9,
-    "jaw": 16,
-    "fangs": -8,
-    "snout": -10,
-    "upper_jaw": 15
-  },
-  "draw_order": [
-    "stride",
-    "brace",
-    "breast",
-    "hood",
-    "upper_jaw",
-    "fangs",
-    "jaw",
-    "snout"
+ "id": "tempest_hydra",
+ "enemy": "big",
+ "bones": {
+  "prong": [
+   2,
+   96
   ],
-  "combat": {
-    "region": 3,
-    "family": "tempest_hydra",
-    "unlock": 7000,
-    "scale": 1.25,
-    "health": 1.22,
-    "speed": 1.08,
-    "windup": 0.89,
-    "recovery": 0.56,
-    "cooldown": 1.24,
-    "power": 1.48,
-    "frontExtent": 100,
-    "style": "flurry",
-    "secondMove": "slam",
-    "signature": "tempest",
-    "airborne": false
+  "tail_1": [
+   8,
+   126
+  ],
+  "tail": [
+   34,
+   144
+  ],
+  "foot_hind": [
+   31,
+   175
+  ],
+  "shin_hind": [
+   31,
+   175
+  ],
+  "thigh_hind": [
+   51,
+   160
+  ],
+  "foot_back": [
+   64,
+   175
+  ],
+  "shin_back": [
+   64,
+   175
+  ],
+  "thigh_back": [
+   79,
+   161
+  ],
+  "foot_fore": [
+   97,
+   175
+  ],
+  "shin_fore": [
+   97,
+   175
+  ],
+  "thigh_fore": [
+   89,
+   162
+  ],
+  "foot_front": [
+   130,
+   175
+  ],
+  "shin_front": [
+   130,
+   175
+  ],
+  "thigh_front": [
+   136,
+   161
+  ],
+  "trunk": [
+   100,
+   148
+  ],
+  "barb": [
+   52,
+   114
+  ],
+  "barb_1": [
+   45,
+   81
+  ],
+  "fork": [
+   74,
+   136
+  ],
+  "fork_1": [
+   59,
+   104
+  ],
+  "fork_2": [
+   53,
+   72
+  ],
+  "horn_far": [
+   92.8,
+   18.5
+  ],
+  "fork_jaw": [
+   92.8,
+   45.7
+  ],
+  "fork_head": [
+   87.0,
+   36.0
+  ],
+  "horn": [
+   87.0,
+   20.5
+  ],
+  "anvil": [
+   108,
+   144
+  ],
+  "anvil_1": [
+   97,
+   118
+  ],
+  "anvil_2": [
+   118,
+   95
+  ],
+  "anvil_jaw": [
+   153.4,
+   121.4
+  ],
+  "anvil_head": [
+   148.1,
+   107.3
+  ],
+  "tusk": [
+   207.9,
+   126.6
+  ],
+  "mane_far": [
+   141.0,
+   98.5
+  ],
+  "crown": [
+   155.1,
+   95.0
+  ],
+  "mane": [
+   141.0,
+   110.8
+  ]
+ },
+ "parts": {
+  "prong": {
+   "bone": "prong",
+   "size": [
+    43,
+    68
+   ],
+   "anchor": [
+    22,
+    58
+   ],
+   "rotation": 0
+  },
+  "tail_1": {
+   "bone": "tail_1",
+   "size": [
+    39,
+    57
+   ],
+   "anchor": [
+    17,
+    36
+   ],
+   "rotation": 0
+  },
+  "tail": {
+   "bone": "tail",
+   "size": [
+    57,
+    50
+   ],
+   "anchor": [
+    39,
+    31
+   ],
+   "rotation": 0
+  },
+  "foot_hind": {
+   "bone": "foot_hind",
+   "size": [
+    29,
+    25
+   ],
+   "anchor": [
+    13,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_hind": {
+   "bone": "shin_hind",
+   "size": [
+    43,
+    38
+   ],
+   "anchor": [
+    10,
+    28
+   ],
+   "rotation": 0
+  },
+  "thigh_hind": {
+   "bone": "thigh_hind",
+   "size": [
+    50,
+    50
+   ],
+   "anchor": [
+    33,
+    38
+   ],
+   "rotation": 0
+  },
+  "foot_back": {
+   "bone": "foot_back",
+   "size": [
+    29,
+    25
+   ],
+   "anchor": [
+    13,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_back": {
+   "bone": "shin_back",
+   "size": [
+    39,
+    38
+   ],
+   "anchor": [
+    11,
+    27
+   ],
+   "rotation": 0
+  },
+  "thigh_back": {
+   "bone": "thigh_back",
+   "size": [
+    41,
+    45
+   ],
+   "anchor": [
+    27,
+    31
+   ],
+   "rotation": 0
+  },
+  "foot_fore": {
+   "bone": "foot_fore",
+   "size": [
+    29,
+    25
+   ],
+   "anchor": [
+    13,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_fore": {
+   "bone": "shin_fore",
+   "size": [
+    31,
+    36
+   ],
+   "anchor": [
+    21,
+    26
+   ],
+   "rotation": 0
+  },
+  "thigh_fore": {
+   "bone": "thigh_fore",
+   "size": [
+    42,
+    50
+   ],
+   "anchor": [
+    12,
+    38
+   ],
+   "rotation": 0
+  },
+  "foot_front": {
+   "bone": "foot_front",
+   "size": [
+    29,
+    25
+   ],
+   "anchor": [
+    13,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_front": {
+   "bone": "shin_front",
+   "size": [
+    30,
+    38
+   ],
+   "anchor": [
+    11,
+    27
+   ],
+   "rotation": 0
+  },
+  "thigh_front": {
+   "bone": "thigh_front",
+   "size": [
+    44,
+    45
+   ],
+   "anchor": [
+    30,
+    31
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    123,
+    57
+   ],
+   "anchor": [
+    83,
+    34
+   ],
+   "rotation": 0
+  },
+  "barb": {
+   "bone": "barb",
+   "size": [
+    43,
+    35
+   ],
+   "anchor": [
+    34,
+    22
+   ],
+   "rotation": 0
+  },
+  "barb_1": {
+   "bone": "barb_1",
+   "size": [
+    44,
+    33
+   ],
+   "anchor": [
+    35,
+    21
+   ],
+   "rotation": 0
+  },
+  "fork": {
+   "bone": "fork",
+   "size": [
+    72,
+    88
+   ],
+   "anchor": [
+    38,
+    55
+   ],
+   "rotation": 0
+  },
+  "fork_1": {
+   "bone": "fork_1",
+   "size": [
+    46,
+    67
+   ],
+   "anchor": [
+    26,
+    57
+   ],
+   "rotation": 0
+  },
+  "fork_2": {
+   "bone": "fork_2",
+   "size": [
+    62,
+    62
+   ],
+   "anchor": [
+    20,
+    54
+   ],
+   "rotation": 0
+  },
+  "horn_far": {
+   "bone": "horn_far",
+   "size": [
+    32,
+    43
+   ],
+   "anchor": [
+    22.799999999999997,
+    36.5
+   ],
+   "rotation": 0
+  },
+  "fork_jaw": {
+   "bone": "fork_jaw",
+   "size": [
+    78,
+    33
+   ],
+   "anchor": [
+    12.799999999999997,
+    11.700000000000003
+   ],
+   "rotation": 0
+  },
+  "fork_head": {
+   "bone": "fork_head",
+   "size": [
+    102,
+    53
+   ],
+   "anchor": [
+    16.0,
+    27.0
+   ],
+   "rotation": 0
+  },
+  "horn": {
+   "bone": "horn",
+   "size": [
+    64,
+    46
+   ],
+   "anchor": [
+    47.0,
+    32.5
+   ],
+   "rotation": 0
+  },
+  "anvil": {
+   "bone": "anvil",
+   "size": [
+    70,
+    76
+   ],
+   "anchor": [
+    38,
+    42
+   ],
+   "rotation": 0
+  },
+  "anvil_1": {
+   "bone": "anvil_1",
+   "size": [
+    61,
+    61
+   ],
+   "anchor": [
+    27,
+    49
+   ],
+   "rotation": 0
+  },
+  "anvil_2": {
+   "bone": "anvil_2",
+   "size": [
+    66,
+    60
+   ],
+   "anchor": [
+    16,
+    27
+   ],
+   "rotation": 0
+  },
+  "anvil_jaw": {
+   "bone": "anvil_jaw",
+   "size": [
+    82,
+    43
+   ],
+   "anchor": [
+    13.400000000000006,
+    14.400000000000006
+   ],
+   "rotation": 0
+  },
+  "anvil_head": {
+   "bone": "anvil_head",
+   "size": [
+    91,
+    52
+   ],
+   "anchor": [
+    16.099999999999994,
+    25.299999999999997
+   ],
+   "rotation": 0
+  },
+  "tusk": {
+   "bone": "tusk",
+   "size": [
+    15,
+    34
+   ],
+   "anchor": [
+    7.900000000000006,
+    28.599999999999994
+   ],
+   "rotation": 0
+  },
+  "mane_far": {
+   "bone": "mane_far",
+   "size": [
+    38,
+    32
+   ],
+   "anchor": [
+    27.0,
+    28.5
+   ],
+   "rotation": 0
+  },
+  "crown": {
+   "bone": "crown",
+   "size": [
+    95,
+    38
+   ],
+   "anchor": [
+    42.099999999999994,
+    29.0
+   ],
+   "rotation": 0
+  },
+  "mane": {
+   "bone": "mane",
+   "size": [
+    51,
+    60
+   ],
+   "anchor": [
+    33.0,
+    24.80000000000001
+   ],
+   "rotation": 0
   }
+ },
+ "motion": {
+  "prong": [
+   0,
+   0,
+   0
+  ],
+  "tail_1": [
+   0,
+   0,
+   0
+  ],
+  "tail": [
+   0,
+   0,
+   0
+  ],
+  "foot_hind": [
+   0,
+   0,
+   0
+  ],
+  "shin_hind": [
+   0,
+   0,
+   0
+  ],
+  "thigh_hind": [
+   0,
+   0,
+   0
+  ],
+  "foot_back": [
+   0,
+   0,
+   0
+  ],
+  "shin_back": [
+   0,
+   0,
+   0
+  ],
+  "thigh_back": [
+   0,
+   0,
+   0
+  ],
+  "foot_fore": [
+   0,
+   0,
+   0
+  ],
+  "shin_fore": [
+   0,
+   0,
+   0
+  ],
+  "thigh_fore": [
+   0,
+   0,
+   0
+  ],
+  "foot_front": [
+   0,
+   0,
+   0
+  ],
+  "shin_front": [
+   0,
+   0,
+   0
+  ],
+  "thigh_front": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "barb": [
+   0,
+   0,
+   0
+  ],
+  "barb_1": [
+   0,
+   0,
+   0
+  ],
+  "fork": [
+   0,
+   0,
+   0
+  ],
+  "fork_1": [
+   0,
+   0,
+   0
+  ],
+  "fork_2": [
+   0,
+   0,
+   0
+  ],
+  "horn_far": [
+   0,
+   0,
+   0
+  ],
+  "fork_jaw": [
+   0,
+   0,
+   0
+  ],
+  "fork_head": [
+   0,
+   0,
+   0
+  ],
+  "horn": [
+   0,
+   0,
+   0
+  ],
+  "anvil": [
+   0,
+   0,
+   0
+  ],
+  "anvil_1": [
+   0,
+   0,
+   0
+  ],
+  "anvil_2": [
+   0,
+   0,
+   0
+  ],
+  "anvil_jaw": [
+   0,
+   0,
+   0
+  ],
+  "anvil_head": [
+   0,
+   0,
+   0
+  ],
+  "tusk": [
+   0,
+   0,
+   0
+  ],
+  "mane_far": [
+   0,
+   0,
+   0
+  ],
+  "crown": [
+   0,
+   0,
+   0
+  ],
+  "mane": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {},
+ "draw_order": [
+  "prong",
+  "tail_1",
+  "tail",
+  "thigh_back",
+  "shin_back",
+  "foot_back",
+  "thigh_front",
+  "shin_front",
+  "foot_front",
+  "barb",
+  "barb_1",
+  "fork",
+  "fork_1",
+  "fork_2",
+  "horn_far",
+  "fork_jaw",
+  "fork_head",
+  "horn",
+  "trunk",
+  "shin_hind",
+  "foot_hind",
+  "thigh_hind",
+  "mane_far",
+  "anvil",
+  "anvil_1",
+  "anvil_2",
+  "shin_fore",
+  "foot_fore",
+  "thigh_fore",
+  "anvil_jaw",
+  "anvil_head",
+  "tusk",
+  "crown",
+  "mane"
+ ],
+ "combat": {
+  "region": 3,
+  "family": "tempest_hydra",
+  "unlock": 7000,
+  "height": 6.667,
+  "scale": 1.25,
+  "health": 1.22,
+  "speed": 1.08,
+  "windup": 0.89,
+  "recovery": 0.56,
+  "cooldown": 1.24,
+  "power": 1.48,
+  "frontExtent": 100,
+  "style": "flurry",
+  "secondMove": "slam",
+  "signature": "tempest",
+  "airborne": false
+ },
+ "parents": {
+  "prong": "tail_1",
+  "tail_1": "tail",
+  "tail": "trunk",
+  "shin_hind": "foot_hind",
+  "thigh_hind": "shin_hind",
+  "shin_back": "foot_back",
+  "thigh_back": "shin_back",
+  "shin_fore": "foot_fore",
+  "thigh_fore": "shin_fore",
+  "shin_front": "foot_front",
+  "thigh_front": "shin_front",
+  "trunk": "thigh_fore",
+  "barb": "fork",
+  "barb_1": "fork_1",
+  "fork": "trunk",
+  "fork_1": "fork",
+  "fork_2": "fork_1",
+  "horn_far": "fork_head",
+  "fork_jaw": "fork_head",
+  "fork_head": "fork_2",
+  "horn": "fork_head",
+  "anvil": "trunk",
+  "anvil_1": "anvil",
+  "anvil_2": "anvil_1",
+  "anvil_jaw": "anvil_head",
+  "anvil_head": "anvil_2",
+  "tusk": "anvil_jaw",
+  "mane_far": "anvil_head",
+  "crown": "anvil_head",
+  "mane": "anvil_head"
+ }
 }

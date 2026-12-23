@@ -379,7 +379,7 @@ anatomy={
  'abyss_leviathan':{'pad','hump','hump_1','hump_2','crest','crest_1','fluke','chest','neck','head','jaw','barbel','fin','fin_far','gill','gill_1','gill_2','gill_far'},
  'frost_harrow':{'trunk','skirt','plate_1','plate_2','plate_3','head','jaw','beard','mane','arm','elbow','rake','arm_far','elbow_far','rake_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'blood_harbinger':{'tail','hand_far','wing_far','gut','trunk','neck_1','neck_2','neck_3','drape','ruff','jaw','head','hand','elbow','arm'}|{f'{n}_{k}' for n in ('thigh','shin','foot','toes') for k in ('near','far')},
- 'tempest_hydra':set(['stride', 'brace', 'breast', 'hood', 'upper_jaw', 'fangs', 'jaw', 'snout']),
+ 'tempest_hydra':{'trunk','tail','tail_1','prong','barb','barb_1','horn','horn_far','crown','mane','mane_far','tusk'}|{f'{h}{n}' for h in ('fork','anvil') for n in ('','_1','_2','_head','_jaw')}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'eclipse_devourer':set(['crags', 'foot_far', 'foot_near', 'chest', 'jaw', 'croak', 'crown', 'pincer', 'claw']),
 }
 # A staged boss declares its joints in its own rig, so it needs no row here.
