@@ -34,6 +34,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Buffs** are elite spice only, never the difficulty curve.
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
 - **Abyssal One (owner, 2026-12-23, BUG-37).** Make it harder and keep fixed stats. A hero who dodges should need about 2 tries; one who never dodges cannot pass it. [Numbers](plans/region-rework.md#world-bosses-again).
+- **Over-levelled heroes (owner, 2026-12-23).** Leave it. A tester far ahead of the road, on a save from many versions ago, is not a reason to change stats; the Eternal King and Abyssal One will deal with him.
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
