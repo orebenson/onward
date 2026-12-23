@@ -72,12 +72,6 @@ const RigDetail=(()=>{
       ["jaw","horn","bone",127,100,19,.43,2,8,0,-13,-.06]
     ];
   }
-  mounts.frost_harrow=[
-    ["elytra","plate","ice",41,106,62,.85,4,11,-9,-4,.04],
-    ["elytra","plate","ice",53,125,69,.65,4,11,-9,-6,.02],
-    ["pronotum","horn","ice",103,55,134,.74,3,12,1,12,-.05],
-    ["pincer","plate","ice",167,132,-52,.7,3,10,-11,7,-.05]
-  ];
   for(const id of ["blood_harbinger"]){
     const key="dusk";
     mounts[id]=[

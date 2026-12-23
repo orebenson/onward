@@ -1,192 +1,649 @@
 {
-  "id": "frost_harrow",
-  "enemy": "big",
-  "bones": {
-    "rear_leg": [
-      60,
-      133
-    ],
-    "middle_leg": [
-      96,
-      133
-    ],
-    "front_leg": [
-      128,
-      133
-    ],
-    "elytra": [
-      93,
-      115
-    ],
-    "pronotum": [
-      109,
-      106
-    ],
-    "crest": [
-      124,
-      101
-    ],
-    "pincer": [
-      146,
-      147
-    ]
-  },
-  "parts": {
-    "rear_leg": {
-      "bone": "rear_leg",
-      "size": [
-        49,
-        70
-      ],
-      "anchor": [
-        17,
-        14
-      ],
-      "rotation": 0
-    },
-    "middle_leg": {
-      "bone": "middle_leg",
-      "size": [
-        49,
-        70
-      ],
-      "anchor": [
-        17,
-        14
-      ],
-      "rotation": 0
-    },
-    "front_leg": {
-      "bone": "front_leg",
-      "size": [
-        49,
-        70
-      ],
-      "anchor": [
-        17,
-        14
-      ],
-      "rotation": 0
-    },
-    "elytra": {
-      "bone": "elytra",
-      "size": [
-        118,
-        112
-      ],
-      "anchor": [
-        83,
-        70
-      ],
-      "rotation": 0
-    },
-    "pronotum": {
-      "bone": "pronotum",
-      "size": [
-        88,
-        109
-      ],
-      "anchor": [
-        49,
-        68
-      ],
-      "rotation": 0
-    },
-    "crest": {
-      "bone": "crest",
-      "size": [
-        124,
-        101
-      ],
-      "anchor": [
-        60,
-        69
-      ],
-      "rotation": 0
-    },
-    "pincer": {
-      "bone": "pincer",
-      "size": [
-        81,
-        105
-      ],
-      "anchor": [
-        10,
-        86
-      ],
-      "rotation": 0
-    }
-  },
-  "motion": {
-    "rear_leg": [
-      0,
-      13,
-      6
-    ],
-    "middle_leg": [
-      0,
-      -13,
-      6
-    ],
-    "front_leg": [
-      0,
-      13,
-      6
-    ],
-    "elytra": [
-      2,
-      4,
-      -13
-    ],
-    "pronotum": [
-      2,
-      5,
-      8
-    ],
-    "crest": [
-      3,
-      7,
-      21
-    ],
-    "pincer": [
-      5,
-      10,
-      31
-    ]
-  },
-  "prepare": {
-    "rear_leg": -10,
-    "middle_leg": -10,
-    "front_leg": -10,
-    "elytra": 17,
-    "pronotum": -13,
-    "crest": -15,
-    "pincer": -6
-  },
-  "draw_order": [
-    "rear_leg",
-    "middle_leg",
-    "front_leg",
-    "elytra",
-    "pronotum",
-    "crest",
-    "pincer"
+ "id": "frost_harrow",
+ "enemy": "big",
+ "bones": {
+  "foot_hind": [
+   36,
+   172
   ],
-  "combat": {
-    "region": 5,
-    "family": "frost_harrow",
-    "unlock": 12000,
-    "scale": 1.25,
-    "health": 1.22,
-    "speed": 1.08,
-    "windup": 0.89,
-    "recovery": 0.56,
-    "cooldown": 1.24,
-    "power": 1.48,
-    "frontExtent": 124,
-    "style": "chop",
-    "secondMove": "flurry",
-    "signature": "guillotine",
-    "airborne": false
+  "shin_hind": [
+   36,
+   172
+  ],
+  "thigh_hind": [
+   45,
+   124
+  ],
+  "foot_back": [
+   80,
+   172
+  ],
+  "shin_back": [
+   80,
+   172
+  ],
+  "thigh_back": [
+   74,
+   126
+  ],
+  "foot_fore": [
+   124,
+   172
+  ],
+  "shin_fore": [
+   124,
+   172
+  ],
+  "thigh_fore": [
+   138,
+   129
+  ],
+  "foot_front": [
+   164,
+   172
+  ],
+  "shin_front": [
+   164,
+   172
+  ],
+  "thigh_front": [
+   160,
+   126
+  ],
+  "trunk": [
+   112,
+   140
+  ],
+  "skirt": [
+   112,
+   128
+  ],
+  "plate_3": [
+   58,
+   86
+  ],
+  "plate_2": [
+   86,
+   72
+  ],
+  "plate_1": [
+   120,
+   62
+  ],
+  "beard": [
+   158,
+   120
+  ],
+  "jaw": [
+   156,
+   114
+  ],
+  "head": [
+   148,
+   100
+  ],
+  "mane": [
+   142,
+   104
+  ],
+  "arm_far": [
+   146,
+   116
+  ],
+  "fore_far": [
+   188,
+   148
+  ],
+  "rake_far": [
+   214,
+   128
+  ],
+  "arm": [
+   130,
+   94
+  ],
+  "fore": [
+   160,
+   40
+  ],
+  "rake": [
+   202,
+   22
+  ]
+ },
+ "parts": {
+  "foot_hind": {
+   "bone": "foot_hind",
+   "size": [
+    37,
+    28
+   ],
+   "anchor": [
+    15,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_hind": {
+   "bone": "shin_hind",
+   "size": [
+    34,
+    68
+   ],
+   "anchor": [
+    14,
+    59
+   ],
+   "rotation": 0
+  },
+  "thigh_hind": {
+   "bone": "thigh_hind",
+   "size": [
+    50,
+    43
+   ],
+   "anchor": [
+    12,
+    16
+   ],
+   "rotation": 0
+  },
+  "foot_back": {
+   "bone": "foot_back",
+   "size": [
+    37,
+    28
+   ],
+   "anchor": [
+    15,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_back": {
+   "bone": "shin_back",
+   "size": [
+    28,
+    66
+   ],
+   "anchor": [
+    17,
+    57
+   ],
+   "rotation": 0
+  },
+  "thigh_back": {
+   "bone": "thigh_back",
+   "size": [
+    43,
+    39
+   ],
+   "anchor": [
+    12,
+    16
+   ],
+   "rotation": 0
+  },
+  "foot_fore": {
+   "bone": "foot_fore",
+   "size": [
+    37,
+    28
+   ],
+   "anchor": [
+    15,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_fore": {
+   "bone": "shin_fore",
+   "size": [
+    39,
+    63
+   ],
+   "anchor": [
+    14,
+    54
+   ],
+   "rotation": 0
+  },
+  "thigh_fore": {
+   "bone": "thigh_fore",
+   "size": [
+    51,
+    40
+   ],
+   "anchor": [
+    39,
+    16
+   ],
+   "rotation": 0
+  },
+  "foot_front": {
+   "bone": "foot_front",
+   "size": [
+    37,
+    28
+   ],
+   "anchor": [
+    15,
+    10
+   ],
+   "rotation": 0
+  },
+  "shin_front": {
+   "bone": "shin_front",
+   "size": [
+    28,
+    66
+   ],
+   "anchor": [
+    15,
+    57
+   ],
+   "rotation": 0
+  },
+  "thigh_front": {
+   "bone": "thigh_front",
+   "size": [
+    53,
+    37
+   ],
+   "anchor": [
+    41,
+    16
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    146,
+    114
+   ],
+   "anchor": [
+    99,
+    85
+   ],
+   "rotation": 0
+  },
+  "skirt": {
+   "bone": "skirt",
+   "size": [
+    83,
+    53
+   ],
+   "anchor": [
+    64,
+    19
+   ],
+   "rotation": 0
+  },
+  "plate_3": {
+   "bone": "plate_3",
+   "size": [
+    55,
+    66
+   ],
+   "anchor": [
+    35,
+    30
+   ],
+   "rotation": 0
+  },
+  "plate_2": {
+   "bone": "plate_2",
+   "size": [
+    67,
+    85
+   ],
+   "anchor": [
+    43,
+    43
+   ],
+   "rotation": 0
+  },
+  "plate_1": {
+   "bone": "plate_1",
+   "size": [
+    71,
+    103
+   ],
+   "anchor": [
+    43,
+    55
+   ],
+   "rotation": 0
+  },
+  "beard": {
+   "bone": "beard",
+   "size": [
+    41,
+    42
+   ],
+   "anchor": [
+    20,
+    6
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    67,
+    35
+   ],
+   "anchor": [
+    9,
+    8
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    78,
+    66
+   ],
+   "anchor": [
+    16,
+    42
+   ],
+   "rotation": 0
+  },
+  "mane": {
+   "bone": "mane",
+   "size": [
+    57,
+    54
+   ],
+   "anchor": [
+    36,
+    16
+   ],
+   "rotation": 0
+  },
+  "arm_far": {
+   "bone": "arm_far",
+   "size": [
+    63,
+    53
+   ],
+   "anchor": [
+    12,
+    12
+   ],
+   "rotation": 0
+  },
+  "fore_far": {
+   "bone": "fore_far",
+   "size": [
+    44,
+    48
+   ],
+   "anchor": [
+    10,
+    28
+   ],
+   "rotation": 0
+  },
+  "rake_far": {
+   "bone": "rake_far",
+   "size": [
+    40,
+    67
+   ],
+   "anchor": [
+    14,
+    14
+   ],
+   "rotation": 0
+  },
+  "arm": {
+   "bone": "arm",
+   "size": [
+    65,
+    81
+   ],
+   "anchor": [
+    24,
+    65
+   ],
+   "rotation": 0
+  },
+  "fore": {
+   "bone": "fore",
+   "size": [
+    64,
+    55
+   ],
+   "anchor": [
+    13,
+    27
+   ],
+   "rotation": 0
+  },
+  "rake": {
+   "bone": "rake",
+   "size": [
+    52,
+    100
+   ],
+   "anchor": [
+    14,
+    15
+   ],
+   "rotation": 0
   }
+ },
+ "motion": {
+  "foot_hind": [
+   0,
+   0,
+   0
+  ],
+  "shin_hind": [
+   0,
+   0,
+   0
+  ],
+  "thigh_hind": [
+   0,
+   0,
+   0
+  ],
+  "foot_back": [
+   0,
+   0,
+   0
+  ],
+  "shin_back": [
+   0,
+   0,
+   0
+  ],
+  "thigh_back": [
+   0,
+   0,
+   0
+  ],
+  "foot_fore": [
+   0,
+   0,
+   0
+  ],
+  "shin_fore": [
+   0,
+   0,
+   0
+  ],
+  "thigh_fore": [
+   0,
+   0,
+   0
+  ],
+  "foot_front": [
+   0,
+   0,
+   0
+  ],
+  "shin_front": [
+   0,
+   0,
+   0
+  ],
+  "thigh_front": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "skirt": [
+   0,
+   0,
+   0
+  ],
+  "plate_3": [
+   0,
+   0,
+   0
+  ],
+  "plate_2": [
+   0,
+   0,
+   0
+  ],
+  "plate_1": [
+   0,
+   0,
+   0
+  ],
+  "beard": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "mane": [
+   0,
+   0,
+   0
+  ],
+  "arm_far": [
+   0,
+   0,
+   0
+  ],
+  "fore_far": [
+   0,
+   0,
+   0
+  ],
+  "rake_far": [
+   0,
+   0,
+   0
+  ],
+  "arm": [
+   0,
+   0,
+   0
+  ],
+  "fore": [
+   0,
+   0,
+   0
+  ],
+  "rake": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {},
+ "draw_order": [
+  "arm_far",
+  "fore_far",
+  "rake_far",
+  "foot_back",
+  "shin_back",
+  "thigh_back",
+  "foot_front",
+  "shin_front",
+  "thigh_front",
+  "trunk",
+  "foot_hind",
+  "shin_hind",
+  "thigh_hind",
+  "foot_fore",
+  "shin_fore",
+  "thigh_fore",
+  "skirt",
+  "plate_3",
+  "plate_2",
+  "plate_1",
+  "beard",
+  "jaw",
+  "head",
+  "mane",
+  "arm",
+  "fore",
+  "rake"
+ ],
+ "combat": {
+  "region": 5,
+  "family": "frost_harrow",
+  "unlock": 12000,
+  "scale": 1.25,
+  "health": 1.22,
+  "speed": 1.08,
+  "windup": 0.89,
+  "recovery": 0.56,
+  "cooldown": 1.24,
+  "power": 1.48,
+  "frontExtent": 124,
+  "style": "chop",
+  "secondMove": "flurry",
+  "signature": "guillotine",
+  "airborne": false
+ },
+ "parents": {
+  "shin_hind": "foot_hind",
+  "thigh_hind": "shin_hind",
+  "shin_back": "foot_back",
+  "thigh_back": "shin_back",
+  "shin_fore": "foot_fore",
+  "thigh_fore": "shin_fore",
+  "shin_front": "foot_front",
+  "thigh_front": "shin_front",
+  "trunk": "thigh_fore",
+  "skirt": "trunk",
+  "plate_3": "trunk",
+  "plate_2": "trunk",
+  "plate_1": "trunk",
+  "beard": "jaw",
+  "jaw": "head",
+  "head": "trunk",
+  "mane": "trunk",
+  "arm_far": "trunk",
+  "fore_far": "arm_far",
+  "rake_far": "fore_far",
+  "arm": "trunk",
+  "fore": "arm",
+  "rake": "fore"
+ }
 }
