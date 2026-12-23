@@ -179,6 +179,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-66 | P3 | Complete | ART-06 | Opus | Rebuild Sunbreaker (first seen 3,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-72 | P3 | Complete | ART-06 | Opus | Dusk Wyrm. Motion only: chain neck, jaw, wings and tail into joints. Keep the art. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-70 | P3 | Complete | ART-06 | Opus | Rebuild Tempest Hydra (first seen 6,500 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-73 | P3 | Complete | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
@@ -226,3 +227,4 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | R6 | P4 | Retired | W6, A6, K6, S9 | Opus | Put the sixth World block on the road, about 35.5 to 37 km. Proof: a `sixthBlock` scenario, with Hollow Gaze and W6 both reachable. |
 | R7 | P4 | Retired | R6, W7, A7, K7, G5, S11 | Opus | Put the seventh World block on the road, about 37.5 to 39 km, and Ash Wyvern in its region. Proof: a `seventhBlock` scenario. |
 | R8 | P4 | Retired | R7, W8, A8, K8, S12 | Opus | Put the eighth World block on the road, about 39.5 to 41 km. Proof: an `eighthBlock` scenario. |
+| W9 | P4 | Complete | REG-17 | Opus | Finale, The First Being. New rig that echoes the earlier World bosses. Same proof as W7. |

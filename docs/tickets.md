@@ -105,7 +105,6 @@ Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](p
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| ART-73 | P3 | Open | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
@@ -120,7 +119,6 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| W9 | P4 | Open | REG-17 | Opus | Finale, The First Being. New rig that echoes the earlier World bosses. Same proof as W7. |
 | R9 | P4 | Open | W9 | Opus | Put the finale block, The First Being, on the road at about 35.5 to 37 km, then the story ending. Records completion once, gives its reward and lets the road continue. Proof: interrupted reveal and returning veteran. |
 | END-01 | P4 | Open | R9 | Opus | Endless road after the finale replaces ranks: 2 km blocks with two mini-bosses and then a World boss, like the chapter today, all six in order then again, each block stronger. A save in a rank moves to the matching block. Keep the mark and signature chance per repeat win. [Rules](game-design.md#unlimited-endgame). Proof: walk one full loop and the start of the next, plus `oldSaves` with a rank save. |
 | END-02 | P4 | Open | R9 | Opus | Once every stat and move is maxed, remove the caps. Damage and cooldown reduction get diminishing returns and never reach 100%. [Rules](game-design.md#unlimited-endgame). Proof: a maxed save keeps buying, both reductions stay under 100%, `oldSaves`, and a balance run on the endless scaling. |

@@ -487,3 +487,9 @@ A pale maker kneels behind one great hand. Its palm holds eight wedge seals: the
 - **Phases.** Fingertip (stomp and quake, or one fingerfall), lens (focus and delayed return, or lens flare), seed (false lift and backswing, or two creation pulses). The second sequence of each can be interrupted.
 - **Reveal.** Seals go dark in turn, the seed rises from the hand and dawn lifts off the road.
 - **Not on the road yet.** R9 adds it to `CHAPTER_RIGS`, Practice, rewards and `WORLD_TUNE`. Sheet: `rig/reviews/w9.png`.
+
+### Wraith Knight (ART-73)
+
+[Phone sequence](../../rig/reviews/art-73.png) · Rest, the double cut, the walk, the kick and a hit, with each base enlarged beneath. The cyan line is the ground. Motion only: the art is untouched. The sword arm hangs from the breastplate and carries the hand and the runeblade, so he lifts the blade overhead for each cut instead of turning it at the wrist. The near forearm follows its pauldron. Bending the sword arm in the middle would need its single cutout split. That counts as new art in the design gate, even with an identical still.
+
+The blade lands where it did before, so his reach, timing, health and damage are unchanged. His legs no longer tilt while he walks in: each is one cutout, and tilting it lifted the sole. The lightAttacks scenario checks the joints, the soles, the overhead blade and the contact. Frame cost was not measured.
