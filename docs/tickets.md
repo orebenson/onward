@@ -72,6 +72,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| BUG-38 | P3 | Open | — | Opus | Siege Tortoise: one front shin dips about 4 rig units below the ground at beat 1.36 of its recovery. Keep it on the ground and make its test catch this. |
 
 ## Dungeon music queue
 
