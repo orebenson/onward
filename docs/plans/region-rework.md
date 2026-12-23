@@ -665,10 +665,25 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 
 ## Ranks
 
-- After the World boss chapter region 1 returns as Veteran, then Ancient, and so on. Rank comes from distance, so it needs no save field unless the chapter grows later. REG-18 settles that.
-- Each rank tints enemies, adds one region-wide buff and multiplies the whole table so the first region of a rank is one gentle step above the last one passed. With the proposed table that is about ×120 health per rank.
-- **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
-- Beyond the named ranks, repeat the last name with a number.
+Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.
+
+- **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 35.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
+- **Ranks.** Veteran: blue tint, every foe wears armour. Ancient: gold tint, every foe heals with its hits. After that Ancient 2, Ancient 3 and so on. Buffs do not add up over ranks.
+- **Stats.** Every foe starts one step above the end of the chapter. Each region or 2 km of chapter adds a step: ×1.06 health, ×1.05 damage, ×1.06 XP (`RANK_STEP`). The regions' own ×1.7 steps would stall any hero.
+- **Bosses.** Each rank adds one mark per win and 5 points of signature chance, up to 30%.
+- **Saves.** `S.rank` holds the rank number, the metres walked before it and the place in this rank's chapter. `G.dist` and `S.dist` count from the start of the rank. `roadMetre()` gives the whole road, for the HUD and records.
+- **When R6 to R9 lengthen the chapter,** nobody moves. A hero already in a rank keeps it and meets the new bosses at the end of that rank. A hero who has not started one meets them first. Rank stats rise with the new last row of the chapter.
+- **Blood Rite** now heals a boss at most a quarter bar per fight. Before, the Veteran World Serpent outhealed a slow axe for ever. This limit holds on the first road too.
+
+Walk from saved 35.4 km heroes to 74 km, two seeds each, with no deaths and every boss beaten:
+
+| Hero | Level | Seconds per kill, start and end of Veteran, Ancient | Longest boss | Time |
+|---|---|---|---|---|
+| `half` | 307-321 to 623-630 | 2.2-2.4, 3.2-3.4, 2.8-3.0 | 148 s | 184-196 min |
+| `person` | 391-414 to 1484-1592 | 2.1-2.6, 1.0-1.5, 1.6 | 76 s | 60-66 min |
+
+- With ×1.08 health `half` rose to 4.2-4.5 s a kill, so the step came down.
+- Ranks are easy for `person`: it outgrows them. Nobody died, so damage is on the low side for both. Ancient was walked for 3 km only.
 
 ## With all nine regions converted
 
