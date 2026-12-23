@@ -41,7 +41,7 @@ Owner, 2026-12-22: ship more tickets per usage limit. These rules hold for every
    Unverified: what has not been tested
    ```
 4. **Verify** with the ticket's proof and the [checks](#verify-before-saying-done).
-5. **Record** in the same PR: mark the row Complete, run `node tools/tickets.mjs --write`, and move any answered question into Decided.
+5. **Record** in the same PR: run `node tools/tickets.mjs --done <ticket>`, which marks the row Complete and moves it to the [archive](docs/archive/done-tickets.md) (owner, 2026-12-23: archive finished tickets), and move any answered question into Decided.
 6. **Merge** latest main (`python3 tools/merge_main.py` settles the usual conflicts), run `node tools/test_all.mjs --changed` if main touched your files, open one PR for the ticket from `feature/<ticket>` and merge it. GitHub then deletes the branch. Always open the PR from the ticket branch: a PR from any other branch leaves this one behind, and cloud agents cannot delete it.
 7. **Tell the owner** the new percentage and anything they should look at.
 
@@ -64,8 +64,8 @@ Check these before writing a new script.
 | `tools/agent_check.sh <ticket>` | The lead's check on a running ticket agent |
 | `node tools/gates.mjs [gate metre...]` | Fights the boss gates in main's game and yours with the same heroes and compares them |
 | `python3 tools/region_report.py <raw.json> [from metre]` | Kill times, levels, deaths and boss tries from a `regions` bot run (`REGION_RAW`) |
-| `node tools/tickets.mjs [--write]` | Progress and ready tickets; rebuilds STATUS |
-| `node tools/tickets.mjs --done <ticket>` | Marks a row Complete and rebuilds STATUS |
+| `node tools/tickets.mjs [--write]` | Progress and ready tickets; `--write` archives finished rows and rebuilds STATUS |
+| `node tools/tickets.mjs --done <ticket>` | Marks a row Complete, archives it and rebuilds STATUS |
 | `tools/land.sh "Title" "Body"` | Opens a ready PR from the pushed branch and merges it |
 | `python tools/draft.py <id> <folder>` (from `rig/`) | Builds and inspects a creature; `--record` saves your notes for the design gate |
 | `node rig/tools/capture.mjs <id> <out.png>` | Phone sheet of an enemy or boss fighting in the game |

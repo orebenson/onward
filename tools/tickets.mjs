@@ -1,6 +1,6 @@
 // Works out the ticket order and progress from docs/tickets.md, so nobody counts or ranks by hand.
 // node tools/tickets.mjs          print progress, next tickets and interrupted work
-// node tools/tickets.mjs --write  also refresh the generated block in docs/STATUS.md
+// node tools/tickets.mjs --write  also archive finished rows and refresh the generated block in docs/STATUS.md
 // node tools/tickets.mjs --done ART-28  mark a row Complete, then do the same as --write
 import {readFileSync, writeFileSync} from 'node:fs';
 import {execSync} from 'node:child_process';
@@ -15,8 +15,10 @@ if (finishing) {
   if (next === text) throw Error(`No open row for ${finishing}`);
   writeFileSync(at('tickets.md'), next);
 }
+// Finished rows live apart, so the live list stays short to read. They still count towards progress.
+const ARCHIVE = 'archive/done-tickets.md';
 let queue = '';
-for (const line of readFileSync(at('tickets.md'), 'utf8').split('\n')) {
+for (const line of ['tickets.md', ARCHIVE].flatMap(f => readFileSync(at(f), 'utf8').split('\n'))) {
   if (line.startsWith('## ')) queue = line.slice(3);
   const cells = line.split('|').slice(1, -1).map(c => c.trim());
   // The second form is the endgame queue's original IDs. It must not match the P0 to P4 rows of the priority table.
@@ -64,7 +66,9 @@ const short = t => t.text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/(?<=\.)
 const list = ts => ts.map((t, i) => `${i + 1}. **${t.id}** (P${t.rank}, ${t.model}) ${short(t)}`);
 const out = [`**Progress: ${done.length} of ${active.length} active tickets (${Math.round(done.length / active.length * 100)}%)**`, '',
   '| Queue | Done | Paused |', '|---|---:|---:|'];
-for (const q of new Set(all.map(t => t.queue))) {
+// Queues stay in the live file's order, even one whose rows are all archived.
+const queues = [...readFileSync(at('tickets.md'), 'utf8').matchAll(/^## (.*)/gm)].map(m => m[1]);
+for (const q of new Set([...queues, ...all.map(t => t.queue)])) {
   const ts = active.filter(t => t.queue === q);
   if (ts.length) out.push(`| ${q} | ${ts.filter(t => !live(t)).length} of ${ts.length} | ${ts.filter(t => t.state === 'Paused').length} |`);
 }
@@ -86,7 +90,25 @@ try {
 } catch { console.log('\nCould not read git branches.'); }
 
 if (errors.length) { console.error('\nProblems in docs/tickets.md\n' + errors.join('\n')); process.exit(1); }
+// Moves finished rows under the same queue heading in the archive, one folder down, so their links gain a ../
+function archive() {
+  const done = readFileSync(at(ARCHIVE), 'utf8').trimEnd().split('\n'), kept = [];
+  let queue = '';
+  for (const line of readFileSync(at('tickets.md'), 'utf8').split('\n')) {
+    if (line.startsWith('## ')) queue = line;
+    const [id, , state] = line.split('|').slice(1, -1).map(c => c.trim());
+    if (!tickets.has(id) || (state !== 'Complete' && state !== 'Retired')) { kept.push(line); continue; }
+    let end = done.indexOf(queue);
+    if (end < 0) end = done.push('', queue, '', '| ID | Pri | State | Requires | Model | Mergeable outcome and proof |', '|---|---|---|---|---|---|') - 1;
+    while (done[end + 1] !== undefined && !done[end + 1].startsWith('## ')) end++;
+    while (!done[end]) end--;
+    done.splice(end + 1, 0, line.replace(/\]\((?!https?:)(#?)/g, (_, hash) => hash ? '](../tickets.md#' : '](../'));
+  }
+  writeFileSync(at('tickets.md'), kept.join('\n'));
+  writeFileSync(at(ARCHIVE), done.join('\n') + '\n');
+}
 if (finishing || process.argv.includes('--write')) {
+  archive();
   const s = readFileSync(at('STATUS.md'), 'utf8');
   const next = s.replace(/(<!-- tickets:start[^>]*-->\n)[\s\S]*?(<!-- tickets:end -->)/, (_, a, b) => a + out.join('\n') + '\n' + b);
   if (!/<!-- tickets:start/.test(s)) throw Error('STATUS.md has lost its tickets markers');
