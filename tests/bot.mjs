@@ -5104,14 +5104,22 @@ const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfec
 async function regions(page,base){
   const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:Number(process.env.REGION_SEEDS??12)},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
-  // Balance shortcuts: REGION_SAVE keeps each hero where its run ended, REGION_LOAD starts from those heroes and
+  // Balance shortcuts: REGION_SAVE keeps each hero that reached REGION_END, REGION_LOAD starts from those heroes and
   // REGION_SWEEP tries several boss strengths (health x damage) on them in one go.
   const {REGION_SAVE,REGION_LOAD,REGION_SWEEP}=process.env,saves={},loaded=REGION_LOAD&&JSON.parse(readFileSync(REGION_LOAD));
   if(REGION_SWEEP&&!loaded)throw Error("REGION_SWEEP needs REGION_LOAD");
   const scales=REGION_SWEEP?REGION_SWEEP.split(",").map(s=>({sweep:s,scale:s.split("x").map(Number)})):[{}];
   if(scales.some(s=>s.scale&&!(s.scale.length===2&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage pairs, like 1x1,1.2x1");
-  const jobs=scales.flatMap(s=>names.flatMap(name=>seeds.map(seed=>({name,seed,...s})))),runs=[];
-  if(loaded)for(const {name,seed} of jobs)if(!loaded[name+"|"+seed])throw Error("No saved hero for "+name+" seed "+seed);
+  // Loaded heroes go by whichever seeds arrived, so stuck ones leave gaps. REGION_SEEDS then caps how many are used.
+  const heroes=name=>{
+    if(!loaded)return seeds;
+    const saved=Object.keys(loaded).filter(k=>k.startsWith(name+"|")).map(k=>+k.split("|")[1]).sort((a,b)=>a-b),want=Number(process.env.REGION_SEEDS??saved.length);
+    if(!saved.length||saved.length<want)throw Error("Only "+saved.length+" saved "+name+" heroes, wanted "+want);
+    return saved.slice(0,want);
+  };
+  // REGION_SEED_FROM starts the seeds higher, for heroes.mjs to try new ones.
+  const first=Number(process.env.REGION_SEED_FROM??1),jobs=scales.flatMap(s=>names.flatMap(name=>heroes(name).map(seed=>({name,seed:loaded?seed:seed+first-1,...s})))),runs=[];
+  if(REGION_SAVE)writeFileSync(REGION_SAVE,"{}");
   await Promise.all(Array.from({length:availableParallelism()},async()=>{
     for(let job;job=jobs.shift();){
       // A separate context per run: localStorage is shared between the pages of one.
@@ -5133,7 +5141,7 @@ async function regions(page,base){
       }
       if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
       const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,scale:job.scale});
-      if(REGION_SAVE){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
+      if(REGION_SAVE&&run.stop==="end"){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
       delete job.scale;
       if(errors.length)throw failed([]);
       runs.push({...job,...run});
