@@ -1692,6 +1692,25 @@ async function lightAttacks(){
     const e=makeEnemy(true,"gale_chimera");
     for(const move of ["pounce","dash"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Gale Chimera leaves the ground in "+move)}
   }
+  { // ART-67: Abyss Leviathan's chest and tail pad stay flat on the ground through idle, walk, snap, hits and defeat, the arch stays seated in the chest, nothing sinks below, the jaws open and shut and the fins rise and beat
+    const c=RIG.chars.abyss_leviathan,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      const base=[["pad",14],["pad",30],["chest",92],["chest",138]].map(([k,x])=>at(k,x,188,p)[1]),[x,y]=at("hump_2",98,156,p);
+      const rest=[["fluke",-18,174],["fin",106,184],["fin",74,170],["fin_far",188,183],["fin_far",209,162],["barbel",198,160],["jaw",212,120],["jaw",192,128],["head",213,78],["gill_2",66,112]].map(q=>at(...q,p)[1]);
+      check(base.every(y=>Math.abs(y-188)<.05)&&Math.hypot(x-98,y-156)<2&&Math.max(...rest)<=188,"Uneven leviathan base "+JSON.stringify({...p,base,x,y,rest}));
+    }
+    const hit=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),gape=beat=>Math.hypot(...at("jaw",216,112,hit(beat)).map((n,i)=>n-at("head",213,76,hit(beat))[i]));
+    const fin=beat=>at("fin",64,146,hit(beat))[1],snout=beat=>at("head",213,76,hit(beat))[0];
+    check(gape(.95)>gape(0)+15&&gape(1)<gape(0)-8,"Leviathan's jaws do not open and shut "+[0,.95,1].map(gape));
+    check(fin(.85)<fin(0)-30&&fin(1)>fin(0)-3,"Leviathan's fin does not rise and beat "+[0,.85,1].map(fin));
+    check(snout(.85)<snout(0)-15&&snout(1)>snout(0)+15,"Leviathan's neck does not coil and whip "+[0,.85,1].map(snout));
+    const e=makeEnemy(true,"abyss_leviathan");
+    for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Leviathan leaves the ground in "+move)}
+  }
   { // ART-60: Storm Roc's two feet stay level at one height through idle, walk, stoop, hits and defeat with nothing below them, its wings rise and beat and the talons open and grip
     const c=RIG.chars.storm_roc,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
     for(let i=0;i<40;i++){

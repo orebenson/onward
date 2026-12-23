@@ -51,7 +51,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 34 | Sun Knight | Pass | Level support |
 | 35 | Thorn Elder | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 36 | Thorn Sentinel | Pass | Level support |
-| 37 | Abyss Leviathan | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 37 | Abyss Leviathan | Pass | Repaired in ART-67: level chest and tail pad, [phone proof](enemy-art.md#abyss-leviathan-art-67) |
 | 38 | Abyssal One | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 39 | Abyssal Spider | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 40 | Amber Stag | Pass | Repaired in ART-58: six planted flat feet, [phone proof](enemy-art.md#amber-stag-art-58) |
