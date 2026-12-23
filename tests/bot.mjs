@@ -12,9 +12,10 @@ const output = process.env.SHOTS;
 
 // Runs before game scripts in an isolated browser context. Keep the real frame
 // function and renderer so that hit detection still uses the drawn weapon tip.
-function install(seed) {
+// walk:start (tools/heroes.mjs rebuilds its saved heroes when code between these marks changes)
+function install({seed, save}) {
   if (!["/onward/", "/onward/index.html"].includes(location.pathname)) return;
-  if (!sessionStorage.botStarted) { localStorage.clear(); sessionStorage.botStarted = "1"; }
+  if (!sessionStorage.botStarted) { localStorage.clear(); sessionStorage.botStarted = "1"; if (save) localStorage.setItem("onward_v1", save); }
   localStorage.setItem("onward_mute", "1");
   Math.random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2**32);
   let now = 0, pending;
@@ -31,6 +32,7 @@ function install(seed) {
       tick(now += 1000 / 30);
     }
   }
+  // walk:end
   function until(condition, seconds = 10) {
     for (let i = 0; i < seconds*30 && !condition(); i++) step();
     check(condition(), "Timed out waiting for " + condition);
@@ -5332,7 +5334,8 @@ function regionTrial({rows,opening,mini,gate}){
     return e;
   };
 }
-async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null}){
+// walk:start
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null,stopAtWin=false}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -5409,7 +5412,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   mark();
   let frame=0;
   // A boss met just short of the goal is still fought out, or its result would be missing.
-  for(;frame<30*60*minutes&&(roadMetre()<end||fight&&fight.won===undefined)&&since<stuck;frame++){
+  for(;frame<30*60*minutes&&(roadMetre()<end||fight&&fight.won===undefined)&&since<stuck&&!(stopAtWin&&fight?.won);frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
       seen.add(e);
@@ -5435,14 +5438,61 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   }
   for(const f of bosses){delete f.start;delete f.foe}
   save();
-  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:roadMetre()>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
+  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:roadMetre()>=end?"end":since>=stuck?"stuck":stopAtWin&&fight?.won?"won":"time",marks,bands,bosses,falls,gear};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
   // Styles for REG-09, on top of the usual even split of Strength and Vitality. `first` is what they buy before it.
   quarter:{odds:.25,build:true},slow:{odds:.5,build:true,taps:2},flurry:{odds:.5,build:true,flurry:true,first:[["str",2],["vit",2],["flurry",5]]},
   power:{odds:.5,build:true,first:[["str",20],["luck",4],["crit",10],["fury",10]]},tank:{odds:.5,build:true,first:[["vit",20],["str",4],["guard",10],["luck",4],["leech",10]]}};
+// walk:end
+// Plays the fights tools/gates.mjs asks for, all in one queue: {roots:[game folders],heroes:[files],jobs:[{root,file,name,seed,luck,end,stuck}]}.
+async function gateJobs(page,base){
+  const {roots,heroes,jobs}=JSON.parse(readFileSync(process.env.REGION_JOBS)),saves=heroes.map(f=>JSON.parse(readFileSync(f))),total=jobs.length,runs=[];
+  const servers=await Promise.all(roots.map(serve));
+  try {
+    await regionPages(page,jobs,async(job,open)=>{
+      const tab=await open(address(servers[job.root]),job.luck,saves[job.file][job.name+"|"+job.seed]);
+      const {bosses,stop,lvl}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],end:job.end,stuck:job.stuck,minutes:360,resumed:true,luck:job.luck,stopAtWin:true});
+      return ()=>{
+        runs.push({...job,stop,lvl,bosses});
+        writeFileSync(process.env.REGION_RAW,JSON.stringify(runs));
+        console.error(`${runs.length} of ${total}: side ${job.root}, ${job.end} m, ${job.name} seed ${job.seed}, ${stop} after ${bosses.length}`);
+      };
+    });
+  } finally { servers.forEach(s=>s.close()) }
+  return {runs:runs.length};
+}
+// Takes jobs off one queue on every core. `play` opens its page with `open` and returns what to do once the page proved free of errors.
+async function regionPages(page,jobs,play){
+  await Promise.all(Array.from({length:availableParallelism()},async()=>{
+    // One context per worker, as loading the game afresh takes about 4 s and from the browser's cache under 1 s. Each page
+    // has its own sessionStorage, so `install` wipes what the last run saved. Two workers must not share: they would wipe each other.
+    const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true});
+    for(let job;job=jobs.shift();){
+      const tab=await context.newPage(),errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+      // walk:start
+      const open=async(base,luck,save)=>{
+        await tab.addInitScript(install,{seed:luck*7919+17,save});
+        await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+        await tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+        // Drawing would fetch the worn gear, but these runs do not draw, and a weapon without its art loses most of its reach.
+        if(save)await tab.evaluate(()=>Promise.all(Object.values(S.look).filter(Boolean).map(rigLoad)));
+        return tab;
+      };
+      // walk:end
+      let done;
+      // A broken page only shows as a timeout here, so every failure carries what the page itself said.
+      try { done=await play(job,open) } catch(e) { errors.push(e.message) }
+      if(errors.length)throw Error(job.name+" seed "+job.seed+": "+errors.join(" | "));
+      done();
+      await tab.close();
+    }
+    await context.close();
+  }));
+}
 async function regions(page,base){
+  if(process.env.REGION_JOBS)return gateJobs(page,base);
   const limits={end:Number(process.env.REGION_END??14500),stuck:12,minutes:360},seeds=Array.from({length:Number(process.env.REGION_SEEDS??12)},(_,i)=>i+1);
   const names=(process.env.REGION_PROFILES??"mash,half,perfect,bare").split(",");
   // Balance shortcuts: REGION_SAVE keeps each hero that reached REGION_END, REGION_LOAD starts from those heroes and
@@ -5463,37 +5513,18 @@ async function regions(page,base){
   // REGION_SEED_FROM starts the seeds higher, for heroes.mjs to try new ones.
   const first=Number(process.env.REGION_SEED_FROM??1),jobs=scales.flatMap(s=>names.flatMap(name=>heroes(name).map(seed=>({name,seed:loaded?seed:seed+first-1,...s})))).flatMap(j=>Array.from({length:repeats},(_,again)=>({...j,luck:j.seed+1000*again}))),runs=[];
   if(REGION_SAVE)writeFileSync(REGION_SAVE,"{}");
-  await Promise.all(Array.from({length:availableParallelism()},async()=>{
-    for(let job;job=jobs.shift();){
-      // A separate context per run: localStorage is shared between the pages of one.
-      const context=await page.context().browser().newContext({viewport:{width:390,height:844},hasTouch:true}),tab=await context.newPage();
-      const errors=[];tab.on("pageerror",e=>errors.push(e.message));tab.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
-      // A broken page only shows as a timeout here, so every failure carries what the page itself said.
-      const failed=why=>Error(job.name+" seed "+job.seed+": "+[...errors,...why].join(" | "));
-      try {
-      await tab.addInitScript(install,job.luck*7919+17);
-      await tab.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
-      const ready=()=>tab.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
-      await ready();
-      if(loaded){
-        await tab.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},loaded[job.name+"|"+job.seed]);
-        await tab.reload({waitUntil:"domcontentloaded",timeout:60000});
-        await ready();
-        // Drawing would fetch the worn gear, but these runs do not draw, and a weapon without its art loses most of its reach.
-        await tab.evaluate(()=>Promise.all(Object.values(S.look).filter(Boolean).map(rigLoad)));
-      }
-      if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
-      const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,luck:job.luck,scale:job.scale});
+  await regionPages(page,jobs,async(job,open)=>{
+    const tab=await open(base,job.luck,loaded?.[job.name+"|"+job.seed]);
+    if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
+    const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,luck:job.luck,scale:job.scale});
+    return ()=>{
       if(REGION_SAVE&&run.stop==="end"){saves[job.name+"|"+job.seed]=saved;writeFileSync(REGION_SAVE,JSON.stringify(saves))}
       delete job.scale;
-      if(errors.length)throw failed([]);
       runs.push({...job,...run});
       console.error(`${job.name} seed ${job.seed}${job.sweep?" at "+job.sweep:""}: ${run.stop} at ${run.best} m, level ${run.lvl}, ${run.falls.length} deaths, ${run.min} min`);
       if(process.env.REGION_RAW)writeFileSync(process.env.REGION_RAW,JSON.stringify(runs));
-      await context.close();
-      } catch(e) { throw e.message.startsWith(job.name+" seed ")?e:failed([e.message]) }
-    }
-  }));
+    };
+  });
   const mid=a=>{a=a.filter(Number.isFinite).sort((x,y)=>x-y);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null},round=x=>x===null?null:+x.toPrecision(3);
   // A resumed run is only about the bosses it met.
   if(loaded)return Object.fromEntries(scales.flatMap(({sweep="1x1"})=>names.map(name=>{
@@ -5653,7 +5684,7 @@ const publicFiles = [
   /^rig\/(?:index\.html|detail\.js|rig\/(?:manifest|master)\.json)$/,
   /^rig\/(?:characters|equipment)\/[\w-]+\/(?:rig\.json|armed\.png|(?:parts|close)\/[\w-]+\.png)$/
 ];
-const server = createServer((req,res)=>{
+const serve = root => new Promise(done=>{ const server = createServer((req,res)=>{
   let path = new URL(req.url, "http://localhost").pathname;
   if (path === "/favicon.ico") return res.writeHead(204).end();
   if (!path.startsWith("/onward/")) return res.writeHead(404).end();
@@ -5666,10 +5697,12 @@ const server = createServer((req,res)=>{
     if (error) return res.writeHead(404).end();
     res.writeHead(200, {"Content-Type":types[extname(path)], "Cache-Control":"max-age=600"}).end(data);
   });
-});
-await new Promise(done=>server.listen(0,"127.0.0.1",done));
+}); server.listen(0,"127.0.0.1",()=>done(server)); });
+const address = server => `http://127.0.0.1:${server.address().port}/onward/`;
+// REGION_GAME plays another checkout's game, for tools/heroes.mjs.
+const server = await serve(process.env.REGION_GAME ?? root);
 try {
-  const base = `http://127.0.0.1:${server.address().port}/onward/`;
+  const base = address(server);
   const context = await browser.newContext({viewport:{width:390,height:844}, hasTouch:true});
   for (const name of selected) {
     const errors = [];
@@ -5680,7 +5713,7 @@ try {
     });
     let metrics;
     try {
-      await page.addInitScript(install, seed);
+      await page.addInitScript(install, {seed});
       if (name.startsWith("music") && clips) await page.exposeFunction("saveClip", (file, data) => writeFileSync(resolve(clips, file), data, "base64"));
       await page.goto(base, {waitUntil:"domcontentloaded", timeout:60000});
       await page.waitForFunction(()=>window.__G && RIG.ready, null, {timeout:90000, polling:100});
