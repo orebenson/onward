@@ -106,7 +106,6 @@ Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](p
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
 | ART-72 | P3 | Open | ART-06 | Opus | Dusk Wyrm. Motion only: chain neck, jaw, wings and tail into joints. Keep the art. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
-| ART-73 | P3 | Open | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
