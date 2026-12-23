@@ -49,7 +49,10 @@ const REGION_POOLS=[
   {from:20000,foes:["gibbet_crawler","dirge_moth","twinmaw_hound"],fodder:["soot_salamander","ash_reaver"],swarm:["twinmaw_hound"]},
   {from:20500,foes:["gibbet_crawler","hollow_strider","pitfork_fiend"],fodder:["soot_salamander","ash_reaver"],swarm:["twinmaw_hound"]},
   {from:21000,foes:["gorge_devil","hollow_strider","dirge_moth"],fodder:["soot_salamander","ash_reaver"],swarm:["twinmaw_hound"]},
-  {from:21500,foes:["gorge_devil","gorge_devil","hollow_strider","gibbet_crawler"],fodder:["soot_salamander","ash_reaver"],swarm:["twinmaw_hound"]}];
+  {from:21500,foes:["gorge_devil","gorge_devil","hollow_strider","gibbet_crawler"],fodder:["soot_salamander","ash_reaver"],swarm:["twinmaw_hound"]},
+  {from:22000,foes:["moon_duelist","moon_duelist","sun_knight"],fodder:["twinmaw_hound","dirge_moth"],swarm:["moon_duelist"]},
+  {from:23000,foes:["sun_knight","moon_duelist"],fodder:["twinmaw_hound","dirge_moth"],swarm:["moon_duelist"]},
+  {from:24000,foes:["sun_knight","sun_knight","moon_duelist"],fodder:["twinmaw_hound","dirge_moth"],swarm:["moon_duelist"]}];
 const FODDER_CHANCE=.35;
 function regionPool(){return G.dist<REGIONS.at(-1).end?REGION_POOLS.findLast(p=>G.dist>=p.from):null}
 // Past the regions, local rigs per biome name. The unlock distances still apply, so later members join on later loops.
@@ -76,13 +79,15 @@ const AREA_FOES={
   "Slagworks":["kiln_golem","slag_slinger","soot_salamander"],
   "The Hollow Sun":["ash_reaver","sun_knight","hollow_strider"],
   "Asphodel Fields":["gibbet_crawler","dirge_moth","twinmaw_hound"],
-  "Pandemonium":["gorge_devil","hollow_strider","pitfork_fiend"]};
+  "Pandemonium":["gorge_devil","hollow_strider","pitfork_fiend"],
+  "Sunspire Terraces":["sun_knight","fire_wisp"],
+  "Orrery Heights":["moon_duelist","hollow_strider"]};
 // One large foe per area: a legacy boss rig at field size, well under its own boss fight. Never a chapter rig. In the
 // regions it may be met before its boss fight (owner, 2026-12-22).
 const AREA_SIGNATURE={
   "Emerald Meadows":"iron_boar","Blossom Vale":"siege_tortoise","Ember Woods":"amber_stag","Skullpike Camp":"sunbreaker","Amber Reach":"dune_serpent",
   "Stormbreak Coast":"storm_roc","Frostpeak":"frost_harrow","Whalebone Bay":"abyss_leviathan","Jotun Hold":"ogre_brute","Mire Hollow":"mire_king","Toadstool Deep":"tempest_hydra","Briarheart":"gale_chimera","The Sunken Crown":"reef_tyrant","Siren Shallows":"sky_manta",
-  "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","Slagworks":"ember_drake","The Hollow Sun":"eclipse_devourer","Asphodel Fields":"rift_manticore","Pandemonium":"blood_harbinger"};
+  "Twilight Grotto":"prism_scorpion","Gravemoor":"blood_harbinger","Ossuary Deep":"bone_colossus","Starfall Expanse":"thunder_revenant","Cinder Wastes":"cinder_basilisk","Slagworks":"ember_drake","The Hollow Sun":"eclipse_devourer","Asphodel Fields":"rift_manticore","Pandemonium":"blood_harbinger","Sunspire Terraces":"sunbreaker","Orrery Heights":"prism_scorpion"};
 const SIGNATURE_HEIGHT=1.75,SIGNATURE_HP=2; // times the Samurai's height (the smallest boss is about 2) and an ordinary foe's HP and XP
 const biomeName=()=>typeof World==="undefined"?null:World.biome(G.dist).name; // the biome under the hero
 function enemyRig(boss){
@@ -99,10 +104,9 @@ function enemyRig(boss){
   const local=pool.filter(id=>AREA_FOES[biomeName()]?.includes(id));
   return pick(local.length?local:pool); // an unmapped area or one with nothing unlocked keeps the whole pool
 }
-// Past the regions the other bosses take turns at every 500 m, in unlock order. `skipped` crossings went to a chapter boss.
+// Past the regions the last region's bosses take turns at every 500 m, in road order. `skipped` crossings went to a chapter boss.
 function roadBoss(at,skipped=0){
-  const m=RIG.manifest,end=REGIONS.at(-1).end,pool=m.enemies.big.filter(id=>!Object.values(CHAPTER_RIGS).includes(id)&&!m.combat[id].chapter&&!m.combat[id].held&&RIG.chars[id]&&m.combat[id].unlock>end)
-    .sort((a,b)=>m.combat[a].unlock-m.combat[b].unlock);
+  const {end,bosses}=REGIONS.at(-1),pool=Object.values(bosses).filter(id=>RIG.chars[id]);
   return pool[Math.max(0,(at-end)/500-1-skipped)%pool.length]||null;
 }
 function enemyLoadout(e){
@@ -207,6 +211,9 @@ const REGIONS=[
     effects:{},affixes:3},
   {name:"Underworld",end:22000,hp:8300,dmg:170,xp:335,foes:["twinmaw_hound","dirge_moth","pitfork_fiend","gibbet_crawler","gorge_devil","hollow_strider"],
     bosses:{20000:"blood_harbinger",21000:"rift_manticore",22000:"eclipse_devourer"},
+    effects:{},affixes:3},
+  {name:"Celestial Court",end:25000,hp:14000,dmg:205,xp:420,foes:["moon_duelist","sun_knight","quarry_guard","bell_knight","bronze_herald","crown_sentinel","astral_ram"],
+    bosses:{23000:"prism_scorpion",24000:"hollow_gaze",25000:"veiled_seraph"},
     effects:{},affixes:3}];
 // The forgiving first kilometre, as final [health, damage, XP]. The trio keeps these values for good and turns into one-hit
 // fodder. `large` is the area's large foe (owner: weaker here only). `bosses` are crossings with their own values: all but 3, 5, 6, 8, 9, 11, 12, 14, 15, 17, 18, 20 and 21 km.
@@ -223,7 +230,7 @@ function chapterRow(at){
   return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n]));
 }
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
-const regionBoss=(at,p)=>inChapter(at)?p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI:REGIONS.some(r=>r.end===Math.floor(at/500)*500)?REGION_GATE:REGION_MINI;
+const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins
 // Fixed [health, damage, XP] of a type at a distance, or null on the old road between the last region and the chapter. kind is "boss", "large" or nothing.
 function regionStats(id,p,at,kind){
   const boss=kind==="boss",early=at<OPENING.end,tier=boss?regionBoss(at,p):[1,1,1];
@@ -249,7 +256,7 @@ function bossAfter(at){
 }
 // Past the last region the old scaling still runs, but reads a shorter distance so its first foes are one gentle step up.
 // Each region that is added re-tunes the shift. Bosses, chapters and gear keep the real distance for when they appear.
-const OLD_SHIFT=15000;
+const OLD_SHIFT=18500; // the regions now reach the chapter, so nothing reads the old stats: this only keeps route tiers off (REG-20 deletes both)
 const scaleDist=()=>G.dist<REGIONS.at(-1).end?G.dist:Math.min(G.dist,CHAPTER_ROAD)-OLD_SHIFT; // the chapter has fixed stats, so nothing climbs there
 // Depth scaling (simulated: without it the hero's compounding stats made 6 km+ bosses fall in 3 s). Extra HP and damage
 // grow faster than the level roll, so a build has to keep improving.
@@ -276,7 +283,7 @@ const ADAPT_BOSS_TTK=20,ADAPT_ELITE_TTK=10,ADAPT_TRASH_TTK=2; // targets sit abo
 // Damage per second while an enemy is in reach, over roughly the last minute of fighting (both sums decay together)
 const heroDps=()=>G.dpsT>3?G.dpsD/G.dpsT:0;
 // Area effects (difficulty plan step 7): four areas punish one way of stacking, so where a build is weak changes with the
-// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, Chill region 5's, Burn region 7's and Eclipse region 8's. The Crypt has none.
+// scenery. Each covers its one area, never a whole region (owner, 2026-12-22). Mire is region 3's, Chill region 5's, Burn region 7's and Eclipse region 8's. The Crypt and the Celestial Court have none.
 const BIOME_MOD={"Frostpeak":["chill","CHILL: slower walk and swings"],"Mire Hollow":["mire","MIRE: regen and leech halved"],
   "Cinder Wastes":["burn","BURN: lose HP while fighting"],"The Hollow Sun":["eclipse","ECLIPSE: crits hit softer"]};
 // Route tiers (difficulty plan step 8): difficulty steps up at 7,000 m and every 6,500 m thereafter, on scaleDist, never inside a region. Each step is a tier that makes

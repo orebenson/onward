@@ -203,7 +203,7 @@
   "combat": {
     "region": 9,
     "family": "hollow_gaze",
-    "unlock": 23000,
+    "unlock": 24000,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

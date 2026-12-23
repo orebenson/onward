@@ -226,7 +226,7 @@
   "combat": {
     "region": 9,
     "family": "veiled_seraph",
-    "unlock": 23500,
+    "unlock": 25000,
     "scale": 1.25,
     "health": 1.12,
     "speed": 0.94,

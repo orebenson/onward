@@ -91,9 +91,11 @@ const worldRig = {
     {
       "biome": "pandemonium",
       "length": 1000
-    }
-  ],
-  "held": [
+    },
+    {
+      "biome": "starfall",
+      "length": 1000
+    },
     {
       "biome": "sunspire",
       "length": 1000
@@ -103,6 +105,7 @@ const worldRig = {
       "length": 1000
     }
   ],
+  "held": [],
   "route": [
     "meadow",
     "blossom",
@@ -126,7 +129,9 @@ const worldRig = {
     "hellscape",
     "asphodel",
     "pandemonium",
-    "starfall"
+    "starfall",
+    "sunspire",
+    "orrery"
   ],
   "layers": {
     "clouds": {
@@ -2424,10 +2429,8 @@ const worldRig = {
         }
       },
       "eclipse": 0.76
-    }
-  ],
-  "waiting": {
-    "sunspire": {
+    },
+    {
       "name": "Sunspire Terraces",
       "palette": [
         "3a5a9c",
@@ -2536,7 +2539,7 @@ const worldRig = {
       },
       "eclipse": 0.5
     },
-    "orrery": {
+    {
       "name": "Orrery Heights",
       "palette": [
         "0a1c3a",
@@ -2645,5 +2648,6 @@ const worldRig = {
       },
       "eclipse": 0.85
     }
-  }
+  ],
+  "waiting": {}
 };

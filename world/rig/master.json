@@ -24,12 +24,12 @@
     {"biome": "slagworks", "length": 1000},
     {"biome": "hellscape", "length": 1000},
     {"biome": "asphodel", "length": 1000},
-    {"biome": "pandemonium", "length": 1000}
-  ],
-  "held": [
+    {"biome": "pandemonium", "length": 1000},
+    {"biome": "starfall", "length": 1000},
     {"biome": "sunspire", "length": 1000},
     {"biome": "orrery", "length": 1000}
   ],
+  "held": [],
   "route": [
     "meadow",
     "blossom",
@@ -53,7 +53,9 @@
     "hellscape",
     "asphodel",
     "pandemonium",
-    "starfall"
+    "starfall",
+    "sunspire",
+    "orrery"
   ],
   "layers": {
     "clouds": {
