@@ -30,8 +30,8 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 | First uninterrupted crossing | Encounter | Progress after the win |
 |---|---|---|
-| 23 km | An ordinary boss, as every 500 m from 22.5 km. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
-| 25 km | Veiled Seraph | Ordinary boss until region 9 is converted, then its gate boss. |
+| 23 km | Prism Scorpion, region 9's first mini-boss. | Titan, Ancient Titan, Runic Ascendant and Quarry Blade enter eligible drops and mark offers. |
+| 25 km | Veiled Seraph | Region 9's gate boss. |
 | 25.5 km | Iron Behemoth | 1 mark. Quarry Blow can be learned with Sunder 3. |
 | 26 km | Prism Scorpion, ordinary | 1 mark total. The ordinary bosses move on by one. |
 | 26.5 km | Stone Giant | 2 marks total. |
