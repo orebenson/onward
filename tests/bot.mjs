@@ -66,28 +66,25 @@ function install(seed) {
     whiff=()=>{misses++;miss()};
     heroHit=(e,i)=>{landed[i]++;strike(e,i)};
     const SEEDS=12,LIMIT=120,BARE={...RIG_DEFAULT};
-    // Remembered damage per second at a boss was 0.56 to 0.78 of the damage stat in runStats and runBoth (seed 17), about a
-    // quarter of what a fresh hero does to one lone foe. Adaptive scaling reads the remembered value, so scale by that.
-    const REMEMBERED=.25;
     const equip=(lvl,points,look={})=>{
       S.lvl=lvl;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
       S.look={...BARE,...look};stats=calc();
     };
-    // One foe spec: rig, boss and count. dps=0 leaves adaptive scaling off, otherwise it is the hero's remembered damage per second.
+    // One foe spec: rig, boss and count.
     // "mash" taps five times a second. "string" waits for three swings of stamina, then plays the whole string.
     // "flurry" taps every frame with a full bar. hz is the frame rate: at 30 a short interval can round away.
     // dodgeEvery=n dodges every nth enemy beat, starting with the first; 0 never dodges. dodgeOdds dodges whole attacks at that chance instead.
-    const once=({dist,rig,boss=false,elite=false,count=1,dps=0,policy="mash",dodgeEvery=0,dodgeOdds=0,hz=30,seed})=>{
+    const once=({dist,rig,boss=false,elite=false,count=1,policy="mash",dodgeEvery=0,dodgeOdds=0,hz=30,seed})=>{
       let r=seed*7919+17;Math.random=()=>((r=(Math.imul(r,1664525)+1013904223)>>>0)/2**32);
       Object.assign(G,{t:0,dustT:0,lineT:0,nextMile:Infinity,recordDone:true,pullback:0,pan:0,zoom:0,toastT:0,regen:0,hurt:0,shake:0,webT:0,iceT:0,swT:0,atkT:0,dist,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp,stamina:STAMINA_MAX,inv:0,hs:"home",hx:HX,lift:0,combo:0,chainT:0,atkAnim:0,
         hitDone:true,lastTap:-9,dodgeT:-9,counterT:0,streak:0,streakT:0,trenchT:0,buff:0,enemies:[],shots:[],floats:[],parts:[],fx:[],cd:{},form:null,mod:null,moon:null,
-        meteorCast:null,scene:null,lunge:0,dead:0,dpsD:dps*60,dpsT:dps?60:0});
+        meteorCast:null,scene:null,lunge:0,dead:0});
       G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.blendPose=G.blendRot=undefined;
       taken=heavy=misses=0;landed=[0,0,0];
       const foes=[];
-      for(let i=0;i<count;i++){const e=makeEnemy(lvlHere(),boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
-      const hp=foes[0].maxHp,adapt=foes[0].adapt||1;
-      G.dpsD=G.dpsT=0;let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0,coin=seed*104729+7;
+      for(let i=0;i<count;i++){const e=makeEnemy(boss,rig,elite);e.x+=i*30;foes.push(e);G.enemies.push(e)}
+      const hp=foes[0].maxHp;
+      let start=null,frame=0,holding=false,beats=0,beat=null,step=-1,slip=false,fell=0,coin=seed*104729+7;
       for(;frame<hz*LIMIT&&foes.some(e=>!e.dead);frame++){
         const e=heroTarget();
         if(e&&e.x-HX<=heroReach(e)){
@@ -111,13 +108,13 @@ function install(seed) {
       }
       check(!G.dead&&start!==null,"Broken fight "+rig);
       const strikes=landed[0]+landed[1]+landed[2];
-      return {ttk:G.t-start,taken:taken/stats.maxHp,heavy:heavy/stats.maxHp,won:fell?0:1,lasted:fell||G.t-start,dps:G.dpsD/G.dpsT,hp,adapt,strikes,fin:landed[2]/strikes,miss:misses/(misses+strikes)};
+      return {ttk:G.t-start,taken:taken/stats.maxHp,heavy:heavy/stats.maxHp,won:fell?0:1,lasted:fell||G.t-start,hp,strikes,fin:landed[2]/strikes,miss:misses/(misses+strikes)};
     };
     const fight=o=>{
       const all=Array.from({length:SEEDS},(_,seed)=>once({...o,seed}));
       return Object.fromEntries(Object.keys(all[0]).map(k=>[k,mean(all.map(r=>r[k]))]));
     };
-    return {equip,fight,BARE,LIMIT,REMEMBERED};
+    return {equip,fight,BARE,LIMIT};
   };
   // A stand-in audio context for the music scenarios. Every note start is recorded in the returned list.
   function fakeAudio() {
@@ -169,7 +166,7 @@ function sizing() {
   for (const id of ids) {
     G.dist = Math.max(EFFECT_FROM.swarms, RIG.manifest.combat[id].unlock);
     for (const mode of ["normal","elite","swarm"]) {
-      const foe = makeEnemy(lvlHere(), false, id, mode === "elite");
+      const foe = makeEnemy(false, id, mode === "elite");
       if (mode === "swarm") swarmify(foe);
       check(foe.size === 1 && foeScale(foe) === RIG_K, id + " " + mode + " scale " + foe.size);
     }
@@ -177,7 +174,7 @@ function sizing() {
   G.dist = 1750;
   G.nextSpawn = G.nextBoss = Infinity;
   bot.until(()=>G.hs === "home");
-  const strider = makeEnemy(lvlHere(), false, "hollow_strider");
+  const strider = makeEnemy(false, "hollow_strider");
   G.enemies.push(strider);
   bot.until(()=>strider.atk);
   const heightRatio = (RIG.master.ground[1]-rigPt(strider.rig,"bar")[1])*strider.size /
@@ -259,7 +256,7 @@ function dodgeWindow() {
       dodgeT:-9,dodged:false,dodgeFlash:0,enemies:[],shots:[],floats:[],meteorCast:null,iceT:0});
   };
   const foe = heavy => {
-    const e = makeEnemy(1,false,"ghoul");
+    const e = makeEnemy(false,"ghoul");
     e.hp = e.maxHp = 1e9; e.x = HX+meleeRange(e); G.enemies = [e];
     beginAttack(e); e.heavy = heavy; e.ritual = false; e.wind = 1; e.hits = [1]; e.end = 2;
     return e;
@@ -331,7 +328,7 @@ function dodgeCue() {
   const run = (id,boss,share,wait,hz,want) => {
     Object.assign(G,{dist:1800,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,moon:null,
       dodgeT:-9,dodged:false,enemies:[],shots:[],floats:[],parts:[],fx:[],hurt:0,stop:0,slowT:0,chainT:0,lastTap:-9,reveal:null,dead:0,webT:0});
-    const e = foe = makeEnemy(1,boss,id,!boss); G.enemies = [e];
+    const e = foe = makeEnemy(boss,id,!boss); G.enemies = [e];
     delete e.vampiric; if (e.summoner) e.summoner = false; // one foe at a time
     e.maxHp = 1e9; e.hp = share*1e9;
     if (e.x > HX+320) e.x = HX+320;
@@ -369,7 +366,7 @@ async function contactClock() {
   const reset = () => Object.assign(G,{dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,
     dodgeT:-9,dodged:false,enemies:[],shots:[],shake:0,zoom:0,hurt:0,stop:0,slowT:0,chainT:0,lastTap:-9});
   const foe = id => {
-    const e = makeEnemy(1,RIG.manifest.enemies.big.includes(id),id);
+    const e = makeEnemy(RIG.manifest.enemies.big.includes(id),id);
     e.hp = e.maxHp = 1e9; e.x = HX+Math.min(meleeRange(e),heroReach(e)-2); G.enemies = [e];
     return e;
   };
@@ -476,7 +473,7 @@ function regionFoes() {
   const reset = id => {
     Object.assign(G,{dist:900,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e6,stamina:120,inv:0,hs:"home",hx:HX,lift:0,walk:false,
       dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lunge:0,lastTap:-9});
-    const e = makeEnemy(5,false,id); e.hp = e.maxHp = 1e9;
+    const e = makeEnemy(false,id); e.hp = e.maxHp = 1e9;
     e.x = HX+(ranged(e)?200:Math.min(meleeRange(e),heroReach(e)-2)); G.enemies = [e]; return e;
   };
   // Wheel up between blows, aside from the first instant of the wind-up. Fixed damage rolls.
@@ -510,7 +507,7 @@ function vampiric() {
   killEnemy = e => { e.dead = .001; e.hp = 0; }; // no XP or loot, which would recalculate the hero's stats
   const fight = endless => {
     Object.assign(G,{dist:23782,nextSpawn:Infinity,nextBoss:Infinity,stamina:120,inv:0,hs:"home",hx:HX,lift:0,shots:[],hurt:0,stop:0,slowT:0,lunge:0,lastTap:-9});
-    const e = makeEnemy(5,false,"sun_knight",true);
+    const e = makeEnemy(false,"sun_knight",true);
     for (const a of e.affix) e[a] = false;
     Object.assign(e,{affix:["vampiric","shielded","warded"],vampiric:true,shielded:true,warded:true,spd:36,haste:undefined,maxHp:1e6,hp:1e6,armor:1e4,x:HX+60});
     if (endless) Object.defineProperty(e,"fed",{get:()=>0,set(){}});
@@ -525,7 +522,7 @@ function vampiric() {
   check(!out.endless.dead && out.endless.bars > 1.5,"The fixture is not a stalemate "+JSON.stringify(out));
   for (const f of [out.capped,out.next]) check(f.dead && f.bars > .95 && f.bars <= 1.001,"Healing limit "+JSON.stringify(out));
   // Hits at full health use none of the limit.
-  const e = makeEnemy(5,false,"sun_knight",true); e.vampiric = true; e.heavy = false; G.hs = "home"; G.inv = 0; G.enemies = [e];
+  const e = makeEnemy(false,"sun_knight",true); e.vampiric = true; e.heavy = false; G.hs = "home"; G.inv = 0; G.enemies = [e];
   hitHero(1,e); check(e.hp === e.maxHp && !e.fed,"Full health used the limit");
   e.hp = e.maxHp*.5; hitHero(1,e); check(Math.abs(e.hp/e.maxHp-.53) < 1e-6,"Ordinary heal changed");
   return out;
@@ -828,7 +825,7 @@ async function boundaries() {
   G.nextSpawn = Infinity;
   const travel = {};
   // Deliberately hold calculated stats constant to isolate the motion profile.
-  const foe = makeEnemy(1,false,"burrhog");
+  const foe = makeEnemy(false,"burrhog");
   const reach = heroReach(foe);
   for (const armour of [null,"aether_seraph","ivory_ascendant","obsidian_revenant"]) {
     if (armour) await rigLoad(armour);
@@ -906,7 +903,7 @@ function graveMarker() {
   // Leave a fight on screen for the screenshot.
   G.toastT = 0; $("#toast").style.opacity = 0;
   S.graves = [{id:3,dist:2150,gear:[]},{id:4,dist:2400,gear:[]}];
-  G.dist = 1900; G.enemies.push(makeEnemy(lvlHere(), false, "hollow_strider"));
+  G.dist = 1900; G.enemies.push(makeEnemy(false, "hollow_strider"));
   until(() => G.enemies[0].atk);
   const marker = shown();
   check(marker === "🪦 GRAVE " + Math.ceil(2150-G.dist) + " m ×2 ▶", "Marker in a fight: " + marker);
@@ -984,7 +981,7 @@ async function armourMotion(){
   check(heroLift()===46,"Reduced motion still bobs");
   S.look.armour="caldera_regent";tick(8);
   check(!G.lift&&G.inv<=0,"Landing or vulnerability");
-  const e=makeEnemy(20,false,"burrhog");
+  const e=makeEnemy(false,"burrhog");
   const cracks=()=>G.fx.filter(f=>f.k==="fracture").length;
   heroHit(e,2);
   check(!cracks(),"Reduced fracture");
@@ -1008,7 +1005,7 @@ async function colossal() {
     reducedEffects=reduced;
     S.look.armour=reduced?"aether_seraph":null;
     Object.assign(G,{hs:"home",hx:HX,dead:0,hp:stats.maxHp,dist:16000,nextBoss:16500,nextSpawn:Infinity});
-    const e=makeEnemy(12,true,"ogre_brute");
+    const e=makeEnemy(true,"ogre_brute");
     e.size=7;
     G.enemies=[e];
     startColossal(e,phases);bossIntro(e);
@@ -1053,7 +1050,7 @@ async function flyingHits() {
   const blow = (id,air) => {
     RIG.chars[armour].flight = air;
     Object.assign(G,{t:0,dist:100,nextSpawn:Infinity,nextBoss:Infinity,hp:stats.maxHp=1e9,stamina:120,inv:0,hs:"home",hx:HX,lift:+air,dodgeT:-9,dodged:false,shots:[],hurt:0,stop:0,slowT:0,lastTap:-9,dead:0});
-    const e = makeEnemy(1,RIG.manifest.enemies.big.includes(id),id);
+    const e = makeEnemy(RIG.manifest.enemies.big.includes(id),id);
     e.hp = e.maxHp = 1e9; e.x = HX+600; e.seed = 1; G.enemies = [e];
     while (e.x > HX+600-1 || e.moving) update(1/60);
     e.cd = 0; G.t = 5; e.result = null;
@@ -1080,7 +1077,7 @@ async function flyingHits() {
 async function contacts() {
   const {check}=bot;
   await rigLoad("thorn_lance");
-  const e=makeEnemy(30,true,"ogre_brute");
+  const e=makeEnemy(true,"ogre_brute");
   G.enemies=[e];
   G.hs="home"; G.hx=HX;
   e.x=HX+heroReach(e);
@@ -1429,7 +1426,7 @@ function graveSave() {
   check(s.graves.flatMap(g=>g.gear).every(k=>s.own[k]),"Rollback loses gear");
   // A boss death is marked at its crossing.
   S.look.armour=null;S.own["weapon|"+w3]=1;S.look.weapon=w3;
-  G.enemies=[makeEnemy(5,true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
+  G.enemies=[makeEnemy(true,"ogre_brute")];G.dist=1007;buryGear();G.enemies=[];
   check(S.graves[2].dist===1000&&G.dist===750&&nextBossAt(G.dist)===1000,"Boss crossing");
   S.look.weapon=w3;S.graves=[];G.dist=1003;G.nextBoss=1000;buryGear();
   check(S.graves[0].dist===1000,"Grave behind a boss still due");
@@ -1517,8 +1514,8 @@ async function lightAttacks(){
     const play=(points,look,{attacks=4,dodge=false,hurt=false}={})=>{
       S.lvl=181;for(const s of STATS)S.stats[s.id]=points[s.id]||0;
       S.look={...RIG_DEFAULT,...look};stats=calc();
-      Object.assign(G,{hs:"home",hx:HX,dodgeT:-9,inv:0,dead:0,dist:at,nextSpawn:Infinity,nextBoss:Infinity,mod:null,moon:null,form:null,shots:[],lift:0,dpsD:0,dpsT:0});
-      const e=makeEnemy(181,true,rig);G.enemies=[e];e.x=HX+Math.min(meleeRange(e),heroReach(e)-2);e.dmg=500;if(hurt)e.hp=Math.floor(e.maxHp*.45);
+      Object.assign(G,{hs:"home",hx:HX,dodgeT:-9,inv:0,dead:0,dist:at,nextSpawn:Infinity,nextBoss:Infinity,mod:null,moon:null,form:null,shots:[],lift:0});
+      const e=makeEnemy(true,rig);G.enemies=[e];e.x=HX+Math.min(meleeRange(e),heroReach(e)-2);e.dmg=500;if(hurt)e.hp=Math.floor(e.maxHp*.45);
       const got=[];
       for(let i=0;i<attacks;i++){
         e.cd=0;G.hp=stats.maxHp;updateEnemy(e,1/30,0,null);
@@ -1764,11 +1761,10 @@ async function smoke(page, base) {
   // Compare the studio's selected actor with actual campaign spawn sizes.
   const scales = await page.evaluate(()=>Object.fromEntries(
     Object.entries(RIG.manifest.enemies).flatMap(([pool,ids])=>
-      ids.map(id=>[id, makeEnemy(1,pool==="big",id).size]))));
-  // Practice is the reference for the studio's fixed stats. The other types roll theirs.
+      ids.map(id=>[id, makeEnemy(pool==="big",id).size]))));
+  // Practice is the reference for the studio's fixed stats.
   const fixedStats = await page.evaluate(()=>Object.fromEntries(Object.entries(RIG.manifest.enemies).flatMap(([pool,ids])=>
-    ids.filter(id=>regionStats(id,RIG.manifest.combat[id],practiceAt(id,RIG.manifest.combat[id],pool==="big"),pool==="big"?"boss":""))
-      .map(id=>{const e=makeEnemy(1,pool==="big",id);return [id,[e.maxHp,e.dmg]]}))));
+    ids.map(id=>{const e=makeEnemy(pool==="big",id);return [id,[e.maxHp,e.dmg]]}))));
   await page.goto(base+"rig/");
   await page.waitForSelector("#look .card[data-id=iona]", {state:"attached"});
   await page.evaluate(([expected,fixedStats])=>{
@@ -1778,7 +1774,7 @@ async function smoke(page, base) {
       if (B.id !== id || Math.abs(B.sc-scale)>1e-6 || !Number.isFinite(B.sc))
         throw Error(id+" preview scale "+B.sc+" vs campaign "+scale);
       const fixed=fixedStats[id];
-      if (foeLvl.disabled !== !!fixed || fixed && (B.fMax !== fixed[0] || Math.round(B.fDmg) !== fixed[1]))
+      if (B.fMax !== fixed[0] || Math.round(B.fDmg) !== fixed[1])
         throw Error(id+" preview stats "+B.fMax+"/"+B.fDmg+" vs Practice "+fixed);
     }
   },[scales,fixedStats]);
@@ -1826,7 +1822,7 @@ async function forms(){
   await rigLoad(id);
   CHAPTER_GEAR[key]={world:1,ordinal:6,tier:8,released:true};
   S.own[key]=1;S.look.armour=id;
-  const e=makeEnemy(30,true,"ogre_brute");
+  const e=makeEnemy(true,"ogre_brute");
   G.enemies=[e];G.hp=10;G.hs="home";G.hx=HX;
   stats.moves={laststand:1,barrage:1};stats.crit=0;
   useMove("storm");check(!G.form,"Unlearned form");
@@ -1928,7 +1924,7 @@ async function discovery(){
 async function quarryWeapons(){
   const {check}=bot;
   const ids=["quarry_blade","pillar_lance","fault_axe"];
-  const e=makeEnemy(40,true,"ogre_brute");
+  const e=makeEnemy(true,"ogre_brute");
   await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
   S.look.shield="dawn_buckler";G.hs="home";G.hx=HX;
   const lengths=[];
@@ -1949,7 +1945,7 @@ async function quarryWeapons(){
   e.plate=100;
   const damage=plateHit(e,10,WEAPON_COMBAT.fault_axe.plate);
   check(e.plate===86&&damage===5,"Cleave amplified HP damage");
-  const lead=makeEnemy(1,false,"ghoul");
+  const lead=makeEnemy(false,"ghoul");
   lead.x=e.x-25;G.enemies=[lead,e];
   const hp=e.hp,wear=Math.max(1,Math.round(stats.dmg*.45));
   followThrough(lead,WEAPON_COMBAT.pillar_lance);
@@ -2459,7 +2455,7 @@ async function titanSets(){
     check(Math.abs(G.stamina-(i===2?26.4:22))<.01,"Recovery "+id);
     stats=calc();render();results.push([id,stats.maxHp,stats.guard]);
   }
-  const e=makeEnemy(5,true,"ogre_brute");
+  const e=makeEnemy(true,"ogre_brute");
   chapterPiece("armour",ids[5]).released=false;
   G.enemies=[e];startForm();check(!G.form,"Unreleased form");
   chapterPiece("armour",ids[5]).released=true;
@@ -2475,7 +2471,7 @@ async function greater(){
   for(const id of ["quarry_guard","bell_knight","cinder_drake"]){
     for(const mode of ["hit","dodge","miss"]){
       Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[]});
-      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      const e=makeEnemy(false,id),other=makeEnemy(false,"ghoul");
       e.dmg=5; // keep the level-one fixture alive at endgame distance
       sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
       check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
@@ -2557,7 +2553,7 @@ async function behemoth(){
     for(const reduced of [false,true]){
       reducedEffects=reduced;
       Object.assign(G,{dist:reduced?33500:25500,hx:HX,hs:"home",hp:stats.maxHp,inv:0});
-      const e=makeEnemy(10,true,id);
+      const e=makeEnemy(true,id);
       G.enemies=[e];startColossal(e,phases);updateFx(1);render();
       check(e.plate>0&&e.contact===rigPt(id,phases[0].point),"Opening");
       if(reduced)check(e.xp>xp,"Repeat XP");
@@ -2600,7 +2596,7 @@ async function quarryBlow(){
   S.stats.sunder=3;renderStats();
   $("button[data-s=quarryblow][data-d='1']").click();
   check(stats.moves.quarryblow===1,"Unlearned move");
-  const e=makeEnemy(30,true,"iron_behemoth");
+  const e=makeEnemy(true,"iron_behemoth");
   G.enemies=[e];startColossal(e,RIG.chars[e.rig].colossal);
   e.plate=stats.dmg*5;e.hp=10000;stats.crit=0;
   Math.random=()=>.5;
@@ -2628,11 +2624,11 @@ async function giantPalm(){
   const id="primordial_giant";
   await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
   chapterPiece("armour",id).released=true;
-  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(1,false,id));
+  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(false,id));
   for(const e of pack)e.hp=10000;
   pack[2].dead=.1;G.enemies=pack;stats.crit=0;Math.random=()=>.5;
   useMove("giantpalm");const form=G.form,cd=G.cd.giantpalm;
-  const newcomer=makeEnemy(1,false,"ghoul");pack.push(newcomer);
+  const newcomer=makeEnemy(false,"ghoul");pack.push(newcomer);
   useMove("giantpalm");await new Promise(r=>setTimeout(r,30));
   const hit=Math.round(stats.dmg*2.85);
   check(form&&G.form===form&&cd>0&&cd===G.cd.giantpalm,"Duplicate cast");
@@ -2680,7 +2676,7 @@ async function worldOne(){
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
     Object.assign(G,{hx:HX,hs:"home",dist:27000,nextSpawn:Infinity,nextBoss:27500,hp:stats.maxHp,inv:0,lift:+reduced});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     const plane=partImpact(e).x;
     for(const [i,phase] of phases.entries()){
       e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
@@ -2755,7 +2751,7 @@ async function serpentWeapons(){
   const ids=["scale_knife","fang_pike","coil_saber"],reach=[];
   await Promise.all([...ids,"dawn_buckler"].map(rigLoad));
   Object.assign(S.look,{shield:"dawn_buckler"});
-  const boss=makeEnemy(10,true,"the_colossus");
+  const boss=makeEnemy(true,"the_colossus");
   for(const [i,id] of ids.entries()){
     check(!chapterVisible("weapon",id)&&RIG.manifest.tips[id],"Weapon spoiler");
     S.look.weapon=id;
@@ -2766,7 +2762,7 @@ async function serpentWeapons(){
       G.stamina=12;moveUi();check(attackButton.classList.contains("tired"),"Combo cost");
       G.chainT=0;moveUi();check(!attackButton.classList.contains("tired"),"Opener cost");
     }
-    const e=makeEnemy(15,false,"ghoul");G.enemies=[e,boss];
+    const e=makeEnemy(false,"ghoul");G.enemies=[e,boss];
     reach.push(heroReach(e));e.x=HX+heroReach(e);e.breakable=true;
     heroHit(e,0);check(!!e.afterHits===(i===1),"Wrong opening hit");
     heroHit(e,2);check(!e.breakable,"Interrupt");
@@ -2800,7 +2796,7 @@ async function serpentSets(){
     }
     if(i===3){S.look.shield="dawn_buckler";hitHero(20);check(G.counterT>0,"No block")}
   }
-  const e=makeEnemy(30,true,"the_colossus");G.enemies=[e];G.stamina=0;
+  const e=makeEnemy(true,"the_colossus");G.enemies=[e];G.stamina=0;
   chapterPiece("armour","ouroboros").released=true;
   startForm();render();G.hs="dodge";G.inv=.1;G.dodged=false;hitHero(5,e);
   check(G.stamina===40&&G.form.venom&&!G.form.charged,"Charge");
@@ -2824,11 +2820,11 @@ async function serpentWake(){
   const id="primordial_giant";
   await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
   chapterPiece("armour",id).released=true;
-  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(1,false,id));
+  const pack=["ghoul","bandit_raider","goblin_scout"].map(id=>makeEnemy(false,id));
   for(const e of pack)e.hp=10000;
   pack[2].dead=.1;G.enemies=pack;stats.crit=0;Math.random=()=>.5;
   useMove("serpentwake");const form=G.form,cd=G.cd.serpentwake;
-  const newcomer=makeEnemy(1,false,"ghoul");pack.push(newcomer);
+  const newcomer=makeEnemy(false,"ghoul");pack.push(newcomer);
   useMove("serpentwake");await new Promise(r=>setTimeout(r,30));
   const hit=Math.round(stats.dmg*1.8);
   check(form&&G.form===form&&cd>0&&cd===G.cd.serpentwake,"Duplicate cast");
@@ -2854,7 +2850,7 @@ async function dawnShield(){
   $("button[data-s=dawnshield][data-d='1']").click();
   check(stats.moves.dawnshield===1,"Cannot learn");
   stats.leech=0;
-  const e=makeEnemy(1,false,"ghoul");e.hp=e.maxHp=1e7;e.plate=0;G.enemies=[e];
+  const e=makeEnemy(false,"ghoul");e.hp=e.maxHp=1e7;e.plate=0;G.enemies=[e];
   Object.assign(G,{hp:Math.round(stats.maxHp/2),inv:0,hs:"home",counterT:0,cd:{},dead:0});
   useMove("dawnshield");const dawn=G.dawn;
   check(dawn&&dawn.guard===0&&dawn.cap>0&&G.cd.dawnshield>0,"Cast");
@@ -2892,7 +2888,7 @@ async function deepCurrent(){
   check(stats.moves.deepcurrent===1,"Cannot learn");
   // A flying foe at the front, listed after a grounded one further back: the current finds the flyer.
   await Promise.all(["storm_roc","ghoul"].map(rigLoad));
-  const ground=makeEnemy(1,false,"ghoul"),flyer=makeEnemy(1,false,"storm_roc");
+  const ground=makeEnemy(false,"ghoul"),flyer=makeEnemy(false,"storm_roc");
   check(flyer.p.airborne||flyer.p.family==="flying","Not airborne");
   for(const e of [ground,flyer]){e.hp=e.maxHp=1e5;e.plate=0}
   ground.x=HX+260;flyer.x=HX+90;G.enemies=[ground,flyer];
@@ -2925,7 +2921,7 @@ async function royalGuard(){
   await Promise.all([id,"guard_sword"].map(rigLoad));S.look.armour=id;S.own["armour|"+id]=1;
   S.look.weapon="guard_sword";S.own["weapon|guard_sword"]=1;stats=calc();
   chapterPiece("armour",id).released=true;
-  const e=makeEnemy(1,false,"ghoul");e.hp=e.maxHp=1e5;e.plate=0;G.enemies=[e];G.hp=stats.maxHp;G.inv=0;G.counterT=0;
+  const e=makeEnemy(false,"ghoul");e.hp=e.maxHp=1e5;e.plate=0;G.enemies=[e];G.hp=stats.maxHp;G.inv=0;G.counterT=0;
   useMove("royalguard");const form=G.form,cd=G.cd.royalguard,guard=G.royal;
   useMove("royalguard");check(form?.charged&&guard&&G.royal===guard&&cd>0,"Cast");
   render();G.inv=.1;G.hs="dodge";hitHero(5,e);
@@ -3010,7 +3006,7 @@ async function iceMantle(){
   const id="primordial_giant";
   await rigLoad(id);S.look.armour=id;S.own["armour|"+id]=1;
   chapterPiece("armour",id).released=true;
-  const e=makeEnemy(1,false,"ghoul");G.enemies=[e];G.hp=stats.maxHp;G.inv=0;
+  const e=makeEnemy(false,"ghoul");G.enemies=[e];G.hp=stats.maxHp;G.inv=0;
   useMove("icemantle");const form=G.form,cd=G.cd.icemantle;
   useMove("icemantle");check(form&&form===G.form&&cd>0&&G.iceT===2,"Cast");
   render();G.inv=.1;G.hs="dodge";hitHero(5,e);
@@ -3034,7 +3030,7 @@ async function reedFoes(){
   for(const id of ['reed_hydra', 'coil_archer', 'root_ox']){
     for(const mode of ["hit","dodge","miss"]){
       Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[]});
-      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      const e=makeEnemy(false,id),other=makeEnemy(false,"ghoul");
       e.dmg=5; // keep the level-one fixture alive at endgame distance
       sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
       check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
@@ -3074,7 +3070,7 @@ async function reedFoes(){
         const c=RIG.chars[id],tips={reed_near:["skull_far",[174,58]],reed_far:["jaw_near",[205,134]]},mark=c.points?.strike||rigPt(id,"strike"),land=hitHero;
         let blows=0;hitHero=(...a)=>{blows++;return land(...a)};
         for(const neck of Object.keys(tips)){
-          const f=makeEnemy(1,false,id);f.dmg=1;f.x=HX+heroReach(f)-2;f.cycle=neck==="reed_near"?1:0;G.enemies=[f];
+          const f=makeEnemy(false,id);f.dmg=1;f.x=HX+heroReach(f)-2;f.cycle=neck==="reed_near"?1:0;G.enemies=[f];
           Object.assign(G,{hp:stats.maxHp,inv:0,dodgeT:-1});beginAttack(f);blows=0;
           if(f.restNeck!==neck){f.cycle++;f.atk=0;beginAttack(f)}
           check(f.restNeck===neck,"Neck order "+f.restNeck);
@@ -3106,7 +3102,7 @@ async function worldTwo(){
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
     Object.assign(G,{hx:HX,hs:"home",dist:29000,nextSpawn:Infinity,nextBoss:29500,hp:stats.maxHp,inv:0,lift:+reduced});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     const plane=partImpact(e).x;
     for(const [i,phase] of phases.entries()){
       e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
@@ -3356,7 +3352,7 @@ async function abyssWeapons(){
     S.look.weapon=id;stats=calc();stats.crit=0;stats.dmg=1000;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0,inv:0});
     attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
-    const pack=Array.from({length:3},()=>makeEnemy(15,false,"ghoul")),e=pack[0];
+    const pack=Array.from({length:3},()=>makeEnemy(false,"ghoul")),e=pack[0];
     reach.push(heroReach(e));
     pack.forEach((m,n)=>{m.hp=m.maxHp=1e6;m.plate=0;m.armor=0;m.x=HX+heroReach(e)+n*40});
     G.enemies=[...pack];G.inv=0;heroHit(e,2);finish.push(1e6-e.hp);
@@ -3364,13 +3360,13 @@ async function abyssWeapons(){
     check((G.inv>0)===(i===2),"Undertow "+id);
     if(i===2){
       const hp=G.hp;hitHero(5,pack[1]);check(G.hp===hp,"Undertow let a hit through");
-      const b=makeEnemy(15,true,"ogre_brute");b.heavy=true;hitHero(5,b);check(G.hp<hp,"Undertow dodged a heavy");
+      const b=makeEnemy(true,"ogre_brute");b.heavy=true;hitHero(5,b);check(G.hp<hp,"Undertow dodged a heavy");
     }
     G.inv=0;e.breakable=true;beginAttack(e);e.breakable=true;heroHit(e,2);check(e.staggers>=1&&!e.atk,"Interrupt "+id);
   }
   // Trench Fork: two prong strikes of 30% ride on the finisher only.
   S.look.weapon="trench_fork";stats=calc();stats.crit=0;stats.dmg=1000;
-  const one=i=>{const f=makeEnemy(15,false,"ghoul");Object.assign(f,{hp:1e6,maxHp:1e6,plate:0,armor:0});G.enemies=[f];G.counterT=0;G.exchangeWeapon=null;G.exchange=null;heroHit(f,i);return 1e6-f.hp};
+  const one=i=>{const f=makeEnemy(false,"ghoul");Object.assign(f,{hp:1e6,maxHp:1e6,plate:0,armor:0});G.enemies=[f];G.counterT=0;G.exchangeWeapon=null;G.exchange=null;heroHit(f,i);return 1e6-f.hp};
   const base=WEAPON_COMBAT.trench_fork;delete WEAPON_COMBAT.trench_fork.prongs;const plainFin=one(2);base.prongs={count:2,ratio:.3};
   const fork=one(2)/plainFin,opener=one(0);
   check(Math.abs(fork-1.6)<.03,"Prongs "+fork);
@@ -3392,8 +3388,8 @@ async function kingWeapons(){
     S.look.weapon=id;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0,counterT:0});
     attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
-    const pack=Array.from({length:4},()=>makeEnemy(15,false,"ghoul"));
-    const e=pack[0],far=makeEnemy(15,false,"ghoul");
+    const pack=Array.from({length:4},()=>makeEnemy(false,"ghoul"));
+    const e=pack[0],far=makeEnemy(false,"ghoul");
     reach.push(heroReach(e));
     pack.forEach((m,n)=>{m.hp=10000;m.plate=0;m.x=HX+heroReach(e)+n*40});
     far.hp=10000;far.x=HX+900;
@@ -3404,7 +3400,7 @@ async function kingWeapons(){
     e.breakable=true;beginAttack(e);e.breakable=true;heroHit(e,2);check(e.staggers>=1&&!e.atk,"Interrupt "+id);
   }
   // Crown Splitter: +40% on a lone foe only.
-  const strike=(n)=>{const foes=Array.from({length:n},()=>makeEnemy(15,false,"ghoul"));foes.forEach(f=>{f.hp=f.maxHp=1e6;f.plate=0;f.armor=0});G.enemies=foes;G.counterT=0;stats.dmg=1000;heroHit(foes[0],0);return 1e6-foes[0].hp};
+  const strike=(n)=>{const foes=Array.from({length:n},()=>makeEnemy(false,"ghoul"));foes.forEach(f=>{f.hp=f.maxHp=1e6;f.plate=0;f.armor=0});G.enemies=foes;G.counterT=0;stats.dmg=1000;heroHit(foes[0],0);return 1e6-foes[0].hp};
   S.look.weapon="crown_splitter";stats=calc();stats.crit=0;
   const solo=strike(1)/strike(2);
   check(Math.abs(solo-1.4)<.03,"Lone foe "+solo);
@@ -3413,7 +3409,7 @@ async function kingWeapons(){
   const parried=taken("guard_sword"),primed=G.counterT>0,plain=taken("quarry_blade");
   check(Math.abs(parried/plain-.75)<.02&&primed&&!G.counterT,"Parry "+parried+"/"+plain);
   S.look.weapon="guard_sword";stats=calc();G.counterT=0;G.hp=stats.maxHp;
-  const boss=makeEnemy(15,true,"ogre_brute");boss.heavy=true;hitHero(5,boss);check(!G.counterT,"Heavy parried");
+  const boss=makeEnemy(true,"ogre_brute");boss.heavy=true;hitHero(5,boss);check(!G.counterT,"Heavy parried");
   check(reach[1]>reach[0]&&reach[1]>reach[2],"Reach "+reach);
   return {reach,solo,parried,plain};
 }
@@ -3437,7 +3433,7 @@ async function giantSwords(){
     stats=calc();G.dist=S.best=0;
     // Up to 80% of reach every live swing must land by tip contact. Nearer the limit some strokes whiff, as they do for
     // Tide Axe and Regent Halberd, so the 95% count is reported and not required.
-    const e=makeEnemy(15,false,"ghoul"),swings=part=>{const x=HX+heroReach(e)*part;let hits=0;
+    const e=makeEnemy(false,"ghoul"),swings=part=>{const x=HX+heroReach(e)*part;let hits=0;
     for(let n=0;n<9;n++){
       Object.assign(e,{x,hp:1e9,maxHp:1e9,plate:0,armor:0,atk:0,cd:1e9,ko:0,spd:0});
       Object.assign(G,{enemies:[e],hs:n%3?G.hs:"home",hx:HX,stamina:100,nextSpawn:Infinity,inv:9});
@@ -3463,8 +3459,8 @@ async function summitWeapons(){
     S.look.weapon=id;
     Object.assign(G,{stamina:120,hs:"home",hx:HX,chainT:0,lastTap:-9,enemies:[],lunge:0});
     attackTap();render();check(G.stamina===100&&G.lunge>0,"Miss "+id);
-    const pack=Array.from({length:4},()=>makeEnemy(15,false,"ghoul"));
-    const e=pack[0],boss=makeEnemy(15,true,"the_colossus");
+    const pack=Array.from({length:4},()=>makeEnemy(false,"ghoul"));
+    const e=pack[0],boss=makeEnemy(true,"the_colossus");
     reach.push(heroReach(e));
     pack.forEach((m,n)=>{m.hp=10000;m.x=HX+heroReach(e)+n*26});
     G.enemies=[...pack,boss];beginAttack(e);render();
@@ -3494,9 +3490,9 @@ async function abyssSets(){
   }
   S.own["armour|titan"]=1;
   const big=armour=>{S.look.armour=armour;stats=calc();stats.maxHp=1e4;Object.assign(G,{hp:1e4,inv:0,hs:"home",form:null,iceT:0,dead:0,trenchT:0,royal:null});};
-  const heavy=armour=>{big(armour);const b=makeEnemy(10,true,"ogre_brute");b.heavy=true;hitHero(5,b);return 1e4-G.hp};
+  const heavy=armour=>{big(armour);const b=makeEnemy(true,"ogre_brute");b.heavy=true;hitHero(5,b);return 1e4-G.hp};
   check(Math.abs(heavy("deepwatch")/heavy("titan")-.85)<.01,"Deepwatch heavy");
-  const refund=armour=>{big(armour);G.stamina=0;G.inv=.2;G.hs="dodge";G.dodged=false;hitHero(5,makeEnemy(10,false,"ghoul"));return G.stamina};
+  const refund=armour=>{big(armour);G.stamina=0;G.inv=.2;G.hs="dodge";G.dodged=false;hitHero(5,makeEnemy(false,"ghoul"));return G.stamina};
   check(refund("voidwalker")-refund("titan")===10,"Voidwalker stamina");
   Math.random=()=>.5;
   const hit=(armour,i,make)=>{
@@ -3505,7 +3501,7 @@ async function abyssSets(){
     const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
     heroHit(e,i);return 1e6-e.hp;
   };
-  const boss=()=>makeEnemy(10,true,"ogre_brute"),plain=()=>makeEnemy(10,false,"ghoul");
+  const boss=()=>makeEnemy(true,"ogre_brute"),plain=()=>makeEnemy(false,"ghoul");
   const lev=hit("leviathan",0,boss)/hit("titan",0,boss),levPlain=hit("leviathan",0,plain)/hit("titan",0,plain);
   check(Math.abs(lev-1.15)<.03&&Math.abs(levPlain-1)<.03,"Leviathan bosses "+lev);
   // Abyssal: the steal is capped at 2% of max HP per hit.
@@ -3522,7 +3518,7 @@ async function abyssSets(){
   // Void Sovereign: basic hits on several foes fill one capped store, released once on expiry.
   S.look.armour="void_sovereign";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
   const piece=chapterPiece("armour","void_sovereign");
-  const pack=[0,1,2].map(()=>{const f=makeEnemy(10,false,"ghoul");Object.assign(f,{plate:0,armor:0,hp:1e7,maxHp:1e7});return f});
+  const pack=[0,1,2].map(()=>{const f=makeEnemy(false,"ghoul");Object.assign(f,{plate:0,armor:0,hp:1e7,maxHp:1e7});return f});
   G.enemies=[...pack];G.form=null;piece.released=false;startForm();check(!G.form,"Unreleased form");
   piece.released=true;startForm();const form=G.form;check(form&&form.store===0,"Disc missing");
   for(let k=0;k<20;k++)heroHit(pack[k%3],k%3);
@@ -3536,7 +3532,7 @@ async function abyssSets(){
   for(const f of pack){f.hp=0;f.dead=.001}
   const left=pack.map(f=>f.hp);updateForm(.01);
   check(stored>0&&!G.form&&pack.every((f,k)=>f.hp===left[k]),"Pulse on an empty field");
-  G.enemies=[makeEnemy(10,false,"ghoul")];startForm();die();check(!G.form,"Form survived death");
+  G.enemies=[makeEnemy(false,"ghoul")];startForm();die();check(!G.form,"Form survived death");
   return {lev,half,full,cap:form.cap,pulse};
 }
 
@@ -3558,7 +3554,7 @@ async function kingSets(){
   const taken=armour=>{S.look.armour=armour;stats=calc();stats.guard=0;stats.maxHp=1e4;Object.assign(G,{hp:stats.maxHp,inv:0,form:null,iceT:0,dead:0});hitHero(100,null);return stats.maxHp-G.hp};
   check(Math.abs(taken("crown_guard")/taken("titan")-.9)<.02,"Crown Guard defence");
   Math.random=()=>.5;
-  const hit=(armour,i,{streak=0,crit=0,make=()=>makeEnemy(10,false,"ghoul")}={})=>{
+  const hit=(armour,i,{streak=0,crit=0,make=()=>makeEnemy(false,"ghoul")}={})=>{
     S.look.armour=armour;stats=calc();stats.crit=crit;stats.leech=0;stats.dmg=1000;
     Object.assign(G,{counterT:0,form:null,streak,streakT:streak?2:0});
     const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
@@ -3576,7 +3572,7 @@ async function kingSets(){
   // Last Dynasty: misses spend nothing, three connected hits spend exactly three soldiers.
   S.look.armour="last_dynasty";stats=calc();stats.crit=0;stats.leech=0;stats.dmg=1000;
   const piece=chapterPiece("armour","last_dynasty");
-  const boss=makeEnemy(10,true,"ogre_brute");Object.assign(boss,{plate:0,armor:0,hp:1e6,maxHp:1e6,x:HX+600});
+  const boss=makeEnemy(true,"ogre_brute");Object.assign(boss,{plate:0,armor:0,hp:1e6,maxHp:1e6,x:HX+600});
   G.enemies=[boss];G.form=null;piece.released=false;startForm();check(!G.form,"Unreleased form");
   piece.released=true;startForm();check(G.form?.soldiers===3,"Court missing");
   Object.assign(G,{stamina:120,hs:"home",chainT:0,lastTap:-9,atkAnim:0});
@@ -3587,7 +3583,7 @@ async function kingSets(){
     G.counterT=0;const solo=G.form.soldiers;const before=boss.hp;heroHit(boss,i%3);gains.push([solo-G.form.soldiers,before-boss.hp]);
   }
   check(gains.map(g=>g[0]).join()==="1,1,1,0"&&G.form.soldiers===0,"Soldier count "+JSON.stringify(gains));
-  G.form.left=4;G.form.soldiers=1;const weak=makeEnemy(10,false,"ghoul");weak.hp=1;G.form.foes.push(weak);G.enemies.push(weak);
+  G.form.left=4;G.form.soldiers=1;const weak=makeEnemy(false,"ghoul");weak.hp=1;G.form.foes.push(weak);G.enemies.push(weak);
   heroHit(weak,0);check(G.form?.soldiers===1||!G.form,"Soldier spent on a kill");
   G.enemies=[boss];startForm();check(G.form.soldiers===3,"Refresh stacked");
   render();die();check(!G.form,"Form survived death");
@@ -3619,21 +3615,21 @@ async function mountainSets(){
     const e=make();e.plate=0;e.guarding=e.warded=false;e.armor=0;e.hp=e.maxHp=1e6;G.enemies=[e];
     heroHit(e,i);return 1e6-e.hp;
   };
-  const elite=()=>makeEnemy(10,false,"ghoul",true),plain=()=>makeEnemy(10,false,"ghoul");
+  const elite=()=>makeEnemy(false,"ghoul",true),plain=()=>makeEnemy(false,"ghoul");
   const fault=hit("fault_knight",2,plain)/hit("titan",2,plain),faultOpen=hit("fault_knight",0,plain)/hit("titan",0,plain);
   check(Math.abs(fault-1.2)<.03&&Math.abs(faultOpen-1)<.03,"Fault Knight finisher "+fault);
   const cloud=hit("cloudpeak",0,elite)/hit("titan",0,elite),cloudPlain=hit("cloudpeak",0,plain)/hit("titan",0,plain);
   check(Math.abs(cloud-1.25)<.03&&Math.abs(cloudPlain-1)<.03,"Cloudpeak elites "+cloud);
   // Earthshaker: one finisher splash to a nearby foe only.
   S.look.armour="earthshaker";stats=calc();stats.crit=0;stats.dmg=1000;
-  const [a,b,c]=[0,1,2].map(()=>makeEnemy(10,false,"ghoul"));
+  const [a,b,c]=[0,1,2].map(()=>makeEnemy(false,"ghoul"));
   for(const [k,e] of [a,b,c].entries()){e.x=HX+80+[0,90,400][k];e.hp=e.maxHp=1e6;e.plate=0;e.armor=0}
   G.enemies=[a,b,c];heroHit(a,0);check(b.hp===1e6,"Splash on opener");
   heroHit(a,2);const splash=1e6-b.hp;
   check(splash>0&&c.hp===1e6,"Splash range");
   // Living Fortress: dodge keeps the ward, one heavy spends it, a second heavy lands in full.
   S.look.armour="living_fortress";stats=calc();
-  const boss=makeEnemy(30,true,"ogre_brute"),pack=makeEnemy(30,true,"ogre_brute");
+  const boss=makeEnemy(true,"ogre_brute"),pack=makeEnemy(true,"ogre_brute");
   for(const e of [boss,pack]){e.plate=0;e.hp=e.maxHp=1e6;e.heavy=true}
   G.enemies=[boss,pack];
   const piece=chapterPiece("armour","living_fortress");
@@ -3660,7 +3656,7 @@ async function abyssFoes(){
     check(RIG.manifest.combat[id].greater===4&&!Array.from({length:200},()=>enemyRig(false)).includes(id),"Ordinary roll "+id);
     for(const mode of ["hit","dodge","miss","back"]){
       Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[],dodged:false});
-      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      const e=makeEnemy(false,id),other=makeEnemy(false,"ghoul");
       e.dmg=5;
       sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
       check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
@@ -3711,7 +3707,7 @@ async function abyssFoes(){
   }
   // Counter: a finisher during the coils staggers the widow, an ordinary hit does not.
   Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",hx:HX,fx:[],counterT:0});
-  const widow=makeEnemy(1,false,"reef_widow");widow.x=HX+heroReach(widow)-2;widow.hp=widow.maxHp=1e5;G.enemies=[widow];
+  const widow=makeEnemy(false,"reef_widow");widow.x=HX+heroReach(widow)-2;widow.hp=widow.maxHp=1e5;G.enemies=[widow];
   beginAttack(widow);heroHit(widow,0);check(widow.atk>0,"Opener interrupted");
   heroHit(widow,2);check(!widow.atk&&widow.staggers===1,"Finisher missed the coils");
   return {sizes,seen};
@@ -3726,7 +3722,7 @@ async function mountainFoes(){
     check(RIG.manifest.combat[id].greater===3&&!Array.from({length:200},()=>enemyRig(false)).includes(id),"Ordinary roll "+id);
     for(const mode of ["hit","dodge","miss"]){
       Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",dodgeT:-1,hx:HX,walk:false,fx:[],dodged:false});
-      const e=makeEnemy(1,false,id),other=makeEnemy(1,false,"ghoul");
+      const e=makeEnemy(false,id),other=makeEnemy(false,"ghoul");
       e.dmg=5;
       sizes[id]=e.size*(190-rigPt(id,"bar")[1])/(190-rigPt("samurai","bar")[1]);
       check(sizes[id]>=5&&sizes[id]<=15&&!SWARM_RIGS.includes(id),"Field size "+id);
@@ -3766,10 +3762,10 @@ async function mountainFoes(){
   }
   // Counters: a finisher shuts the bud, an ordinary hit does not; the raised shield blocks.
   Object.assign(G,{hp:stats.maxHp,inv:0,hs:"home",hx:HX,fx:[],counterT:0});
-  const elder=makeEnemy(1,false,"thorn_elder");elder.x=HX+heroReach(elder)-2;elder.hp=elder.maxHp=1e5;G.enemies=[elder];
+  const elder=makeEnemy(false,"thorn_elder");elder.x=HX+heroReach(elder)-2;elder.hp=elder.maxHp=1e5;G.enemies=[elder];
   beginAttack(elder);heroHit(elder,0);check(elder.atk>0,"Opener interrupted");
   heroHit(elder,2);check(!elder.atk&&elder.staggers===1,"Finisher missed the bud");
-  const herald=makeEnemy(1,false,"bronze_herald");herald.hp=herald.maxHp=1e5;herald.plate=0;G.enemies=[herald];
+  const herald=makeEnemy(false,"bronze_herald");herald.hp=herald.maxHp=1e5;herald.plate=0;G.enemies=[herald];
   Math.random=()=>.5;stats.crit=0;stats.dmg=1000;
   beginAttack(herald);updateEnemy(herald,.05,0,null);heroHit(herald,0);const blocked=1e5-herald.hp;
   herald.atk=0;herald.guarding=false;herald.hp=1e5;heroHit(herald,0);const open=1e5-herald.hp;
@@ -3779,7 +3775,7 @@ async function mountainFoes(){
 
 async function spiderWeb(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"abyssal_spider"),phases=RIG.chars.abyssal_spider.colossal;
+  const e=makeEnemy(true,"abyssal_spider"),phases=RIG.chars.abyssal_spider.colossal;
   Object.assign(G,{dist:18500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("abyssal_spider")&&CHAPTER_RIGS.L5==="abyssal_spider","Not registered");
@@ -3807,7 +3803,7 @@ async function spiderWeb(){
 
 async function idolTide(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"drowned_idol"),phases=RIG.chars.drowned_idol.colossal;
+  const e=makeEnemy(true,"drowned_idol"),phases=RIG.chars.drowned_idol.colossal;
   Object.assign(G,{dist:21500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("drowned_idol")&&CHAPTER_RIGS.L8==="drowned_idol","Not registered");
@@ -3848,7 +3844,7 @@ async function idolTide(){
 
 async function moonEclipse(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
+  const e=makeEnemy(true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
   Object.assign(G,{dist:23500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("hollow_moon")&&CHAPTER_RIGS.L10==="hollow_moon","Not registered");
@@ -3892,7 +3888,7 @@ async function moonEclipse(){
 
 async function sphinxFeint(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"solar_sphinx"),phases=RIG.chars.solar_sphinx.colossal;
+  const e=makeEnemy(true,"solar_sphinx"),phases=RIG.chars.solar_sphinx.colossal;
   Object.assign(G,{dist:22500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("solar_sphinx")&&CHAPTER_RIGS.L9==="solar_sphinx","Not registered");
@@ -3941,7 +3937,7 @@ async function sphinxFeint(){
 
 async function golemArcs(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
+  const e=makeEnemy(true,"thunder_golem"),phases=RIG.chars.thunder_golem.colossal;
   Object.assign(G,{dist:20500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("thunder_golem")&&CHAPTER_RIGS.L7==="thunder_golem","Not registered");
@@ -3979,7 +3975,7 @@ async function golemArcs(){
 
 async function trollRecovery(){
   const {check}=bot;
-  const e=makeEnemy(10,true,"mountain_troll"),phases=RIG.chars.mountain_troll.colossal;
+  const e=makeEnemy(true,"mountain_troll"),phases=RIG.chars.mountain_troll.colossal;
   Object.assign(G,{dist:19500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
   G.enemies=[e];startColossal(e,phases);
   check(beastBosses().includes("mountain_troll")&&CHAPTER_RIGS.L6==="mountain_troll","Not registered");
@@ -4015,7 +4011,7 @@ async function worldFive(){
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
     Object.assign(G,{hx:HX,hs:"home",dist:24000,nextSpawn:Infinity,nextBoss:24500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[],dodgeT:-9,shots:[]});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     const plane=partImpact(e).x;
     for(const [i,phase] of phases.entries()){
       e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
@@ -4063,7 +4059,7 @@ async function worldFive(){
   const resolved={};
   for(const dodge of [false,true]){
     Object.assign(G,{hx:HX,hs:"home",hp:stats.maxHp,inv:0,lift:0,dodgeT:-9,shots:[],dodged:false});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     e.cycle=1;beginAttack(e);check(e.warnings[0]==="INK JET","No ink jet");
     while(!G.shots.length)step(e);
     e.hp=e.maxHp*.6;updateColossal(e);
@@ -4084,7 +4080,7 @@ async function worldFive(){
   const pulls=[];
   for(const dodge of [false,true]){
     Object.assign(G,{hx:HX,hs:"home",hp:stats.maxHp,inv:0,lift:0,dodgeT:-9,shots:[],dodged:false});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     e.hp=e.maxHp*.25;updateColossal(e);
     e.cycle=1;beginAttack(e);check(e.warnings[0]==="WHIRLPOOL"&&e.breakable,"No whirlpool");
     let moved=0;
@@ -4107,7 +4103,7 @@ async function worldFour(){
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
     Object.assign(G,{hx:HX,hs:"home",dist:22000,nextSpawn:Infinity,nextBoss:22500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[],dodgeT:-9});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     const plane=partImpact(e).x;
     for(const [i,phase] of phases.entries()){
       e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
@@ -4170,7 +4166,7 @@ async function worldThree(){
   for(const reduced of [false,true]){
     reducedEffects=reduced;S.look.armour=reduced?"runic_ascendant":null;
     Object.assign(G,{hx:HX,hs:"home",dist:20000,nextSpawn:Infinity,nextBoss:20500,hp:stats.maxHp,inv:0,lift:+reduced,parts:[]});
-    const e=makeEnemy(50,true,id);G.enemies=[e];startColossal(e,phases);
+    const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);
     const plane=partImpact(e).x;
     // Decorative pebbles fall through the slab windup without registering as attacks.
     beginAttack(e);if(e.breakable)beginAttack(e);
@@ -4256,8 +4252,8 @@ async function threadCutter(){
   $("button[data-s=threadcutter][data-d='1']").click();
   check(stats.moves.threadcutter===1,"Cannot learn");
   // Two crossing arcs hit each living foe twice; a breakable cast is credited once.
-  const boss=makeEnemy(10,true,"abyssal_spider");startColossal(boss,RIG.chars.abyssal_spider.colossal);
-  const foe=makeEnemy(10,false,"ghoul");
+  const boss=makeEnemy(true,"abyssal_spider");startColossal(boss,RIG.chars.abyssal_spider.colossal);
+  const foe=makeEnemy(false,"ghoul");
   for(const e of [boss,foe]){e.hp=e.maxHp=1e6;e.plate=0}
   G.enemies=[boss,foe];G.nextSpawn=Infinity;
   beginAttack(boss);if(!boss.breakable)beginAttack(boss);
@@ -4360,7 +4356,7 @@ async function closeLayers(){
   const start=()=>{
     Object.assign(G,{hx:HX,hs:"home",dist:16000,nextSpawn:Infinity,nextBoss:16500,hp:stats.maxHp,dead:0,reveal:null,shake:0,zoom:0,pullback:0,pan:0});
     G.parts=[];G.floats=[];G.fx=[];G.shots=[];G.loot=[];G.t=G.hurt=G.killFlash=0;
-    const e=makeEnemy(50,true,id);e.seed=e.hue=0;G.enemies=[e];startColossal(e,c.colossal);updateFx(5);G.bossCard=null;return e;
+    const e=makeEnemy(true,id);e.seed=e.hue=0;G.enemies=[e];startColossal(e,c.colossal);updateFx(5);G.bossCard=null;return e;
   };
   const phase=(e,n)=>{e.hp=e.maxHp*c.colossal[n-1].at;updateColossal(e);G.parts=[];updateFx(5);G.bossCard=null};
   const out={};
@@ -4511,7 +4507,7 @@ async function attackSpeed(){
     S.look={...BARE,...look};stats=calc();
     Object.assign(G,{t:10,hs:"home",hx:HX,combo:0,chainT:0,lastTap:-9,hitDone:true,atkAnim:0,swT:0,dodgeT:-9,lunge:0,mod,lift:0,hurt:0,form:null,flurry:null,enemies:[],shots:[],cd:{},counterT:0});
     G.lastBladeExchange=G.bladeAtReach=G.exchangeVariant=G.exchange=G.exchangeInterval=G.blendPose=G.blendRot=undefined;
-    const e=makeEnemy(lvlHere(),false,"ghoul");e.x=HX+40;e.unyielding=true;G.enemies=[e];
+    const e=makeEnemy(false,"ghoul");e.x=HX+40;e.unyielding=true;G.enemies=[e];
     const taps=[],hits=[];let end=0,done=true;
     for(let i=0;i<hz*3&&!end;i++){
       e.hp=e.maxHp=1e9;e.ko=e.atk=0;G.stamina=STAMINA_MAX;
@@ -4553,7 +4549,7 @@ async function gearAudit(){
   const {check}=bot;
   const slots=RIG.manifest.slots,round=(x,n=2)=>+x.toFixed(n);
   for(const id of new Set(LOOK_OPT.flatMap(s=>slots[s])))await rigLoad(id);
-  const {equip,fight,BARE,LIMIT,REMEMBERED}=bot.duel();
+  const {equip,fight,BARE,LIMIT}=bot.duel();
   equip(9,{str:4,vit:4});
   const probe={dist:2000,rig:"wraith_knight",boss:true},again=JSON.stringify(fight(probe));
   fight({dist:550,rig:"ghoul",count:3});
@@ -4599,11 +4595,9 @@ async function gearAudit(){
     const rows={};
     for(const [name,[points,look]] of Object.entries(loads)){
       equip(lvl,points,look);
-      const raw=fight({dist,rig:"ghoul"}),dps=raw.dps*REMEMBERED;
-      const trash=fight({dist,rig:"ghoul",dps}),elite=fight({dist,rig:"ghoul",elite:true,dps}),big=fight({dist,rig:boss,boss:true}),scaled=fight({dist,rig:boss,boss:true,dps});
-      rows[name]={dmg:stats.dmg,hp:stats.maxHp,guard:round(stats.guard),dps:round(raw.dps,1),strikes:round(raw.strikes,1),miss:round(big.miss),trash:brief(raw),elite:brief(elite),boss:brief(big),
+      const raw=fight({dist,rig:"ghoul"}),elite=fight({dist,rig:"ghoul",elite:true}),big=fight({dist,rig:boss,boss:true});
+      rows[name]={dmg:stats.dmg,hp:stats.maxHp,guard:round(stats.guard),strikes:round(raw.strikes,1),miss:round(big.miss),trash:brief(raw),elite:brief(elite),boss:brief(big),
       };
-      check(trash.adapt===1&&scaled.adapt===1,"Adaptive scaling inside a region");
     }
     check(rows.offence.dmg>=rows.bare.dmg&&rows.defence.hp>=rows.bare.hp,"Gear lost its stats");
     check(["bare","offence","defence","both","strength"].every(k=>rows[k].boss.s<LIMIT*.9),"Unfinished boss");
@@ -4612,7 +4606,7 @@ async function gearAudit(){
   });
 
   // The four giants at their own crossings, for the hero a half-dodging campaign run brings there (regions, median level).
-  // Fights use the damage per second that hero remembers. "half" dodges each attack at even odds.
+  // "half" dodges each attack at even odds.
   out.giants=[["wraith_knight",87],["dusk_wyrm",111],["hollow_gaze",180],["veiled_seraph",186]].map(([rig,lvl])=>{
     const dist=RIG.manifest.combat[rig].unlock,p={};let left=lvl-1;
     for(const ids of [["str","vit"],["luck","crit","guard","fury"],["bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye"]])
@@ -4621,7 +4615,7 @@ async function gearAudit(){
     const def=best(dist,defence,["armour","helmet","shield"]),hpGear=best(dist,look=>{S.look={...BARE,...look};return calc().maxHp},["armour","helmet","shield"]);
     for(const [name,look] of Object.entries({bare:{},defence:def,hpGear})){
       equip(lvl,p,look);
-      const dps=fight({dist,rig:"ghoul"}).dps*REMEMBERED,f=(o={})=>brief(fight({dist,rig,boss:true,dps,...o}));
+      const f=(o={})=>brief(fight({dist,rig,boss:true,...o}));
       row[name]={hp:stats.maxHp,guard:round(stats.guard),never:f(),half:f({dodgeOdds:.5})};
     }
     check(row.defence.never.hpLost<row.bare.never.hpLost,"Defence gear does not help against "+rig);
@@ -4690,13 +4684,13 @@ async function perkTrial(){
   const wear=(id,on=true,perk=PERK[id])=>{if(on)ARMOUR_COMBAT[id]=perk;else delete ARMOUR_COMBAT[id]};
   const settle=(armour,more={})=>Object.assign(G,{hs:"home",hx:HX,dead:0,inv:0,form:null,flurry:null,iceT:0,royal:null,dawn:null,trenchT:0,enemies:[],mod:null},more);
   const contact=hitHero; // the fight harness hides HP losses
-  const {equip,fight,REMEMBERED}=bot.duel();
+  const {equip,fight}=bot.duel();
   const out={pieces:{breath:{id:breath,gate:gate("armour",breath)},brace:{id:brace,gate:gate("armour",brace)}}};
 
   // 1. Rules and stacking.
   const back=(armour,stamina,swing=2,more={})=>{
     equip(9,{str:4,vit:4},{armour});settle(armour,more);
-    const e=makeEnemy(lvlHere(),false,"ghoul");e.hp=e.maxHp=1e6;G.enemies=[e];G.stamina=stamina;
+    const e=makeEnemy(false,"ghoul");e.hp=e.maxHp=1e6;G.enemies=[e];G.stamina=stamina;
     heroHit(e,swing);return G.stamina-stamina;
   };
   G.dist=550;
@@ -4730,8 +4724,8 @@ async function perkTrial(){
       wear(id,on);equip(lvl,points,{armour:id});
       const row=rows[name+(on?"":"Off")]={};
       for(const [mode,o] of Object.entries(modes)){
-        const raw=fight({dist,rig:"ghoul",...o}),dps=raw.dps*REMEMBERED;
-        row[mode]={foe:round(raw.ttk,1),elite:cols(fight({dist,rig:"ghoul",elite:true,dps,...o})),boss:cols(fight({dist,rig:boss,boss:true,...o})),
+        const raw=fight({dist,rig:"ghoul",...o});
+        row[mode]={foe:round(raw.ttk,1),elite:cols(fight({dist,rig:"ghoul",elite:true,...o})),boss:cols(fight({dist,rig:boss,boss:true,...o})),
           };
       }
     }
@@ -4833,7 +4827,7 @@ async function regionBosses(page,base){
 function regionEffects(){
   const {check}=bot,END=REGIONS.at(-1).end,near=(a,b,t)=>Math.abs(a-b)<=t;
   const fresh=(dist,extra={})=>Object.assign(G,{dist,intro:null,enemies:[],shots:[],floats:[],parts:[],fx:[],swarm:null,waveLeft:0,waveDelay:0,nextSpawn:dist,nextBoss:Infinity,
-    moon:0,moonIn:null,signatureBand:undefined,greaterBand:undefined,dead:0,hp:stats.maxHp,inv:0,hs:"home",hx:HX,atkAnim:0,mod:null,regen:0,dpsD:0,dpsT:0,...extra});
+    moon:0,moonIn:null,signatureBand:undefined,greaterBand:undefined,dead:0,hp:stats.maxHp,inv:0,hs:"home",hx:HX,atkAnim:0,mod:null,regen:0,...extra});
   const waves=(dist,n=400)=>{
     let elite=0,swarm=0;
     for(let i=0;i<n;i++){
@@ -4842,23 +4836,23 @@ function regionEffects(){
     }
     return {elite,swarm};
   };
-  const affixes=dist=>{fresh(dist);const n=new Set(Array.from({length:40},()=>{const e=makeEnemy(1,false,undefined,true);check(e.affix.every(a=>e[a]),"Affix without its flag");return e.affix.length}));check(n.size===1,"Affix counts at "+dist);return [...n][0]};
-  const plate=dist=>{fresh(dist);return makeEnemy(1,true,"gale_chimera").plate>0};
+  const affixes=dist=>{fresh(dist);const n=new Set(Array.from({length:40},()=>{const e=makeEnemy(false,undefined,true);check(e.affix.every(a=>e[a]),"Affix without its flag");return e.affix.length}));check(n.size===1,"Affix counts at "+dist);return [...n][0]};
+  const plate=dist=>{fresh(dist);return makeEnemy(true,"gale_chimera").plate>0};
   // Every third blow. It must take the heavy's share of max HP, not the foe's own damage.
   const heavy=(dist,boss)=>{
-    fresh(dist);const e=boss?makeEnemy(1,true,"gale_chimera"):makeEnemy(1,false,"burrhog",true);
+    fresh(dist);const e=boss?makeEnemy(true,"gale_chimera"):makeEnemy(false,"burrhog",true);
     e.hasted=false;e.haste=undefined;e.p={...e.p,signature:undefined};e.horror=undefined;
     const got=[];for(let i=0;i<3;i++){beginAttack(e);got.push(!!e.heavy)}
     check(!got[0]&&!got[1],"Heavy before the third blow");
     if(got[2]){stats.maxHp=G.hp=1e4;hitHero(1,e);check(near(1e4-G.hp,1e4*(boss?HEAVY_PCT:HEAVY_ELITE_PCT),1),"Heavy share "+(1e4-G.hp));stats=calc()}
     return got[2];
   };
-  const adds=dist=>{fresh(dist);const e=makeEnemy(1,true,"gale_chimera");G.enemies=[e];e.hp=e.maxHp*.4;updateFx(.01);const n=G.enemies.length-1;updateFx(.01);check(G.enemies.length===n+1,"Adds twice");
+  const adds=dist=>{fresh(dist);const e=makeEnemy(true,"gale_chimera");G.enemies=[e];e.hp=e.maxHp*.4;updateFx(.01);const n=G.enemies.length-1;updateFx(.01);check(G.enemies.length===n+1,"Adds twice");
     check(G.enemies.slice(1).every(a=>!a.boss&&swarmRigs().includes(a.rig)),"Adds");return n};
   const moon=dist=>{
     fresh(dist);moonUpdate(MOON_FIRST+1);const up=G.moon>0;
     if(up){ // tougher foes, then it sets
-      const b=makeEnemy(1,false,"orc_warrior");G.moon=0;const q=makeEnemy(1,false,"orc_warrior");
+      const b=makeEnemy(false,"orc_warrior");G.moon=0;const q=makeEnemy(false,"orc_warrior");
       check(near(b.maxHp/q.maxHp,1.3,.01)&&near(b.dmg/q.dmg,1.2,.03)&&near(b.xp/q.xp,1.5,.02),"Moon stats");
       G.moon=30;moonUpdate(31);check(!G.moon&&G.moonIn>=MOON_GAP[0],"Moon does not set");
     }
@@ -4885,8 +4879,8 @@ function regionEffects(){
   const bite={
     chill:()=>{const d=G.dist;update(1/30);return G.dist-d},
     mire:()=>{stats.maxHp=1000;stats.regen=.1;G.hp=100;G.regen=.6;update(.001);const hp=G.hp-100;stats=calc();return hp},
-    burn:()=>{const e=makeEnemy(1,false,"ghoul");Object.assign(e,{x:HX+20,cd:1e9,hp:1e9});G.enemies=[e];G.hp=stats.maxHp;update(.1);return (stats.maxHp-G.hp)/stats.maxHp},
-    eclipse:()=>{const e=makeEnemy(1,false,"ghoul");Object.assign(e,{x:HX+60,hp:1e9});G.enemies=[e];stats.dmg=1e4;stats.crit=1;stats.critX=3;const r=Math.random;Math.random=()=>.5;heroHit(e,0);Math.random=r;stats=calc();return 1e9-e.hp}};
+    burn:()=>{const e=makeEnemy(false,"ghoul");Object.assign(e,{x:HX+20,cd:1e9,hp:1e9});G.enemies=[e];G.hp=stats.maxHp;update(.1);return (stats.maxHp-G.hp)/stats.maxHp},
+    eclipse:()=>{const e=makeEnemy(false,"ghoul");Object.assign(e,{x:HX+60,hp:1e9});G.enemies=[e];stats.dmg=1e4;stats.crit=1;stats.critX=3;const r=Math.random;Math.random=()=>.5;heroHit(e,0);Math.random=r;stats=calc();return 1e9-e.hp}};
   const ratio={chill:[.8,.001],mire:[.5,.001],eclipse:[2.2/3,.001]},length=worldRig.length,blend=worldRig.blend,loop=World.loopFrom+worldRig.biomes.length*length;
   for(const [name,[key]] of Object.entries(BIOME_MOD)){
     let a=World.area(0);while(worldRig.biomes[a.index].name!==name)a=World.area(a.end);
@@ -4899,7 +4893,7 @@ function regionEffects(){
     out[key]=[from,to];
   }
   // BUG-06: gate bosses ignore the Blood Moon, mini-bosses do not.
-  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(1,true,rig).maxHp};
+  const bossHp=(at,rig,moon)=>{fresh(at,{moon});return makeEnemy(true,rig).maxHp};
   for(const [at,rig,gate] of [[1000,"gale_chimera",false],[2000,"ogre_brute",true],[4000,"orc_warchief",true]]){
     const plain=bossHp(at,rig,0),lit=bossHp(at,rig,9);
     check(gate?lit===plain:lit>plain,rig+" under the moon: "+lit+" against "+plain);
@@ -4909,9 +4903,9 @@ function regionEffects(){
 // REG-01: fixed stats inside the regions and in the chapter after them.
 function regionStatsCheck(){
   const {check}=bot,m=RIG.manifest,small=m.enemies.small.filter(id=>!m.combat[id].greater),END=REGIONS.at(-1).end;
-  const heroes={weak:()=>{S.lvl=1;for(const s of STATS)S.stats[s.id]=0;G.dpsD=G.dpsT=0},
-    maxed:()=>{S.lvl=600;for(const s of STATS)S.stats[s.id]=s.cap;G.dpsD=6e7;G.dpsT=60}};
-  const read=(at,id,boss=false)=>{G.dist=at;const e=makeEnemy(lvlHere(),boss,id);return [e.maxHp,e.dmg,e.xp,e.lvl,e.armor||0].join()};
+  const heroes={weak:()=>{S.lvl=1;for(const s of STATS)S.stats[s.id]=0},
+    maxed:()=>{S.lvl=600;for(const s of STATS)S.stats[s.id]=s.cap}};
+  const read=(at,id,boss=false)=>{G.dist=at;const e=makeEnemy(boss,id);return [e.maxHp,e.dmg,e.xp,e.armor||0].join()};
   const same=(id,ats,boss)=>{ // one answer for every distance, hero and roll
     const seen=new Set();
     for(const hero of Object.values(heroes)){hero();for(const at of ats)for(let i=0;i<5;i++)seen.add(read(at,id,boss))}
@@ -4930,13 +4924,12 @@ function regionStatsCheck(){
   const hp=id=>+bosses[id].split(",")[0];
   check(hp("gale_chimera")===OPENING.bosses[1000][0]&&hp("siege_tortoise")===OPENING.bosses[2500][0]&&hp("ogre_brute")===OPENING.bosses[2000][0]&&hp("sunbreaker")===Math.round(340*1.22*REGION_MINI[0])&&hp("orc_warchief")===OPENING.bosses[4000][0],"Boss row");
   G.dist=1500;
-  const plain=makeEnemy(1,false,"ghoul"),elite=makeEnemy(1,false,"ghoul",true);
+  const plain=makeEnemy(false,"ghoul"),elite=makeEnemy(false,"ghoul",true);
   check(Math.abs(elite.maxHp/(elite.unyielding?1.25:1)/plain.maxHp-2.2)<.02&&elite.xp===Math.round(plain.xp*2.2),"Elite "+elite.maxHp);
   // The regions meet the chapter with one gentle step: health, damage and XP.
   check(END===CHAPTER_ROAD,"Old road between the regions and the chapter");
   const numbers=at=>same("sun_knight",[at]).split(",").slice(0,3).map(Number),last=numbers(END-1),first=numbers(END);
   check(first.every((v,i)=>v>last[i]&&v/last[i]<1.5),"Cliff at "+END+": "+last+" to "+first);
-  for(let at=0;at<END;at+=250){G.dist=at;check(!routeTier(),"Route tier in a region at "+at)}
   // The World boss chapter is fixed again: one row per 2 km for every type, and World bosses are its gates.
   const chapter=[];
   for(let n=0;n<CHAPTER_BLOCKS;n++){
@@ -4950,7 +4943,6 @@ function regionStatsCheck(){
     check(chapterEncounter({cycle:0,slot})===key,id+" unlock distance");
     check(same(id,[p.unlock,p.unlock+3],true).startsWith([row.hp*p.health*tier[0],row.dmg*p.power*tier[1]].map(Math.round).join()+","),"Chapter boss "+id);
   }
-  G.dist=CHAPTER_ROAD;check(!routeTier(),"Route tier in the chapter");G.dist=CHAPTER_ROAD+20000;check(!routeTier(),"Route tiers climb in the chapter");
   return {rows,bosses,seam:{last,first},chapter};
 }
 // REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
@@ -4971,7 +4963,7 @@ const REGION_TABLE={
     {name:"Underworld",hp:8300,dmg:170,xp:335,areas:[["hollow_strider"],["hollow_strider"],["hollow_strider"]],bosses:["blood_harbinger","rift_manticore","eclipse_devourer"]},
     {name:"Celestial Court",hp:14000,dmg:205,xp:420,areas:[["moon_duelist"],["moon_duelist","sun_knight"],["sun_knight"]],bosses:["prism_scorpion","hollow_gaze","veiled_seraph"]},
   ]};
-// Runs in the page before a trial campaign: fixed stats, pools and bosses from the table instead of level, depth, tier and adaptive scaling.
+// Runs in the page before a trial campaign: fixed stats, pools and bosses from the table instead of the game's own.
 function regionTrial({rows,opening,mini,gate}){
   const make=makeEnemy,home={},starts=rows.map((_,i)=>rows.slice(0,i).reduce((a,r)=>a+r.areas.length*1000,0));
   const here=()=>Math.max(0,starts.findLastIndex(at=>G.dist>=at));
@@ -4985,12 +4977,12 @@ function regionTrial({rows,opening,mini,gate}){
   const spawn=spawnEncounter;
   spawnEncounter=dt=>{const n=G.enemies.length;spawn(dt);if(G.enemies.length>n&&G.enemies.at(-1).boss&&!past())G.nextBoss=next()};
   enemyRig=boss=>past()?real.enemyRig(boss):boss?spot().rig:pick(rows[here()].areas[Math.min(rows[here()].areas.length-1,Math.floor((G.dist-starts[here()])/1000))]);
-  makeEnemy=(lvl,boss,rig=enemyRig(boss),elite=false)=>{
-    if(past()&&!(boss&&spot().at===G.nextBoss))return make(lvl,boss,rig,elite);
-    const moon=G.moon;G.moon=0;const e=make(lvl,boss,rig,elite);G.moon=moon; // no adaptive or Blood Moon stats
+  makeEnemy=(boss,rig=enemyRig(boss),elite=false)=>{
+    if(past()&&!(boss&&spot().at===G.nextBoss))return make(boss,rig,elite);
+    const moon=G.moon;G.moon=0;const e=make(boss,rig,elite);G.moon=moon; // no Blood Moon stats
     const s=boss&&spot(),low=boss?G.dist<1000&&opening.boss:(opening[rig]||RIG.manifest.enemies.big.includes(rig)&&G.dist<1000&&opening.large),row=boss?s.row:rows[Math.min(here(),home[rig]??here())],el=e.elite;
     const [hp,dmg,xp]=low||[row.hp*e.p.health,row.dmg*e.p.power,row.xp*e.p.health],[bh,bd,bx=bh]=boss&&low?[1,1]:boss?(s.gate?gate:mini):el?[2.2,1.35]:[1,1];
-    e.maxHp=e.hp=Math.round(hp*bh*(e.unyielding?1.25:1));e.dmg=Math.max(1,Math.round(dmg*bd));e.xp=Math.round(xp*bx);e.gate=!!s?.gate;e.fodder=!boss&&(!!low&&G.dist>=1000||home[rig]<here());delete e.adapt;
+    e.maxHp=e.hp=Math.round(hp*bh*(e.unyielding?1.25:1));e.dmg=Math.max(1,Math.round(dmg*bd));e.xp=Math.round(xp*bx);e.gate=!!s?.gate;e.fodder=!boss&&(!!low&&G.dist>=1000||home[rig]<here());
     if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*bh));
     if(e.shielded)e.armor=(e.arch==="armour"?e.armor:0)+Math.round(e.maxHp/(ARMOUR_K*2.2));
     if(e.plate)e.plate=e.plateMax=Math.round(e.maxHp*PLATE_HP);

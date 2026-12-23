@@ -109,7 +109,7 @@ canvas{display:block;width:100%;background:center/cover no-repeat}
 <div class=pose><label>PLAYBACK<select id=repeat><option value=loop>Loop move</option><option value=all>Cycle all moves</option><option value=once>Play once</option></select></label></div>
 </div>
 <div id=stats class=page></div>
-<div id=look class="page on"><div class=pose id=pose><label class=lv>ENEMY LEVEL<input id=foeLvl type=number min=1 max=99 value=6></label><label class=lv>HOLD POSE<input id=scrub type=range min=0 max=1 step=.01 value=0></label><label class=lv>PHASE<select id=phase><option value=0>Full</option></select></label></div><div id=rows></div></div>
+<div id=look class="page on"><div class=pose id=pose><label class=lv>HOLD POSE<input id=scrub type=range min=0 max=1 step=.01 value=0></label><label class=lv>PHASE<select id=phase><option value=0>Full</option></select></label></div><div id=rows></div></div>
 </div></div>
 <script src="../src/game/weapon-moves.js"></script>
 <script>/*WEAPON_FALLBACK*/</script>
@@ -137,7 +137,7 @@ function paintMeadow(){
 function resize(){const w=get('app').clientWidth;cv.style.height=Math.min(innerHeight*.62,clamp(innerHeight*.5,w*.8,w*1.15))+'px';get('stage').style.setProperty('--stage-height',cv.style.height);paintMeadow()}
 new ResizeObserver(paintMeadow).observe(cv);addEventListener('resize',resize)
 // ---- who fights, and where
-const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),foeLvl=get('foeLvl'),scrub=get('scrub'),phase=get('phase'),biome=document.createElement('select')
+const foeIds=ids.filter(id=>chars[id].combat),heroIds=ids.filter(id=>!chars[id].combat),foe=document.createElement('select'),scrub=get('scrub'),phase=get('phase'),biome=document.createElement('select')
 for(const [label,big] of [['Enemies',false],['Bosses',true]]){const g=document.createElement('optgroup');g.label=label;foeIds.filter(k=>(chars[k].enemy==='big')===big).forEach(k=>g.append(new Option(pretty(k),k)));foe.append(g)}
 for(const b of worldRig.biomes)biome.add(new Option(b.name,b.name))
 // ---- gear: one scrolling row per slot, everything unlocked
@@ -384,12 +384,12 @@ function battleReset(){
  const sc=enemyScale(foe.value,f,big),framed=big||sc>1
  const pt=points[foe.value],front=(big?pt.low:pt.hit)[0]-m.ground[0]
  Object.assign(B,{id:foe.value,f,big,sc,framed,front,ranged:f.style==='arrow'||f.style==='spell',last:0,t:0,run:false,
-  hx:null,fx:null,lift:0,ly:0,st:applyStats(),lvl:clamp(Math.floor(+foeLvl.value||1),1,99),fHurt:0,hHurt:0,over:0,shots:[],text:[],
+  hx:null,fx:null,lift:0,ly:0,st:applyStats(),fHurt:0,hHurt:0,over:0,shots:[],text:[],
   H:{ph:'idle',t:0,cd:.3,fire:false},F:{ph:'idle',t:0,cd:f.cooldown*.5,fire:false}})
- // Enemy numbers match Practice (makeEnemy): the type's fixed region stats, or the old level formula while its region is not built.
+ // Enemy numbers match Practice (makeEnemy): the type's fixed region stats.
  const fixed=regionStats(foe.value,f,practiceAt(foe.value,f,big),big?'boss':'')
- foeLvl.disabled=!!fixed;B.fDmg=fixed?.[1]
- B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round(fixed?fixed[0]:(16+B.lvl*9)*f.health*(big?3.5:1))
+ B.fDmg=fixed[1]
+ B.hMax=B.hHp=B.st.maxHp;B.fMax=B.fHp=Math.round(fixed[0])
 }
 // One attack cycle: wind-up pulls back (amp < 0), the swing snaps to full extension (amp 1), then recovery.
 function cycle(a,dt,wind,swing,rec,cooldown,go){
@@ -439,7 +439,7 @@ function battle(ms){
  const hAmp=preview?preview.amp:cycle(B.H,dt,.22,.16,.3,.35,live&&near),fAmp=cycle(B.F,dt,f.windup||.6,.16,f.recovery||.4,f.cooldown||1.1,live&&(B.ranged?B.fx<=fStop+4:fHits))
  if(B.H.fire&&near&&B.fHp>0){let d=Math.round(B.st.dmg*(.85+Math.random()*.3));const crit=Math.random()<B.st.crit;if(crit)d=Math.round(d*B.st.critX);B.fHp=Math.max(0,B.fHp-d);B.fHurt=.22;B.hHp=Math.min(B.hMax,B.hHp+d*B.st.leech);float(B.fx,B.labelY-12*AW/535,(crit?'CRIT -':'-')+d,crit?'#ffd95a':'#fff')}
  if(B.F.fire&&B.hHp>0){
-  const d=Math.max(1,Math.round(Math.round(B.fDmg??(3+B.lvl*.7)*(f.power||1)*(B.big?bossMight(B.id):1)*(.9+Math.random()*.2))*(1-B.st.guard)))
+  const d=Math.max(1,Math.round(Math.round(B.fDmg)*(1-B.st.guard)))
   if(B.ranged)B.shots.push({x:B.fx-40,d,spell:f.style==='spell'});else{B.hHp=Math.max(0,B.hHp-d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+d,'#ff6a5a')}
  }
  for(const s of B.shots){s.x-=380*dt;if(s.x<=B.hx+20&&!s.done){s.done=1;if(B.hHp>0){B.hHp=Math.max(0,B.hHp-s.d);B.hHurt=.22;float(B.hx,GY-150-(B.ly||0),'-'+s.d,'#ff6a5a')}}}

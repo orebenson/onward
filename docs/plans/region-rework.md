@@ -674,4 +674,4 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length: 25 areas of 1 km. The chapter then loops through all of them from Emerald Meadows, 120 m each.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Content past 4 km is therefore brighter than before.
-- **The old stat formulas have no road left.** The regions end where the [chapter](#world-boss-chapter-from-25-km) starts, and both have fixed stats. `OLD_SHIFT` is 18,500 m only so that no route tier, with its toast and T2 tag, starts in the chapter. REG-20 deletes all of it.
+- **The old stat formulas are gone (REG-20).** The regions end where the [chapter](#world-boss-chapter-from-25-km) starts, and both have fixed stats. A type with no home region shows region 9's row in Practice and Rig Studio.

@@ -208,7 +208,7 @@ function hud(c){
   const dx=W-8-MENU_W-8-dw;
   c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
   c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
-  if(G.mod||G.tier){const t=[G.tier?"T"+(G.tier+1):"",G.mod?G.mod.toUpperCase():""].filter(Boolean).join(" · ");c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10;c.fillStyle="#000a";c.fillRect(dx+dw-tw,y+h+2,tw,13);c.fillStyle="#9fdcff";c.fillText(t,dx+dw-tw/2,y+h+9)} // active biome modifier stays readable after its toast
+  if(G.mod){const t=G.mod.toUpperCase();c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10;c.fillStyle="#000a";c.fillRect(dx+dw-tw,y+h+2,tw,13);c.fillStyle="#9fdcff";c.fillText(t,dx+dw-tw/2,y+h+9)} // active biome modifier stays readable after its toast
   if(practice){
     const label=enemyName(practice)+"  ·  NOT SAVED";
     c.save();c.strokeStyle="#24162c";c.lineWidth=3;c.lineJoin="round";c.strokeText(label,W/2,43);

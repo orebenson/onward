@@ -90,7 +90,7 @@ function spawnGreater(){
   if(!RIG.chars[id])return false;
   G.greaterBand=band;
   G.swarm=null;
-  G.enemies.push(makeEnemy(lvlHere(),false,id));
+  G.enemies.push(makeEnemy(false,id));
   G.nextSpawn=G.dist+10;
   return true;
 }
@@ -105,7 +105,7 @@ function spawnSignature(){
   if(G.signatureBand===band)return false;
   G.signatureBand=band;
   G.swarm=null;
-  const foe=makeEnemy(lvlHere(),false,id),height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
+  const foe=makeEnemy(false,id),height=key=>RIG.master.ground[1]-rigPt(key,"bar")[1];
   foe.size=SIGNATURE_HEIGHT*height("samurai")/height(id);
   foe.x+=(rigPt(id,"body")[2]-RIG.master.ground[0])*foeScale(foe); // the whole body starts off screen
   foe.maxHp=foe.hp=foe.maxHp*SIGNATURE_HP;foe.xp*=SIGNATURE_HP;
@@ -120,7 +120,7 @@ function spawnEncounter(dt){
     if(G.enemies.length||G.shots.length)return;
     const rig=chapterBoss(G.nextBoss);
     if(rig&&G.moon>0)return;
-    const boss=makeEnemy(lvlHere()+1,true,rig||undefined);
+    const boss=makeEnemy(true,rig||undefined);
     if(!boss)return;
     boss.crossing=G.nextBoss;
     if(rig){
@@ -140,7 +140,7 @@ function spawnEncounter(dt){
     if(G.dist<G.nextSpawn||live.length)return;
     const opening=G.intro!==null&&G.dist<120&&OPENING_FOES[G.intro];
     if(opening&&RIG.chars[opening]){
-      G.enemies.push(makeEnemy(lvlHere(),false,opening));
+      G.enemies.push(makeEnemy(false,opening));
       G.intro++;
       G.nextSpawn=G.dist+8;
       return;
@@ -157,7 +157,7 @@ function spawnEncounter(dt){
   if(G.waveDelay>0||live.length>=(G.swarm?SWARM_N:MAX_LIVE))return;
   const previous=live.at(-1);
   const fodder=!G.swarm&&live.length>0&&regionPool()?.fodder.filter(id=>RIG.chars[id]),weak=fodder?.length>0&&Math.random()<FODDER_CHANCE;
-  const foe=G.swarm?makeEnemy(lvlHere(),false,G.swarm):weak?makeEnemy(lvlHere(),false,pick(fodder)):makeEnemy(lvlHere(),false,undefined,effectOn("elites")&&Math.random()<.12);
+  const foe=G.swarm?makeEnemy(false,G.swarm):weak?makeEnemy(false,pick(fodder)):makeEnemy(false,undefined,effectOn("elites")&&Math.random()<.12);
   if(!foe)return;
   if(G.swarm)swarmify(foe);
   if(previous){
@@ -210,7 +210,6 @@ function update(dt){
   const reach=tgt?heroReach(tgt):0;
   const inRange=tgt&&tgt.x-HX<=reach;
   const busy=tgt&&(inRange||(G.hs!=="home"&&G.hs!=="enter")); // fighting, out-of-reach dashes included
-  {const f=Math.pow(.985,dt);G.dpsD=(G.dpsD||0)*f;G.dpsT=((G.dpsT||0)+(busy?dt:0))*f}
   if(G.mod==="burn"&&busy&&G.inv<=0){G.hp-=stats.maxHp*.01*dt;if(G.hp<=0){G.hp=0;die();return}} // 1% of max HP per second, guard does not help
   G.walk=!tgt?.colossal&&!inRange&&(G.hs==="home"||G.hs==="enter");
   const altitude=RIG.chars[S.look.armour]?.flight?1:0;
@@ -223,7 +222,6 @@ function update(dt){
     if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
   if(!practice){ // compare with the best at load: the loop raises S.best every frame
     let rec=false;
-    const tier=routeTier();if(tier>(G.tier||0)){if(G.tier!==undefined){toast("ROUTE TIER "+(tier+1)+": foes grow stronger","#ff9f6a");G.toastT=3.5}}G.tier=tier;
     if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
     if(G.dist>=G.nextMile){const m=G.nextMile;G.nextMile=(Math.floor(G.dist/100)+1)*100;
       if(!rec&&bossAfter(m-1)!==m){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
@@ -236,7 +234,7 @@ function update(dt){
   if(practice&&RIG.ready&&!G.enemies.length&&!G.shots.length){
     if(!RIG.manifest.combat[practice]?.chapter&&!RIG.manifest.combat[practice]?.greater&&!Object.values(CHAPTER_RIGS).includes(practice)&&Object.hasOwn(RIG.manifest.combat,practice)&&RIG.chars[practice]){
       const boss=RIG.manifest.enemies.big.includes(practice);
-      const foe=makeEnemy(boss?3:6,boss,practice);
+      const foe=makeEnemy(boss,practice);
       G.hp=stats.maxHp;G.stamina=STAMINA_MAX;G.atkT=G.atkAnim=0;G.hitDone=false;G.hs="home";G.hx=HX;G.enemies.push(foe);
     }else toast("Enemy unavailable","#ffb04a");
   }

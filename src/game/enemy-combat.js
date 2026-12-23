@@ -644,7 +644,7 @@ function updateEnemy(e,dt,scroll,front){
       if(e.dead||G.dead)return;
     }
     if(e.atk>=e.end){
-      e.atk=0;e.signature=null;e.pulses=1;e.cd=e.cdMax=e.p.cooldown*e.tempo/Math.min(1.4,1+e.lvl*.004);
+      e.atk=0;e.signature=null;e.pulses=1;e.cd=e.cdMax=e.p.cooldown*e.tempo;
     }
     return;
   }

@@ -33,7 +33,7 @@ try{
       await Promise.all(ids.map(id=>rigLoad(id)));
       stats=calc();G.hp=stats.maxHp;G.inv=9; // no blow lands while the camera settles
       if(large){G.signatureBand=undefined;if(!spawnSignature())throw Error("No large foe at "+d+" m")}
-      else ids.forEach(id=>G.enemies.push(makeEnemy(1,boss,id)));
+      else ids.forEach(id=>G.enemies.push(makeEnemy(boss,id)));
       G.enemies.forEach((e,i)=>{e.x=HX+meleeRange(e)+i*60});
     },[+at,who]);
     await page.waitForTimeout(900); // the camera settles
