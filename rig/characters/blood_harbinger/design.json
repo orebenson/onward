@@ -1,0 +1,169 @@
+{
+  "source": "72e220be165be7be524a69f155be3bb0625572649d8f01d8e243342f6f9539d2",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": null,
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "8080863378a99e4d9496de5c8e5f8991cd6c357b0a92d145b27d7953e445aff4",
+      "result": "pass",
+      "notes": "Two hooked wing wrists, a wide gap, then the skull on a thin crooked neck. The cloak of torn feathers falls down the back to two level feet."
+    },
+    "greyscale": {
+      "render": "f8eb9482f8def0c18a613a6c886288551d31a73c66ae6d7be609b46f739615e4",
+      "result": "pass",
+      "notes": "Bone is the lightest value, the collar next, feathers mid to dark, and the eye sits in the darkest socket."
+    },
+    "full": {
+      "render": "1d4b5063e60cd69de5bbd254367d6f9ca3a13903cdd8038d1aa69e5cf665adf2",
+      "result": "pass",
+      "notes": "A gaunt carrion bird: hooked bill on a bare skull, an S of separate vertebrae with red cords hanging from it, an ashen collar, bare wing bones carrying three rows of torn feathers, ribs over a dark breast and two flat feet."
+    },
+    "phone": {
+      "render": "7882164204e717a780ce54135e3469a857b68e4a1c9e86d5ee6126d466daa058",
+      "result": "pass",
+      "notes": "The red eye, pale skull, dark bill, spurred neck, bone arm and feather rows all still read at 96 px."
+    },
+    "before-after": {
+      "render": "7ccf2aa5a37b13c68bda7590f1e748fd8c354eff1217a2fd8a3ec335e1b4f09b",
+      "result": "pass",
+      "notes": "The old round human skull on a smooth purple wing beside a beaked skull, bare neck and layered torn wing. Nothing is reused."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "A beaked skull hangs forward on a thin spurred neck with open space behind it, where Storm Roc has a thick feathered neck"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "A hooked wrist tops the wing and the feathers fall from it like a cloak, where the roc's fan points up"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B1",
+          "what": "A torn, double-barbed trailing edge replaces the roc's smooth vanes"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Waisted vertebrae with back spurs are strung on a red cord that hangs loose below"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "A dark horn sheath laps the front of the skull, with the eye deep in its socket and the jaw hinged behind a sinew"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "The knuckled upper arm lies over the ashen collar, with ribs and a breastbone over a dark hollow under it"
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Two thin forearm bones with daylight between them meet the hooked wrist, and feathers hang from them in rows"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Arm bone, then collar, then ribs, then the dark hollow step back in order"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "The glowing eye is the strongest accent, inside the darkest recess"
+        },
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "The far wing is darker and sits behind the near arm"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Bone is smooth and rounded, and the bill has a hard edge and a darker value"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Feathers are long blades that split into two torn barbs"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "The sinew is a thin soft strand against the knobbed vertebrae"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "The head crop holds the eye, brow, bill and hinged jaw, with the vertebrae leading into it from below"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The hooked bill points down and forward, so the strike reads"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Pale bone and collar mark the body against the dark wing on light and dark ground"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Rows of torn feathers stand where the old wing had three flat points"
+        },
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "A socket, horn bill and jaw replace the flat round face"
+        },
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Separate vertebrae and hanging cords appear where nothing was drawn"
+        }
+      ]
+    }
+  }
+}

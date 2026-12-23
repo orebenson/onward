@@ -1,169 +1,560 @@
 {
-  "id": "blood_harbinger",
-  "enemy": "big",
-  "bones": {
-    "talons": [
-      108,
-      121
-    ],
-    "plumes": [
-      101,
-      121
-    ],
-    "chest": [
-      109,
-      104
-    ],
-    "mandible": [
-      139,
-      85
-    ],
-    "skull": [
-      121,
-      81
-    ],
-    "pinion": [
-      88,
-      110
-    ]
-  },
-  "parts": {
-    "talons": {
-      "bone": "talons",
-      "size": [
-        82,
-        67
-      ],
-      "anchor": [
-        29,
-        7
-      ],
-      "rotation": 0
-    },
-    "plumes": {
-      "bone": "plumes",
-      "size": [
-        111,
-        78
-      ],
-      "anchor": [
-        89,
-        28
-      ],
-      "rotation": 0
-    },
-    "chest": {
-      "bone": "chest",
-      "size": [
-        94,
-        98
-      ],
-      "anchor": [
-        46,
-        50
-      ],
-      "rotation": 0
-    },
-    "mandible": {
-      "bone": "mandible",
-      "size": [
-        66,
-        38
-      ],
-      "anchor": [
-        24,
-        10
-      ],
-      "rotation": 0
-    },
-    "skull": {
-      "bone": "skull",
-      "size": [
-        107,
-        78
-      ],
-      "anchor": [
-        37,
-        63
-      ],
-      "rotation": 0
-    },
-    "pinion": {
-      "bone": "pinion",
-      "size": [
-        98,
-        111
-      ],
-      "anchor": [
-        76,
-        87
-      ],
-      "rotation": 0
-    }
-  },
-  "motion": {
-    "talons": [
-      4,
-      9,
-      -29
-    ],
-    "plumes": [
-      5,
-      10,
-      -15
-    ],
-    "chest": [
-      3,
-      6,
-      12
-    ],
-    "mandible": [
-      2,
-      5,
-      4
-    ],
-    "skull": [
-      2,
-      5,
-      11
-    ],
-    "pinion": [
-      9,
-      16,
-      -35
-    ]
-  },
-  "prepare": {
-    "talons": 21,
-    "plumes": 20,
-    "chest": -9,
-    "mandible": 11,
-    "skull": -12,
-    "pinion": 26
-  },
-  "draw_order": [
-    "talons",
-    "plumes",
-    "chest",
-    "mandible",
-    "skull",
-    "pinion"
+ "id": "blood_harbinger",
+ "enemy": "big",
+ "bones": {
+  "tail": [
+   78,
+   122
   ],
-  "combat": {
-    "region": 8,
-    "family": "blood_harbinger",
-    "unlock": 20000,
-    "scale": 1.25,
-    "health": 1.22,
-    "speed": 1.08,
-    "windup": 0.89,
-    "recovery": 0.56,
-    "cooldown": 1.24,
-    "power": 1.48,
-    "frontExtent": 121,
-    "style": "frenzy",
-    "secondMove": "pounce",
-    "signature": "bloodrite",
-    "airborne": true
+  "hand_far": [
+   112,
+   24
+  ],
+  "wing_far": [
+   124,
+   86
+  ],
+  "shin_far": [
+   152,
+   143
+  ],
+  "foot_far": [
+   150,
+   170
+  ],
+  "toes_far": [
+   156,
+   179
+  ],
+  "thigh_far": [
+   130,
+   122
+  ],
+  "shin_near": [
+   108,
+   146
+  ],
+  "foot_near": [
+   88,
+   170
+  ],
+  "toes_near": [
+   94,
+   179
+  ],
+  "thigh_near": [
+   94,
+   124
+  ],
+  "gut": [
+   122,
+   136
+  ],
+  "trunk": [
+   106,
+   110
+  ],
+  "neck_1": [
+   134,
+   94
+  ],
+  "neck_2": [
+   163,
+   90
+  ],
+  "neck_3": [
+   178,
+   65
+  ],
+  "drape": [
+   168,
+   80
+  ],
+  "ruff": [
+   128,
+   90
+  ],
+  "jaw": [
+   172.49583680234363,
+   38.02387824887826
+  ],
+  "head": [
+   166,
+   37
+  ],
+  "hand": [
+   50,
+   28
+  ],
+  "elbow": [
+   82,
+   66
+  ],
+  "arm": [
+   116,
+   92
+  ]
+ },
+ "parts": {
+  "tail": {
+   "bone": "tail",
+   "size": [
+    69,
+    76
+   ],
+   "anchor": [
+    50,
+    13
+   ],
+   "rotation": 0
+  },
+  "hand_far": {
+   "bone": "hand_far",
+   "size": [
+    69,
+    82
+   ],
+   "anchor": [
+    45,
+    36
+   ],
+   "rotation": 0
+  },
+  "wing_far": {
+   "bone": "wing_far",
+   "size": [
+    58,
+    83
+   ],
+   "anchor": [
+    45,
+    69
+   ],
+   "rotation": 0
+  },
+  "shin_far": {
+   "bone": "shin_far",
+   "size": [
+    21,
+    46
+   ],
+   "anchor": [
+    11,
+    10
+   ],
+   "rotation": 0
+  },
+  "foot_far": {
+   "bone": "foot_far",
+   "size": [
+    44,
+    29
+   ],
+   "anchor": [
+    28,
+    9
+   ],
+   "rotation": 0
+  },
+  "toes_far": {
+   "bone": "toes_far",
+   "size": [
+    48,
+    21
+   ],
+   "anchor": [
+    9,
+    10
+   ],
+   "rotation": 0
+  },
+  "thigh_far": {
+   "bone": "thigh_far",
+   "size": [
+    58,
+    56
+   ],
+   "anchor": [
+    20,
+    18
+   ],
+   "rotation": 0
+  },
+  "shin_near": {
+   "bone": "shin_near",
+   "size": [
+    39,
+    43
+   ],
+   "anchor": [
+    29,
+    10
+   ],
+   "rotation": 0
+  },
+  "foot_near": {
+   "bone": "foot_near",
+   "size": [
+    44,
+    29
+   ],
+   "anchor": [
+    28,
+    9
+   ],
+   "rotation": 0
+  },
+  "toes_near": {
+   "bone": "toes_near",
+   "size": [
+    48,
+    21
+   ],
+   "anchor": [
+    9,
+    10
+   ],
+   "rotation": 0
+  },
+  "thigh_near": {
+   "bone": "thigh_near",
+   "size": [
+    50,
+    57
+   ],
+   "anchor": [
+    20,
+    18
+   ],
+   "rotation": 0
+  },
+  "gut": {
+   "bone": "gut",
+   "size": [
+    30,
+    54
+   ],
+   "anchor": [
+    16,
+    13
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    99,
+    74
+   ],
+   "anchor": [
+    45,
+    39
+   ],
+   "rotation": 0
+  },
+  "neck_1": {
+   "bone": "neck_1",
+   "size": [
+    42,
+    33
+   ],
+   "anchor": [
+    6,
+    20
+   ],
+   "rotation": 0
+  },
+  "neck_2": {
+   "bone": "neck_2",
+   "size": [
+    40,
+    39
+   ],
+   "anchor": [
+    15,
+    30
+   ],
+   "rotation": 0
+  },
+  "neck_3": {
+   "bone": "neck_3",
+   "size": [
+    32,
+    46
+   ],
+   "anchor": [
+    21,
+    37
+   ],
+   "rotation": 0
+  },
+  "drape": {
+   "bone": "drape",
+   "size": [
+    23,
+    50
+   ],
+   "anchor": [
+    9,
+    9
+   ],
+   "rotation": 0
+  },
+  "ruff": {
+   "bone": "ruff",
+   "size": [
+    63,
+    55
+   ],
+   "anchor": [
+    30,
+    32
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    45,
+    48
+   ],
+   "anchor": [
+    10.495836802343632,
+    10.023878248878262
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    69,
+    71
+   ],
+   "anchor": [
+    9,
+    29
+   ],
+   "rotation": 0
+  },
+  "hand": {
+   "bone": "hand",
+   "size": [
+    96,
+    102
+   ],
+   "anchor": [
+    64,
+    31
+   ],
+   "rotation": 0
+  },
+  "elbow": {
+   "bone": "elbow",
+   "size": [
+    96,
+    135
+   ],
+   "anchor": [
+    82,
+    48
+   ],
+   "rotation": 0
+  },
+  "arm": {
+   "bone": "arm",
+   "size": [
+    80,
+    95
+   ],
+   "anchor": [
+    65,
+    38
+   ],
+   "rotation": 0
   }
+ },
+ "motion": {
+  "tail": [
+   0,
+   0,
+   0
+  ],
+  "hand_far": [
+   0,
+   0,
+   0
+  ],
+  "wing_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_far": [
+   0,
+   0,
+   0
+  ],
+  "foot_far": [
+   0,
+   0,
+   0
+  ],
+  "toes_far": [
+   0,
+   0,
+   0
+  ],
+  "thigh_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_near": [
+   0,
+   0,
+   0
+  ],
+  "foot_near": [
+   0,
+   0,
+   0
+  ],
+  "toes_near": [
+   0,
+   0,
+   0
+  ],
+  "thigh_near": [
+   0,
+   0,
+   0
+  ],
+  "gut": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "neck_1": [
+   0,
+   0,
+   0
+  ],
+  "neck_2": [
+   0,
+   0,
+   0
+  ],
+  "neck_3": [
+   0,
+   0,
+   0
+  ],
+  "drape": [
+   0,
+   0,
+   0
+  ],
+  "ruff": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "hand": [
+   0,
+   0,
+   0
+  ],
+  "elbow": [
+   0,
+   0,
+   0
+  ],
+  "arm": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {},
+ "draw_order": [
+  "tail",
+  "hand_far",
+  "wing_far",
+  "shin_far",
+  "foot_far",
+  "toes_far",
+  "thigh_far",
+  "gut",
+  "trunk",
+  "shin_near",
+  "foot_near",
+  "toes_near",
+  "thigh_near",
+  "drape",
+  "neck_1",
+  "neck_2",
+  "neck_3",
+  "ruff",
+  "jaw",
+  "head",
+  "hand",
+  "elbow",
+  "arm"
+ ],
+ "combat": {
+  "region": 8,
+  "family": "blood_harbinger",
+  "unlock": 20000,
+  "scale": 1.25,
+  "health": 1.22,
+  "speed": 1.08,
+  "windup": 0.89,
+  "recovery": 0.56,
+  "cooldown": 1.24,
+  "power": 1.48,
+  "frontExtent": 121,
+  "style": "frenzy",
+  "secondMove": "pounce",
+  "signature": "bloodrite",
+  "airborne": true
+ },
+ "parents": {
+  "tail": "trunk",
+  "hand_far": "wing_far",
+  "wing_far": "trunk",
+  "shin_far": "thigh_far",
+  "foot_far": "shin_far",
+  "toes_far": "foot_far",
+  "thigh_far": "trunk",
+  "shin_near": "thigh_near",
+  "foot_near": "shin_near",
+  "toes_near": "foot_near",
+  "thigh_near": "trunk",
+  "gut": "trunk",
+  "neck_1": "trunk",
+  "neck_2": "neck_1",
+  "neck_3": "neck_2",
+  "drape": "neck_2",
+  "ruff": "trunk",
+  "jaw": "head",
+  "head": "neck_3",
+  "hand": "elbow",
+  "elbow": "arm",
+  "arm": "trunk"
+ }
 }
