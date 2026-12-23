@@ -51,11 +51,11 @@
   "foot_far": {
    "bone": "foot_far",
    "size": [
-    45,
+    42,
     28
    ],
    "anchor": [
-    28,
+    25,
     8
    ],
    "rotation": 0
@@ -63,7 +63,7 @@
   "toes_far": {
    "bone": "toes_far",
    "size": [
-    49,
+    46,
     22
    ],
    "anchor": [
@@ -99,11 +99,11 @@
   "foot_near": {
    "bone": "foot_near",
    "size": [
-    45,
+    42,
     28
    ],
    "anchor": [
-    28,
+    25,
     8
    ],
    "rotation": 0
@@ -111,7 +111,7 @@
   "toes_near": {
    "bone": "toes_near",
    "size": [
-    49,
+    46,
     22
    ],
    "anchor": [
@@ -1710,7 +1710,7 @@
   ],
   "bar": [
    110,
-   -2
+   -14
   ],
   "hit": [
    212,

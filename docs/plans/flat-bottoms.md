@@ -84,7 +84,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 67 | Sky Manta | Pass | Repaired in ART-52: level belly plates at hover height, [phone proof](enemy-art.md#sky-manta-art-52) |
 | 68 | Solar Sphinx | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 69 | Stone Giant | Pass | Level support |
-| 70 | Storm Roc | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 70 | Storm Roc | Pass | Repaired in ART-60: two level feet at hover height, [phone proof](enemy-art.md#storm-roc-art-60) |
 | 71 | Sunbreaker | Pass | Level support |
 | 72 | Tempest Hydra | Pass | Level support |
 | 73 | The Colossus | Pass | Level support |

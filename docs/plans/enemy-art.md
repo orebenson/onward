@@ -173,7 +173,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Iron Boar | Rebuilt | [Lapped bristle rows, riveted face irons, ringed tusks on a hinged jaw and planted split hooves](#iron-boar-art-57) | ART-57 |
 | Amber Stag | Rebuilt | [Hinged amber wing cases with a trapped fern and ant, opposed toothed jaws and six planted jointed legs](#amber-stag-art-58) | ART-58 |
 | Mire King | Rebuilt | [Domed warts on wet hide, a ribbed throat sac, a corroded crown sunk in the scalp and four planted webbed feet](#mire-king-art-59) | ART-59 |
-| Storm Roc | Does not fit | Wing is one jagged shape with a few lines. Round body, spiky feet. | ART-60 |
+| Storm Roc | Rebuilt | [Rows of separate feathers on a three-joint wing, a hooked beak with a tongue, banded legs and level gripping talons](#storm-roc-art-60) | ART-60 |
 | Prism Scorpion | Does not fit | Segmented tail reads well. The body is smooth, the legs merge and crystal appears only at the tips. | ART-61 |
 | Gale Chimera | Does not fit | Reuses the Iron Boar head and Storm Roc wing in teal. | ART-62 |
 | Cinder Basilisk | Does not fit | Reuses the Siege Tortoise shell and Dune Serpent head in orange. | ART-63 |
@@ -380,3 +380,9 @@ Each of the six legs is a chain that starts at its foot, and the body rides on t
 [Phone sequence](../../rig/reviews/art-59.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The toad sinks back onto its folded hind legs while its throat sac fills in gulps, and it gapes just before the blow. Then the hind legs spring open, the sac empties and the jaws shut, with a second snap after.
 
 Each leg is a chain that starts at its foot, and the body rides on the near foreleg. The [pose script](../../rig/characters/mire_king/source/pose.py) solves every leg from the sole up, as for the Iron Boar, and the body no longer hops during its pounce. The lightAttacks scenario checks the soles, the hip sockets, the hind legs folding and springing, the sac filling and emptying, and that nothing sinks below the feet, through idle, walk, lunge, hits and defeat. The feet do not step while it walks in, and they slide with the pounce. The new snout is longer, so the hero stands about 10 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Storm Roc (ART-60)
+
+[Phone sequence](../../rig/reviews/art-60.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground, and the roc hovers just above it. It hauls its wings up in two strokes, draws its neck back and spreads its toes. Then the wings beat down, the beak shuts and the feet swing forward and grip, with a shorter peck after.
+
+The roc flies, so its trunk is the root and the feet hang from it. The [pose script](../../rig/characters/storm_roc/source/pose.py) solves each leg from the hip and turns the foot back, so both soles stay level at one height. Only the toes lift, in the wind-up, hits and defeat. The lightAttacks scenario checks the soles, the wings rising and beating, the talons opening and gripping, and that nothing hangs below the feet, through idle, walk, stoop, hits and defeat. The new beak is longer, so the hero stands about 18 rig units further out to keep the old overlap. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
