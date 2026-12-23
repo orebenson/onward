@@ -1910,6 +1910,27 @@ async function lightAttacks(){
     const p=strikePoint(e,e.wind);
     check(p.x+limbCredit(e)<=heroFront(),"Sunbreaker's maul stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
   }
+  { // ART-73: Wraith Knight's sword arm stays joined at the shoulder and wrist, his soles stay flat (the kicking foot aside), and the blade is overhead at full wind-up and down on the hero on the beat
+    const c=RIG.chars.wraith_knight,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    for(let i=0;i<=40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45,detailed:true});
+      const amp=-.45+i*1.45/40;
+      poses.push({clip:"strike",t:0,amp,wind:.45,detailed:true},{clip:"strike",t:0,amp:0,wind:.45,detailed:true,joints:RigDetail.light(c,amp)});
+    }
+    for(const p of poses){
+      for(const [up,low] of [["cuirass","far_arm"],["far_arm","gauntlet"],["gauntlet","runeblade"],["cuirass","spaulder"],["spaulder","vambrace"]]){
+        const [u,v]=[up,low].map(k=>at(k,...c.bones[low],p));
+        check(Math.hypot(u[0]-v[0],u[1]-v[1])<.01,"Loose knight joint "+JSON.stringify({...p,low,u,v}));
+      }
+      for(const [k,a,b] of [["greave",61,107],["far_greave",111,157]])if(k==="greave"||!p.joints)
+        check([a,b].every(x=>Math.abs(at(k,x,188,p)[1]-188)<.05),"Uneven knight sole "+JSON.stringify({...p,k}));
+    }
+    const tip=amp=>at("runeblade",307,17,{clip:"strike",t:0,amp,wind:.45,detailed:true}),up=tip(-.45),down=tip(1);
+    check(up[1]<-80&&Math.abs(down[0]-331)<3&&down[1]>186&&down[1]<191.5,"The runeblade does not fall from overhead onto the hero "+JSON.stringify({up,down}));
+    const e=makeEnemy(true,"wraith_knight");e.x=G.hx+heroReach(e)-2;e.seed=0;e.cycle=0;beginAttack(e);
+    const p=strikePoint(e,e.wind);
+    check(p.x+limbCredit(e)<=heroFront(),"The runeblade stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};

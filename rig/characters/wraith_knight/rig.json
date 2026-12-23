@@ -59,6 +59,13 @@
       110
     ]
   },
+  "parents": {
+    "far_arm": "cuirass",
+    "gauntlet": "far_arm",
+    "runeblade": "gauntlet",
+    "spaulder": "cuirass",
+    "vambrace": "spaulder"
+  },
   "parts": {
     "cloak": {
       "bone": "cloak",
@@ -234,13 +241,13 @@
     "plume": -12,
     "far_greave": 0,
     "greave": 0,
-    "far_arm": -9,
-    "runeblade": -20,
-    "gauntlet": -20,
+    "far_arm": -84,
+    "runeblade": 0,
+    "gauntlet": 18,
     "tassets": 7,
     "cuirass": -6,
-    "vambrace": 24,
-    "spaulder": 12,
+    "vambrace": 16,
+    "spaulder": 18,
     "helm": -8,
     "crown": -8,
     "chain": -5
@@ -258,28 +265,28 @@
     ],
     "far_greave": [
       0,
-      8,
+      0,
       0
     ],
     "greave": [
       0,
-      -9,
+      0,
       0
     ],
     "far_arm": [
-      -2,
-      -5,
-      10
+      -1,
+      -6,
+      -2
     ],
     "runeblade": [
-      1,
-      3,
-      56
+      0,
+      0,
+      0
     ],
     "gauntlet": [
       1,
-      3,
-      56
+      4,
+      50
     ],
     "tassets": [
       1,
@@ -293,13 +300,13 @@
     ],
     "vambrace": [
       2,
-      7,
-      -22
+      10,
+      -10
     ],
     "spaulder": [
       -2,
-      -4,
-      -14
+      -6,
+      -20
     ],
     "helm": [
       1,
@@ -319,8 +326,130 @@
   },
   "light": {
     "name": "KICK",
-    "wind": {"far_greave": [34, -12, -12], "cuirass": [3, 3, 0], "tassets": [2, 2, 0], "helm": [3, 4, 0], "crown": [3, 4, 0], "plume": [3, 4, 0], "spaulder": [3, 4, 0], "vambrace": [-6, 3, 0], "chain": [3, 3, 0], "cloak": [-3, 2, 0]},
-    "hit": {"far_greave": [-38, 30, -16], "cuirass": [-5, -5, 0], "tassets": [-6, -2, 0], "helm": [-6, -8, 0], "crown": [-6, -8, 0], "plume": [-6, -8, 0], "spaulder": [-6, -7, 0], "vambrace": [14, -6, 0], "chain": [-5, -5, 0], "cloak": [10, -4, 0], "runeblade": [-22, -6, -4], "gauntlet": [-22, -6, -4], "far_arm": [-6, -5, 0]}
+    "wind": {
+      "far_greave": [
+        34,
+        -12,
+        -12
+      ],
+      "cuirass": [
+        3,
+        3,
+        0
+      ],
+      "tassets": [
+        2,
+        2,
+        0
+      ],
+      "helm": [
+        3,
+        4,
+        0
+      ],
+      "crown": [
+        3,
+        4,
+        0
+      ],
+      "plume": [
+        3,
+        4,
+        0
+      ],
+      "spaulder": [
+        0,
+        0,
+        0
+      ],
+      "vambrace": [
+        -9,
+        0,
+        0
+      ],
+      "chain": [
+        3,
+        3,
+        0
+      ],
+      "cloak": [
+        -3,
+        2,
+        0
+      ],
+      "far_arm": [
+        10,
+        0,
+        0
+      ],
+      "gauntlet": [
+        -8,
+        0,
+        0
+      ]
+    },
+    "hit": {
+      "far_greave": [
+        -38,
+        30,
+        -16
+      ],
+      "cuirass": [
+        -5,
+        -5,
+        0
+      ],
+      "tassets": [
+        -6,
+        -2,
+        0
+      ],
+      "helm": [
+        -6,
+        -8,
+        0
+      ],
+      "crown": [
+        -6,
+        -8,
+        0
+      ],
+      "plume": [
+        -6,
+        -8,
+        0
+      ],
+      "spaulder": [
+        -2,
+        0,
+        0
+      ],
+      "vambrace": [
+        21,
+        0,
+        0
+      ],
+      "chain": [
+        -5,
+        -5,
+        0
+      ],
+      "cloak": [
+        10,
+        -4,
+        0
+      ],
+      "gauntlet": [
+        16,
+        0,
+        0
+      ],
+      "far_arm": [
+        -34,
+        0,
+        0
+      ]
+    }
   },
   "draw_order": [
     "cloak",

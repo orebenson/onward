@@ -92,7 +92,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 75 | Thunder Revenant | Pass | Rebuilt in ART-64: flat feet and landing fists, [phone proof](enemy-art.md#thunder-revenant-art-64) |
 | 76 | Veiled Seraph | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
 | 77 | World Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
-| 78 | Wraith Knight | Pass | Level support |
+| 78 | Wraith Knight | Pass | Level through motion since ART-73, [phone proof](enemy-art.md#wraith-knight-art-73) |
 
 ## Planted-span check · ART-76
 
