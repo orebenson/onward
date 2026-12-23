@@ -179,6 +179,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-66 | P3 | Complete | ART-06 | Opus | Rebuild Sunbreaker (first seen 3,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-72 | P3 | Complete | ART-06 | Opus | Dusk Wyrm. Motion only: chain neck, jaw, wings and tail into joints. Keep the art. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-70 | P3 | Complete | ART-06 | Opus | Rebuild Tempest Hydra (first seen 6,500 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-73 | P3 | Complete | ART-06 | Opus | Wraith Knight. Motion only: chain shoulder, elbow and weapon hand. Keep the art. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
