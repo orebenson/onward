@@ -24,7 +24,7 @@ async function capture(a) {
     const dt = Math.min(.01, at - e.atk);G.t += dt;G.inv = 9;updateEnemy(e, dt, 0, null);G.hp = stats.maxHp}};
   const phases = a.chapter && RIG.chars[a.id].colossal;
   if (!phases) {
-    const make = () => {const e = makeEnemy(1, a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];return e};
+    const make = () => {const e = makeEnemy(a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];return e};
     let e = make();
     camera();snap("idle");beginAttack(e);
     for (const k of [.34, .68, .93, 1, 1.3, 1.8]) {until(e, k <= 1 ? e.wind * k : e.wind + (e.end - e.wind) * (k - 1));snap(`attack ${k}`)}
@@ -32,7 +32,7 @@ async function capture(a) {
     e = make();e.hp = 0;e.dead = .45;snap("defeat");
     return frames;
   }
-  const e = makeEnemy(10, true, a.id);G.enemies = [e];startColossal(e, phases);
+  const e = makeEnemy(true, a.id);G.enemies = [e];startColossal(e, phases);
   for (let p = 1; p <= phases.length; p++) {
     while (e.phase < p) {e.hp = phases[e.phase].at * e.maxHp;updateColossal(e)}
     camera();e.hurt = 0;

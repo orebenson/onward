@@ -16,7 +16,6 @@ function safeDist(){
   const due=G.enemies.find(e=>e.boss&&!e.dead)?.crossing??G.nextBoss;
   return G.dist<due?G.dist:due-1;
 }
-function lvlHere(){return 1+Math.floor(scaleDist()/150)}
 function toast(msg,col){const el=$("#toast");el.textContent=msg;el.style.color=col||"#fff";el.style.opacity=1;G.toastT=2.2}
 // Combat text stacks (owner, 2026-12-19: they like it and want more): each pop near still-fresh ones starts a row higher,
 // zigzagging, so a busy fight builds a tower of numbers up the screen instead of hiding them.
