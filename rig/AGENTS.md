@@ -69,7 +69,7 @@ The right arm, weapon and right hand are on the far side. Use rig/master.json dr
 
 ### Build
 
-Run tools/author.py as in README, then tools/assemble.py and tools/validate.py. Compare all expressions with the donor in index.html. Review unarmed, katana, short weapon and motion extremes. Check for gaps, visible fingers, incorrect depth and clipping. Retain the original source sheets and the rebuilt viewer.
+Run tools/author.py as in README, then tools/assemble.py and tools/validate.py (add the rig id for a quick check while drawing; run it without one before merging). Compare all expressions with the donor in index.html. Review unarmed, katana, short weapon and motion extremes. Check for gaps, visible fingers, incorrect depth and clipping. Retain the original source sheets and the rebuilt viewer.
 
 ## Required exports
 

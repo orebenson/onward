@@ -24,6 +24,7 @@ Use Python 3.10+ with Pillow. Run these from `rig/`. New creatures draw with `to
 |---|---|
 | `python tools/assemble.py` | Rebuilds the manifest, viewer, lineup and every character's exports |
 | `python tools/validate.py` | Checks geometry, exports and the design gate. Run it after assembling |
+| `python tools/validate.py sunbreaker` | Checks only the named rigs while drawing. Equipment and the manifest are skipped, so run it without names before merging |
 | `python tools/author.py samurai new_hero my_cutouts` | Creates a character from a donor and a folder of PNGs with matching names. Omitted parts inherit the donor. Include `hand_fill.png` for new hands |
 | `python tools/assemble.py samurai wide armour=crescent_samurai` | Writes one pose to `pose.png`. Accepts an expression, any slot (`head=samurai`, `helmet=jade_ranger`) and `state=unarmed` or `state=unequipped` |
 | `python tools/outline.py fill.png outlined.png` | Adds the standard 14 px inward stroke to a new cutout painted to its edges, without changing alpha. Never use it on outlined art, closed lids, hand fills or fine internal marks |

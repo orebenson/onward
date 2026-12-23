@@ -384,7 +384,10 @@ anatomy={
 }
 # A staged boss declares its joints in its own rig, so it needs no row here.
 anatomy.update({c['combat']['family']:set(c['bones']) for c in chars.values() if c.get('stage')})
-for id,c in chars.items():
+# Named rigs get only their own checks and design gate. Run without names before merging.
+only=sys.argv[1:]
+if set(only)-set(chars):raise SystemExit('unknown rig: '+' '.join(sorted(set(only)-set(chars))))
+for id,c in {i:chars[i] for i in only or chars}.items():
  def check(ok,msg):
   if not ok:issues.append(id+' '+msg)
  check(re.fullmatch('[a-z][a-z0-9_]*',id),'start the character name with a letter')
@@ -558,6 +561,11 @@ for id,c in chars.items():
      im=Image.open(root/'characters'/id/'parts'/(key+'.png'))
      check(im.getpixel((a*S,b*S))[3]>=128,key+' pivot outside art')
  check((root/'characters' /id/'assembled.png').exists(),'missing assembly')
+if only:
+ failures,_=check_designs(only)
+ if issues+failures:raise SystemExit('\n'.join(issues+failures))
+ print('Passed:',' '.join(only),'(equipment, manifest and other rigs not checked)')
+ sys.exit()
 # The roster is immutable during validation. Measure its art once for every helmet.
 measured=manifest()
 for id,g in gear.items():
