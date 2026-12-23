@@ -73,7 +73,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 56 | Iron Behemoth | Pass | Level support |
 | 57 | Iron Boar | Pass | Repaired in ART-57: four planted split hooves, [phone proof](enemy-art.md#iron-boar-art-57) |
 | 58 | Living Mountain | Pass | Level range, fists and strata since [ART-28](enemy-art.md#living-mountain-art-28) |
-| 59 | Mire King | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 59 | Mire King | Pass | Repaired in ART-59: four planted flat webbed feet, [phone proof](enemy-art.md#mire-king-art-59) |
 | 60 | Mountain Troll | Pass | Level support |
 | 61 | Ogre Brute | Pass | Level support |
 | 62 | Orc Warchief | Pass | Level support |

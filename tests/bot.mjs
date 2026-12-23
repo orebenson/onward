@@ -1650,6 +1650,27 @@ async function lightAttacks(){
     const e=makeEnemy(true,"amber_stag");
     for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Stag leaves the ground in "+move)}
   }
+  { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
+    const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[a,b,hx,hy]] of Object.entries(feet)){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven mire leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const air=RigDetail.swell(c,"sac",p),rest=[["trunk",28,155],["trunk",70,165],["trunk",122,163],["thigh_hind",42,149],["thigh_hind",90,149],["thigh_fore",104,156],["jaw",172,138],...[[144,157],[166,165],[188,158]].map(([x,y])=>["sac",158+(x-158)*air,130+(y-130)*air])].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Mire King sinks below its feet "+JSON.stringify({...p,rest}));
+    }
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),air=beat=>RigDetail.swell(c,"sac",strike(beat)),reach=beat=>{const p=strike(beat),[x,y]=at("trunk",42,122,p);return Math.hypot(x-30,y-168)};
+    check(air(.85)>1.25&&air(1)<.85,"Mire King's throat sac does not fill and empty "+[.85,1].map(air));
+    check(reach(.85)<reach(0)&&reach(1)>reach(0)*1.3,"Mire King's hind legs do not fold and spring "+[0,.85,1].map(reach));
+    const e=makeEnemy(true,"mire_king");
+    for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Mire King leaves the ground in "+move)}
+  }
   G.enemies=[];
   return out;
 }
