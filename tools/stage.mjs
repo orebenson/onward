@@ -1,6 +1,7 @@
 // Phone screenshots of staged encounters, for judging art and size without playing there.
 // Usage: node tools/stage.mjs <out folder> <metres>:<rig,rig|boss|large> ...
 //   node tools/stage.mjs /tmp/shots 8300:gravedigger,candle_wight 9700:large 10000:boss
+// RANK=1 stages them in Veteran, 2 in Ancient.
 // "boss" is the region boss at that crossing, "large" the area's large foe. Fails on any console error.
 import {createServer} from "node:http";
 import {createRequire} from "node:module";
@@ -26,7 +27,8 @@ try{
   await page.waitForFunction(()=>typeof RIG!=="undefined"&&RIG.ready,null,{timeout:60000});
   for(const shot of shots){
     const [at,who]=shot.split(":");
-    await page.evaluate(async([d,who])=>{
+    await page.evaluate(async([d,who,rank])=>{
+      S.rank.n=rank;
       Object.assign(G,{dist:d,enemies:[],shots:[],nextSpawn:1e9,nextBoss:1e9,moon:0,toastT:0,dead:0,hx:HX,hs:"home"});
       const boss=who==="boss",large=who==="large",ids=boss?[REGION_BOSSES[d]]:large?[AREA_SIGNATURE[biomeName()]]:who.split(",");
       if(ids.some(id=>!RIG.manifest.combat[id]))throw Error("Nothing to stage for "+who+" at "+d+" m");
@@ -35,7 +37,7 @@ try{
       if(large){G.signatureBand=undefined;if(!spawnSignature())throw Error("No large foe at "+d+" m")}
       else ids.forEach(id=>G.enemies.push(makeEnemy(boss,id)));
       G.enemies.forEach((e,i)=>{e.x=HX+meleeRange(e)+i*60});
-    },[+at,who]);
+    },[+at,who,+process.env.RANK||0]);
     await page.waitForTimeout(900); // the camera settles
     await page.screenshot({path:resolve(out,`${at}-${who.replaceAll(",","-")}.png`)});
   }

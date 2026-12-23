@@ -1193,7 +1193,7 @@ function chapterSave() {
   G.dist=47500;
   check(beginChapterSlot(47500) && finishChapterSlot(47500),"Finale");
   save(); S=load();
-  check(chapterProgress().cycle===1 && chapterProgress().slot===0,"Cycle rollover");
+  check(!S.rank.n && S.chapter.cleared===33 && rankDue(48000),"The finale does not lead to a rank");
   // A save from when the chapter began at 14.5 km, its fourth boss still standing: that fight, then the chapter's own road.
   localStorage.setItem(KEY,JSON.stringify({stats:{},dist:16010,best:16010,own:{"armour|titan":1},look:{armour:"titan"},chapter:{cleared:3,marks:9,last:15500,pending:16000}}));
   S=load();
@@ -1241,7 +1241,7 @@ async function oldSaves(page,base){
       const now=JSON.parse(localStorage.getItem(KEY)),lost=[];
       const same=(name,a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))lost.push(`${name} ${JSON.stringify(b)} became ${JSON.stringify(a)}`)};
       for(const k of ["lvl","xp"])same(k,now[k],old[k]);
-      for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
+      for(const k of ["openingKills","graves","graveId","backup","rank"])if(k in old)same(k,now[k],old[k]);
       // A reload steps back to just before a boss that still stands (safeDist).
       const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
       if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
@@ -3440,7 +3440,7 @@ async function fifthBlock(){
   $(`#look button[data-id=${won}]`).click();render();
   check(load().look.armour===won&&load().chapter.cleared===20,"Saved successor");
   G.dist=35500;G.enemies=[];spawnEncounter(.03);
-  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  check(!G.enemies.length&&G.turn>0&&!S.chapter.pending,"The next rank does not follow");
   return victories;
 }
 
@@ -5161,6 +5161,59 @@ function regionStatsCheck(){
 }
 // REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
 // Real play: no injected XP, HP, kills or distance, and deaths use the game's own setback.
+// REG-18: the road starts again in ranks. The hero keeps rank and place when a release lengthens the chapter.
+function ranksCase() {
+  const {check, until} = bot;
+  const load1 = save => { localStorage.setItem(KEY, JSON.stringify({stats:{}, ...save})); S = load();
+    Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist), nextSpawn:1e9, enemies:[], shots:[], loot:[], moon:0, dead:0, turn:0, hs:"home", hx:HX}); stats = calc(); G.hp = stats.maxHp; };
+  const turn = () => { until(() => { G.enemies.length = 0; G.hp = stats.maxHp; return G.turn; }); until(() => !G.turn); };
+  const end = chapterEnd(), cleared = chapterLength();
+  // Saves without a rank, or with a broken one, are on the first road.
+  for (const rank of [undefined, null, 5, {n:-1, road:500}, {n:"2", road:9000}]) { load1({dist:9000, rank}); check(JSON.stringify(S.rank) === '{"n":0,"road":0,"slot":0}', "Bad rank kept " + JSON.stringify(rank)); }
+  // The chapter still unfinished: distance alone starts nothing.
+  load1({dist:end-1, chapter:{cleared:cleared-1, last:end-1000}});
+  check(!rankDue(end) && chapterBoss(end), "Rank before the last World boss");
+  const before = makeEnemy(false, "burrhog");
+  load1({dist:end-1, best:end-1, chapter:{cleared, last:end-500, marks:7}, own:{"armour|titan":1}});
+  const last = makeEnemy(false, "burrhog");
+  check(!last.tint && !last.armor && last.maxHp === before.maxHp, "Rank effects on the first road");
+  turn();
+  check(S.rank.n === 1 && S.rank.road === end && G.dist < 5 && G.nextBoss === 500 && S.chapter.cleared === cleared && S.chapter.marks === 7, "Veteran start " + JSON.stringify([S.rank, G.dist, G.nextBoss]));
+  check(JSON.parse(localStorage.getItem(KEY)).rank.n === 1 && roadMetre() >= end && biomeName() === "Emerald Meadows", "Rank not saved or wrong place");
+  // One gentle step up, on every boundary of the rank and into the next one. Every foe wears the tint and the buff.
+  const foe = makeEnemy(false, "burrhog"), ratio = foe.maxHp/last.maxHp;
+  check(ratio > 1 && ratio < 1.2 && foe.tint === RANKS[0].tint && foe.armor > 0, "Veteran foe " + ratio);
+  let row = chapterRow(end-1), most = 0;
+  for (const n of [1,2,3,4]) for (let d = 0; d < end; d += 250) { const next = rankRow(n, d), up = next.hp/row.hp; check(up >= 1 && up < 1.2, "Step at rank " + n + ", " + d); most = Math.max(most, up); row = next; }
+  // A longer chapter: same rank, same metre. The new block is met in this rank and its milestones count.
+  load1({dist:12340, chapter:{cleared, marks:7}, rank:{n:1, road:end, slot:3}});
+  const old = [S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join();
+  CHAPTER_RIGS.W6 = "the_colossus";
+  S = load(); Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist)});
+  check([S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join() === old, "A longer chapter moved the hero");
+  S.rank.slot = cleared; G.dist = end; check(chapterEnd() === end+2000 && !rankDue(end) && chapterBoss(end), "New block skipped");
+  check(beginChapterSlot(end) && finishChapterSlot(end) && S.chapter.cleared === cleared+1 && S.rank.slot === cleared+1, "New win not counted");
+  delete CHAPTER_RIGS.W6;
+  // World bosses return with more marks. A win in a rank never adds to milestones already passed.
+  const marks = n => { load1({dist:26999, chapter:{cleared, marks:0}, rank:n ? {n, road:end*n, slot:3} : undefined});
+    if (!n) S.chapter.cleared = 3;
+    G.dist = 27000;
+    check(chapterBoss(27000) === "the_colossus", "World boss missing in rank " + n);
+    S.own = Object.fromEntries(Object.keys(CHAPTER_GEAR).map(k => [k,1])); // an owned family always pays its one spare mark
+    spawnEncounter(0); const boss = G.enemies[0]; check(boss.chapterKey === "W1" && !!boss.tint === n > 0, "Wrong boss");
+    killEnemy(boss); G.reveal = null; if (n) check(S.chapter.cleared === cleared && S.rank.slot === 4, "Win in a rank"); return S.chapter.marks; };
+  const paid = [0,1,2].map(marks); check(paid.join() === "4,5,6", "Marks " + paid);
+  // Death right after the start stays in the rank, and graves count from it.
+  load1({dist:100, rank:{n:1, road:end, slot:0}, chapter:{cleared}, own:{"armour|titan":1}, look:{armour:"titan"}});
+  buryGear(); check(S.rank.n === 1 && G.dist === 0 && S.graves[0].dist === 100, "Death left the rank");
+  // The end of Veteran leads to Ancient, whose foes heal; later ranks are numbered.
+  load1({dist:end-1, chapter:{cleared, last:end-500}, rank:{n:1, road:end, slot:cleared}}); turn();
+  const ancient = makeEnemy(false, "burrhog");
+  check(S.rank.n === 2 && S.rank.road === 2*end && ancient.vampiric && !ancient.armor && ancient.tint === RANKS[1].tint, "Ancient");
+  check([1,2,3,4].map(rankName).join() === "Veteran,Ancient,Ancient 2,Ancient 3", "Names");
+  localStorage.removeItem(KEY);
+  return {end, ratio:+ratio.toFixed(3), most:+most.toFixed(3), paid};
+}
 // REG-00: the proposed region table, for the paper check and REGION_TRIAL=1. The game never reads it. The plan is in docs/plans/region-rework.md.
 // Rows are health, damage and XP for a type with multipliers of 1. Pools hold only art that exists, one list per area.
 const REGION_TABLE={
@@ -5256,12 +5309,12 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
       check(S.look[slot]===best,"Equip "+best);
     }
   };
-  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(G.dist/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0,aim:0};
+  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(roadMetre()/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0,aim:0};
   const mark=()=>marks.push({at:marks.length*BAND,lvl:S.lvl,dmg:+stats.dmg.toFixed(1),hp:Math.round(stats.maxHp),min:+(G.t/60).toFixed(2),gear:LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s])).length,look:LOOK_OPT.map(s=>S.look[s])});
   // "Common" is one ordinary foe: no boss, elite, swarm copy, or large or greater foe.
   const big=new Set(RIG.manifest.enemies.big),common=e=>!e.boss&&!e.elite&&!e.p.greater&&!big.has(e.rig)&&!G.swarm;
   const kill=killEnemy,fall=die,contact=hitHero,gain=addXp,award=awardGear,gear=[];
-  awardGear=(slot,id)=>{if(locked(slot,id))gear.push({at:Math.floor(G.dist),slot,id,gate:gate(slot,id),r:gearStats(slot,id).r,boss:Object.hasOwn(RARES,id)});award(slot,id)};
+  awardGear=(slot,id)=>{if(locked(slot,id))gear.push({at:Math.floor(roadMetre()),slot,id,gate:gate(slot,id),r:gearStats(slot,id).r,boss:Object.hasOwn(RARES,id)});award(slot,id)};
   let killer=null,meter=null;
   addXp=n=>{band().xp+=n;gain(n)};
   hitHero=(amount,src)=>{const hp=G.hp;killer=src?.rig??meter?.rig??null;contact(amount,src);if(G.hp<hp){band().hits++;band().lost+=(hp-G.hp)/stats.maxHp}};
@@ -5269,19 +5322,19 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     const b=band();kill(e);if(!e.dead)return;b.kills++;
     if(e.plain){b.n++;b.aim+=e.aim||0;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
   };
-  die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),killer,boss:G.enemies.find(e=>e.boss)?.rig,foes:G.enemies.filter(e=>!e.dead).map(e=>e.rig+(e.elite?"*":"")),lvl:S.lvl});fall()};
+  die=()=>{band().deaths++;falls.push({at:Math.floor(roadMetre()),killer,boss:G.enemies.find(e=>e.boss)?.rig,foes:G.enemies.filter(e=>!e.dead).map(e=>e.rig+(e.elite?"*":"")),lvl:S.lvl});fall()};
   const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
   mark();
   let frame=0;
   // A boss met just short of the goal is still fought out, or its result would be missing.
-  for(;frame<30*60*minutes&&(G.dist<end||fight&&fight.won===undefined)&&since<stuck;frame++){
+  for(;frame<30*60*minutes&&(roadMetre()<end||fight&&fight.won===undefined)&&since<stuck;frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
       seen.add(e);
       const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
-      e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
+      e.fodder??=!S.rank.n&&at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
       e.plain=common(e)&&!e.fodder;
-      if(e.boss){fight={foe:e,at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist,e.p)===REGION_GATE};bosses.push(fight)}
+      if(e.boss){fight={foe:e,at:Math.floor(roadMetre()/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist,e.p)===REGION_GATE};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
@@ -5294,13 +5347,13 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     bot.step();
     if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.left=fight.foe.hp/fight.foe.maxHp;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
     if(fight&&fight.won===undefined&&!G.enemies.some(e=>e.boss&&!e.dead)){fight.won=1;fight.sec=+(G.t-fight.start).toFixed(1)}
-    if(G.dist>best)best=G.dist;
+    if(roadMetre()>best)best=roadMetre();
     if(best>reset+50){reset=best;since=0} // only real progress ends a losing streak
-    while(G.dist>=marks.length*BAND)mark();
+    while(roadMetre()>=marks.length*BAND)mark();
   }
   for(const f of bosses){delete f.start;delete f.foe}
   save();
-  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
+  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:roadMetre()>=end?"end":since>=stuck?"stuck":"time",marks,bands,bosses,falls,gear};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
@@ -5384,6 +5437,7 @@ async function regions(page,base){
 }
 // One per line, so parallel tickets merge cleanly.
 const cases = {
+  ranks: ranksCase,
   attackSpeed,
   lightAttacks,
   perkTrial,

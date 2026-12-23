@@ -81,7 +81,7 @@ function frame(now){
   if(!paused&&!G.scene?.targets&&(RIG.ready||RIG.broken))for(let i=0;i<speed;i++)update(dt); // waits for the art: else the hero walks in unseen and pops up mid-screen
   render();moveUi();fullscreenFx();
   const best=S.best||0;
-  S.best=Math.max(best,G.dist);
+  S.best=Math.max(best,roadMetre());
   if(!practice&&Math.floor(best/10)<Math.floor(S.best/10))renderLook(); // refresh distance labels every 10 m as the pool grows
   requestAnimationFrame(frame);
 }

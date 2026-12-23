@@ -15,9 +15,9 @@ function die(){
   if(n>0){ // a hero with unspent points is the usual cause of an early wall, so the first fall spends them on the basics (respec stays free)
     for(let i=0;n>0&&i<200;i++){const s=STAT[["str","vit","luck"][i%3]];if(S.stats[s.id]<s.cap){S.stats[s.id]++;n--}}
     stats=calc();G.hp=stats.maxHp;renderStats();save();
-    toast(grave?"Gear left at "+Math.floor(grave.dist)+" m. Points spent: see STATS":"You fell! Points spent: see STATS","#ff8a7a");G.toastT=4;n=-1;
+    toast(grave?"Gear left at "+Math.floor(roadMetre(grave.dist))+" m. Points spent: see STATS":"You fell! Points spent: see STATS","#ff8a7a");G.toastT=4;n=-1;
   }else
-  toast(grave?"You fell! Gear left at "+Math.floor(grave.dist)+" m":n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -"+Math.round(from-G.dist)+" m","#ff8a7a");
+  toast(grave?"You fell! Gear left at "+Math.floor(roadMetre(grave.dist))+" m":n>0?"You fell! "+n+" unspent point"+(n>1?"s":"")+": spend them in STATS":G.fails>1?"Stuck? Rebuild your stats (respec is free)":"You fell! -"+Math.round(from-G.dist)+" m","#ff8a7a");
   if(grave)G.toastT=4;
   if(G.fails>1||n>0){G.toastT=4;const t=$(".tab[data-p=stats]");t.classList.remove("hint");void t.offsetWidth;t.classList.add("hint")}
 }
@@ -50,6 +50,25 @@ const CHAPTER_RIGS={L1:"iron_behemoth",L2:"stone_giant",W1:"the_colossus",
   L5:"abyssal_spider",L6:"mountain_troll",W3:"living_mountain",
   L7:"thunder_golem",L8:"drowned_idol",W4:"eternal_king",
   L9:"solar_sphinx",L10:"hollow_moon",W5:"abyssal_one"};
+// How many slots of the chapter exist: whole blocks in release order, then the finale.
+function chapterLength(){
+  let blocks=0;
+  while(blocks<8&&CHAPTER_RIGS["W"+(blocks+1)])blocks++;
+  return blocks===8&&CHAPTER_RIGS.W9?CHAPTER_SLOTS:4*blocks;
+}
+const chapterEnd=()=>CHAPTER_START+500*chapterLength(); // the crossing after its last boss
+// A rank begins once the chapter is won, never by distance alone. A hero already in a rank stays there when the chapter grows.
+const rankDue=at=>at>=CHAPTER_START&&!S.chapter.pending&&chapterProgress().slot>=chapterLength();
+const TURN_T=2.4,TURN_AT=.6; // seconds the screen covers the jump back to region 1, and when it happens
+function startRank(at){
+  Object.assign(S.rank,{n:S.rank.n+1,road:roadMetre(at),slot:0});
+  S.chapter.last=0;
+  for(const g of S.graves)g.dist=Math.max(0,g.dist-at);
+  Object.assign(G,{dist:Math.max(0,G.dist-at),greaterBand:null,signatureBand:null,waveLeft:0,nextMile:100});
+  G.nextSpawn=G.dist+18;G.nextBoss=nextBossAt(G.dist);
+  S.dist=safeDist();S.best=Math.max(S.best||0,roadMetre());
+  sfx("record");save();
+}
 function chapterEncounter({cycle,slot}){
   if(slot===32)return "W9";
   const block=Math.floor(slot/4);
@@ -60,10 +79,10 @@ function chapterEncounter({cycle,slot}){
 function chapterBoss(at){
   if(practice||at<CHAPTER_START&&S.chapter.pending!==at)return null; // an older save may still have a boss due on the old road
   const progress=chapterProgress(),key=chapterEncounter(progress);
-  if(progress.slot<32&&!CHAPTER_RIGS["W"+(1+Math.floor(progress.slot/4))])return null;
+  if(progress.slot>=chapterLength())return null;
   if(key==="legacy"){
     // Replacing three out of four crossings must not consume three old bosses.
-    return roadBoss(at,25*progress.cycle+3*Math.floor(progress.slot/4)+1);
+    return roadBoss(at,3*Math.floor(progress.slot/4)+1);
   }
   const id=CHAPTER_RIGS[key];
   return id&&RIG.chars[id]?id:null;
@@ -118,6 +137,7 @@ function spawnEncounter(dt){
   if(G.dist>=G.nextBoss){
     G.waveLeft=0;
     if(G.enemies.length||G.shots.length)return;
+    if(rankDue(G.nextBoss)){G.turn=.001;return}
     const rig=chapterBoss(G.nextBoss);
     if(rig&&G.moon>0)return;
     const boss=makeEnemy(true,rig||undefined);
@@ -150,7 +170,7 @@ function spawnEncounter(dt){
     G.swarm=null;
     const sw=effectOn("swarms")&&Math.random()<SWARM_CHANCE&&swarmRigs();
     if(sw?.length){G.swarm=pick(sw);G.waveLeft=SWARM_N;G.waveDelay=0;toast("SWARM","#ffcf7a")}
-    else G.waveLeft=G.dist>=800&&roll<.12?6:G.dist>=450&&roll<.22?5:G.dist>=300&&roll<.4?4:G.dist>=150&&roll<.6?3:G.dist>=40&&roll<.85?2:1;
+    else{const at=S.rank.n?Infinity:G.dist;G.waveLeft=at>=800&&roll<.12?6:at>=450&&roll<.22?5:at>=300&&roll<.4?4:at>=150&&roll<.6?3:at>=40&&roll<.85?2:1} // only a new hero gets the slow start
     G.waveDelay=0;
   }
   G.waveDelay-=dt;
@@ -174,6 +194,12 @@ function spawnEncounter(dt){
 function update(dt){
   G.t+=dt;
   updateForm(dt);
+  if(G.turn){
+    if(G.turn<TURN_AT&&G.turn+dt>=TURN_AT)startRank(G.nextBoss);
+    G.walk=false;updateFx(dt);
+    if((G.turn+=dt)>=TURN_T)G.turn=0;
+    return;
+  }
   if(G.reveal){
     const boss=G.reveal;
     if(boss.p.chapter==="W1"&&!reducedEffects&&boss.revealTime<.96&&boss.revealTime+dt>=.96){
@@ -222,9 +248,9 @@ function update(dt){
     if(G.lineT<=0){G.lineT=.12/stats.walk;G.lines.push({x:W+VIEW_MARGIN+10,y:rnd(GY-120,GY-15),vx:-420,t:0,l:.9,len:rnd(24,50)})}}
   if(!practice){ // compare with the best at load: the loop raises S.best every frame
     let rec=false;
-    if(!G.recordDone&&G.bestStart>0&&G.dist>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
+    if(!G.recordDone&&G.bestStart>0&&roadMetre()>G.bestStart){G.recordDone=rec=true;toast("NEW RECORD!","#ffd95a");burst(G.hx,GY-60,"#ffd95a",30);sfx("record")}
     if(G.dist>=G.nextMile){const m=G.nextMile;G.nextMile=(Math.floor(G.dist/100)+1)*100;
-      if(!rec&&bossAfter(m-1)!==m){toast(m+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
+      if(!rec&&bossAfter(m-1)!==m){toast(roadMetre(m)+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
   }
   if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
     if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1)*healGain())}}

@@ -406,7 +406,7 @@ function slowmo(t,k){if(G.slowT<=0||k<G.slowK)G.slowK=k;G.slowT=Math.max(G.slowT
 function zoomPunch(x,y,z){if(z>=G.zoom){G.zoom=z;G.zx=x;G.zy=y}}
 // power ~.5 light hit, 1 heavy, 2 crit, 3 boss kill: sizes the flash, sparks and shake
 function impact(x,y,power,angle=0,defeat=0){
-  const progress=Math.max((G.dist||0)/500,((S.lvl||1)-1)/6);
+  const progress=Math.max(roadMetre(G.dist||0)/500,((S.lvl||1)-1)/6);
   const surge=reducedEffects?0:Math.min(5,Math.sqrt(progress*3));
   if(defeat&&!reducedEffects){
     const active=G.fx.filter(f=>f.k==="nova");

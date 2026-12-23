@@ -232,6 +232,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** stand at 0.5, 1, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). In the World boss chapter there is one every 500 m, and the three of region 9 take turns in its ordinary slots. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
+- **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.

@@ -533,8 +533,11 @@ function enemyContact(e,touched){
     // A landed needle leaves a web that pauses stamina recovery. It never blocks a dodge.
     if(e.warnings?.[e.hit-1]==="NEEDLE LEG"&&G.hp<hp&&!G.dead)G.webT=1.6;
     if(e.signature==="bloodrite"&&G.hp<hp){
-      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05/e.pulses);
-      floatText(e.x,GY-120,"+"+Math.round(5/e.pulses)+"%","#7dff8a");
+      const heal=Math.min(e.maxHp*.05/e.pulses,e.maxHp-e.hp,e.maxHp*.25-(e.rite||0)); // a quarter bar per fight: unlimited, it outheals a slow weapon for ever
+      if(heal>0){
+        e.hp+=heal;e.rite=(e.rite||0)+heal;
+        floatText(e.x,GY-120,"+"+Math.max(1,Math.round(heal/e.maxHp*100))+"%","#7dff8a");
+      }
     }
     return;
   }
@@ -757,7 +760,7 @@ function drawEnemy(c,e,t,noBar,ink){
       const [x,y]=rigPt(e.rig,k),[bx,by]=RIG.chars[e.rig].bones[k];
       const center=toWorld.multiply(ctx.getTransform()).transformPoint(new DOMPoint(x-bx,y-by));
       bud.x=center.x;bud.y=center.y;
-    }:null,t:t+e.seed,pose:focused||joints||e.light&&e.atk?0:clip==="strike"?pose:undefined,style:e.style,
+    }:null,tint:e.tint,t:t+e.seed,pose:focused||joints||e.light&&e.atk?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();
