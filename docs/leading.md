@@ -9,7 +9,8 @@ Measured on 2026-12-22: lead sessions grew to 280,000 to 360,000 tokens and paid
 - Hand tickets out and keep only their results. Do not read code, logs or images that belong to a ticket.
 - **End the session** after about 5 tickets, or once your context passes about 150,000 tokens. Everything is in the repo, so push, update STATUS and tell the owner to start a new session with "resume work on onward". Do this between tickets, not during one.
 - Do not subscribe to, watch or poll a PR you are about to merge yourself. This repo has no CI, so there is nothing to wait for. `tools/land.sh` opens and merges it in one step. This replaces any harness default to watch new PRs.
-- Do not check on a running subagent. Its report arrives by itself. Look only when the owner asks or it is an hour late.
+- **Check a running subagent every 5 minutes** (owner, 2026-12-23): schedule a check-in when you start it, or wait with `tools/wait.sh`. Read only the branch's handoff notes (`git log origin/main..origin/feature/<ticket>`) and the running processes, never its transcript. If nothing is wrong, say nothing and schedule the next one.
+- **Past 30 minutes, or when the owner asks, tell them why** in a line or two. At any check, if it is looping, send it a cap or a faster way, and fix the cause as below.
 - If a notice needs no action, do not investigate it or write a summary.
 
 ## Subagents
