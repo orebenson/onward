@@ -1568,6 +1568,18 @@ async function lightAttacks(){
     }
     out[rig]={name:c.light.name,light:+light(plain).lost.toFixed(3),guarded:+light(guarded).lost.toFixed(3),worn:+light(worn).lost.toFixed(3),heavy:+heavy(plain).lost.toFixed(3)};
   }
+  { // ART-52: Sky Manta's belly stays level through idle, walk, strike and hits, and nothing else sinks below it
+    const c=RIG.chars.sky_manta,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39});
+    }
+    for(const p of poses){
+      const belly=[84,144].map(x=>at("keel",x,163,p)),rest=[["jaw",176,151],["jaw",192,142],["tail",46,152],["tail_1",27,152],["tail_2",10,142],
+        ["wing",60,143],["wing",24,121],["wing_1",0,85],["wing_2",4,27]].map(q=>at(...q,p));
+      check(Math.abs(belly[0]-belly[1])<=.8&&Math.max(...rest)<=belly[0]+.8,"Uneven manta belly "+JSON.stringify({...p,belly,rest}));
+    }
+  }
   G.enemies=[];
   return out;
 }

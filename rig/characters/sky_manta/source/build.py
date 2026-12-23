@@ -15,6 +15,7 @@ dusk = ('#173f5c', '#22707f', '#4fae9f')
 flesh = ('#a32a52', '#ee6480', '#ffc0bd')
 gold = ('#d9782a', '#ffc24a', '#fff2a8')
 BELLY = 152  # the level underside
+DROP = 11
 parts = {}
 
 
@@ -199,6 +200,9 @@ if __name__ == '__main__':
     rig = publish(root, parts.values(), order)
     if not rig['close']:
         del rig['close']
+    # The old lamp hung lower than this belly. Dropping the whole body keeps the old hover height over the hero.
+    for spot in rig['bones'].values():
+        spot[1] += DROP
     import pose
     pose.write(rig)
     (root/'rig.json').write_text(json.dumps(rig, indent=1)+'\n')

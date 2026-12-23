@@ -165,7 +165,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Hollow Gaze | Rebuilt | [Lapped shell, layered lids and jointed tendrils](#hollow-gaze-art-49) | ART-49 |
 | Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
 | Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
-| Sky Manta | Does not fit | Four parts. Smooth body and wings with accent lines. | ART-52 |
+| Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
 | Dune Serpent | Does not fit | Coil is a flat oval and the hood a plain fan. No scales. | ART-53 |
 | Reef Tyrant | Does not fit | Broad flat claws and shell. Legs are thin spikes. | ART-54 |
 | Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
@@ -344,3 +344,9 @@ The worldThree scenario samples the attack clock. The thumb, fault or chin lands
 [Phone sequence](../../rig/reviews/art-49.png) · Rest, four stages of the cast, two of recovery, four of the hook, then a hit and the defeat. The cyan line is the ground. Two upper and two lower lids slide under a ring of scutes. They squint through the wind-up, snap open on the cast and fall shut on defeat. Four tendrils of three joints are solved from their pads, so the soles rise and land together.
 
 The lightAttacks scenario checks that all eight sole ends stay within 0.8 rig units of one level through idle, walk, cast and hook. The largest spread measured was 0.25. Defeat curls the pads on purpose. Size, reach, damage and timing are unchanged. A rig may now carry both `acts` and `light`: the light attack skips the keyed strike and moves its own joints. Frame cost was not measured.
+
+## Sky Manta (ART-52)
+
+[Phone sequence](../../rig/reviews/art-52.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. Each wing is three hinged panels that tuck under each other, so a bend opens no gap. The wings gather overhead while the jaw gapes and the lamp brightens, then slam down as the jaw shuts.
+
+The belly plates are the lowest part and never turn. The lightAttacks scenario checks that they stay level, and that the jaw, tail and wing hem stay above them, through idle, walk, strike and hits. Size, reach, damage and timing are unchanged. Frame cost was not measured.

@@ -71,5 +71,5 @@ def write(rig):
         'defeat': {'at': FALL, 'turn': DEFEAT, 'swell': {'lure_3': [1, 1.25, 1, .85, .75, .75]}},
     }
     # Reach and hit centre keep the values the fight was tuned with. The bar clears the raised wings.
-    rig['points'] = {'body': [11.2, 46.2, 205.8, 164.5], 'bar': [108.5, 2], 'hit': [205.8, 105.3], 'core': [108.5, 105.3],
-                     'low': [177.2, 151], 'look': [165, 98]}
+    rig['points'] = {'body': [11.2, 46.2, 205.8, 164.5], 'bar': [108.5, 8], 'hit': [205.8, 105.3], 'core': [108.5, 105.3],
+                     'low': [177.2, 151], 'look': [165, 109]}

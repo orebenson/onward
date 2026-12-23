@@ -81,7 +81,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 64 | Reef Tyrant | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 65 | Rift Manticore | Pass | Level support |
 | 66 | Siege Tortoise | Pass | Level support |
-| 67 | Sky Manta | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 67 | Sky Manta | Pass | Repaired in ART-52: level belly plates at hover height, [phone proof](enemy-art.md#sky-manta-art-52) |
 | 68 | Solar Sphinx | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 69 | Stone Giant | Pass | Level support |
 | 70 | Storm Roc | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
