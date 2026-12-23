@@ -451,10 +451,20 @@ function fireMove(id,L,landing=false){
     if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d*healGain());
     if(e.hp<=0)killEnemy(e)},i*90);
 }
+// Foes pay more the more road the hero walked to reach them, or a short weapon, which meets fewer foes per km, falls far behind
+// in level (BUG-28). The road is averaged over about ROAD_FOES kills, so one gap between waves does not make one foe worth a fortune.
+const ROAD_PER_FOE=3.4,ROAD_XP_MAX=3,ROAD_FOES=20; // metres per foe that pay plain XP: what a long weapon walks. A maximum of 1 turns this off
+function roadXp(e){
+  if(practice)return 1;
+  const walked=G.dist-G.roadFrom;G.roadFrom=G.dist;
+  if(e.boss||G.dist<OPENING.end)return 1; // the opening has its own pace
+  if(walked>=0)G.road=(G.road??ROAD_PER_FOE)+(walked-(G.road??ROAD_PER_FOE))/ROAD_FOES; // less than 0: a death set the hero back
+  return clamp((G.road??ROAD_PER_FOE)/ROAD_PER_FOE,1,ROAD_XP_MAX);
+}
 function killEnemy(e){
   if(e.chapterAt&&!finishChapterSlot(e.chapterAt))return;
   e.dead=.001;updateForm(0);hitstop(.12);sfx("death");
-  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
+  burst(e.x,GY-25,ecol(e),16);impact(e.x,GY-50*Math.min(e.size,1.6),e.boss?3:1.6,0,e.boss?2:1);{const xp=Math.round(e.xp*roadXp(e)*stats.xp*(e.boss?1+stats.bossXp:1));addXp(xp);if(!practice)floatText(e.x,GY-60*e.size-24,"+"+xp+" XP","#8fe3ff")}
   if(e.boss){
     if(!practice)beastLog(e);
     if(e.chapterAt&&STATS.some(s=>s.after===S.chapter.cleared))renderStats();
