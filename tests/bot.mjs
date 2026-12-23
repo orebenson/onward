@@ -1135,7 +1135,7 @@ async function contacts() {
 }
 
 function schedule() {
-  const {check} = bot;
+  const {check, until} = bot;
   const sequence=[];
   for(let cycle=0;cycle<2;cycle++){
     const keys=Array.from({length:33},(_,slot)=>chapterEncounter({cycle,slot}));
@@ -1159,9 +1159,14 @@ function schedule() {
   }
   moonUpdate(.1);
   check(!G.moon,"Moon began at crossing");
-  G.moon=1; spawnEncounter(0);
-  check(!G.enemies.length,"Moon overlapped");
-  G.moon=0; G.shots.push({}); spawnEncounter(0);
+  // BUG-30: the moon sets for a chapter boss, so a walking hero meets it at its crossing.
+  const chapter=JSON.stringify(S.chapter);
+  Object.assign(G,{dist:25490,nextSpawn:1e9,moon:60}); until(()=>G.enemies.length);
+  check(G.enemies[0].rig==="test_L1"&&G.dist<25505&&!G.moon&&G.moonIn>0,"Moon delayed the boss to "+G.dist);
+  const calm=G.enemies[0].maxHp; G.enemies.length=0;
+  check(makeEnemy(true,"test_L1").maxHp===calm,"Moon boss stats");
+  S.chapter=JSON.parse(chapter);
+  Object.assign(G,{dist:25500,nextBoss:25500}); G.shots.push({}); spawnEncounter(0);
   check(!G.enemies.length,"Shot overlapped");
   G.shots.length=0;
   spawnEncounter(0); spawnEncounter(0);

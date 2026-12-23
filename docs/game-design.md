@@ -38,6 +38,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Old saves (REG-19, agent decision, owner asked not to be consulted).** An old hero stays at the distance, level and gear they saved, in the converted world, with no reset or refund. Graves open where they lie. A chapter boss already pending keeps its saved distance until it is beaten, even after the chapter moves.
 - **Blood Moon (owner, 2026-12-22).** It keeps its tougher enemies (health ×1.3, damage ×1.2), a temporary exception to fixed stats.
 - **Gate bosses (owner, 2026-12-22)** are exempt from Blood Moon.
+- **Blood Moon and chapter bosses (BUG-30, agent decision, owner asked not to be questioned).** The moon sets at once when a chapter boss is due and the lane is clear.
 - **Area effects (owner, 2026-12-22).** Chill, Mire, Burn and Eclipse each cover one area, not a whole region.
 - **Area variety (2026-12-22, recommended option taken: the owner asked not to be questioned).** New long areas shift their palette and scenery halfway and have one landmark in the middle. Thornwood's new areas are the first. Older areas stay as they are.
 - **Thornwood (REG-10b, 2026-12-22, same).** Region 3 runs from 4 to 7 km. Elites keep two abilities until its end. Its gate boss is softened as at 4 km, so an ordinary player is never stuck. Goblin Scouts and Archers return as its weak foes.

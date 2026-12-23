@@ -26,12 +26,13 @@ const MAX_LIVE=6; // was 4: room for a full pile plus shooters
 // Swarms (difficulty plan step 3): some waves are eight weak copies of one quick foe. Each hit can only kill
 // one, so single-target builds feel slow here and area specials shine; a stacked hero still mows them down.
 // Blood Moon: once regions switch it on, a timer counts down in game seconds (first one MOON_FIRST s after that metre,
-// then a random MOON_GAP after each moon sets). It waits while a boss is alive, never runs in Practice and is not saved.
+// then a random MOON_GAP after each moon sets). It waits while a boss is alive, sets early for a chapter boss, never runs in Practice and is not saved.
+function setMoon(){G.moon=0;G.moonIn=rnd(...MOON_GAP);toast("The blood moon sets","#ffb3b3");G.toastT=2.5}
 function moonUpdate(dt){
   G.moonA=(G.moonA||0)+((G.moon?1:0)-(G.moonA||0))*Math.min(1,dt*1.5);
   if(practice||G.dead>0)return;
   if(G.moon){
-    if((G.moon-=dt)<=0){G.moon=0;G.moonIn=rnd(...MOON_GAP);toast("The blood moon sets","#ffb3b3");G.toastT=2.5}
+    if((G.moon-=dt)<=0)setMoon();
     return;
   }
   if(!effectOn("moon"))return;
@@ -139,7 +140,7 @@ function spawnEncounter(dt){
     if(G.enemies.length||G.shots.length)return;
     if(rankDue(G.nextBoss)){G.turn=.001;return}
     const rig=chapterBoss(G.nextBoss);
-    if(rig&&G.moon>0)return;
+    if(rig&&G.moon>0)setMoon(); // the road past a crossing is empty, so waiting for the moon meant a long walk alone
     const boss=makeEnemy(true,rig||undefined);
     if(!boss)return;
     boss.crossing=G.nextBoss;
