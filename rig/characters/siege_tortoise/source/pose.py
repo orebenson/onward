@@ -8,7 +8,7 @@ from PIL import Image
 
 # The roll starts with a whole turn in hand and spends it, so every joint ends at rest. The jump is unseen, 360 degrees apart.
 JUMP = (.42, .420001)
-AT = [0, .05, .1, .15, .2, .25, .3, .35, .4, *JUMP, *(round(.45+.025*i, 3) for i in range(22)), 1, 1.03, 1.06, 1.1, 1.15, 1.2, 1.25, 1.3,
+AT = [0, .05, .1, .125, .15, .175, .2, .22, .25, .3, .35, .4, *JUMP, *(round(.45+.025*i, 3) for i in range(22)), 1, 1.03, 1.06, 1.1, 1.15, 1.2, 1.25, 1.3,
       1.36, 1.42, 1.45, 1.48, 1.54, 1.6, 1.66, 1.72, 1.8, 1.9, 2]
 ROLL = {
     'x': {0: 0, .2: -4, .42: -16, .7: -8, 1: 26, 1.1: 27, 1.3: 14, 1.44: 3, 2: 0},
@@ -96,10 +96,15 @@ def joints(rig, legs, v):
 
     for k, (hip, knee, ankle) in legs.items():
         t = g('near' if k in ('hind', 'fore') else 'far')
-        (x, y), (u, w, foot) = inside(ankle) if t < 1 else (0, 0), TUCK[k]
-        thigh, shin = bend(hip, knee, ankle, (x+(u-x)*t, y+(w-y)*t))
-        out['thigh_'+k], out['shin_'+k] = thigh, shin-thigh
-        out['foot_'+k] = (foot if t == 1 else -((lean+180) % 360-180)*(1-t)+foot*t)-shin
+        (u, w, foot), over = TUCK[k], 360 if k in ('hind', 'back') else -360
+        # The leg folds by its angles, with the knee going up over the hip: below it there is no room above the ground.
+        thigh, shin = bend(hip, knee, ankle, (u, w))
+        thigh, shin = thigh % over, (shin-thigh+180) % 360-180
+        if t < 1:
+            a, b = bend(hip, knee, ankle, inside(ankle))
+            thigh, shin = a+(thigh-a)*t, (b-a)*(1-t)+shin*t
+        out['thigh_'+k], out['shin_'+k] = thigh, shin
+        out['foot_'+k] = (foot if t == 1 else -((lean+180) % 360-180)*(1-t)+foot*t)-thigh-shin
         size['thigh_'+k] = size['shin_'+k] = size['foot_'+k] = 1-.25*t-.9*t*(1-t)  # slim while the knee swings through
     base, elbow, skull = B['neck_1'], B['neck_2'], B['head']
     p, drop = g('pull'), g('drop')

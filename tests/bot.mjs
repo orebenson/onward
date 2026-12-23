@@ -1753,6 +1753,15 @@ async function lightAttacks(){
         check(sole.every(y=>Math.abs(y-188)<.8)&&Math.abs(sole[0]-sole[1])<.6,"Uneven tortoise foot "+JSON.stringify({...p,k,sole}));
       }
     }
+    // BUG-38: limbs fold and unfold within a few frames, so every hundredth of the attack is checked, soles and knees alike.
+    for(let i=0;i<=200;i++){
+      const p=strike(i/100);
+      for(const [k,size] of [["hind",1],["back",.86],["fore",1],["front",.86]]){
+        const grow=RigDetail.swell(c,"shin_"+k,p),[ax,ay]=c.bones["foot_"+k],knee=at("shin_"+k,...c.bones["shin_"+k],p)[1]+14.5*size*grow;
+        const low=Math.max(knee,...[-17,19].map(d=>at("foot_"+k,ax+d*size*grow,ay+15*grow,p)[1]));
+        check(low<=189.6,"Tortoise leg sinks into the ground "+JSON.stringify({beat:p.beat,k,low}));
+      }
+    }
     const inside=beat=>{const p=strike(beat),[mx,my]=at("carapace",94,108,p);return Math.max(...["head","tail","foot_hind","foot_back","foot_fore","foot_front"].map(k=>{const [x,y]=at(k,...c.bones[k],p);return Math.hypot(x-mx,y-my)}))};
     check(inside(0)>80&&[.35,.6,.8,1,1.2].every(b=>inside(b)<65),"Tortoise does not stay tucked for its roll "+[0,.35,.6,.8,1,1.2].map(inside));
     check(Math.abs(Math.abs(turned(.71))-180)<30&&Math.abs(turned(1)-23)<2,"Tortoise shell does not roll over "+[.71,1].map(turned));
