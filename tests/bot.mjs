@@ -3358,7 +3358,29 @@ async function reedFoes(){
       const advance=dt=>{updateEnemy(e,dt,0,null);if(G.enemies.length>1)updateEnemy(other,dt,0,e)};
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
-      if(id==="root_ox")check(e.paws===2,"No pawing");
+      if(id==="root_ox"){ // ART-11: planted soles stay level, each foreleg scrapes under its own dust, its shoulder unloads and the horn goes in low
+        check(e.paws===2,"No pawing");
+        const rig=RIG.chars[id],strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),at=(bone,[x,y],beat)=>RigDetail.point(rig,bone,[x,y],strike(beat));
+        const sole=(foot,dx,beat)=>at("foot_"+foot,[rig.bones["foot_"+foot][0]+dx,188],beat);
+        for(let beat=0;beat<=2;beat+=.025){
+          for(const foot of ["hind","back"])for(const dx of [-12,16]){
+            const p=sole(foot,dx,beat);check(Math.hypot(p[0]-rig.bones["foot_"+foot][0]-dx,p[1]-188)<.8,"Sliding ox hoof "+[foot,beat,p]);
+          }
+          for(const foot of ["fore","front"]){
+            const a=sole(foot,-12,beat),b=sole(foot,16,beat);
+            check(Math.abs(a[1]-b[1])<1&&Math.max(a[1],b[1])<189,"Tilted or sunk ox hoof "+[foot,beat,a,b]);
+          }
+          for(const [bone,p] of [["horn",[178,159]],["horn",[200,155]],["jaw",[178,160]]])check(at(bone,p,beat)[1]<190,"Ox below the ground "+[bone,beat]);
+        }
+        for(const [foot,lift,land,end,blade] of [["fore",.14,.22,.38,"shoulder"],["front",.5,.57,.73,"shoulder_far"]]){
+          const x=beat=>sole(foot,0,beat)[0],load=beat=>RigDetail.angle(rig,blade,strike(beat));
+          check(sole(foot,0,lift)[1]<180&&x(land)-x(end)>12,"No hoof scrape "+foot);
+          for(let beat=land;beat<=end;beat+=.02)check(Math.abs(sole(foot,0,beat)[1]-188)<1,"Scrape off the ground "+[foot,beat]);
+          check(Math.abs(load(.14)-load(.5))>12,"The shoulder does not take the load "+blade);
+        }
+        const tip=[222,122];
+        check(at("horn",tip,1)[1]>at("horn",tip,0)[1]+15&&at("horn",tip,1.25)[1]<at("horn",tip,1)[1]-35,"The horn does not go low and toss "+[0,1,1.25].map(b=>at("horn",tip,b)));
+      }
       if(mode==="dodge")dodgeTap();
       updateFx(1);render();advance(.1);render();
       check(e.hit===1&&(G.hp<stats.maxHp)===(mode==="hit"),id+" "+mode);

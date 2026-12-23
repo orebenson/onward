@@ -323,7 +323,7 @@ anatomy={
  'reef_widow':{'mantle','face','shoulder','wrist','hook','hip0','hip1','hip2','hip3','leg0','leg1','leg2','leg3'},
  'astral_ram':{'hind','fore','back','front','hind_hock','fore_hock','back_hock','front_hock','ear','tail','hump','head','neck','jaw','horn','far_horn','ruff'},
  'coil_archer':{'coils','torso','hood','bow','draw','elbow','fingers','upper','lower','arrow','cord_upper','cord_lower'},
- 'root_ox':{'hind','fore','hump','head'},
+ 'root_ox':{'tuft','tail','crest','trunk','shoulder','shoulder_far','neck','jaw','head','horn','horn_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'quarry_guard':{'boot_far','boot_near','helm','breast','gauntlet','elbow','arm_far','pick','grip_near','grip_far'},
  'bell_knight':{'boot_far','boot_near','helm','breast','gauntlet','lance','grip','clapper','arm_far','fist','visor'},
  'bandit_bruiser':{'sack','arm_far','club','hand_far','boot_far','boot_near','torso','scarf','beard','head','pot','arm_near','lid','wheel','vambrace_near'},
