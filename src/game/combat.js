@@ -457,7 +457,7 @@ const ROAD_PER_FOE=4.5,ROAD_XP_MAX=3,ROAD_FOES=20; // metres per foe that pay pl
 function roadXp(e){
   if(practice)return 1;
   const walked=G.dist-G.roadFrom;G.roadFrom=G.dist;
-  if(e.boss||G.dist<OPENING.end)return 1; // the opening has its own pace
+  if(e.boss||G.dist<OPENING.end||!regionPool()||S.rank.n)return 1; // the opening, the World boss chapter and the ranks have their own pace
   if(walked>=0)G.road=(G.road??ROAD_PER_FOE)+(walked-(G.road??ROAD_PER_FOE))/ROAD_FOES; // less than 0: a death set the hero back
   return clamp((G.road??ROAD_PER_FOE)/ROAD_PER_FOE,1,ROAD_XP_MAX);
 }

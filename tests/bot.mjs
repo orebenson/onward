@@ -806,6 +806,22 @@ function moveOrder() {
   return {locked:locked().length, scroll:at};
 }
 
+// BUG-28: foes pay plain XP at a long weapon's pace, more after a longer walk, and never less.
+function roadPay() {
+  const {check} = bot, foe = {boss:false}, near = (a,b)=>Math.abs(a-b)<.01;
+  const pace = (from, gap, n=200) => {let pay;G.dist=G.roadFrom=from;G.road=undefined;for(let i=0;i<n;i++){G.dist+=gap;pay=roadXp(foe)}return pay};
+  const at = OPENING.end+500, R = ROAD_PER_FOE, got = {plain:pace(at,R),dense:pace(at,R/2),double:pace(at,2*R),huge:pace(at,20*R,50)};
+  check(near(got.plain,1)&&near(got.dense,1)&&near(got.double,2)&&got.huge===ROAD_XP_MAX, "Pay "+JSON.stringify(got));
+  pace(at,2*R);
+  G.dist -= 250; // a death
+  check(near(roadXp(foe),2), "A death changed the pay");
+  G.dist += 2*R;
+  check(roadXp({boss:true})===1&&near(roadXp(foe),(2*R+(0-2*R)/ROAD_FOES)/R), "A boss is paid for the road, or leaves its walk to the next foe");
+  check(pace(0,2*R,20)===1&&pace(CHAPTER_ROAD+100,2*R,20)===1, "Paid outside the regions");
+  S.rank.n=1;check(pace(at,2*R,20)===1, "Paid in a rank");
+  return got;
+}
+
 function levelup() {
   const {check} = bot;
   const need = xpNeed(1), pts = free();
@@ -5527,6 +5543,7 @@ const cases = {
   dodgeCue,
   contactClock,
   regionStats:regionStatsCheck,
+  roadPay,
   regionEffects,
   regionBosses,
   regionFoes,
