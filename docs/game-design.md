@@ -29,6 +29,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Regions.** A region is 2–3 areas of about 1 km each, one tier and one clear faction, with about 6 normal enemy types. Stats stay the same across a region. Later areas bring tougher types and new mixes. A few weak older enemies may return as one-hit fodder.
 - **Bosses are the walls.** Normal enemies step up gently between regions. Each region has themed mini-bosses and a gate boss that takes a few tries (2–5) through respec, gear or a few levels.
 - **Death** sets the hero back 200 m (owner, 2026-12-23). Replaying it gives XP.
+- **Health regen** (owner, 2026-12-23; GAME-11): Recovery becomes a slow, balanced regen that also works mid-fight, faster while walking. No new skill. Its rates are not set yet.
 - **Strong builds** may one-hit a region. That is a reward, not a fault.
 - **Buffs** are elite spice only, never the difficulty curve.
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
