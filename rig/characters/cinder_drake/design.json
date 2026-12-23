@@ -1,0 +1,177 @@
+{
+  "source": "35be59f155b3ce449fe99a8ebddbdcc5d712ee5e8a7c0dd8f39d9606cb178c98",
+  "framing": {
+    "scale": 4.6,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        10.2,
+        9.2,
+        209.8,
+        188.8
+      ],
+      "bar": [
+        110,
+        1
+      ],
+      "hit": [
+        167,
+        179
+      ],
+      "strike": [
+        192,
+        190
+      ],
+      "mouth": [
+        189,
+        126
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "4cbe3602cc1ce6c39b6523764e85a63c79737c23989b65086e68db7ee73d3373",
+      "result": "pass",
+      "notes": "Spiked fan sail, torn tail blade, an open gap between sail and horn, a long low skull and four separate legs."
+    },
+    "greyscale": {
+      "render": "b7bdb303c9623af804ee5b892c3cfbd4e5d35f42148b2293b714f18876be1bac",
+      "result": "pass",
+      "notes": "Pale ribs and plates stand off mid-grey hide. The sail steps from light root to dark upper panel, and the far legs sit back in shade."
+    },
+    "full": {
+      "render": "965250ae188aee12ad1b1f10d993cba3ad6ed94e3224792ef3ce5dc882732faa",
+      "result": "pass",
+      "notes": "A slung four-legged drake under a fan of five jointed ribs. Ash plates lap the spine, thigh and brow, amber plates lap the chest, and a hot slit sits in each front rib."
+    },
+    "phone": {
+      "render": "f9937cd3bd8291bebd2b29387407fd3d71abed2477fea03742cdeedcd4125943",
+      "result": "pass",
+      "notes": "The five ribs, orange sail root, hooked horn, yellow eye and amber chest all stay separate at 96 px. The hot slits read as short yellow lines."
+    },
+    "before-after": {
+      "render": "2588ee55922ca778d659383e3655f780535aea9c4ecd8c29811afbeb8b947da6",
+      "result": "pass",
+      "notes": "The big-headed red drake with one solid sail becomes a long quadruped with separate ribs, panels, neck plates and jaws."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "Five rib spikes joined by scooped membrane, where the donor has ragged feathers"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Long level skull with raked horns and no tusks"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Four short bent legs with daylight between them"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Each rib overlaps the panel behind it and carries a hot slit set into the bone"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Spine plates lap over the hinges where the ribs enter the back"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Amber chest plates overlap downwards with a glowing vent between them"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Upper fangs close over a separate lower jaw with its own plate"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Light ribs in front, the panel behind them and a dark fold between"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C3",
+          "what": "The far foreleg falls into shade behind the chest and near leg"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Thin membrane with scooped edges and flat bands of colour between ribs"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Faceted ash plates with a chipped point and a bright upper edge on the smooth thigh"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Eye, horn and split jaw lead along plated neck to the shoulder"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The skull and jaw point right, clear of the body, with the yellow eye the brightest mark on the head"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Separate ribs, panels and hot slits replace one flat sail"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Plated shins and clawed feet replace two plain stumps"
+        },
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Lapped amber plates replace a flat chest patch"
+        }
+      ]
+    }
+  }
+}
