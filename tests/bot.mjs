@@ -5150,7 +5150,9 @@ async function regions(page,base){
     const all=runs.filter(r=>r.name===name&&(r.sweep??"1x1")===sweep),ats=[...new Set(all.flatMap(r=>r.bosses.map(f=>f.at)))];
     return [name+" "+sweep,Object.fromEntries(ats.map(at=>{
       const met=all.map(r=>r.bosses.filter(f=>f.at===at)).filter(f=>f.length),won=met.filter(f=>f.some(x=>x.won));
-      return [at,{runs:met.length,firstTry:met.filter(f=>f[0].won).length,beaten:won.length,tries:mid(won.map(f=>f.findIndex(x=>x.won)+1))}];
+      return [at,{runs:met.length,firstTry:met.filter(f=>f[0].won).length,beaten:won.length,tries:mid(won.map(f=>f.findIndex(x=>x.won)+1)),
+        // Per hero, because a median hides the stuck ones; a minus is that many tries without a win.
+        each:met.map(f=>f.findIndex(x=>x.won)+1||-f.length).join()}];
     }))];
   })));
   return Object.fromEntries(names.map(name=>{
