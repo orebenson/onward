@@ -53,7 +53,6 @@ Full wording is in [Open](game-design.md#open). Ask when the ticket comes up.
 |---|---|
 | Is "Skullpike Camp" the right name for the new goblin area (14)? | Nothing |
 | Which bigger creature workflow changes to make. Recommended: two agents per creature, then a shared capture tool and one pose player ([options](plans/enemy-art.md#what-the-pilots-cost-flow-01)) | Nothing. Best settled before the next creature ticket (ART-12) |
-| Abyssal One, the 35 km World boss, is easy for a human-like hero, and harder numbers shut out heroes who never dodge. Keep it, accept that, or let World bosses weaken after each loss? Recommended: keep it until a hands-on playtest | BUG-37 |
 | Reference track: what you like about it | Nothing. Final listening is MUS-05 |
 
 ## Known issues

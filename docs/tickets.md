@@ -65,7 +65,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-37 | P4 | Open | BUG-36 | Opus | Settle Abyssal One (35 km), which `person` beats first time in every fight (found in BUG-36; priority proposed by the agent). Fixed numbers cannot do it ([numbers](plans/region-rework.md#world-bosses-again)), so first ask the owner the [open question](game-design.md#open). Eternal King also still trapped `person` in 1 of 36 fights in one run. Proof: what the owner picks, shown with `person`, `half` and `mash` from saved heroes with `REGION_REPEATS=3`. |
+| BUG-37 | P4 | Open | BUG-36 | Opus | Settle Abyssal One (35 km), which `person` beats first time in every fight (found in BUG-36; priority proposed by the agent). Fixed numbers cannot do it ([numbers](plans/region-rework.md#world-bosses-again)), so the owner [decided](game-design.md#regions-and-fixed-enemy-stats) (2026-12-23): make it harder, keep fixed stats, and accept that a hero who never dodges cannot pass. Eternal King also still trapped `person` in 1 of 36 fights in one run. Proof: `person` needs a median of about 2 tries, shown with `person`, `half` and `mash` from saved heroes with `REGION_REPEATS=3`. |
 
 ## Dungeon music queue
 

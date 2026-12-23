@@ -33,6 +33,7 @@ Five blocks are playable from 25.5 to 35 km. Three World blocks, the finale and 
 - **Strong builds** may one-hit a region. That is a reward, not a fault.
 - **Buffs** are elite spice only, never the difficulty curve.
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last shipped one at 35 km. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
+- **Abyssal One (owner, 2026-12-23, BUG-37).** Make it harder and keep fixed stats. A hero who dodges should need about 2 tries; one who never dodges cannot pass it.
 - **After the chapter** the road loops in ranks (for example Veteran, Ancient). Each rank adds a tint and one region-wide buff. The World bosses return in every rank. Ranks replace the separate endless cycles (R10).
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
@@ -437,7 +438,6 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 
 **Region rework** (see the [plan](plans/region-rework.md#region-rework-plan))
 
-- [ ] **Abyssal One (BUG-37).** With fixed stats it is either easy for a human-like hero or unbeatable for one who never dodges. Keep it easy, let heroes who never dodge fail there, or let a World boss weaken a little after each loss? The last would be an exception to fixed stats. Recommended: keep it easy until a hands-on playtest.
 - [x] **1. Chapters against regions.** Settled 2026-12-22: the chapter moves to after region 9, and ranks replace R10. See [regions](#regions-and-fixed-enemy-stats).
 - [x] **4. Art pause.** Settled 2026-12-22: nothing is paused. Art runs at its ticket priority.
 - [ ] **8. Gear perks and trials.** Second Breath and Brace were measured against the old curve, as was the equipment audit. Re-measure after REG-04 or keep the results?
