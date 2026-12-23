@@ -1,4 +1,5 @@
-// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss]
+// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] [--baseline]
+// --baseline rules a cyan line just under the ground every foot stands on, for the flat-bottom proof.
 // Chapter bosses show every phase, warning, hurt flash and defeat. Others show one attack, stagger and defeat.
 // It plays the real game through a temporary copy of the bot runner, so it needs whatever tests/bot.mjs needs, plus Pillow.
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -6,8 +7,9 @@ import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
-const argv = process.argv.slice(2), boss = argv.includes("--boss"), [id, out, metres] = argv.filter(a => a !== "--boss");
-if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss]");
+const argv = process.argv.slice(2), boss = argv.includes("--boss"), baseline = argv.includes("--baseline");
+const [id, out, metres] = argv.filter(a => !a.startsWith("--"));
+if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss] [--baseline]");
 const root = new URL("../../", import.meta.url), rig = JSON.parse(readFileSync(new URL(`rig/characters/${id}/rig.json`, root)));
 
 async function capture(a) {
@@ -18,6 +20,10 @@ async function capture(a) {
     Object.assign(G, {fx: [], parts: [], floats: [], shake: 0, bossCard: null, impactFrame: null, flash: 0});draw();
     const o = document.createElement("canvas"), b = o.getContext("2d");
     o.width = 390;o.height = 390 * cv.height / cv.width;b.drawImage(cv, 0, 0, o.width, o.height);
+    if (a.baseline) { // the camera zooms and pulls back around the lane, so follow both
+      const z = G.zoom > .002 ? G.zy + (1 + G.zoom) * (GY - G.zy) : GY;
+      b.fillStyle = "#0ff";b.fillRect(0, Math.ceil((GY + (z - GY) / (1 + G.pullback)) * o.width / VIEW_W), o.width, 1);
+    }
     b.fillStyle = "#fff";b.font = "14px sans-serif";b.fillText(label, 8, o.height - 8);frames.push(o.toDataURL());
   };
   const until = (e, at) => {while (e.atk && e.atk < at - 1e-6) {
@@ -56,7 +62,7 @@ try {
     if (!bot.includes(from)) throw Error("tests/bot.mjs changed, update capture.mjs: " + from);
     bot = bot.replace(from, () => to);
   };
-  const args = {id, boss, chapter: rig.combat.chapter || null, dist: +(metres || rig.combat.unlock || 1000)};
+  const args = {id, boss, baseline, chapter: rig.combat.chapter || null, dist: +(metres || rig.combat.unlock || 1000)};
   put("for (const name of Object.keys(bosses))", `${capture}\ncases.capture=capture;bosses.capture=${JSON.stringify(args)};\nfor (const name of [])`);
   put('new URL("../", import.meta.url)', `new URL(${JSON.stringify(root.href)})`);
   put("console.log(JSON.stringify({name, seed", `if(metrics)writeFileSync(${JSON.stringify(join(dir, "frames.json"))},JSON.stringify(metrics));metrics=0;console.log(JSON.stringify({name, seed`);

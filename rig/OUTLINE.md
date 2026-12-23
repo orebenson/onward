@@ -53,7 +53,7 @@ Apply this to the outer edges of the head, hair, eyes, clothing, hands, boots, g
 2. Inspect at least four evenly distributed clean cross-sections where the geometry permits. Every eligible sample must be 12–16 pixels inclusive. Record the part name, minimum, median, maximum and any unmeasurable areas. An obscured or low-contrast boundary requires a manual check. Never pass a part solely from the average across the character.
 3. Compare both hands, each hand against its sleeve, sleeves against torso, boots against hem, and blade against guard. Aim for 14 throughout. Correct visible jumps even when individual samples lie at opposite ends of the band. Use the same visual weight for armed, unarmed and unequipped poses.
 4. Place the template and new character side by side on the same baseline at identical logical scale, then inspect at 4×. Keep extra room for long weapons. Review the exact hand silhouette, right-facing eye perspective, and weapon behind the body. No fingers, thumbs or knuckle marks. Check all expression states.
-5. Include side-by-side comparisons with each new character. Report any deviations explicitly. Geometry validation alone does not certify outline thickness.
+5. Include side-by-side comparisons with each new character. Enemies also need the [flat-bottom check](AGENTS.md#flat-bottoms). Report any deviations explicitly. Geometry validation alone does not certify outline thickness.
 
 ## Materials and comparison layout
 

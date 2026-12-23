@@ -117,6 +117,24 @@ Most of the cost of ART-03 to 05 was a large context carried through many small 
 6. **Then animate**, using [keyed poses](#keyed-poses) as data where they can express the motion. Read only the game code the motion touches.
 7. **Test in order**: the scenarios for this creature while working, then merge main, then `node tools/test_all.mjs --changed <scenario>`. Do not run the full suite. Wait for slow runs with `tools/wait.sh`, as the [token budget](../AGENTS.md#token-budget) explains.
 
+### Flat bottoms
+
+Every new or reworked enemy and boss owes [flat-bottom proof](../docs/plans/flat-bottoms.md#rework-proof), checked by eye. No automated check is trusted: [ART-76 measured one](../docs/plans/flat-bottoms.md#planted-span-check--art-76) and it cannot tell a pad from a tangent, slope or lifted foot.
+
+1. From the repository root, run `node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] --baseline`. The cyan line lies just under the ground. Add the full reveal where focus hides the base.
+2. In every frame, enlarge the base and follow each planted foot, root, coil or pad. For a flyer, compare its lower silhouette with the line, which stays parallel at hover height. Ignore weapons and shadows.
+3. Pass each support only if a straight span runs along the line with no daylight under it. Rounded corners and 1 px of raster steps are fine.
+
+![Passing and failing bases](../docs/plans/flat-examples.png)
+
+| Example | Result | What to see |
+|---|---|---|
+| Bronze Herald, Root Ox | Pass | Each sole runs straight along the line, with a gap between the feet. |
+| Coil Archer | Fail | The coil is an arc and touches only near its lowest point. |
+| Reef Widow | Fail | Legs end in points, most of them off the line. |
+| Thunder Golem | Fail | The bases sit at different heights and daylight shows under one. |
+| Fire Wisp | Fail | The hovering body ends in a curve, not a level edge. |
+
 ### Give it a region
 
 Every enemy and boss names its region, 1 to 9, as `"region"` in its `combat` profile. World boss chapter rigs have `chapter` instead. Follow [the steps in the region plan](../docs/plans/region-rework.md#give-a-new-enemy-or-boss-its-region): theme fit, roster slot, pool or boss schedule, and `held`. `node tests/bot.mjs smoke` fails on an enemy with no region or in another region's list.

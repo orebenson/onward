@@ -28,7 +28,7 @@ Use Python 3.10+ with Pillow. Run these from `rig/`. New creatures draw with `to
 | `python tools/assemble.py samurai wide armour=crescent_samurai` | Writes one pose to `pose.png`. Accepts an expression, any slot (`head=samurai`, `helmet=jade_ranger`) and `state=unarmed` or `state=unequipped` |
 | `python tools/outline.py fill.png outlined.png` | Adds the standard 14 px inward stroke to a new cutout painted to its edges, without changing alpha. Never use it on outlined art, closed lids, hand fills or fine internal marks |
 | `python tools/draft.py frost_wyrm /tmp/draft` | Runs the creature's `source/build.py`, inspects it and prints the gate figures per view. `--record notes.json` writes `design.json` from what you saw in the images. `--renew` keeps the saved record when only a hash moved |
-| `node tools/capture.mjs frost_wyrm /tmp/fight.png [metres] [--boss]` | Phone sheet from the real game. Chapter bosses show every phase, warning, hurt flash and defeat, others one attack, stagger and defeat |
+| `node tools/capture.mjs frost_wyrm /tmp/fight.png [metres] [--boss] [--baseline]` | Phone sheet from the real game. Chapter bosses show every phase, warning, hurt flash and defeat, others one attack, stagger and defeat. `--baseline` adds the ground line for the [flat-bottom check](AGENTS.md#flat-bottoms). |
 | `python tools/boss_poses.py` | Writes the boss motion sheet. Run it after assembling |
 
 `lineup.png` (all active characters) and `boss-poses.png` are contact sheets for looking at. They are not committed, so build them when you need them.
