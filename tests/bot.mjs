@@ -5174,9 +5174,9 @@ function regionStatsCheck(){
   }
   same("ghoul",[CHAPTER_ROAD+(CHAPTER_BLOCKS-1)*CHAPTER_BLOCK,CHAPTER_ROAD+90000]); // the last row holds for good
   for(const [key,id] of Object.entries(CHAPTER_RIGS)){
-    const p=m.combat[id],row=chapterRow(p.unlock-1),slot=(p.unlock-CHAPTER_START)/500,tier=key[0]==="W"?REGION_GATE:REGION_MINI;
+    const p=m.combat[id],row=chapterRow(p.unlock-1),slot=(p.unlock-CHAPTER_START)/500,tier=key[0]==="W"?REGION_GATE:REGION_MINI,[hp,dmg]=WORLD_TUNE[key]??[1,1];
     check(chapterEncounter({cycle:0,slot})===key,id+" unlock distance");
-    check(same(id,[p.unlock,p.unlock+3],true).startsWith([row.hp*p.health*tier[0],row.dmg*p.power*tier[1]].map(Math.round).join()+","),"Chapter boss "+id);
+    check(same(id,[p.unlock,p.unlock+3],true).startsWith([row.hp*hp*p.health*tier[0],row.dmg*dmg*p.power*tier[1]].map(Math.round).join()+","),"Chapter boss "+id);
   }
   return {rows,bosses,seam:{last,first},chapter};
 }

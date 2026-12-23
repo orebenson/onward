@@ -229,6 +229,8 @@ function chapterRow(at){
   const n=Math.min(CHAPTER_BLOCKS-1,Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK));
   return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n]));
 }
+// World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31). First road only, ranks keep the plain gate.
+const WORLD_TUNE={W1:[.5,6],W2:[.8,6],W3:[.7,6.5],W4:[.55,7],W5:[.7,9]};
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
 const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins
 // Fixed [health, damage, XP] of a type at a distance. kind is "boss", "large" or nothing.
@@ -237,7 +239,7 @@ function regionStats(id,p,at,kind){
   if(boss&&OPENING.bosses[Math.floor(at/500)*500])return OPENING.bosses[Math.floor(at/500)*500];
   if(boss)at=Math.floor(at/500)*500-1; // the boss on a boundary closes the region behind it
   const here=REGIONS.findIndex(r=>at<r.end),times=(v,m)=>[v[0]*p.health*m[0],v[1]*p.power*m[1],v[2]*p.health*m[2]];
-  if(inChapter(at)){const row=chapterRow(at);return times([row.hp,row.dmg,row.xp],tier)}
+  if(inChapter(at)){const row=chapterRow(at),[hp,dmg]=boss&&WORLD_TUNE[p.chapter]||[1,1];return times([row.hp*hp,row.dmg*dmg,row.xp],tier)}
   if(!boss&&OPENING.foes[id])return OPENING.foes[id];
   if(early&&kind)return boss?OPENING.bosses[500]:OPENING.large;
   const home=REGIONS.findIndex(r=>r.foes.includes(id)),row=REGIONS[home<0?here:Math.min(here,home)];
