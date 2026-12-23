@@ -2794,7 +2794,7 @@ async function greater(){
       if(id==="cinder_drake"){ // ART-09: the soles stay down, the fan shuts and opens, the light runs to the muzzle and the cone leaves the drawn mouth
         const rig=RIG.chars[id],strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),at=(bone,x,y,beat)=>RigDetail.point(rig,bone,[x,y],strike(beat));
         check(G.fx.some(f=>f.k==="breath"),"No breath");
-        for(let beat=0;beat<=2;beat+=.05)for(const foot of ["hind","back","fore","front"])for(const dx of [-12,18]){
+        for(let beat=0;beat<=2;beat+=.05)for(const foot of ["hind","back","fore","front"])for(const dx of [-10,15]){
           const x=rig.bones["foot_"+foot][0]+dx,sole=at("foot_"+foot,x,188,beat);
           check(Math.hypot(sole[0]-x,sole[1]-188)<.8,"Sliding drake foot "+[foot,beat,sole]);
         }

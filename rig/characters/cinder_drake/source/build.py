@@ -66,7 +66,7 @@ for i, (a, b) in enumerate(RIBS):
 
 # ---- Legs: every chain starts at a planted foot ----
 LEGS = {  # hip, knee, ankle
-    'back': ((94, 124), (106, 150), (92, 170)), 'front': ((148, 122), (164, 146), (160, 171)),
+    'back': ((94, 124), (105, 150), (89, 170)), 'front': ((148, 122), (164, 146), (160, 171)),
     'hind': ((62, 124), (76, 150), (54, 170)), 'fore': ((124, 124), (113, 149), (124, 171)),
 }
 for k, (hip, knee, ankle) in LEGS.items():
@@ -75,10 +75,10 @@ for k, (hip, knee, ankle) in LEGS.items():
     x, y = ankle
     skin, plate, nail = (hide, ash, horn) if near else (far_hide, far_ash, far_ash)
     p = part('foot_'+k, x, y)
-    p.cel(cat([(x-13, SOLE, 1), (x-12, 177), (x-7, y-6), (x+7, y-6), (x+17, 176), (x+20, SOLE, 1)]), skin, 2.4, 2.4, 3.1)
+    p.cel(cat([(x-11, SOLE, 1), (x-11, 177), (x-7, y-6), (x+7, y-6), (x+14, 176), (x+16, SOLE, 1)]), skin, 2.4, 2.4, 3.1)
     # Three hooked claws share the pad's straight underside.
-    for cx in (x-3, x+8, x+19):
-        p.cel(cat([(cx-5, SOLE, 1), (cx-4, 179), (cx+1, 177), (cx+6, SOLE, 1)]), nail, 1.6, 1.7, 2.5)
+    for cx in (x-4, x+5, x+14):
+        p.cel(cat([(cx-4, SOLE, 1), (cx-4, 179), (cx, 177), (cx+4, SOLE, 1)]), nail, 1.6, 1.7, 2.5)
     p = part('shin_'+k, x, y, 'foot_'+k)
     p.cel(tube([ankle, ((x+knee[0])/2-(2 if rear else 0), (y+knee[1])/2), knee], [16, 16, 20] if near else [15, 14, 18]), skin, 2.8, 2.4, 3.2)
     scute(p, (x+7, y-12), (x-7, y+6), 15, plate)

@@ -1,5 +1,5 @@
 {
-  "source": "35be59f155b3ce449fe99a8ebddbdcc5d712ee5e8a7c0dd8f39d9606cb178c98",
+  "source": "eb3441401bbe8bda1cef65e3e6f1dc0efbd0f2ceea80ef9bca4374bf5d9a724d",
   "framing": {
     "scale": 4.6,
     "height": null,
@@ -40,27 +40,27 @@
   },
   "views": {
     "silhouette": {
-      "render": "4cbe3602cc1ce6c39b6523764e85a63c79737c23989b65086e68db7ee73d3373",
+      "render": "c4f0630ba1ecead6e39aa493ad896f9de70fa344e281d86312a42d3b3d3dec0f",
       "result": "pass",
       "notes": "Spiked fan sail, torn tail blade, an open gap between sail and horn, a long low skull and four separate legs."
     },
     "greyscale": {
-      "render": "b7bdb303c9623af804ee5b892c3cfbd4e5d35f42148b2293b714f18876be1bac",
+      "render": "f02e6ef02245c53ecd15c8f31210d9a0d342e9aa858ca328715d1df8a2a5eb3b",
       "result": "pass",
       "notes": "Pale ribs and plates stand off mid-grey hide. The sail steps from light root to dark upper panel, and the far legs sit back in shade."
     },
     "full": {
-      "render": "965250ae188aee12ad1b1f10d993cba3ad6ed94e3224792ef3ce5dc882732faa",
+      "render": "81a585ddae5230b8c0ab41d4f03cc14b505b0277657e2e8fdb0d1e921d7bac04",
       "result": "pass",
       "notes": "A slung four-legged drake under a fan of five jointed ribs. Ash plates lap the spine, thigh and brow, amber plates lap the chest, and a hot slit sits in each front rib."
     },
     "phone": {
-      "render": "f9937cd3bd8291bebd2b29387407fd3d71abed2477fea03742cdeedcd4125943",
+      "render": "0103ca874f0fbfc2ba27c48f588a7ccea3e9a393f790bdb61039ecff1d545f17",
       "result": "pass",
       "notes": "The five ribs, orange sail root, hooked horn, yellow eye and amber chest all stay separate at 96 px. The hot slits read as short yellow lines."
     },
     "before-after": {
-      "render": "2588ee55922ca778d659383e3655f780535aea9c4ecd8c29811afbeb8b947da6",
+      "render": "8e74e468dbef96bec367f3b26936359d3d8e427f5ec0318ab2e09854893183f3",
       "result": "pass",
       "notes": "The big-headed red drake with one solid sail becomes a long quadruped with separate ribs, panels, neck plates and jaws."
     }
