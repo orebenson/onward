@@ -96,7 +96,7 @@ p.cel(tube([(102, 104), (124, 92), (146, 70)], [29, 26, 23]), ivory, 5, 3, 3.6)
 for k in range(3):
     x, y = 119+k*8, 97-k*8
     p.ln([(x-8, y-9), (x+1, y-1), (x+7, y+9)], shell[0] if k % 2 else INK, 2.6)
-p = joint('forearm', 146, 70, 'arm')
+p = joint('elbow', 146, 70, 'arm')
 p.cel(tube([(146, 70), (163, 62), (180, 77)], [25, 24, 21]), ivory, 5, 3, 3.6)
 p.ln([(152, 72), (163, 68), (174, 76)], shell[0], 2.6)
 p.ln([(156, 78), (163, 75), (170, 80)], shell[0], 2.4)
@@ -138,7 +138,7 @@ p.cel(tube([(154, 108), (138, 122), (133, 142)], [19, 16, 12]), ivory, 4, 2.6, 3
 p.ln([(135, 120), (141, 125), (145, 131)], INK, 2.2)
 p.cel(tube([(128, 135), (134, 137), (140, 139)], [6, 6, 6]), gold, 1.8, 1.4, 2.6)
 
-p = joint('palm', 179, 76, 'forearm')
+p = joint('palm', 179, 76, 'elbow')
 p.cel(cat([(163, 74), (194, 72), (211, 86), (215, 108), (211, 134), (196, 143), (179, 145), (160, 143), (146, 132), (143, 108), (148, 86)]), ivory, 5, 3, 3.8)
 p.cel(circle(CX, CY, 33.4), gold, 2, 1.6, 2.4)
 p.fill(circle(CX, CY, 31.4), void)
@@ -268,7 +268,7 @@ def fine(p):
 
 
 order = ['halo', 'mantle', 'foot', 'knee', 'torso', 'neck', 'antler', 'head', 'arm', 'thumb', *(f'{k}_{i}' for i in range(4) for k in ('finger', 'tip')),
-         'forearm', 'palm', 'seed', 'husk', *('seal_'+n for n in SEALS), 'pauldron']
+         'elbow', 'palm', 'seed', 'husk', *('seal_'+n for n in SEALS), 'pauldron']
 rig_file = root / 'rig.json'
 if not rig_file.exists():
     rig_file.write_text('{"id":"first_being"}')

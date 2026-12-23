@@ -87,6 +87,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `threadCutter` checks the L5 and Whirlwind gates, two arcs per foe at rank 1 and 5, a single stagger credit, an empty cast and respec.
 - `rootChoir` checks the W3 and Recovery gates, three healing pulses, the max HP clamp, recast refresh, death and respec.
 - `worldFive` walks the Abyssal One's three phases, checks ink in flight resolves once through the limb swap and the whirlpool never moves the hero.
+- `worldNine` plays the First Being's three phases on the ground and in flight, checks the hand, the chord and the false lift, a harmless reveal and one victory per slot.
 - `worldFour` plays the Eternal King's three phases in normal and reduced effects and checks the false lift deals no damage, spends no dodge and never shows the live cue.
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
 - `idolTide` dodges every Drowned Idol beat and checks the ground line, hero footing and stage focus never move.

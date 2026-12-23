@@ -4570,6 +4570,85 @@ async function trollRecovery(){
   return {gaps};
 }
 
+async function worldNine(){
+  const {check}=bot;
+  await Promise.all(["reef_hook","thorn_spear"].map(rigLoad));
+  const id="first_being",phases=RIG.chars[id].colossal,rig=RIG.chars[id];
+  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"On the road before R9");
+  const views=[],voices=[],cues=[["STOMP,QUAKE","FINGERFALL"],["FOCUS,RETURN","LENS FLARE"],["BACKSWING","CREATION,CREATION"]];
+  let feint=0,gap=0,slip=0;
+  const fight=()=>{const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);return e};
+  for(const reduced of [false,true])for(const [weapon,lift] of [["reef_hook",0],["thorn_spear",1]]){
+    reducedEffects=reduced;S.look.weapon=weapon;
+    Object.assign(G,{hx:HX,hs:"home",dist:36000,nextSpawn:Infinity,nextBoss:36500,hp:stats.maxHp,inv:0,lift,parts:[],shots:[]});
+    const e=fight(),plane=partImpact(e).x;
+    for(const [i,phase] of phases.entries()){
+      e.hp=e.maxHp*phase.at;updateColossal(e);updateFx(1);
+      check(e.phase===i+1&&!e.atk&&G.enemies.length===1,"Phase "+i);
+      check(Math.abs(partImpact(e).x-plane)<.01&&Math.abs(partImpact(e).y-GY+60)<.01,"Shifted contact");
+      check(e.x-foeFront(e)<=HX+heroReach(e)-foeFront(e),"Exposed part out of reach");
+      for(let j=0;j<2;j++){
+        const play=sfx;sfx=(k,n)=>{if(k==="chord")voices.push(n)};
+        try{e.cycle=j;beginAttack(e)}finally{sfx=play}
+        check(e.hits.length===e.warnings.length&&e.breakable===!!j&&e.warnings.join()===cues[i][j],"Cue "+e.warnings);
+        if(e.hits[1])check(e.hits[1]-e.hits[0]>=1,"Dodge windows overlap");
+        // The open hand reaches the hero on every beat and its fingertips return to the road.
+        const calm=reducedEffects;reducedEffects=true;e.hurt=0;
+        const bone=rig.stage.contact[phase.point],at=rig.points[phase.point];
+        const drawn=(t,b,q)=>RigDetail.point(rig,b,q,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+        for(const t of e.hits){
+          const [x,y]=drawn(t,bone,at),target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+          slip=Math.max(slip,Math.abs(x-target));
+          check(Math.abs(x-target)<3&&Math.abs(y-at[1])<.3,"Blow off the hero "+[weapon,phase.point,e.warnings,x,y,target]);
+        }
+        for(const [n,q] of [[0,[146,188]],[1,[166,188]],[2,[187,188]],[3,[208,188]]])
+          check(Math.abs(drawn(e.end,"tip_"+n,q)[1]-188)<.05,"Fingertip left the road "+n);
+        reducedEffects=calm;
+        for(const [n,at] of e.hits.entries()){
+          if(e.warnings[n]==="BACKSWING"){
+            const sounds=[],play=sfx,hp=G.hp;sfx=k=>sounds.push(k);
+            try{while(e.atk<at-.3){updateEnemy(e,1/30,0,null);feint=Math.max(feint,kingFeint(e))}}finally{sfx=play}
+            check(feint>.9&&G.hp===hp&&!sounds.length,"Feint "+feint+sounds);
+          }
+          e.atk=Math.max(e.atk,at-.06);render();
+          if(j&&!lift){heroHit(e,2);check(!e.atk,"Interrupt");break}
+          G.hs="dodge";G.inv=.2;G.dodged=false;const hp=G.hp;
+          updateEnemy(e,.07,0,null);check(G.dodged&&G.hp===hp,"Missed dodge "+e.warnings[n]);
+          G.hs="home";G.inv=0;
+        }
+        while(e.atk)updateEnemy(e,.05,0,null);
+      }
+    }
+    // A killing blow straight from phase one, in the middle of a cast, still ends the fight once.
+    const f=lift?fight():e;
+    beginAttack(f);f.atk=f.hits[0]-.05;f.hp=-1;killEnemy(f);const hp=G.hp;
+    let dawns=0;const dawn=drawDawn;drawDawn=(c,x)=>{dawns++;return dawn(c,x)};
+    try{updateEnemy(f,1,0,null);updateFx(1);(bot.draw||render)()}finally{drawDawn=dawn}
+    check(G.hp===hp&&!f.atk&&G.pullback>1&&dawns,"Unsafe reveal "+[G.hp,hp,f.atk,G.pullback,dawns]);
+    const key=stageJoints(Object.assign(f,{revealTime:REVEAL_T}));
+    for(const k in key)if(k.startsWith("seal_"))check(key[k][3]<-.9,"Seal still lit "+k);
+    f.revealTime=0;views.push(G.pullback);
+    while(G.reveal){update(.03);check(G.hp>=hp,"Reveal hurt")}
+    check(!G.enemies.length,"Boss outlived its reveal");
+  }
+  reducedEffects=false;S.look.weapon="samurai";G.lift=0;
+  check(voices.slice(0,6).join()==="1,2,3,4,5,6"&&Math.max(...voices)<=8,"Chord "+voices);
+  // One victory per slot, also when the game is resumed during the reveal, and a later meeting is a plain fight.
+  const wins=[],was=structuredClone(S.chapter);
+  for(const at of [36500,37000]){
+    G.dist=at;check(beginChapterSlot(at),"Slot refused");
+    const n=S.chapter.cleared+(S.rank.n?S.rank.slot:0),e=fight();
+    e.chapterAt=at;e.chapterKey="W9";e.hp=-1;killEnemy(e);
+    const again=fight();again.chapterAt=at;again.chapterKey="W9";again.hp=-1;G.reveal=null;killEnemy(again); // the resumed copy
+    check(!again.dead&&!G.reveal,"Resume won twice");
+    wins.push(S.chapter.cleared+(S.rank.n?S.rank.slot:0)-n);
+    G.enemies=[];
+  }
+  Object.assign(S.chapter,was);
+  check(wins.join()==="1,1","Victories "+wins);
+  return {views,feint,slip,voices:voices.slice(0,8)};
+}
+
 async function worldFive(){
   const {check}=bot;
   await rigLoad("runic_ascendant");
@@ -5848,6 +5927,7 @@ const cases = {
   dawnShield,
   deepCurrent,
   worldFive,
+  worldNine,
   moonEclipse,
   sphinxFeint,
   abyssFoes,

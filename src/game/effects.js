@@ -853,7 +853,7 @@ function drawChapterTell(c,e){
   if(staged(e)&&e.p.chapter!=="W5"){
     if(e.atk)drawStageStrike(c,e);
     // Phase two of these adds its tide, decree rings or burning fault beside the drawn blow.
-    if(!["L8","W4","W3"].includes(e.p.chapter)||e.phase!==2){c.restore();return}
+    if(e.p.chapter!=="W9"&&(!["L8","W4","W3"].includes(e.p.chapter)||e.phase!==2)){c.restore();return}
   }
   if(e.atk){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
@@ -893,6 +893,16 @@ function drawDrain(c,e){
   for(let x=0;x<=W;x+=20)c.lineTo(x,top+(reducedEffects?0:4*Math.sin(x*.08+G.t*6)));
   c.stroke();c.restore();
 }
+// Night lifts off the road as the First Being lets the world go, with the first light low on the horizon.
+function drawDawn(c,e){
+  const q=clamp(e.revealTime/REVEAL_T,0,1),k=cv.width/W,ground=c.getTransform().transformPoint(new DOMPoint(0,GY)).y/k;
+  c.save();c.setTransform(k,0,0,k,0,0);
+  c.fillStyle="rgba(14,10,44,"+.55*(1-q)**1.5+")";c.fillRect(0,0,W,H);
+  const g=c.createLinearGradient(0,ground,0,ground-300),a=.5*Math.sin(Math.PI*q);
+  g.addColorStop(0,"rgba(255,190,96,"+a+")");g.addColorStop(1,"rgba(255,150,120,0)");
+  c.fillStyle=g;c.fillRect(0,ground-300,W,300);
+  c.restore();
+}
 const HUD_CLEAR=96; // screen y below the boss bar and the attack cue at y 86
 function drawWorldStrike(c,e,move,q){
   const drop=clamp((q-.72)/.28,0,1)**2;
@@ -924,6 +934,25 @@ function drawWorldStrike(c,e,move,q){
         c.strokeStyle=i?"#4b2f86":"#7dffda";c.lineWidth=4;c.beginPath();
         c.ellipse(HX,GY-8,r,r*.2,0,(reducedEffects?0:G.t*3)+i,(reducedEffects?0:G.t*3)+i+TAU*.8);c.stroke()}
       ring("#7dffda");
+    }
+  }else if(e.p.chapter==="W9"){
+    // Lit seals glow in the order they joined the chord.
+    for(let i=0;i<litSeals(e);i++){
+      const bone="seal_"+["serpent","mountain","king","abyss","moon","sun","colossus","watcher"][i],s=stagePoint(e,bone,RIG.chars[e.rig].bones[bone]);
+      c.fillStyle="rgba(255,240,180,"+(.12+.2*q)+")";c.beginPath();c.arc(s.x,s.y,7*foeScale(e),0,TAU);c.fill();
+    }
+    if(move==="FOCUS"||move==="LENS FLARE"){
+      // The Watcher's stare: a thread of light that swells into the blow.
+      const a=stageContact(e),h=3+26*q*q;
+      for(const [w,col] of [[1,"rgba(255,170,70,"+(.2+.5*q)+")"],[.35,"rgba(255,248,214,"+(.3+.6*q)+")"]]){
+        c.fillStyle=col;c.beginPath();c.moveTo(a.x,a.y-3);c.lineTo(HX,GY-52-h*w);c.lineTo(HX,GY-52+h*w);c.lineTo(a.x,a.y+3);c.fill()}
+    }else if(move==="RETURN"){
+      // The Serpent's return: a green crescent that comes back from behind the hero.
+      c.strokeStyle="#8df898";c.lineWidth=4+7*q;c.lineCap="round";c.globalAlpha=.35+.6*q;
+      c.beginPath();c.arc(HX-150*(1-q),GY-52,46,Math.PI*.62,Math.PI*1.38);c.stroke();
+    }else if(move==="CREATION"){
+      const s=stageContact(e);c.lineWidth=4;c.strokeStyle="#8fe36a";
+      for(let i=0;i<3;i++){const r=(q+i/3)%1;c.globalAlpha=(1-r)*.8;c.beginPath();c.arc(s.x,s.y,20+130*r,0,TAU);c.stroke()}
     }
   }else if(e.p.chapter==="W4"){
     const ring=col=>{c.strokeStyle=col;c.lineWidth=3+5*q;c.beginPath();c.ellipse(HX,GY-8,100-70*q,11,0,0,TAU);c.stroke()};

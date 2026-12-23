@@ -1,0 +1,173 @@
+{
+  "source": "834f6f66e8d07106d60093ba6a836e4bf1c458a3fd211a865ac72cb56511ff45",
+  "framing": {
+    "scale": 1,
+    "height": 104,
+    "chapter": "W9",
+    "points": {
+      "fingers": [
+        208,
+        186
+      ],
+      "lens": [
+        202.4,
+        115
+      ],
+      "seed": [
+        179,
+        116
+      ]
+    },
+    "phases": [
+      [
+        "fingers",
+        [],
+        {}
+      ],
+      [
+        "lens",
+        [],
+        {
+          "seal_watcher": "lens"
+        }
+      ],
+      [
+        "seed",
+        [],
+        {
+          "seal_watcher": "lens",
+          "husk": "husk_open"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "2fb1096be1fa818d9ec5ed602e1778bb15b71fe6cbaa3938b47e07393c98b47d",
+      "result": "pass",
+      "notes": "Antlers, notched halo and the arched arm coming down on four fingertips are unlike any other boss. The gaps between the fingers are narrow."
+    },
+    "greyscale": {
+      "render": "e6226e4c610049f35b4293821b617eca9c5b780a7434c206365d44fb75034775",
+      "result": "pass",
+      "notes": "Dark mantle, pale body and hand, dark seal wheel: three value groups hold without colour."
+    },
+    "full": {
+      "render": "cf61af1e84b3dff59b33451beb01094803cc899d8a2ea8006e9b4f3db73ebe87",
+      "result": "pass",
+      "notes": "A pale maker with antlers, a broken gold halo and a blue mantle kneels behind one great hand. Eight coloured seals ring the palm. Joints, bands and folds are clear."
+    },
+    "phone": {
+      "render": "15c69a0907e7692f194639071fd810a17374dafae395b2e44f40adfcbd9418cf",
+      "result": "pass",
+      "notes": "Mask, cyan eyes, halo, mantle and the coloured wheel all read at phone size. The seals read as eight colours; their small emblems do not."
+    },
+    "phase-1": {
+      "render": "ff166bc9fb6d50db1db7b479082c0c15f5e9357a35f1b856b2430edd34452ee3",
+      "result": "pass",
+      "notes": "One fingertip with a gold band, whorled print and a cyan crack. It fills the crop as a pillar and hides who owns it."
+    },
+    "phase-2": {
+      "render": "258febb6735ff43332c92b13a85d3f776b83df62b3a1a0e908cac8a819493f24",
+      "result": "pass",
+      "notes": "The Watcher's slit pupil in a cracked gold rim, with blue and green seals at its edge."
+    },
+    "phase-3": {
+      "render": "f4c8b92de435471a745bf5fbccb6b0564f4affc511ae27508fc66d1caff7eae5",
+      "result": "pass",
+      "notes": "A small world with a sprouting seed inside the opened gold husk."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Branching antlers rise over a notched halo"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Eight seals set in a creator's palm"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Gold bands mark each finger joint under the palm"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Shoulder plate overlaps the gold collar and ribs"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Mantle folds fall behind the broken gold base"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Dark mantle sits behind the pale shoulder and ribs"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Soft folded cloth in broad blue bands"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Coloured enamel seals sit in dark sockets"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "B2",
+          "what": "Whorled fingerprint with one cyan crack"
+        },
+        {
+          "view": "phase-2",
+          "cell": "B2",
+          "what": "Slit pupil with sharp amber spokes"
+        },
+        {
+          "view": "phase-3",
+          "cell": "B2",
+          "what": "Seed sprouting on a small world"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Pale mask and cyan eyes read clearly"
+        }
+      ]
+    }
+  }
+}

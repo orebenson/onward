@@ -35,7 +35,7 @@ function noise(dur,vol,type,freq,at=0){
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
   n.connect(f).connect(g).connect(AC.destination);n.start(t,Math.random()*.5);n.stop(t+dur+.02);
 }
-function sfx(name){
+function sfx(name,voices=1){
   if(!AC||sfxMuted||AC.state!=="running")return;
   if(DUCK.has(name))musicDuck();
   switch(name){
@@ -52,6 +52,7 @@ function sfx(name){
     case"roar":tone(110,38,1,"sawtooth",.16);tone(165,50,.9,"square",.05,.05);noise(.9,.35,"lowpass",700);tone(90,30,.6,"sine",.5);break; // boss intro
     case"warn":tone(300,900,.28,"sawtooth",.05);tone(450,1350,.28,"triangle",.04,.04);break; // heavy telegraph stinger
     case"choir":tone(98,98,.9,"sine",.14);tone(147,147,.9,"triangle",.05,.05);tone(73,73,1,"sine",.1,.1);break; // the low stone choir
+    case"chord":[98,147,196,247,294,370,440,587].slice(0,voices).forEach((f,i)=>tone(f,f,1.1,i%2?"triangle":"sine",i?.045:.12,i*.03));break; // one voice for each lit seal
     case"rattle":noise(.065,.18,"bandpass",4700);noise(.045,.13,"bandpass",3300,.064);break;
     case"sonar":tone(82,78,1.1,"sine",.2);tone(164,160,.5,"sine",.06,.04);break; // the Abyssal One's deep ping
     case"bell":tone(659,659,.4,"sine",.19);tone(1330,1310,.25,"sine",.07);break;
