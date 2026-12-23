@@ -1,122 +1,513 @@
 {
-  "parts": {
-    "stride": {
-      "bone": "stride",
-      "size": [
-        53,
-        59
-      ],
-      "anchor": [
-        25,
-        16
-      ],
-      "rotation": 0
-    },
-    "brace": {
-      "bone": "brace",
-      "size": [
-        53,
-        59
-      ],
-      "anchor": [
-        25,
-        16
-      ],
-      "rotation": 0
-    },
-    "beak": {
-      "bone": "beak",
-      "size": [
-        88,
-        75
-      ],
-      "anchor": [
-        21,
-        48
-      ],
-      "rotation": 0
-    },
-    "shell": {
-      "bone": "shell",
-      "size": [
-        156,
-        135
-      ],
-      "anchor": [
-        81,
-        75
-      ],
-      "rotation": 0
-    }
+ "parts": {
+  "foot_hind": {
+   "bone": "foot_hind",
+   "size": [
+    43,
+    25
+   ],
+   "anchor": [
+    19,
+    8
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "stride": [
-      51,
-      146
-    ],
-    "brace": [
-      133,
-      146
-    ],
-    "beak": [
-      136,
-      129
-    ],
-    "shell": [
-      90,
-      106
-    ]
+  "shin_hind": {
+   "bone": "shin_hind",
+   "size": [
+    40,
+    54
+   ],
+   "anchor": [
+    17,
+    17
+   ],
+   "rotation": 0
   },
-  "draw_order": [
-    "stride",
-    "brace",
-    "beak",
-    "shell"
-  ],
-  "motion": {
-    "stride": [
-      0,
-      14,
-      5
-    ],
-    "brace": [
-      0,
-      -14,
-      -5
-    ],
-    "beak": [
-      3,
-      6,
-      9
-    ],
-    "shell": [
-      1,
-      4,
-      360
-    ]
+  "thigh_hind": {
+   "bone": "thigh_hind",
+   "size": [
+    57,
+    56
+   ],
+   "anchor": [
+    35,
+    22
+   ],
+   "rotation": 0
   },
-  "id": "siege_tortoise",
-  "enemy": "big",
-  "prepare": {
-    "stride": -9,
-    "brace": 9,
-    "beak": 14,
-    "shell": -12
+  "foot_back": {
+   "bone": "foot_back",
+   "size": [
+    38,
+    25
+   ],
+   "anchor": [
+    17,
+    8
+   ],
+   "rotation": 0
   },
-  "combat": {
-    "region": 2,
-    "family": "siege_tortoise",
-    "style": "dash",
-    "unlock": 2500,
-    "scale": 1.18,
-    "health": 1.21,
-    "speed": 0.97,
-    "windup": 0.93,
-    "recovery": 0.52,
-    "cooldown": 1.23,
-    "power": 1.58,
-    "frontExtent": 55,
-    "secondMove": "slam",
-    "airborne": false
+  "shin_back": {
+   "bone": "shin_back",
+   "size": [
+    38,
+    49
+   ],
+   "anchor": [
+    15,
+    15
+   ],
+   "rotation": 0
+  },
+  "thigh_back": {
+   "bone": "thigh_back",
+   "size": [
+    46,
+    52
+   ],
+   "anchor": [
+    27,
+    19
+   ],
+   "rotation": 0
+  },
+  "foot_fore": {
+   "bone": "foot_fore",
+   "size": [
+    43,
+    25
+   ],
+   "anchor": [
+    19,
+    8
+   ],
+   "rotation": 0
+  },
+  "shin_fore": {
+   "bone": "shin_fore",
+   "size": [
+    42,
+    53
+   ],
+   "anchor": [
+    25,
+    17
+   ],
+   "rotation": 0
+  },
+  "thigh_fore": {
+   "bone": "thigh_fore",
+   "size": [
+    53,
+    57
+   ],
+   "anchor": [
+    22,
+    22
+   ],
+   "rotation": 0
+  },
+  "foot_front": {
+   "bone": "foot_front",
+   "size": [
+    38,
+    25
+   ],
+   "anchor": [
+    17,
+    8
+   ],
+   "rotation": 0
+  },
+  "shin_front": {
+   "bone": "shin_front",
+   "size": [
+    31,
+    51
+   ],
+   "anchor": [
+    17,
+    14
+   ],
+   "rotation": 0
+  },
+  "thigh_front": {
+   "bone": "thigh_front",
+   "size": [
+    50,
+    53
+   ],
+   "anchor": [
+    19,
+    19
+   ],
+   "rotation": 0
+  },
+  "axle": {
+   "bone": "axle",
+   "size": [
+    16,
+    33
+   ],
+   "anchor": [
+    4,
+    29
+   ],
+   "rotation": 0
+  },
+  "crank": {
+   "bone": "crank",
+   "size": [
+    28,
+    19
+   ],
+   "anchor": [
+    4,
+    4
+   ],
+   "rotation": 0
+  },
+  "tail": {
+   "bone": "tail",
+   "size": [
+    64,
+    56
+   ],
+   "anchor": [
+    46,
+    16
+   ],
+   "rotation": 0
+  },
+  "shell": {
+   "bone": "shell",
+   "size": [
+    132,
+    73
+   ],
+   "anchor": [
+    64,
+    18
+   ],
+   "rotation": 0
+  },
+  "neck_1": {
+   "bone": "neck_1",
+   "size": [
+    70,
+    52
+   ],
+   "anchor": [
+    19,
+    19
+   ],
+   "rotation": 0
+  },
+  "neck_2": {
+   "bone": "neck_2",
+   "size": [
+    72,
+    75
+   ],
+   "anchor": [
+    22,
+    47
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    52,
+    31
+   ],
+   "anchor": [
+    11,
+    9
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    79,
+    79
+   ],
+   "anchor": [
+    22,
+    55
+   ],
+   "rotation": 0
+  },
+  "carapace": {
+   "bone": "carapace",
+   "size": [
+    173,
+    138
+   ],
+   "anchor": [
+    86,
+    90
+   ],
+   "rotation": 0
   }
+ },
+ "bones": {
+  "foot_hind": [
+   44,
+   173
+  ],
+  "shin_hind": [
+   36,
+   151
+  ],
+  "thigh_hind": [
+   54,
+   134
+  ],
+  "foot_back": [
+   78,
+   173
+  ],
+  "shin_back": [
+   68,
+   152
+  ],
+  "thigh_back": [
+   80,
+   134
+  ],
+  "foot_fore": [
+   128,
+   173
+  ],
+  "shin_fore": [
+   138,
+   152
+  ],
+  "thigh_fore": [
+   124,
+   134
+  ],
+  "foot_front": [
+   160,
+   173
+  ],
+  "shin_front": [
+   164,
+   149
+  ],
+  "thigh_front": [
+   148,
+   130
+  ],
+  "axle": [
+   66,
+   122
+  ],
+  "crank": [
+   74,
+   97
+  ],
+  "tail": [
+   40,
+   138
+  ],
+  "shell": [
+   94,
+   108
+  ],
+  "neck_1": [
+   126,
+   122
+  ],
+  "neck_2": [
+   154,
+   133
+  ],
+  "jaw": [
+   192,
+   117
+  ],
+  "head": [
+   182,
+   106
+  ],
+  "carapace": [
+   94,
+   108
+  ]
+ },
+ "draw_order": [
+  "axle",
+  "crank",
+  "foot_back",
+  "shin_back",
+  "thigh_back",
+  "foot_front",
+  "shin_front",
+  "thigh_front",
+  "tail",
+  "shell",
+  "neck_1",
+  "neck_2",
+  "jaw",
+  "head",
+  "foot_hind",
+  "shin_hind",
+  "thigh_hind",
+  "foot_fore",
+  "shin_fore",
+  "thigh_fore",
+  "carapace"
+ ],
+ "motion": {
+  "foot_hind": [
+   0,
+   0,
+   0
+  ],
+  "shin_hind": [
+   0,
+   0,
+   0
+  ],
+  "thigh_hind": [
+   0,
+   0,
+   0
+  ],
+  "foot_back": [
+   0,
+   0,
+   0
+  ],
+  "shin_back": [
+   0,
+   0,
+   0
+  ],
+  "thigh_back": [
+   0,
+   0,
+   0
+  ],
+  "foot_fore": [
+   0,
+   0,
+   0
+  ],
+  "shin_fore": [
+   0,
+   0,
+   0
+  ],
+  "thigh_fore": [
+   0,
+   0,
+   0
+  ],
+  "foot_front": [
+   0,
+   0,
+   0
+  ],
+  "shin_front": [
+   0,
+   0,
+   0
+  ],
+  "thigh_front": [
+   0,
+   0,
+   0
+  ],
+  "axle": [
+   0,
+   0,
+   0
+  ],
+  "crank": [
+   0,
+   0,
+   0
+  ],
+  "tail": [
+   0,
+   0,
+   0
+  ],
+  "shell": [
+   0,
+   0,
+   0
+  ],
+  "neck_1": [
+   0,
+   0,
+   0
+  ],
+  "neck_2": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "carapace": [
+   0,
+   0,
+   0
+  ]
+ },
+ "id": "siege_tortoise",
+ "enemy": "big",
+ "prepare": {},
+ "combat": {
+  "region": 2,
+  "family": "siege_tortoise",
+  "style": "dash",
+  "unlock": 2500,
+  "scale": 1.18,
+  "health": 1.21,
+  "speed": 0.97,
+  "windup": 0.93,
+  "recovery": 0.52,
+  "cooldown": 1.23,
+  "power": 1.58,
+  "frontExtent": 55,
+  "secondMove": "slam",
+  "airborne": false
+ },
+ "parents": {
+  "foot_hind": "shin_hind",
+  "shin_hind": "thigh_hind",
+  "thigh_hind": "shell",
+  "foot_back": "shin_back",
+  "shin_back": "thigh_back",
+  "thigh_back": "shell",
+  "foot_fore": "shin_fore",
+  "shin_fore": "thigh_fore",
+  "thigh_fore": "shell",
+  "foot_front": "shin_front",
+  "shin_front": "thigh_front",
+  "thigh_front": "shell",
+  "crank": "axle",
+  "tail": "shell",
+  "shell": "crank",
+  "neck_1": "shell",
+  "neck_2": "neck_1",
+  "jaw": "head",
+  "head": "neck_2",
+  "carapace": "shell"
+ }
 }
