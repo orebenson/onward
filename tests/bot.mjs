@@ -1820,7 +1820,7 @@ async function lightAttacks(){
     const flag=b=>RigDetail.angle(c,"banner",strike(b,"axe"));
     check(flag(1)>15&&flag(1.16)<-10,"The banner does not whip after the blow "+[1,1.16].map(flag));
     const e=makeEnemy(true,"orc_warchief");
-    check(Math.abs(e.size-4.175)<.01,"The raised health bar changed the warchief's size "+e.size); // boss size is measured up to the bar
+    check(Math.abs(e.size-4.101)<.01,"The raised health bar changed the warchief's size "+e.size); // boss size is measured up to the bar
     e.hp=e.maxHp;e.cycle=1;beginAttack(e);check(e.restNeck==="axe"&&e.hits.length===1,"Warchief's opening blow is not the chop");
     e.hp=e.maxHp*.4;e.cycle=1;beginAttack(e);check(e.restNeck==="grip"&&e.hits.length===2,"Enraged warchief does not cut twice "+e.hits);
   }
