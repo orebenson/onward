@@ -3440,7 +3440,7 @@ async function fifthBlock(){
   $(`#look button[data-id=${won}]`).click();render();
   check(load().look.armour===won&&load().chapter.cleared===20,"Saved successor");
   G.dist=35500;G.enemies=[];spawnEncounter(.03);
-  check(G.enemies[0].boss&&!G.enemies[0].chapterKey&&!S.chapter.pending,"Fallback");
+  check(!G.enemies.length&&G.turn>0&&!S.chapter.pending,"The next rank does not follow");
   return victories;
 }
 

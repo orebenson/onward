@@ -255,7 +255,7 @@ const rankOf=(n=S.rank.n)=>n?RANKS[Math.min(n,RANKS.length)-1]:null;
 const rankName=(n=S.rank.n)=>n?rankOf(n).name+(n>RANKS.length?" "+(n-RANKS.length+1):""):"";
 // Every foe takes the stretch's row, one gentle step above the last, starting from the end of the chapter. The regions' own steps
 // (x1.7 health) would outgrow any hero within a rank. A longer chapter raises the start by itself.
-const RANK_STEP={hp:1.08,dmg:1.05,xp:1.06};
+const RANK_STEP={hp:1.06,dmg:1.05,xp:1.06};
 function rankRow(n,at){
   const end=chapterEnd(),step=d=>{
     const i=REGIONS.findIndex(r=>d<r.end);

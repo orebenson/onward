@@ -533,8 +533,11 @@ function enemyContact(e,touched){
     // A landed needle leaves a web that pauses stamina recovery. It never blocks a dodge.
     if(e.warnings?.[e.hit-1]==="NEEDLE LEG"&&G.hp<hp&&!G.dead)G.webT=1.6;
     if(e.signature==="bloodrite"&&G.hp<hp){
-      e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.05/e.pulses);
-      floatText(e.x,GY-120,"+"+Math.round(5/e.pulses)+"%","#7dff8a");
+      const heal=Math.min(e.maxHp*.05/e.pulses,e.maxHp-e.hp,e.maxHp*.25-(e.rite||0)); // a quarter bar per fight: unlimited, it outheals a slow weapon for ever
+      if(heal>0){
+        e.hp+=heal;e.rite=(e.rite||0)+heal;
+        floatText(e.x,GY-120,"+"+Math.max(1,Math.round(heal/e.maxHp*100))+"%","#7dff8a");
+      }
     }
     return;
   }
