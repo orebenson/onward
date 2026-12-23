@@ -40,17 +40,18 @@ const args = process.argv.slice(2);
 if (!args.length) throw Error("Give a ticket ID, a file or file#heading");
 for (const arg of args) {
   if (/[./]/.test(arg)) { console.log(section(arg)); continue; }
-  const rows = readFileSync(join(root, "docs/tickets.md"), "utf8").split("\n").filter(l => /^\| [A-Z]+-?\d+[a-z]? \|/.test(l));
-  const find = id => rows.find(r => r.split("|")[1].trim().toLowerCase() === id.toLowerCase());
-  const row = find(arg);
+  const rows = ["docs/tickets.md", "docs/archive/done-tickets.md"].flatMap(from =>
+    readFileSync(join(root, from), "utf8").split("\n").filter(l => /^\| [A-Z]+-?\d+[a-z]? \|/.test(l)).map(line => ({ line, from })));
+  const find = id => rows.find(r => r.line.split("|")[1].trim().toLowerCase() === id.toLowerCase());
+  const { line: row, from } = find(arg) ?? {};
   if (!row) throw Error(`No ticket ${arg}`);
   const [, id, pri, state, needs, model, ...rest] = row.split("|").map(c => c.trim()), text = rest.join("|").replace(/\|$/, "").trim();
   console.log(`${id} · ${pri} · ${state} · model ${model}\n${text}\n\nRequires`);
-  for (const n of needs === "None" ? [] : needs.split(",").map(s => s.trim())) console.log(`- ${n}: ${find(n)?.split("|")[3].trim() ?? "missing"}`);
+  for (const n of needs === "None" ? [] : needs.split(",").map(s => s.trim())) console.log(`- ${n}: ${find(n)?.line.split("|")[3].trim() ?? "missing"}`);
   if (needs === "None") console.log("- None");
   for (const [, href] of text.matchAll(/\]\(([^)]+)\)/g)) {
     if (/^https?:/.test(href)) continue;
-    const [file, anchor] = href.split("#"), path = file ? relative(root, join(root, dirname("docs/tickets.md"), file)) : "docs/tickets.md";
+    const [file, anchor] = href.split("#"), path = file ? relative(root, join(root, dirname(from), file)) : from;
     console.log("\n" + section(anchor ? `${path}#${anchor}` : path));
   }
 }

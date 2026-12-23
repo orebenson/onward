@@ -49,11 +49,18 @@ def main():
     conflicts = git("diff", "--name-only", "--diff-filter=U").stdout.split()
     if merge.returncode and not conflicts:
         sys.exit(merge.stderr or merge.stdout)
+    archive = "docs/archive/done-tickets.md"
     left = []
-    for path in conflicts:
+    # The archive first: a row that either side moved there must not come back to the live list.
+    for path in sorted(conflicts, key=lambda p: p != archive):
         full = f"{root}/{path}"
-        if path == "docs/tickets.md":
+        if path == archive:
             resolve(full, rows)
+        elif path == "docs/tickets.md":
+            with open(f"{root}/{archive}", encoding="utf-8") as f:
+                gone = {l.split("|")[1].strip() for l in f if l.startswith("| ")} - {"ID"}
+            resolve(full, lambda m: "".join(
+                l for l in rows(m).splitlines(True) if not (l.startswith("| ") and l.split("|")[1].strip() in gone)))
         elif path == "docs/STATUS.md":
             resolve(full, lambda m: m.group(2))  # main's lines; the block is regenerated below
         elif GENERATED.match(path):
