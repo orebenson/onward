@@ -1,0 +1,166 @@
+{
+  "source": "274fe53617e7245a689a553784f4b420fbe1b5383f47c9052f1f67d799715099",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        2,
+        20,
+        226,
+        189.8
+      ],
+      "bar": [
+        100,
+        8
+      ],
+      "hit": [
+        226,
+        106
+      ],
+      "core": [
+        98,
+        108
+      ],
+      "low": [
+        166,
+        158.8
+      ],
+      "look": [
+        203,
+        98
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "186d6804776131b3536dde277e0bdc5750fb161dfc096467fc2d66e2dde9427e",
+      "result": "pass",
+      "notes": "Five leaning keel peaks over a low dome, a hooked beak under swept horns, folds of neck hanging clear of the front leg, a saw tail and four level feet."
+    },
+    "greyscale": {
+      "render": "fa10f434b187dd5a4cd0632cfffb7ee676d92d0f200d10b931c67041e6ab36e7",
+      "result": "pass",
+      "notes": "The pale beak and eye hold the strongest contrast. Scutes step from dark rim to light peak, the irons stand off the darker timber."
+    },
+    "full": {
+      "render": "f4733e87468207e8d8f524999f80747287077c0831d429019bf0ec5a68e8147a",
+      "result": "pass",
+      "notes": "Scutes climb in inked growth rings to lit peaks, two broken corners show pale bone, three lapped beams are strapped and capped in iron, and the neck hangs in lapped folds."
+    },
+    "phone": {
+      "render": "adf729c2046c710dacd6d2e5c909badb1cfc49f09a4a62ff5c0f99044f9faa1b",
+      "result": "pass",
+      "notes": "Growth rings, both chips, straps with rivets, the eye and the hooked beak still read at 96 px. The beak points at the target."
+    },
+    "before-after": {
+      "render": "090091c82acf38b8ccfc8bae4599ee3e84db66af9c1d0a452cdf310d93e65ddc",
+      "result": "pass",
+      "notes": "Six flat plates and a gem are now ringed scutes and keel peaks. Two stub feet are four jointed legs, and the head gains a neck, brow horns and a separate jaw."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "Row of tall separate keel peaks instead of a bristle fan or a flat dome edge"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Hooked beak under swept horns, held off the shell on a hanging neck"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Ringed scutes meet at inked seams and tuck under the lapped timber rim"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Beak sheath laps the skull below a sunken eye, with the jaw hinged behind it"
+        },
+        {
+          "view": "full",
+          "cell": "C1",
+          "what": "Thigh scales come out from under the rim and lap over a banded shin and clawed foot"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Scutes in front, dark seams between them, bone showing under the broken corners"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Bright eye in a dark socket stays the focus under the overlapping brow horns"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Horn is faceted with nested rings and jagged pale breaks"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Timber has long grain and lapped ends, held by smooth bevelled iron with brass rivets"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "The beak and iron rim cap that meet the hero, backed by the folded neck and strapped beams"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "The pale beak and bright eye point at the target clear of the dark neck and green shell"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Growth rings, bone chips and iron straps where flat plates and a gem were"
+        },
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Brow horns, eye socket, beak sheath, open jaw and neck folds"
+        }
+      ]
+    }
+  }
+}

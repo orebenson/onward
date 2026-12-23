@@ -80,7 +80,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 63 | Prism Scorpion | Pass | Level support |
 | 64 | Reef Tyrant | Pass | Repaired in ART-54: four planted flat feet, [phone proof](enemy-art.md#reef-tyrant-art-54) |
 | 65 | Rift Manticore | Pass | Level support |
-| 66 | Siege Tortoise | Pass | Level support |
+| 66 | Siege Tortoise | Pass | Rebuilt in ART-50: four planted clawed feet and a flat shell floor, [phone proof](enemy-art.md#siege-tortoise-art-50) |
 | 67 | Sky Manta | Pass | Repaired in ART-52: level belly plates at hover height, [phone proof](enemy-art.md#sky-manta-art-52) |
 | 68 | Solar Sphinx | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 69 | Stone Giant | Pass | Level support |

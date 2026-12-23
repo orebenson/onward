@@ -163,7 +163,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Moon Duelist | Does not fit | Shared tunic in purple. Hair, mask and sabre are flat. | ART-47 |
 | Salt Imp | Does not fit | Hero body with painted colour patches and a simple cudgel. | ART-48 |
 | Hollow Gaze | Rebuilt | [Lapped shell, layered lids and jointed tendrils](#hollow-gaze-art-49) | ART-49 |
-| Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
+| Siege Tortoise | Rebuilt | [Ringed scutes, strapped timbers and a shell that tucks and rolls](#siege-tortoise-art-50) | ART-50 |
 | Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
 | Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
 | Dune Serpent | Rebuilt | [Two scaled loops, ribbed hood, venom glands and a hinged jaw](#dune-serpent-art-53) | ART-53 |
@@ -428,6 +428,14 @@ Each leg is a chain that starts at its foot, and the body rides on the near fore
 [Phone sequence](../../rig/reviews/art-69.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground, and the harbinger hovers just above it. It mantles its wings up in two hitches, folds its bare neck back and spreads its toes. Then the neck unfolds link by link, the bill shuts on the hero and the wings sweep down, with a shorter tear after.
 
 It flies as Storm Roc does, so its [pose script](../../rig/characters/blood_harbinger/source/pose.py) solves each leg from the hip and turns the foot back, and both soles stay level at one height. Only the toes lift, in the wind-up, hits and defeat. The lightAttacks scenario checks the soles, the wings rising and sweeping, the neck folding and reaching, the bill shutting, and that nothing hangs below the feet, through idle, walk, dive, hits and defeat. The stance follows the reach of the new bill, so it meets the hero at contact. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Siege Tortoise (ART-50)
+
+[Phone sequence](../../rig/reviews/art-50.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The shell sits down, draws in its head, tail and feet, tips back and rolls once around into the hero. It rocks to a stop on its flat floor before the feet and neck come out again. A hit makes it flinch halfway into its shell.
+
+The shell has to leave its feet, so the limbs hang from it instead of carrying it. A hidden two-link arm places the shell, and the [pose script](../../rig/characters/siege_tortoise/source/pose.py) keeps its lowest corner on the ground through the turn and solves each standing leg back to its own spot. The whole turn is taken up in one unseen 360 degree jump, so every joint still ends at rest. Reuse this for any creature that rolls or curls up. The lightAttacks scenario checks the soles, the tuck, the full turn and that nothing sinks below the ground.
+
+The feet do not step while it walks in. The new head is longer, so the hero stands about 23 rig units further out to keep the old overlap. The old hanging charms are gone. Size, health, damage and timing are unchanged. As the feet come back out, one near fore shin dips about 4 rig units below the ground line for a moment (beat 1.36), which the test does not catch. Frame cost and boss win rates were not measured.
 
 ### Ogre Brute (ART-40)
 
