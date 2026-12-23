@@ -381,7 +381,7 @@ function actorShift(e,pose,t,focused){
   }else if(e.move==="pounce"||e.move==="dash")M.translateSelf(14*pose,["root_ox","dune_serpent","iron_boar","amber_stag","mire_king","gale_chimera","abyss_leviathan"].includes(e.rig)?0:-Math.max(0,pose)*10);
   M.translateSelf(0,-leapNow(e)/s);
   if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
-  if(!focused&&e.style==="slam")M.translateSelf(0,Math.min(0,pose)*12);
+  if(!focused&&e.style==="slam"&&e.rig!=="ogre_brute")M.translateSelf(0,Math.min(0,pose)*12);
   if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);M.translateSelf(0,-58).scaleSelf(pulse,pulse).translateSelf(0,58)}
   if(e.hurt&&!focused){
     // Keep recoil from throwing an entire wing out of frame on a critical hit.

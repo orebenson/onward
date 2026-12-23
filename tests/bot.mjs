@@ -1736,6 +1736,34 @@ async function lightAttacks(){
     const e=makeEnemy(true,"amber_stag");
     for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Stag leaves the ground in "+move)}
   }
+  { // ART-40: Ogre Brute's feet and planted fists stay flat on the ground through idle, walk, slam, hits and defeat, its legs stay in their sockets, nothing sinks below, and the far fist drops on the beat, then its fingers lift in turn
+    const c=RIG.chars.ogre_brute,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),fist=beat=>at("fist_far",192,183,strike(beat));
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push(strike(i*.05),{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,a,b,hx,hy] of [["near",75,109,86,134],["far",123,157,132,134]]){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven ogre leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      for(const [k,x] of [["near",42],["far",192]]){
+        if(p.beat>.15&&p.beat<1.8&&(k==="far"?p.beat<1||p.beat>1.5:p.beat>1&&p.beat<1.2))continue;
+        const palm=[x-16,x+16].map(q=>at("fist_"+k,q,183,p)[1]);
+        check(palm.every(y=>Math.abs(y-183)<1.5),"Ogre fist off the ground "+JSON.stringify({...p,k,palm}));
+      }
+      const low=[["jaw",130,151],["jaw",178,151],["trunk",70,151],["trunk",146,151],...["near","far"].flatMap(k=>[0,1,2].flatMap(i=>[-6,6].map(q=>[`finger${i}_${k}`,(k==="near"?42:192)-18+i*18+q,188])))].map(q=>at(...q,p)[1]);
+      check(Math.max(...low)<189.5,"Ogre sinks below its feet "+JSON.stringify({...p,low}));
+    }
+    check(fist(.84)[1]<20&&fist(.95)[1]<175&&Math.abs(fist(1)[1]-183)<.5,"Ogre fist does not fall on the beat "+[.84,.95,1].map(b=>fist(b)[1]));
+    for(const [i,lift] of [[0,1.14],[1,1.2],[2,1.26]]){
+      const bend=[0,1,2].map(j=>Math.abs(RigDetail.angle(c,`finger${j}_far`,strike(lift))));
+      check(bend[i]>20&&bend[i]===Math.max(...bend),"The wave does not run through the ogre's fingers "+[i,bend]);
+    }
+    const e=makeEnemy(true,"ogre_brute");
+    for(const pose of [-1,-.5,0,.5,1])check(!actorShift(e,pose,0,false).f,"Ogre Brute leaves the ground");
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};
