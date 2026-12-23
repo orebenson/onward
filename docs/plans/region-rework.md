@@ -65,7 +65,7 @@
 - Asphodel Fields is the quiet one: tall white flowers of the dead, trees of reaching hands, weeping stone heads and curtained standing stones under lilac hills. Halfway it turns blood pink. Its landmark is a chained three-headed hound.
 - Pandemonium is the devils' city: crooked lit towers, gates carved as mouths, hanging cages, spiked wheels and great scales, violet and gold. Halfway the light turns brimstone green. Its landmark is an empty horned throne.
 
-**Sunspire Terraces and Orrery Heights (REG-16a)** · Region 9's second and third areas, 23–24 km and 24–25 km after Starfall Expanse. They play the Celestial Court music and wait in `held` until REG-16b, and you can walk them with [`?held`](../../world/README.md#the-road). The region has all its enemies already, so none were drawn.
+**Sunspire Terraces and Orrery Heights (REG-16a)** · Region 9's second and third areas, 23–24 km and 24–25 km after Starfall Expanse. They play the Celestial Court music. On the road since REG-16b. The region has all its enemies already, so none were drawn.
 
 - Sunspire Terraces is the sun's half of the court: pale marble and gold, with halo arches, winged guards, sundials, cloud trees and pillars holding a small sun, under a domed palace. Halfway the marble turns moonlit blue. Its landmark is a great bell carried by its own wings.
 - Orrery Heights is the moon's half: teal night, with armillary spheres, moon gates, telescopes, star charts and hung crescents, under open observatories and a ringed planet. Halfway it turns violet with candle-gold light. Its landmark is a kneeling titan holding up the orrery.
@@ -108,7 +108,7 @@ No new enemies are left to draw for these rows. *Italics* are today's greater en
   - `gorge_devil`: the slow heavy. His stomach mouth opens as the cleaver goes up behind his horns.
 - **Greater enemies stay special.** They are about five hero heights and their hits need the lane. They keep spawning alone, once per 100 m, never in packs or swarms. Their higher multipliers (health 1.5, power 1.35) stay. They stop depending on chapter progress.
 - **Signature slot.** Each area still needs a frequent large foe. Use the region's greater enemies there. Regions with none keep a boss rig at field size, as today.
-- **Pack shortage.** Region 9 has only two types for packs. Region 6 has Salt Imp and Reef Nipper, so it may still need fodder from older regions.
+- **Pack shortage.** Region 9 has only two types for packs, like region 6. Both take fodder from the region before.
 - **Art fit, checked by eye.** Hollow Strider is a horned demon, so it moved from Celestial Court to Underworld. Weak fits: Briar Warden and Burrhog are forest creatures, not bandits. Reed Hydra and Coil Archer look like swamp creatures. Quarry Guard is plain stone.
 - **Fodder.** At most two types from older regions, with their original stats, only in packs or swarms.
 
@@ -141,22 +141,22 @@ In the game since REG-03 (`REGION_POOLS` in [enemies.js](../../src/game/enemies.
 - **Help** called by a boss or a Summoner elite comes from the swarm column. Before 1.5 km that is Burrhog, joined by Bandit Assassin from 1 km.
 - **Large foes** come once per 200 m here and once per 100 m past 4 km, as before.
 - The area name, music and large foe change 20 m after the boundary, in the middle of the scenery blend. The pools change on it.
-- The Rime Guard and Rime Archer at 900 m are gone until region 5. [Region 3](#region-3-thornwood-in-the-game), [region 4](#region-4-crypt-in-the-game), [region 5](#region-5-frozen-north-in-the-game), [region 6](#region-6-sunken-coast-in-the-game), [region 7](#region-7-cinder-wastes-in-the-game) and [region 8](#region-8-underworld-in-the-game) have their own tables. Past them the old area pools are unchanged.
+- The Rime Guard and Rime Archer at 900 m are gone until region 5. [Region 3](#region-3-thornwood-in-the-game), [region 4](#region-4-crypt-in-the-game), [region 5](#region-5-frozen-north-in-the-game), [region 6](#region-6-sunken-coast-in-the-game), [region 7](#region-7-cinder-wastes-in-the-game) and [region 8](#region-8-underworld-in-the-game) have their own tables, and so has [region 9](#region-9-celestial-court-in-the-game). The chapter past them uses the old area pools.
 
 ### What is active in each region
 
 In the game since REG-08 (`effects` and `affixes` in `REGIONS`, [enemies.js](../../src/game/enemies.js)). An effect starts at its metre and stays on for the rest of the road. The starting metres are the ones the game had before, still proposed.
 
-| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | 5 Frozen North, 10–13 km | 6 Sunken Coast, 13–16 km | 7 Cinder Wastes, 16–19 km | 8 Underworld, 19–22 km | Old road, from 22 km |
-|---|---|---|---|---|---|---|---|---|---|
-| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all | all | all | all | all |
-| Abilities per elite | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 |
-| Boss plate | from 1 km, its boss included | all | all | all | all | all | all | all | all |
-| Blood Moon, first after 90 s | from 1 km | all | all | all | all | all | all | all | all |
-| Swarms, 15% of waves | from 1.5 km | all | all | all | all | all | all | all | all |
-| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all | all | all |
-| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all | all | all |
-| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak | none | Burn in Cinder Wastes | Eclipse in The Hollow Sun | Burn in Cinder Wastes, Eclipse in The Hollow Sun |
+| Effect | 1 Bandits, 0–2 km | 2 Goblin Warcamp, 2–4 km | 3 Thornwood, 4–7 km | 4 Crypt, 7–10 km | 5 Frozen North, 10–13 km | 6 Sunken Coast, 13–16 km | 7 Cinder Wastes, 16–19 km | 8 Underworld, 19–22 km | 9 Celestial Court, 22–25 km | Chapter, from 25 km |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Elites, 12% of full-strength spawns | from 700 m | all | all | all | all | all | all | all | all | all |
+| Abilities per elite | 1 | 2 | 2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Boss plate | from 1 km, its boss included | all | all | all | all | all | all | all | all | all |
+| Blood Moon, first after 90 s | from 1 km | all | all | all | all | all | all | all | all | all |
+| Swarms, 15% of waves | from 1.5 km | all | all | all | all | all | all | all | all | all |
+| Heavies, every third blow of elites and bosses | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all | all | all | all |
+| Boss calls 3 helpers at half health | from 1.5 km, so first at the 2 km gate | all | all | all | all | all | all | all | all | all |
+| Chill, Mire, Burn, Eclipse | none | none | Mire in Mire Hollow | none | Chill in Frostpeak | none | Burn in Cinder Wastes | Eclipse in The Hollow Sun | none | each in its own area, 120 m at a time |
 
 - **The one change in play:** elites carry two abilities from 2 km, not 3 km (owner confirmed), so the count is the same across a region.
 - **Measured:** whole campaigns past 4 km against main, four heroes, 12 seeds each. Nobody died to ordinary foes or elites between 2 and 3 km before or after. Levels at 2, 3 and 4 km stay within one, and kill times on that kilometre within 0.2 s.
@@ -344,6 +344,33 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 - **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.16 and 1.01 (never dodges, ×0.87). Measured with the formula's gate.
 - **Level at 22 km** is 245 for the hero who dodges half and 282 for `person` (target 190).
 
+### Region 9, Celestial Court, in the game
+
+Since REG-16b. The mix is the agent's choice, not confirmed. No area effect covers it.
+
+| From | Full strength |
+|---|---|
+| 22,000 m, Starfall Expanse | Moon Duelist two times in three, Sun Knight |
+| 23,000 m, Sunspire Terraces | Sun Knight, Moon Duelist |
+| 24,000 m, Orrery Heights | Sun Knight two times in three, Moon Duelist |
+
+- **Swarms** are Moon Duelists. **Fodder** is Twinmaw Hound and Dirge Moth, with their region 8 stats.
+- **Greater enemies**, one per 100 m, are Quarry Guard, Bell Knight, Bronze Herald, Crown Sentinel and Astral Ram, as before. They take the large foe's place. Sunspire Terraces and Orrery Heights name Sunbreaker and Prism Scorpion as large foes, but greater enemies also fill the chapter, so nobody meets them there today.
+
+| Boss | Health | Damage | XP |
+|---|---|---|---|
+| 23 km, Prism Scorpion | formula | formula | formula |
+| 24 km, Hollow Gaze | formula | formula | formula |
+| 25 km, Veiled Seraph, gate | 1,180,000 | 41,000 | 18,816 |
+
+- **The gate narrowly misses its test** (BUG-23). Over 12 seeds `person` won 6 first tries, the others needed 2 to 5, and one was stuck after 12. Heroes who dodge half won all 12 first tries. The 12 seeds reused 5 saved heroes per type, so they are not 12 different heroes.
+- **How it was tuned.** Times the formula (313,600 health, 3,395 damage), 5 heroes per type: up to 6× damage nobody dies. At 12× damage, 3× health is soft (3 of 5 first tries), 4.5× leaves 2 `person` heroes stuck after 12 tries and 6× none, with a median of 5. From 18× damage results no longer change, so one hit kills, and 2 to 3 of 5 get stuck at 3× health.
+- **23 and 24 km** use the formula, and all 5 of each type won first time.
+- **Gentle.** Seconds to kill go from 1.23 to 0.92 for heroes who dodge half and from 1.42 to 1.33 for `person`.
+- **Levels** near 24.5 km are about 308 for `person` and 258 for those who dodge half, above the target of 210.
+- **One of 6 heroes of each type** never passed the 22 km gate (BUG-21) and is not counted here.
+- **Load bug fixed.** A hero wearing a chapter weapon, such as Quarry Guard's, could not load the save and saw nothing drawn.
+
 ### Gates at 10, 13, 16 and 19 km, retuned
 
 Since BUG-20 (2026-12-23). These values replace the gate rows in the region tables above. XP is unchanged. Tries to win for each seed that arrived, from one full-road run of 12 seeds:
@@ -364,7 +391,7 @@ Since BUG-20 (2026-12-23). These values replace the gate rows in the region tabl
 
 ## Starting stats
 
-**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b, region 5 since REG-12b, region 6 since REG-13b, region 7 since REG-14b, region 8 since REG-15b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). The other rows are proposed. For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
+**Regions 1 and 2 are in the game since REG-01, region 3 since REG-10b, region 4 since REG-11b, region 5 since REG-12b, region 6 since REG-13b, region 7 since REG-14b, region 8 since REG-15b, region 9 since REG-16b** (`REGIONS` and `OPENING` in [enemies.js](../../src/game/enemies.js)). For a normal enemy with health and power multipliers of 1. Each type keeps its own multipliers from the manifest. The same numbers are in `REGION_TABLE` in [tests/bot.mjs](../../tests/bot.mjs), so they can be [run](../../tests/README.md#fresh-campaign-profiles).
 
 | # | Region | Health | Damage | XP | Hero level at its end |
 |---|---|---:|---:|---:|---:|
@@ -406,7 +433,7 @@ Entering a new region, its first common enemies take at most 1.5 times as long t
 | 6 | Rime Guard, 1,955 | Salt Imp and Reef Nipper, 2,784 | 1.42 | 0.77 |
 | 7 | Salt Imp, 3,248 | Soot Salamander and Fire Wisp, 3,920 | 1.21 | 1.11 |
 | 8 | Kiln Golem, Ash Reaver and Slag Slinger, 6,529 | Twinmaw Hound, Dirge Moth and Pitfork Fiend, 7,332 | 1.12 | 1.23 |
-| 9 | Hollow Strider, 12,035 | Moon Duelist, 13,300 | 1.11 | 0.76 |
+| 9 | Gorge Devil, Hollow Strider and Gibbet Crawler, 12,243 | Two Moon Duelists and Sun Knight, 15,400 | 1.26 | 0.75 |
 
 - **All eight pass on paper, two only with new enemies.** Today's art alone gives 1.66 into region 6 (measured 0.98) and 2.00 into region 8 (measured 2.11, a fail). Region 6 needs its new pack enemy at 0.8 health or less in the first area. Region 8 needs first-area types averaging 1.08 or less, with Hollow Strider saved for later areas.
 - **×1.7 is about the largest step that passes.** The earlier ×2.5 idea gives about 2.2 into region 2. A region should open with its weaker types and end with its tougher ones.
@@ -569,7 +596,7 @@ Same runs, first-try wins and median try of the other heroes:
 - **Other heroes at the softer 4 km gate, 12 seeds.** Dodging half wins 9 first tries, dodging everything 12. Never dodging wins none, but 11 by the third try. No points or gear wins on try 5 at the median.
 - **The mini-bosses at 2.5 and 3 km are easy for the four older heroes.** Nearly every one won first time in the runs behind the table of other heroes.
 - Level at 2 and 4 km is 24 and 45 (target 24 and 43). Ordinary foes take ×1.32 as long past 4 km, inside the gentle test. Into region 2 they fall quicker.
-- **Past the regions** the other 3 bosses keep one crossing each, from 22.5 to 23.5 km, then take turns: Prism Scorpion, Hollow Gaze and Veiled Seraph. Each converted region moves the ones whose old places it covers. Region bosses do not come back later.
+- **Past the regions** the three bosses of region 9 take turns in the chapter's ordinary slots: Prism Scorpion, Hollow Gaze and Veiled Seraph, with the chapter's stats. Other region bosses do not come back later.
 
 ### Bot matrix, 0 to 4 km (REG-09)
 
@@ -624,7 +651,7 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **Each row** is ×1.4 health, ×1.14 damage and ×1.16 XP over the last, about the pace per kilometre of the regions. The first is one gentle step above region 9.
 - **World bosses** use the gate multipliers, all other bosses there the mini-boss ones. The plate is extra.
 - **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder live in region 3, 4 to 7 km.
-- **Until regions 3–9 are converted there is a drop at 25 km.** The old scaling climbs up to there, so ordinary foes just before it have many times the health of those just after.
+- **The step at 25 km is gentle** since REG-16b: ×1.43 health, ×1.15 damage and ×1.17 XP on the same foe.
 
 **Tested on the finished road** · `REGION_TRIAL=1 REGION_END=35600`: the proposed table to 25 km, then the real chapter. The `half` hero, four seeds, all reach 35.6 km:
 
@@ -643,10 +670,8 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **The hero cannot follow that for long.** Damage per second levels off near 60,000 to 80,000 around level 400 for the bot's build, which uses no special moves. At ×1.7 a region the hero would stall about four or five regions into Veteran. REG-18 needs smaller steps or new hero growth.
 - Beyond the named ranks, repeat the last name with a number.
 
-## While only regions 1–8 are converted
+## With all nine regions converted
 
-- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length. From 22 km the old loop carries on with Starfall Expanse, 120 m each. A converted region adds its areas to that list. Mire covers Mire Hollow, 4–5 km. Chill covers Frostpeak, 10–11 km. Burn covers Cinder Wastes, 17–18 km. Eclipse covers The Hollow Sun, 19–20 km.
-- **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Old content past 4 km is therefore brighter than before.
-- The first 22 km use regions. Beyond that the old enemies, biomes, the other bosses and scaling run as today, up to the [World boss chapter](#world-boss-chapter-from-25-km). No flag or build step: the region table simply ends at 22 km.
-- Without help the hero would hit a cliff where the regions end. The old stat formulas therefore read a shorter distance (`OLD_SHIFT`), so the first old enemy is about one gentle step above the last region. It is 15,000 m: at 22 km they read 7 km, which is also where route tier 2 starts, so its health step is part of the seam. It was 2,000 m while the regions ended at 4 km, 4,400 m at 7 km, 6,700 m at 10 km, 8,700 m at 13 km, 11,000 m at 16 km and 12,800 m at 19 km. Boss stats and route tiers use the shorter distance too, and tiers never count inside a region. When bosses, chapters and gear appear keeps real distance.
-- Each later region extends the table and re-sets that constant. REG-20 deletes it.
+- **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length: 25 areas of 1 km. The chapter then loops through all of them from Emerald Meadows, 120 m each.
+- **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Content past 4 km is therefore brighter than before.
+- **The old stat formulas have no road left.** The regions end where the [chapter](#world-boss-chapter-from-25-km) starts, and both have fixed stats. `OLD_SHIFT` is 18,500 m only so that no route tier, with its toast and T2 tag, starts in the chapter. REG-20 deletes all of it.

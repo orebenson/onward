@@ -937,6 +937,7 @@ function gear() {
   check(common.length === 1 && !Object.hasOwn(RARES, common[0]), "Normal drop was a rare " + common);
   const st = gearStats(slot, id);
   check(st && Object.keys(st.fx).length >= 1, "Gear has no stats");
+  GATE=GEAR_RANK=null;gate(...Object.keys(CHAPTER_GEAR)[0].split("|"));check(GEAR_RANK,"A save wearing a chapter piece cannot load");
   // REG-21: every region up to the chapter opens ordinary gear in each area, and a boss piece by the mini-boss before its gate boss.
   const ends=REGIONS.map(r=>r.end);
   const gates=LOOK_OPT.flatMap(s=>slots[s].filter(g=>!gearFree(s,g)&&!chapterPiece(s,g)).map(g=>[gate(s,g),Object.hasOwn(RARES,g)]));
