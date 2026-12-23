@@ -606,7 +606,7 @@ function updateEnemy(e,dt,scroll,front){
       G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true},foe:e,attack:e.attack,beat:e.hit});
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
-      const foot=fieldPoint(e,"paw");
+      const foot=fieldPoint(e,e.paws?"paw_far":"paw");
       burst(foot.x,foot.y,"#b68656",9);sfx("beat");e.paws++;
     }
     if(e.rig==="thorn_elder"&&e.breakable&&!e.bloomed&&e.atk>=e.wind*.15){

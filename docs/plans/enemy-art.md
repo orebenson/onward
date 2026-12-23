@@ -307,6 +307,12 @@ At 390×844 with particles cleared and the camera fixed, 60 readback samples per
 
 Each of the five ribs carries the panel behind it, so the fan folds without tearing. The hot vents are parts that swell in turn. The [pose script](../../rig/characters/cinder_drake/source/pose.py) solves each leg from its sole and the neck from the unchanged breath point. The greater scenario checks the soles, the fold, the order of the light, the muzzle, and hit, dodge and miss. Spacing, health, damage and timing are unchanged. Frame cost was not measured.
 
+## Root Ox (ART-11)
+
+[Phone sequence](../../rig/reviews/art-11.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near hoof scrapes while the far shoulder takes the weight, then they trade. The ox sinks, drives in with its horn along the ground and tosses its head.
+
+The hind hooves are the roots and carry the trunk. Each foreleg hangs from its own shoulder, and the [pose script](../../rig/characters/root_ox/source/pose.py) solves it down to a level hoof, so it can lift and slide. The two scrapes fall on the game's existing beats, and each raises its dust under its own hoof. The reedFoes scenario checks the soles, both scrapes, the shoulder load, the low horn and the toss, and hit, dodge and miss. Spacing, health, damage and timing are unchanged. Frame cost was not measured.
+
 ## Bronze Herald (ART-14)
 
 [Phone sequence](../../rig/reviews/art-14.png) · Rest, the guard, the draw back, the drive, contact, two stages of recovery, then a hit and the defeat. A sun shield with a dished rim hangs from a hinged forearm by two separate straps. The arm lifts it for the guard and slams the rim down on the damage beat while both boots stay planted.
