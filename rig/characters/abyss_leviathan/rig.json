@@ -1,169 +1,444 @@
 {
-  "id": "abyss_leviathan",
-  "enemy": "big",
-  "bones": {
-    "coil": [
-      98,
-      163
-    ],
-    "hood": [
-      98,
-      147
-    ],
-    "jaw": [
-      122,
-      91
-    ],
-    "fangs": [
-      111,
-      85
-    ],
-    "sail": [
-      93,
-      126
-    ],
-    "claw": [
-      80,
-      152
-    ]
-  },
-  "parts": {
-    "coil": {
-      "bone": "coil",
-      "size": [
-        152,
-        79
-      ],
-      "anchor": [
-        80,
-        52
-      ],
-      "rotation": 0
-    },
-    "hood": {
-      "bone": "hood",
-      "size": [
-        108,
-        136
-      ],
-      "anchor": [
-        47,
-        116
-      ],
-      "rotation": 0
-    },
-    "jaw": {
-      "bone": "jaw",
-      "size": [
-        71,
-        33
-      ],
-      "anchor": [
-        9,
-        5
-      ],
-      "rotation": 0
-    },
-    "fangs": {
-      "bone": "fangs",
-      "size": [
-        96,
-        72
-      ],
-      "anchor": [
-        18,
-        38
-      ],
-      "rotation": 0
-    },
-    "sail": {
-      "bone": "sail",
-      "size": [
-        101,
-        125
-      ],
-      "anchor": [
-        86,
-        111
-      ],
-      "rotation": 0
-    },
-    "claw": {
-      "bone": "claw",
-      "size": [
-        75,
-        79
-      ],
-      "anchor": [
-        64,
-        59
-      ],
-      "rotation": 0
-    }
-  },
-  "motion": {
-    "coil": [
-      0,
-      0,
-      0
-    ],
-    "hood": [
-      3,
-      7,
-      13
-    ],
-    "jaw": [
-      1,
-      3,
-      9
-    ],
-    "fangs": [
-      3,
-      6,
-      9
-    ],
-    "sail": [
-      4,
-      8,
-      -15
-    ],
-    "claw": [
-      -4,
-      -9,
-      49
-    ]
-  },
-  "prepare": {
-    "coil": 0,
-    "hood": -9,
-    "jaw": 15,
-    "fangs": -8,
-    "sail": 12,
-    "claw": -22
-  },
-  "draw_order": [
-    "coil",
-    "hood",
-    "jaw",
-    "fangs",
-    "sail",
-    "claw"
+ "id": "abyss_leviathan",
+ "enemy": "big",
+ "bones": {
+  "fluke": [
+   12,
+   176
   ],
-  "combat": {
-    "region": 6,
-    "family": "abyss_leviathan",
-    "unlock": 16000,
-    "scale": 1.25,
-    "health": 1.22,
-    "speed": 1.08,
-    "windup": 0.89,
-    "recovery": 0.56,
-    "cooldown": 1.24,
-    "power": 1.48,
-    "frontExtent": 87,
-    "style": "pounce",
-    "secondMove": "slam",
-    "signature": "blackhole",
-    "airborne": false
+  "pad": [
+   24,
+   174
+  ],
+  "crest": [
+   30,
+   131
+  ],
+  "crest_1": [
+   62,
+   112
+  ],
+  "hump": [
+   32,
+   164
+  ],
+  "hump_1": [
+   40,
+   128
+  ],
+  "hump_2": [
+   74,
+   118
+  ],
+  "chest": [
+   126,
+   164
+  ],
+  "neck": [
+   144,
+   140
+  ],
+  "fin_far": [
+   158,
+   146
+  ],
+  "fin": [
+   130,
+   150
+  ],
+  "gill": [
+   122,
+   80
+  ],
+  "gill_1": [
+   122,
+   91
+  ],
+  "gill_2": [
+   124,
+   101
+  ],
+  "gill_far": [
+   128,
+   60
+  ],
+  "barbel": [
+   196,
+   122
+  ],
+  "jaw": [
+   136,
+   92
+  ],
+  "head": [
+   128,
+   86
+  ]
+ },
+ "parts": {
+  "fluke": {
+   "bone": "fluke",
+   "size": [
+    38,
+    63
+   ],
+   "anchor": [
+    32,
+    56
+   ],
+   "rotation": 0
+  },
+  "pad": {
+   "bone": "pad",
+   "size": [
+    48,
+    41
+   ],
+   "anchor": [
+    23,
+    25
+   ],
+   "rotation": 0
+  },
+  "crest": {
+   "bone": "crest",
+   "size": [
+    44,
+    76
+   ],
+   "anchor": [
+    28,
+    57
+   ],
+   "rotation": 0
+  },
+  "crest_1": {
+   "bone": "crest_1",
+   "size": [
+    64,
+    60
+   ],
+   "anchor": [
+    34,
+    52
+   ],
+   "rotation": 0
+  },
+  "hump": {
+   "bone": "hump",
+   "size": [
+    48,
+    71
+   ],
+   "anchor": [
+    17,
+    59
+   ],
+   "rotation": 0
+  },
+  "hump_1": {
+   "bone": "hump_1",
+   "size": [
+    83,
+    51
+   ],
+   "anchor": [
+    19,
+    34
+   ],
+   "rotation": 0
+  },
+  "hump_2": {
+   "bone": "hump_2",
+   "size": [
+    67,
+    77
+   ],
+   "anchor": [
+    18,
+    16
+   ],
+   "rotation": 0
+  },
+  "chest": {
+   "bone": "chest",
+   "size": [
+    96,
+    69
+   ],
+   "anchor": [
+    50,
+    43
+   ],
+   "rotation": 0
+  },
+  "neck": {
+   "bone": "neck",
+   "size": [
+    64,
+    75
+   ],
+   "anchor": [
+    38,
+    60
+   ],
+   "rotation": 0
+  },
+  "fin_far": {
+   "bone": "fin_far",
+   "size": [
+    59,
+    51
+   ],
+   "anchor": [
+    6,
+    12
+   ],
+   "rotation": 0
+  },
+  "fin": {
+   "bone": "fin",
+   "size": [
+    89,
+    66
+   ],
+   "anchor": [
+    68,
+    30
+   ],
+   "rotation": 0
+  },
+  "gill": {
+   "bone": "gill",
+   "size": [
+    76,
+    59
+   ],
+   "anchor": [
+    66,
+    51
+   ],
+   "rotation": 0
+  },
+  "gill_1": {
+   "bone": "gill_1",
+   "size": [
+    86,
+    42
+   ],
+   "anchor": [
+    75,
+    28
+   ],
+   "rotation": 0
+  },
+  "gill_2": {
+   "bone": "gill_2",
+   "size": [
+    79,
+    42
+   ],
+   "anchor": [
+    69,
+    15
+   ],
+   "rotation": 0
+  },
+  "gill_far": {
+   "bone": "gill_far",
+   "size": [
+    62,
+    62
+   ],
+   "anchor": [
+    44,
+    55
+   ],
+   "rotation": 0
+  },
+  "barbel": {
+   "bone": "barbel",
+   "size": [
+    18,
+    45
+   ],
+   "anchor": [
+    6,
+    6
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    100,
+    71
+   ],
+   "anchor": [
+    16,
+    32
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    110,
+    73
+   ],
+   "anchor": [
+    23,
+    50
+   ],
+   "rotation": 0
   }
+ },
+ "motion": {
+  "fluke": [
+   0,
+   0,
+   0
+  ],
+  "pad": [
+   0,
+   0,
+   0
+  ],
+  "crest": [
+   0,
+   0,
+   0
+  ],
+  "crest_1": [
+   0,
+   0,
+   0
+  ],
+  "hump": [
+   0,
+   0,
+   0
+  ],
+  "hump_1": [
+   0,
+   0,
+   0
+  ],
+  "hump_2": [
+   0,
+   0,
+   0
+  ],
+  "chest": [
+   0,
+   0,
+   0
+  ],
+  "neck": [
+   0,
+   0,
+   0
+  ],
+  "fin_far": [
+   0,
+   0,
+   0
+  ],
+  "fin": [
+   0,
+   0,
+   0
+  ],
+  "gill": [
+   0,
+   0,
+   0
+  ],
+  "gill_1": [
+   0,
+   0,
+   0
+  ],
+  "gill_2": [
+   0,
+   0,
+   0
+  ],
+  "gill_far": [
+   0,
+   0,
+   0
+  ],
+  "barbel": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ]
+ },
+ "prepare": {},
+ "draw_order": [
+  "fluke",
+  "crest",
+  "crest_1",
+  "pad",
+  "hump_2",
+  "hump",
+  "hump_1",
+  "fin_far",
+  "gill_far",
+  "chest",
+  "neck",
+  "barbel",
+  "jaw",
+  "gill_2",
+  "gill_1",
+  "gill",
+  "head",
+  "fin"
+ ],
+ "combat": {
+  "region": 6,
+  "family": "abyss_leviathan",
+  "unlock": 16000,
+  "scale": 1.25,
+  "health": 1.22,
+  "speed": 1.08,
+  "windup": 0.89,
+  "recovery": 0.56,
+  "cooldown": 1.24,
+  "power": 1.48,
+  "frontExtent": 87,
+  "style": "pounce",
+  "secondMove": "slam",
+  "signature": "blackhole",
+  "airborne": false
+ },
+ "parents": {
+  "fluke": "pad",
+  "crest": "hump",
+  "crest_1": "hump_1",
+  "hump": "pad",
+  "hump_1": "hump",
+  "hump_2": "hump_1",
+  "neck": "chest",
+  "fin_far": "chest",
+  "fin": "chest",
+  "gill": "head",
+  "gill_1": "head",
+  "gill_2": "head",
+  "gill_far": "head",
+  "barbel": "jaw",
+  "jaw": "head",
+  "head": "neck"
+ }
 }
