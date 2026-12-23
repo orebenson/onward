@@ -5281,7 +5281,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
-  if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e}}
+  if(scale){const make=makeEnemy;makeEnemy=(...args)=>{const e=make(...args);if(e.boss){e.hp*=scale[0];e.maxHp*=scale[0];e.dmg*=scale[1]}return e};for(const k in WORLD_HEAVY)WORLD_HEAVY[k]*=scale[2]??1}
   // Own random stream, so the bot's choices never shift the game's rolls. One choice per attack.
   // A saved hero starts it at its own place: from 17 only 1 of the first 25 rolls is a miss, so every first fight was a lucky one (BUG-29).
   let policy=17+(resumed?luck*104729:0);const picks=new Map();
@@ -5395,7 +5395,7 @@ async function regions(page,base){
   const {REGION_SAVE,REGION_LOAD,REGION_SWEEP}=process.env,saves={},loaded=REGION_LOAD&&JSON.parse(readFileSync(REGION_LOAD));
   if(REGION_SWEEP&&!loaded)throw Error("REGION_SWEEP needs REGION_LOAD");
   const scales=REGION_SWEEP?REGION_SWEEP.split(",").map(s=>({sweep:s,scale:s.split("x").map(Number)})):[{}];
-  if(scales.some(s=>s.scale&&!(s.scale.length===2&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage pairs, like 1x1,1.2x1");
+  if(scales.some(s=>s.scale&&!([2,3].includes(s.scale.length)&&s.scale.every(n=>n>0))))throw Error("REGION_SWEEP wants health x damage, like 1x1,1.2x1, and x heavy share for World bosses, like 1x1x2");
   // Loaded heroes go by whichever seeds arrived, so stuck ones leave gaps. REGION_SEEDS then caps how many are used.
   const heroes=name=>{
     if(!loaded)return seeds;

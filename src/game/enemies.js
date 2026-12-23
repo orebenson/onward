@@ -306,6 +306,8 @@ function biomeMod(){
 const MOON_FIRST=90,MOON_GAP=[150,210],MOON_LEN=60,MOON_HP=1.3,MOON_DMG=1.2,MOON_XP=1.5,MOON_DROP=2;
 const PLATE_HP=.25,PLATE_TAKEN=.5;
 const HEAVY_WIND=1.6,HEAVY_PCT=.3,HEAVY_ELITE_PCT=.2;
+// The World bosses only throw heavies, so their damage number never counts. This share of max HP is their strength (BUG-31).
+const WORLD_HEAVY={W1:.3,W2:.3,W3:.3,W4:.3,W5:.3};
 const ARMOUR_K=40,BRUISER_PCT=.03,BRUISER_BOSS_PCT=.07;
 // Heights are measured against the bare Samurai, independent of gear and transparent margins.
 const HORRORS={wraith_knight:"knight",dusk_wyrm:"dragon",hollow_gaze:"eye",veiled_seraph:"angel"};

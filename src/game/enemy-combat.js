@@ -39,7 +39,7 @@ function hitHero(amount,src){
   G.struck=true;
   if(G.hs==="dodge"){dodgeSuccess(!!src?.heavy);return} // the visible hop is the whole protection window
   if(src?.heavy){ // only a dodge avoids it; other invulnerability, guard and armour do not help
-    let dmg=Math.max(1,Math.round(stats.maxHp*(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT)/(src.pulses||1)));
+    let dmg=Math.max(1,Math.round(stats.maxHp*(WORLD_HEAVY[src.p?.chapter]??(src.boss?HEAVY_PCT:HEAVY_ELITE_PCT))/(src.pulses||1)));
     if(S.look.armour==="deepwatch")dmg=Math.max(1,Math.round(dmg*.85));
     dmg=Math.max(1,Math.round(dmg*(ARMOUR_COMBAT[S.look.armour]?.heavyTaken??1))); // GAME-06b trial hook: set only by the bot fixture
     if(G.form?.armour==="living_fortress"&&G.form.charged)dmg=bastion(dmg,src);
@@ -600,7 +600,7 @@ function updateEnemy(e,dt,scroll,front){
     // The ink leaves early and is timed to reach the hero on the beat, so the ring and the impact agree.
     if(e.p.chapter==="W5"&&!e.inked&&e.warnings?.[e.hit]==="INK JET"&&castProgress(e)>=.6){
       e.inked=true;const left=e.hits[e.hit]-e.atk;
-      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true},foe:e,attack:e.attack,beat:e.hit});
+      G.shots.push({x:G.hx+190*left,y:GY-140,style:"ink",dmg:e.dmg,src:{heavy:1,boss:true,p:e.p},foe:e,attack:e.attack,beat:e.hit});
     }
     if(e.rig==="root_ox"&&e.paws<2&&e.atk>=e.wind*(.22+.35*e.paws)){
       const foot=fieldPoint(e,"paw");
