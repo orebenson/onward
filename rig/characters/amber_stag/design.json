@@ -1,0 +1,161 @@
+{
+  "source": "44016bf8c46f12766b84207501d2592a0709be90b647a0d92b4ce2964a42fb6c",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        11,
+        23,
+        232,
+        188.8
+      ],
+      "bar": [
+        112.4,
+        6
+      ],
+      "hit": [
+        232,
+        105.9
+      ],
+      "core": [
+        112.4,
+        105.9
+      ],
+      "low": [
+        177.7,
+        157.2
+      ],
+      "look": [
+        161,
+        102
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "a790db6069b83df3be185f4ed3a74431dacb7fa5c7e23a8cce85bd3ff52b5d63",
+      "result": "pass",
+      "notes": "Domed back, a fanned antenna, an upper jaw with a raised tine, an open toothed gape and separate spurred legs show in the outline."
+    },
+    "greyscale": {
+      "render": "2c368f963e559549d57ab6d1b65209f0617944698d123a91d15dc4fa84b08a6b",
+      "result": "pass",
+      "notes": "Pale panes and the white-lit eye socket stay the strongest contrast. Amber, chitin and horn separate by tone and by edge."
+    },
+    "full": {
+      "render": "1063bc0d1b410806db04ebfd01389594cb305f4ce3180b4e6096f039481de1f5",
+      "result": "pass",
+      "notes": "Three amber panes with bubbles, a fern and an ant sit between chitin ribs. Hinge pins, a saddle plate, inlaid thighs, spurred shins, six level feet and two toothed, ringed jaws all show."
+    },
+    "phone": {
+      "render": "b19b1d07fd1e907182e50ae65e590a0ed49d409ba6e61e65460bf2b4f11fe8d9",
+      "result": "pass",
+      "notes": "The panes, fern, ant, eye, hinge pins and both open jaws still read at 96 px. The gape clearly points at the target."
+    },
+    "before-after": {
+      "render": "1635771276212cb67fec4c476b9f57c4d52609131cef5548ed5f3405cd58af0a",
+      "result": "pass",
+      "notes": "The flat green case is now a framed, glazed dome with inclusions. Three leg spikes are now six jointed legs, and the jaws gain teeth, rings and a tine."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Upper jaw with a raised antler tine and a hooked tip"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Smooth high dome of the wing cases, where the boar has bristles"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Chitin ribs overlap recessed amber panes that hold a fern and an ant"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "The lower jaw turns on a brass pin over the cheek plate, with teeth set behind its rim"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Inlaid thighs lap the belly rings and meet the sleeved shins at pinned knees"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Bright lower jaw in front, brow plate in the middle and the eye sunk in a black socket"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Amber panes are glossy, with a lit window, a thick dark rim and bubbles"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "Horn is a curved, ringed tube, unlike the flat stepped chitin plates"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Eye, both jaw roots and their teeth are all visible"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "The two red jaws gape open towards the target, clear of the dark head"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "A fern and an ant in lit panes, where the old case was one flat fill"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Pinned knees, sleeves and clawed feet, where there were bare spikes"
+        }
+      ]
+    }
+  }
+}

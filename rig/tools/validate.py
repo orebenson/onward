@@ -363,7 +363,7 @@ anatomy={
  'bone_colossus':{'mantle','greave_far','greave_near','far_arm','ribcage','mandible','skull','gauntlet','pauldron'},
  'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout', 'jaw']),
  'iron_boar':{'trunk','tail','mane','mane_far','mane_back','flank','head','ear','ear_far','jaw','tusk','tusk_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
- 'amber_stag':{'rear_leg','middle_leg','front_leg','far_jaw','elytra','pronotum','head_plate','near_jaw'},
+ 'amber_stag':{'trunk','wing','case_near','case_far','pronotum','head','jaw_near','jaw_far','antenna','antenna_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('back','centre','front','hind','mid','fore')},
  'mire_king':set(['haunch', 'belly', 'croak', 'web', 'jaw', 'crown']),
  'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},
  'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),

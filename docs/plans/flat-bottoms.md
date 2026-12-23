@@ -54,7 +54,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 37 | Abyss Leviathan | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
 | 38 | Abyssal One | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 39 | Abyssal Spider | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
-| 40 | Amber Stag | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 40 | Amber Stag | Pass | Repaired in ART-58: six planted flat feet, [phone proof](enemy-art.md#amber-stag-art-58) |
 | 41 | Blood Harbinger | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
 | 42 | Bone Colossus | Pass | Level support |
 | 43 | Cinder Basilisk | Pass | Level support |
