@@ -24,7 +24,7 @@ How to resume: [AGENTS.md](../AGENTS.md#resume-work). How tickets are ordered: [
 2. **REG-16b** (P2, Opus) Region 9, Celestial Court: convert stats, areas, pools, bosses, gate and effects.
 3. **REG-24** (P2, Sonnet) Hands-on playtest of regions 1–5 on a real phone (owner, 2026-12-22).
 4. **ART-76** (P2, Sonnet) Document flat-bottom proof in the rig guides.
-5. **BUG-21** (P3, Opus) The 22 km gate, Eclipse Devourer, just misses the gate test (found in REG-15b, where the owner capped the tuning; priority proposed by the agent).
+5. **BUG-21** (P3, Opus) The 22 km gate, Eclipse Devourer, is a wall for heroes who arrive under-levelled (found in REG-15b, where the owner capped the tuning; priority proposed by the agent).
 6. **ART-09** (P3, Opus) Rebuild Cinder Drake.
 7. **ART-11** (P3, Opus) Rebuild Root Ox.
 8. **ART-13** (P3, Opus) Rebuild Crown Sentinel.

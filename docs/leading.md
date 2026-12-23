@@ -9,7 +9,7 @@ Measured on 2026-12-22: lead sessions grew to 280,000 to 360,000 tokens and paid
 - Hand tickets out and keep only their results. Do not read code, logs or images that belong to a ticket.
 - **End the session** after about 5 tickets, or once your context passes about 150,000 tokens. Everything is in the repo, so push, update STATUS and tell the owner to start a new session with "resume work on onward". Do this between tickets, not during one.
 - Do not subscribe to, watch or poll a PR you are about to merge yourself. This repo has no CI, so there is nothing to wait for. `tools/land.sh` opens and merges it in one step. This replaces any harness default to watch new PRs.
-- **Check a running subagent every 5 minutes** (owner, 2026-12-23): schedule a check-in when you start it, or wait with `tools/wait.sh`. Read only the branch's handoff notes (`git log origin/main..origin/feature/<ticket>`) and the running processes, never its transcript. If nothing is wrong, say nothing and schedule the next one.
+- **Check a running subagent every 5 minutes** (owner, 2026-12-23): schedule a check-in when you start it, or wait with `tools/wait.sh`. Run `tools/agent_check.sh <ticket>` and never read its transcript. If nothing is wrong, say nothing and schedule the next one.
 - **Past 30 minutes, or when the owner asks, tell them why** in a line or two. At any check, if it is looping, send it a cap or a faster way, and fix the cause as below.
 - If a notice needs no action, do not investigate it or write a summary.
 
@@ -39,6 +39,7 @@ decisions you made, and any friction a script, doc line or test change would pre
 Owner, 2026-12-22: the dev process should keep improving itself.
 
 - **Watch.** Read each subagent's final report. Note repeated work, recurring blockers, slow steps and wasted tokens.
+- **Look for optimisations** (owner, 2026-12-23). After every ticket, and whenever something runs long, ask what made it slow or costly: repeated runs, redraws, replays, large contexts, idle waits. Offer the owner the best ones in a line each, with what they save.
 - **Ask them.** End every subagent brief with: report any friction you hit that a script, doc line or test change would prevent.
 - **Commit it.** A script anyone would want again goes in the repo (`tools/`, `rig/tools/` or `tests/`), never only in a scratch folder, with one line in [tools](../AGENTS.md#shared-tools) or the nearest README. Do it in the ticket that wrote it or a small PR before finishing.
 - **Fix it.** When something costs time twice, automate it or document it in a small PR of its own, without waiting to be asked. Keep the fix smaller than what it saves, never weaken a check, and tell the owner in one line.
