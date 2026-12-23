@@ -119,28 +119,28 @@ locks(p, [((150, 98), (136, 140)), ((136, 96), (114, 132))], 24, fur)
 # ---- Raking arms ----
 p = part('arm_far', 146, 116, 'trunk')
 p.cel(tube([(146, 116), (166, 134), (188, 148)], [20, 18, 15]), far_hide, 3, 2.6, 3.2)
-p = part('fore_far', 188, 148, 'arm_far')
+p = part('elbow_far', 188, 148, 'arm_far')
 p.cel(tube([(188, 148), (202, 142), (214, 128)], [16, 15, 12]), far_hide, 2.8, 2.4, 3.2)
 locks(p, [((198, 144), (186, 166))], 14, far_fur)
-p = part('rake_far', 214, 128, 'fore_far')
+p = part('rake_far', 214, 128, 'elbow_far')
 harrow(p, [(214, 128), (229, 131), (236, 148), (232, 172)], [((230, 138), (212, 150)), ((234, 153), (214, 163)), ((231, 169), (213, 176))], far_horn, far_ice[1], far_ice)
 
 p = part('arm', 130, 94, 'trunk')
 p.cel(tube([(130, 94), (138, 68), (160, 40)], [28, 24, 18]), hide, 4, 3.2, 3.6)
 locks(p, [((146, 62), (116, 80)), ((138, 82), (110, 106))], 24, fur)
-p = part('fore', 160, 40, 'arm')
+p = part('elbow', 160, 40, 'arm')
 p.cel(tube([(160, 40), (180, 30), (202, 22)], [20, 18, 13]), hide, 3, 2.6, 3.4)
 locks(p, [((182, 32), (162, 66))], 19, fur)
 p.cel(cat([(149, 40, 1), (158, 25), (180, 17), (194, 18, 1), (186, 25, 1), (190, 31, 1), (174, 33), (166, 45, 1), (160, 50, 1)]), ice, 2.8, 2.4, 3.1)
-p = part('rake', 202, 22, 'fore')
+p = part('rake', 202, 22, 'elbow')
 harrow(p, [(202, 22), (221, 30), (231, 56), (225, 94)], [((221, 36), (198, 54)), ((228, 54), (204, 72)), ((229, 72), (207, 90)), ((225, 91), (207, 107))], horn, ice[1], ice)
 
 
 if __name__ == '__main__':
-    order = ['arm_far', 'fore_far', 'rake_far']
+    order = ['arm_far', 'elbow_far', 'rake_far']
     order += [f'{n}_{k}' for k in ('back', 'front') for n in ('foot', 'shin', 'thigh')]
     order += ['trunk'] + [f'{n}_{k}' for k in ('hind', 'fore') for n in ('foot', 'shin', 'thigh')]
-    order += ['skirt', 'plate_3', 'plate_2', 'plate_1', 'beard', 'jaw', 'head', 'mane', 'arm', 'fore', 'rake']
+    order += ['skirt', 'plate_3', 'plate_2', 'plate_1', 'beard', 'jaw', 'head', 'mane', 'arm', 'elbow', 'rake']
     rig = publish(root, parts.values(), order)
     if not rig['close']:
         del rig['close']

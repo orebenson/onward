@@ -1683,7 +1683,7 @@ async function lightAttacks(){
         const sole=[-13,20].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
         check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven harrow leg "+JSON.stringify({...p,k,sole,u,v}));
       }
-      const rest=[["rake",225,98],["rake",207,107],["rake",207,90],["rake",204,72],["rake",198,54],["rake_far",232,176],["rake_far",213,176],["fore_far",186,166],["trunk",82,167],["trunk",54,164],["skirt",98,157],["skirt",58,160],["beard",164,154],["jaw",196,139]].map(q=>at(...q,p)[1]);
+      const rest=[["rake",225,98],["rake",207,107],["rake",207,90],["rake",204,72],["rake",198,54],["rake_far",232,176],["rake_far",213,176],["elbow_far",186,166],["trunk",82,167],["trunk",54,164],["skirt",98,157],["skirt",58,160],["beard",164,154],["jaw",196,139]].map(q=>at(...q,p)[1]);
       check(Math.max(...rest)<=188,"Harrow sinks below its feet "+JSON.stringify({...p,rest}));
     }
     const tooth=beat=>at("rake",207,107,{clip:"strike",t:0,amp:0,wind:.45,beat,hold:1});
