@@ -161,6 +161,8 @@ Add an optional `"parents": {"fist_near": "arm_near", "arm_near": "cuirass"}` ma
 
 A parented creature can replace the wind-up and strike columns with an optional `acts` map. The Reed Hydra is the example. Rigs without it are unchanged, and `motion` still supplies idle and walk.
 
+A rig with `acts` must set `points.look` in rig.json, or the game throws. On a legacy rig, changing parts, part art, bones (pivots), draw order or any other drawing key triggers the full design gate; exempt are the keys `art_source` in assemble.py skips, such as `motion`, `acts`, `light` and `points`.
+
 - **Strikes.** Any key holding `rests` is a strike, chosen when that neck is the resting one. `at` lists times: 0 to 1 is the wind-up, exactly 1 is contact, 1 to 2 the recovery. `turn` gives degrees per joint at each time. `swell` gives the size of a single part, for pouches. Start and end at rest.
 - **Overlap.** `"over": {"slots": [...], "before": "reeds", "from": 0.74, "until": 1.44}` moves a crossing neck forward in the draw order. Swap while the necks are apart.
 - **Reactions.** `stagger` runs from 0 to 1 after a hit and fades out near contact. `defeat` runs from 0 to 1 and replaces the shared tumble. An interrupted attack relaxes to rest by itself.

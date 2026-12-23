@@ -1,6 +1,7 @@
-// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] [--baseline]
+// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--phase2] [--walk] [--light]
 // --baseline rules a cyan line just under the ground every foot stands on, for the flat-bottom proof.
 // Chapter bosses show every phase, warning, hurt flash and defeat. Others show one attack, stagger and defeat.
+// For those others: --phase2 makes it a boss below half health, --walk and --light add walk and light-attack frames.
 // It plays the real game through a temporary copy of the bot runner, so it needs whatever tests/bot.mjs needs, plus Pillow.
 import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
@@ -8,8 +9,9 @@ import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 
 const argv = process.argv.slice(2), boss = argv.includes("--boss"), baseline = argv.includes("--baseline");
+const phase2 = argv.includes("--phase2"), walk = argv.includes("--walk"), light = argv.includes("--light");
 const [id, out, metres] = argv.filter(a => !a.startsWith("--"));
-if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss] [--baseline]");
+if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--phase2] [--walk] [--light]");
 const root = new URL("../../", import.meta.url), rig = JSON.parse(readFileSync(new URL(`rig/characters/${id}/rig.json`, root)));
 
 async function capture(a) {
@@ -30,12 +32,24 @@ async function capture(a) {
     const dt = Math.min(.01, at - e.atk);G.t += dt;G.inv = 9;updateEnemy(e, dt, 0, null);G.hp = stats.maxHp}};
   const phases = a.chapter && RIG.chars[a.id].colossal;
   if (!phases) {
-    const make = () => {const e = makeEnemy(a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];return e};
+    const make = () => {const e = makeEnemy(a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];
+      if (a.phase2) Object.assign(e, {hp: e.maxHp * .4, p2: true}); // p2 is the red tint a region boss gets at half health
+      return e};
     let e = make();
     camera();snap("idle");beginAttack(e);
     for (const k of [.34, .68, .93, 1, 1.3, 1.8]) {until(e, k <= 1 ? e.wind * k : e.wind + (e.end - e.wind) * (k - 1));snap(`attack ${k}`)}
     e = make();e.hurt = .16;draw();G.t += .13;e.hurt = 0;snap("stagger");
     e = make();e.hp = 0;e.dead = .45;snap("defeat");
+    if (a.walk) {
+      e = make();e.moving = true;const s = RIG.master.clips.walk.seconds, from = Math.ceil((G.t + e.seed) / s) * s - e.seed;
+      for (const k of [0, .25, .5, .75]) {G.t = from + k * s;snap(`walk ${k}`)}
+    }
+    if (a.light) {
+      e = make();e.cycle = 1;beginAttack(e); // the game makes every second attack the light one
+      if (!e.light) throw Error(a.id + " has no light attack");
+      const [h1, h2] = e.hits;
+      for (const [label, at] of [["windup", h1 / 2], ["hit 1", h1], ["between", (h1 + h2) / 2], ["hit 2", h2], ["recovery", (h2 + e.end) / 2]]) {until(e, at);snap(`light ${label}`)}
+    }
     return frames;
   }
   const e = makeEnemy(true, a.id);G.enemies = [e];startColossal(e, phases);
@@ -62,7 +76,7 @@ try {
     if (!bot.includes(from)) throw Error("tests/bot.mjs changed, update capture.mjs: " + from);
     bot = bot.replace(from, () => to);
   };
-  const args = {id, boss, baseline, chapter: rig.combat.chapter || null, dist: +(metres || rig.combat.unlock || 1000)};
+  const args = {id, boss: boss || phase2, baseline, phase2, walk, light, chapter: rig.combat.chapter || null, dist: +(metres || rig.combat.unlock || 1000)};
   put("for (const name of Object.keys(bosses))", `${capture}\ncases.capture=capture;bosses.capture=${JSON.stringify(args)};\nfor (const name of [])`);
   put('new URL("../", import.meta.url)', `new URL(${JSON.stringify(root.href)})`);
   put("console.log(JSON.stringify({name, seed", `if(metrics)writeFileSync(${JSON.stringify(join(dir, "frames.json"))},JSON.stringify(metrics));metrics=0;console.log(JSON.stringify({name, seed`);
