@@ -40,8 +40,8 @@ def rivet(p, x, y, r=3.1):
 
 # ---- Legs: planted split hoof, shank and a muscled upper limb, so the weight can shift over still soles ----
 LEGS = {  # hip, knee, ankle
-    'hind': ((48, 122), (28, 152), (35, 174)), 'back': ((78, 124), (68, 152), (75, 174)),
-    'fore': ((112, 112), (118, 150), (114, 174)), 'front': ((142, 116), (156, 150), (155, 174)),
+    'hind': ((48, 122), (28, 152), (35, 174)), 'back': ((78, 124), (64, 151), (75, 174)),
+    'fore': ((112, 112), (122, 148), (114, 174)), 'front': ((142, 116), (161, 148), (155, 174)),
 }
 for k, (hip, knee, ankle) in LEGS.items():
     near = k in ('hind', 'fore')
@@ -67,7 +67,7 @@ for k, (hip, knee, ankle) in LEGS.items():
               + S([(58, 98), (57, 120), (46, 149)], INK, 2.7))
     elif k == 'fore':
         # Shoulder blade, deltoid and forearm lie over each other and pull towards the elbow.
-        p.cel(cat([(104, 140, 1), (106, 122), (132, 122), (134, 140), (128, 158), (114, 161), (105, 153)]), hide, 4, 3, 3.5,
+        p.cel(cat([(105, 140, 1), (107, 122), (133, 122), (136, 140), (130, 158), (116, 161), (107, 153)]), hide, 4, 3, 3.5,
               S([(121, 132), (122, 144), (118, 157)], INK, 2.5))
         p.cel(cat([(82, 104), (92, 80), (114, 72), (134, 84), (140, 108), (132, 132), (116, 143, 1), (100, 134), (86, 122)]), hide, 5, 3.6, 3.7,
               F(cat([(88, 104, 1), (97, 85), (113, 78), (112, 100), (100, 118, 1)]), hide[2])
