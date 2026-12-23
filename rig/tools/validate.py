@@ -362,7 +362,7 @@ anatomy={
  'reef_tyrant':{'coral','carapace','jaw','jaw_1','eye','eye_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in 'abcd'}|{n+k for n in ('arm','wrist','claw','finger') for k in ('','_1')},
  'bone_colossus':{'mantle','greave_far','greave_near','far_arm','ribcage','mandible','skull','gauntlet','pauldron'},
  'ember_drake':set(['stride', 'brace', 'tail', 'breast', 'sail', 'snout', 'jaw']),
- 'iron_boar':set(['stride', 'brace', 'mane', 'helm', 'tusk']),
+ 'iron_boar':{'trunk','tail','mane','mane_far','mane_back','flank','head','ear','ear_far','jaw','tusk','tusk_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'amber_stag':{'rear_leg','middle_leg','front_leg','far_jaw','elytra','pronotum','head_plate','near_jaw'},
  'mire_king':set(['haunch', 'belly', 'croak', 'web', 'jaw', 'crown']),
  'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},

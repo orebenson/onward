@@ -1612,6 +1612,24 @@ async function lightAttacks(){
     const e=makeEnemy(true,"reef_tyrant");
     for(const move of ["flurry","chop"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Tyrant leaves the ground in "+move)}
   }
+  { // ART-57: Iron Boar's four split hooves stay flat on the ground through idle, walk, hook, hits and defeat, its legs stay in their sockets and nothing sinks below
+    const c=RIG.chars.iron_boar,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const feet={hind:[35,48,122],back:[75,78,124],fore:[114,112,112],front:[155,142,116]};
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      for(const [k,[x,hx,hy]] of Object.entries(feet)){
+        const sole=[-14,14].map(d=>at("foot_"+k,x+d,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("trunk",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven boar leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const rest=[["trunk",64,153],["trunk",80,155],["trunk",96,157],["tail",13,146],["jaw",143,168],["jaw",158,172],["jaw",171,161],["tusk",189,154],["tusk_far",207,155]].map(q=>at(...q,p)[1]);
+      check(Math.max(...rest)<=188,"Boar sinks below its hooves "+JSON.stringify({...p,rest}));
+    }
+    const e=makeEnemy(true,"iron_boar");
+    for(const move of ["dash","frenzy"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Boar leaves the ground in "+move)}
+  }
   G.enemies=[];
   return out;
 }

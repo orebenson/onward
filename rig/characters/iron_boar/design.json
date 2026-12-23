@@ -1,0 +1,161 @@
+{
+  "source": "e8517029ff4678c25840a96533b331fc0baf75b4d517df257454203aad9e2e1c",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        14.2,
+        34.2,
+        214,
+        189.8
+      ],
+      "bar": [
+        109,
+        22
+      ],
+      "hit": [
+        214,
+        112
+      ],
+      "core": [
+        109,
+        112
+      ],
+      "low": [
+        174,
+        158.8
+      ],
+      "look": [
+        166,
+        104
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "4ef6458009957e54a3b4733a55425a943f20e7e3d1613ab1de4b326ef526f12c",
+      "result": "pass",
+      "notes": "High bristled shoulders fall to a low rump. Fanned blades, a forward ear, an open tusk loop and four separate level feet all show in the outline."
+    },
+    "greyscale": {
+      "render": "617a8393a966f26bba6291aecee8a86bfcba71f8a616b55a3abf21a6dca2dc14",
+      "result": "pass",
+      "notes": "Pale tusks and the dark eye socket stay the strongest contrast. Irons, hide and bristles separate by tone and by edge."
+    },
+    "full": {
+      "render": "df7dbb4ca79aa402d5c2567db88fc9785b509f85c72feb575cd172728cec736c",
+      "result": "pass",
+      "notes": "Three lapped rows of bristles, a shoulder blade and deltoid over the forearm, riveted irons lapped from the crown to the nose, ringed tusks and cleft hooves."
+    },
+    "phone": {
+      "render": "506d51fc0357b028cb41b0174f7f32accf695d029e5015516b4131e2ee77243f",
+      "result": "pass",
+      "notes": "The eye, irons, rivets, both tusks and each hoof's cleft still read at 96 px. The tusks clearly point at the target."
+    },
+    "before-after": {
+      "render": "2dff50298f2e72e4ae2361417bf9e9236259b89a1d087b7d4e42a524957f9583",
+      "result": "pass",
+      "notes": "The empty mane and helmet are now rows of blades and fitted plates. Two stub feet are now four jointed legs, and the body gains a ham, calf and shoulder."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A2",
+          "what": "Upright fan of overlapping bristle blades on a high shoulder hump"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "Low wedge head with a snout disc inside an open loop of tusk"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Brow, nose and cheek irons lap over a recessed eye socket and are pinned with brass rivets"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Deltoid lies over the forearm and tucks under the bristle roots"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Ringed tusk leaves an iron socket on the hinged jaw, with a shaggy beard behind"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Bright tusk in front, lit irons in the middle and the eye sunk in a dark socket"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Bristles are sharp blades with a split light and dark face"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "Irons are broad smooth plates with stepped edges and rivets, unlike the rounded hide"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Head, tusk tips and the shoulder driving them are all visible"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Pale tusks stand out from the dark face and point at the target"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Lapped rows of two-tone bristles where the old mane was three flat spikes"
+        },
+        {
+          "view": "phone",
+          "cell": "C1",
+          "what": "Ham, calf, fetlock and a split hoof where there was a stub foot"
+        }
+      ]
+    }
+  }
+}

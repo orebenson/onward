@@ -126,7 +126,6 @@ const RigDetail=(()=>{
   }
   Object.assign(mounts,{
     ember_drake:[["sail","plume","amber",82,81,132,.88,4,-9,5,-12,-.04],["breast","plate","dusk",91,125,32,.91,4,13,-3,-10,-.04],["snout","horn","bone",129,61,145,.74]],
-    iron_boar:[["mane","plume","amber",82,89,145,1,5,-5,10,-11,-.04],["helm","plate","silver",109,96,34,.82,3,1,13,-8,-.08],["helm","pendant","brass",112,139,7,.68]],
     mire_king:[["crown","plume","leaf",76,76,130,.85,3,6,-4,14,0],["jaw","pendant","brass",120,145,12,.62,3,12,-2,-12,.03],["web","plate","leaf",73,153,18,.77,3,9,-6,-7,-.05]],
     siege_tortoise:[["shell","plate","leaf",58,98,41,1,4,12,-13,-11,.06],["shell","plate","leaf",139,81,-20,.99,3,12,14,-9,-.06],["shell","pendant","brass",101,144,12,.72,3,12,-2,-13,.04]],
     dire_wolf:[["mane","plume","silver",102,123,32,.65,3,-7,-8,17,.05],["mane","pendant","brass",139,146,2,.66]],
