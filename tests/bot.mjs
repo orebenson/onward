@@ -1163,7 +1163,7 @@ function schedule() {
   G.enemies.length=0;
   G.dist=27100;
   spawnEncounter(0);
-  check(G.enemies.length===1 && G.enemies[0].rig==="veiled_seraph" && G.nextBoss===27500,"Legacy cursor or backlog");
+  check(G.enemies.length===1 && G.enemies[0].rig==="prism_scorpion" && G.nextBoss===27500,"Legacy cursor or backlog");
   return {sequence:sequence.join(" ")};
 }
 
