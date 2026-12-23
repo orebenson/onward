@@ -1,185 +1,671 @@
 {
-  "id": "orc_warchief",
-  "enemy": "big",
-  "parts": {
-    "standard": {
-      "bone": "standard",
-      "size": [
-        75,
-        139
-      ],
-      "anchor": [
-        43,
-        127
-      ],
-      "rotation": 0
-    },
-    "boot_far": {
-      "bone": "boot_far",
-      "size": [
-        49,
-        47
-      ],
-      "anchor": [
-        21,
-        11
-      ],
-      "rotation": 0
-    },
-    "boot_near": {
-      "bone": "boot_near",
-      "size": [
-        49,
-        47
-      ],
-      "anchor": [
-        21,
-        11
-      ],
-      "rotation": 0
-    },
-    "axe_arm": {
-      "bone": "axe_arm",
-      "size": [
-        89,
-        117
-      ],
-      "anchor": [
-        14,
-        79
-      ],
-      "rotation": 0
-    },
-    "cuirass": {
-      "bone": "cuirass",
-      "size": [
-        103,
-        75
-      ],
-      "anchor": [
-        49,
-        39
-      ],
-      "rotation": 0
-    },
-    "tusks": {
-      "bone": "tusks",
-      "size": [
-        133,
-        121
-      ],
-      "anchor": [
-        73,
-        85
-      ],
-      "rotation": 0
-    },
-    "spiked_guard": {
-      "bone": "spiked_guard",
-      "size": [
-        65,
-        107
-      ],
-      "anchor": [
-        50,
-        43
-      ],
-      "rotation": 0
-    }
+ "id": "orc_warchief",
+ "enemy": "big",
+ "parts": {
+  "foot_far": {
+   "bone": "foot_far",
+   "size": [
+    47,
+    28
+   ],
+   "anchor": [
+    17,
+    8
+   ],
+   "rotation": 0
   },
-  "bones": {
-    "standard": [
-      72,
-      132
-    ],
-    "boot_far": [
-      133,
-      154
-    ],
-    "boot_near": [
-      80,
-      154
-    ],
-    "axe_arm": [
-      141,
-      122
-    ],
-    "cuirass": [
-      105,
-      137
-    ],
-    "tusks": [
-      111,
-      91
-    ],
-    "spiked_guard": [
-      77,
-      119
-    ]
+  "shin_far": {
+   "bone": "shin_far",
+   "size": [
+    42,
+    27
+   ],
+   "anchor": [
+    16,
+    22
+   ],
+   "rotation": 0
   },
-  "draw_order": [
-    "standard",
-    "boot_far",
-    "boot_near",
-    "axe_arm",
-    "cuirass",
-    "tusks",
-    "spiked_guard"
-  ],
-  "motion": {
-    "standard": [
-      2,
-      6,
-      -9
-    ],
-    "boot_far": [
-      0,
-      19,
-      0
-    ],
-    "boot_near": [
-      0,
-      -19,
-      0
-    ],
-    "axe_arm": [
-      2,
-      8,
-      77
-    ],
-    "cuirass": [
-      1,
-      4,
-      6
-    ],
-    "tusks": [
-      2,
-      -4,
-      5
-    ],
-    "spiked_guard": [
-      -2,
-      -12,
-      -14
-    ]
+  "thigh_far": {
+   "bone": "thigh_far",
+   "size": [
+    44,
+    35
+   ],
+   "anchor": [
+    31,
+    26
+   ],
+   "rotation": 0
   },
-  "combat": {
-    "region": 2,
-    "family": "standard_bearer",
-    "style": "command",
-    "unlock": 4000,
-    "scale": 1.18,
-    "health": 1.12,
-    "speed": 1,
-    "windup": 0.85,
-    "recovery": 0.44,
-    "cooldown": 1,
-    "power": 1.35,
-    "frontExtent": 44
+  "foot_near": {
+   "bone": "foot_near",
+   "size": [
+    47,
+    28
+   ],
+   "anchor": [
+    17,
+    8
+   ],
+   "rotation": 0
   },
-  "prepare": {
-    "axe_arm": -13,
-    "standard": 10,
-    "spiked_guard": 13
+  "shin_near": {
+   "bone": "shin_near",
+   "size": [
+    48,
+    27
+   ],
+   "anchor": [
+    16,
+    22
+   ],
+   "rotation": 0
+  },
+  "thigh_near": {
+   "bone": "thigh_near",
+   "size": [
+    42,
+    35
+   ],
+   "anchor": [
+    29,
+    26
+   ],
+   "rotation": 0
+  },
+  "standard": {
+   "bone": "standard",
+   "size": [
+    45,
+    146
+   ],
+   "anchor": [
+    38,
+    135
+   ],
+   "rotation": 0
+  },
+  "tail_back": {
+   "bone": "tail_back",
+   "size": [
+    31,
+    44
+   ],
+   "anchor": [
+    15,
+    8
+   ],
+   "rotation": 0
+  },
+  "tail_front": {
+   "bone": "tail_front",
+   "size": [
+    32,
+    44
+   ],
+   "anchor": [
+    14,
+    14
+   ],
+   "rotation": 0
+  },
+  "banner": {
+   "bone": "banner",
+   "size": [
+    75,
+    59
+   ],
+   "anchor": [
+    41,
+    11
+   ],
+   "rotation": 0
+  },
+  "upper_far": {
+   "bone": "upper_far",
+   "size": [
+    61,
+    67
+   ],
+   "anchor": [
+    17,
+    17
+   ],
+   "rotation": 0
+  },
+  "rag": {
+   "bone": "rag",
+   "size": [
+    52,
+    44
+   ],
+   "anchor": [
+    24,
+    6
+   ],
+   "rotation": 0
+  },
+  "trunk": {
+   "bone": "trunk",
+   "size": [
+    108,
+    60
+   ],
+   "anchor": [
+    33,
+    30
+   ],
+   "rotation": 0
+  },
+  "trophy": {
+   "bone": "trophy",
+   "size": [
+    42,
+    46
+   ],
+   "anchor": [
+    21,
+    11
+   ],
+   "rotation": 0
+  },
+  "chest": {
+   "bone": "chest",
+   "size": [
+    110,
+    78
+   ],
+   "anchor": [
+    58,
+    70
+   ],
+   "rotation": 0
+  },
+  "ear": {
+   "bone": "ear",
+   "size": [
+    48,
+    40
+   ],
+   "anchor": [
+    40,
+    36
+   ],
+   "rotation": 0
+  },
+  "crest": {
+   "bone": "crest",
+   "size": [
+    90,
+    62
+   ],
+   "anchor": [
+    46,
+    52
+   ],
+   "rotation": 0
+  },
+  "head": {
+   "bone": "head",
+   "size": [
+    76,
+    56
+   ],
+   "anchor": [
+    8,
+    44
+   ],
+   "rotation": 0
+  },
+  "brow": {
+   "bone": "brow",
+   "size": [
+    85,
+    47
+   ],
+   "anchor": [
+    17,
+    27
+   ],
+   "rotation": 0
+  },
+  "jaw": {
+   "bone": "jaw",
+   "size": [
+    90,
+    74
+   ],
+   "anchor": [
+    12,
+    38
+   ],
+   "rotation": 0
+  },
+  "lower_far": {
+   "bone": "lower_far",
+   "size": [
+    46,
+    34
+   ],
+   "anchor": [
+    13,
+    17
+   ],
+   "rotation": 0
+  },
+  "axe": {
+   "bone": "axe",
+   "size": [
+    67,
+    162
+   ],
+   "anchor": [
+    21,
+    114
+   ],
+   "rotation": 0
+  },
+  "grip": {
+   "bone": "grip",
+   "size": [
+    27,
+    38
+   ],
+   "anchor": [
+    15,
+    19
+   ],
+   "rotation": 0
+  },
+  "fist": {
+   "bone": "fist",
+   "size": [
+    41,
+    37
+   ],
+   "anchor": [
+    21,
+    4
+   ],
+   "rotation": 0
+  },
+  "lower_near": {
+   "bone": "lower_near",
+   "size": [
+    44,
+    45
+   ],
+   "anchor": [
+    19,
+    14
+   ],
+   "rotation": 0
+  },
+  "upper_near": {
+   "bone": "upper_near",
+   "size": [
+    64,
+    58
+   ],
+   "anchor": [
+    45,
+    19
+   ],
+   "rotation": 0
+  },
+  "lames": {
+   "bone": "lames",
+   "size": [
+    72,
+    48
+   ],
+   "anchor": [
+    48,
+    16
+   ],
+   "rotation": 0
+  },
+  "skull": {
+   "bone": "skull",
+   "size": [
+    91,
+    78
+   ],
+   "anchor": [
+    63,
+    46
+   ],
+   "rotation": 0
   }
+ },
+ "bones": {
+  "foot_far": [
+   132,
+   170
+  ],
+  "shin_far": [
+   132,
+   170
+  ],
+  "thigh_far": [
+   146,
+   156
+  ],
+  "foot_near": [
+   78,
+   170
+  ],
+  "shin_near": [
+   78,
+   170
+  ],
+  "thigh_near": [
+   98,
+   156
+  ],
+  "standard": [
+   88,
+   116
+  ],
+  "tail_back": [
+   42,
+   40
+  ],
+  "tail_front": [
+   78,
+   40
+  ],
+  "banner": [
+   63,
+   14
+  ],
+  "upper_far": [
+   134,
+   106
+  ],
+  "rag": [
+   112,
+   144
+  ],
+  "trunk": [
+   86,
+   140
+  ],
+  "trophy": [
+   113,
+   143
+  ],
+  "chest": [
+   104,
+   122
+  ],
+  "ear": [
+   120,
+   78
+  ],
+  "crest": [
+   142,
+   52
+  ],
+  "head": [
+   118,
+   98
+  ],
+  "brow": [
+   122,
+   66
+  ],
+  "jaw": [
+   120,
+   100
+  ],
+  "lower_far": [
+   164,
+   144
+  ],
+  "axe": [
+   193,
+   142
+  ],
+  "grip": [
+   193,
+   142
+  ],
+  "fist": [
+   50,
+   148
+  ],
+  "lower_near": [
+   44,
+   126
+  ],
+  "upper_near": [
+   76,
+   100
+  ],
+  "lames": [
+   78,
+   98
+  ],
+  "skull": [
+   78,
+   88
+  ]
+ },
+ "draw_order": [
+  "standard",
+  "tail_back",
+  "tail_front",
+  "banner",
+  "foot_far",
+  "shin_far",
+  "thigh_far",
+  "upper_far",
+  "foot_near",
+  "shin_near",
+  "thigh_near",
+  "rag",
+  "trunk",
+  "trophy",
+  "chest",
+  "crest",
+  "ear",
+  "head",
+  "brow",
+  "jaw",
+  "lower_far",
+  "axe",
+  "grip",
+  "upper_near",
+  "lower_near",
+  "fist",
+  "lames",
+  "skull"
+ ],
+ "motion": {
+  "foot_far": [
+   0,
+   0,
+   0
+  ],
+  "shin_far": [
+   0,
+   0,
+   0
+  ],
+  "thigh_far": [
+   0,
+   0,
+   0
+  ],
+  "foot_near": [
+   0,
+   0,
+   0
+  ],
+  "shin_near": [
+   0,
+   0,
+   0
+  ],
+  "thigh_near": [
+   0,
+   0,
+   0
+  ],
+  "standard": [
+   0,
+   0,
+   0
+  ],
+  "tail_back": [
+   0,
+   0,
+   0
+  ],
+  "tail_front": [
+   0,
+   0,
+   0
+  ],
+  "banner": [
+   0,
+   0,
+   0
+  ],
+  "upper_far": [
+   0,
+   0,
+   0
+  ],
+  "rag": [
+   0,
+   0,
+   0
+  ],
+  "trunk": [
+   0,
+   0,
+   0
+  ],
+  "trophy": [
+   0,
+   0,
+   0
+  ],
+  "chest": [
+   0,
+   0,
+   0
+  ],
+  "ear": [
+   0,
+   0,
+   0
+  ],
+  "crest": [
+   0,
+   0,
+   0
+  ],
+  "head": [
+   0,
+   0,
+   0
+  ],
+  "brow": [
+   0,
+   0,
+   0
+  ],
+  "jaw": [
+   0,
+   0,
+   0
+  ],
+  "lower_far": [
+   0,
+   0,
+   0
+  ],
+  "axe": [
+   0,
+   0,
+   0
+  ],
+  "grip": [
+   0,
+   0,
+   0
+  ],
+  "fist": [
+   0,
+   0,
+   0
+  ],
+  "lower_near": [
+   0,
+   0,
+   0
+  ],
+  "upper_near": [
+   0,
+   0,
+   0
+  ],
+  "lames": [
+   0,
+   0,
+   0
+  ],
+  "skull": [
+   0,
+   0,
+   0
+  ]
+ },
+ "combat": {
+  "region": 2,
+  "family": "standard_bearer",
+  "style": "command",
+  "unlock": 4000,
+  "scale": 1.18,
+  "health": 1.12,
+  "speed": 1,
+  "windup": 0.85,
+  "recovery": 0.44,
+  "cooldown": 1,
+  "power": 1.35,
+  "frontExtent": 44
+ },
+ "prepare": {},
+ "parents": {
+  "shin_far": "foot_far",
+  "thigh_far": "shin_far",
+  "shin_near": "foot_near",
+  "thigh_near": "shin_near",
+  "standard": "chest",
+  "tail_back": "banner",
+  "tail_front": "banner",
+  "banner": "standard",
+  "upper_far": "chest",
+  "rag": "trunk",
+  "trunk": "thigh_near",
+  "trophy": "trunk",
+  "chest": "trunk",
+  "ear": "head",
+  "crest": "brow",
+  "head": "chest",
+  "brow": "head",
+  "jaw": "head",
+  "lower_far": "upper_far",
+  "axe": "lower_far",
+  "grip": "axe",
+  "fist": "lower_near",
+  "lower_near": "upper_near",
+  "upper_near": "chest",
+  "lames": "chest",
+  "skull": "lames"
+ }
 }
