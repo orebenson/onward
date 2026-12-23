@@ -162,7 +162,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Sun Knight | Does not fit | Shared tunic, with the Skeleton Guard's shield. Flat helmet band and wing. | ART-46 |
 | Moon Duelist | Does not fit | Shared tunic in purple. Hair, mask and sabre are flat. | ART-47 |
 | Salt Imp | Does not fit | Hero body with painted colour patches and a simple cudgel. | ART-48 |
-| Hollow Gaze | Does not fit | Strong eye. The shell is one dark mass, and the spikes and tendrils are flat with single accents. | ART-49 |
+| Hollow Gaze | Rebuilt | [Lapped shell, layered lids and jointed tendrils](#hollow-gaze-art-49) | ART-49 |
 | Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
 | Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
 | Sky Manta | Does not fit | Four parts. Smooth body and wings with accent lines. | ART-52 |
@@ -339,3 +339,8 @@ The idolTide scenario samples the live attack clock. The gem or the links land w
 [Phone sequence](../../rig/reviews/art-28.png) · Phase one shows the hand itself peeled off the road, hung overhead and dropped as the slab. Phase two shows the folded strata parting under the root in the breakable fissure. Phase three shows two chin drops, the second starting lower. The last images show the hit flash, the giant settling into its own range and the base on a level line. The effects no longer draw loose slabs or rocks.
 
 The worldThree scenario samples the attack clock. The thumb, fault or chin lands within 2.5 rig units of the hero on each beat, the near fist never leaves the ground and each part returns to its resting spot. Warnings and hit times are unchanged. Frame cost was not measured.
+## Hollow Gaze (ART-49)
+
+[Phone sequence](../../rig/reviews/art-49.png) · Rest, four stages of the cast, two of recovery, four of the hook, then a hit and the defeat. The cyan line is the ground. Two upper and two lower lids slide under a ring of scutes. They squint through the wind-up, snap open on the cast and fall shut on defeat. Four tendrils of three joints are solved from their pads, so the soles rise and land together.
+
+The lightAttacks scenario checks that all eight sole ends stay within 0.8 rig units of one level through idle, walk, cast and hook. The largest spread measured was 0.25. Defeat curls the pads on purpose. Size, reach, damage and timing are unchanged. A rig may now carry both `acts` and `light`: the light attack skips the keyed strike and moves its own joints. Frame cost was not measured.
