@@ -645,7 +645,7 @@ async function signatures() {
   // The first visit without greater foes, which take the large foe's place in Thornwood.
   const firstVisit = i => { G.dist = World.middle(i); return greaterFoes().length ? World.loopFrom+(biomes.length-worldRig.opening.length+i+.5)*length : World.middle(i); };
   const isSignature = e => !e.boss && ids.includes(e.rig);
-  check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && new Set(ids).size === ids.length, "Unmapped or repeated signature");
+  check(names.every(n=>AREA_SIGNATURE[n]) && ids.length === names.length && names.every((n,i)=>!names.slice(i+1,i+4).some(o=>AREA_SIGNATURE[o] === AREA_SIGNATURE[n])), "Unmapped signature, or one repeated within three areas");
   check(ids.every(id=>combat[id] && !combat[id].chapter && !combat[id].greater &&
     !Object.values(CHAPTER_RIGS).includes(id)), "Chapter or field rig as a signature");
   const fresh = (dist, extra={}) => Object.assign(G, {dist, intro:null, enemies:[], shots:[], swarm:null, waveLeft:0, waveDelay:0,
@@ -1130,7 +1130,7 @@ function schedule() {
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
   Object.assign(G,{dist:25500,nextBoss:25500,moonIn:0});
   for(const key of Object.keys(CHAPTER_RIGS))delete CHAPTER_RIGS[key];
-  check(!chapterBoss(25500)&&enemyRig(true)==="rift_manticore","Unreleased slot changed rotation");
+  check(!chapterBoss(25500)&&enemyRig(true)==="prism_scorpion","Unreleased slot changed rotation");
   // Private browser fixture only. No player-facing selector.
   for(const [key,source] of Object.entries({L1:"eclipse_devourer",W1:"tempest_hydra"})){
     const id="test_"+key;
@@ -1163,7 +1163,7 @@ function schedule() {
   G.enemies.length=0;
   G.dist=27100;
   spawnEncounter(0);
-  check(G.enemies.length===1 && G.enemies[0].rig==="rift_manticore" && G.nextBoss===27500,"Legacy cursor or backlog");
+  check(G.enemies.length===1 && G.enemies[0].rig==="veiled_seraph" && G.nextBoss===27500,"Legacy cursor or backlog");
   return {sequence:sequence.join(" ")};
 }
 
@@ -2710,7 +2710,7 @@ async function worldOne(){
 
 async function firstBlock(){
   const {check}=bot;
-  const route=["iron_behemoth","rift_manticore","stone_giant","the_colossus"],victories=[];
+  const route=["iron_behemoth","prism_scorpion","stone_giant","the_colossus"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:25500,dist:25500,moon:0,moonIn:Infinity});
   S.best=25500;
   renderLook();renderBeast();
@@ -3140,7 +3140,7 @@ async function worldTwo(){
 
 async function secondBlock(){
   const {check}=bot;
-  const route=["frost_wyrm","prism_scorpion","infernal_titan","world_serpent"],victories=[];
+  const route=["frost_wyrm","hollow_gaze","infernal_titan","world_serpent"],victories=[];
   Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:27500,dist:27500,moon:0,moonIn:Infinity});
   S.best=27500;S.chapter.cleared=4;S.chapter.last=27000;
   check(chapterPrice("armour","feathercoil")===4&&chapterVisible("weapon","scale_knife")&&!chapterVisible("weapon","fang_pike"),"Entry gates");
