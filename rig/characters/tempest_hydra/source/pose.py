@@ -10,7 +10,7 @@ BITES = {
     'x': {0: 0, .3: -3, .85: -9, 1: 6, 1.12: 6, 1.21: 4, SECOND: 13, 1.36: 13, 1.6: 5, 2: 0},
     'y': {0: 0, .3: 2, .85: 6, 1: 3, 1.12: 4, SECOND: 7, 1.36: 7, 1.6: 3, 2: 0},
     'lean': {0: 0, .85: -3, 1: 3, 1.12: 3, SECOND: 4, 1.36: 4, 1.6: 1, 2: 0},
-    'fx': {0: 0, .3: -8, .5: -5, .85: -27, .9: -27, 1: 92, 1.07: 94, 1.17: 66, 1.36: 6, 1.6: -8, 2: 0},
+    'fx': {0: 0, .3: -8, .5: -5, .85: -27, .9: -27, 1: 82, 1.07: 83, 1.17: 60, 1.36: 6, 1.6: -8, 2: 0},
     'fy': {0: 0, .3: 3, .5: 0, .85: 8, .9: 6, 1: 36, 1.07: 41, 1.17: 16, 1.36: -2, 1.6: 2, 2: 0},
     'fr': {0: 0, .3: 5, .5: 0, .85: -10, .9: -8, 1: 38, 1.07: 44, 1.17: 22, 1.36: -8, 1.6: 3, 2: 0},
     'fork_jaw': {0: 0, .2: 4, .5: 0, .85: 16, .97: 18, 1: -11, 1.12: -10, 1.21: 3, 1.5: 4, 2: 0},
@@ -142,6 +142,10 @@ def joints(rig, legs, v, heads=True):
         x, y = p[0]-hub[0], p[1]-hub[1]
         return hub[0]+g('x')+x*math.cos(lean)-y*math.sin(lean), hub[1]+g('y')+x*math.sin(lean)+y*math.cos(lean)
 
+    # The legs are short, so a long lunge sinks the body until every foot can stay where it stands.
+    v = dict(v)
+    while any(math.dist(ankle, carried(hip)) > .985*(math.dist(ankle, knee)+math.dist(knee, hip)) for hip, knee, ankle in legs.values()):
+        v['y'] = g('y')+.1
     for k, (hip, knee, ankle) in legs.items():
         shin, thigh = bend(ankle, knee, hip, ankle, carried(hip))
         out['foot_'+k], out['shin_'+k], out['thigh_'+k] = 0, shin, thigh-shin

@@ -183,7 +183,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Abyss Leviathan | Rebuilt | [Arched eel body with muscle bands and light organs, gill plumes, see-through fangs and webbed fins](#abyss-leviathan-art-67) | ART-67 |
 | Frost Harrow | Rebuilt | [Lapped frost shields with raked spines, rows of parted ice fur, a wedge head with a saw jaw and two toothed rakes](#frost-harrow-art-68) | ART-68 |
 | Blood Harbinger | Rebuilt | [Beaked skull on bare spurred vertebrae, bone wing arms with torn feathers hanging like a cloak, open ribs and hanging sinew](#blood-harbinger-art-69) | ART-69 |
-| Tempest Hydra | Does not fit | Dune Serpent and Ember Drake heads on the Ember Drake body. | ART-70 |
+| Tempest Hydra | Rebuilt | [Two storm heads on one four-legged body](#tempest-hydra-art-70). | ART-70 |
 | Eclipse Devourer | Does not fit | Mire King head, Ogre Brute body and Reef Tyrant claws. | ART-71 |
 
 ## Pilot comparison (ART-06)
@@ -466,3 +466,9 @@ The near foot is the root and carries the pelvis. The [pose script](../../rig/ch
 [Phone sequence](../../rig/reviews/art-66.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. His chest doors are shut while he guards. They burst open as the maul climbs, the fire swells and the sun plate on his back turns. The maul lands flat on the beat, then the doors clap shut. In defeat his knees fold and the doors drop open on a dying fire.
 
 The near foot is the root and carries the trunk. The [pose script](../../rig/characters/sunbreaker/source/pose.py) solves the maul arm from the shoulder to the grip. The lightAttacks scenario checks the soles, the hip sockets, the doors, the maul on the beat, its reach and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while he walks in. Raising the health bar over the sun plate needed `height` 4.165 to keep his size. Health, damage and timing are unchanged. Frame cost was not measured.
+
+### Tempest Hydra (ART-70)
+
+[Phone sequence](../../rig/reviews/art-70.png) · Rest, three stages of the wind-up, the slim head's bite, the heavy head's bite and the recovery, then a hit and the defeat. The last three frames are the ground wave below half health. The cyan line is the ground. Two different heads rise from one four-legged body: a slim teal viper with lightning horns on a tall neck, and a blunt violet one with a flat storm-cloud crown, a cloud mane and an underbite. Reed Hydra's heads match each other. The slim head darts over the crown on the first beat, and the heavy one rams on the second. In the wave, and in every third attack, both rear and fall together. In defeat the legs fold, the heavy chin settles on the ground and the slim neck drapes over it.
+
+The fore paw is the root and carries the trunk. The [pose script](../../rig/characters/tempest_hydra/source/pose.py) solves each leg from its sole and each neck from the chest to a wanted head position. `beginAttack` picks the bites or the wave, and the body no longer hops during the wave. The lightAttacks scenario checks the soles, the hip sockets, both jaws on their beats, the reach, the wave, the size and that nothing sinks below the paws, through idle, walk, both attacks, hits and defeat. The paws do not step while it walks in. Raising the health bar over the horns needed `height` 6.667 to keep its size. Health, damage and timing are unchanged. Frame cost was not measured.

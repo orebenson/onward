@@ -2,9 +2,36 @@
   "source": "034ae134544e4df7946908f4ac382eb58f4fc0de1e4b74c971a5f3ffc3ff7da2",
   "framing": {
     "scale": 1.25,
-    "height": null,
+    "height": 6.667,
     "chapter": null,
-    "points": null,
+    "points": {
+      "body": [
+        3,
+        2,
+        219,
+        189.8
+      ],
+      "bar": [
+        108.8,
+        -10
+      ],
+      "hit": [
+        219,
+        110
+      ],
+      "core": [
+        104,
+        110
+      ],
+      "low": [
+        206,
+        153
+      ],
+      "look": [
+        150,
+        60
+      ]
+    },
     "phases": []
   },
   "views": {
