@@ -1736,6 +1736,29 @@ async function lightAttacks(){
     const e=makeEnemy(true,"amber_stag");
     for(const move of ["dash","flurry"]){e.move=move;for(const pose of [-.45,0,.5,1])check(!actorShift(e,pose,0,false).f,"Stag leaves the ground in "+move)}
   }
+  { // ART-50: Siege Tortoise's four feet stay flat on the ground while they carry it, its shell draws them in, sits down and rolls once around, and nothing sinks below
+    const c=RIG.chars.siege_tortoise,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),turned=beat=>{const p=strike(beat),[a,b]=[at("carapace",94,108,p),at("carapace",194,108,p)];return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI};
+    const corners=[[14,66],[34,40],[70,22],[116,20],[152,45],[12,107],[10,121],[16,134],[179,113],[172,129],[158,135],[32,140],[42,152],[60,161],[128,161],[146,154]];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({...strike(i*.05),t:i*.17},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      const low=Math.max(...corners.map(q=>at("carapace",...q,p)[1]));
+      check(low<=189,"Tortoise shell sinks into the ground "+JSON.stringify({...p,low}));
+      if(p.beat>.2&&p.beat<1.44){check(p.beat<.3||low>183,"Tortoise shell rolls above the ground "+JSON.stringify({...p,low}));continue}
+      for(const [k,x] of Object.entries({hind:44,back:78,fore:128,front:160})){
+        const sole=[-14,16].map(d=>at("foot_"+k,x+d,188,p)[1]);
+        check(sole.every(y=>Math.abs(y-188)<.8)&&Math.abs(sole[0]-sole[1])<.6,"Uneven tortoise foot "+JSON.stringify({...p,k,sole}));
+      }
+    }
+    const inside=beat=>{const p=strike(beat),[mx,my]=at("carapace",94,108,p);return Math.max(...["head","tail","foot_hind","foot_back","foot_fore","foot_front"].map(k=>{const [x,y]=at(k,...c.bones[k],p);return Math.hypot(x-mx,y-my)}))};
+    check(inside(0)>80&&[.35,.6,.8,1,1.2].every(b=>inside(b)<65),"Tortoise does not stay tucked for its roll "+[0,.35,.6,.8,1,1.2].map(inside));
+    check(Math.abs(Math.abs(turned(.71))-180)<30&&Math.abs(turned(1)-23)<2,"Tortoise shell does not roll over "+[.71,1].map(turned));
+    const e=makeEnemy(true,"siege_tortoise");
+    for(const move of ["dash","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Tortoise leaves the ground in "+move)}
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};

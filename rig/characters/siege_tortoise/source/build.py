@@ -80,7 +80,7 @@ for k, (hip, knee, ankle) in LEGS.items():
         p.cel(cat([(u-10, v-12, 1), (u+4, v-14), (u+13, v-9, 1), (u+10, v+4), (u-2, v+9, 1), (u-12, v+2)]), scale, 2.6, 2.2, 2.7)
 
 # ---- Hidden linkage that places the shell: it lies behind the scutes and shrinks away while the shell rolls ----
-HUB, PIN, ELBOW = (94, 108), (66, 122), (74, 97)
+HUB, PIN, ELBOW = (94, 108), (58, 134), (61, 100)
 for name, a, b, parent in (('axle', PIN, ELBOW, None), ('crank', ELBOW, HUB, 'axle')):
     part(name, *a, parent).fill(tube([a, b], [7, 7]), INK)
 
