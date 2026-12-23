@@ -166,7 +166,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
 | Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
 | Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
-| Dune Serpent | Does not fit | Coil is a flat oval and the hood a plain fan. No scales. | ART-53 |
+| Dune Serpent | Rebuilt | [Two scaled loops, ribbed hood, venom glands and a hinged jaw](#dune-serpent-art-53) | ART-53 |
 | Reef Tyrant | Does not fit | Broad flat claws and shell. Legs are thin spikes. | ART-54 |
 | Bone Colossus | Does not fit | Smooth skull and mitten hands. Plain bands stand in for ribs. | ART-55 |
 | Ember Drake | Does not fit | Clear head. The body is a smooth ball, with no scales and a flat sail. | ART-56 |
@@ -350,3 +350,9 @@ The lightAttacks scenario checks that all eight sole ends stay within 0.8 rig un
 [Phone sequence](../../rig/reviews/art-52.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. Each wing is three hinged panels that tuck under each other, so a bend opens no gap. The wings gather overhead while the jaw gapes and the lamp brightens, then slam down as the jaw shuts.
 
 The belly plates are the lowest part and never turn. The lightAttacks scenario checks that they stay level, and that the jaw, tail and wing hem stay above them, through idle, walk, strike and hits. Size, reach, damage and timing are unchanged. Frame cost was not measured.
+
+## Dune Serpent (ART-53)
+
+[Phone sequence](../../rig/reviews/art-53.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. Three lapped neck lengths draw back into an S while the hood ribs fan and the gland swells. They unroll from the coil up, and the jaw shuts on the bite. Each hood rib is a joint that carries its own web, tucked under the next.
+
+The lower loop never turns, and the body no longer hops during its lunge, so the flat belly stays planted. The lightAttacks scenario checks both through idle, walk, bite, hits and defeat, and that nothing sinks below the coil. Size, reach, damage and timing are unchanged. Frame cost was not measured.
