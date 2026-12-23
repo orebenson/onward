@@ -64,7 +64,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 47 | Eclipse Devourer | Pass | Level support |
 | 48 | Ember Drake | Pass | Level support |
 | 49 | Eternal King | Pass | Level support |
-| 50 | Frost Harrow | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 50 | Frost Harrow | Pass | Repaired in ART-68: four planted level feet, [phone proof](enemy-art.md#frost-harrow-art-68) |
 | 51 | Frost Wyrm | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
 | 52 | Gale Chimera | Pass | Repaired in ART-62: four planted level paws, [phone proof](enemy-art.md#gale-chimera-art-62) |
 | 53 | Hollow Gaze | Pass | Repaired in ART-49: four level tendril pads, [phone proof](enemy-art.md#hollow-gaze-art-49) |

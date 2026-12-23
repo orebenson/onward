@@ -181,7 +181,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Rift Manticore | Does not fit | Ember Drake head on the Prism Scorpion body, recoloured. | ART-65 |
 | Sunbreaker | Does not fit | Ogre Brute head on the Orc Warchief body and gear, recoloured. | ART-66 |
 | Abyss Leviathan | Rebuilt | [Arched eel body with muscle bands and light organs, gill plumes, see-through fangs and webbed fins](#abyss-leviathan-art-67) | ART-67 |
-| Frost Harrow | Does not fit | Amber Stag body, Reef Tyrant claw and Storm Roc crest. | ART-68 |
+| Frost Harrow | Rebuilt | [Lapped frost shields with raked spines, rows of parted ice fur, a wedge head with a saw jaw and two toothed rakes](#frost-harrow-art-68) | ART-68 |
 | Blood Harbinger | Does not fit | Storm Roc recoloured under the Bone Colossus skull. | ART-69 |
 | Tempest Hydra | Does not fit | Dune Serpent and Ember Drake heads on the Ember Drake body. | ART-70 |
 | Eclipse Devourer | Does not fit | Mire King head, Ogre Brute body and Reef Tyrant claws. | ART-71 |
@@ -398,3 +398,9 @@ Each leg is a chain that starts at its paw, and the body rides on the near forel
 [Phone sequence](../../rig/reviews/art-67.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The neck coils back while the jaws unhinge, the gills flare and both fins lift. Then the arched back heaves forward, the neck whips out, the jaws shut on the hero and the fins beat down, with a shorter snap after.
 
 The tail pad and the chest are separate roots that never turn, so both stay flat. The [pose script](../../rig/characters/abyss_leviathan/source/pose.py) solves the three lengths of the arch between them, so its end stays seated in the chest. The fangs are drawn with partial alpha, so gums and scenery show through. The lightAttacks scenario checks both bases, the arch, the jaws, neck and near fin, and that nothing sinks below the ground, through idle, walk, strike, hits and defeat. The body does not crawl while it moves in; it slides, as the coil of the Dune Serpent does. The jaws reach further than the old claw, so the hero stands about 36 rig units further out. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Frost Harrow (ART-68)
+
+[Phone sequence](../../rig/reviews/art-68.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The body sinks onto its high knees while the near rake is hauled up and the back plates bristle. Then the arm swings over, the rake opens out and its teeth come down on the hero and drag back, with a shorter pull of the far rake after.
+
+Each leg is a chain that starts at its foot, and the body rides on the near foreleg. The [pose script](../../rig/characters/frost_harrow/source/pose.py) solves every leg from the sole up, as for the Iron Boar. The lightAttacks scenario checks the soles, the hip sockets, the rake lifting, falling and dragging back, and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while it walks in. The rakes reach further than the old pincer, so the hero stands further out, clear of the far one. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
