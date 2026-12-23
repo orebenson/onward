@@ -1526,6 +1526,31 @@ async function boss({name, rig, expectedHeight}) {
   return {rig:e.rig, ratio, size:e.size, zoom:G.pullback, dodges, enragedDodges, staggers:e.staggers, damage:specialDamage+beforeCombo-e.hp};
 }
 
+// BUG-31: World bosses alternate. Guard counts against the sequence that cannot be interrupted, never against the heavy one.
+function worldBlows(){
+  const {check}=bot,out={};
+  for(const [key,rig] of Object.entries(CHAPTER_RIGS).filter(([k])=>k[0]==="W")){
+    const play=guard=>{
+      S.lvl=181;for(const s of STATS)S.stats[s.id]=0;S.stats.vit=20;S.stats.guard=guard;S.look={...RIG_DEFAULT};stats=calc();
+      Object.assign(G,{hs:"home",dodgeT:-9,inv:0,dead:0,form:null,shots:[],lift:0});
+      const e=makeEnemy(true,rig);startColossal(e,RIG.chars[rig].colossal);G.enemies=[e];e.dmg=500;
+      return [0,1,2,3].map(()=>{
+        beginAttack(e);G.hp=stats.maxHp;G.inv=0;
+        const a={heavy:e.heavy,breakable:e.breakable};
+        if(e.warnings[0]==="INK JET")return a; // its ink carries the blow
+        for(e.hit=1;e.hit<=e.hits.length;e.hit++){G.inv=0;enemyContact(e,true)}
+        return {...a,lost:Math.round(stats.maxHp-G.hp)};
+      });
+    };
+    const plain=play(0),guarded=play(10);
+    check(plain.every((a,i)=>a.heavy===(i%2===1)&&a.breakable===a.heavy),key+" order "+JSON.stringify(plain));
+    check(Math.abs(plain[0].lost-500)<=2,key+" does not share its damage over the sequence "+plain[0].lost);
+    check(guarded[0].lost<plain[0].lost*.97,key+" ignores guard");
+    if(plain[1].lost)check(Math.abs(plain[1].lost/stats.maxHp-HEAVY_PCT)<.01&&guarded[1].lost===plain[1].lost,key+" heavy changed");
+    out[key]=plain;
+  }
+  return out;
+}
 // BUG-02: the four giants throw a light attack between their heavy sequences. Guard, HP and damage-taken gear count there
 // and still do nothing against a heavy.
 async function lightAttacks(){
@@ -5467,6 +5492,7 @@ async function regions(page,base){
 // One per line, so parallel tickets merge cleanly.
 const cases = {
   ranks: ranksCase,
+  worldBlows,
   attackSpeed,
   lightAttacks,
   perkTrial,
