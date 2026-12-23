@@ -412,7 +412,36 @@ One full-road run of 12 seeds with the fixed bot. Tries are median and most amon
 - **10 and 19 km pass. 16 km misses by one stuck hero.** The medians mix two groups: Gatebreaker heroes nearly always win first time, Rift Splitter heroes often need 5 to 12 tries.
 - **Never dodging no longer stops anyone at 10 km** (0 of 12, was 4 of 12 with the old values). The numbers that stop such heroes also stop `person` heroes with Rift Splitter.
 - **A softer 10 km costs levels later.** Every lost fight pays XP, so Rift Splitter heroes now reach 16 km at level 136 to 166, not 153 to 166. With the old 10 km values nobody was stuck at 16 km (median 2, most 5).
-- **No numbers fix 16 km for both groups.** Eighteen pairs were tried on six saved `person` heroes. Gatebreaker heroes won first time at all of them. The Rift Splitter ones mostly win at once or not at all: at 0.8 x health and 0.7 x damage all six win first time, at 0.8 x health and full damage two are stuck. The values stay until BUG-28 has closed the gap.
+- **No numbers fix 16 km for both groups.** Eighteen pairs were tried on six saved `person` heroes. Gatebreaker heroes won first time at all of them. The Rift Splitter ones mostly win at once or not at all: at 0.8 x health and 0.7 x damage all six win first time, at 0.8 x health and full damage two are stuck. The values stayed until BUG-28 [closed the gap](#foes-pay-for-the-road-walked).
+
+### Foes pay for the road walked
+
+BUG-28 (2026-12-23). **The agent's choice, not confirmed:** the recommended answer to [open question 15](../game-design.md#open). From 1 to 25 km an ordinary foe pays more XP the more road the hero walked per foe. The walk is averaged over about 20 kills. Up to 4.5 m per foe, roughly Gatebreaker's pace, pays plain XP. Twice the walk pays twice, up to three times. Bosses, the first kilometre, the World boss chapter and ranks pay as before. The three numbers sit above `roadXp` in `src/game/combat.js`; `ROAD_XP_MAX=1` turns it off.
+
+`person`, 12 seeds before (BUG-22) and after, level on arrival:
+
+| Weapon | 10 km | 16 km | 19 km | 22 km |
+|---|---|---|---|---|
+| Gatebreaker, before | 118 to 119 | 180 to 184 | 217 to 220 | 280 to 289 |
+| Gatebreaker, after | 119 to 123 | 185 to 192 | 223 to 230 | 289 to 295 |
+| Rift Splitter, before | 90 to 96 | 136 to 166 | 176 to 190 | 222 to 243 |
+| Rift Splitter, after | 106 to 110 | 172 to 185 | 207 to 223 | 252 to 266 |
+
+At 16 km the typical gap is 7 levels (median 186 against 179.5), and 20 between the best and worst hero.
+
+Tries in the same run, median and most. All 36 heroes reached 22.1 km, so nobody was stuck:
+
+| Gate | `person` | Dodges half | Never dodges |
+|---|---|---|---|
+| 10 km | 1, 4 | 1, 2 | 1, 2 |
+| 13 km | 2.5, 8 | 2, 4 | 6, 7 |
+| 16 km | 1, 1 | 1, 1 | 1, 1 |
+| 19 km | 1, 2 | 1, 1 | 1, 2 |
+| 22 km | 1, 5 | 1, 3 | 1, 3 |
+
+- **The gates did not change.** 10, 16 and 19 km miss the target median of 2 to 3 because they are now too easy. That is BUG-29.
+- **Stronger numbers do not give 2 to 3 tries.** On six saved `person` heroes, 22 other pairs at 16 km (1 to 3.8 x health, 1 to 2.2 x damage) and 7 at 19 km all kept a median of 1. From about 1.4 x damage one hero at 16 km could stay stuck after 13 or more tries. With health alone, even 3.8 x, nearly every hero still won first time. Heroes who dodge half won first time at every pair.
+- **13 km is now the hardest gate,** above all for heroes who never dodge.
 
 ### Gate at 22 km, retuned
 
