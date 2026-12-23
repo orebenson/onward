@@ -1,7 +1,7 @@
 {
  "id": "pitfork_fiend",
  "enemy": "small",
- "combat": {"region": 8, "family": "pitfork_fiend", "style": "chop", "unlock": 19000, "scale": 1.12, "health": 1.0, "speed": 1.1, "windup": 0.62, "recovery": 0.42, "cooldown": 1.0, "power": 1.1, "held": true},
+ "combat": {"region": 8, "family": "pitfork_fiend", "style": "chop", "unlock": 19000, "scale": 1.12, "health": 1.0, "speed": 1.1, "windup": 0.62, "recovery": 0.42, "cooldown": 1.0, "power": 1.1},
  "bones": {"wing_far": [116, 92], "tail": [74, 130], "arm_far": [126, 96], "leg_far": [120, 132], "leg_near": [88, 132], "wing": [86, 98], "body": [102, 140], "head": [110, 90], "trident": [96, 126], "arm_near": [84, 98]},
  "parts": {
   "wing_far": {"bone": "wing_far", "size": [50, 66], "anchor": [6, 60], "rotation": 0},

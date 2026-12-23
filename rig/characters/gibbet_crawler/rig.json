@@ -1,7 +1,7 @@
 {
  "id": "gibbet_crawler",
  "enemy": "small",
- "combat": {"region": 8, "family": "gibbet_crawler", "style": "chop", "unlock": 20000, "scale": 1.25, "health": 1.25, "speed": 0.85, "windup": 0.75, "recovery": 0.48, "cooldown": 1.15, "power": 1.2, "held": true},
+ "combat": {"region": 8, "family": "gibbet_crawler", "style": "chop", "unlock": 20000, "scale": 1.25, "health": 1.25, "speed": 0.85, "windup": 0.75, "recovery": 0.48, "cooldown": 1.15, "power": 1.2},
  "bones": {"leg_back_far": [84, 126], "leg_front_far": [126, 126], "cage": [106, 130], "soul": [104, 122], "arm_far": [134, 92], "bars": [106, 128], "leg_back": [74, 140], "leg_front": [134, 140], "arm_near": [128, 124]},
  "parts": {
   "leg_back_far": {"bone": "leg_back_far", "size": [66, 104], "anchor": [60, 40], "rotation": 0},

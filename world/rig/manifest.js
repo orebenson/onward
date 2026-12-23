@@ -79,9 +79,11 @@ const worldRig = {
     {
       "biome": "slagworks",
       "length": 1000
-    }
-  ],
-  "held": [
+    },
+    {
+      "biome": "hellscape",
+      "length": 1000
+    },
     {
       "biome": "asphodel",
       "length": 1000
@@ -89,7 +91,9 @@ const worldRig = {
     {
       "biome": "pandemonium",
       "length": 1000
-    },
+    }
+  ],
+  "held": [
     {
       "biome": "sunspire",
       "length": 1000
@@ -119,8 +123,10 @@ const worldRig = {
     "desert",
     "volcano",
     "slagworks",
-    "starfall",
-    "hellscape"
+    "hellscape",
+    "asphodel",
+    "pandemonium",
+    "starfall"
   ],
   "layers": {
     "clouds": {
@@ -2052,82 +2058,6 @@ const worldRig = {
       "eclipse": 0.4
     },
     {
-      "name": "Starfall Expanse",
-      "palette": [
-        "120d33",
-        "8959a8",
-        "7c65b1",
-        "4b3d80",
-        "30264d",
-        "211831",
-        "5c3c76",
-        "edafff",
-        "c2a2e6",
-        "77548c",
-        "46395e",
-        "20152f"
-      ],
-      "slots": {
-        "clouds": {
-          "parts": [
-            "stars",
-            "stars",
-            "aurora"
-          ],
-          "scale": 1.22,
-          "density": 1
-        },
-        "skyline": {
-          "parts": [
-            "island",
-            "island",
-            "spire"
-          ],
-          "scale": 1.26,
-          "density": 1
-        },
-        "grove": {
-          "parts": [
-            "monolith",
-            "spiregate",
-            "shard"
-          ],
-          "scale": 1.13,
-          "density": 0.9
-        },
-        "edge": {
-          "parts": [
-            "ice",
-            "pebbles"
-          ],
-          "scale": 1,
-          "density": 0.73
-        },
-        "body": {
-          "parts": [
-            "basalt"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "surface": {
-          "parts": [
-            "moss"
-          ],
-          "scale": 1,
-          "density": 1
-        },
-        "weather": {
-          "parts": [
-            "sparks"
-          ],
-          "scale": 0.86,
-          "density": 0.74
-        }
-      },
-      "eclipse": 0.76
-    },
-    {
       "name": "The Hollow Sun",
       "palette": [
         "19091f",
@@ -2200,10 +2130,8 @@ const worldRig = {
         }
       },
       "eclipse": 1
-    }
-  ],
-  "waiting": {
-    "asphodel": {
+    },
+    {
       "name": "Asphodel Fields",
       "palette": [
         "1e1d42",
@@ -2312,7 +2240,7 @@ const worldRig = {
       },
       "eclipse": 0.5
     },
-    "pandemonium": {
+    {
       "name": "Pandemonium",
       "palette": [
         "170f32",
@@ -2421,6 +2349,84 @@ const worldRig = {
       },
       "eclipse": 0.65
     },
+    {
+      "name": "Starfall Expanse",
+      "palette": [
+        "120d33",
+        "8959a8",
+        "7c65b1",
+        "4b3d80",
+        "30264d",
+        "211831",
+        "5c3c76",
+        "edafff",
+        "c2a2e6",
+        "77548c",
+        "46395e",
+        "20152f"
+      ],
+      "slots": {
+        "clouds": {
+          "parts": [
+            "stars",
+            "stars",
+            "aurora"
+          ],
+          "scale": 1.22,
+          "density": 1
+        },
+        "skyline": {
+          "parts": [
+            "island",
+            "island",
+            "spire"
+          ],
+          "scale": 1.26,
+          "density": 1
+        },
+        "grove": {
+          "parts": [
+            "monolith",
+            "spiregate",
+            "shard"
+          ],
+          "scale": 1.13,
+          "density": 0.9
+        },
+        "edge": {
+          "parts": [
+            "ice",
+            "pebbles"
+          ],
+          "scale": 1,
+          "density": 0.73
+        },
+        "body": {
+          "parts": [
+            "basalt"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "surface": {
+          "parts": [
+            "moss"
+          ],
+          "scale": 1,
+          "density": 1
+        },
+        "weather": {
+          "parts": [
+            "sparks"
+          ],
+          "scale": 0.86,
+          "density": 0.74
+        }
+      },
+      "eclipse": 0.76
+    }
+  ],
+  "waiting": {
     "sunspire": {
       "name": "Sunspire Terraces",
       "palette": [

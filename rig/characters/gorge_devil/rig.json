@@ -1,7 +1,7 @@
 {
  "id": "gorge_devil",
  "enemy": "small",
- "combat": {"region": 8, "family": "gorge_devil", "style": "chop", "unlock": 21000, "scale": 1.42, "health": 1.6, "speed": 0.72, "windup": 0.82, "recovery": 0.6, "cooldown": 1.3, "power": 1.4, "held": true},
+ "combat": {"region": 8, "family": "gorge_devil", "style": "chop", "unlock": 21000, "scale": 1.42, "health": 1.6, "speed": 0.72, "windup": 0.82, "recovery": 0.6, "cooldown": 1.3, "power": 1.4},
  "bones": {"arm_far": [146, 92], "leg_far": [130, 154], "leg_near": [82, 154], "body": [104, 156], "belly_jaw": [92, 146], "head": [116, 60], "cleaver": [42, 141], "arm_near": [62, 84]},
  "parts": {
   "arm_far": {"bone": "arm_far", "size": [76, 74], "anchor": [21, 17], "rotation": 0},

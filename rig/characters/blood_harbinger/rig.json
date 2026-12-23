@@ -152,7 +152,7 @@
   "combat": {
     "region": 8,
     "family": "blood_harbinger",
-    "unlock": 20500,
+    "unlock": 20000,
     "scale": 1.25,
     "health": 1.22,
     "speed": 1.08,
