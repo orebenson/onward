@@ -177,6 +177,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-55 | P3 | Complete | ART-06 | Opus | Rebuild Bone Colossus (first seen 5,500 m). Sutured skull with deep sockets, separate ribs and vertebrae, finger bones in a riveted gauntlet. Joints: Fingers, elbow, jaw and spine. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-64 | P3 | Complete | ART-06 | Opus | Rebuild Thunder Revenant (first seen 10,000 m). Charred bones caged in storm iron, coils on the forearms and separate finger bones. Close the reach gap. Joints: Shoulder, elbow and fists that meet the hero. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-66 | P3 | Complete | ART-06 | Opus | Rebuild Sunbreaker (first seen 3,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-70 | P3 | Complete | ART-06 | Opus | Rebuild Tempest Hydra (first seen 6,500 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
