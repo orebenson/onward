@@ -182,7 +182,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Sunbreaker | Does not fit | Ogre Brute head on the Orc Warchief body and gear, recoloured. | ART-66 |
 | Abyss Leviathan | Rebuilt | [Arched eel body with muscle bands and light organs, gill plumes, see-through fangs and webbed fins](#abyss-leviathan-art-67) | ART-67 |
 | Frost Harrow | Rebuilt | [Lapped frost shields with raked spines, rows of parted ice fur, a wedge head with a saw jaw and two toothed rakes](#frost-harrow-art-68) | ART-68 |
-| Blood Harbinger | Does not fit | Storm Roc recoloured under the Bone Colossus skull. | ART-69 |
+| Blood Harbinger | Rebuilt | [Beaked skull on bare spurred vertebrae, bone wing arms with torn feathers hanging like a cloak, open ribs and hanging sinew](#blood-harbinger-art-69) | ART-69 |
 | Tempest Hydra | Does not fit | Dune Serpent and Ember Drake heads on the Ember Drake body. | ART-70 |
 | Eclipse Devourer | Does not fit | Mire King head, Ogre Brute body and Reef Tyrant claws. | ART-71 |
 
@@ -404,3 +404,9 @@ The tail pad and the chest are separate roots that never turn, so both stay flat
 [Phone sequence](../../rig/reviews/art-68.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The body sinks onto its high knees while the near rake is hauled up and the back plates bristle. Then the arm swings over, the rake opens out and its teeth come down on the hero and drag back, with a shorter pull of the far rake after.
 
 Each leg is a chain that starts at its foot, and the body rides on the near foreleg. The [pose script](../../rig/characters/frost_harrow/source/pose.py) solves every leg from the sole up, as for the Iron Boar. The lightAttacks scenario checks the soles, the hip sockets, the rake lifting, falling and dragging back, and that nothing sinks below the feet, through idle, walk, strike, hits and defeat. The feet do not step while it walks in. The rakes reach further than the old pincer, so the hero stands further out, clear of the far one. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Blood Harbinger (ART-69)
+
+[Phone sequence](../../rig/reviews/art-69.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground, and the harbinger hovers just above it. It mantles its wings up in two hitches, folds its bare neck back and spreads its toes. Then the neck unfolds link by link, the bill shuts on the hero and the wings sweep down, with a shorter tear after.
+
+It flies as Storm Roc does, so its [pose script](../../rig/characters/blood_harbinger/source/pose.py) solves each leg from the hip and turns the foot back, and both soles stay level at one height. Only the toes lift, in the wind-up, hits and defeat. The lightAttacks scenario checks the soles, the wings rising and sweeping, the neck folding and reaching, the bill shutting, and that nothing hangs below the feet, through idle, walk, dive, hits and defeat. The stance follows the reach of the new bill, so it meets the hero at contact. Size, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.

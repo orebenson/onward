@@ -72,14 +72,6 @@ const RigDetail=(()=>{
       ["jaw","horn","bone",127,100,19,.43,2,8,0,-13,-.06]
     ];
   }
-  for(const id of ["blood_harbinger"]){
-    const key="dusk";
-    mounts[id]=[
-      ["pinion","plume",key,80,107,158,1.08,5,-7,5,-14,-.05],
-      ["pinion","plume",key,91,116,144,.82,4,-6,4,-13,-.06],
-      ["pinion","plate","brass",93,115,126,.68,3,-8,6,-15,-.05]
-    ];
-  }
   for(const id of ["bone_colossus","thunder_revenant"]){
     const key=id==="bone_colossus"?"brass":"ice";
     mounts[id]=[

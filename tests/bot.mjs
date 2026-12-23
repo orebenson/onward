@@ -1729,6 +1729,21 @@ async function lightAttacks(){
     const e=makeEnemy(true,"abyss_leviathan");
     for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Leviathan leaves the ground in "+move)}
   }
+  { // ART-69: Blood Harbinger's two feet stay level at one height through idle, walk, dive, hits and defeat with nothing below them, its wings rise and sweep, its bare neck folds and reaches out, and its bill opens and shuts
+    const c=RIG.chars.blood_harbinger,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      const sole=[["foot_near",74],["foot_near",101],["foot_far",136],["foot_far",163]].map(([k,x])=>at(k,x,188,p)[1]),low=Math.max(...sole);
+      const rest=[["hand",-12,40],["hand",-14,68],["hand",-8,95],["elbow",4,118],["elbow",18,138],["elbow",36,150],["arm",58,142],["arm",78,146],["tail",30,158],["tail",42,176],["tail",62,182],["gut",121,175],["gut",128,160],["drape",174,113],["drape",164,119],["jaw",199,71],["head",208,78],["toes_near",137,188],["toes_far",199,188]].map(q=>at(...q,p)[1]);
+      check(low-Math.min(...sole)<=.8&&Math.max(...rest)<=low+.8,"Uneven harbinger talons "+JSON.stringify({...p,sole,rest}));
+    }
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),wing=beat=>at("hand",-12,40,strike(beat))[1],bill=beat=>at("head",208,78,strike(beat)),gape=beat=>Math.hypot(...[0,1].map(i=>bill(beat)[i]-at("jaw",199,71,strike(beat))[i]));
+    check(wing(.85)<wing(0)-25&&wing(1)>wing(0)+15,"Blood Harbinger's wings do not rise and sweep "+[0,.85,1].map(wing));
+    check(bill(.85)[0]<bill(0)[0]-15&&bill(1)[0]>bill(0)[0]+20&&gape(.93)>gape(1)+8,"Blood Harbinger's neck does not fold, reach and bite "+[0,.85,1].map(bill)+" "+[.93,1].map(gape));
+  }
   { // ART-60: Storm Roc's two feet stay level at one height through idle, walk, stoop, hits and defeat with nothing below them, its wings rise and beat and the talons open and grip
     const c=RIG.chars.storm_roc,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
     for(let i=0;i<40;i++){

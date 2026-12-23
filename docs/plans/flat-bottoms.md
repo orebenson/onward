@@ -55,7 +55,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 38 | Abyssal One | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 39 | Abyssal Spider | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 40 | Amber Stag | Pass | Repaired in ART-58: six planted flat feet, [phone proof](enemy-art.md#amber-stag-art-58) |
-| 41 | Blood Harbinger | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 41 | Blood Harbinger | Pass | Repaired in ART-69: two level feet at hover height, [phone proof](enemy-art.md#blood-harbinger-art-69) |
 | 42 | Bone Colossus | Pass | Level support |
 | 43 | Cinder Basilisk | Pass | Level support |
 | 44 | Drowned Idol | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |

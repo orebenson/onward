@@ -255,7 +255,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
   | 11 km | Sunbreaker | Last Stand | A cyclops braces behind a shield and swings an axe. |
   | 11.5 km | Abyss Leviathan | Black Hole | A finned deep-sea serpent coils its neck, opens its jaws and snaps them shut on the hero. |
   | 12 km | Frost Harrow | Guillotine | An ice-furred harvester hauls up a toothed forelimb, brings it down on the hero and drags it back. |
-  | 12.5 km | Blood Harbinger | Blood Rite | A winged skull dives and heals 5% on a successful cast. |
+  | 12.5 km | Blood Harbinger | Blood Rite | A carrion bird uncoils its bare neck, tears with its bill and heals 5% on a successful cast. |
   | 13 km | Tempest Hydra | Tempest | Two separate necks open their jaws in a double strike. |
   | 13.5 km | Eclipse Devourer | Cataclysm | A crowned amphibian braces on stone feet and slams its claws. |
 
