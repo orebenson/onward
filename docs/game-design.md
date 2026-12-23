@@ -457,6 +457,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 **Creature art workflow** (see the [study](plans/enemy-art.md#what-the-pilots-cost-flow-01))
 
 - [ ] **Which bigger savings to make before the next creature ticket?** Ranked options: one pose player, two agents per creature, a shared capture tool, a shared drawing kit, and no longer committing the built Rig Studio page.
+- [ ] **May unchanged art be split into more joints?** Motion-only tickets cannot bend a part drawn as one image (Dusk Wyrm's neck and chest, wings and tail, ART-72): the design gate asks for new detail from any changed art. Recommended: let the gate pass an identical split.
 
 **Everything else**
 

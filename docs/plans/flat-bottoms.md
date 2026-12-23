@@ -60,7 +60,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 43 | Cinder Basilisk | Pass | Level support |
 | 44 | Drowned Idol | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 45 | Dune Serpent | Pass | Repaired in ART-53: planted flat coil, [phone proof](enemy-art.md#dune-serpent-art-53) |
-| 46 | Dusk Wyrm | Pass | Level support |
+| 46 | Dusk Wyrm | Pass | Level support, kept through motion in ART-72, [phone proof](enemy-art.md#dusk-wyrm-art-72) |
 | 47 | Eclipse Devourer | Pass | Level support |
 | 48 | Ember Drake | Pass | Level support |
 | 49 | Eternal King | Pass | Level support |

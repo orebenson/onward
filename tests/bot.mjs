@@ -1654,6 +1654,29 @@ async function lightAttacks(){
     }
     out[rig]={name:c.light.name,light:+light(plain).lost.toFixed(3),guarded:+light(guarded).lost.toFixed(3),worn:+light(worn).lost.toFixed(3),heavy:+heavy(plain).lost.toFixed(3)};
   }
+  { // ART-72: Dusk Wyrm's hind feet stay flat on the ground through idle, walk, both attacks, hits and defeat, nothing sinks below, its head, wings and tail ride the chest, the jaw gapes and shuts and the wings rise and beat
+    const c=RIG.chars.dusk_wyrm,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    for(const k of ["skull","wing","wing_far","tail","talon","talon_far"])check(c.parents[k]==="neck","Dusk Wyrm's "+k+" does not ride the chest");
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39},
+        {clip:"strike",t:i*.17,amp:0,wind:.45,joints:RigDetail.light(c,-.45+i*1.45/39)});
+    }
+    for(const p of poses){
+      const sole=[["hind",69],["hind",100],["hind_far",137],["hind_far",168]].map(([k,x])=>at(k,x,189.5,p)[1]);
+      const rest=[["neck",78,167],["neck",106,175],["neck",130,168],["tail",30,159],["tail",58,162],["wing",-46,126],["wing",-6,127],["wing",69,115],["jaw",162,103],["jaw",188,109],["skull",206,86],
+        ["talon",125,144],["talon",164,147],["talon_far",157,147],["talon_far",196,152]].map(q=>at(...q,p)[1]);
+      check(sole.every(y=>Math.abs(y-189.5)<.05)&&Math.max(...rest)<=189.5,"Uneven wyrm feet "+JSON.stringify({...p,sole,rest}));
+    }
+    const hit=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),gape=beat=>Math.hypot(...at("jaw",188,104,hit(beat)).map((n,i)=>n-at("skull",206,80,hit(beat))[i]));
+    const tip=beat=>at("wing",-46,126,hit(beat))[1],snout=beat=>at("skull",213,60,hit(beat))[1];
+    check(gape(.93)>gape(0)+10&&gape(1)<gape(0)-3,"Dusk Wyrm's jaw does not gape and shut "+[0,.93,1].map(gape));
+    check(tip(.85)<tip(0)-30&&tip(1)>tip(0)+10,"Dusk Wyrm's wings do not rise and beat "+[0,.85,1].map(tip));
+    check(snout(.85)<snout(0)-20&&snout(1.06)>snout(0)+15,"Dusk Wyrm's head does not rear and drop "+[0,.85,1.06].map(snout));
+    const e=makeEnemy(true,"dusk_wyrm");
+    check(Math.abs(meleeRange(e)-366.2)<2&&meleeRange(e)<heroReach(e),"Dusk Wyrm's stance moved "+meleeRange(e));
+    for(const move of ["pounce","dash"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Dusk Wyrm leaves the ground in "+move)}
+  }
   { // ART-52: Sky Manta's belly stays level through idle, walk, strike and hits, and nothing else sinks below it
     const c=RIG.chars.sky_manta,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
     for(let i=0;i<40;i++){
