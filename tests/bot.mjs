@@ -2376,16 +2376,17 @@ async function musicInstruments() {
   }
 }
 
-// Runs through all 13 areas faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
+// Runs down the whole road faster than any hero walks, with fights on the way, and checks the music never turns mid-phrase.
 function musicWalk() {
   const {check} = bot, out = {};
   G.dead = 0;
   for (const speed of [18.5, 60, 400]) {
-    const starts = bot.fakeAudio(), bars = [], loop = worldRig.length*worldRig.biomes.length;
-    const secs = Math.max(loop/speed, 120);
+    const starts = bot.fakeAudio(), bars = [];
+    const secs = Math.max(World.loopFrom/speed, 120); // every area at least once
     let wrong = 0;
     for (let t=0;t<secs;t+=1/30) {
-      G.dist = World.loopFrom + t*speed; // past the long opening areas, where all 13 follow each other quickly
+      // From the start: past the road the loop is so short that a fast walk hears the same region phrase after phrase.
+      G.dist = t*speed;
       G.enemies = t%7<3 ? [{x:G.hx+100, dead:0, hp:10, maxHp:10}] : [];
       const from = MUS.pos, was = MUS.bpm;
       AC.currentTime += 1/30; musicUpdate(1/30);
@@ -2395,7 +2396,8 @@ function musicWalk() {
       if (t && MUS.bpm !== was && Math.floor(MUS.pos/4) === Math.floor(from/4)) wrong++;
     }
     const turns = bars.filter((b,i) => i && b.region !== bars[i-1].region);
-    check(turns.length > 3 && turns.every(b => b.beat % 16 === 0), "Region changed mid-phrase at " + speed + " m/s");
+    check(turns.length > 3, "Only " + turns.length + " region changes at " + speed + " m/s");
+    check(turns.every(b => b.beat % 16 === 0), "Region changed mid-phrase at " + speed + " m/s");
     check(!wrong, "Tempo changed mid-bar " + wrong + " times at " + speed + " m/s");
     check(bars.every((b,i) => b.beat === i*4), "A bar was skipped or repeated at " + speed + " m/s");
     check(new Set(bars.map(b=>b.intensity)).size === 2, "The walk needs both explore and fight");
