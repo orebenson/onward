@@ -478,3 +478,12 @@ Its [pose script](../../rig/characters/dusk_wyrm/source/pose.py) never turns the
 [Phone sequence](../../rig/reviews/art-70.png) · Rest, three stages of the wind-up, the slim head's bite, the heavy head's bite and the recovery, then a hit and the defeat. The last three frames are the ground wave below half health. The cyan line is the ground. Two different heads rise from one four-legged body: a slim teal viper with lightning horns on a tall neck, and a blunt violet one with a flat storm-cloud crown, a cloud mane and an underbite. Reed Hydra's heads match each other. The slim head darts over the crown on the first beat, and the heavy one rams on the second. In the wave, and in every third attack, both rear and fall together. In defeat the legs fold, the heavy chin settles on the ground and the slim neck drapes over it.
 
 The fore paw is the root and carries the trunk. The [pose script](../../rig/characters/tempest_hydra/source/pose.py) solves each leg from its sole and each neck from the chest to a wanted head position. `beginAttack` picks the bites or the wave, and the body no longer hops during the wave. The lightAttacks scenario checks the soles, the hip sockets, both jaws on their beats, the reach, the wave, the size and that nothing sinks below the paws, through idle, walk, both attacks, hits and defeat. The paws do not step while it walks in. Raising the health bar over the horns needed `height` 6.667 to keep its size. Health, damage and timing are unchanged. Frame cost was not measured.
+
+### The First Being (W9)
+
+A pale maker kneels behind one great hand. Its palm holds eight wedge seals: the five World bosses, the Watcher, a sun and a moon. Each seal is its own part with its own idle, so it can swell, turn and go dark alone.
+
+- **Poses.** The palm is a limb end, so the arm is solved to it and the fingertips stay on the road. The exposed part keeps its size at contact, or the blow lands off the hero.
+- **Phases.** Fingertip (stomp and quake, or one fingerfall), lens (focus and delayed return, or lens flare), seed (false lift and backswing, or two creation pulses). The second sequence of each can be interrupted.
+- **Reveal.** Seals go dark in turn, the seed rises from the hand and dawn lifts off the road.
+- **Not on the road yet.** R9 adds it to `CHAPTER_RIGS`, Practice, rewards and `WORLD_TUNE`. Sheet: `rig/reviews/w9.png`.

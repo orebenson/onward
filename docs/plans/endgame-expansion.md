@@ -188,7 +188,7 @@ For each story, test a grounded short weapon and a flying long weapon at 390×84
 
 ### W9 · The First Being
 
-- [ ] **Close the story.** Eight seals in a creator's palm echo the World Colossals. A single chord gains a voice for each lit seal. Strike the grounded fingertips through a familiar stomp rhythm. At 65%, a broken seal presents a lens and repeats the Watcher's focus followed by the Serpent's delayed return. At 30%, the palm unfolds around a seed. Alternate interruptible creation pulses with the King's delayed backswing. Never overlap independent dodge windows.
+- [x] **Close the story.** Eight seals in a creator's palm echo the World Colossals. A single chord gains a voice for each lit seal. Strike the grounded fingertips through a familiar stomp rhythm. At 65%, a broken seal presents a lens and repeats the Watcher's focus followed by the Serpent's delayed return. At 30%, the palm unfolds around a seed. Alternate interruptible creation pulses with the King's delayed backswing. Never overlap independent dodge windows.
 - **Reveal and proof.** The eight seals go dark, the full figure releases the world and dawn returns to the same road. Emit one finale victory outcome for progression to consume. Verify the cinematic cannot deal damage or grant a second victory on resume. A later encounter must work without the first-clear story beat.
 
 ## Armour delivery — A1 to A8

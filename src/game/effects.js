@@ -898,9 +898,9 @@ function drawDawn(c,e){
   const q=clamp(e.revealTime/REVEAL_T,0,1),k=cv.width/W,ground=c.getTransform().transformPoint(new DOMPoint(0,GY)).y/k;
   c.save();c.setTransform(k,0,0,k,0,0);
   c.fillStyle="rgba(14,10,44,"+.55*(1-q)**1.5+")";c.fillRect(0,0,W,H);
-  const g=c.createLinearGradient(0,ground,0,ground-300),a=.5*Math.sin(Math.PI*q);
+  const g=c.createLinearGradient(0,ground,0,ground-420),a=.65*Math.sin(Math.PI*q**1.7);
   g.addColorStop(0,"rgba(255,190,96,"+a+")");g.addColorStop(1,"rgba(255,150,120,0)");
-  c.fillStyle=g;c.fillRect(0,ground-300,W,300);
+  c.fillStyle=g;c.fillRect(0,ground-420,W,420);
   c.restore();
 }
 const HUD_CLEAR=96; // screen y below the boss bar and the attack cue at y 86
@@ -936,16 +936,20 @@ function drawWorldStrike(c,e,move,q){
       ring("#7dffda");
     }
   }else if(e.p.chapter==="W9"){
-    // Lit seals glow in the order they joined the chord.
+    // Lit seals glow in the order they joined the chord, never over the road.
+    c.save();c.beginPath();c.rect(-W*2,GY-H*3,W*6,H*3);c.clip();
     for(let i=0;i<litSeals(e);i++){
       const bone="seal_"+["serpent","mountain","king","abyss","moon","sun","colossus","watcher"][i],s=stagePoint(e,bone,RIG.chars[e.rig].bones[bone]);
-      c.fillStyle="rgba(255,240,180,"+(.12+.2*q)+")";c.beginPath();c.arc(s.x,s.y,7*foeScale(e),0,TAU);c.fill();
+      const r=9*foeScale(e),g=c.createRadialGradient(s.x,s.y,0,s.x,s.y,r);
+      g.addColorStop(0,"rgba(255,240,180,"+(.2+.3*q)+")");g.addColorStop(1,"rgba(255,240,180,0)");
+      c.fillStyle=g;c.fillRect(s.x-r,s.y-r,2*r,2*r);
     }
+    c.restore();
     if(move==="FOCUS"||move==="LENS FLARE"){
       // The Watcher's stare: a thread of light that swells into the blow.
-      const a=stageContact(e),h=3+26*q*q;
-      for(const [w,col] of [[1,"rgba(255,170,70,"+(.2+.5*q)+")"],[.35,"rgba(255,248,214,"+(.3+.6*q)+")"]]){
-        c.fillStyle=col;c.beginPath();c.moveTo(a.x,a.y-3);c.lineTo(HX,GY-52-h*w);c.lineTo(HX,GY-52+h*w);c.lineTo(a.x,a.y+3);c.fill()}
+      const a=stageContact(e);c.lineCap="round";
+      for(const [w,col] of [[1,"rgba(255,170,70,"+(.3+.5*q)+")"],[.35,"rgba(255,248,214,"+(.4+.6*q)+")"]]){
+        c.strokeStyle=col;c.lineWidth=(6+34*q*q)*w;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(HX,GY-52);c.stroke()}
     }else if(move==="RETURN"){
       // The Serpent's return: a green crescent that comes back from behind the hero.
       c.strokeStyle="#8df898";c.lineWidth=4+7*q;c.lineCap="round";c.globalAlpha=.35+.6*q;
