@@ -316,7 +316,7 @@ anatomy={
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
  'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'east','west','bole','bough','palm','bud','inner','outer','inner_finger','outer_finger','crown'},
- 'crown_sentinel':{'boot_far','boot_near','helm','breast','gauntlet','pick'},
+ 'crown_sentinel':{'cape','boot_far','boot_near','arm_far','hips','breast','plate_far','vambrace_far','axe','grip_far','helm','visor','crest','arm','elbow','grip_near','lames','pauldron'},
  'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance','crest','standard','elbow','strap_91','strap_111'},
  'reed_hydra':{'roots','reed_far','far1','far2','far3','far4','skull_far','jaw_far','sac_far','reed_near','near1','near2','skull_near','jaw_near','sac_near'},
  'lantern_eel':{'reed_far','roots','reed_near','reeds'},

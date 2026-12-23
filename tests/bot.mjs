@@ -4062,6 +4062,21 @@ async function mountainFoes(){
       if(id==="crown_sentinel")check(e.feinted&&attackPose(e)>0&&G.hp===stats.maxHp,"Feint");
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
+      if(id==="crown_sentinel"){ // ART-13: soles stay planted, both hands stay on the haft, the feint moves the shoulder and only the chop brings the edge down
+        const rig=RIG.chars[id],strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),at=(bone,p,beat)=>RigDetail.point(rig,bone,p,strike(beat));
+        const edge=beat=>at("axe",[210.5,96.6],beat),crown=beat=>at("pauldron",[30,20],beat);
+        for(let beat=0;beat<=2;beat+=.0125){
+          for(const [boot,left] of [["boot_far",102],["boot_near",34]])for(const x of [left,left+56]){
+            const p=at(boot,[x,188],beat);check(Math.hypot(p[0]-x,p[1]-188)<.01,"Sliding Sentinel sole "+[boot,beat,p]);
+          }
+          const hand=rig.bones.grip_far,a=at("vambrace_far",hand,beat),b=at("grip_far",hand,beat);
+          check(Math.hypot(a[0]-b[0],a[1]-b[1])<4,"The far hand left the haft "+[beat,a,b]);
+          for(const p of [[190,118],[215,82]])check(at("axe",p,beat)[1]<190,"Axe below the ground "+[beat,at("axe",p,beat)]);
+        }
+        check(crown(.45)[0]>crown(.35)[0]+15&&edge(.45)[1]<130,"The feint is not a shoulder feint "+[crown(.35),crown(.45),edge(.45)]);
+        const [x,y]=edge(1),[sx,sy]=rigPt(id,"strike");
+        check(Math.hypot(x-sx,y-sy)<1&&edge(.91)[1]<40,"The chop missed its strike point "+[x,y,edge(.91)]);
+      }
       if(id==="bronze_herald"){
         check(!e.guarding,"Shield held into the bash");
         const rig=RIG.chars[id],pose=beat=>({clip:"strike",beat,amp:0});
