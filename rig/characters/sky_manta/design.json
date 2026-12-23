@@ -1,0 +1,171 @@
+{
+  "source": "d29191c8738a38586b82ab445c3d2719a486d9bf6b1ea125f3b852c214ca21ff",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        11.2,
+        46.2,
+        205.8,
+        164.5
+      ],
+      "bar": [
+        108.5,
+        8
+      ],
+      "hit": [
+        205.8,
+        105.3
+      ],
+      "core": [
+        108.5,
+        105.3
+      ],
+      "low": [
+        177.2,
+        151
+      ],
+      "look": [
+        165,
+        109
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "207f8653b521586de5b7b62773c6d2a4818e4741d73d5bcc9429789cc90fa877",
+      "result": "pass",
+      "notes": "Scalloped wings in a V, hooked knuckles, an open loop under the lamp stalk, the barbed tail curling up and a flat underside."
+    },
+    "greyscale": {
+      "render": "db263949d6e52d876161144676e18e9b8c7d5aaaaeac752c126e8341b6831997",
+      "result": "pass",
+      "notes": "White ribs and barb separate from mid-grey membrane, the dark far wing sits behind the near one, and the eye, teeth and lamp are the brightest points of the front half."
+    },
+    "full": {
+      "render": "5da822af9961d80906a93f96c458923c4aba3b6270526d8464f507170dabab27",
+      "result": "pass",
+      "notes": "Two raised wings with six fanned white ribs over lit and shadowed membrane, spurred knuckles at each joint, lapped back scutes, four gill covers over red slits, a slit amber eye above layered lips and teeth, a ringed barbed tail, a lamp on a three-joint stalk and a plated level belly."
+    },
+    "phone": {
+      "render": "97f388b5bd7d576b4e4867f39d50e3bbe8fab60692d05ae06f82d8ca8ad42fc4",
+      "result": "pass",
+      "notes": "Ribs, membrane light, spurs, gill covers, teeth, eye and the lit lamp all still read at 96 px, and the belly line stays straight."
+    },
+    "before-after": {
+      "render": "a15bccfae074b6f4ad539172596a0938a3db358ab3b00acadd9ebc64223f8f90",
+      "result": "pass",
+      "notes": "The old smooth body with two plain fins and a ball on a wire is replaced by ribbed wings, gills, a toothed mouth, a jointed tail and a caged lamp."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Tall scalloped wing with hooked knuckles instead of a smooth fin"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Jointed stalk arches forward and leaves an open gap above the head"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Ribs fan from spurred knuckles and pull the hem into points, with thin lit membrane between"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Gill covers lap backwards over recessed red slits, above separate belly plates"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Hinged jaw with an inner lip closes on teeth set under the upper lip and a dark throat"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Lamp hangs in a clawed cage from a ringed stalk"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "Dark far wing sits behind the back spines and the pale near knuckle"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C3",
+          "what": "Lip, teeth and throat step back in three tones"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A1",
+          "what": "Hard pale ribs with a thin highlight against soft two-tone membrane"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C2",
+          "what": "Smooth curved gill flaps against straight-seamed belly plates"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "No phase crops. The whole creature is always shown, with the eye, mouth and lamp as its landmark"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Eye looks right, and the mouth, horn fins and lamp all point the same way"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "White ribs and lit membrane where the old fin had one green stripe"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "Toothed mouth with lips where the old face had one fang"
+        }
+      ]
+    }
+  }
+}
