@@ -65,13 +65,12 @@ const CHAPTER_GEAR={
 const chapterPiece=(slot,id)=>CHAPTER_GEAR[slot+"|"+id];
 let GATE=null,GEAR_RANK=null; // rank is the place in the slot's order, which sets the rarity
 function gate(s,id){
-  if(chapterPiece(s,id))return Infinity;
   if(!GATE){GATE={};GEAR_RANK={};for(const sl of LOOK_OPT){
     const ids=[...RIG.manifest.slots[sl]||[]].sort().filter(g=>!gearFree(sl,g)&&!chapterPiece(sl,g)),plain=ids.filter(g=>!Object.hasOwn(RARES,g));
     for(const g of ids)GATE[sl+"|"+g]=RARES[g];
     plain.forEach((g,i)=>{GATE[sl+"|"+g]=1000*Math.floor(i*GEAR_AREAS/plain.length);GEAR_RANK[sl+"|"+g]=i});
   }}
-  return GATE[s+"|"+id]??0;
+  return chapterPiece(s,id)?Infinity:GATE[s+"|"+id]??0; // after the fill: a save wearing a chapter piece asks for its rank first
 }
 // Gear stats (owner, 2026-12-19): weapon, armour, helmet and shield pieces each have a rarity and 1 to 3 stats from the
 // stat tree's own effects. Rarity follows the order pieces unlock in (boss rares are Legendary); which stats a piece has
