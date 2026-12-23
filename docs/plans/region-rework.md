@@ -769,3 +769,52 @@ Walk from saved 35.4 km heroes to 74 km, two seeds each, with no deaths and ever
 - **Areas (REG-02).** `opening` in [world/rig/master.json](../../world/rig/master.json) holds each area's length: 25 areas of 1 km. The chapter then loops through all of them from Emerald Meadows, 120 m each.
 - **Darkness (REG-02, proposed values).** Full daylight to 1 km, then 10% dark at 2 km, 26% at 4 km, half near 8 km and 91% at 25 km. It was 63% at 2 km and 87% at 4 km. Content past 4 km is therefore brighter than before.
 - **The old stat formulas are gone (REG-20).** The regions end where the [chapter](#world-boss-chapter-from-25-km) starts, and both have fixed stats. A type with no home region shows region 9's row in Practice and Rig Studio.
+
+## Full audit (REG-22)
+
+2026-12-23, on main after BUG-28. Twelve seeds each of `person`, `half` (dodges half) and `mash` (never dodges), from a fresh save to 37.6 km, nothing injected. `person` was then run again to 42 km. Nothing was tuned. **All 36 reached the goal and nobody was stuck.** Deaths per hero, median and most: `person` 10, 16; `half` 4.5, 8; `mash` 9, 11.
+
+**Per region, median hero.** Time is game time, replays included. Deaths are the total of 12 heroes and count a gate boss in the region it opens. Kill is seconds per ordinary foe.
+
+| Region, end | Level at the end, target | `person` | `half` | `mash` | Minutes `person`, `half`, `mash` | Deaths `person`, `half`, `mash` | Kill `person`, `half`, `mash` |
+|---|---:|---:|---:|---:|---|---|---|
+| 1, 2 km | 24 | 32.5 | 29 | 30 | 13.8, 6.8, 8.3 | 19, 0, 5 | 2.8, 1.2, 1.8 |
+| 2, 4 km | 43 | 53.5 | 49 | 51 | 17.7, 6.1, 7.4 | 20, 0, 3 | 2.2, 0.9, 1.5 |
+| 3, 7 km | 73 | 81.5 | 77 | 78.5 | 15.4, 8.0, 11.5 | 12, 1, 6 | 1.8, 1.1, 1.4 |
+| 4, 10 km | 109 | 114.5 | 104.5 | 106 | 20.8, 12.3, 15.8 | 1, 1, 8 | 1.6, 1.2, 1.4 |
+| 5, 13 km | 128 | 152.5 | 131 | 133 | 23.6, 10.1, 12.6 | 10, 1, 4 | 1.6, 0.9, 1.1 |
+| 6, 16 km | 147 | 185 | 158 | 172.5 | 14.1, 8.9, 18.6 | 26, 13, 49 | 1.3, 0.8, 1.0 |
+| 7, 19 km | 162 | 223 | 183 | 196 | 13.4, 11.2, 11.2 | 0, 0, 0 | 1.4, 1.2, 1.0 |
+| 8, 22 km | 190 | 277.5 | 213 | 223.5 | 19.2, 14.5, 17.1 | 1, 0, 2 | 1.4, 1.2, 1.2 |
+| 9, 25 km | 210 | 323.5 | 242.5 | 250 | 6.5, 6.7, 7.4 | 8, 5, 4 | 1.3, 0.9, 0.9 |
+| Chapter, 35 km | none | 423.5 | 307.5 | 313.5 | 15.7, 22.3, 23.4 | 18, 27, 10, all at the 25 km gate | 1.1 to 2.0, 0.5 to 1.8, 0.6 to 2.2 |
+
+The whole way to 25 km takes `person` 145 minutes, `half` 85 and `mash` 109.
+
+**Tries per gate.** First-try wins of 12, then median and most tries:
+
+| Gate | `person` | `half` | `mash` |
+|---|---|---|---|
+| 2 km, Ogre Brute | 10; 1, 3 | 12; 1, 1 | 12; 1, 1 |
+| 4 km, Orc Warchief | 4; 2, 4 | 11; 1, 2 | 9; 1, 3 |
+| 7 km, Tempest Hydra | 11; 1, 2 | 11; 1, 2 | 9; 1, 3 |
+| 10 km, Wraith Knight | 7; 1, 4 | 11; 1, 2 | 8; 1, 2 |
+| 13 km, Dusk Wyrm | 5; 2.5, 8 | 4; 2, 4 | 3; 6, 7 |
+| 16 km, Abyss Leviathan | 12; 1, 1 | 12; 1, 1 | 12; 1, 1 |
+| 19 km, Ember Drake | 11; 1, 2 | 12; 1, 1 | 10; 1, 2 |
+| 22 km, Eclipse Devourer | 7; 1, 5 | 8; 1, 3 | 9; 1, 3 |
+| 25 km, Veiled Seraph | 5; 2, 6 | 2; 3, 9 | 6; 1.5, 3 |
+| All 15 chapter bosses | 12; 1, 1 | 12; 1, 1 | 12; 1, 1 |
+
+At 37.6 km four of the `person` heroes had not met the last chapter boss. Three met it in the longer run and one still had not at 42 km. No hero lost to any they met.
+
+- **A Blood Moon empties the chapter road (BUG-30).** A chapter boss waits for the moon to set, and no foe spawns once its crossing is passed. So the hero walks on alone for up to 60 seconds: about 0.5 to 3 km without a foe, a boss or XP. It hit 11 of 12 `person` heroes, who walk fastest, and 5 of the 8 others checked. It pushes the first rank from 35.5 km to as far as 41 km. The regions are not affected.
+- **Nothing after 25 km is dangerous (BUG-31).** Nobody died there in 36 runs, nor in 12 to 42 km. World bosses fall first time, in 26 to 46 s at the median for the Colossus and 33 to 96 s for the Abyssal One.
+- **The first rank is as easy.** Eleven of 12 `person` heroes won the chapter, at level 444 to 589, and those who got to the rank's bosses won all of them first time, Orc Warchief at the latest in 14 s. `half` and `mash` enter near level 315 and need 50 to 67 s for Ogre Brute. Kill times are 0.8 to 1.5 s for most `person` heroes and 2 to 3 s for the others.
+- **Gates.** Only 4, 13 and 25 km pass the gate test for `person`. 25 km now passes with new heroes and no change, which is evidence for BUG-23. 10, 16 and 19 km stay soft (BUG-29), and so does 22 km (BUG-27). 2 and 7 km are soft too, as accepted when they were built, so they have no ticket.
+- **13 km is the hardest place** for heroes who never dodge: 49 of their 91 deaths.
+- **Gentle test: all nine borders pass** for all three heroes, 25 km included. The largest step is ×1.41, `half` into region 4.
+- **The road itself is safe after 8 km.** All 27 deaths to ordinary foes came before that, 18 of them `person` before 3.2 km, 7 of those to Bandit Bruiser.
+- **Mini-bosses from 5 to 24 km never won a fight,** 0 losses in 36 runs each.
+- **Levels** run ahead of target from region 5 on: at 25 km by 33 for `half` and 114 for `person`.
+- **Not covered:** the later regions of the rank, Ancient, real play on a phone, and heroes who spend no points.
