@@ -268,6 +268,7 @@ function beginAttack(e){
   e.light=false;if(lightRig(e)&&e.cycle%2===0)return lightAttack(e);
   e.ritual=e.horror||(e.boss&&e.p.unlock>=3500&&e.cycle%3===0);
   if(e.rig==="orc_warchief")e.restNeck="axe"; // the overhead chop
+  if(e.rig==="thunder_revenant")e.restNeck=e.move==="slam"||e.cycle%3===0?"core":"skull"; // both fists for slams and storms, else the lead one
   if(e.ritual)return horrorCast(e);
   e.wind=e.p.windup*e.tempo;
   // Every third attack of a boss or elite is a heavy once regions switch them on: a longer, magenta windup that guard and armour do
@@ -383,7 +384,7 @@ function actorShift(e,pose,t,focused){
   }else if(e.move==="pounce"||e.move==="dash")M.translateSelf(14*pose,["root_ox","dune_serpent","iron_boar","amber_stag","siege_tortoise","mire_king","gale_chimera","abyss_leviathan"].includes(e.rig)?0:-Math.max(0,pose)*10);
   M.translateSelf(0,-leapNow(e)/s);
   if(e.p.family==="sky_manta")M.translateSelf(0,22*Math.max(0,pose));
-  if(!focused&&e.style==="slam"&&!["ogre_brute","bone_colossus"].includes(e.rig))M.translateSelf(0,Math.min(0,pose)*12);
+  if(!focused&&e.style==="slam"&&!["ogre_brute","bone_colossus","thunder_revenant"].includes(e.rig))M.translateSelf(0,Math.min(0,pose)*12);
   if(flight&&e.atk&&!e.boss){const pulse=1+.14*Math.sin(e.atk*22);M.translateSelf(0,-58).scaleSelf(pulse,pulse).translateSelf(0,58)}
   if(e.hurt&&!focused){
     // Keep recoil from throwing an entire wing out of frame on a critical hit.

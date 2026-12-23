@@ -373,7 +373,7 @@ anatomy={
  'cinder_drake':{'trunk','spine','chest','neck','nape','head','horn','horn_far','jaw','jaw_far','maw','tail','brand','coal_chest','coal_neck','coal_nape'}|{f'rib_{i}' for i in range(1,6)}|{f'coal_{i}' for i in range(2,6)}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'gale_chimera':{'trunk','neck','ruff','head','jaw','tusk','crest','wing','hand','wing_far','tail','plume'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'cinder_basilisk':set(['stride', 'brace', 'hood', 'shell', 'jaw', 'fangs']),
- 'thunder_revenant':set(['mantle', 'greave_far', 'greave_near', 'chest', 'hammer_fist', 'mandible', 'skull', 'anchor_fist']),
+ 'thunder_revenant':{'pelvis','lumbar','ribcage','core','cage','yoke','neck','skull','mandible'}|{f'{n}_{k}' for n in ('foot','shin','thigh','upper','lower','hand','thumb','pauldron','mast','finger0','finger1','finger2','tip0','tip1','tip2') for k in ('near','far')},
  'rift_manticore':set(['metasoma', 'far_rear', 'far_front', 'carapace', 'near_rear', 'near_front', 'jaw', 'snout']),
  'sunbreaker':set(['standard', 'foot_far', 'foot_near', 'axe_arm', 'cuirass', 'cyclops', 'spiked_guard']),
  'abyss_leviathan':{'pad','hump','hump_1','hump_2','crest','crest_1','fluke','chest','neck','head','jaw','barbel','fin','fin_far','gill','gill_1','gill_2','gill_far'},
