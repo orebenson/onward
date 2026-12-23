@@ -4069,7 +4069,7 @@ async function mountainFoes(){
           for(const [boot,left] of [["boot_far",102],["boot_near",34]])for(const x of [left,left+56]){
             const p=at(boot,[x,188],beat);check(Math.hypot(p[0]-x,p[1]-188)<.01,"Sliding Sentinel sole "+[boot,beat,p]);
           }
-          const hand=rig.bones.grip_far,a=at("fore_far",hand,beat),b=at("grip_far",hand,beat);
+          const hand=rig.bones.grip_far,a=at("vambrace_far",hand,beat),b=at("grip_far",hand,beat);
           check(Math.hypot(a[0]-b[0],a[1]-b[1])<4,"The far hand left the haft "+[beat,a,b]);
           for(const p of [[190,118],[215,82]])check(at("axe",p,beat)[1]<190,"Axe below the ground "+[beat,at("axe",p,beat)]);
         }

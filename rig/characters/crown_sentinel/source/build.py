@@ -70,7 +70,7 @@ slab(p, gold, 114,70,122,54,130,62,140,50,146,64,157,60,161,80,144,74,126,72, in
 
 p = joint('arm_far', 130, 86, 'breast')
 slab(p, deep, 118,78,140,76,144,92,124,116,102,112,104,96)
-p = joint('fore_far', 111, 106, 'arm_far')
+p = joint('vambrace_far', 111, 106, 'arm_far')
 slab(p, violet, 100,98,114,92,140,96,148,110,142,121,112,119,100,113)
 
 # Helm: a dark socket behind the visor, gold brow band and cheek guard.
@@ -143,7 +143,7 @@ slab(p, gold, -1,86,44,95,87,88,84,102,46,109,8,99, ink=2.8, s=2.5, h=2)
 slab(p, deep, 20,72,34,64,60,64,74,78,62,90,32,88, ink=2.8)
 gem(p, 47, 77, 9)
 
-order = ['cape', 'boot_far', 'boot_near', 'arm_far', 'hips', 'breast', 'plate_far', 'fore_far', 'axe', 'grip_far',
+order = ['cape', 'boot_far', 'boot_near', 'arm_far', 'hips', 'breast', 'plate_far', 'vambrace_far', 'axe', 'grip_far',
          'helm', 'visor', 'crest', 'arm', 'elbow', 'grip_near', 'lames', 'pauldron']
 rig = publish(root, parts.values(), order)
 rig.pop('close')

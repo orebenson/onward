@@ -78,8 +78,8 @@ def joints(rig, v):
     far = turn(B['axe'], g('axe'), near, B['grip_far'])
     upper, fore = bend(B['arm'], B['elbow'], B['axe'], lifted(B['arm']), near)
     out.update(boot_far=0, boot_near=0, hips=0, breast=lean, arm=upper-lean, elbow=fore-upper, axe=g('axe')-fore, grip_near=0, grip_far=0)
-    upper, fore = bend(B['arm_far'], B['fore_far'], B['grip_far'], lifted(B['arm_far']), far)
-    out.update(arm_far=upper-lean, fore_far=fore-upper)
+    upper, fore = bend(B['arm_far'], B['vambrace_far'], B['grip_far'], lifted(B['arm_far']), far)
+    out.update(arm_far=upper-lean, vambrace_far=fore-upper)
     return out
 
 
