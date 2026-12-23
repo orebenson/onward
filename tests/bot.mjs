@@ -5130,6 +5130,8 @@ async function regions(page,base){
         await tab.evaluate(text=>{resetting=true;localStorage.setItem(KEY,text)},loaded[job.name+"|"+job.seed]);
         await tab.reload({waitUntil:"domcontentloaded",timeout:60000});
         await ready();
+        // Drawing would fetch the worn gear, but these runs do not draw, and a weapon without its art loses most of its reach.
+        await tab.evaluate(()=>Promise.all(Object.values(S.look).filter(Boolean).map(rigLoad)));
       }
       if(process.env.REGION_TRIAL)await tab.evaluate(regionTrial,REGION_TABLE);
       const {saved,...run}=await tab.evaluate(regionRun,{...REGION_PROFILES[job.name],...limits,resumed:!!loaded,scale:job.scale});
