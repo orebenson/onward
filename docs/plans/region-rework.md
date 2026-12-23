@@ -327,7 +327,7 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 | 21 km | Rift Manticore | 50,630 | 554 | 12 of 12 | 1 |
 | 22 km, gate | Eclipse Devourer | 420,000 | 18,000 | 6 of 12 | 1.5, at most 7 |
 
-- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. All 33 heroes who got there won first time on those. XP is unchanged.
+- **The gate is harder than the formula,** which gives 202,520 health and 3,019 damage. All 35 heroes who got there won first time on those. XP is unchanged.
 - **The gate test is only just missed** (it wants most to lose the first try and a median of 2 to 5). Tuning stopped there on the owner's cap. The rest is BUG-21. 12 seeds each, first tries, median and most tries:
 
 | Health, damage | `person` | Dodges half | Never dodges |
@@ -340,7 +340,7 @@ Since REG-15b. The mix is the agent's choice, not confirmed. Effects are [above]
 
 - **Level decides it.** The four half-dodging heroes who arrive near level 200, close to the target of 190, lose the first try and win on try 3 to 10. The eight who arrive near 245 win first time. One number cannot suit both.
 - **Gentle test passes.** Seconds to kill an ordinary foe in the 500 m before and after 19 km: 1.65 and 1.73 (`person`, ×1.05), 1.18 and 1.45 (dodges half, ×1.23), 1.60 and 1.54 (never dodges, ×0.96).
-- **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.19 and 1.01 (never dodges, ×0.85). Measured with the formula's gate.
+- **Into the old road at 22 km** it is 1.36 and 1.30 (`person`, ×0.96), 1.31 and 1.02 (dodges half, ×0.78), 1.16 and 1.01 (never dodges, ×0.87). Measured with the formula's gate.
 - **Level at 22 km** is 245 for the hero who dodges half and 282 for `person` (target 190).
 
 ## Starting stats
