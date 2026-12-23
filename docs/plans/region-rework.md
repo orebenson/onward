@@ -779,7 +779,7 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 | from 41 km | W9, then every foe after it | 295,158 | 670 | 1,606 | not built |
 
 - **Each row** is ×1.4 health, ×1.14 damage and ×1.16 XP over the last, about the pace per kilometre of the regions. The first is one gentle step above region 9.
-- **World bosses** use the gate multipliers, all other bosses there the mini-boss ones. The plate is extra.
+- **World bosses** use the gate multipliers, since changed by [BUG-31](#world-bosses-retuned), all other bosses there the mini-boss ones. The plate is extra.
 - **Greater enemies** follow the road: Reed Hydra, Coil Archer, Reef Widow and Lantern Eel from 13 km, Cinder Drake from 16, none from 19, the five of region 9 from 22 and all twelve from 25. Root Ox and Thorn Elder live in region 3, 4 to 7 km.
 - **The step at 25 km is gentle** since REG-16b: ×1.43 health, ×1.15 damage and ×1.17 XP on the same foe.
 
@@ -792,6 +792,29 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 
 - **The steps are gentle, but the bosses are not walls.** Nobody died after 25 km. World bosses took up to about 80 s. The hero arrives about 50 levels above the plan and already wins the later region gates first time, so REG-22 should judge the chapter after those regions are tuned.
 - The `mash` and `person` heroes stop before 5 km in the trial, which still has the first bosses from before they were softened. They say nothing about the chapter.
+
+### World bosses retuned
+
+BUG-31 (2026-12-23). Nobody died to a World boss because their damage never counted. They only threw heavy blows, which take 30% of max HP from everyone, and a late hero's Leech heals that within about a second.
+
+- **They now alternate, like the giants.** The sequence that cannot be interrupted is an ordinary blow with a red bar, where damage, guard and HP count. The one that can be interrupted stays heavy, at the same 30%.
+- **New strength** (`WORLD_TUNE`), times the values in the table above. XP is unchanged. Ranks keep the plain gate values and were not tuned.
+- **A bigger heavy share does not work.** Up to 69% nobody died. At 102% `person` needed a median of 4 to 11 tries and `mash` lost every fight at 27 km.
+
+One full-road run to 37.6 km, 12 seeds per hero. All 36 arrived, so nobody was stuck:
+
+| World boss | Health x damage | `person`: first-try wins, median and most | `half` | `mash` | Seconds to win, `person`, `half`, `mash` |
+|---|---|---|---|---|---|
+| Colossus | 0.5 x 6 | 4; 3.5, 11 | 12; 1, 1 | 12; 1, 1 | 16, 13, 12 |
+| World Serpent | 0.8 x 6 | 6; 1.5, 10 | 12; 1, 1 | 12; 1, 1 | 15, 19, 18 |
+| Living Mountain | 0.7 x 6.5 | 5; 2.5, 7 | 12; 1, 1 | 12; 1, 1 | 18, 21, 24 |
+| Eternal King | 0.55 x 7 | 10; 1, 12 | 12; 1, 1 | 12; 1, 1 | 17, 24, 27 |
+| Abyssal One | 0.7 x 9 | 12; 1, 1 | 10; 1, 7 | 9; 1, 3 | 13, 44, 49 |
+
+- **Only Living Mountain passes** (median 2 to 3). The tuning rounds are used up, so BUG-35 follows up.
+- **Health was cut to keep weak heroes from getting stuck,** so fights are short.
+- **It is a cliff.** A missed dodge either kills or heals at once. `person` has about 11,000 to 27,000 HP there and the other two 15,000 to 32,000, so the damage that threatens one spares the other. At 10 x damage the Abyssal One beat every `mash` hero.
+- The ordinary chapter bosses are unchanged and still killed nobody.
 
 ## Ranks
 

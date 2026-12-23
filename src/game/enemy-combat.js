@@ -122,6 +122,9 @@ const HORROR_CASTS={
   eye:[["barrage",.95,1.22],["blackhole",1.55,.84]],
   angel:[["guillotine",.88,.82,1.24],["storm",1.5,1.16,.83]]
 };
+// A heavy takes the same share of max HP from everyone, and late heroes heal that at once. So World bosses alternate: the sequence
+// that cannot be interrupted is an ordinary blow, where their damage and the hero's HP and guard count (BUG-31).
+const worldBoss=p=>!!p.chapter?.startsWith("W");
 function horrorCast(e){
   const turn=lightRig(e)?(e.cycle+1)/2:e.cycle; // every other attack of a giant is a light one
   const [id,wind,...gaps]=HORROR_CASTS[e.horror||'angel'][(turn-1)%2];
@@ -158,7 +161,7 @@ function horrorCast(e){
     if(!reducedEffects&&e.warnings[0].includes("FIST"))burst(HX,GY-290,"#edca8a",22);
   }
   e.breakable=turn%2===0;
-  e.signature=e.horror?id:e.p.signature||id;e.heavy=true;
+  e.signature=e.horror?id:e.p.signature||id;e.heavy=!(worldBoss(e.p)&&turn%2); // see worldBoss
   e.wind=wind;e.hits=[wind];
   if(!e.colossal&&e.phase===2)gaps.push(e.horror==="eye"?1.25:.86);
   for(const gap of gaps)e.hits.push(e.hits.at(-1)+gap);
@@ -529,7 +532,7 @@ function enemyContact(e,touched){
     if(e.hit===1){sfx("slam");impactFrame("storm",HX,GY-55)}
     burst(HX,GY-55,SPECIAL_INK[e.signature],12);
     const hp=G.hp;
-    hitHero(e.dmg,e);
+    hitHero(e.heavy?e.dmg:e.dmg/e.pulses,e);
     // A landed needle leaves a web that pauses stamina recovery. It never blocks a dodge.
     if(e.warnings?.[e.hit-1]==="NEEDLE LEG"&&G.hp<hp&&!G.dead)G.webT=1.6;
     if(e.signature==="bloodrite"&&G.hp<hp){
