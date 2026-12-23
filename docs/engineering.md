@@ -26,4 +26,4 @@ All times are game-time seconds. Drawing reads these and decides nothing.
 - The four giants alternate a heavy sequence with a light attack (`lightAttack`, `e.light`). It is ordinary melee, so it waits for contact like any other. Its pose is the rig's `light` map, blended by `RigDetail.light` for drawing and contact alike.
 - A melee foe leaps for its swing at a flying hero (`updateLeap`, part of `actorShift`) so the blow touches him. The leap is vertical only, and contact is judged on the lane, so it never changes a beat, an outcome or `e.result.x`. A leaping foe is drawn in front of the hero, or a giant sword would hide the blow.
 - Greater foes come as close as `greaterReach` needs, so a hero who out-reaches them is still in reach of their strike.
-- Limb rigs whose contact pose falls short of their own stance get the shortfall credited (`limbCredit`). Thunder Revenant is the largest at about 36 px. A rebuild that reaches its stance needs no credit.
+- Limb rigs whose contact pose falls short of their own stance get the shortfall credited (`limbCredit`). A rebuild that reaches its stance needs no credit.

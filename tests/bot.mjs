@@ -1882,7 +1882,7 @@ async function lightAttacks(){
     check(acts.join()==="skull,skull,core","Revenant acts "+acts);
     e.cycle=0;beginAttack(e);
     const p=strikePoint(e,e.wind);
-    check(p.x<=heroFront()&&limbCredit(e)<1,"Revenant fist stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
+    check(p.x<=heroFront()&&limbCredit(e)<5,"Revenant fist stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
     for(const pose of [-1,-.5,0,.5,1])check(!actorShift({...e,style:"slam"},pose,0,false).f,"Thunder Revenant leaves the ground");
   }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below

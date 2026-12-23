@@ -89,7 +89,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 72 | Tempest Hydra | Pass | Level support |
 | 73 | The Colossus | Pass | Level support |
 | 74 | Thunder Golem | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
-| 75 | Thunder Revenant | Pass | Level support |
+| 75 | Thunder Revenant | Pass | Rebuilt in ART-64: flat feet and landing fists, [phone proof](enemy-art.md#thunder-revenant-art-64) |
 | 76 | Veiled Seraph | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
 | 77 | World Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
 | 78 | Wraith Knight | Pass | Level support |
