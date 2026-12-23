@@ -1,5 +1,5 @@
 {
-  "source": "b02410d279a14b0b862f3f4ca5f37e1f18c8f2635555866d37026ad0b8110f97",
+  "source": "0b6fc5274d93c6f87093d6ae082aa354347bd88986a43794890c40d9f69f3d19",
   "framing": {
     "scale": 1.25,
     "height": null,
@@ -36,27 +36,27 @@
   },
   "views": {
     "silhouette": {
-      "render": "d050e70a0dc845089627e3edfe370c332623ffb3841d23d42be03972d8b5d619",
+      "render": "f189c12a739ad43e0d9262471e71defa2e4a8c3a3a51a5661bac1fd432f8661f",
       "result": "pass",
       "notes": "Six horns around the rim, the free-standing hook and four separate curled tendrils with flat soles and open gaps."
     },
     "greyscale": {
-      "render": "9f87f52bf9a2409e3573d475e1577fc4cde6e8e42b0c4a62ad85f755b6558afe",
+      "render": "27fcfad451c510682b99402ddc8e7653f4b2fd64671461cfb7cb427cc1c03f7d",
       "result": "pass",
       "notes": "The eye is the brightest and strongest contrast. Pearl claws, dark plates and mid-tone tendrils stay apart without colour."
     },
     "full": {
-      "render": "5d4dca33bc238831d60bab2595cd0d9fb799b85fb47bde3a01ef01abe09107e3",
+      "render": "3aec6f74f826f27d077e4ab5a31b21a7887b2a1db8a7ffee72dfd983627a04fe",
       "result": "pass",
       "notes": "Domed shell of six lapped plates with branching pink veins, ringed horns, a scute ring around two pairs of lids, slit eye, segmented mandible, jointed hook arm and four suckered tendrils standing on one level."
     },
     "phone": {
-      "render": "501582c9bb8d0c69cc1d3dc9d1cd594ccc0fac510ca8f3a1b85ecc700245b7f4",
+      "render": "43a8c580db7e27197359a0dc1d8c157b5ddd645e51076e2ce0fa4b1aaf50d4d1",
       "result": "pass",
       "notes": "The slit eye, the scute ring, the pale mandible and hook, the vein lines and the cups on the tendrils all still read at 96 px."
     },
     "before-after": {
-      "render": "7d3c1876f47395c3788e03ba1b430056e3a69dc3aedbf7029df5ed3462295d17",
+      "render": "9db2473028258a8f781f1f76b1fb390f7e882a7ba8282537c4f8af08a9f87b2a",
       "result": "pass",
       "notes": "The old flat shell with triangle spikes and three plain hooks is replaced by lapped plates, folded lids and four jointed suckered tendrils."
     }
