@@ -793,6 +793,22 @@ In the game since REG-17 (`CHAPTER_ROW` in [enemies.js](../../src/game/enemies.j
 - **The steps are gentle, but the bosses are not walls.** Nobody died after 25 km. World bosses took up to about 80 s. The hero arrives about 50 levels above the plan and already wins the later region gates first time, so REG-22 should judge the chapter after those regions are tuned.
 - The `mash` and `person` heroes stop before 5 km in the trial, which still has the first bosses from before they were softened. They say nothing about the chapter.
 
+### 16 km gate rechecked
+
+BUG-33 (2026-12-23). The Abyss Leviathan was meant to be softened. The recheck found it already on target, so its 56,000 health and 6,300 damage stay.
+
+`person`, 12 saved heroes with 10 fights each, giving up after 12 lost tries:
+
+| Health x damage | First-try wins of 120 | Median tries | Gave up |
+|---|---|---|---|
+| 1 x 1, kept | 56 | 2 | 4 |
+| 1.4 x 0.9 | 56 | 2 | 1 |
+| 1.6 x 0.9 | 52 | 2 | 3 |
+
+- **The full road does not show the median of 2.** One run of 12 seeds on the unchanged game gave `person` a median of 1 and 6 at most, `half` 1 and 2, `mash` 3.5 and 8. All 36 got past, so nobody was stuck. About 47% of first fights are won, so with 12 heroes the median falls on 1 or on 2 and more by chance. BUG-29's 3.5 and this 1 are the same boss. It was not rerun to get a better number.
+- **Other values are no clear gain.** 4 fights each at 1.1 or 1.2 x health, or 1.1 x damage, also gave 2, and at 0.7 or 0.8 x damage with 1.4 or 1.7 x health it fell to 1. The difference in heroes giving up at 1.4 x 0.9 is within chance.
+- **The odds stay uneven.** The 7 Rift Splitter heroes take a median of 3, the 5 with Gatebreaker 1. They also arrive with less HP, so the weapon may not be the cause. None of the values closed that gap.
+
 ### World bosses retuned
 
 BUG-31 (2026-12-23). Nobody died to a World boss because their damage never counted. They only threw heavy blows, which take 30% of max HP from everyone, and a late hero's Leech heals that within about a second.
