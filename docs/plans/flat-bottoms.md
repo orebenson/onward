@@ -93,3 +93,18 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 76 | Veiled Seraph | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
 | 77 | World Serpent | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
 | 78 | Wraith Knight | Pass | Level support |
+
+## Planted-span check · ART-76
+
+Not added. The check tried was the widest run of pixels within 1 game px of a rig's lowest row, on neutral renders without gear.
+
+| Synthetic support | Widest run, game px |
+|---|---:|
+| Flat 12 px pad | 12 |
+| Round end, radius 20 px | 12 |
+| Round end, radius 100 px | 26 |
+| 40 px sole tilted 2 degrees | 20 |
+| 40 px sole tilted 5 degrees | 9 |
+| Two 12 px feet, one lifted 3 px | 12 |
+
+A large curve or slight tilt reads as a wider pad than a real small one, and a lifted foot simply drops out. On the 79 audited rigs the best single threshold (13 px) matched 64 verdicts. The failing Coil Archer measured 489 px and the passing Rift Manticore only 6 px. Telling these apart needs every support marked by hand on each pose, which is the same work as looking. Use the [manual check](../../rig/AGENTS.md#flat-bottoms).
