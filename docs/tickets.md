@@ -72,7 +72,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-38 | P3 | Open | — | Opus | Siege Tortoise: one front shin dips about 4 rig units below the ground at beat 1.36 of its recovery. Keep it on the ground and make its test catch this. |
+| BUG-38 | P3 | Open | ART-50 | Opus | Siege Tortoise: one front shin dips about 4 rig units below the ground at beat 1.36 of its recovery. Keep it on the ground and make its test catch this. |
 
 ## Dungeon music queue
 
@@ -107,7 +107,6 @@ Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](p
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
 | ART-51 | P3 | Open | ART-06 | Opus | Rebuild Orc Warchief (first seen 4,000 m). Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. Joints: Elbows, wrists and banner. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
-| ART-55 | P3 | Complete | ART-06 | Opus | Rebuild Bone Colossus (first seen 5,500 m). Sutured skull with deep sockets, separate ribs and vertebrae, finger bones in a riveted gauntlet. Joints: Fingers, elbow, jaw and spine. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-64 | P3 | Open | ART-06 | Opus | Rebuild Thunder Revenant (first seen 10,000 m). Charred bones caged in storm iron, coils on the forearms and separate finger bones. Close the reach gap. Joints: Shoulder, elbow and fists that meet the hero. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-66 | P3 | Open | ART-06 | Opus | Rebuild Sunbreaker (first seen 3,000 m). Sun-forged giant with a furnace chest, slag-crusted plates and its own great weapon. Joints: Elbows, wrists and chest doors. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-70 | P3 | Open | ART-06 | Opus | Rebuild Tempest Hydra (first seen 6,500 m). Two related but distinct storm heads on scaled necks rising from one body. Keep it unlike Reed Hydra (ART-04). Joints: Two neck chains and jaws. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
