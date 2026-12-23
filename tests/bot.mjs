@@ -1671,6 +1671,21 @@ async function lightAttacks(){
     const e=makeEnemy(true,"mire_king");
     for(const move of ["pounce","slam"]){e.move=move;for(const pose of [0,.5,1])check(!actorShift(e,pose,0,false).f,"Mire King leaves the ground in "+move)}
   }
+  { // ART-60: Storm Roc's two feet stay level at one height through idle, walk, stoop, hits and defeat with nothing below them, its wings rise and beat and the talons open and grip
+    const c=RIG.chars.storm_roc,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose)[1],poses=[];
+    for(let i=0;i<40;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.17,amp:0,wind:.45});
+      poses.push({clip:"strike",t:i*.17,amp:0,wind:.45,beat:i*.05,hold:1},{clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/39},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/39});
+    }
+    for(const p of poses){
+      const sole=[["foot_near",70],["foot_near",98],["foot_far",144],["foot_far",172]].map(([k,x])=>at(k,x,188,p)),low=Math.max(...sole);
+      const rest=[["hand",2,27],["hand",2,50],["hand",8,72],["elbow",16,92],["elbow",28,108],["elbow",44,119],["arm",61,127],["arm",80,132],["tail",6,142],["tail",24,166],["jaw",198,92],["head",208,90],["toes_near",125,188],["toes_far",199,188]].map(q=>at(...q,p));
+      check(low-Math.min(...sole)<=.8&&Math.max(...rest)<=low+.8,"Uneven roc talons "+JSON.stringify({...p,sole,rest}));
+    }
+    const strike=beat=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1}),tip=beat=>at("hand",2,27,strike(beat)),toe=beat=>at("toes_near",125,188,strike(beat))-at("foot_near",98,188,strike(beat));
+    check(tip(.85)<tip(0)-25&&tip(1)>tip(0)+25,"Storm Roc's wings do not rise and beat "+[0,.85,1].map(tip));
+    check(toe(.85)<-8&&Math.abs(toe(1.07))<1,"Storm Roc's talons do not open and grip "+[.85,1.07].map(toe));
+  }
   G.enemies=[];
   return out;
 }

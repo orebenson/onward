@@ -1,0 +1,161 @@
+{
+  "source": "dac13accc4771acb73f4bf5fdb996191041d1705b05cdf21e4722d2ffea6a644",
+  "framing": {
+    "scale": 1.18,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        2,
+        0,
+        212,
+        189.8
+      ],
+      "bar": [
+        110,
+        -2
+      ],
+      "hit": [
+        212,
+        78
+      ],
+      "core": [
+        112,
+        104
+      ],
+      "low": [
+        178,
+        158
+      ],
+      "look": [
+        168,
+        62
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "c7d9e2b0608c3814673454a4573c2ec830923c4f30bd7dd9be29a8710dee3113",
+      "result": "pass",
+      "notes": "A raised wing with a stepped row of feather tips, a gap, a second wing fan and crest, a deep hooked beak, three tail feathers and two separate level feet."
+    },
+    "greyscale": {
+      "render": "6e8a73be7117d6a8caaea2e229a778494277ae58009652f0ead1a0ddddcc5405",
+      "result": "pass",
+      "notes": "The brow, lit eye and dark mouth line keep the focus on the head. Silver wing ridge, mid coverts, dark flight feathers and banded shanks separate by tone and edge."
+    },
+    "full": {
+      "render": "f6bf3686f3aa5e66105b7d469da32ca87d4f952ea2b3b973bf9c0ee0b0007fd8",
+      "result": "pass",
+      "notes": "Long flight feathers lie under a row of coverts that hang from a seamed silver wing ridge in three jointed lengths. Lance hackles lap over the breast. The beak hooks past an open jaw with a red tongue. Banded shanks end in flat feet with horn talons."
+    },
+    "phone": {
+      "render": "b7aee28ddd6291599816c4b49e49ba805243e02edfc9bbca997d0032a00c8168",
+      "result": "pass",
+      "notes": "Wing rows, teal tips, eye, hooked beak, tongue and both gold feet still read at 96 px. The beak points at the target."
+    },
+    "before-after": {
+      "render": "9863443ffa37e77ede13ca68e24f6e3f880bbb2c152a4f8106f2594b64be0c0e",
+      "result": "pass",
+      "notes": "The one-piece jagged wing, round belly and spike feet are now two jointed wings of separate feathers, a hackled neck, scaled legs and gripping toes. The navy, silver, gold and teal colours stay."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Raised wing edged by a stair of separate feather tips, where the old wing was one jagged shape"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "Two long legs on separate flat feet under an upright body, where the old bird had a round belly and spikes"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Coverts lap over long flight feathers, both rooted under the seamed wing ridge"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "The upper beak hooks over a recessed mouth, tongue and hinged lower jaw"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "A feathered thigh overlaps a banded shank that seats in the foot behind two jointed toes"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A2",
+          "what": "The dark far wing sits behind the pale crest, which sits behind the smooth skull and dark brow"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Feathers are lapped vanes with angled tips and a shaded lower edge"
+        },
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "The beak is one smooth horn curve with a sharp cutting edge"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Hooked tip, tongue, lower jaw and neck hackles are all visible"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The gold beak stands clear of the blue body and points towards the target"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Two rows of separate feathers with teal tips, where there was a flat blade with three lines"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Banded shank and flat clawed foot, where there was empty space and a plain spike"
+        }
+      ]
+    }
+  }
+}

@@ -79,8 +79,8 @@ const RigDetail=(()=>{
     ["pronotum","horn","ice",103,55,134,.74,3,12,1,12,-.05],
     ["pincer","plate","ice",167,132,-52,.7,3,10,-11,7,-.05]
   ];
-  for(const id of ["storm_roc","gale_chimera","blood_harbinger"]){
-    const key={storm_roc:"silver",gale_chimera:"ice",blood_harbinger:"dusk"}[id];
+  for(const id of ["gale_chimera","blood_harbinger"]){
+    const key={gale_chimera:"ice",blood_harbinger:"dusk"}[id];
     mounts[id]=[
       ["pinion","plume",key,80,107,158,1.08,5,-7,5,-14,-.05],
       ["pinion","plume",key,91,116,144,.82,4,-6,4,-13,-.06],

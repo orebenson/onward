@@ -366,7 +366,7 @@ anatomy={
  'amber_stag':{'trunk','wing','case_near','case_far','pronotum','head','jaw_near','jaw_far','antenna','antenna_far'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('back','centre','front','hind','mid','fore')},
  'mire_king':{'trunk','sac','jaw','head','crown'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'prism_scorpion':{'far_rear','far_front','metasoma','far_pedipalp','carapace','near_rear','near_front','prosoma','near_pedipalp'},
- 'storm_roc':set(['talons', 'plumes', 'chest', 'crest', 'pinion']),
+ 'storm_roc':{'trunk','neck','head','jaw','crest','tail','arm','elbow','hand','wing_far','hand_far'}|{f'{n}_{k}' for n in ('thigh','shin','foot','toes') for k in ('near','far')},
  'stoneback':{'chest','crags','hammer_fist','anchor_fist','cyclops','foot_far','foot_near'},
  'standard_bearer':{'cuirass','standard','spiked_guard','axe_arm','tusks','boot_near','boot_far'},
  # Titans
