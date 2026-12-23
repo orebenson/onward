@@ -253,8 +253,8 @@ function update(dt){
     if(G.dist>=G.nextMile){const m=G.nextMile;G.nextMile=(Math.floor(G.dist/100)+1)*100;
       if(!rec&&bossAfter(m-1)!==m){toast(roadMetre(m)+" m","#ffe2a0");burst(G.hx,GY-60,"#ffe2a0",10)}} // boss distances already have a boss toast
   }
-  if(G.walk){G.dist+=sp*dt/6;G.regen+=dt;
-    if(G.regen>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.mod==="mire"?.5:1)*healGain())}}
+  if(G.walk)G.dist+=sp*dt/6;
+  if((G.regen+=dt)>.5){G.regen=0;G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*stats.regen*(G.walk?1:FIGHT_REGEN)*(G.mod==="mire"?.5:1)*healGain())}
   G.lunge=Math.max(0,(G.lunge||0)-dt);
   const lunging=!tgt?.colossal&&G.lunge>0&&G.dead<=0&&!practice,scroll=G.walk?sp:lunging?LUNGE_V:0; // the world moves, so the hero stays left
   if(lunging&&!G.walk)G.dist+=LUNGE_V*dt/6;

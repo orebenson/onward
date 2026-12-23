@@ -60,6 +60,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `moveOrder` checks locked rows sort by points still needed, shared prerequisites count once, ties and milestones, and that unlocking keeps the pressed button in place.
 - `levelup` checks XP thresholds, the stat point and heal on level up, and chained levels.
 - `boundaries` checks travel and combat at fixed stats across four kits and the bosses at 13.5 and 14 km.
+- `regen` checks HP regen on the walk and at its smaller share in a fight, with Mire and healing gear, never past full health or while dead.
 - `death` checks the 200 m setback, boss reset, that the starter kit leaves no grave, auto-spend of unspent points and the floor at 0 m.
 - `gear` checks that locked pieces are not wearable, awards, `lookSanitize` fallbacks, boss drops preferring rares and gear stats.
 - `rarities` checks nine tiers, bounded stats, ownership and source isolation.

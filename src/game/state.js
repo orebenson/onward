@@ -4,6 +4,7 @@
 const HX=95; // hero screen x
 const WALK=110; // base walk speed in world units/s (was 70: felt like a stroll)
 const STAMINA_MAX=120,ATTACK_COST=20,STAMINA_DELAY=.4,STAMINA_RATE=44;
+const FIGHT_REGEN=.1; // share of the walking HP regen a hero keeps while not walking (GAME-11)
 function nextBossAt(distance){
   return S.chapter.pending||Math.max(bossAfter(distance),S.chapter.last+500);
 }
