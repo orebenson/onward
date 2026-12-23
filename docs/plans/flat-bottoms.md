@@ -76,7 +76,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 59 | Mire King | Pass | Repaired in ART-59: four planted flat webbed feet, [phone proof](enemy-art.md#mire-king-art-59) |
 | 60 | Mountain Troll | Pass | Level support |
 | 61 | Ogre Brute | Pass | Rebuilt in ART-40: flat feet and finger tips, [phone proof](enemy-art.md#ogre-brute-art-40) |
-| 62 | Orc Warchief | Pass | Level support |
+| 62 | Orc Warchief | Pass | Rebuilt in ART-51: flat boots, [phone proof](enemy-art.md#orc-warchief-art-51) |
 | 63 | Prism Scorpion | Pass | Level support |
 | 64 | Reef Tyrant | Pass | Repaired in ART-54: four planted flat feet, [phone proof](enemy-art.md#reef-tyrant-art-54) |
 | 65 | Rift Manticore | Pass | Level support |

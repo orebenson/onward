@@ -169,6 +169,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-71 | P3 | Retired | ART-06 | Opus | Rebuild Eclipse Devourer (first seen 13,500 m). One creature built around a layered maw, with an eclipse ring recessed in its chest and its own grasping limbs. Joints: Maw, elbows and claws. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-74 | P3 | Retired | ART-06 | Opus | Veiled Seraph. Motion only: chain wing segments and arms. Keep the art. Track silhouette repair in ART-81. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-40 | P3 | Complete | ART-06 | Opus | Rebuild Ogre Brute (first seen 2,000 m). Stacked strata with deep seams, knuckle joints, embedded roots and lit cracks that lead into the fists. Joints: Shoulder, elbow and fingers for the ground wave. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-51 | P3 | Complete | ART-06 | Opus | Rebuild Orc Warchief (first seen 4,000 m). Fingers around a bound axe haft, scarred tusks, layered trophy armour and a torn standard. Joints: Elbows, wrists and banner. Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 

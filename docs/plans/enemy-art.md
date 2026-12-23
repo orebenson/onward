@@ -164,7 +164,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Salt Imp | Does not fit | Hero body with painted colour patches and a simple cudgel. | ART-48 |
 | Hollow Gaze | Rebuilt | [Lapped shell, layered lids and jointed tendrils](#hollow-gaze-art-49) | ART-49 |
 | Siege Tortoise | Does not fit | Six flat shell plates with one gem. Stub legs. | ART-50 |
-| Orc Warchief | Does not fit | Readable gear, but a broad flat face, plain mitten hands and an unworked axe. | ART-51 |
+| Orc Warchief | Rebuilt | [Fingers round a bound haft, scarred tusks, a beast skull on lapped plates and a torn standard](#orc-warchief-art-51) | ART-51 |
 | Sky Manta | Rebuilt | [Ribbed wings, gill covers, layered mouth and jointed lamp](#sky-manta-art-52) | ART-52 |
 | Dune Serpent | Rebuilt | [Two scaled loops, ribbed hood, venom glands and a hinged jaw](#dune-serpent-art-53) | ART-53 |
 | Reef Tyrant | Rebuilt | [Lapped spined shell, coral and barnacles, hinged claws and planted jointed legs](#reef-tyrant-art-54) | ART-54 |
@@ -434,3 +434,9 @@ It flies as Storm Roc does, so its [pose script](../../rig/characters/blood_harb
 [Phone sequence](../../rig/reviews/art-40.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. The near fingers dig in and the sheets of rock rear back one after another while the front fist climbs overhead, opens and clenches. It drops on the beat. Its fingers then lift in turn as the ground wave leaves them, and the jolt runs back up through the sheets to the stump.
 
 The near foot is the root and carries the trunk. The [pose script](../../rig/characters/ogre_brute/source/pose.py) solves both arms from the shoulder to a level fist, and the body no longer hops during its slam. The lightAttacks scenario checks the soles, the hip sockets, the planted fists, the drop on the beat, the finger wave and that nothing sinks below the feet, through idle, walk, slam, hits and defeat. The feet do not step while it walks in. Size, reach, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
+
+### Orc Warchief (ART-51)
+
+[Phone sequence](../../rig/reviews/art-51.png) · Rest, three stages of the wind-up, contact, two of recovery, then a hit and the defeat. The cyan line is the ground. He bellows as the axe climbs overhead, then brings the blade down on the beat, and the standard and its torn tails whip over after it. Below half health his double cut has its own pose, with the blade down on each of its two beats. In defeat his legs fold and the standard keels over.
+
+The near boot is the root and carries the trunk. The [pose script](../../rig/characters/orc_warchief/source/pose.py) solves the axe arm from the shoulder to the grip, and `beginAttack` picks the chop or the double cut. The lightAttacks scenario checks the soles, the hip sockets, the blade on each beat, the banner's whip and that nothing sinks below the feet, through idle, walk, both attacks, hits and defeat. The feet do not step while he walks in. Size, reach, health, damage and timing are unchanged. Frame cost and boss win rates were not measured.
