@@ -1,0 +1,166 @@
+{
+  "source": "ba1517d803951990bbe081b545fa38f4ff52e7dd73e8ef189cf731bbf47ac90e",
+  "framing": {
+    "scale": 1.25,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        7.2,
+        16.2,
+        218.8,
+        188.8
+      ],
+      "bar": [
+        113.0,
+        16.2
+      ],
+      "hit": [
+        218.8,
+        102.5
+      ],
+      "core": [
+        113.0,
+        102.5
+      ],
+      "feet": [
+        55.2,
+        141.8,
+        188.8
+      ],
+      "low": [
+        216.8,
+        154.5
+      ],
+      "look": [
+        130,
+        52
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "3347d49151d79a505d33fddc185eb1b43d1f31480f64d11c0d6899529cb37cfb",
+      "result": "pass",
+      "notes": "Two rods flank a narrow head, elbows flare wide, and open gaps separate both hanging fists from the bowed legs."
+    },
+    "greyscale": {
+      "render": "d7660b50a34d5f21e55e437468a81aa1624e8677fdb1eb6e109ab404797f5fc5",
+      "result": "pass",
+      "notes": "Pale bone, mid tone iron and ribbed coils stay apart. The core and the eyes are the brightest shapes."
+    },
+    "full": {
+      "render": "f8fad54c8547eb7d8b7aa1cd8013942d4b34318f19ca25d27082da3823490661",
+      "result": "pass",
+      "notes": "An upright bow-legged skeleton with a storm core behind iron hoops, copper coils on both forearms, finger bones under iron hand plates and two insulator rods. The eyes and the core lead."
+    },
+    "phone": {
+      "render": "d4861712423bc6a7c9af3814c61e4e77777bf273462e058280231c2bd6f081b1",
+      "result": "pass",
+      "notes": "Coils, rods, lit eyes, core and separate finger bones all read at 96 px."
+    },
+    "before-after": {
+      "render": "7c31de6425e3081a6f4ccec2387b3a37b975f502dff2d0eb67f34307ddc218d2",
+      "result": "pass",
+      "notes": "The round skull, boulder fists and purple body are gone. Ribs, coils, rods, jointed legs and finger bones take their place."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "A leaning rod with stacked insulator discs and a ball, where the donor has a flat shoulder block"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C2",
+          "what": "A clear arch under bowed legs with fists hanging outside them, where the donor walks on its hands"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "An iron brow band and crest strap clamp the skull, with a copper electrode at the jaw hinge and eyes recessed below the band"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Ribs reach out of a dark cavity toward the core, and iron bars and a riveted hoop pass in front of them"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Finger bones slot under a copper bar on the iron hand plate, below the wound forearm"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Bars, ribs, glowing core and dark cavity sit on separate planes"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "B1",
+          "what": "Even rounded coil turns with a highlight on each"
+        },
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "Bone burnt black in jagged patches from the joints, beside smooth plate iron"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "The lead fist with three finger bones, carried by its coil and iron elbow above"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Cyan eyes in black sockets under a dark brow, facing right"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "Separate coil turns replace a flat purple arm"
+        },
+        {
+          "view": "phone",
+          "cell": "B2",
+          "what": "Ribs, bars and a core replace a plain chest with a diamond"
+        }
+      ]
+    }
+  }
+}

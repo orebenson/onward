@@ -1852,6 +1852,39 @@ async function lightAttacks(){
     const e=makeEnemy(true,"bone_colossus");
     for(const pose of [-1,-.5,0,.5,1])check(!actorShift(e,pose,0,false).f,"Bone Colossus leaves the ground");
   }
+  { // ART-64: Thunder Revenant's feet stay flat on the ground through idle, walk, chop, slam, hits and defeat, its legs stay in their sockets and nothing sinks below. The lead fist drops onto the hero on the beat without credit, and both fists land flat in the slam
+    const c=RIG.chars.thunder_revenant,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
+    const strike=(beat,restBone)=>({clip:"strike",t:0,amp:0,wind:.45,beat,hold:1,restBone});
+    const tips=(k,x,y,p)=>[0,1,2].flatMap(i=>[-4.6,4.6].map(q=>at(`tip${i}_${k}`,x-13+13*i+q,y+34,p)[1])),far=p=>tips("far",187,147,p),near=p=>tips("near",40,150,p);
+    for(let i=0;i<=80;i++){
+      for(const clip of ["idle","walk"])poses.push({clip,t:i*.085,amp:0,wind:.45});
+      for(const act of ["skull","core"])poses.push(strike(i*.025,act));
+      poses.push({clip:"idle",t:i*.17,amp:0,wind:.45,stagger:i/80},{clip:"idle",t:i*.17,amp:0,wind:.45,fall:i/80});
+    }
+    for(const p of poses){
+      for(const [k,a,b,hx,hy] of [["near",62,100,94,138],["far",122,160,122,138]]){
+        const sole=[a,b].map(x=>at("foot_"+k,x,188,p)[1]),[u,v]=[at("thigh_"+k,hx,hy,p),at("pelvis",hx,hy,p)];
+        check(sole.every(y=>Math.abs(y-188)<.05)&&Math.hypot(u[0]-v[0],u[1]-v[1])<2,"Uneven revenant leg "+JSON.stringify({...p,k,sole,u,v}));
+      }
+      const low=[...far(p),...near(p),at("pelvis",108,156,p)[1],at("mandible",128,91,p)[1]];
+      check(Math.max(...low)<189.5,"Revenant sinks below its feet "+JSON.stringify({...p,low}));
+    }
+    for(const act of ["skull","core"]){
+      const y=[.84,.955,1].map(b=>at("hand_far",187,147,strike(b,act))[1]);
+      check(y[0]<30&&y[1]<110&&y[2]>130,"Revenant fist does not fall on the beat "+[act,y]);
+    }
+    for(const b of [1,1.1,1.2,1.3,1.45]){
+      const y=[far,near].map(f=>f(strike(b,"core"))[2]);
+      check(y.every(v=>v>186&&v<189),"Revenant fists off the ground in the slam "+[b,y]);
+    }
+    const e=makeEnemy(true,"thunder_revenant");e.x=G.hx+heroReach(e)-2;e.seed=0;
+    const acts=[1,2,3].map(()=>{e.ritual=false;beginAttack(e);return e.restNeck});
+    check(acts.join()==="skull,skull,core","Revenant acts "+acts);
+    e.cycle=0;beginAttack(e);
+    const p=strikePoint(e,e.wind);
+    check(p.x<=heroFront()&&limbCredit(e)<1,"Revenant fist stops short of the hero "+JSON.stringify({p,front:heroFront(),credit:limbCredit(e)}));
+    for(const pose of [-1,-.5,0,.5,1])check(!actorShift({...e,style:"slam"},pose,0,false).f,"Thunder Revenant leaves the ground");
+  }
   { // ART-59: Mire King's four webbed feet stay flat on the ground through idle, walk, lunge, hits and defeat, its legs stay in their sockets, the sac fills and empties and nothing sinks below
     const c=RIG.chars.mire_king,at=(k,x,y,pose)=>RigDetail.point(c,k,[x,y],pose),poses=[];
     const feet={hind:[15,65,42,122],back:[77,98,76,126],fore:[110,151,116,114],front:[163,198,150,118]};
