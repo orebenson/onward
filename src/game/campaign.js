@@ -234,7 +234,7 @@ function update(dt){
     }
     return;
   }
-  if(!G.ending&&endingDue())G.ending=.001;
+  if(!G.ending&&endingDue()){G.ending=.001;G.toastT=0;$("#toast").style.opacity=0} // the lines take the toast's place
   if(G.ending){endingUpdate(dt);return}
   for(const k in G.cd)if(G.cd[k]>0)G.cd[k]=Math.max(0,G.cd[k]-dt);
   // The cooldown waits for the window to end, so landed hits cannot charge the next Flurry during this one.

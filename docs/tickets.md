@@ -72,6 +72,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| BUG-41 | P3 | Open | - | Sonnet | `regionBosses` fails on main: since ART-70 Tempest Hydra (7 km) stands 6.67 heroes tall, over the limit of 6. Either bring it to 6 or let the test allow it (found in R9; priority proposed by the agent). Proof: `regionBosses`. |
 
 ## Dungeon music queue
 
@@ -119,7 +120,7 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| R9 | P4 | Open | W9 | Opus | Put the finale block, The First Being, on the road at about 35.5 to 37 km, then the story ending. Records completion once, gives its reward and lets the road continue. Proof: interrupted reveal and returning veteran. |
+| R9 | P4 | Complete | W9 | Opus | Put the finale block, The First Being, on the road at about 35.5 to 37 km, then the story ending. Records completion once, gives its reward and lets the road continue. Proof: interrupted reveal and returning veteran. |
 | END-01 | P4 | Open | R9 | Opus | Endless road after the finale replaces ranks: 2 km blocks with two mini-bosses and then a World boss, like the chapter today, all six in order then again, each block stronger. A save in a rank moves to the matching block. Keep the mark and signature chance per repeat win. [Rules](game-design.md#unlimited-endgame). Proof: walk one full loop and the start of the next, plus `oldSaves` with a rank save. |
 | END-02 | P4 | Open | R9 | Opus | Once every stat and move is maxed, remove the caps. Damage and cooldown reduction get diminishing returns and never reach 100%. [Rules](game-design.md#unlimited-endgame). Proof: a maxed save keeps buying, both reductions stay under 100%, `oldSaves`, and a balance run on the endless scaling. |
 | R11 | P4 | Open | R9, END-01, END-02 | Sonnet | Release audit of the finished chapter, including the endless road. Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |

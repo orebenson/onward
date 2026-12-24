@@ -929,7 +929,7 @@ First-try wins of 24 (6 saved heroes, 4 fights each) and median tries, same hero
 
 Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.
 
-- **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 35.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
+- **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 37.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
 - **Ranks.** Veteran: blue tint, every foe wears armour. Ancient: gold tint, every foe heals with its hits. After that Ancient 2, Ancient 3 and so on. Buffs do not add up over ranks.
 - **Stats.** Every foe starts one step above the end of the chapter. Each region or 2 km of chapter adds a step: ×1.06 health, ×1.05 damage, ×1.06 XP (`RANK_STEP`). The regions' own ×1.7 steps would stall any hero.
 - **Bosses.** Each rank adds one mark per win and 5 points of signature chance, up to 30%.

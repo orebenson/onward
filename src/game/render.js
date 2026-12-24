@@ -217,8 +217,11 @@ function drawEnding(c){
   c.save();c.textAlign="center";
   c.globalAlpha=clamp(Math.min(t/.7,out),0,1);
   const g=c.createLinearGradient(0,60,0,GY-60);
-  g.addColorStop(0,"rgba(24,13,39,.75)");g.addColorStop(.6,"rgba(24,13,39,.5)");g.addColorStop(1,"rgba(255,176,96,0)");
+  g.addColorStop(0,"rgba(24,13,39,.75)");g.addColorStop(.6,"rgba(24,13,39,.5)");g.addColorStop(1,"rgba(24,13,39,0)");
   c.fillStyle=g;c.fillRect(-VIEW_MARGIN,0,VIEW_W,GY-60);
+  const dawn=c.createLinearGradient(0,H,0,H*.45); // rises with the third line
+  dawn.addColorStop(0,"rgba(255,190,96,.6)");dawn.addColorStop(1,"rgba(255,150,120,0)");
+  c.globalAlpha=clamp(Math.min((t-3)/3,out),0,1);c.fillStyle=dawn;c.fillRect(-VIEW_MARGIN,0,VIEW_W,H);
   ENDING.forEach((text,i)=>line(text,.6+1.8*i,H*.24+24*i,15,"#fff4cc"));
   line("ONWARD",7.8,H*.24+24*ENDING.length+20,34,"#ffd95a");
   c.restore();
