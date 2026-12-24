@@ -1,5 +1,17 @@
 {
   "parts": {
+    "base": {
+      "bone": "base",
+      "size": [
+        92,
+        34
+      ],
+      "anchor": [
+        46,
+        -14
+      ],
+      "rotation": 0
+    },
     "flame": {
       "bone": "flame",
       "size": [
@@ -38,6 +50,10 @@
     }
   },
   "bones": {
+    "base": [
+      110,
+      124
+    ],
     "flame": [
       105,
       124
@@ -53,10 +69,16 @@
   },
   "draw_order": [
     "flame",
+    "base",
     "core",
     "spark"
   ],
   "motion": {
+    "base": [
+      0,
+      0,
+      0
+    ],
     "flame": [
       6,
       9,

@@ -142,6 +142,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-78 | P3 | Complete | ART-75 | Opus | Plant the tips for Reef Widow. Broaden pointed or dangling ends into pads on one line. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 | ART-77 | P3 | Complete | ART-75 | Opus | Level the coils for Frost Wyrm. Replace the rounded or tilted resting arc with a straight bearing edge. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 | ART-80 | P3 | Complete | ART-75 | Opus | Seat the bases for Thorn Elder. Align raised, uneven or sloping bases with the floor. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-81 | P3 | Complete | ART-75 | Opus | Level the hovering silhouette for Fire Wisp. Flatten the lowest contour while preserving flight height and motion. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 
 ## Legacy art queue
 

@@ -355,7 +355,7 @@ anatomy={
  'hollow_gaze':{'keel','siphon','siphon_1','siphon_2','coil','coil_1','coil_2','far','far_1','far_2','tendril','tendril_1','tendril_2','diadem','shell','iris','pupil','lid_in','lid','lid_low_in','lid_low','brow','fang','arm','hook'},
  'veiled_seraph':set(['pinion_far', 'quills_far', 'quills', 'pinion', 'robe', 'halo', 'veil', 'pauldron', 'glaive']),
  'quadruped':{'skull','body','tail','hind','fore','hind_far','fore_far'},
- 'flying':{'core','flame','spark'},
+ 'flying':{'base','core','flame','spark'},
  'siege_tortoise':{'axle','crank','shell','carapace','tail','neck_1','neck_2','head','jaw'}|{f'{n}_{k}' for n in ('foot','shin','thigh') for k in ('hind','back','fore','front')},
  'sky_manta':{'far_fin','far_fin_1','far_fin_2','tail','tail_1','tail_2','tail_3','keel','disc','head','jaw','horn','horn_far','lure','lure_1','lure_2','lure_3','wing','wing_1','wing_2'},
  'dune_serpent':{'tail','tail_1','tail_2','tail_3','coil','rim','loop','neck','neck_1','neck_2','hood','hood_1','hood_2','hood_3','hood_4','veil','veil_1','head','jaw','tongue','gland','horn','horn_far'},
