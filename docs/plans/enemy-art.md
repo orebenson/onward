@@ -156,7 +156,7 @@ Crop figures for the references are the weakest 390×371 window at source resolu
 | Ogre Brute | Rebuilt | [Bedded rock slabs under turf, roots sunk in the seams, jointed fingers and lit cracks that run into both fists](#ogre-brute-art-40) | ART-40 |
 | Dire Wolf | Does not fit | Flat blue shapes with straight peg legs. No fur structure. | ART-41 |
 | Ash Reaver | Does not fit | Shared tunic with horns and a studded club. Skin and hair are single fills. | ART-42 |
-| Fire Wisp | Does not fit | Three shapes. The sparsest art in the field pool. | ART-43 |
+| Fire Wisp | Does not fit | Three shapes. The sparsest art in the field pool. | No ticket |
 | Rime Guard, Rime Archer | Does not fit | Best of the hero-built foes, with layered helmets. Both reuse one skull, tunic, sleeves and boots. | ART-44 |
 | Frost Seer | Does not fit | Shared tunic in blue with a flat hat and hammer. | ART-45 |
 | Sun Knight | Does not fit | Shared tunic, with the Skeleton Guard's shield. Flat helmet band and wing. | ART-46 |
