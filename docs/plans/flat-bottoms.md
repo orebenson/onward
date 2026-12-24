@@ -25,7 +25,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 8 | Bronze Herald | Pass | Level support |
 | 9 | Burrhog | Pass | Level support |
 | 10 | Cinder Drake | Pass | Level support |
-| 11 | Coil Archer | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 11 | Coil Archer | Pass | Fixed by the ART-10 rebuild |
 | 12 | Crown Sentinel | Pass | Level support |
 | 13 | Dire Wolf | Pass | Level support |
 | 14 | Fire Wisp | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
@@ -52,13 +52,13 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 35 | Thorn Elder | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
 | 36 | Thorn Sentinel | Pass | Level support |
 | 37 | Abyss Leviathan | Pass | Repaired in ART-67: level chest and tail pad, [phone proof](enemy-art.md#abyss-leviathan-art-67) |
-| 38 | Abyssal One | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 38 | Abyssal One | Pass | Fixed by the ART-30 rebuild |
 | 39 | Abyssal Spider | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
 | 40 | Amber Stag | Pass | Repaired in ART-58: six planted flat feet, [phone proof](enemy-art.md#amber-stag-art-58) |
 | 41 | Blood Harbinger | Pass | Repaired in ART-69: two level feet at hover height, [phone proof](enemy-art.md#blood-harbinger-art-69) |
 | 42 | Bone Colossus | Pass | Rebuilt in ART-55: flat feet and fingertips, [phone proof](enemy-art.md#bone-colossus-art-55) |
 | 43 | Cinder Basilisk | Pass | Level support |
-| 44 | Drowned Idol | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 44 | Drowned Idol | Pass | Fixed by the ART-24 rebuild |
 | 45 | Dune Serpent | Pass | Repaired in ART-53: planted flat coil, [phone proof](enemy-art.md#dune-serpent-art-53) |
 | 46 | Dusk Wyrm | Pass | Level support, kept through motion in ART-72, [phone proof](enemy-art.md#dusk-wyrm-art-72) |
 | 47 | Eclipse Devourer | Pass | Level support |
