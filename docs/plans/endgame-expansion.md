@@ -266,3 +266,21 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 - **R9 — Story ending.** After R8 and W9. At the following slot (30.5 km in an uninterrupted run) resolve the creator's eight seals, grant a guaranteed unowned regular reward or marks, record completion once and restore travel. Test interrupted reveal and returning veteran. No credits loop or save reset.
 - **R10 — Endless cycles.** Retired, replaced by REG-18. Original scope. After R9. Repeat the 33-slot schedule automatically, advancing the cycle only on finale victory. Retain unlocks, rotate familiar enemies and add one readable variation per World, such as reversed beat order or a delayed return. Trial +8% HP and +4% damage per cycle against the chapter baseline, avoiding compounding with distance, elite and adaptive multipliers. Bound values for long saves and preserve minimum dodge recovery. Increase marks on harder Lessers and Worlds. Verify two full loops, a late-cycle stress case and eventual signature guarantee. No chosen reruns.
 - **R11 — Release audit.** After R10. Verify 13 greater foes, 10 Lesser Colossals, eight World encounters and one finale. Count encounter keys separately from artwork. Confirm the [17-build budget](../game-design.md#approved-creature-budget), shared W6 rig and unchanged access to every shipped opponent. Simulate fresh, max-stat, returning and exhausted-pool saves. Compare matched grounded and flying runs at first, middle and final Worlds. Investigate clear-time gaps over 15%, unavoidable damage or permanently suppressed warnings. Capture the smallest viewport, 390×844, fast speed and reduced effects. Profile peak particles and repeated reveal cleanup against E01. Verify no Practice rewards or targeted rematch paths. Record results, remaining tuning and any regressions here before closing.
+
+## Release audit results (R11)
+
+2026-12-24. Run on main after END-02, with the creature build budget left out.
+
+| Item | Result |
+|---|---|
+| Counts | 10 Lesser Colossals, 5 Worlds and the finale in 24 slots. 43 boss rigs, all reachable and all in the Bestiary. 12 greater foes: the thirteenth, Ash Wyvern (G5), and Worlds 6 to 8 are retired or held in the backlog. All 45 released chapter pieces have rigs. |
+| Scenarios | All 107 isolated scenarios pass, including `endless`, `oldSaves`, `uncapped`, `saveJourney` and `dodgeCue`. The long `regions` and `run*` balance runs were not repeated. |
+| Saves | Fresh, old and returning saves through the scenarios. A level 900 hero owning everything: Bestiary 43 of 43, gear and stats pages work. With nothing left to drop, chapter wins pay marks only. |
+| Grounded against flying | The same level 400 hero and armour, wings on and off, eight fights each, dodging. Mean kill time, grounded and flying: The Colossus 15.1 and 14.7 s, Abyssal One 61.8 and 61.6 s, First Being 101.7 and 97.1 s. No gap over 5%, same damage taken, nobody died. |
+| Speed, reduced effects, smallest phone | World fight at 390×844, x3 and reduced effects, looked at. Particles stay at their cap of 160 and effects at 6 or fewer. Reveal cleanup and its memory cap pass in `closeLayers`. |
+| Practice | The 70 ordinary foes and region bosses load and fight. It refuses the 28 chapter bosses and greater foes, so there is no targeted rematch, and it pays nothing and saves nothing. |
+| Sandbox | All 98 enemies, all gear and all 25 entries of the move player work. Fixed: the level stopped at 99 and stats at their caps, so a finished hero could not be set up. |
+
+**Remaining tuning.** World boss strength is BUG-44, running separately, so it was not judged or changed here.
+
+**Not tested.** A real phone, frame rate on phone hardware, and balance.
