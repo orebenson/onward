@@ -21,7 +21,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 4 | Bandit Marksman | Pass | Level support |
 | 5 | Bandit Raider | Pass | Level support |
 | 6 | Bell Knight | Pass | Level support |
-| 7 | Briar Warden | Fail | ART-79 · Give the pointed or rounded feet level soles. |
+| 7 | Briar Warden | Pass | Repaired in ART-79: two level root feet with a gap, [phone proof](../../rig/reviews/art-79.png). The unchanged walk still rocks each foot. |
 | 8 | Bronze Herald | Pass | Level support |
 | 9 | Burrhog | Pass | Level support |
 | 10 | Cinder Drake | Pass | Level support |
