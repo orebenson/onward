@@ -1,4 +1,5 @@
 """Stage keys. The palm is a limb end, so the arm is solved to it and the fingertips stay on the road.
+The mantle stands on the road too, so it swells from its hem and never turns.
 Every seal turns on its own beat, and they go dark one after another in the reveal."""
 import json
 from pathlib import Path
@@ -25,11 +26,11 @@ rig['limbs'] = {'palm': ['arm', 'elbow']}
 rig['prepare'] = {'torso': -3, 'head': -5, 'antler': -2, 'halo': -6, 'arm': -8, 'elbow': -10, 'palm': 8}
 rig['motion'].update(torso=[.5, 1, 3], head=[1, 1, 5], halo=[1, 2, 7], antler=[.6, 1, -2], arm=[1, 1, -5], elbow=[1, 1, -5])
 hit = [0, 0, 0, 0, 1]
-flinch = {'torso': [-2, -1, 0], 'head': [-5], 'antler': [3], 'halo': [6], 'thumb': [8], 'mantle': [-1]}
+flinch = {'torso': [-2, -1, 0], 'head': [-5], 'antler': [3], 'halo': [6], 'thumb': [8], 'mantle': [0, 0, 0, -.01]}
 rig['stage'] = dict(
     contact=dict(fingers='tip_3', lens='seal_watcher', seed='seed'), seams=[], lands={'STOMP': 1, 'QUAKE': 1, 'FINGERFALL': 1},
     idle=[['breath', {'torso': [.5, 0, .5], 'head': [-.6], 'seal_serpent': [2.5], 'seal_moon': [-2.5], 'seed': [0, 0, 0, .03]}],
-          ['lag', {'halo': [2.5], 'antler': [.6], 'mantle': [.4], 'thumb': [1.5], 'seal_mountain': [-2.5], 'seal_sun': [2.5]}],
+          ['lag', {'halo': [2.5], 'antler': [.6], 'mantle': [0, 0, 0, .004], 'thumb': [1.5], 'seal_mountain': [-2.5], 'seal_sun': [2.5]}],
           ['beat', {'seal_king': [0, 0, 0, .06], 'seal_colossus': [0, 0, 0, .06], 'seed': [0, 0, 0, .04]}],
           ['blink', {'seal_abyss': [4, 0, 0, .06], 'seal_watcher': [0, 0, 0, -.05]}]],
     flinch=flinch, stagger=[[0, {}], [.2, flinch], [.7, {'head': [3], 'halo': [-4], 'thumb': [-3]}], [1, {}]],
@@ -43,7 +44,7 @@ rig['stage'] = dict(
               [.12, {'head': [-6], 'halo': [-8], 'seal_serpent': [0, 0, 0, -.98], 'seal_mountain': [0, 0, 0, -.5]}],
               [.3, {'head': [-3], 'halo': [-14], 'palm': [-4, -3, -5], **{seal(i): [0, 0, 0, -.98] for i in range(4)}, seal(4): [0, 0, 0, -.5]}],
               [.5, {'head': [4], 'halo': [-20], 'palm': [-7, -5, -9], **{seal(i): [0, 0, 0, -.98] for i in range(8)}, 'seed': [0, 0, -8, .1]}],
-              [1, {'head': [17, 2, 3], 'antler': [3], 'torso': [4, 3, 2], 'halo': [-34], 'mantle': [-1], 'palm': [-10, -7, -12], 'thumb': [14],
+              [1, {'head': [17, 2, 3], 'antler': [3], 'torso': [4, 3, 2], 'halo': [-34], 'mantle': [0, 0, 0, -.01], 'palm': [-10, -7, -12], 'thumb': [14],
                    **{seal(i): [0, 0, 0, -.98] for i in range(8)}, 'seed': [0, 6, -58, .45]}]],
     moves={
         # The Colossus's stomp, told by four fingertips that drum before the hand drops.
@@ -51,13 +52,13 @@ rig['stage'] = dict(
             [.2, {**curl(0, 0, -9, 0), **ring(6)}], [.36, {**curl(0, -9, 0, -7), 'torso': [1], **ring(7)}],
             [.72, {'palm': [-7, -7, -24], **curl(9, 7, 5, 3), 'torso': [-4, -3, -2], 'head': [-6], 'halo': [10], 'thumb': [-8], **ring(0)}],
             [.88, {'palm': [-8, -7, -27], **curl(11, 9, 7, 5), 'torso': [-5, -3, -2], 'head': [-5], 'halo': [13], 'thumb': [-10], **ring(1)}],
-            [1, {'palm': hit, 'torso': [5, 4, 1], 'head': [7], 'antler': [-3], 'halo': [-9], 'thumb': [9], 'mantle': [1.5]}],
+            [1, {'palm': hit, 'torso': [5, 4, 1], 'head': [7], 'antler': [-3], 'halo': [-9], 'thumb': [9], 'mantle': [0, 0, 0, .015]}],
             [1.25, {'palm': hit, 'torso': [6, 5, 2], 'head': [9], 'halo': [4], 'thumb': [3]}], [2, {}]],
         # The echo of the same beat, lower and heavier.
         'QUAKE': [[0, {}],
             [.4, {'palm': [3, -3, -7], **curl(-4, -3, -3, -2), 'torso': [2, 1, 1], **ring(2)}],
             [.8, {'palm': [6, -6, -18], **curl(-8, -7, -6, -5), 'torso': [-4, -3, -1], 'head': [-5], 'halo': [-11], **ring(4)}],
-            [1, {'palm': hit, 'torso': [6, 5, 2], 'head': [9], 'antler': [-4], 'halo': [12], 'thumb': [-8], 'mantle': [2]}],
+            [1, {'palm': hit, 'torso': [6, 5, 2], 'head': [9], 'antler': [-4], 'halo': [12], 'thumb': [-8], 'mantle': [0, 0, 0, .02]}],
             [1.3, {'palm': hit, 'torso': [4, 4, 1], 'head': [5], 'halo': [5]}], [2, {}]],
         # The hand hangs open for a long time: the opening to interrupt.
         'FINGERFALL': [[0, {}],
@@ -77,7 +78,7 @@ rig['stage'] = dict(
         'RETURN': [[0, {}],
             [.35, {'palm': [8, -10, -5], **curl(-7, -6, -5, -4), 'torso': [-3, -3, 0], 'seal_serpent': [16, 0, 0, .2]}],
             [.8, {'palm': [14, -17, -9], **curl(-12, -10, -8, -6), 'torso': [-6, -5, 0], 'head': [-6], 'halo': [-12], 'seal_serpent': [-16, 0, 0, .26]}],
-            [1, {'palm': hit, 'torso': [6, 5, 1], 'head': [8], 'halo': [10], 'thumb': [-9], 'mantle': [2]}],
+            [1, {'palm': hit, 'torso': [6, 5, 1], 'head': [8], 'halo': [10], 'thumb': [-9], 'mantle': [0, 0, 0, .02]}],
             [1.3, {'palm': hit, 'torso': [4, 4, 1], 'head': [4]}], [2, {}]],
         'LENS FLARE': [[0, {}],
             [.4, {'palm': [4, -4, -6], 'seal_watcher': [0, 0, 0, -.2], 'head': [4], **ring(3)}],
@@ -89,7 +90,7 @@ rig['stage'] = dict(
             [.15, {'palm': [1, -1, 0]}], [.35, {'palm': [-9, -5, -17], **curl(7, 6, 5, 4), 'head': [-5], 'torso': [-2, -1, -1]}],
             [.55, {'palm': [0, -3, 0], 'torso': [1]}],
             [.82, {'palm': [15, -19, -7], **curl(-12, -10, -8, -7), 'torso': [-6, -5, 0], 'head': [-4], 'halo': [12], 'thumb': [-10]}],
-            [1, {'palm': hit, 'torso': [6, 5, 1], 'head': [8], 'halo': [-11], 'thumb': [9], 'mantle': [2]}],
+            [1, {'palm': hit, 'torso': [6, 5, 1], 'head': [8], 'halo': [-11], 'thumb': [9], 'mantle': [0, 0, 0, .02]}],
             [1.25, {'palm': hit, 'torso': [5, 4, 1], 'head': [5]}], [2, {}]],
         # The seed draws in, the seals answer in pairs, and new life beats out of the hand.
         'CREATION': [[0, {}],
