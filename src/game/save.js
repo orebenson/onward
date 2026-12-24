@@ -104,7 +104,9 @@ S.order=Array.isArray(S.order)?S.order.filter(id=>STAT[id]):[];
 const earned=()=>3+(S.lvl-1);
 const spent=()=>STATS.reduce((a,s)=>a+(S.stats[s.id]||0),0);
 const free=()=>earned()-spent();
-const xpNeed=l=>l===1?9:Math.floor(12*Math.pow(l,1.25));
+// Past the level that fills every stat, levels cost ever more: uncapped points multiply each other, and at the old pace a hero left
+// every foe behind within 10 km (END-02 bot runs).
+const FULL_LEVEL=STATS.reduce((a,s)=>a+s.cap,0)-2,xpNeed=l=>l===1?9:Math.floor(12*Math.pow(l,1.25)*Math.max(1,l/FULL_LEVEL)**3);
 
 // Rises one for one to `knee`, then ever slower towards `limit`, which it never reaches. Each point keeps helping: it cuts what is left.
 const taper=(x,knee,limit=1)=>{const u=(x-knee)/(limit-knee);return u>0?limit-(limit-knee)/(1+u):x};
