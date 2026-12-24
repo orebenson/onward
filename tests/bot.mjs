@@ -1326,11 +1326,10 @@ async function uncapped(page,base){
     S.stats.str=30;renderStats();
     check(S.uncapped&&S.stats.str===30&&!$('#stats [data-s=str][data-d="1"]').disabled,"A respec brought the caps back");
     // A full hero's blow on a World boss is bent (BUG-44): it never ends the fight at once, yet more damage always does more.
-    G.dist=37500;
-    const blow=(rig,most)=>{const e=makeEnemy(true,rig),was=e.hp;e.plate=e.armor=0;stats.dmg=e.maxHp*most;stats.crit=0;G.enemies=[e];heroHit(e,2);return (was-e.hp)/e.maxHp};
+    const blow=(rig,most,at=39000)=>{G.dist=at;const e=makeEnemy(true,rig),was=e.hp;e.plate=e.armor=0;stats.dmg=e.maxHp*most;stats.crit=0;G.enemies=[e];heroHit(e,2);return (was-e.hp)/e.maxHp};
     out.blows=[.0001,.5,5].map(m=>blow("world_serpent",m));
     check(out.blows[0]<WORLD_HIDE[0]&&out.blows[1]>WORLD_HIDE[0]&&out.blows[2]>out.blows[1]&&out.blows[2]<.5,"World boss blows "+out.blows);
-    check(blow("iron_boar",5)>1,"Another boss was spared");
+    check(blow("iron_boar",5)>1&&blow("world_serpent",5,29000)>1,"A boss before the endless road, or no World boss, was spared");
     return out;
   });
 }

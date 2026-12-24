@@ -226,15 +226,17 @@ const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // stat caps still meet a limit and those below them get by: the chapter's own health step would soon outgrow any hero. Every foe there takes the chapter's row, wherever its home is. World bosses are the gates.
 const CHAPTER_ROAD=25000; // here and not in save.js, because Rig Studio reads this file only
 const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=6,ENDLESS_STEP={hp:1.15,dmg:1.15,xp:1.06};
+const chapterBlock=at=>Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK);
 function chapterRow(at){
-  const block=Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK),n=Math.min(CHAPTER_BLOCKS-1,block);
+  const block=chapterBlock(at),n=Math.min(CHAPTER_BLOCKS-1,block);
   return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n*ENDLESS_STEP[k]**(block-n)]));
 }
 // World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). W5 is meant to stop a hero who never dodges (owner, BUG-37). They keep this on the endless road.
 const WORLD_TUNE={W1:[.5,6],W2:[.8,6],W3:[.39,7.15],W4:[.3,9.1],W5:[.62,16.8],W9:[.68,48.4]};
-// Every damage stat multiplies the others, so a hero with full stats killed World bosses in 1 to 3 s (BUG-44). A blow above this share of
-// a World boss's max HP is bent: [share, power]. Health would do it too, but it would stop the heroes who already need 10 to 40 s.
-const WORLD_HIDE=[.02,.4];
+// Every damage stat multiplies the others, so a hero with full stats killed the World bosses of the endless road in 1 to 3 s (BUG-44).
+// There a blow above this share of a World boss's max HP is bent: [share, power]. More health would stop the weaker heroes, who already
+// need 10 to 40 s. The chapter's own bosses are tuned to short fights, as one missed dodge kills.
+const WORLD_HIDE=[.05,.3],onEndless=at=>chapterBlock(Math.floor(at/500)*500-1)>=CHAPTER_BLOCKS;
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
 const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins
 // Fixed [health, damage, XP] of a type at a distance. kind is "boss", "large" or nothing.
@@ -320,6 +322,7 @@ function makeEnemy(boss,rig=enemyRig(boss),elite=false){
     spd:36*p.speed,hp:0,x:W+60,cd:rnd(.12,.38),hurt:0,dead:0,seed:Math.random()*100,
     atk:0,hit:0,ko:0,moving:true,phase:1,cycle:0,guarding:false,
     xp:Math.round(xp)};
+  e.hide=boss&&worldBoss(p)&&onEndless(at);
   if(e.style==="block")e.cd=1.1;
   e.arch=ARCH[rig];
   if(boss||p.greater)e.x+=(rigPt(rig,"body")[2]-RIG.master.ground[0])*foeScale(e);

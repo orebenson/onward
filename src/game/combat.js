@@ -272,10 +272,10 @@ function choirPulse(){
   choir.t=.6;if(--choir.left<=0)G.choir=null;
 }
 const healGain=()=>S.look.armour==="mosswing"?1.25:S.look.armour==="undying_king"&&G.hp<stats.maxHp*.35?1.5:1;
-// What a blow does to a World boss: untouched up to a share of its max HP, then rising ever slower, so more damage always helps.
+// What a blow does to a World boss of the endless road: untouched up to a share of its max HP, then rising ever slower, so more damage always helps.
 function worldHide(e,d){
   const most=e.maxHp*WORLD_HIDE[0];
-  return e.boss&&worldBoss(e.p)&&d>most?Math.round(most*(d/most)**WORLD_HIDE[1]):d;
+  return e.hide&&d>most?Math.round(most*(d/most)**WORLD_HIDE[1]):d;
 }
 function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
