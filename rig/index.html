@@ -4657,7 +4657,7 @@ function showcase(weaponCombo){
  // Use the measured lower silhouette for boss contact, not the overhang of a wing or weapon.
  const CONTACT=6,RIG_K=K,bodyFront=()=>B.front,enemyLoadout=()=>null
  const strikeFront=()=>B.framed?(96+CONTACT)/K:null
- const S={lvl:clamp(+get("lvl").value||1,1,99),look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
+ const S={lvl:clamp(+get("lvl").value||1,1,9999),look:Object.fromEntries(['weapon','armour'].map(slot=>[slot,choice[slot]==='original'?choice.body:choice[slot]]))}
 
  const stats={...B.st},chain=[],enemy={hp:Infinity,dead:0,ko:0,hurt:0,size:B.sc,p:B.f,boss:B.big,rig:B.id}
  const G={t:0,lastTap:-9,chainT:0,taps:0,enemies:[enemy],hp:stats.maxHp/2,dead:0,inv:0,slowT:0,slowK:1,zoom:0,shake:0,stop:0,impactFrame:null,nextImpactFrame:0,meteorCast:null,hs:"home",atkT:0,mvCd:0,buff:0,atkAnim:0,fx:[],parts:[]}
@@ -4956,17 +4956,19 @@ addEventListener('pointerup',()=>{
 get('look').addEventListener('click',e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true)
 // ---- stats: the game's full list, a box per stat
 const rows={},num={}
-get('stats').innerHTML='<div id=pts><span>Level</span><input id=lvl type=number min=1 max=99 value=15><span>Points</span><b id=free>0</b></div><div id=minis><button class=mini id=enf>ENFORCE UNLOCKS</button><button class=mini id=smax>MAX ALL</button><button class=mini id=sclr>CLEAR</button></div><div id=derived></div>'
+get('stats').innerHTML='<div id=pts><span>Level</span><input id=lvl type=number min=1 max=9999 value=15><span>Points</span><b id=free>0</b></div><div id=minis><button class=mini id=enf>ENFORCE UNLOCKS</button><button class=mini id=smax>MAX ALL</button><button class=mini id=sclr>CLEAR</button></div><div id=derived></div>'
 for(const st of STATS){
  const row=document.createElement('div');row.className='row '+st.kind
- row.innerHTML=`<div class=ic>${st.ic}</div><div class=nm>${st.name}<small>${st.d||''}</small></div><div class=v><input type=number min=0 max=${st.cap} value=0><i>/${st.cap}</i></div>`
+ row.innerHTML=`<div class=ic>${st.ic}</div><div class=nm>${st.name}<small>${st.d||''}</small></div><div class=v><input type=number min=0 value=0><i>/${st.cap}</i></div>`
  num[st.id]=row.querySelector('input');rows[st.id]=row;get('stats').append(row)
 }
 for(const [k,v] of [['str',5],['vit',9],['luck',3]])if(num[k])num[k].value=v // the game's practice build; skips any stat the live game no longer has
 const unlockedNow=st=>!st.req||Object.entries(st.req).every(([k,v])=>(S.stats[k]||0)>=v)
 function applyStats(){
- S.lvl=clamp(Math.floor(+get('lvl').value||1),1,99)
- for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,st.cap)
+ S.lvl=clamp(Math.floor(+get('lvl').value||1),1,9999)
+ // As in the game, filling every stat and move lifts the caps, so a finished hero can be set up.
+ S.uncapped=STATS.every(st=>+num[st.id].value>=st.cap)
+ for(const st of STATS)S.stats[st.id]=clamp(Math.floor(+num[st.id].value||0),0,S.uncapped?Infinity:st.cap)
  // Same forward pass as the game: a stat whose requirements fail is refunded (rows only depend on earlier rows).
  const enforce=get('enf').classList.contains('on')
  for(const st of STATS){const ok=unlockedNow(st);if(!ok&&enforce){S.stats[st.id]=0;num[st.id].value=0}rows[st.id].classList.toggle('dim',!ok&&enforce);rows[st.id].title=ok||!st.req?'':'Needs '+Object.entries(st.req).map(([k,v])=>STAT[k].name+' '+v).join(', ')}
