@@ -124,9 +124,6 @@ function rigExtent(L,o){
   }
   return [x,y,r,b];
 }
-// A part recoloured to one hue with its own shading kept, made once. A canvas filter would do this on every frame, and older
-// iPhones have none. The cache holds the parts in play and starts over when a road's worth has piled up.
-const TINTS=new Map(),TINT_MAX=400;
 // Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
 function rigDraw(c,x,y,scale,L,o){
   o=o||{};

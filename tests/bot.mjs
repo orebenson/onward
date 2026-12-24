@@ -5715,7 +5715,7 @@ function endless() {
   load1({dist:end+20, best:end+20, chapter:{cleared:slots, last:end, finale:2}, own:Object.fromEntries(Object.keys(CHAPTER_GEAR).map(k => [k,1]))});
   const met = [], firsts = {};
   for (let i = 0; i < slots+4; i++) {
-    until(() => { G.hp = stats.maxHp; G.enemies = G.enemies.filter(e => e.boss); G.shots.length = 0; return G.enemies[0]; });
+    until(() => { G.hp = stats.maxHp; G.enemies = G.enemies.filter(e => e.boss && !e.dead); G.shots.length = 0; return G.enemies[0]; }, 60);
     const boss = G.enemies[0], at = end + 500*(i+1), marks = S.chapter.marks;
     check(boss.chapterAt === at && G.dist < at+20, "Boss at " + G.dist + ", not " + at);
     check(S.chapter.pending === at && load().chapter.pending === at, "Not pending " + at);
@@ -5725,7 +5725,7 @@ function endless() {
       check(boss.maxHp > before[0] && boss.dmg > before[1] && boss.xp > before[2], "No stronger: " + boss.rig);
       firsts[boss.rig] = [boss.maxHp, boss.dmg, boss.xp];
     } else check(!boss.chapterKey.startsWith("W"), "World boss too early");
-    boss.hp = 1; boss.plate = 0; heroHit(boss, 2);
+    boss.hp = -1; killEnemy(boss);
     check(load().chapter.endless === i+1 && S.chapter.cleared === slots && !S.chapter.pending, "Win " + i);
     // A loop adds a mark to every win; an owned family pays its one spare mark.
     const n = 1 + Math.floor(i/slots), pay = boss.chapterKey === "legacy" ? 0 : i%4 === 3 ? 4+n : 1+n;
@@ -5741,7 +5741,7 @@ function endless() {
   check(chapterProgress().cycle === 1 && chapterEncounter(chapterProgress()) === "W9", "Wrong block " + JSON.stringify(chapterProgress()));
   check(chapterRow(G.dist).hp > chapterRow(end-1).hp*ENDLESS_STEP.hp**5.9, "Rank hero's block is weak");
   save(); const text = localStorage.getItem(KEY); S = load(); save(); check(localStorage.getItem(KEY) === text, "Moved twice");
-  rank(11499, {chapter:{cleared:slots, last:11000, pending:11500, finale:2}}); check(G.nextBoss === 47000 && S.chapter.pending === 47000 && chapterEncounter(chapterProgress()) === "W5", "Boss of a rank lost");
+  rank(27499, {chapter:{cleared:slots, last:27000, pending:27500, finale:2}}); check(G.nextBoss === 63000 && S.chapter.pending === 63000 && chapterEncounter(chapterProgress()) === "W1", "Boss of a rank lost");
   rank(13480.5, {chapter:{cleared:20}}); check(chapterProgress().cycle === 0 && chapterProgress().slot === 20, "First meetings skipped");
   for (const bad of [null, 5, {n:-1, road:500}, {n:"2", road:9000}, {n:0, road:0, slot:0}]) { load1({dist:9000, rank:bad}); check(S.dist === 9000 && !("rank" in S), "Bad rank " + JSON.stringify(bad)); }
   // A World boss added later is met before the loop goes on, at the same metre.
