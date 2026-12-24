@@ -204,7 +204,7 @@ Manifest, master, starter and 75 enemies (rig JSON and ordinary parts) grew from
 
 ### Reef Widow (ART-15)
 
-The spider crab carries a segmented mantle on four spiked legs. The first coil loads the shoulder and the second folds the wrist. The ivory tip reaches [190, 181] when the 1.78 s wind-up ends, then curls inward. A finisher breaks the load. The art keeps the original G4 hit and strike points. No new contact, phase or close layer.
+The spider crab carries a segmented mantle on four legs that end in flat pads (ART-78). The first coil loads the shoulder and the second folds the wrist. The ivory tip reaches [190, 181] when the 1.78 s wind-up ends, then curls inward. A finisher breaks the load. The art keeps the original G4 hit and strike points. No new contact, phase or close layer.
 
 - Rebuild from the repository root with `CHROMIUM=/usr/bin/chromium python rig/characters/reef_widow/source/build.py` and follow the rig assembly instructions. Run `node tests/bot.mjs abyssFoes` to check the moving point, both cues, interruption, recovery and dodging.
 - At 390×844, seed 17, set distance to 22,500 m and place the Widow at `HX + heroReach(e) - 2`. With the starter weapon, HP held at 40 before contact and reached 35 on the contact frame. With Gatebreaker and Aether Seraph in reduced motion, HP stayed at 40 at the longer distance, as before. Checked the loaded wrist against both HUD bars, paused at half wind-up, and compared the black outline with Coil Archer.

@@ -32,7 +32,7 @@ async function capture(a) {
     const dt = Math.min(.01, at - e.atk);G.t += dt;G.inv = 9;updateEnemy(e, dt, 0, null);G.hp = stats.maxHp}};
   const phases = a.chapter && RIG.chars[a.id].colossal;
   if (!phases) {
-    const make = () => {const e = makeEnemy(a.boss, a.id);e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];
+    const make = () => {const e = makeEnemy(a.boss, a.id);e.moving = false;e.dmg = 5;e.x = HX + heroReach(e) - 2;G.enemies = [e];
       if (a.phase2) Object.assign(e, {hp: e.maxHp * .4, p2: true}); // p2 is the red tint a region boss gets at half health
       return e};
     let e = make();
