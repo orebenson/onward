@@ -72,7 +72,6 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-42 | P4 | Open | R9 | Opus | The First Being (37 km) misses its target both ways: `half` lost all 9 fights, 12 tries each, so it never sees the story ending, while `person` needs a median of 1 try, first-try wins 53%, worst 9, where the other World bosses aim for 2 to 3 (found in R9 at its tuning cap, [numbers](plans/region-rework.md#world-bosses-again); priority proposed by the agent). Proof: `person` median 2 from 12 saved heroes with `REGION_REPEATS=3`, nobody stuck, and `half` can win or the owner accepts that it cannot. |
 
 ## Dungeon music queue
 
