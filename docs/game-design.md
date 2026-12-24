@@ -83,18 +83,18 @@ Five blocks and the finale with its [story ending](plans/endgame-expansion.md#li
 
 ### Unlimited endgame
 
-**Decided (owner, 2026-12-23).** The road is built (END-01, [how it works](plans/region-rework.md#endless-road)). Diminishing returns are not (END-02).
+**Decided (owner, 2026-12-23), built** (END-01 and END-02, [the road](plans/region-rework.md#endless-road), [stats past the caps](plans/region-rework.md#stats-past-the-caps)).
 
 - **No restart.** After the finale (The First Being and the story ending) the hero stays on an endless road. Ranks are removed, and heroes already in a rank move onto this road.
 - **Blocks.** Like the chapter today: normal enemies and two mini-bosses, then a World boss (mini-bosses confirmed 2026-12-23). When all six World bosses (the five built and The First Being) have been fought, the same ones return in order, stronger.
-- **Scaling.** Each 2 km block adds to every foe's health, damage and XP, compounding. +6%, +5% and +6% to start, tuned by balance runs.
+- **Scaling.** Each 2 km block adds to every foe's health, damage and XP, compounding. +6%, +5% and +6% to start, tuned by balance runs. END-02 set them to +15%, +15% and +6%.
 - **Diminishing returns.** Damage reduction and cooldown reduction keep improving but never reach 100%. This replaces the 2026-12-21 choice to uncap them fully.
 - **Build order.** The finale comes first (priority P4).
 - **Scope cut (owner, 2026-12-23).** The Celestial Watcher, The First Dragon and The Devourer of Worlds move to the [backlog](tickets.md#backlog) with their armour, weapons, specials and road blocks, as is the Ash Wyvern. The finale follows the five built blocks. Only ten creature art tickets stay: ART-13, 40, 50, 51, 55, 64, 66, 70, 72 and 73. The rest are in the backlog and keep their current art for now. This replaces the counts in the approved direction and creature budget.
 
 The 2026-12-21 decisions below stand except where the list above replaces them.
 
-**Decided (owner, 2026-12-21), not built.** Once every stat and special move is fully maxed, the player unlocks unlimited stats: all caps are removed. Enemies keep scaling without limit. This replaces the fixed stat caps after that point only.
+**Decided (owner, 2026-12-21), built.** Once every stat and special move is fully maxed, the player unlocks unlimited stats: all caps are removed. Enemies keep scaling without limit. This replaces the fixed stat caps after that point only.
 
 **Decided (owner, 2026-12-21).** Uncap everything, including percentage effects such as damage taken reduction and cooldown reduction, even where this can break combat.
 
@@ -236,7 +236,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 
 ## Proposed (implemented in the prototype as placeholders, not confirmed)
 
-- **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `src/game/stats.js` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps and anything no longer unlocked is refunded.
+- **Stat tree engine** (built from the stat-tree spec v3; rules confirmed by the owner, table and numbers are placeholders): one ordered `STATS` table in `src/game/stats.js` with 50 rows: 4 base seeds (cap 20), 33 stats (cap 10), 13 special moves (cap 5, three prerequisites each, Storm at the end of the chain). A row may only require earlier rows; a start-up check logs an error otherwise. Only unlocked stats are listed, newest unlock first, with a glow and a toast; base stats close the list. Lowering a stat relocks dependants in cascade and refunds their points (toast names them). At the cap the row shows a gold MAX and counts one bonus level. A RESPEC button refunds everything. Unlock order is saved in `S.order`; old saves keep known stats clamped to caps (unless the hero has [lifted them](#unlimited-endgame)) and anything no longer unlocked is refunded.
 - **Stat effects** are per-level numbers in each row's `fx`. A row's description shows what it gives at its current level (MAX counts one bonus level) and, at level 0, what one level gives, so the number grows as the stat is raised (owner, 2026-12-19). Effects: damage, damage %, max HP, max HP %, finisher damage, damage per hit in a string, tap chain window, finisher cooldown skip, crit chance (max 75%), crit damage, damage taken (max 60%), heal from damage, regen, walk speed, XP, special cooldown. Luck gives 1% shorter special cooldown and +0.5% crit per level.
 - **Vitality adds some damage (BUG-19, 2026-12-22, number proposed by the agent).** Each Vitality point above Strength also counts as 0.45 Strength for damage. Heavy blows take a share of max HP, so HP alone could not win a long fight. An even split gets nothing from it and still hits harder: 20 Vitality alone hits like 9 Strength, 10 of each like 10. The row says so.
 - **Speed base stat** (owner request, 2026-12-18): +3% walk speed per point, cap 20. It raises the world scroll, distance gained and walk animation pace, and stacks with Stride and Windwalker. Base walk speed is 110 world units/s (owner, 2026-12-19: was 70 and felt like a stroll), `WALK` in code.

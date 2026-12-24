@@ -956,12 +956,12 @@ First-try wins of 24 (6 saved heroes, 4 fights each) and median tries, same hero
 Built in END-01. It replaces the [ranks](#ranks).
 
 - **Blocks.** From 37 km each 2 km block has two mini-bosses with a region 9 boss between them, then a World boss. The six World bosses return in chapter order. The mini-bosses take turns through all ten.
-- **Stats.** Each block adds ×1.06 health, ×1.05 damage and ×1.06 XP to the last chapter row, by metre (`ENDLESS_STEP`). World bosses keep `WORLD_TUNE`. The rank tints and buffs are gone.
+- **Stats.** Each block adds ×1.15 health, ×1.15 damage and ×1.06 XP to the last chapter row, by metre (`ENDLESS_STEP`, tuned in [END-02](#stats-past-the-caps)). World bosses keep `WORLD_TUNE`. The rank tints and buffs are gone.
 - **Rewards.** Each loop of six blocks adds one mark per chapter win and 5 points of signature chance, up to 30%.
 - **Saves.** `S.chapter.endless` counts wins past the chapter, `S.chapter.cleared` stops at 24. `S.rank` is gone: such a hero keeps the metre it read on the HUD, its graves and marks, and goes on at the boss of that block. First meetings it has missed come first. By metre the foes are within about three steps of the rank's.
 - **A World boss added later** is met before the loop goes on. Nobody moves.
 
-Walk from saved 36.9 km heroes to 51.6 km, one loop and the first block of the next, six seeds each:
+Walk with the first steps (×1.06, ×1.05, ×1.06) from saved 36.9 km heroes to 51.6 km, one loop and the first block of the next, six seeds each:
 
 | Hero | Level, 37 to 51.5 km | Seconds per kill | Bosses won first try | The First Being again, tries |
 |---|---|---|---|---|
@@ -969,7 +969,28 @@ Walk from saved 36.9 km heroes to 51.6 km, one loop and the first block of the n
 | `half` (3 of 6) | 349 to 1046 | 1.0-2.0 | all others | 1, 5, 9 |
 
 - Three `half` heroes were stuck at the first First Being, before this road.
-- The owner's starting steps stay. Kill times hold steady, but the road is easy apart from The First Being. END-02 changes hero power, so tune the steps with it.
+- Kill times held steady, but the road was easy apart from The First Being. END-02 raised the steps.
+
+## Stats past the caps
+
+Built in END-02. The owner's rule is in [Unlimited endgame](../game-design.md#unlimited-endgame). The agent chose the details and numbers.
+
+- **Unlock.** Filling the last stat or move lifts every cap for good (`S.uncapped`). A respec keeps it, and so does a stat added later. Filling all 75 rows takes level 728.
+- **Diminishing returns** (`taper` in save.js). Up to the old cap nothing changes. Past it each point cuts what is left, so the total nears 100% and never reaches it: damage taken from 60%, damage from bosses from 50%, special cooldown from 50%, the finisher's cooldown skip from 50%, crit chance from 75%. These rows show the hero's total.
+- **Also bent.** Walk speed nears ×5, so the road stays playable. XP and boss XP bend, or levels buy XP and run away. Strength and Vitality stop compounding at 20 and add their flat share.
+- **The rest has no limit.** Plate Breaker goes past full damage. Phantom Barrage gains damage but no more hits.
+- **Levels** past 728 cost (level / 728)³ times more. At the old pace damage grew 50 times between 42 and 78 km.
+
+Walk from saved 36.9 km heroes. `focus` is `person` with every point past the caps in Strength, Vitality, Apex, Overlord and Bastion.
+
+| Hero | Runs | Level | Seconds per kill | Deaths past the first First Being |
+|---|---|---|---|---|
+| `half` to 60 km | 10, 4 got past the first First Being | 332-378 to about 1100 | 2 to 48 km, then 0.6-1.0 | 3, 14, 0 and 7, all to World bosses |
+| `person` to 150 km | 2 | 600 to 2750 | 0.5, 1.3 at 100 km, 3.8-4.8 at 150 km | 0 |
+| `focus` to 150 km | 2 | 600 to 2140 | 0.5, 1.1 at 100 km, 9-10 at 150 km | 4 and 6, from about 126 km |
+
+- **Steps tried.** ×1.06 health and ×1.05 damage: kills took 0.4 s for good. ×1.2 and ×1.2: a wall at 110 to 140 km, and the only `half` hero to pass the first First Being was stuck at the second.
+- **Still soft.** World bosses fall in 1 to 3 s to a hero with full stats, from the first one on (BUG-44).
 
 ## Ranks
 

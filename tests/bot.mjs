@@ -1284,6 +1284,51 @@ function saves() {
   return {ok:true};
 }
 
+// Unlimited endgame (END-02): filling the last stat lifts every cap for good, and no reduction ever reaches 100%.
+async function uncapped(page,base){
+  await page.evaluate(async()=>{
+    const {check}=bot,tap=(id,d)=>$(`#stats [data-s=${id}][data-d="${d}"]`),press=(id,d)=>{$("#stats").dispatchEvent(new PointerEvent("pointerdown"));tap(id,d).click()};
+    const full=STATS.reduce((n,s)=>n+s.cap,0);
+    S.lvl=full+398;S.chapter.cleared=CHAPTER_SLOTS; // 400 points over
+    for(const s of STATS)S.stats[s.id]=s.cap;
+    S.stats.apex--;renderStats();
+    check(!S.uncapped&&tap("str",1).disabled&&stats.moveCooldown===1.5&&stats.crit===.75,"Caps gone too early");
+    const before={...stats};
+    press("apex",1);
+    check(S.uncapped&&!tap("str",1).disabled&&free()===400,"Filling the last stat did not lift the caps, "+free()+" points left");
+    for(const k of ["dmg","maxHp","crit","guard","bossGuard","fill","walk"])check(stats[k]>=before[k],k+" fell to "+stats[k]);
+    // Every stat still gives something past its cap, and the next point again.
+    const worth=()=>JSON.stringify({...calc(),moves:{}});
+    for(const s of STATS)for(let i=0;i<2;i++){
+      const was=worth(),had=S.stats[s.id];press(s.id,1);
+      check(S.stats[s.id]===had+1,s.id+" stopped at "+had);
+      check(s.kind==="move"?stats.moves[s.id]===had+1:worth()!==was,s.id+" "+S.stats[s.id]+" gives nothing");
+    }
+    save();
+  });
+  await page.goto(base,{waitUntil:"domcontentloaded",timeout:60000});
+  await page.waitForFunction(()=>window.__G&&RIG.ready,null,{timeout:90000,polling:100});
+  return page.evaluate(()=>{
+    const {check}=bot,out={};
+    check(S.uncapped&&STATS.every(s=>S.stats[s.id]===s.cap+2),"A reload lost points over the cap");
+    // The reductions climb with every level and stay short of 100%, however many points go in.
+    for(const n of [0,10,100,1000,1e5]){
+      for(const s of STATS)S.stats[s.id]=s.cap+n;
+      stats=calc();
+      const now={guard:stats.guard,bossGuard:stats.bossGuard,cooldown:1-stats.moveCooldown/3,fill:stats.fill,crit:stats.crit};
+      for(const [k,v] of Object.entries(now))check(v<1&&v>(out[k]?.at(-1)??0),k+" "+v+" after "+out[k]);
+      for(const [k,v] of Object.entries(now))(out[k]??=[]).push(+v.toFixed(5));
+      check(Object.values(stats).every(v=>typeof v==="object"||Number.isFinite(v))&&moveCd("storm")>0,"Broken stats at +"+n);
+      check(!/100% (damage taken|special cooldown|crit chance)/.test(STATS.filter(s=>s.fx).map(s=>fxText(s,S.stats[s.id])).join()),"A row reads 100%");
+    }
+    // A respec keeps the unlock, so a stat can pass its cap while others are empty.
+    for(const s of STATS)S.stats[s.id]=0;
+    S.stats.str=30;renderStats();
+    check(S.uncapped&&S.stats.str===30&&!$('#stats [data-s=str][data-d="1"]').disabled,"A respec brought the caps back");
+    return out;
+  });
+}
+
 // Loads each save in old-saves.json through a real page load and save, and fails if any progress in it is gone.
 async function oldSaves(page,base){
   const list = JSON.parse(readFileSync(new URL("old-saves.json",import.meta.url),"utf8"));
@@ -1304,7 +1349,7 @@ async function oldSaves(page,base){
       for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
       // A reload steps back to just before a boss that still stands (safeDist).
       const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
-      if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
+      if(!(now.dist>=dist&&now.dist<dist+Math.max(5,4*stats.walk)))lost.push(`dist ${dist} became ${now.dist}`);
       if(!(now.best>=(old.best??old.dist)-1))lost.push(`best ${old.best} became ${now.best}`);
       // A stat that no longer exists gives its points back.
       for(const [k,v] of Object.entries(old.stats))if(STAT[k])same("stat "+k,now.stats[k],v);
@@ -5794,7 +5839,7 @@ function regionTrial({rows,opening,mini,gate}){
   };
 }
 // walk:start
-async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null,stopAtWin=false}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null,focus=null,stopAtWin=false}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -5824,12 +5869,14 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     if(ready)queue.splice(0,queue.length,...queue.filter(t=>t>G.t));
     return ready;
   };
-  const open=()=>STATS.filter(s=>s.kind==="stat"&&S.stats[s.id]<s.cap&&Object.entries(s.req||{}).every(([k,n])=>S.stats[k]>=n)).sort((a,b)=>S.stats[a.id]-S.stats[b.id])[0]?.id; // whichever open stat has the least
+  // Whichever open stat is the least full. Special moves come last: this bot does not cast them, but the caps only go once they are full.
+  const open=()=>STATS.filter(s=>unlocked(s)&&S.stats[s.id]<capOf(s)).sort((a,b)=>(!S.uncapped&&(a.kind==="move")-(b.kind==="move"))||S.stats[a.id]/a.cap-S.stats[b.id]/b.cap)[0]?.id;
   const spend=()=>{
+    while(focus&&S.uncapped&&free()&&step([...focus].sort((a,b)=>S.stats[a]-S.stats[b])[0],1));
     while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
       const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0]
         ??open(); // all four full at about level 80
-      if(!id||!step(id,1))return;
+      if(!id||!step(id,1))break;
     }
     while(free()){
       const id=first.find(([id,n])=>S.stats[id]<n)?.[0]??(S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
@@ -5837,6 +5884,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
           .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n))??open()); // the list is full at about level 250
       if(!id||!step(id,1))break;
     }
+    // Idle points twice made the late game look harder than it is (BUG-42).
+    check(!free()||!open(),free()+" points unspent at level "+S.lvl+" while "+open()+" is open");
   };
   const rarity=(slot,id)=>gearStats(slot,id)?.r??-1;
   // "Gear recovered! Put it back on in GEAR": without this a hero walks on with another piece of the same rarity.
@@ -5902,6 +5951,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
+  // The same person who puts every point past the caps into the strongest few stats (END-02).
+  focus:{odds:.75,build:"spread",react:[.2,.4],taps:4,focus:["str","vit","apex","overlord","bastion"]},
   // Styles for REG-09, on top of the usual even split of Strength and Vitality. `first` is what they buy before it.
   quarter:{odds:.25,build:true},slow:{odds:.5,build:true,taps:2},flurry:{odds:.5,build:true,flurry:true,first:[["str",2],["vit",2],["flurry",5]]},
   power:{odds:.5,build:true,first:[["str",20],["luck",4],["crit",10],["fury",10]]},tank:{odds:.5,build:true,first:[["vit",20],["str",4],["guard",10],["luck",4],["leech",10]]}};
@@ -6096,6 +6147,7 @@ const cases = {
   gear,
   saves,
   oldSaves,
+  uncapped,
   saveJourney,
   dodgeWindow,
   dodgeCue,
@@ -6191,7 +6243,7 @@ try {
         };
         bot.draw = draw;
       });
-      if (["smoke","oldSaves","saveJourney","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
+      if (["smoke","oldSaves","uncapped","saveJourney","graveRecovery","regions","regionBosses"].includes(name)) metrics = await cases[name](page,base);
       else {
         metrics = await page.evaluate(cases[name], {name,fast:!output&&!process.env.FULL_RENDER,...bosses[name]});
         if (output) await page.evaluate(()=>bot.draw?.());

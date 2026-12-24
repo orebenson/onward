@@ -72,6 +72,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| BUG-44 | P4 | Open | END-02 | Opus | World bosses fall in 1 to 3 s to a hero with full stats, from the first one on, while heroes at level 330 to 500 need 10 to 40 s ([walk](plans/region-rework.md#stats-past-the-caps)). Titan Slayer, Apex, Plate Breaker, crit damage and finishers all multiply. Proof: `gates.mjs` for the World bosses, and `half` still passes 37 to 49 km. |
 
 ## Dungeon music queue
 
@@ -119,6 +120,5 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| END-02 | P4 | Open | R9 | Opus | Once every stat and move is maxed, remove the caps. Damage and cooldown reduction get diminishing returns and never reach 100%. [Rules](game-design.md#unlimited-endgame). Proof: a maxed save keeps buying, both reductions stay under 100%, `oldSaves`, and a balance run on the endless scaling. |
 | R11 | P4 | Open | R9, END-01, END-02 | Sonnet | Release audit of the finished chapter, including the endless road. Also check that the sandbox, the bestiary and similar menus are up to date with the finished game and work (owner, 2026-12-24). Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
 ART-32 to 39 and ART-41 to 48 were dropped and stay dropped.
