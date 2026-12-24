@@ -113,7 +113,8 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `worldTwo` checks one actor, stable contact, venom cancellation, dodge beats, staggers and reveal with and without flight.
 - `secondBlock` plays the Serpent crossings, death retry, grounded attacks, gates, guarantee and the 29.5 km handoff.
 - `thirdBlock` plays the Mountain crossings, death retry, grounded attacks, gates, guarantee, purchase and the 31.5 km handoff.
-- `fifthBlock` plays the 33.5–35 km crossings from sixteen clears: entry gates, a death retry, four victories, the W5 guarantee, a purchase, move gates and the rank that follows the block.
+- `fifthBlock` plays the 33.5–35 km crossings from sixteen clears: entry gates, a death retry, four victories, the W5 guarantee, a purchase, move gates and the finale block that follows.
+- `finaleBlock` plays the 35.5–37 km crossings, then closes the game during the reveal and during the ending: one win, one reward, an ending that plays to its last line once, and a veteran in a rank who meets it there.
 - `fourthBlock` plays the Eternal King crossings, death retry, grounded attacks, gates, guarantee, purchase and the 33.5 km handoff.
 - `giantSwords` checks the three oversized swords: tip length against the hero, class rules, boss-only drop gates, save restore and tip contact on live swings.
 - `summitWeapons` checks stagger exclusions, line penetration, finisher damage, stamina, reach and single interrupt credit.

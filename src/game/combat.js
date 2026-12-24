@@ -79,7 +79,7 @@ function stretchDodge(left){
   G.dodgeLen*=left/G.dodgeT;G.dodgeT=left;G.inv=Math.max(G.inv,left);
 }
 function dodgeTap(){
-  if(G.reveal||G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
+  if(G.reveal||G.ending||G.dead>0||G.meteorCast||G.scene?.targets||G.dodgeT>-DODGE_REST)return;
   G.dodgeT=G.dodgeLen=DODGE_T;G.dodgeX=G.hs==="enter"?HX:G.hx;G.inv=Math.max(G.inv,DODGE_T);G.dodged=false;
   G.hs="dodge";G.atkAnim=0;G.hitDone=true;G.chainT=0;sfx("swing");burst(G.hx,GY-4,"#d9c9a5",6);
 }
@@ -95,7 +95,7 @@ function attackCost(){
   return base;
 }
 function attackTap(){
-  if(G.reveal||G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
+  if(G.reveal||G.ending||G.hs==="enter")return; // finish the walk-in first: a swing started off-screen left the hero stranded at x<0, lunging the world on every tap (bot run)
   if(G.dead>0||G.meteorCast||G.scene?.targets||G.hs==="dodge"||(G.hs==="combo"&&!G.hitDone)||G.t-G.lastTap<TAP_GAP*swingPace())return;
   if(G.stamina!=null){ // Rig Studio rehearses a single exchange without a stamina pool.
     const cost=attackCost();
@@ -380,7 +380,7 @@ function formStrike(e,fin,damage){
   impact(p?.x??e.x,p?.y??GY-45,1);
 }
 function useMove(id){
-  if(G.reveal||!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
+  if(G.reveal||G.ending||!stats.moves[id]||G.dead>0||G.meteorCast||(G.cd[id]||0)>0)return;
   for(const e of G.enemies)if(e.breakable&&!e.dead)breakCast(e);
   G.cd[id]=moveCd(id);startForm();fireMove(id,stats.moves[id]);
 }
@@ -485,7 +485,7 @@ function killEnemy(e){
 }
 function updateFx(dt){
   G.arena=(G.arena||0)+((G.enemies.some(e=>e.boss&&e.dead<=0)?1:0)-(G.arena||0))*Math.min(1,dt*1.5);
-  G.counterT=Math.max(0,(G.counterT||0)-dt);if(!G.reveal){moonUpdate(dt);lootUpdate(dt)}musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
+  G.counterT=Math.max(0,(G.counterT||0)-dt);if(!G.reveal&&!G.ending){moonUpdate(dt);lootUpdate(dt)}musicTick(dt);G.killFlash=Math.max(0,(G.killFlash||0)-dt*1.4);
   G.streakT=Math.max(0,(G.streakT||0)-dt);
   for(const e of G.enemies)if(e.boss&&!e.colossal&&!e.p2&&e.dead<=0&&e.hp<=e.maxHp*.5){e.p2=true;floatText(e.x,GY-150*Math.min(e.size,1.6),"PHASE 2!","#ff8a5a",true);if(!practice&&effectOn("adds"))summon(e);if(!reducedEffects)G.shake=Math.max(G.shake,8);sfx("slam")}
   for(const e of G.enemies)if(e.boss&&e.p2&&e.dead<=0&&!reducedEffects&&(e.ember=(e.ember||0)-dt)<=0){e.ember=.07;burst(e.x+rnd(-30,30)*e.size,GY-rnd(10,90)*Math.min(e.size,1.6),"#ff7a2a",1)} // ember aura

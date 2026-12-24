@@ -1175,9 +1175,9 @@ function schedule() {
   const {check, until} = bot;
   const sequence=[];
   for(let cycle=0;cycle<2;cycle++){
-    const keys=Array.from({length:33},(_,slot)=>chapterEncounter({cycle,slot}));
-    check(keys.filter(k=>k.startsWith("W")).join()==="W1,W2,W3,W4,W5,W6,W7,W8,W9","World order");
-    check(keys.filter(k=>k==="legacy").length===8,"Legacy count");
+    const keys=Array.from({length:CHAPTER_SLOTS},(_,slot)=>chapterEncounter({cycle,slot}));
+    check(keys.filter(k=>k.startsWith("W")).join()==="W1,W2,W3,W4,W5,W9","World order");
+    check(keys.filter(k=>k==="legacy").length===6,"Legacy count");
     sequence.push(...keys);
   }
   sequence.filter(k=>k.startsWith("L")).forEach((k,i)=>check(k==="L"+(i%10+1),"Lesser wrap"));
@@ -3807,8 +3807,84 @@ async function fifthBlock(){
   $(`#look button[data-id=${won}]`).click();render();
   check(load().look.armour===won&&load().chapter.cleared===20,"Saved successor");
   G.dist=35500;G.enemies=[];spawnEncounter(.03);
-  check(!G.enemies.length&&G.turn>0&&!S.chapter.pending,"The next rank does not follow");
+  check(G.enemies[0].rig==="iron_behemoth"&&S.chapter.pending===35500,"Handoff");
   return victories;
+}
+
+// R9: the finale block, then the story ending. It plays once: again after an interruption, never for a hero who has read it.
+async function finaleBlock(){
+  const {check}=bot;
+  const route=["iron_behemoth","legacy","stone_giant","first_being"],victories=[];
+  Object.assign(G,{hs:"home",hx:HX,nextSpawn:Infinity,nextBoss:35500,dist:35500,moon:0,moonIn:Infinity});
+  S.best=35500;S.chapter.cleared=20;S.chapter.last=35000;S.chapter.marks=0;
+  renderLook();renderBeast();
+  check(!$("#beast img[data-id=first_being]"),"Spoiler");
+  for(const [i,id] of route.entries()){
+    const at=35500+500*i;
+    G.dist=S.best=at;
+    G.enemies=[];G.shots=[];G.nextSpawn=Infinity;G.hx=HX;G.hs="home";
+    G.stamina=120;G.chainT=0;G.lastTap=-9;G.atkAnim=0;
+    spawnEncounter(.03);
+    if(i===0){
+      die();check(load().chapter.pending===at&&G.nextBoss===at,"Lost retry");
+      Object.assign(G,{dead:0,dist:at,hp:stats.maxHp,hs:"home",hx:HX});
+      spawnEncounter(.03);
+    }
+    const e=G.enemies[0],want=id==="legacy"?chapterBoss(at):id;
+    check(e?.rig===want&&load().chapter.pending===at,"Pending "+id);
+    if(id==="legacy")check(!Object.values(CHAPTER_RIGS).includes(e.rig),"Legacy reused a chapter rig");
+    if(e.colossal){
+      check(e.atk===0&&e.plate,"Unsafe intro");
+      for(let j=0;j<55;j++)update(1/30);
+      render();const before=e.hp;
+      attackTap();
+      for(let j=0;j<12&&e.hp===before;j++){update(1/30);render()}
+      check(e.hp<before&&G.dist===at,"Basic swing missed "+id);
+    }
+    Math.random=()=>.97;
+    e.hp=1;e.plate=0;heroHit(e,2);
+    check(load().chapter.cleared===i+21&&load().beast[e.rig]>=1&&!load().chapter.pending,"Victory "+id);
+    if(id!=="first_being"){check(!load().chapter.finale,"Early ending");while(G.reveal)update(1/30);lootFlush()}
+    victories.push([at,e.rig,S.chapter.marks]);
+  }
+  check(S.chapter.marks===5&&S.chapter.pickups.length===1&&S.own[S.chapter.pickups[0]],"Finale reward "+S.chapter.marks);
+  // The game closes at any moment between the killing blow and the last line. The win stands and the ending waits.
+  const won=JSON.stringify([S.chapter.marks,S.chapter.cleared,S.chapter.pickups,S.beast]),reopen=()=>{
+    save();S=load();stats=calc();
+    Object.assign(G,{dist:S.dist,nextBoss:nextBossAt(S.dist),nextSpawn:Infinity,enemies:[],shots:[],loot:[],reveal:null,ending:0,hs:"enter",hx:-50,hp:stats.maxHp});
+    check(S.chapter.finale===1&&JSON.stringify([S.chapter.marks,S.chapter.cleared,S.chapter.pickups,S.beast])===won,"Interrupted win");
+    check(!chapterBoss(37000)&&G.nextBoss===37500,"The finale came back");
+  };
+  const lines=[],draw=CanvasRenderingContext2D.prototype.fillText;
+  const read=dt=>{let t=0;while(!G.ending&&t<9){update(dt);t+=dt}check(G.ending,"No ending");t=0;
+    while(G.ending&&t<60){for(let i=0;i<speed;i++)update(dt);t+=dt;check(!G.enemies.length&&G.hp>0,"Danger in the ending")}return t};
+  check(G.reveal,"Missing reveal");for(let i=0;i<20;i++)update(1/30);
+  reopen(); // during the reveal
+  for(let i=0;i<300&&!(G.ending>4);i++)update(1/30);
+  check(G.ending>4&&load().chapter.finale===1,"Ending did not follow a restart");
+  const stamina=G.stamina;attackTap();dodgeTap();check(G.stamina===stamina&&G.hs==="home","Fought in the ending");
+  CanvasRenderingContext2D.prototype.fillText=function(t,...at){lines.push(t);const w=this.measureText(t).width;if(ENDING.includes(t))check(w<W-16,"Line too wide "+t);return draw.call(this,t,...at)};
+  try{(bot.draw||render)()}finally{CanvasRenderingContext2D.prototype.fillText=draw}
+  check(ENDING.every(t=>lines.includes(t)),"Lines missing");
+  reopen(); // during the ending
+  const from=G.dist,took=read(1/30);
+  check(Math.abs(took-ENDING_T)<.2&&load().chapter.finale===2&&load().chapter.cleared===24,"Ending length "+took);
+  check(G.dist>from&&G.dist<37500,"Road stopped");
+  S=load();for(let i=0;i<60;i++)update(1/30);check(!G.ending,"Ending came twice");
+  // The road goes on.
+  G.nextSpawn=G.dist;for(let i=0;i<60&&!G.enemies.length;i++)update(1/30);check(G.enemies.length&&!G.enemies[0].boss,"Empty road");
+  // A veteran in a rank from before the finale meets it there, with its ending. One who has read it only wins again.
+  const again=finale=>{
+    localStorage.setItem(KEY,JSON.stringify({...S,dist:36999,chapter:{cleared:finale?24:20,marks:0,last:36500,finale},rank:{n:1,road:35500,slot:23}}));
+    S=load();stats=calc();Object.assign(G,{dist:37000,nextBoss:nextBossAt(S.dist),enemies:[],shots:[],loot:[],hs:"home",hx:HX,hp:stats.maxHp});
+    spawnEncounter(.03);const e=G.enemies[0];check(e?.rig==="first_being","Veteran met "+e?.rig);
+    e.hp=1;e.plate=0;heroHit(e,2);while(G.reveal)update(1/30);G.nextSpawn=Infinity;update(1/30);
+    check(S.chapter.cleared===24&&S.rank.slot===24&&S.chapter.marks>=4,"Veteran win "+JSON.stringify([S.chapter,S.rank]));
+    return !!G.ending;
+  };
+  check(again(undefined)===true,"Veteran without an ending");G.ending=0;
+  check(again(2)===false,"Veteran read it twice");
+  return {victories,took};
 }
 
 async function fourthBlock(){
@@ -4595,7 +4671,7 @@ async function worldNine(){
   const {check}=bot;
   await Promise.all(["reef_hook","thorn_spear"].map(rigLoad));
   const id="first_being",phases=RIG.chars[id].colossal,rig=RIG.chars[id];
-  check(!beastBosses().includes(id)&&!Object.values(CHAPTER_RIGS).includes(id),"On the road before R9");
+  check(beastBosses().includes(id)&&CHAPTER_RIGS.W9===id,"Not registered");
   const views=[],voices=[],cues=[["STOMP,QUAKE","FINGERFALL"],["FOCUS,RETURN","LENS FLARE"],["BACKSWING","CREATION,CREATION"]];
   let feint=0,gap=0,slip=0;
   const fight=()=>{const e=makeEnemy(true,id);G.enemies=[e];startColossal(e,phases);return e};
@@ -5647,14 +5723,15 @@ function ranksCase() {
   let row = chapterRow(end-1), most = 0;
   for (const n of [1,2,3,4]) for (let d = 0; d < end; d += 250) { const next = rankRow(n, d), up = next.hp/row.hp; check(up >= 1 && up < 1.2, "Step at rank " + n + ", " + d); most = Math.max(most, up); row = next; }
   // A longer chapter: same rank, same metre. The new block is met in this rank and its milestones count.
-  load1({dist:12340, chapter:{cleared, marks:7}, rank:{n:1, road:end, slot:3}});
+  const nine = CHAPTER_RIGS.W9; delete CHAPTER_RIGS.W9;
+  const short = chapterEnd(), won = chapterLength();
+  load1({dist:12340, chapter:{cleared:won, marks:7}, rank:{n:1, road:short, slot:3}});
   const old = [S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join();
-  CHAPTER_RIGS.W6 = "the_colossus";
+  CHAPTER_RIGS.W9 = nine;
   S = load(); Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist)});
   check([S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join() === old, "A longer chapter moved the hero");
-  S.rank.slot = cleared; G.dist = end; check(chapterEnd() === end+2000 && !rankDue(end) && chapterBoss(end), "New block skipped");
-  check(beginChapterSlot(end) && finishChapterSlot(end) && S.chapter.cleared === cleared+1 && S.rank.slot === cleared+1, "New win not counted");
-  delete CHAPTER_RIGS.W6;
+  S.rank.slot = won; G.dist = short; check(end === short+2000 && !rankDue(short) && chapterBoss(short), "New block skipped");
+  check(beginChapterSlot(short) && finishChapterSlot(short) && S.chapter.cleared === won+1 && S.rank.slot === won+1, "New win not counted");
   // World bosses return with more marks. A win in a rank never adds to milestones already passed.
   const marks = n => { load1({dist:26999, chapter:{cleared, marks:0}, rank:n ? {n, road:end*n, slot:3} : undefined});
     if (!n) S.chapter.cleared = 3;
@@ -5945,6 +6022,7 @@ const cases = {
   closeLayers,
   nestedJoints,
   fifthBlock,
+  finaleBlock,
   dawnShield,
   deepCurrent,
   worldFive,

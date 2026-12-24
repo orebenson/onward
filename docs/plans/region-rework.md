@@ -903,6 +903,18 @@ BUG-37 (2026-12-23). The owner chose to make Abyssal One harder and to let a her
 - **Not more damage.** At 24 x damage and 0.49 x health `person` was stuck in 6 of 60 fights.
 - **Eternal King** still trapped `person` in 1 of 36 fights on the same walk. Nothing changed there.
 
+R9 (2026-12-24, the agent's choice). The First Being (37 km) has 1.36 x health and 26.9 x damage. Heroes saved at 36.9 km, 3 fights each. No `person` hero got stuck:
+
+| Health x damage | Heroes | First-try wins, median, worst | Seconds to win |
+|---|---|---|---|
+| 0.62 x 16.8, as Abyssal One | 6 | 78%, 1, 4 | 10 |
+| 0.87 x 33.6 | 6 | 44%, 2.5, 11 | 12 |
+| 1.36 x 26.9, chosen | 6 | 39%, 2, 5 | 20 |
+| 1.36 x 26.9, chosen | 12 | 53%, 1, 9 | 20 |
+
+- **`half` never won:** 3 heroes, 9 fights, 12 lost tries each. The owner accepted that for Abyssal One only, so it is in BUG-42.
+- **More health, not more damage.** The longer fight suits a finale and has the shorter losing streaks. The 12-hero run shows it is still a little easy: BUG-42.
+
 ### Regen in fights
 
 GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
@@ -929,7 +941,7 @@ First-try wins of 24 (6 saved heroes, 4 fights each) and median tries, same hero
 
 Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.
 
-- **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 35.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
+- **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 37.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
 - **Ranks.** Veteran: blue tint, every foe wears armour. Ancient: gold tint, every foe heals with its hits. After that Ancient 2, Ancient 3 and so on. Buffs do not add up over ranks.
 - **Stats.** Every foe starts one step above the end of the chapter. Each region or 2 km of chapter adds a step: ×1.06 health, ×1.05 damage, ×1.06 XP (`RANK_STEP`). The regions' own ×1.7 steps would stall any hero.
 - **Bosses.** Each rank adds one mark per win and 5 points of signature chance, up to 30%.

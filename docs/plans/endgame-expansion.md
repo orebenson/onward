@@ -4,7 +4,7 @@ Tickets: [endgame queue](../tickets.md#endgame-queue). W1 to W5 are shipped. The
 
 **Newer decisions win over the text below** (owner, 2026-12-22):
 
-- The chapter follows region 9. REG-17 moved it 11 km further: 25.5 km for the first boss, 41.5 km for the finale. The [live route](#live-route-through-r5) has the new distances. Add 11 km to any other below.
+- The chapter follows region 9. REG-17 moved it 11 km further: 25.5 km for the first boss, 37 km for the finale. The [live route](#live-route-through-r5) has the new distances. Add 11 km to any other below.
 - Enemy stats are [fixed](../game-design.md#regions-and-fixed-enemy-stats). Ignore depth, adaptive and per-cycle scaling.
 - The [endless road](../game-design.md#unlimited-endgame) (END-01) replaces R10 and the REG-18 ranks.
 - Greater enemies belong to regions and no longer wait for chapter wins. That includes G5.
@@ -73,7 +73,19 @@ The fourthBlock fixture repeats the method from twelve clears. After the sixteen
 | 34.5 km | Hollow Moon | 19 clears. |
 | 35 km | Abyssal One | 20 clears. Deep Current opens with Serpent Wake 3. |
 
-The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. Legacy encounters continue at 35.5 km until R6. The signature guarantee across repeats now belongs to REG-18.
+The fifthBlock fixture covers the retry, item guarantee, purchase and saved successor. The finale block (R9) follows:
+
+| Next crossing | Encounter | Progress after the win |
+|---|---|---|
+| 35.5 km | Iron Behemoth again | 21 clears. |
+| 36 km | Legacy rotation | 22 clears. |
+| 36.5 km | Stone Giant again | 23 clears. |
+| 37 km | The First Being | 24 clears. 3 marks and one unowned regular piece from any World family, or a fourth mark. The story ending plays once. |
+
+- **Ending.** Four lines over the road at dawn, 11 s at any game speed, while the hero walks on. No fight or input until the last line.
+- **Record.** The killing blow saves `chapter.finale` as 1 with the win and the reward. The last line makes it 2. A game closed in between plays the ending, never the fight, on the next start. A hero in a rank who has not seen it gets it there.
+- **Tuning.** 1.36 x gate health and 26.9 x damage. See [World bosses](region-rework.md#world-bosses-again).
+ The signature guarantee across repeats now belongs to REG-18.
 
 ## Foundation and first playable encounter
 

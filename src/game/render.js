@@ -176,7 +176,7 @@ function render(){
     c.restore();
   }
   c.globalAlpha=1;c.restore();
-  drawTurn(c);hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
+  drawTurn(c);drawEnding(c);hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
   // Screen-space text stays legible as the camera widens.
   for(const e of G.enemies){
     if(e.light&&e.atk&&!e.dead&&e.hit<e.hits.length){
@@ -205,6 +205,25 @@ function drawTurn(c){
     c.fillStyle=r.tint;c.font="400 34px 'Russo One',sans-serif";c.fillText(rankName().toUpperCase(),W/2,H*.42);
     c.fillStyle="#fff";c.font="400 14px 'Russo One',sans-serif";c.fillText("The road begins again",W/2,H*.42+28);c.fillText(r.text,W/2,H*.42+50);
   }
+  c.restore();
+}
+const ENDING=["The First Being lets the world go.","The seals are dark. No hand holds the road.","Dawn comes back to the same road,","and it still leads onward."];
+function drawEnding(c){
+  if(!G.ending)return;
+  const t=G.ending,out=Math.min(1,(ENDING_T-t)/.8),line=(text,at,y,size,col)=>{
+    c.globalAlpha=clamp(Math.min((t-at)/.7,out),0,1);
+    c.font=`400 ${size}px 'Russo One',sans-serif`;c.lineWidth=4;c.lineJoin="round";c.strokeStyle="#180d27";c.strokeText(text,W/2,y);c.fillStyle=col;c.fillText(text,W/2,y);
+  };
+  c.save();c.textAlign="center";
+  c.globalAlpha=clamp(Math.min(t/.7,out),0,1);
+  const g=c.createLinearGradient(0,60,0,GY-60);
+  g.addColorStop(0,"rgba(24,13,39,.75)");g.addColorStop(.6,"rgba(24,13,39,.5)");g.addColorStop(1,"rgba(24,13,39,0)");
+  c.fillStyle=g;c.fillRect(-VIEW_MARGIN,0,VIEW_W,GY-60);
+  const dawn=c.createLinearGradient(0,H,0,H*.45); // rises with the third line
+  dawn.addColorStop(0,"rgba(255,190,96,.6)");dawn.addColorStop(1,"rgba(255,150,120,0)");
+  c.globalAlpha=clamp(Math.min((t-3)/3,out),0,1);c.fillStyle=dawn;c.fillRect(-VIEW_MARGIN,0,VIEW_W,H);
+  ENDING.forEach((text,i)=>line(text,.6+1.8*i,H*.24+24*i,15,"#fff4cc"));
+  line("ONWARD",7.8,H*.24+24*ENDING.length+20,34,"#ffd95a");
   c.restore();
 }
 function hud(c){
