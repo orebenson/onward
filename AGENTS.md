@@ -25,7 +25,7 @@ Owner, 2026-12-22: ship more tickets per usage limit. These rules hold for every
 - **Read the part, not the file.** `node tools/brief.mjs <ticket>` prints the row and the sections it links to. `node tools/brief.mjs <file>` lists headings with sizes, and `<file>#<heading>` prints one. Never print `docs/game-design.md`, `docs/tickets.md`, a plan or `tests/bot.mjs` whole.
 - **Keep output short.** Send logs to a file and print only failures and a summary. Limit searches with `head` and `cut -c1-200`.
 - **Batch.** Put independent commands in one step, and fix every known fault in one edit before rerunning.
-- **Never sit silent for over 4 minutes.** The model's cache expires after about 5, and the next step then pays for the whole context again: one such wait re-sent 200,000 tokens. Run long jobs in the background and wait with `tools/wait.sh <pid> <log>`, repeating while it exits 2.
+- **Never sit silent for over 4 minutes.** The model's cache expires after about 5, and the next step then pays for the whole context again: one such wait re-sent 200,000 tokens. Run long jobs in the background and wait with `tools/wait.sh <pid> <log>`, repeating while it exits 2, with a Bash timeout of 300000 ms.
 - **Few images.** One contact sheet per check, at most about 1,000 px on its long side. Look again only after a change that could alter it.
 - **Do not repeat a passed check.** After merging main, rerun only what the merge touched.
 
