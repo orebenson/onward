@@ -72,7 +72,6 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-41 | P3 | Open | None | Sonnet | `regionBosses` fails on main: since ART-70 Tempest Hydra (7 km) stands 6.67 heroes tall, over the limit of 6. Either bring it to 6 or let the test allow it (found in R9; priority proposed by the agent). Proof: `regionBosses`. |
 | BUG-42 | P4 | Open | R9 | Opus | The First Being (37 km) misses its target both ways: `half` lost all 9 fights, 12 tries each, so it never sees the story ending, while `person` needs a median of 1 try, first-try wins 53%, worst 9, where the other World bosses aim for 2 to 3 (found in R9 at its tuning cap, [numbers](plans/region-rework.md#world-bosses-again); priority proposed by the agent). Proof: `person` median 2 from 12 saved heroes with `REGION_REPEATS=3`, nobody stuck, and `half` can win or the owner accepts that it cannot. |
 | BUG-43 | P3 | Open | None | Opus | `musicRender` fails on main: music with sound effects clips (peak over 1) for the Mountain Troll and Wraith Knight bosses in Cinder Wastes (1.16 to 1.17) and World Serpent phase 2 in Bandits (1.05). Found by the full suite on 2026-12-24; the cause is not traced. Proof: `musicRender`. |
 
