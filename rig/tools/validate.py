@@ -314,7 +314,6 @@ anatomy={
  'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'back','coil','flank','loop','breast','neck','throat','spines','skull','shelf','crest','maw','gular','jaw_far','jaw','tail','tail_mid','tail_tip','fan_low','fan_top','fan_mid','cuff'},
  'stone_giant':{'shoulder','boulder','boot_far','boot_near','torso_stone','face_stone','fingers','wrist'},
- 'iron_behemoth':{'boot_far','boot_near','skull','furnace','ram_far','ram_near','piston'},
  'thorn_elder':{'east','west','bole','bough','palm','bud','inner','outer','inner_finger','outer_finger','crown'},
  'crown_sentinel':{'cape','boot_far','boot_near','arm_far','hips','breast','plate_far','vambrace_far','axe','grip_far','helm','visor','crest','arm','elbow','grip_near','lames','pauldron'},
  'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance','crest','standard','elbow','strap_91','strap_111'},

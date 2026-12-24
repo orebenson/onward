@@ -1,7 +1,8 @@
-// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--proof] [--phase2] [--walk] [--light]
+// Phone sheet of one enemy fighting: node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--proof] [--both] [--phase2] [--walk] [--light]
 // --baseline rules a cyan line just under the ground every foot stands on, for the flat-bottom check.
 // --proof is the flat-bottom proof: idle, preparation, impact and recovery with the full body, that line and the base enlarged below.
 // It turns boss focus off, so a chapter boss shows its whole body, once per phase.
+// --both joins the fight frames and that proof in one sheet for the pull request, at most 1000 px on its long side.
 // Chapter bosses show every phase, warning, hurt flash and defeat. Others show one attack, stagger and defeat.
 // For those others: --phase2 makes it a boss below half health, --walk and --light add walk and light-attack frames.
 // It plays the real game through a temporary copy of the bot runner, so it needs whatever tests/bot.mjs needs, plus Pillow.
@@ -9,13 +10,29 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 
 const argv = process.argv.slice(2), boss = argv.includes("--boss"), baseline = argv.includes("--baseline");
 const phase2 = argv.includes("--phase2"), walk = argv.includes("--walk"), light = argv.includes("--light"), proof = argv.includes("--proof");
 const [id, out, metres] = argv.filter(a => !a.startsWith("--"));
-if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--proof] [--phase2] [--walk] [--light]");
+if (!out) throw Error("Usage: capture.mjs <id> <out.png> [metres] [--boss] [--baseline] [--proof] [--both] [--phase2] [--walk] [--light]");
+if (argv.includes("--both")) {both();process.exit()}
 const root = new URL("../../", import.meta.url), rig = JSON.parse(readFileSync(new URL(`rig/characters/${id}/rig.json`, root)));
 
+function both() {
+  const dir = mkdtempSync(join(tmpdir(), "onward-both-")), self = fileURLToPath(import.meta.url);
+  const rest = argv.filter(a => !["--both", "--proof", out].includes(a)), pair = ["fight.png", "proof.png"].map(f => join(dir, f));
+  try {
+    pair.forEach((file, i) => execFileSync("node", [self, rest[0], file, ...rest.slice(1), ...(i ? ["--proof"] : [])], {stdio: "inherit"}));
+    execFileSync("python3", ["-c", `
+import sys
+from PIL import Image
+a,b=[Image.open(f).convert('RGB') for f in sys.argv[1:3]];h=max(a.height,b.height)
+a,b=[i.resize((round(i.width*h/i.height),h),Image.LANCZOS) for i in (a,b)]
+w=Image.new('RGB',(a.width+b.width,h));w.paste(a,(0,0));w.paste(b,(a.width,0));w.thumbnail((1000,1000),Image.LANCZOS)
+w.save(sys.argv[3],optimize=True)`, ...pair, resolve(out)], {stdio: "inherit"});
+  } finally {rmSync(dir, {recursive: true, force: true})}
+}
 async function capture(a) {
   const frames = [], bases = [];
   let lane; // canvas transform of the lane, taken while the foe is drawn

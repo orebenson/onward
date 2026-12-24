@@ -17,177 +17,587 @@
   },
   "enemy": "big",
   "parts": {
-    "ram_far": {
-      "bone": "ram_far",
+    "arm_far": {
+      "bone": "arm_far",
       "size": [
-        56,
-        87
+        61,
+        55
       ],
       "anchor": [
-        28,
-        11
-      ],
-      "rotation": 0
-    },
-    "boot_far": {
-      "bone": "boot_far",
-      "size": [
-        71,
-        78
-      ],
-      "anchor": [
-        30,
+        15,
         15
       ],
       "rotation": 0
     },
-    "boot_near": {
-      "bone": "boot_near",
+    "ram_far": {
+      "bone": "ram_far",
       "size": [
-        91,
-        74
+        51,
+        31
       ],
       "anchor": [
-        33,
-        18
+        14,
+        16
       ],
       "rotation": 0
     },
-    "furnace": {
-      "bone": "furnace",
+    "sleeve_far": {
+      "bone": "sleeve_far",
       "size": [
-        157,
-        104
+        18,
+        24
       ],
       "anchor": [
-        74,
-        67
+        9.492437179349736,
+        12.001951695651684
       ],
       "rotation": 0
     },
-    "piston": {
-      "bone": "piston",
+    "hammer_far": {
+      "bone": "hammer_far",
       "size": [
-        46,
+        56,
+        40
+      ],
+      "anchor": [
+        28,
+        15
+      ],
+      "rotation": 0
+    },
+    "leg_far": {
+      "bone": "leg_far",
+      "size": [
+        65,
+        80
+      ],
+      "anchor": [
+        34,
+        12
+      ],
+      "rotation": 0
+    },
+    "stacks": {
+      "bone": "stacks",
+      "size": [
+        55,
+        70
+      ],
+      "anchor": [
+        21,
+        56
+      ],
+      "rotation": 0
+    },
+    "body": {
+      "bone": "body",
+      "size": [
+        142,
+        108
+      ],
+      "anchor": [
+        64,
+        86
+      ],
+      "rotation": 0
+    },
+    "thigh": {
+      "bone": "thigh",
+      "size": [
+        82,
+        38
+      ],
+      "anchor": [
+        20,
+        21
+      ],
+      "rotation": 0
+    },
+    "shin": {
+      "bone": "shin",
+      "size": [
+        41,
+        49
+      ],
+      "anchor": [
+        14,
+        7
+      ],
+      "rotation": 0
+    },
+    "sleeve": {
+      "bone": "sleeve",
+      "size": [
+        34,
+        24
+      ],
+      "anchor": [
+        16.614996105085908,
+        10.493561969494323
+      ],
+      "rotation": 0
+    },
+    "boot": {
+      "bone": "boot",
+      "size": [
+        69,
+        42
+      ],
+      "anchor": [
+        26,
+        12
+      ],
+      "rotation": 0
+    },
+    "hose": {
+      "bone": "hose",
+      "size": [
+        42,
+        28
+      ],
+      "anchor": [
+        6,
+        21
+      ],
+      "rotation": 0
+    },
+    "knee": {
+      "bone": "knee",
+      "size": [
+        39,
         46
       ],
       "anchor": [
-        19,
-        18
+        18,
+        23
       ],
       "rotation": 0
     },
-    "skull": {
-      "bone": "skull",
+    "knee_hot": {
+      "bone": "knee",
       "size": [
-        115,
-        88
+        39,
+        46
       ],
       "anchor": [
-        60,
-        56
+        18,
+        23
+      ],
+      "rotation": 0
+    },
+    "steam": {
+      "bone": "steam",
+      "size": [
+        27,
+        31
+      ],
+      "anchor": [
+        12,
+        28
+      ],
+      "rotation": 0
+    },
+    "horn_far": {
+      "bone": "horn_far",
+      "size": [
+        50,
+        54
+      ],
+      "anchor": [
+        15,
+        39
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
+      "size": [
+        71,
+        32
+      ],
+      "anchor": [
+        12,
+        8
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        88,
+        59
+      ],
+      "anchor": [
+        17,
+        40
+      ],
+      "rotation": 0
+    },
+    "horn_near": {
+      "bone": "horn_near",
+      "size": [
+        47,
+        63
+      ],
+      "anchor": [
+        19,
+        47
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        62,
+        78
+      ],
+      "anchor": [
+        42,
+        20
       ],
       "rotation": 0
     },
     "ram_near": {
       "bone": "ram_near",
       "size": [
-        85,
-        117
+        89,
+        73
       ],
       "anchor": [
-        44,
-        41
+        19,
+        21
+      ],
+      "rotation": 0
+    },
+    "sleeve_near": {
+      "bone": "sleeve_near",
+      "size": [
+        29,
+        33
+      ],
+      "anchor": [
+        14.86859112362643,
+        16.795958359934446
+      ],
+      "rotation": 0
+    },
+    "hammer_near": {
+      "bone": "hammer_near",
+      "size": [
+        56,
+        40
+      ],
+      "anchor": [
+        28,
+        15
+      ],
+      "rotation": 0
+    },
+    "pauldron": {
+      "bone": "pauldron",
+      "size": [
+        67,
+        61
+      ],
+      "anchor": [
+        34,
+        32
+      ],
+      "rotation": 0
+    },
+    "needle": {
+      "bone": "needle",
+      "size": [
+        9,
+        12
+      ],
+      "anchor": [
+        7,
+        9
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "ram_far": [
-      184,
-      65
-    ],
-    "boot_far": [
-      73,
-      127
-    ],
-    "boot_near": [
-      137,
-      134
-    ],
-    "furnace": [
-      106,
-      97
-    ],
-    "piston": [
+    "arm_far": [
       140,
-      125
+      86
     ],
-    "skull": [
-      135,
-      61
+    "ram_far": [
+      174,
+      114
+    ],
+    "sleeve_far": [
+      189.49243717934974,
+      110.00195169565168
+    ],
+    "hammer_far": [
+      205,
+      106
+    ],
+    "leg_far": [
+      46,
+      122
+    ],
+    "stacks": [
+      50,
+      60
+    ],
+    "body": [
+      74,
+      122
+    ],
+    "thigh": [
+      112,
+      124
+    ],
+    "shin": [
+      160,
+      126
+    ],
+    "sleeve": [
+      167.6149961050859,
+      144.49356196949432
+    ],
+    "boot": [
+      174,
+      160
+    ],
+    "hose": [
+      119,
+      113
+    ],
+    "knee": [
+      160,
+      126
+    ],
+    "steam": [
+      152,
+      110
+    ],
+    "horn_far": [
+      158,
+      38
+    ],
+    "jaw": [
+      142,
+      74
+    ],
+    "head": [
+      128,
+      64
+    ],
+    "horn_near": [
+      140,
+      42
+    ],
+    "arm_near": [
+      76,
+      80
     ],
     "ram_near": [
-      53,
-      77
+      50,
+      122
+    ],
+    "sleeve_near": [
+      82.86859112362643,
+      144.79595835993445
+    ],
+    "hammer_near": [
+      112,
+      165
+    ],
+    "pauldron": [
+      76,
+      78
+    ],
+    "needle": [
+      76,
+      72
     ]
   },
   "draw_order": [
+    "arm_far",
     "ram_far",
-    "boot_far",
-    "boot_near",
-    "furnace",
-    "piston",
-    "skull",
-    "ram_near"
+    "sleeve_far",
+    "hammer_far",
+    "leg_far",
+    "stacks",
+    "body",
+    "thigh",
+    "shin",
+    "sleeve",
+    "boot",
+    "hose",
+    "knee",
+    "steam",
+    "horn_far",
+    "jaw",
+    "head",
+    "horn_near",
+    "arm_near",
+    "ram_near",
+    "sleeve_near",
+    "hammer_near",
+    "pauldron",
+    "needle"
   ],
   "motion": {
+    "arm_far": [
+      0,
+      0,
+      0
+    ],
     "ram_far": [
-      -2,
-      6,
-      9
-    ],
-    "boot_far": [
       0,
-      8,
+      0,
       0
     ],
-    "boot_near": [
+    "sleeve_far": [
       0,
-      -7,
+      0,
       0
     ],
-    "furnace": [
-      1,
-      2,
-      1
-    ],
-    "piston": [
+    "hammer_far": [
       0,
-      2,
-      2
+      0,
+      0
     ],
-    "skull": [
+    "leg_far": [
+      0,
+      0,
+      0
+    ],
+    "stacks": [
+      0,
+      0,
+      0
+    ],
+    "body": [
+      0.5,
       1,
-      4,
-      6
+      3
+    ],
+    "thigh": [
+      0,
+      0,
+      0
+    ],
+    "shin": [
+      0,
+      0,
+      0
+    ],
+    "sleeve": [
+      0,
+      0,
+      0
+    ],
+    "boot": [
+      0,
+      0,
+      0
+    ],
+    "hose": [
+      0,
+      0,
+      0
+    ],
+    "knee": [
+      0,
+      0,
+      0
+    ],
+    "steam": [
+      0,
+      0,
+      0
+    ],
+    "horn_far": [
+      0,
+      0,
+      0
+    ],
+    "jaw": [
+      0.5,
+      1,
+      4
+    ],
+    "head": [
+      0.8,
+      1,
+      5
+    ],
+    "horn_near": [
+      0,
+      0,
+      0
+    ],
+    "arm_near": [
+      0,
+      0,
+      0
     ],
     "ram_near": [
-      2,
-      -7,
-      -12
+      0,
+      0,
+      0
+    ],
+    "sleeve_near": [
+      0,
+      0,
+      0
+    ],
+    "hammer_near": [
+      0,
+      0,
+      0
+    ],
+    "pauldron": [
+      0,
+      0,
+      0
+    ],
+    "needle": [
+      4,
+      6,
+      50
     ]
   },
   "prepare": {
-    "ram_far": -8,
-    "boot_far": 0,
-    "boot_near": 0,
-    "furnace": -3,
-    "piston": -4,
-    "skull": -6,
-    "ram_near": 14
+    "body": -3,
+    "head": -5,
+    "jaw": 5,
+    "needle": 40
   },
   "points": {
+    "body": [
+      9.2,
+      5.2,
+      211.8,
+      189.8
+    ],
+    "bar": [
+      110.5,
+      5.2
+    ],
+    "hit": [
+      211.8,
+      97.5
+    ],
+    "core": [
+      110.5,
+      97.5
+    ],
+    "feet": [
+      43.2,
+      194.8,
+      189.8
+    ],
+    "low": [
+      194.5,
+      188
+    ],
     "ankle": [
       191,
       184
@@ -208,7 +618,1094 @@
       "at": 0.5,
       "point": "knee",
       "pattern": "hammer",
-      "label": "TWIN HAMMER"
+      "label": "TWIN HAMMER",
+      "swap": {
+        "knee": "knee_hot"
+      }
     }
-  ]
+  ],
+  "parents": {
+    "arm_far": "body",
+    "ram_far": "arm_far",
+    "sleeve_far": "ram_far",
+    "hammer_far": "ram_far",
+    "stacks": "body",
+    "thigh": "body",
+    "shin": "thigh",
+    "sleeve": "shin",
+    "boot": "shin",
+    "hose": "thigh",
+    "knee": "shin",
+    "steam": "knee",
+    "horn_far": "head",
+    "jaw": "head",
+    "head": "body",
+    "horn_near": "head",
+    "arm_near": "body",
+    "ram_near": "arm_near",
+    "sleeve_near": "ram_near",
+    "hammer_near": "ram_near",
+    "pauldron": "body",
+    "needle": "pauldron"
+  },
+  "close": {
+    "arm_far": {
+      "scale": 14
+    },
+    "ram_far": {
+      "scale": 14
+    },
+    "sleeve_far": {
+      "scale": 14
+    },
+    "hammer_far": {
+      "scale": 14
+    },
+    "body": {
+      "scale": 14
+    },
+    "thigh": {
+      "scale": 14
+    },
+    "shin": {
+      "scale": 14
+    },
+    "sleeve": {
+      "scale": 14
+    },
+    "boot": {
+      "scale": 14
+    },
+    "hose": {
+      "scale": 14
+    },
+    "knee": {
+      "scale": 14
+    },
+    "knee_hot": {
+      "scale": 14
+    },
+    "steam": {
+      "scale": 14
+    },
+    "jaw": {
+      "scale": 14
+    },
+    "head": {
+      "scale": 14
+    },
+    "hammer_near": {
+      "scale": 14
+    }
+  },
+  "limbs": {
+    "boot": [
+      "thigh",
+      "shin"
+    ],
+    "hammer_near": [
+      "arm_near",
+      "ram_near"
+    ],
+    "hammer_far": [
+      "arm_far",
+      "ram_far"
+    ]
+  },
+  "stage": {
+    "contact": {
+      "ankle": "boot",
+      "knee": "knee"
+    },
+    "seams": [],
+    "lands": {
+      "PISTON STOMP": 1,
+      "HAMMER": 1,
+      "TWIN HAMMER": 1
+    },
+    "idle": [
+      [
+        "breath",
+        {
+          "body": [
+            0.5,
+            0,
+            0.5
+          ],
+          "head": [
+            -0.6
+          ],
+          "stacks": [
+            0,
+            0,
+            -0.6
+          ],
+          "steam": [
+            0,
+            0,
+            -1,
+            0.12
+          ]
+        }
+      ],
+      [
+        "lag",
+        {
+          "jaw": [
+            1.2
+          ],
+          "needle": [
+            9
+          ],
+          "sleeve_far": [
+            0,
+            0.97,
+            -0.25
+          ]
+        }
+      ]
+    ],
+    "flinch": {
+      "body": [
+        -2,
+        -1,
+        0
+      ],
+      "head": [
+        -5
+      ],
+      "jaw": [
+        7
+      ],
+      "needle": [
+        30
+      ],
+      "steam": [
+        0,
+        0.0,
+        0,
+        0.25
+      ]
+    },
+    "stagger": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "body": [
+            -2,
+            -1,
+            0
+          ],
+          "head": [
+            -5
+          ],
+          "jaw": [
+            7
+          ],
+          "needle": [
+            30
+          ],
+          "steam": [
+            0,
+            0.0,
+            0,
+            0.25
+          ]
+        }
+      ],
+      [
+        0.7,
+        {
+          "head": [
+            3
+          ],
+          "needle": [
+            -12
+          ]
+        }
+      ],
+      [
+        1,
+        {}
+      ]
+    ],
+    "enter": [
+      [
+        [
+          0,
+          {
+            "head": [
+              14
+            ],
+            "body": [
+              2,
+              0,
+              2
+            ],
+            "needle": [
+              -50
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.8
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "head": [
+              -4
+            ],
+            "jaw": [
+              8
+            ],
+            "needle": [
+              30
+            ],
+            "steam": [
+              0,
+              -1.2000000000000002,
+              -3,
+              0.3
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "body": [
+              4,
+              2,
+              4
+            ],
+            "head": [
+              8
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.6
+            ],
+            "sleeve": [
+              0,
+              1.9,
+              4.62
+            ]
+          }
+        ],
+        [
+          0.45,
+          {
+            "body": [
+              -3,
+              -1,
+              0
+            ],
+            "head": [
+              -9
+            ],
+            "jaw": [
+              12
+            ],
+            "needle": [
+              80
+            ],
+            "steam": [
+              0,
+              -2.8000000000000003,
+              -7,
+              0.9
+            ],
+            "sleeve": [
+              0,
+              -1.14,
+              -2.77
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ]
+    ],
+    "collapse": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "head": [
+            -8
+          ],
+          "jaw": [
+            12
+          ],
+          "needle": [
+            95
+          ],
+          "steam": [
+            0,
+            -3.2,
+            -8,
+            1
+          ]
+        }
+      ],
+      [
+        0.6,
+        {
+          "body": [
+            4,
+            3,
+            6
+          ],
+          "head": [
+            13,
+            2,
+            4
+          ],
+          "jaw": [
+            16
+          ],
+          "needle": [
+            -40
+          ],
+          "steam": [
+            0,
+            0.0,
+            0,
+            -0.4
+          ],
+          "stacks": [
+            -5
+          ]
+        }
+      ],
+      [
+        1,
+        {
+          "body": [
+            6,
+            4,
+            11
+          ],
+          "head": [
+            21,
+            3,
+            7
+          ],
+          "jaw": [
+            18
+          ],
+          "needle": [
+            -75
+          ],
+          "steam": [
+            0,
+            0.0,
+            0,
+            -0.95
+          ],
+          "stacks": [
+            -11,
+            -1,
+            2
+          ]
+        }
+      ]
+    ],
+    "moves": {
+      "PISTON STOMP": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.3,
+          {
+            "boot": [
+              0,
+              -1,
+              -4
+            ],
+            "body": [
+              1,
+              1,
+              1
+            ],
+            "head": [
+              4
+            ],
+            "sleeve": [
+              0,
+              1.14,
+              2.77
+            ],
+            "needle": [
+              15
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "boot": [
+              -7,
+              -4,
+              -20
+            ],
+            "body": [
+              -5,
+              -5,
+              -2
+            ],
+            "head": [
+              -7
+            ],
+            "jaw": [
+              4
+            ],
+            "sleeve": [
+              0,
+              -1.52,
+              -3.7
+            ],
+            "needle": [
+              70
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.4
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "boot": [
+              -8,
+              -3,
+              -23
+            ],
+            "body": [
+              -6,
+              -5,
+              -2
+            ],
+            "head": [
+              -8
+            ],
+            "jaw": [
+              8
+            ],
+            "sleeve": [
+              0,
+              -1.9,
+              -4.62
+            ],
+            "needle": [
+              95
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.5
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "boot": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "body": [
+              4,
+              4,
+              2
+            ],
+            "head": [
+              7
+            ],
+            "jaw": [
+              12
+            ],
+            "sleeve": [
+              0,
+              2.28,
+              5.55
+            ],
+            "needle": [
+              -20
+            ],
+            "steam": [
+              0,
+              -1.6,
+              -4,
+              0.5
+            ],
+            "stacks": [
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          1.2,
+          {
+            "boot": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "body": [
+              5,
+              4,
+              3
+            ],
+            "head": [
+              8
+            ],
+            "jaw": [
+              5
+            ],
+            "sleeve": [
+              0,
+              1.52,
+              3.7
+            ],
+            "needle": [
+              -35
+            ],
+            "steam": [
+              0,
+              -2.8000000000000003,
+              -7,
+              0.7
+            ]
+          }
+        ],
+        [
+          1.6,
+          {
+            "body": [
+              1,
+              1,
+              1
+            ],
+            "head": [
+              2
+            ],
+            "sleeve": [
+              0,
+              0.38,
+              0.92
+            ],
+            "needle": [
+              -10
+            ],
+            "steam": [
+              0,
+              -0.8,
+              -2,
+              0.2
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "HAMMER": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.3,
+          {
+            "steam": [
+              0,
+              -2.0,
+              -5,
+              0.8
+            ],
+            "body": [
+              1,
+              0,
+              2
+            ],
+            "head": [
+              3
+            ],
+            "needle": [
+              30
+            ],
+            "hammer_far": [
+              0,
+              2,
+              2
+            ],
+            "sleeve_far": [
+              0,
+              1.94,
+              -0.5
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "hammer_far": [
+              -8,
+              -15,
+              -31,
+              0,
+              1
+            ],
+            "sleeve_far": [
+              0,
+              -2.9,
+              0.75
+            ],
+            "body": [
+              -6,
+              -5,
+              -2
+            ],
+            "head": [
+              -12,
+              -3,
+              -3
+            ],
+            "needle": [
+              70
+            ],
+            "steam": [
+              0,
+              -1.2000000000000002,
+              -3,
+              0.4
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "hammer_far": [
+              -8,
+              -15,
+              -34,
+              0,
+              1
+            ],
+            "sleeve_far": [
+              0,
+              -3.87,
+              1.0
+            ],
+            "body": [
+              -7,
+              -5,
+              -2
+            ],
+            "head": [
+              -14,
+              -3,
+              -3
+            ],
+            "jaw": [
+              4
+            ],
+            "needle": [
+              85
+            ],
+            "steam": [
+              0,
+              -0.4,
+              -1,
+              0.2
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hammer_far": [
+              0,
+              -39,
+              5,
+              0,
+              1
+            ],
+            "sleeve_far": [
+              0,
+              3.87,
+              -1.0
+            ],
+            "body": [
+              -3,
+              -4,
+              0
+            ],
+            "head": [
+              -9,
+              -4,
+              -2
+            ],
+            "jaw": [
+              10
+            ],
+            "needle": [
+              20
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.4
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "hammer_far": [
+              0,
+              -39,
+              5,
+              0,
+              1
+            ],
+            "body": [
+              -2,
+              -3,
+              0
+            ],
+            "head": [
+              -6,
+              -3,
+              -2
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.4
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "TWIN HAMMER": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.18,
+          {
+            "hammer_far": [
+              -5,
+              -27,
+              -8,
+              0,
+              1
+            ],
+            "sleeve_far": [
+              0,
+              -4.84,
+              1.25
+            ],
+            "hammer_near": [
+              0,
+              1,
+              -2
+            ],
+            "sleeve_near": [
+              0,
+              3.29,
+              2.28
+            ],
+            "body": [
+              0,
+              -2,
+              1
+            ],
+            "head": [
+              -4
+            ],
+            "needle": [
+              35
+            ],
+            "steam": [
+              0,
+              -2.0,
+              -5,
+              0.7
+            ]
+          }
+        ],
+        [
+          0.45,
+          {
+            "hammer_far": [
+              3,
+              3,
+              3
+            ],
+            "sleeve_far": [
+              0,
+              2.9,
+              -0.75
+            ],
+            "hammer_near": [
+              -6,
+              14,
+              -44
+            ],
+            "sleeve_near": [
+              0,
+              -4.11,
+              -2.85
+            ],
+            "body": [
+              -4,
+              -4,
+              -1
+            ],
+            "head": [
+              -5
+            ],
+            "needle": [
+              60
+            ],
+            "steam": [
+              0,
+              -1.2000000000000002,
+              -3,
+              0.4
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "hammer_near": [
+              -10,
+              48,
+              -94,
+              0,
+              1
+            ],
+            "sleeve_near": [
+              0,
+              -4.93,
+              -3.42
+            ],
+            "body": [
+              -7,
+              -5,
+              -2
+            ],
+            "head": [
+              -7
+            ],
+            "needle": [
+              85
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              0.1
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "hammer_near": [
+              -10,
+              48,
+              -97,
+              0,
+              1
+            ],
+            "sleeve_near": [
+              0,
+              -5.75,
+              -3.99
+            ],
+            "body": [
+              -8,
+              -5,
+              -2
+            ],
+            "head": [
+              -8
+            ],
+            "jaw": [
+              6
+            ],
+            "needle": [
+              95
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "hammer_near": [
+              0,
+              54,
+              -54,
+              0,
+              1
+            ],
+            "sleeve_near": [
+              0,
+              4.93,
+              3.42
+            ],
+            "body": [
+              3,
+              3,
+              1
+            ],
+            "head": [
+              4
+            ],
+            "jaw": [
+              13
+            ],
+            "needle": [
+              -30
+            ],
+            "steam": [
+              0,
+              0.0,
+              0,
+              -0.3
+            ]
+          }
+        ],
+        [
+          1.18,
+          {
+            "hammer_near": [
+              0,
+              54,
+              -54,
+              0,
+              1
+            ],
+            "sleeve_near": [
+              0,
+              2.47,
+              1.71
+            ],
+            "body": [
+              4,
+              3,
+              2
+            ],
+            "head": [
+              5
+            ],
+            "jaw": [
+              6
+            ],
+            "needle": [
+              -40
+            ],
+            "steam": [
+              0,
+              -2.8000000000000003,
+              -7,
+              0.9
+            ]
+          }
+        ],
+        [
+          1.42,
+          {
+            "hammer_near": [
+              -6,
+              40,
+              -65,
+              0,
+              1
+            ],
+            "sleeve_near": [
+              0,
+              -4.11,
+              -2.85
+            ],
+            "body": [
+              1,
+              1,
+              1
+            ],
+            "steam": [
+              0,
+              -1.6,
+              -4,
+              0.5
+            ]
+          }
+        ],
+        [
+          1.75,
+          {
+            "hammer_near": [
+              0,
+              2,
+              -5
+            ],
+            "sleeve_near": [
+              0,
+              1.64,
+              1.14
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ]
+    }
+  }
 }
