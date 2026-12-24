@@ -6,6 +6,8 @@ python tools/draft.py <id> <folder> --renew               keep the saved inspect
 
 Open every image before writing the notes. They hold what you saw, never the figures:
 {"views": {"full": "...", "phase-1": "..."}, "tests": {"identity": [["silhouette", "A1", "what is there"], ...], ...}}
+assemble.py wants at least five words per note and this many examples, each in its own cell: identity 2, construction 3 (all
+in full), depth 1, material 2, crop 1 (one in every phase view), readability 1, and gain 2 (both in phone) if design.json lists it.
 Set CHROMIUM when Playwright has no browser of its own.
 """
 import json, os, subprocess, sys

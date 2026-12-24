@@ -7,6 +7,18 @@ rig = json.loads(path.read_text())
 rig['limbs'] = {'hand': ['arm_far', 'elbow_far']}
 rig['prepare'] = {'cliff': -3, 'head': -5, 'arm_far': -8, 'elbow_far': -8}
 rig['motion'].update(cliff=[.4, 1, 2], head=[.8, 1, 4], chin=[1, 2, 4], crest=[1.4, 2, -5], grove=[1.4, 2, -5])
+swell = lambda n, down=30: [0, 0, -n*down, n]    # grows upwards: down is how far the foot of the part lies below its pivot
+
+
+def seat(pose):
+    """The cliff stands on the road, so its lean [turn, x, y] goes to the head and the wall itself only swells or sinks."""
+    if pose.get('cliff', hit) == hit:
+        return pose
+    turn, x, y = [*pose['cliff'], 0, 0][:3]
+    head = [*pose.get('head', []), 0, 0, 0][:3]
+    return {**pose, 'cliff': swell(-(turn+y)*.006, 18), 'head': [head[0]+turn, head[1]+x+turn*1.33, head[2]+y+turn*.45]}
+
+
 hit = [0, 0, 0, 0, 1]
 flinch = {'cliff': [-1.5, -1, 0], 'head': [-4], 'chin': [4], 'crest': [6], 'grove': [6]}
 apart = lambda n: {'lip_left': [-n*.6, -n, 0], 'lip_right': [n*.6, n, 0], 'roots': [0, 0, 0, n*.02]}
@@ -37,14 +49,18 @@ rig['stage'] = dict(
             [1.3, {'cliff': hit, 'head': [3], **apart(1)}], [2, {}]],
         # The seam swells from below before it is forced open.
         'ERUPTION': [[0, {}],
-            [.4, {'cliff': [1, 0, 1], 'head': [4], 'fault': [0, 0, 0, .04], **apart(-1)}],
-            [.85, {'cliff': [2, 1, 2], 'head': [8], 'fault': [0, 0, 0, .1], **apart(.6)}],
-            [1, {'cliff': hit, 'head': [-9], 'chin': [5], 'crest': [8], 'grove': [6], 'fault': [0, 0, -2, .12], **apart(4)}],
-            [1.3, {'cliff': hit, 'head': [-5], 'fault': [0, 0, 0, .06], **apart(2)}], [2, {}]],
+            [.4, {'cliff': [1, 0, 1], 'head': [4], 'fault': swell(.04), **apart(-1)}],
+            [.85, {'cliff': [2, 1, 2], 'head': [8], 'fault': swell(.1), **apart(.6)}],
+            [1, {'cliff': hit, 'head': [-9], 'chin': [5], 'crest': [8], 'grove': [6], 'fault': swell(.12), **apart(4)}],
+            [1.3, {'cliff': hit, 'head': [-5], 'fault': swell(.06), **apart(2)}], [2, {}]],
         # Two chin drops: the second starts from the first, lower and quicker.
         'ROCK': [[0, {}],
             [.5, {'head': [-6, -2, -7], 'chin': [3, 0, 1], 'crest': [6]}],
             [.85, {'head': [-9, -3, -13], 'chin': [5, 0, 2], 'crest': [8]}],
             [1, {'head': hit, 'crest': [-9], 'grove': [-6], 'brow': [0, 0, 2]}],
             [1.3, {'head': [2, 0, 1, 0, 1], 'crest': [4]}], [2, {}]]})
+stage = rig['stage']
+seated = lambda keys: [[at, seat(pose)] for at, pose in keys]
+stage.update(idle=[[curve, seat(pose)] for curve, pose in stage['idle']], flinch=seat(flinch), stagger=seated(stage['stagger']),
+             enter=[seated(keys) for keys in stage['enter']], moves={name: seated(keys) for name, keys in stage['moves'].items()})
 path.write_text(json.dumps(rig, indent=2)+'\n')
