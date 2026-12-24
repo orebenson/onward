@@ -12,7 +12,7 @@ Bosses grow with distance. The camera pulls back to keep large encounters in vie
 
 ### Endgame expansion — approved direction
 
-Five blocks and the finale with its [story ending](plans/endgame-expansion.md#live-route-through-r5) are playable from 25.5 to 37 km. The [endless road](#unlimited-endgame) remains. See the [R5 handoff](plans/endgame-expansion.md#agent-handoff-after-r5), [playtest response](archive/completed-tickets.md#playtest-response) and [enemy art rework](plans/enemy-art.md#full-enemy-and-boss-art-rework). See the [delivery order](STATUS.md) and [acceptance checks](tickets.md#how-to-take-one-ticket). This governs new endgame content only. How it fits the new [regions](#regions-and-fixed-enemy-stats) is [Open](#open).
+Five blocks and the finale with its [story ending](plans/endgame-expansion.md#live-route-through-r5) are playable from 25.5 to 37 km. The [endless road](#unlimited-endgame) goes on from there. See the [R5 handoff](plans/endgame-expansion.md#agent-handoff-after-r5), [playtest response](archive/completed-tickets.md#playtest-response) and [enemy art rework](plans/enemy-art.md#full-enemy-and-boss-art-rework). See the [delivery order](STATUS.md) and [acceptance checks](tickets.md#how-to-take-one-ticket). This governs new endgame content only. How it fits the new [regions](#regions-and-fixed-enemy-stats) is [Open](#open).
 
 - Foreshadow the chapter late in the existing route, then introduce a dedicated chapter, a story finale and endlessly harder cycles. Keep 13 greater enemies, 10 recurring Lesser Colossals, eight named World encounters and one ultimate boss in the completed chapter. Follow the [approved creature budget](#approved-creature-budget). Repeat encounters occur through progression only. Never offer a boss picker, replay link, summon item or targeted rematch in the campaign, Bestiary or player-facing Practice for these encounters.
 - Keep ATTACK, DODGE and learned specials exactly as the inputs. Automatic targeting and authored poses bring vulnerable parts into reach. No jump, steering, altitude control, extra targeting, transformation input or meter. Every fight and reward is accessible on foot.
@@ -35,7 +35,7 @@ Five blocks and the finale with its [story ending](plans/endgame-expansion.md#li
 - **World boss chapter (owner, 2026-12-22).** It follows region 9 as the endgame, instead of sharing the road with regions 5–9. Built in REG-17: first boss at 25.5 km, last one, The First Being, at 37 km since R9. The numbers are [proposed](#proposed-implemented-in-the-prototype-as-placeholders-not-confirmed).
 - **Abyssal One (owner, 2026-12-23, BUG-37).** Make it harder and keep fixed stats. A hero who dodges should need about 2 tries; one who never dodges cannot pass it. [Numbers](plans/region-rework.md#world-bosses-again).
 - **Over-levelled heroes (owner, 2026-12-23).** Leave it. A tester far ahead of the road, on a save from many versions ago, is not a reason to change stats; the Eternal King and Abyssal One will deal with him.
-- **After the chapter** the road becomes [endless](#unlimited-endgame) (owner, 2026-12-23). This replaces the looping ranks built in REG-18, which stay in the game until END-01.
+- **After the chapter** the road becomes [endless](#unlimited-endgame) (owner, 2026-12-23). Built in END-01. It replaces the looping ranks of REG-18.
 - **Underworld**, a hellish region, sits just before Celestial Court.
 - **Build order.** Regions 1–2 come first.
 - **Old saves (REG-19, agent decision, owner asked not to be consulted).** An old hero stays at the distance, level and gear they saved, in the converted world, with no reset or refund. Graves open where they lie. A chapter boss already pending keeps its saved distance until it is beaten, even after the chapter moves.
@@ -83,7 +83,7 @@ Five blocks and the finale with its [story ending](plans/endgame-expansion.md#li
 
 ### Unlimited endgame
 
-**Decided (owner, 2026-12-23), not built (END-01, END-02).**
+**Decided (owner, 2026-12-23).** The road is built (END-01, [how it works](plans/region-rework.md#endless-road)). Diminishing returns are not (END-02).
 
 - **No restart.** After the finale (The First Being and the story ending) the hero stays on an endless road. Ranks are removed, and heroes already in a rank move onto this road.
 - **Blocks.** Like the chapter today: normal enemies and two mini-bosses, then a World boss (mini-bosses confirmed 2026-12-23). When all six World bosses (the five built and The First Being) have been fought, the same ones return in order, stronger.
@@ -245,7 +245,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Enemies:** player-skeleton opponents always use player scale. Custom creatures have fixed authored sizes. HP and damage vary per spawn. Level scales with distance.
 - **Enemy art** comes from the two enemy pools in the generated manifest. The combat profile controls progression and timing. The player's Gear tab excludes enemy bodies.
 - **Boss encounters** stand at 0.5, 1, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 and 25 km in the [regions](plans/region-rework.md#boss-schedule-in-regions-12). In the World boss chapter there is one every 500 m, and the three of region 9 take turns in its ordinary slots. Spacing uses each rig's forward extent so wide bodies leave room for the attack to read.
-- **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
+- **Endless road: save move and loop marks (END-01, chosen by the agent).** [Rules and walk](plans/region-rework.md#endless-road).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
   - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31, BUG-35 to BUG-37 and BUG-42, chosen by the agent).

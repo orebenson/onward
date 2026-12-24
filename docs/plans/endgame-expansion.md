@@ -83,9 +83,9 @@ The fifthBlock fixture covers the retry, item guarantee, purchase and saved succ
 | 37 km | The First Being | 24 clears. 3 marks and one unowned regular piece from any World family, or a fourth mark. The story ending plays once. |
 
 - **Ending.** Four lines over the road at dawn, 11 s at any game speed, while the hero walks on. No fight or input until the last line.
-- **Record.** The killing blow saves `chapter.finale` as 1 with the win and the reward. The last line makes it 2. A game closed in between plays the ending, never the fight, on the next start. A hero in a rank who has not seen it gets it there.
+- **Record.** The killing blow saves `chapter.finale` as 1 with the win and the reward. The last line makes it 2. A game closed in between plays the ending, never the fight, on the next start. A hero who left a rank without seeing it gets it on the endless road.
 - **Tuning.** 1.36 x gate health and 26.9 x damage. See [World bosses](region-rework.md#world-bosses-again).
- The signature guarantee across repeats now belongs to REG-18.
+ The signature guarantee across repeats now belongs to END-01.
 
 ## Foundation and first playable encounter
 

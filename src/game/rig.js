@@ -124,20 +124,6 @@ function rigExtent(L,o){
   }
   return [x,y,r,b];
 }
-// A part recoloured to one hue with its own shading kept, made once. A canvas filter would do this on every frame, and older
-// iPhones have none. The cache holds the parts in play and starts over when a road's worth has piled up.
-const TINTS=new Map(),TINT_MAX=400;
-function tintedPart(im,col){
-  let t=TINTS.get(im);
-  if(t?.col===col)return t.cv;
-  if(TINTS.size>=TINT_MAX)TINTS.clear();
-  const cv=document.createElement("canvas"),c=cv.getContext("2d"),w=cv.width=im.naturalWidth||im.width,h=cv.height=im.naturalHeight||im.height;
-  c.drawImage(im,0,0);
-  c.globalCompositeOperation="color";c.globalAlpha=.7;c.fillStyle=col;c.fillRect(0,0,w,h);
-  c.globalCompositeOperation="destination-in";c.globalAlpha=1;c.drawImage(im,0,0);
-  TINTS.set(im,{col,cv});
-  return cv;
-}
 // Ground point at (x,y); 1 logical unit = scale px. Returns false (draws nothing) until the loadout's art is loaded.
 function rigDraw(c,x,y,scale,L,o){
   o=o||{};
@@ -154,7 +140,7 @@ function rigDraw(c,x,y,scale,L,o){
     if(o.weaponTip&&im===RIG.imgs[L.weapon+"/weapon"]){
       o.weaponTip(c.getTransform().transformPoint(new DOMPoint(...weaponEnd(v))));
     }
-    c.drawImage(o.tint?tintedPart(im,o.tint):im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);if(v.bone)o.onPart?.(v.bone,c);c.restore();
+    c.drawImage(im,-v.anchor[0],-v.anchor[1],v.size[0],v.size[1]);if(v.bone)o.onPart?.(v.bone,c);c.restore();
   }
   c.restore();return true;
 }
