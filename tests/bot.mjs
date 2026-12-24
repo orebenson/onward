@@ -4400,7 +4400,19 @@ async function abyssFoes(){
       }
       while(e.atk<e.wind*.65)advance(.02);
       if(id==="reef_widow")check(e.coils===2,"Second coil");
-      if(id==="lantern_eel")check(e.flashed&&G.fx.some(f=>f.k==="flash"),"No flash");
+      if(id==="lantern_eel"){
+        check(e.flashed&&G.fx.some(f=>f.k==="flash"),"No flash");
+        const rig=RIG.chars[id],end=rigPt(id,"strike"),at=beat=>({clip:"strike",amp:1,beat});
+        const tip=RigDetail.point(rig,"lantern",[194,64],at(1));
+        check(Math.hypot(tip[0]-end[0],tip[1]-end[1])<.1,"Lantern missed the fixed G4 contact");
+        for(const beat of [0,.6,1,1.5,2]){
+          const base=RigDetail.point(rig,"belly",[60,188],at(beat));
+          check(Math.hypot(base[0]-60,base[1]-188)<.01,"Belly shifted at "+beat);
+        }
+        // The light runs down the rod into the gills, so each lamp peaks after the one before it.
+        const lit=["lamp","bead_1","bead","gill_2","gill_1","gill"].map(k=>[...Array(98).keys()].map(i=>i/100).find(b=>RigDetail.swell(rig,k,at(b))>1.15));
+        check(lit.every((b,i)=>b&&(!i||b>lit[i-1])),"Light out of order "+lit);
+      }
       while(e.atk<e.wind-.08)advance(.02);
       check(G.hp===stats.maxHp,"Early contact");
       // Stepping back a hero length clears an ordinary blow but not the ram's rush.

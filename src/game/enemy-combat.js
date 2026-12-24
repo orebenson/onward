@@ -298,7 +298,7 @@ function beginAttack(e){
   if(e.haste){e.wind*=e.haste;e.hits=e.hits.map(h=>h*e.haste)}
   e.end=e.hits.at(-1)+e.p.recovery*e.tempo*(e.haste||1);
   if(e.rig==="root_ox")e.paws=0;
-  if(e.rig==="reed_hydra"||e.rig==="lantern_eel")e.restNeck=e.cycle%2?"reed_far":"reed_near";
+  if(e.rig==="reed_hydra")e.restNeck=e.cycle%2?"reed_far":"reed_near";
   if(e.rig==="orc_warchief"&&e.hits.length>1)e.restNeck="grip"; // the enraged double cut
   if(e.rig==="bell_knight")e.chimes=0;
   // G3 tells. The bud is open for the whole windup, the feint deals nothing, the shield drops before the bash.
@@ -512,6 +512,11 @@ function fieldPoint(e,key){
   const [x,y]=rigPt(e.rig,key),[gx,gy]=RIG.master.ground,k=foeScale(e);
   return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
 }
+// The same for a point carried by a joint, wherever the attack has moved it.
+function jointPoint(e,bone,at){
+  const [x,y]=RigDetail.point(RIG.chars[e.rig],bone,at,{...actPose(e),clip:"strike",t:G.t+e.seed}),[gx,gy]=RIG.master.ground,k=foeScale(e);
+  return {x:e.x+e.ko+(e.step||0)-(x-gx)*k,y:GY+(y-gy)*k};
+}
 // How far from the hero a greater foe's strike still lands. A breath carries past its mark, and the ram's rush carries it a
 // body length past its stance, so stepping back alone does not clear it.
 function greaterReach(e){
@@ -532,7 +537,7 @@ function enemyContact(e,touched){
       G.fx.push({k:"breath",...fieldPoint(e,"mouth"),end,t:0});
       sfx("roar");
     }else if(e.rig==="lantern_eel"){
-      G.fx.push({k:"pulse",...fieldPoint(e,"lure"),end,t:0});sfx("roar");
+      G.fx.push({k:"pulse",...jointPoint(e,"gill_2",[110,65]),end,t:0});sfx("roar");
     }else{
       impact(end.x,end.y,2);
       sfx(e.rig==="quarry_guard"||e.rig==="bronze_herald"?"slam":"swing");
@@ -636,7 +641,7 @@ function updateEnemy(e,dt,scroll,front){
       G.fx.push({k:"coil",...b,r:(h.y-t.y)*.5/e.coils,t:0,life:.3});floatText(b.x,b.y-40,"COIL","#ff9ec4");sfx("rattle");
     }
     if(e.rig==="lantern_eel"&&!e.flashed&&e.atk>=e.wind*.6){
-      e.flashed=true;const l=fieldPoint(e,"lure");
+      e.flashed=true;const l=jointPoint(e,"lantern",[194,37]);
       G.fx.push({k:"flash",...l,t:0});floatText(l.x,l.y-40,"FLASH","#ffe066");sfx("bell");
     }
     if(e.rig==="astral_ram"&&!e.lowered&&e.atk>=e.wind*.3){
@@ -651,9 +656,7 @@ function updateEnemy(e,dt,scroll,front){
     if(e.rig==="bell_knight"&&e.chimes<2&&e.atk>=e.wind*(.15+.38*e.chimes)){
       e.chimes++;sfx("bell");
       // Follow the clapper through both sides of the swing, including a turn of the helm.
-      const [cx,cy]=RigDetail.point(RIG.chars[e.rig],"clapper",[117,88],{...actPose(e),clip:"strike",t:G.t+e.seed});
-      const [gx,gy]=RIG.master.ground,k=foeScale(e);
-      G.fx.push({k:"chime",x:e.x+e.ko+(e.step||0)-(cx-gx)*k,y:GY+(cy-gy)*k,t:0});
+      G.fx.push({k:"chime",...jointPoint(e,"clapper",[117,88]),t:0});
     }
     while(e.hit<e.hits.length&&e.atk>=e.hits[e.hit]){
       // Melee damage lands when the weapon tip or limb touches the hero (owner, 2026-12-19); it waits up to CONTACT_WAIT
