@@ -1,0 +1,208 @@
+{
+  "source": "a6fc57852e88aa97eb2d87e6ca3a832f7df4cae12b881e72d5dba34c0427e96e",
+  "framing": {
+    "scale": 1,
+    "height": 24,
+    "chapter": "L1",
+    "points": {
+      "body": [
+        9.2,
+        5.2,
+        211.8,
+        189.8
+      ],
+      "bar": [
+        110.5,
+        5.2
+      ],
+      "hit": [
+        211.8,
+        97.5
+      ],
+      "core": [
+        110.5,
+        97.5
+      ],
+      "feet": [
+        43.2,
+        194.8,
+        189.8
+      ],
+      "low": [
+        194.5,
+        188
+      ],
+      "ankle": [
+        191,
+        184
+      ],
+      "knee": [
+        164,
+        130
+      ]
+    },
+    "phases": [
+      [
+        "ankle",
+        [],
+        {}
+      ],
+      [
+        "knee",
+        [],
+        {
+          "knee": "knee_hot"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "0bcb6515d9bdf93c29f66ac853a0ad6894b26ec5f20522846510dc4db960a1e3",
+      "result": "pass",
+      "notes": "A horned bull engine on splayed blocks, with two stacks behind and a raised hammer ahead of the jaw. Gaps show under the belly and hammer."
+    },
+    "greyscale": {
+      "render": "ecd5754cb0ba76cb2f95586823884197250e7815866783a4b3725ca587dfd70e",
+      "result": "pass",
+      "notes": "The pale gauge, bright horns and steam stand out from the darker boiler and far limbs."
+    },
+    "full": {
+      "render": "bd39e1c0e3a063e2bf1e028c0b171d7f69182fc028bc3c89fc5112e21275f367",
+      "result": "pass",
+      "notes": "Boiler hoops, shoulder drum, piston rods, brass collars and slab hammers read as separate joined pieces."
+    },
+    "phone": {
+      "render": "dd1c059c1fe7734494432748bb95553bb710ceee5329f10dc3b6f5aebcd6ee16",
+      "result": "pass",
+      "notes": "Gold horns, red shoulder shield, gauge and both hammers stay clear at phone size."
+    },
+    "before-after": {
+      "render": "7b2b120f59c51d86ebcb8c31718c1882841b27677e2c109acd8cc33ad18dfa35",
+      "result": "pass",
+      "notes": "A squat robot torso with loose fists becomes a four-limbed locomotive bull with visible pistons, hoses and a valve."
+    },
+    "phase-1": {
+      "render": "5f98fae5eca8948a10b36fdf32fbffbea06b87005951f2f770d75b9eb3f72666",
+      "result": "pass",
+      "notes": "A bolted brass ankle hub sits over a ridged sole with a red sloped toe plate and steel rods above."
+    },
+    "phase-2": {
+      "render": "cf49261d3362d856e16ff32af43017070dcc0c5900832696b7e1fff3231cdf6d",
+      "result": "pass",
+      "notes": "The filed red knee cap opens on a glowing splined axle beside steam, braided hose and machined rod."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "Two swept horns over a blunt locomotive muzzle"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Twin smoke stacks rising from the back"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Rod slides out of a banded sleeve into the hammer block"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Hose bends from the boiler to the seized knee"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Shin rods run through a sleeve into the bolted ankle hub"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Dark far hammer sits behind the jaw and knee"
+        },
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Shoulder drum overlaps the boiler hoops and near arm"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-2",
+          "cell": "C2",
+          "what": "Hot orange axle glows inside filed red iron"
+        },
+        {
+          "view": "phase-1",
+          "cell": "B3",
+          "what": "Yellow brass hub with pale steel bolt heads"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "B3",
+          "what": "Ankle hub fills the upper right above the flat sole"
+        },
+        {
+          "view": "phase-2",
+          "cell": "B2",
+          "what": "Split knee cap above its glowing slot"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "Gold horns and burning eye"
+        },
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "White gauge on a red shield"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B1",
+          "what": "A pressure gauge on a red shoulder shield replaces a plain grey block"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Piston rod and stacked hammer slab replace a loose square fist"
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ Open every image before writing the notes. They hold what you saw, never the fig
 Set CHROMIUM when Playwright has no browser of its own.
 """
 import json, os, subprocess, sys
+from importlib.util import find_spec
 from pathlib import Path
 
 if len(sys.argv) < 3:
@@ -37,6 +38,8 @@ env = dict(os.environ)
 if not env.get('CHROMIUM') and Path('/opt/pw-browsers/chromium').exists():
     env['CHROMIUM'] = '/opt/pw-browsers/chromium'  # where cloud containers keep it
 if source.exists():
+    if not find_spec('playwright'):
+        raise SystemExit('Python Playwright is missing. Run: pip install --target <scratch>/py playwright, then set PYTHONPATH=<scratch>/py')
     subprocess.run([sys.executable, source], check=True, env=env)
 subprocess.run([sys.executable, '-W', 'ignore', 'tools/assemble.py', '--inspect-large', id, folder], check=True)
 for name, view in json.loads((out/'report.json').read_text())['views'].items():

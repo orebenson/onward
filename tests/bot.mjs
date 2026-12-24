@@ -4581,6 +4581,46 @@ async function idolTide(){
   return {gaps,ground};
 }
 
+async function ironPistons(){
+  const {check}=bot,rig=RIG.chars.iron_behemoth;
+  const e=makeEnemy(true,"iron_behemoth");
+  Object.assign(G,{dist:25500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,rig.colossal);
+  const drawn=(t,b,at)=>RigDetail.point(rig,b,at,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+  // Each base has its own two bottom corners, so a tilt or a missed lane shows.
+  const bases={boot:[153,209],hammer_near:[88,136],hammer_far:[181,229]},floor=b=>b==="hammer_far"?129:188;
+  const step=()=>{updateEnemy(e,1/30,0,null);heroCombat(null,1/30);bot.draw?.()??render()};
+  for(const phase of [1,2]){
+    if(phase===2){e.hp=.5*e.maxHp;updateColossal(e)}
+    beginAttack(e);
+    check(e.warnings.join()===(phase===1?"PISTON STOMP":"HAMMER,TWIN HAMMER"),"Warnings "+e.warnings);
+    const blows=phase===1?["boot"]:["hammer_far","hammer_near"],lane=phase===1?188:134,target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+    for(const [n,b] of blows.entries()){
+      const t=e.hits[n],ends=bases[b].map(x=>drawn(t,b,[x,floor(b)])),from=e.hits[n-1]||0;
+      check(ends.every(p=>Math.abs(p[1]-lane)<.05),"Blow not flat on its lane "+b+ends);
+      const x=phase===1?drawn(t,b,rig.points.ankle)[0]:(ends[0][0]+ends[1][0])/2;
+      check(Math.abs(x-target)<2.5,"Blow off the hero "+[b,x,target]);
+      check(drawn(from+(t-from)*.85,b,[bases[b][0],floor(b)])[1]<lane-15,"Never lifted "+b);
+    }
+    // One hammer is home while the other is still raised, and everything returns after recovery.
+    if(phase===2){const t=e.hits[0]+(e.hits[1]-e.hits[0])*.7,[x,y]=drawn(t,"hammer_far",[205,129]);
+      check(Math.hypot(x-205,y-129)<8,"Far hammer did not recoil alone "+[x,y])}
+    for(const b in bases)for(const x of bases[b]){const p=drawn(e.end,b,[x,floor(b)]);
+      check(Math.hypot(p[0]-x,p[1]-floor(b))<.05,"Slid after recovery "+b)}
+    for(let t=0;t<=e.end;t+=.05)for(const b of phase===1?["hammer_near"]:["boot"])for(const x of bases[b])
+      check(Math.abs(drawn(t,b,[x,188])[1]-188)<.05,"Resting base left the road "+b);
+    for(let n=0;n<e.hits.length;n++){
+      while(e.atk<e.hits[n]-.12)step();
+      const ready=G.dodgeT<=-DODGE_REST;dodgeTap();check(ready&&G.hs==="dodge","Dodge not ready "+n);
+      const hp=G.hp;while(e.hit<=n)step();check(G.hp===hp,"Beat landed through a dodge");
+    }
+    while(e.atk)step();
+  }
+  beginAttack(e);while(!e.hit)step();
+  check(G.hp<stats.maxHp,"Hammer missed an idle hero");
+  return {phases:2};
+}
+
 async function moonEclipse(){
   const {check}=bot;
   const e=makeEnemy(true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
@@ -6115,6 +6155,7 @@ const cases = {
   royalGuard,
   worldFour,
   idolTide,
+  ironPistons,
   golemArcs,
   kingWeapons,
   kingSets,
