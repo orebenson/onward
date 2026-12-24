@@ -5,6 +5,7 @@ repo=$(git remote get-url origin | sed -E 's#.*[:/]([^/]+/[^/]+)$#\1#; s#\.git$#
 branch=$(git branch --show-current)
 git fetch -q origin
 [ "$(git rev-parse HEAD)" = "$(git rev-parse "origin/$branch")" ] || { echo "Push $branch first."; exit 1; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Commit or discard local changes first."; git status --short; exit 1; }
 git merge-base --is-ancestor origin/main HEAD || { echo "Run tools/merge_main.py first."; exit 1; }
 n=$(gh api "repos/$repo/pulls" -f title="$1" -f head="$branch" -f base=main -f body="$2" -q .number)
 echo "PR #$n"
