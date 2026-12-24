@@ -49,7 +49,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 32 | Salt Imp | Pass | Level support |
 | 33 | Skeleton Guard | Pass | Level support |
 | 34 | Sun Knight | Pass | Level support |
-| 35 | Thorn Elder | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
+| 35 | Thorn Elder | Pass | Repaired in ART-80: six level root toes on the ground line, [phone proof](../../rig/reviews/art-80.png). The unchanged walk still rocks each foot. |
 | 36 | Thorn Sentinel | Pass | Level support |
 | 37 | Abyss Leviathan | Pass | Repaired in ART-67: level chest and tail pad, [phone proof](enemy-art.md#abyss-leviathan-art-67) |
 | 38 | Abyssal One | Pass | Fixed by the ART-30 rebuild |

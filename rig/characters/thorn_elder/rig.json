@@ -19,8 +19,8 @@
     "east": {
       "bone": "east",
       "size": [
-        96,
-        64
+        98,
+        67
       ],
       "anchor": [
         16,
@@ -31,11 +31,11 @@
     "west": {
       "bone": "west",
       "size": [
-        96,
-        64
+        98,
+        67
       ],
       "anchor": [
-        80,
+        82,
         18
       ],
       "rotation": 0

@@ -1,5 +1,5 @@
 {
-  "source": "8edc9c9683963d336fb1f26eea3bcbd5be372416cfea66059ce8270b0539371f",
+  "source": "c04ac78ceecfd42c02ce068ca56ad2fed0fbcfc686181801a02bfb8dc60582f9",
   "framing": {
     "scale": 5.2,
     "height": null,
@@ -45,29 +45,29 @@
   },
   "views": {
     "silhouette": {
-      "render": "0bf8bc2abf870c480e2d17f55eb06e7e89b061c13ff74aa46d06f3df99d17ece",
+      "render": "3030bb3b72d7b7980d369078b8edc9228701933d52688eeb0c25f23f77c481fc",
       "result": "pass",
-      "notes": "Two prongs of the crown rise above a split root arch and a forked hand."
+      "notes": "Two crown prongs and the forked hand rise above a root arch. Both root feet end in one straight edge with the open gap between them."
     },
     "greyscale": {
-      "render": "1c859b0877c20988845e87400309b8644ce1b16bd7eef1414515e3ea8e2a68d1",
+      "render": "79f9911fa999d9c1e60942549de647bbd7c2a755bf102b55480ca0e9ccde48c4",
       "result": "pass",
-      "notes": "Bright eye and seed stand apart from the dark recesses in the bark."
+      "notes": "The bright eye and seed stand apart from the dark bark recesses. A dark band under each toe marks the level sole."
     },
     "full": {
-      "render": "4d5cddee7c3f88e1e960e5874a669b2a367e93d666d2b6f9fb4310fce3e90a41",
+      "render": "991ac623ecac21b8338ef66c8a8dac9451a8534bd0249da79ae858124048e0cb",
       "result": "pass",
-      "notes": "Sap knots repeat from the spreading roots to the knuckles around the flower."
+      "notes": "Sap knots repeat from the roots to the knuckles around the flower. All six toes end square on the same line instead of curling up."
     },
     "phone": {
-      "render": "5829299bfb09d480fea20ca46010e1bef582e512c7f432b0a380e693eb2490f8",
+      "render": "21d8adeea388748d9efbde5f10b02908c2b2e613c75224334c8f980136cc0ec3",
       "result": "pass",
-      "notes": "The bright seed sits above the swept thorn with open space under the wrist."
+      "notes": "The bright seed sits above the swept thorn with open space under the wrist. The toes merge a little but both soles stay straight."
     },
     "before-after": {
-      "render": "31ed55bf8e240ee9c0e3738b6c6514223018abf8d5b235cdd37e6f0a69b943fd",
+      "render": "83a262176c4f7588909722c36d92d89560aed1314ebc1bfb6532c6367918bdb8",
       "result": "pass",
-      "notes": "Split toes replace boots and a forked bud replaces the separate short lance."
+      "notes": "Flat split toes replace the donor boots and a forked bud replaces its short lance."
     }
   },
   "tests": {
@@ -82,7 +82,7 @@
         {
           "view": "silhouette",
           "cell": "A3",
-          "what": "Pointed buttresses fan out under the trunk instead of square boots."
+          "what": "Buttresses fan out under the trunk onto a level edge instead of square boots."
         }
       ]
     },
@@ -122,7 +122,7 @@
         {
           "view": "full",
           "cell": "A3",
-          "what": "Split bark follows each load bearing root to a dark pointed tip."
+          "what": "Split bark follows each load bearing root down to a dark flat sole."
         },
         {
           "view": "full",
@@ -162,7 +162,7 @@
         {
           "view": "phone",
           "cell": "A3",
-          "what": "Individual split toes and recessed knots replace the plain boot."
+          "what": "Individual split toes with level soles and recessed knots replace the plain boot."
         }
       ]
     }

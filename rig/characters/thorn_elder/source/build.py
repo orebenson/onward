@@ -1,5 +1,5 @@
 """Run with python source/build.py from thorn_elder. Set CHROMIUM for system Chrome."""
-import json, subprocess, sys, tempfile
+import json, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 root = Path(__file__).resolve().parents[3]
@@ -19,9 +19,12 @@ def joint(name,x,y,parent=None):
     parts.append(p)
     return p
 
-def limb(p,path,width,pal=oak):
-    p.cel(tube(path,width),pal,s=5,h=2.5,ink=3)
-    p.fill(tube(path,[1,4,1],False),pal[0])
+def limb(p,path,width,pal=oak,floor=None):
+    d=tube(path,width)
+    # Press the outline flat so its ink ends on the ground line at y 190.
+    if floor: d=re.sub(r'(\S+) (\d+\.\d+)',lambda m:f'{m[1]} {min(float(m[2]),floor):.2f}',d)
+    p.cel(d,pal,s=5,h=2.5,ink=3)
+    p.fill(tube(path[:3] if floor else path,[1,4,1],False),pal[0])
 
 def knot(p,x,y,r):
     p.cel(ell(x,y,r,r*1.25,25),sap,ink=2)
@@ -37,7 +40,7 @@ for side,d,x in [('east',1,110),('west',-1,78)]:
     p=joint(side,x,141)
     for i in range(3):
         a=x+d*(59-i*22)
-        limb(p,[(x,139),(a-12*d,156),(a,175),(a+d*17,182)],[29,25,18,4])
+        limb(p,[(x,139),(a-12*d,156),(a,176),(a+d*17,189)],[29,25,20,8],floor=188.5)
         leaf(p,[(x,142),(a-15*d,158),(a+4*d,177)],11,sap,ink=2)
         knot(p,a-10*d,163,4)
     spray(p,x+d*31,157,d)

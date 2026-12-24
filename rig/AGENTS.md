@@ -121,9 +121,10 @@ Most of the cost of ART-03 to 05 was a large context carried through many small 
 
 Every new or reworked enemy and boss owes [flat-bottom proof](../docs/plans/flat-bottoms.md#rework-proof), checked by eye. No automated check is trusted: [ART-76 measured one](../docs/plans/flat-bottoms.md#planted-span-check--art-76) and it cannot tell a pad from a tangent, slope or lifted foot.
 
-1. From the repository root, run `node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] --baseline`. The cyan line lies just under the ground. Add the full reveal where focus hides the base.
-2. In every frame, enlarge the base and follow each planted foot, root, coil or pad. For a flyer, compare its lower silhouette with the line, which stays parallel at hover height. Ignore weapons and shadows.
-3. Pass each support only if a straight span runs along the line with no daylight under it. Rounded corners and 1 px of raster steps are fine.
+1. After a redraw, save the design record (`python tools/draft.py <id> <folder> --record notes.json`) and assemble before capturing, or old sizes mix with new art.
+2. From the repository root, run `node rig/tools/capture.mjs <id> <out.png> [metres] [--boss] --proof`. It shows idle, preparation, impact and recovery with the full body, a cyan line just under the ground and each base enlarged below.
+3. In every frame, follow each planted foot, root, coil or pad. For a flyer, compare its lower silhouette with the line, which stays parallel at hover height. Ignore weapons and shadows.
+4. Pass each support only if a straight span runs along the line with no daylight under it. Rounded corners and 1 px of raster steps are fine.
 
 ![Passing and failing bases](../docs/plans/flat-examples.png)
 
