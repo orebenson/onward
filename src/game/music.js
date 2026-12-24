@@ -135,11 +135,12 @@ function musicOut(){
   return musicGain;
 }
 // Dips the music for a moment under the loudest sound effects, which leave too little headroom for a boss theme on top.
+// The dip takes 1 ms because a slam or crit can peak 2 ms after it starts.
 const DUCK=new Set(["slam","roar","crit"]);
 function musicDuck(){
   if(!duckGain||MUS.ac!==AC)return;
   const t=AC.currentTime,g=duckGain.gain;
-  g.cancelScheduledValues(t);g.setTargetAtTime(.2,t,.004);g.setTargetAtTime(1,t+.25,.15);
+  g.cancelScheduledValues(t);g.setTargetAtTime(.2,t,.001);g.setTargetAtTime(1,t+.25,.15);
 }
 const mPlay=(ev,t)=>INSTRUMENTS[ev.inst](ev.freq,t,ev.dur*60/ev.bpm,ev.vol,ev);
 // Fades out every note already playing or queued; new notes go to a fresh mixer. The reverb rings on.

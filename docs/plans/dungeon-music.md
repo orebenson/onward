@@ -156,6 +156,7 @@ Scheduling includes making the reverb once per clip, about 20 ms. In play that h
 - Music alone peaks at 0.38 at most.
 - The effects alone already pass full scale in 22 of the 84, up to 1.09, when a slam, a hurt and a heartbeat meet.
 - Music adds at most 0.05 to the peak. It tips 4 more timings over, up to 1.02, all from effects at 0.97 or more. Without the dip it was 13, up to 1.10. `musicRender` fails if music adds 0.06 or more to a clipping mix.
+- BUG-43: with 43 bosses the timings shifted and music added up to 0.10, because the dip (4 ms) was slower than the peak of a slam or critical hit (about 2 ms). At 1 ms it adds at most 0.04 over the 86 timings. The effects alone still pass full scale in 23 of them, up to 1.09.
 
 **For MUS-05** · Is the boss tune clear enough on a phone, and is the dip noticeable? If effects clip audibly, lowering the slam or the heartbeat is a sound effect change and needs its own ticket. `MUSIC_CLIPS` also saves one `<region>-whole-fight.wav` per region: boss 9 s, phase 2 8 s, final stand 8 s with its heartbeat, then the kill.
 
