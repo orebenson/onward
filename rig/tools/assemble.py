@@ -580,7 +580,7 @@ def build_view():
    i=next(n for n,l in enumerate(game) if l.startswith(start));j=next(n for n in range(i,len(game)) if stop(game[n]))
    return '\n'.join(game[i:j+1])
   # The studio's player-stats panel reuses the game's table and calc() so numbers match the game.
-  stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',lambda l:l=='}')
+  stats=span('const STATS=[',lambda l:l.startswith('if(Object.keys(STAT)'))+'\n'+span('const taper=',lambda l:l.startswith('const taper='))+'\n'+span('function calc(){',lambda l:l=='}')
   scales=span('const HORRORS=',lambda l:l=='}')+'\n'+span('function enemyScale(',lambda l:l=='}')+'\n'+span('const REGIONS=',lambda l:l.startswith('function practiceAt('))
   # Keep the move player on the campaign's casting and impact code (the studio re-cuts these spans live; see view.html).
   moves='\n'.join([span('const foeScale=',lambda l:l.startswith('const RANK=')),

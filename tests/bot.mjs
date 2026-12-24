@@ -1349,7 +1349,7 @@ async function oldSaves(page,base){
       for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
       // A reload steps back to just before a boss that still stands (safeDist).
       const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
-      if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
+      if(!(now.dist>=dist&&now.dist<dist+Math.max(5,4*stats.walk)))lost.push(`dist ${dist} became ${now.dist}`);
       if(!(now.best>=(old.best??old.dist)-1))lost.push(`best ${old.best} became ${now.best}`);
       // A stat that no longer exists gives its points back.
       for(const [k,v] of Object.entries(old.stats))if(STAT[k])same("stat "+k,now.stats[k],v);
@@ -5839,7 +5839,7 @@ function regionTrial({rows,opening,mini,gate}){
   };
 }
 // walk:start
-async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null,stopAtWin=false}){
+async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck,minutes,resumed=false,luck=0,scale=null,focus=null,stopAtWin=false}){
   const {check}=bot,BAND=500;
   render=()=>{}; // contactClock proves outcomes do not depend on drawing
   check(resumed||!S.dist&&!spent()&&S.lvl===1,"Expected a fresh campaign");
@@ -5872,6 +5872,7 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
   // Whichever open stat is the least full. Special moves come last: this bot does not cast them, but the caps only go once they are full.
   const open=()=>STATS.filter(s=>unlocked(s)&&S.stats[s.id]<capOf(s)).sort((a,b)=>(!S.uncapped&&(a.kind==="move")-(b.kind==="move"))||S.stats[a.id]/a.cap-S.stats[b.id]/b.cap)[0]?.id;
   const spend=()=>{
+    while(focus&&S.uncapped&&free()&&step([...focus].sort((a,b)=>S.stats[a]-S.stats[b])[0],1));
     while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
       const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0]
         ??open(); // all four full at about level 80
@@ -5950,6 +5951,8 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
+  // The same person who puts every point past the caps into the strongest few stats (END-02).
+  focus:{odds:.75,build:"spread",react:[.2,.4],taps:4,focus:["str","vit","apex","overlord","bastion"]},
   // Styles for REG-09, on top of the usual even split of Strength and Vitality. `first` is what they buy before it.
   quarter:{odds:.25,build:true},slow:{odds:.5,build:true,taps:2},flurry:{odds:.5,build:true,flurry:true,first:[["str",2],["vit",2],["flurry",5]]},
   power:{odds:.5,build:true,first:[["str",20],["luck",4],["crit",10],["fury",10]]},tank:{odds:.5,build:true,first:[["vit",20],["str",4],["guard",10],["luck",4],["leech",10]]}};

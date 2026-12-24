@@ -108,8 +108,6 @@ const xpNeed=l=>l===1?9:Math.floor(12*Math.pow(l,1.25));
 
 // Rises one for one to `knee`, then ever slower towards `limit`, which it never reaches. Each point keeps helping: it cuts what is left.
 const taper=(x,knee,limit=1)=>{const u=(x-knee)/(limit-knee);return u>0?limit-(limit-knee)/(1+u):x};
-// Each Strength or Vitality level multiplies up to its cap. Beyond it a level adds what the last one did, or 50 points would be worth x18.
-const grow=(rate,v,cap)=>(1+rate)**Math.min(v,cap)*(1+rate*Math.max(0,v-cap));
 const moveLvl=id=>S.stats[id]||0;
 function calc(){
   const t={},moves={};
@@ -128,9 +126,11 @@ function calc(){
   t.dmg=(t.dmg||0)+STAT.str.fx.dmg*(str-S.stats.str);
   const g=k=>t[k]||0,L=S.lvl-1,lv=1+.04*Math.min(L,50)+.015*Math.max(0,L-50),soft=p=>p/(1+p/4),
     limit=(k,cap)=>S.uncapped?taper(g(k),cap):clamp(g(k),0,cap); // the old caps are where the diminishing returns begin
+  // Past the caps a Strength or Vitality level adds its flat share only: compounding on, 50 points would be worth x18.
+  // XP bends too, or more levels would buy more XP and the levels would run away.
   return{
-    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*grow(.06,str,STAT.str.cap)),
-    maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*grow(.05,S.stats.vit,STAT.vit.cap)),
+    dmg:Math.round((5+g("dmg"))*(1+soft(g("dmgP")))*(1+g("dmgX"))*lv*Math.pow(1.06,Math.min(str,STAT.str.cap))),
+    maxHp:Math.round((40+g("hp"))*(1+soft(g("hpP")))*(1+g("hpX"))*lv*Math.pow(1.05,Math.min(S.stats.vit,STAT.vit.cap))),
     fin:g("fin"),rhy:g("rhy"),tempo:g("tempo"),fill:taper(g("fill"),.5), // a finisher's skip is cooldown reduction too
     atkInt:0.28, // seconds one plain swing plays. No stat changes it; weapon, armour and Chill intervals multiply it
     crit:limit("crit",.75),
@@ -139,8 +139,8 @@ function calc(){
     leech:g("leech"),
     regen:0.01+g("regen"),
     walk:1+taper(g("walk"),2,4), // the road must stay playable, so the pace never passes x5,
-    xp:(1+g("xp"))*(1+g("xpX")),
-    boss:g("boss"),elite:g("elite"),pierce:g("pierce"),bossXp:g("bossXp"),bossGuard:limit("bossGuard",.5),moveX:g("moveX"),
+    xp:(1+taper(g("xp"),2.5,5))*(1+taper(g("xpX"),1.5,3)),
+    boss:g("boss"),elite:g("elite"),pierce:g("pierce"),bossXp:taper(g("bossXp"),2.5,5),bossGuard:limit("bossGuard",.5),moveX:g("moveX"),
     moveCooldown:3*(1-limit("move",.5)),
     moves,
   };

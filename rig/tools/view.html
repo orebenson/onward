@@ -672,7 +672,7 @@ let studioGamePaths=[]
   const game=scripts.join('\n').split(/\r?\n/)
   const span=(start,stop)=>{const i=game.findIndex(l=>l.startsWith(start));if(i<0)throw new Error('missing '+start)
    const j=game.findIndex((l,n)=>n>=i&&stop(l));if(j<0)throw new Error('unterminated '+start);return game.slice(i,j+1).join('\n')}
-  code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('function calc(){',l=>l==='}'),
+  code={stats:span('const STATS=[',l=>l.startsWith('if(Object.keys(STAT)'))+'\n'+span('const taper=',l=>l.startsWith('const taper='))+'\n'+span('function calc(){',l=>l==='}'),
    scales:span('const HORRORS=',l=>l==='}')+'\n'+span('function enemyScale(',l=>l==='}')+'\n'+span('const REGIONS=',l=>l.startsWith('function practiceAt(')),
    moves:[span('const foeScale=',l=>l.startsWith('const RANK=')),span('const DASH=',l=>l.startsWith('// A finisher checks')),
     span('function slash(',l=>l==='}'),span('const MOVES=',l=>l.endsWith('}};')),span('const METEOR_WINDUP=',l=>l==='}'),
