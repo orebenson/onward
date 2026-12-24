@@ -232,6 +232,9 @@ function chapterRow(at){
 }
 // World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). W5 is meant to stop a hero who never dodges (owner, BUG-37). They keep this on the endless road.
 const WORLD_TUNE={W1:[.5,6],W2:[.8,6],W3:[.39,7.15],W4:[.3,9.1],W5:[.62,16.8],W9:[.68,48.4]};
+// Every damage stat multiplies the others, so a hero with full stats killed World bosses in 1 to 3 s (BUG-44). A blow above this share of
+// a World boss's max HP is bent: [share, power]. Health would do it too, but it would stop the heroes who already need 10 to 40 s.
+const WORLD_HIDE=[.02,.4];
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
 const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins
 // Fixed [health, damage, XP] of a type at a distance. kind is "boss", "large" or nothing.

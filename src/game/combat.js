@@ -175,6 +175,7 @@ function heroHit(tgt,i){
   if(tgt.armor&&!tgt.guarding){armoured=tgt.armor>dmg*.3;dmg=Math.max(Math.round(dmg*.2),dmg-tgt.armor)} // armour never takes more than 80%
   const pw=(fin?1:.55)*dmg/(stats.dmg*TAP_DMG); // shake, flash and knockback scale with the damage dealt
   if(tgt.plate>0)dmg=plateHit(tgt,dmg,(weapon?.plate??1)+(S.look.armour==="worldbreaker"?.3:0));
+  dmg=worldHide(tgt,dmg);
   tgt.hp-=dmg;
   // Dawn Shield turns a share of dealt damage into guard, never into HP.
   if(G.dawn)G.dawn.guard=Math.min(G.dawn.cap,G.dawn.guard+dmg*G.dawn.rate);
@@ -271,6 +272,11 @@ function choirPulse(){
   choir.t=.6;if(--choir.left<=0)G.choir=null;
 }
 const healGain=()=>S.look.armour==="mosswing"?1.25:S.look.armour==="undying_king"&&G.hp<stats.maxHp*.35?1.5:1;
+// What a blow does to a World boss: untouched up to a share of its max HP, then rising ever slower, so more damage always helps.
+function worldHide(e,d){
+  const most=e.maxHp*WORLD_HIDE[0];
+  return e.boss&&worldBoss(e.p)&&d>most?Math.round(most*(d/most)**WORLD_HIDE[1]):d;
+}
 function plateHit(e,d,wear=1){
   e.plate-=Math.round(d*wear);
   if(e.plate<=0){
@@ -440,15 +446,15 @@ function fireMove(id,L,landing=false){
   const targets=M.a?alive:front?[front]:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?Math.min(L,STAT[id].cap)>>1:0); // arcs: a fixed count that ranks never extend
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
-    e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
-    if(M.returnTime&&e.hp>0)(e.afterHits??=[]).push({left:M.returnTime,damage:d});
+    const dealt=worldHide(e,e.plate>0?plateHit(e,d,M.wear):d);e.hp-=dealt;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
+    if(M.returnTime&&e.hp>0)(e.afterHits??=[]).push({left:M.returnTime,damage:worldHide(e,d)});
     const part=partImpact(e),ix=part?.x??e.x,iy=part?.y??GY-45*Math.min(e.size,1.6);
     if(i===0&&(id==="meteor"||id==="storm")){
       if(id==="meteor")hitstop(.09);
       impactFrame(id,ix,iy);
     }
-    impact(ix,iy,1.4);floatText(ix,(part?iy-12:GY-60*e.size)-i*8,d,crit?"#ffd95a":"#ff9a3a",true);
-    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+d*healGain());
+    impact(ix,iy,1.4);floatText(ix,(part?iy-12:GY-60*e.size)-i*8,dealt,crit?"#ffd95a":"#ff9a3a",true);
+    if(M.heal&&!M.hp)G.hp=Math.min(stats.maxHp,G.hp+dealt*healGain());
     if(e.hp<=0)killEnemy(e)},i*90);
 }
 // Foes pay more the more road the hero walked to reach them, or a short weapon, which meets fewer foes per km, falls far behind

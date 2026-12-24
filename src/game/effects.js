@@ -87,7 +87,7 @@ function advanceScene(dt){
   hitstop(.14);sfx("slam");impactFrame("storm",scene.x,scene.y);
   for(const e of targets){
     if(e.dead||G.dead||!G.enemies.includes(e))continue;
-    const damage=e.boss||e.elite||!Number.isFinite(e.hp)?scene.damage:e.hp;
+    const damage=worldHide(e,e.boss||e.elite||!Number.isFinite(e.hp)?scene.damage:e.hp);
     e.hp-=damage;e.hurt=.18;
     floatText(e.x,GY-70*e.size,damage,"#e9c3ff",true);
     if(e.hp<=0){e.consumed=true;killEnemy(e)}
