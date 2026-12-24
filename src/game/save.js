@@ -16,20 +16,29 @@ function chapterState(raw){
   const last=raw?.last;
   const at=raw?.pending;
   const marks=Number.isSafeInteger(raw?.marks)&&raw.marks>=0?raw.marks:0;
+  const endless=Number.isSafeInteger(raw?.endless)&&raw.endless>=0?raw.endless:0;
   const pickups=Array.isArray(raw?.pickups)?raw.pickups.filter(k=>typeof k==="string").slice(0,2):[];
   const finale=[1,2].includes(raw?.finale)?raw.finale:0; // 1: won, but its ending has not been read to the end. 2: read
-  return {cleared,marks,pickups,finale,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
+  return {cleared,endless,marks,pickups,finale,last:cleared&&Number.isSafeInteger(last)&&last>=OLD_CHAPTER_START&&last%500===0?last:0,pending:Number.isSafeInteger(at)&&at>=OLD_CHAPTER_START&&at%500===0?at:0};
 }
-// Ranks (owner, 2026-12-22): after the chapter the same road starts again from region 1, harder. `n` is the rank, `road` the metres
-// walked before it began and `slot` its own place in the chapter. dist, graves and pending all count from the rank's start, so a
-// later release can lengthen the chapter without moving a hero to another rank or place. chapter.cleared never falls: it is the
-// furthest slot ever won, which opens milestones, so a boss added later still counts when first beaten in a rank.
-function rankState(raw){
-  const whole=v=>Number.isSafeInteger(v)&&v>=0?v:0,n=whole(raw?.n);
-  return n?{n,road:whole(raw.road),slot:Math.min(CHAPTER_SLOTS,whole(raw.slot))}:{n:0,road:0,slot:0};
-}
+// The endless road (owner, 2026-12-23): after the finale the chapter's fights return in order for good. `endless` counts the wins
+// there, and chapter.cleared stops at the last first meeting, so a boss added later is met before the loop goes on.
 function chapterProgress(){
-  return {cycle:S.rank.n,slot:S.rank.n?S.rank.slot:S.chapter.cleared};
+  const {cleared,endless}=S.chapter,n=chapterLength();
+  return cleared<n?{cycle:0,slot:cleared}:{cycle:1+Math.floor(endless/n),slot:endless%n};
+}
+// Until END-01 the road began again from 0 m in ranks, and `road` held the metres walked before that. Such a hero moves to the
+// same metre of the endless road, which is about as strong, and to the fight that belongs to its block.
+function leaveRank(j){
+  const whole=v=>Number.isSafeInteger(v)&&v>=0?v:0,c=j.chapter,road=whole(j.rank?.n)&&Math.floor(whole(j.rank.road)/500)*500;
+  delete j.rank;
+  if(!road)return;
+  j.dist=(+j.dist||0)+road;
+  for(const g of j.graves)g.dist+=road;
+  if(c.last)c.last+=road;
+  if(c.pending)c.pending+=road;
+  const next=c.pending||Math.max((Math.floor(j.dist/500)+1)*500,c.last+500);
+  if(c.cleared>=CHAPTER_SLOTS)c.endless=Math.max(0,(next-CHAPTER_START)/500-CHAPTER_SLOTS);
 }
 function beginChapterSlot(at){
   if(practice||resetting||S.chapter.pending||at<CHAPTER_START||at>G.dist||!Number.isSafeInteger(at)||at%500)return false;
@@ -44,7 +53,7 @@ function finishChapterSlot(at){
   if(!S.chapter.finale&&chapterEncounter(chapterProgress())==="W9")S.chapter.finale=1;
   S.chapter.last=at;
   S.chapter.pending=0;
-  if(S.rank.n)S.chapter.cleared=Math.max(S.chapter.cleared,++S.rank.slot);
+  if(chapterProgress().cycle)S.chapter.endless++;
   else S.chapter.cleared++;
   return true;
 }
@@ -58,7 +67,7 @@ function graveState(raw,own){
   }
   return out;
 }
-function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState(),rank:rankState(),graves:[],graveId:0,backup:{}}}
+function fresh(){return{lvl:1,xp:0,dist:0,stats:{},order:[],openingKills:0,look:{...RIG_DEFAULT},own:{},fresh:{},beast:{},chapter:chapterState(),graves:[],graveId:0,backup:{}}}
 // A save that cannot be read moves aside before the new hero's autosave overwrites it. An earlier copy is never replaced.
 function keepBroken(text){
   let key=KEY+"_broken",n=1;
@@ -70,8 +79,8 @@ function load(){let text=null;try{text=localStorage.getItem(KEY);const j=JSON.pa
   if(!j.beast||typeof j.beast!=="object")j.beast={};
   if(!j.own||typeof j.own!=="object"){j.own={};for(const[k,v]of Object.entries(j.look||{}))if(v)j.own[k+"|"+v]=1} // old saves keep what they wear
   j.chapter=chapterState(j.chapter);
-  j.rank=rankState(j.rank);
   j.graves=graveState(j.graves,j.own);
+  leaveRank(j);
   j.graveId=Math.max(Number.isSafeInteger(j.graveId)?j.graveId:0,0,...j.graves.map(g=>g.id)); // last id issued, never reused
   if(!j.backup||typeof j.backup!=="object")j.backup={}; // piece ids are checked against the manifest when it is worn
   return Object.assign(fresh(),j)}}catch(e){}

@@ -777,7 +777,7 @@ function drawEnemy(c,e,t,noBar,ink){
       const [x,y]=rigPt(e.rig,k),[bx,by]=RIG.chars[e.rig].bones[k];
       const center=toWorld.multiply(ctx.getTransform()).transformPoint(new DOMPoint(x-bx,y-by));
       bud.x=center.x;bud.y=center.y;
-    }:null,tint:e.tint,t:t+e.seed,pose:focused||joints||e.light&&e.atk?0:clip==="strike"?pose:undefined,style:e.style,
+    }:null,t:t+e.seed,pose:focused||joints||e.light&&e.atk?0:clip==="strike"?pose:undefined,style:e.style,
       filter:ink|| (focused&&reducedEffects?"none":e.hurt>.06?"brightness(0) invert(1)":e.hurt>0?"brightness(2.2)":e.p2&&e.boss?`sepia(.3) saturate(2) hue-rotate(-22deg) brightness(1.1) drop-shadow(0 0 ${7+3*Math.sin(G.t*6)}px #ff4a1a)`:e.phase===2&&!joints&&e.rig!=="frost_wyrm"?"saturate(1.65) brightness(1.16)":e.guarding?"brightness(1.2)":e.elite?"drop-shadow(0 0 5px #c58cff)":"none")});
   }
   c.restore();

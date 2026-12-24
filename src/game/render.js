@@ -176,7 +176,7 @@ function render(){
     c.restore();
   }
   c.globalAlpha=1;c.restore();
-  drawTurn(c);drawEnding(c);hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
+  drawEnding(c);hud(c);drawBossBar(c);drawBossIntro(c);drawKillFlash(c);
   // Screen-space text stays legible as the camera widens.
   for(const e of G.enemies){
     if(e.light&&e.atk&&!e.dead&&e.hit<e.hits.length){
@@ -194,18 +194,6 @@ function render(){
     c.strokeText(label,10,cueY);c.fillText(label,10,cueY);
     c.restore();
   }
-}
-// The screen goes dark over the jump back to region 1 and names the new rank.
-function drawTurn(c){
-  if(!G.turn)return;
-  const a=Math.min(1,G.turn/TURN_AT,(TURN_T-G.turn)/.6);
-  c.save();c.globalAlpha=clamp(a,0,1);c.fillStyle="#120c1c";c.fillRect(-VIEW_MARGIN,0,VIEW_W,H);
-  if(G.turn>=TURN_AT){
-    const r=rankOf();c.textAlign="center";
-    c.fillStyle=r.tint;c.font="400 34px 'Russo One',sans-serif";c.fillText(rankName().toUpperCase(),W/2,H*.42);
-    c.fillStyle="#fff";c.font="400 14px 'Russo One',sans-serif";c.fillText("The road begins again",W/2,H*.42+28);c.fillText(r.text,W/2,H*.42+50);
-  }
-  c.restore();
 }
 const ENDING=["The First Being lets the world go.","The seals are dark. No hand holds the road.","Dawn comes back to the same road,","and it still leads onward."];
 function drawEnding(c){
@@ -239,9 +227,9 @@ function hud(c){
     c.fillStyle="#fff";c.font="400 10px 'Russo One',sans-serif";c.fillText("L"+S.lvl,21,34.5)}
   const dx=W-8-MENU_W-8-dw;
   c.fillStyle="#000a";c.fillRect(dx,y,dw,h);
-  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(roadMetre())+" m",dx+dw/2,y+h/2+.5);
-  // The rank, then the active biome modifier, which stays readable after its toast.
-  const tags=[];if(S.rank.n&&!practice)tags.push([rankName(),rankOf().tint]);if(G.mod)tags.push([G.mod,"#9fdcff"]);
+  c.fillStyle="#fff";c.font="400 12px 'Russo One',sans-serif";c.fillText(practice?"Practice":Math.floor(G.dist)+" m",dx+dw/2,y+h/2+.5);
+  // The active biome modifier stays readable after its toast.
+  const tags=[];if(G.mod)tags.push([G.mod,"#9fdcff"]);
   tags.forEach(([name,col],i)=>{const t=name.toUpperCase();c.font="400 10px 'Russo One',sans-serif";const tw=c.measureText(t).width+10,ty=y+h+2+14*i;c.fillStyle="#000a";c.fillRect(dx+dw-tw,ty,tw,13);c.fillStyle=col;c.fillText(t,dx+dw-tw/2,ty+7)});
   if(practice){
     const label=enemyName(practice)+"  ·  NOT SAVED";
