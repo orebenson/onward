@@ -319,7 +319,7 @@ anatomy={
  'crown_sentinel':{'cape','boot_far','boot_near','arm_far','hips','breast','plate_far','vambrace_far','axe','grip_far','helm','visor','crest','arm','elbow','grip_near','lames','pauldron'},
  'bronze_herald':{'boot_far','boot_near','helm','breast','gauntlet','lance','crest','standard','elbow','strap_91','strap_111'},
  'reed_hydra':{'roots','reed_far','far1','far2','far3','far4','skull_far','jaw_far','sac_far','reed_near','near1','near2','skull_near','jaw_near','sac_near'},
- 'lantern_eel':{'reed_far','roots','reed_near','reeds'},
+ 'lantern_eel':{'belly','loop','neck','neck_1','neck_2','head','jaw','stalk','stalk_1','stalk_2','lantern','lamp','cap','bead','bead_1','gill','gill_1','gill_2','tail','tail_1','tail_2','fan','fan_1','fan_2','sail','sail_1','sail_2','sail_3','sail_4','sail_5','paddle','paddle_1','paddle_2'},
  'reef_widow':{'mantle','face','shoulder','wrist','hook','hip0','hip1','hip2','hip3','leg0','leg1','leg2','leg3'},
  'astral_ram':{'hind','fore','back','front','hind_hock','fore_hock','back_hock','front_hock','ear','tail','hump','head','neck','jaw','horn','far_horn','ruff'},
  'coil_archer':{'coils','torso','hood','bow','draw','elbow','fingers','upper','lower','arrow','cord_upper','cord_lower'},

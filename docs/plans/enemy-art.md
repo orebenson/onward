@@ -352,6 +352,12 @@ The idolTide scenario samples the live attack clock. The gem or the links land w
 
 `worldFour` now checks that each blow lands on the hero at its damage time, the sword stands flat, the boots stay planted and the limb returns to rest. Hit timing, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.
 
+## Lantern Eel (ART-16)
+
+[Phone sequence and flat-bottom proof](../../rig/reviews/art-16.png) · One spine doubles back over a planted belly and rises into an open neck with a clear, rayed sail. The lantern flashes at 60% of the wind-up. The light then runs down two beads into three gills, and the neck throws the lantern down on the damage beat. The gills fire the pulse. In defeat every lamp goes out.
+
+The abyssFoes scenario checks that the lantern's filament meets the unchanged strike point, that the belly never moves, and that each lamp lights after the one before it. Reach, timing and damage are unchanged. The eel now has one strike pose instead of two alternating heads, and its health bar sits higher to clear the rod. Frame cost was not measured.
+
 ## Living Mountain (ART-28)
 
 [Phone sequence](../../rig/reviews/art-28.png) · Phase one shows the hand itself peeled off the road, hung overhead and dropped as the slab. Phase two shows the folded strata parting under the root in the breakable fissure. Phase three shows two chin drops, the second starting lower. The last images show the hit flash, the giant settling into its own range and the base on a level line. The effects no longer draw loose slabs or rocks.

@@ -1,0 +1,166 @@
+{
+  "source": "64df1cbedf86f13b3b0a000009543498ca8af20178815a820ff530bb593df9c8",
+  "framing": {
+    "scale": 5.3,
+    "height": null,
+    "chapter": null,
+    "points": {
+      "body": [
+        4.2,
+        -5,
+        216,
+        188.8
+      ],
+      "bar": [
+        110.1,
+        -28
+      ],
+      "hit": [
+        155,
+        178
+      ],
+      "core": [
+        110.1,
+        91.9
+      ],
+      "strike": [
+        190,
+        184
+      ],
+      "look": [
+        137,
+        51
+      ]
+    },
+    "phases": []
+  },
+  "views": {
+    "silhouette": {
+      "render": "52e9429385efd05a8c0d0bc93696e9f898ba0c9edcb1fdf49a0067e880337666",
+      "result": "pass",
+      "notes": "Open neck loop, underslung jaw, overhead rod with a hanging lamp and a spiked sail. One head, where the old art had two."
+    },
+    "greyscale": {
+      "render": "904baec340b9fcc308e1f577017ce7655094c2064715f3ca1cfa7c600165b4f3",
+      "result": "pass",
+      "notes": "Pale belly strip and jaw lip separate from the banded flank. The gills and lantern are the brightest shapes after the teeth."
+    },
+    "full": {
+      "render": "25461de968afffc0c6935233af20a76c550a3c41ff24bffc8980561aeba75683",
+      "result": "pass",
+      "notes": "One spine doubles back over a planted belly and rises into an open C-shaped neck. Rayed sail behind, needle jaw in front, lantern hung ahead of the snout."
+    },
+    "phone": {
+      "render": "417742589cf4fa78f70cabc7923ece24d0f27b63e232827e63ca700e4d2fb001",
+      "result": "pass",
+      "notes": "The lantern, three lit gills, eye ring, needle teeth and flank chevrons all still read at 96 px."
+    },
+    "before-after": {
+      "render": "41cc2bd0a72df9e48895f5f73c7b66f512f1f04412ec02b16972361df673e1d5",
+      "result": "pass",
+      "notes": "The twin blue wedge heads and spiked bowl became one jointed eel with fins, gills, teeth and a lantern. Same height and footprint."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "The rod arches past the snout and hangs a lamp with three filaments. No other rig carries this shape."
+        },
+        {
+          "view": "silhouette",
+          "cell": "B2",
+          "what": "The neck is an open C with air between the throat and the body, where Dune Serpent is filled by its hood and coils."
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Three gill plates lap back from the cheek, each around a dark socket that holds a lamp."
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "The rod is jointed at two lit beads and a split bone cap grips the glass of the lantern."
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "The planted belly turns up at the right and the next length of spine laps over it, showing how the weight stacks."
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Clear webs and coral rays sit behind the neck, with bone knuckles where each ray roots."
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "The near paddle crosses in front of the spine, and the mouth recesses behind the lip and teeth."
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "C2",
+          "what": "Smooth folded muscle with sharp chevrons above plain, evenly cut belly plates."
+        },
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Thin clear webs with sagging edges between stiff tapering rays."
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "The lantern and its filaments are the striking surface, with the jointed rod leading back to the crown."
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A3",
+          "what": "The yellow lamp stands clear of the body on both grounds and points at the hero side."
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A2",
+          "what": "Gills, eye ring and crown plates where the old head was a flat blue wedge."
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Chevrons, belly plates and the paddle where the old body was two flat shapes."
+        }
+      ]
+    }
+  }
+}
