@@ -1,193 +1,193 @@
 {
- "source": "3d5e3735cc956c0a1bdbb07c368de414ed2af7af122c22f4ffdbed0131db12bb",
- "framing": {
-  "scale": 1,
-  "height": 32,
-  "chapter": "L3",
-  "points": {
-   "tail": [
-    225,
-    163
-   ],
-   "jaw": [
-    204,
-    90
-   ]
+  "source": "286bc7384b73d128e38a1bab21b0c4d3fe7de7a248af53108551529b6b831fae",
+  "framing": {
+    "scale": 1,
+    "height": 32,
+    "chapter": "L3",
+    "points": {
+      "tail": [
+        225,
+        163
+      ],
+      "jaw": [
+        204,
+        90
+      ]
+    },
+    "phases": [
+      [
+        "tail",
+        [],
+        {}
+      ],
+      [
+        "jaw",
+        [
+          "tail",
+          "tail_mid",
+          "tail_tip",
+          "fan_low",
+          "fan_top",
+          "fan_mid"
+        ],
+        {
+          "fan_mid": "fan_worn"
+        }
+      ]
+    ]
   },
-  "phases": [
-   [
-    "tail",
-    [],
-    {}
-   ],
-   [
-    "jaw",
-    [
-     "tail",
-     "tail_mid",
-     "tail_tip",
-     "fan_low",
-     "fan_top",
-     "fan_mid"
-    ],
-    {
-     "fan_mid": "fan_worn"
+  "views": {
+    "silhouette": {
+      "render": "883bbce1ba277a9274670483df22b3e32ce5c385f92c3421f837abf6fc44a751",
+      "result": "pass",
+      "notes": "A reared S neck with wedge spines arches over an open loop. The hooked jaw, stepped back spines and splayed fan stay readable in black, and the coil now sits on a long level base."
+    },
+    "greyscale": {
+      "render": "3602b477842b305fb56c249dd7d6f2bcc4bbe1d7716b8f229f32924c7a0ad509",
+      "result": "pass",
+      "notes": "Pale ringed belly, faceted scutes, dark rib gaps and the smooth brow separate by value alone. The eye sits in the darkest socket."
+    },
+    "full": {
+      "render": "1ca050cc5a79b6fae6ce3ceee507934a26481fbb72da486026d2c926e8296fc4",
+      "result": "pass",
+      "notes": "Coil, neck, head and fan overlap in clear layers. Dark ribs show between ice scutes, the pale belly runs level along the ground and the ivory jaw is split at the chin."
+    },
+    "phone": {
+      "render": "2a5f40cdad42743c0022ffe96ae23a5b081228a6d6962253dba12345f8c46581",
+      "result": "pass",
+      "notes": "The amber eye, ivory jaw, brow and fan survive at 96 px. The coil scutes are the busiest area and blend slightly near the fan root."
+    },
+    "before-after": {
+      "render": "4ca762a34fb56b57e7a5012bfce6d9b1164ccf044873fb17865bd96960d68bd3",
+      "result": "pass",
+      "notes": "The old art is one flat ribbon with a plain head and pointed tail. The new still adds ribs, scutes, belly rings, a brow, a lined mouth and a real fan."
+    },
+    "phase-1": {
+      "render": "b8176b287ccb7f0a611404df904c4b4bb8099ce2bf4d50203299b96cab699bdc",
+      "result": "pass",
+      "notes": "The tail fan fills the crop. Fractured blades carry dark ribs and bubbles, webs join them and ridged scutes grip the root."
+    },
+    "phase-2": {
+      "render": "10aa817bc28ae382dd4b478a45f989beec89e0ba327cf12f7e7318ee62cab9fc",
+      "result": "pass",
+      "notes": "The split jaw, fangs, tongue and iced lip scales fill the crop. Part of the eye shows at the upper right."
     }
-   ]
-  ]
- },
- "views": {
-  "silhouette": {
-   "render": "7f77228493449e3f6ce43be0f3c900ad46b7af6742e137276faf2e531dc60fb9",
-   "result": "pass",
-   "notes": "A reared S neck with wedge spines arches over an open loop. The hooked jaw, stepped back spines and splayed fan stay readable in black."
   },
-  "greyscale": {
-   "render": "058c1b99c6752a9e86ebb0f16b4a7d4613195453e1a945e0054416f69dffa966",
-   "result": "pass",
-   "notes": "Pale ringed belly, faceted scutes, dark rib gaps and the smooth brow separate by value alone. The eye sits in the darkest socket."
-  },
-  "full": {
-   "render": "7da438e30529d07389151efb1bf9f3a71022164f6d1bb490c0bf1fbc31de3c82",
-   "result": "pass",
-   "notes": "Coil, neck, head and fan overlap in clear layers. Dark ribs show between ice scutes and the ivory jaw is split at the chin."
-  },
-  "phone": {
-   "render": "67ece155c2ffacf758540bbde7d8aa26d126ec1a59f4fcfffd6c9d0079d7d4cc",
-   "result": "pass",
-   "notes": "The amber eye, ivory jaw, brow and fan survive at 96 px. The coil scutes are the busiest area and blend slightly near the fan root."
-  },
-  "before-after": {
-   "render": "c7f7064d6d5908e1d413f49733191b8447e4f5ba7001f3fb0e0e0c2be33eede5",
-   "result": "pass",
-   "notes": "The old art is one flat ribbon with a plain head and pointed tail. The new still adds ribs, scutes, belly rings, a brow, a lined mouth and a real fan."
-  },
-  "phase-1": {
-   "render": "09007a785385b2ec7e6ecd55816e9c8cf814031ff5b34fc3e7b3bc936b224eda",
-   "result": "pass",
-   "notes": "The tail fan fills the crop. Fractured blades carry dark ribs and bubbles, webs join them and ridged scutes grip the root."
-  },
-  "phase-2": {
-   "render": "10aa817bc28ae382dd4b478a45f989beec89e0ba327cf12f7e7318ee62cab9fc",
-   "result": "pass",
-   "notes": "The split jaw, fangs, tongue and iced lip scales fill the crop. Part of the eye shows at the upper right."
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "B2",
+          "what": "open loop between the arched neck and the coil; the donor is a solid block"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "long snout with a dropped hooked jaw instead of a flat wide face"
+        },
+        {
+          "view": "silhouette",
+          "cell": "C3",
+          "what": "splayed blade fan at the end of the coil instead of a pincer"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "iced skull laps the ivory jaw rails, with a recessed maw, tongue and gular pouch between them"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "faceted scutes lap the coil over dark recessed ribs, clasped by a bubbled ice buckle"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "ringed tail runs into scutes that grip separate blades, with teal web set behind them"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "A3",
+          "what": "brow shelf casts over the dark socket while the neck wedges recede behind the skull"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B2",
+          "what": "light belly rings sit in front of the dark ribbed coil interior"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "greyscale",
+          "cell": "C1",
+          "what": "hard faceted ice wedges with sharp value planes over soft rounded ribs"
+        },
+        {
+          "view": "greyscale",
+          "cell": "B3",
+          "what": "smooth ivory jaw rail with a worn split tip against the faceted cheek"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "B2",
+          "what": "ridged dark rib inside a fractured clear blade, leading from the scuted root to the striking tips"
+        },
+        {
+          "view": "phase-2",
+          "cell": "C2",
+          "what": "split ivory chin with exposed core, cracks and pits, hinged under the fanged upper jaw"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "amber eye and pale jaw point forward on both light and dark grounds"
+        },
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "fan blades spread towards the hero, clear of the head"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "brow, socket, tongue, separate teeth and jaw rails replace one flat head with a single tooth"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "scute rows, rib gaps, belly rings and buckle replace a flat coil with five strokes"
+        }
+      ]
+    }
   }
- },
- "tests": {
-  "identity": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "silhouette",
-     "cell": "B2",
-     "what": "open loop between the arched neck and the coil; the donor is a solid block"
-    },
-    {
-     "view": "silhouette",
-     "cell": "B3",
-     "what": "long snout with a dropped hooked jaw instead of a flat wide face"
-    },
-    {
-     "view": "silhouette",
-     "cell": "C3",
-     "what": "splayed blade fan at the end of the coil instead of a pincer"
-    }
-   ]
-  },
-  "construction": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "full",
-     "cell": "B3",
-     "what": "iced skull laps the ivory jaw rails, with a recessed maw, tongue and gular pouch between them"
-    },
-    {
-     "view": "full",
-     "cell": "C2",
-     "what": "faceted scutes lap the coil over dark recessed ribs, clasped by a bubbled ice buckle"
-    },
-    {
-     "view": "full",
-     "cell": "C3",
-     "what": "ringed tail runs into scutes that grip separate blades, with teal web set behind them"
-    }
-   ]
-  },
-  "depth": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "greyscale",
-     "cell": "A3",
-     "what": "brow shelf casts over the dark socket while the neck wedges recede behind the skull"
-    },
-    {
-     "view": "greyscale",
-     "cell": "B2",
-     "what": "light belly rings sit in front of the dark ribbed coil interior"
-    }
-   ]
-  },
-  "material": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "greyscale",
-     "cell": "C1",
-     "what": "hard faceted ice wedges with sharp value planes over soft rounded ribs"
-    },
-    {
-     "view": "greyscale",
-     "cell": "B3",
-     "what": "smooth ivory jaw rail with a worn split tip against the faceted cheek"
-    }
-   ]
-  },
-  "crop": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "phase-1",
-     "cell": "B2",
-     "what": "ridged dark rib inside a fractured clear blade, leading from the scuted root to the striking tips"
-    },
-    {
-     "view": "phase-2",
-     "cell": "C2",
-     "what": "split ivory chin with exposed core, cracks and pits, hinged under the fanged upper jaw"
-    }
-   ]
-  },
-  "readability": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "phone",
-     "cell": "B3",
-     "what": "amber eye and pale jaw point forward on both light and dark grounds"
-    },
-    {
-     "view": "phone",
-     "cell": "C3",
-     "what": "fan blades spread towards the hero, clear of the head"
-    }
-   ]
-  },
-  "gain": {
-   "result": "pass",
-   "examples": [
-    {
-     "view": "phone",
-     "cell": "B3",
-     "what": "brow, socket, tongue, separate teeth and jaw rails replace one flat head with a single tooth"
-    },
-    {
-     "view": "phone",
-     "cell": "C2",
-     "what": "scute rows, rib gaps, belly rings and buckle replace a flat coil with five strokes"
-    }
-   ]
-  }
- }
 }
