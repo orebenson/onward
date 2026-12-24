@@ -929,6 +929,20 @@ BUG-42 (2026-12-24, the agent's choice). The First Being now has 0.68 x health a
 - **Less health, more damage.** One ordinary blow kills `half` either way, so only fewer blows to dodge help it. The damage makes up for that against `person`. The cost is a finale of 8 seconds instead of 19 for `person`.
 - **Longer and softer does not work.** At 1.9 x health and 16.1 x damage `person` won 89% first time and `half` was stuck in 14 of 18 fights.
 
+BUG-45 (2026-12-24, the agent's choice). `person` stuck at Abyssal One because of the bot. The boss is unchanged. The same game and boss with four sets of saved 34.9 km heroes, 72 fights each. "Stuck" means lost 12 times in a row:
+
+| Heroes | Level | First-try wins, median | Stuck |
+|---|---|---|---|
+| `person` before END-02 | 457-538 | 47%, 2 | 0 |
+| `person` since END-02 | 436-462 | 1%, 7 | 16 |
+| `person`, bot corrected | 463-519 | 60%, 1 | 0, worst 9 |
+| `half`, bot corrected | 311-343 | 7%, 6 | 16 |
+
+- **Cause.** END-02 made the bot fill the stat with the smallest share of its cap instead of the fewest points. Titan and Reaper then waited at 9 of 10 while 20-point stats filled, so Bastion and Titan Slayer, which need them full, were still at 0 at level 460. It goes by points again until the caps are gone.
+- **`person` results from END-02 and BUG-44 are too pessimistic** up to the level that fills every stat, about 728. They were not run again.
+- **`half` did not change.** Heroes from before END-02 are stuck in 13 of 72 fights. BUG-42's 4 of 36 was a small sample.
+- **`gates.mjs` counted some wins as losses.** It stopped a run 100 m past the gate, but a boss can arrive later than that: 28 stuck `half` fights were really 16. It now allows 400 m.
+
 ### Regen in fights
 
 GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
