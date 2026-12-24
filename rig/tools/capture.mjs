@@ -58,10 +58,11 @@ async function capture(a) {
     b.fillStyle = "#0ff";b.fillRect(0, 180, 780, 1);b.fillStyle = "#fff";b.font = "14px sans-serif";b.fillText(label, 8, 16);bases.push(o.toDataURL());
   };
   const proof = (e, label) => {
-    const {p, focusY} = e;
-    if (p.chapter) {e.p = {...p, chapter: undefined};G.reveal = e;camera()}
+    const {p, focusY} = e, posed = stageJoints, joints = stageJoints(e);
+    if (p.chapter) {stageJoints = () => joints; // without its chapter a staged boss would fall back to its rest pose
+      e.p = {...p, chapter: undefined};G.reveal = e;camera()}
     e.hurt = 0;snap(label);base(e, label);
-    if (p.chapter) {Object.assign(e, {p, focusY});G.reveal = null;camera()}
+    if (p.chapter) {stageJoints = posed;Object.assign(e, {p, focusY});G.reveal = null;camera()}
   };
   const prove = (e, name) => {
     proof(e, name + "idle");beginAttack(e);

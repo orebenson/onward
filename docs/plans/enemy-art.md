@@ -499,3 +499,11 @@ A pale maker kneels behind one great hand. Its palm holds eight wedge seals: the
 [Phone sequence](../../rig/reviews/art-73.png) · Rest, the double cut, the walk, the kick and a hit, with each base enlarged beneath. The cyan line is the ground. Motion only: the art is untouched. The sword arm hangs from the breastplate and carries the hand and the runeblade, so he lifts the blade overhead for each cut instead of turning it at the wrist. The near forearm follows its pauldron. Bending the sword arm in the middle would need its single cutout split. That counts as new art in the design gate, even with an identical still.
 
 The blade lands where it did before, so his reach, timing, health and damage are unchanged. His legs no longer tilt while he walks in: each is one cutout, and tilting it lifted the sole. The lightAttacks scenario checks the joints, the soles, the overhead blade and the contact. Frame cost was not measured.
+
+## Iron Behemoth (ART-18)
+
+[Fight frames and flat-bottom proof](../../rig/reviews/art-18.png) · The torso robot is now a horned bull engine with stacks, a pressure gauge, a braided hose to its seized knee and a steam valve. Sleeves slide along straight rods in the shin and both forearms. The boot rises on its piston and stamps flat. In phase two the knee vents, the far hammer falls and springs home, and only then does the near hammer land. The effects no longer drop a second, enlarged boot or hammer.
+
+`ironPistons` checks that each base lands flat on its lane within 2.5 rig units of the hero, rises at least 15 units first and returns to rest, and that planted bases never move. Hit times, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.
+
+Until this ticket, `capture.mjs --proof` drew staged chapter bosses in their rest pose in every frame, so their earlier proof sheets show no motion. It now holds the real pose.

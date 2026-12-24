@@ -70,7 +70,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 53 | Hollow Gaze | Pass | Repaired in ART-49: four level tendril pads, [phone proof](enemy-art.md#hollow-gaze-art-49) |
 | 54 | Hollow Moon | Pass | Level support |
 | 55 | Infernal Titan | Pass | Level support |
-| 56 | Iron Behemoth | Pass | Level support |
+| 56 | Iron Behemoth | Pass | Redrawn by ART-18, flat through every blow |
 | 57 | Iron Boar | Pass | Repaired in ART-57: four planted split hooves, [phone proof](enemy-art.md#iron-boar-art-57) |
 | 58 | Living Mountain | Pass | Level range, fists and strata since [ART-28](enemy-art.md#living-mountain-art-28) |
 | 59 | Mire King | Pass | Repaired in ART-59: four planted flat webbed feet, [phone proof](enemy-art.md#mire-king-art-59) |
