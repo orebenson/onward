@@ -73,7 +73,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-46 | P3 | Open | ART-18 | Opus | `capture.mjs --proof` drew staged chapter bosses in their rest pose in every frame until ART-18, so earlier flat-bottom passes rest on idle poses only. Recapture each earlier rebuilt staged boss with [flat-bottom proof](plans/flat-bottoms.md#rework-proof), one sheet each, and repair any base that tilts or lifts through motion.
+| BUG-46 | P3 | Open | ART-18 | Opus | `capture.mjs --proof` drew staged chapter bosses in their rest pose in every frame until ART-18, so earlier flat-bottom passes rest on idle poses only. Recapture each earlier rebuilt staged boss with [flat-bottom proof](plans/flat-bottoms.md#rework-proof), one sheet each, and repair any base that tilts or lifts through motion. |
 
 ## Dungeon music queue
 
