@@ -65,7 +65,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 48 | Ember Drake | Pass | Level support |
 | 49 | Eternal King | Pass | Level support |
 | 50 | Frost Harrow | Pass | Repaired in ART-68: four planted level feet, [phone proof](enemy-art.md#frost-harrow-art-68) |
-| 51 | Frost Wyrm | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 51 | Frost Wyrm | Pass | Repaired in ART-77: planted level coil, [phone proof](../../rig/reviews/art-77.png) in full framing with the base enlarged below: P1 then P2, each idle, preparation, impact, recovery |
 | 52 | Gale Chimera | Pass | Repaired in ART-62: four planted level paws, [phone proof](enemy-art.md#gale-chimera-art-62) |
 | 53 | Hollow Gaze | Pass | Repaired in ART-49: four level tendril pads, [phone proof](enemy-art.md#hollow-gaze-art-49) |
 | 54 | Hollow Moon | Pass | Level support |
