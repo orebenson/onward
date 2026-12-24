@@ -18,7 +18,7 @@ function bastion(dmg,src){
   floatText(G.hx,GY-heroLift()-95,"BASTION","#5ff0c0",true);
   if(back){
     const d=Math.max(1,Math.round(stats.dmg*2));
-    back.hp-=back.plate>0?plateHit(back,d):d;back.hurt=.15;
+    back.hp-=worldHide(back,back.plate>0?plateHit(back,d):d);back.hurt=.15;
     const p=partImpact(back),x=p?.x??back.x,y=p?.y??GY-45;
     if(!reducedEffects)G.fx.push({k:"fracture",x,y:GY,t:0,life:.45});
     impact(x,y,1.2);floatText(x,y-20,d,"#5ff0c0",true);
@@ -204,7 +204,7 @@ function royalCounter(src){
   const d=G.royal.dmg;G.royal=null;
   floatText(G.hx,GY-heroLift()-100,"ROYAL GUARD","#ffd24a",true);burst(G.hx+16,GY-heroLift()-40,"#ffd24a",10);sfx("block");
   if(!src||src.dead||src.hp<=0||!G.enemies.includes(src))return;
-  src.hp-=src.plate>0?plateHit(src,d):d;src.hurt=.15;
+  src.hp-=worldHide(src,src.plate>0?plateHit(src,d):d);src.hurt=.15;
   const p=partImpact(src);impact(p?.x??src.x,p?.y??GY-45,1);floatText(p?.x??src.x,(p?.y??GY-60*Math.min(src.size,1.6))-14,d,"#ffd24a",true);
   if(src.hp<=0)killEnemy(src);
 }

@@ -281,6 +281,6 @@ Each S row is one move ticket after E08. Add a learned special in STATS after th
 | Practice | The 70 ordinary foes and region bosses load and fight. It refuses the 28 chapter bosses and greater foes, so there is no targeted rematch, and it pays nothing and saves nothing. |
 | Sandbox | All 98 enemies, all gear and all 25 entries of the move player work. Fixed: the level stopped at 99 and stats at their caps, so a finished hero could not be set up. |
 
-**Remaining tuning.** World boss strength is BUG-44, running separately, so it was not judged or changed here.
+**Remaining tuning.** World boss strength was left to BUG-44, which landed while this audit ran. The World fight numbers above were measured before it, so they compare wings on and off and are not balance figures. BUG-45 (Abyssal One stops many heroes) is open.
 
 **Not tested.** A real phone, frame rate on phone hardware, and balance.
