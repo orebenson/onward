@@ -72,6 +72,7 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| BUG-45 | P4 | Open | BUG-44 | Opus | `person` bot heroes often stick at Abyssal One (35 km): in the BUG-44 rebuild 9 of 15 seeds lost 12 times in a row at level 442 to 480, and 10 of 12 gate fights were lost 6 times in a row, though STATUS calls this boss hard only for half-dodgers. Find whether a recent change caused it, fix the boss or the bot, and correct the open question. Proof: `gates.mjs 35000` shows `person` and `half` pass. |
 
 ## Dungeon music queue
 
