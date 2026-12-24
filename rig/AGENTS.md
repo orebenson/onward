@@ -134,7 +134,7 @@ Every new or reworked enemy and boss owes [flat-bottom proof](../docs/plans/flat
 | Coil Archer | Fail | The coil is an arc and touches only near its lowest point. |
 | Reef Widow before ART-78 | Fail | Legs end in points, most of them off the line. |
 | Thunder Golem | Fail | The bases sit at different heights and daylight shows under one. |
-| Fire Wisp | Fail | The hovering body ends in a curve, not a level edge. |
+| Fire Wisp before ART-81 | Fail | The hovering body ends in a curve, not a level edge. |
 
 ### Give it a region
 

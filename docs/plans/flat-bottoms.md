@@ -28,7 +28,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 11 | Coil Archer | Pass | Fixed by the ART-10 rebuild |
 | 12 | Crown Sentinel | Pass | Level support |
 | 13 | Dire Wolf | Pass | Level support |
-| 14 | Fire Wisp | Fail | ART-81 · Flatten the lowest contour while preserving flight height and motion. |
+| 14 | Fire Wisp | Pass | Repaired in ART-81: a level underside at the old hover height that stays level while the core turns, [phone proof](../../rig/reviews/art-81.png). |
 | 15 | Frost Seer | Pass | Level support |
 | 16 | Ghoul | Pass | Level support |
 | 17 | Goblin Archer | Pass | Level support |
