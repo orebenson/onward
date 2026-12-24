@@ -48,7 +48,8 @@ Raw owner ideas that have not been through [idea intake](new-ideas.md) yet. Newe
 Owner, 2026-12-23: work in agile steps. These tickets were cut from the active scope, not abandoned. Do not start them or count them until every active ticket is Complete. Then offer the owner the backlog; a ticket picked up moves back from the [archive](archive/done-tickets.md) into its queue as Open, with its requirements restored.
 
 - **Endgame:** G5, W6, W7, W8, A6, A7, A8, K6, K7, K8, S9, S11, S12, R6, R7, R8.
-- **Art:** ART-16, 18 to 23, 25 to 27, 31, 56, 61, 63, 65, 71, 74, 77 to 81.
+
+R6 to R8 are out of date: the finale and the endless road now start where they would put their blocks. Settle where new World bosses go before picking any of those up.
 
 ## Workflow queue
 
@@ -92,6 +93,21 @@ Un-paused and lowered to P3 by the owner on 2026-12-22. After ART-75, take the e
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| ART-79 | P3 | Open | ART-75 | Opus | Flatten hooves and paws for Briar Warden. Give the pointed or rounded feet level soles. Recheck any completed reworks first. Supply [flat-bottom proof](plans/flat-bottoms.md#rework-proof) for each. |
+| ART-78 | P3 | Open | ART-75 | Opus | Plant the tips for Reef Widow. Broaden pointed or dangling ends into pads on one line. Recheck any completed reworks first. Supply [flat-bottom proof](plans/flat-bottoms.md#rework-proof) for each. |
+| ART-77 | P3 | Open | ART-75 | Opus | Level the coils for Frost Wyrm. Replace the rounded or tilted resting arc with a straight bearing edge. Recheck any completed reworks first. Supply [flat-bottom proof](plans/flat-bottoms.md#rework-proof) for each. |
+| ART-80 | P3 | Open | ART-75 | Opus | Seat the bases for Thorn Elder. Align raised, uneven or sloping bases with the floor. Recheck any completed reworks first. Supply [flat-bottom proof](plans/flat-bottoms.md#rework-proof) for each. |
+| ART-81 | P3 | Open | ART-75 | Opus | Level the hovering silhouette for Fire Wisp. Flatten the lowest contour while preserving flight height and motion. Recheck any completed reworks first. Supply [flat-bottom proof](plans/flat-bottoms.md#rework-proof) for each. |
+| ART-16 | P3 | Open | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-18 | P3 | Open | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-19 | P3 | Open | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-20 | P3 | Open | ART-06 | Opus | Rebuild Infernal Titan. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-21 | P3 | Open | ART-06 | Opus | Rebuild Abyssal Spider. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-22 | P3 | Open | ART-06 | Opus | Rebuild Mountain Troll. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-23 | P3 | Open | ART-06 | Opus | Rebuild Thunder Golem. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-25 | P3 | Open | ART-06 | Opus | Rebuild Solar Sphinx. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-26 | P3 | Open | ART-06 | Opus | Rebuild Hollow Moon. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-27 | P3 | Open | ART-06 | Opus | Rebuild World Serpent. Brief in the [creature table](plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 
@@ -105,6 +121,12 @@ Un-paused by the owner on 2026-12-22 and still P3. Audit: [legacy enemy audit](p
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
+| ART-74 | P3 | Open | ART-06 | Opus | Veiled Seraph. Motion only: chain wing segments and arms. Keep the art. Also level its lowest contour, keeping flight height and motion. Verify [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-56 | P3 | Open | ART-06 | Opus | Rebuild Ember Drake (first seen 6,000 m). Scale rows, a heated throat, folded wing ribs, haunches and clawed toes. Keep it distinct from Cinder Drake (ART-09). Joints: Haunches, jaw, wing and tail. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-61 | P3 | Open | ART-06 | Opus | Rebuild Prism Scorpion (first seen 8,500 m). Crystal plates breaking through the shell, separate leg pairs, toothed pincers and a faceted stinger. Joints: Tail chain, pincers and legs. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-63 | P3 | Open | ART-06 | Opus | Rebuild Cinder Basilisk (first seen 9,500 m). A low crested lizard with cooled lava plates over glowing seams and its own skull. Joints: Spine, jaw and legs. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-65 | P3 | Open | ART-06 | Opus | Rebuild Rift Manticore (first seen 10,500 m). A maned beast with muscled forelegs, a rift-split hide and its own barbed tail. Joints: Tail chain, forelegs and jaw. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-71 | P3 | Open | ART-06 | Opus | Rebuild Eclipse Devourer (first seen 13,500 m). One creature built around a layered maw, with an eclipse ring recessed in its chest and its own grasping limbs. Joints: Maw, elbows and claws. Show [flat bottoms](plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Gameplay queue
 
