@@ -825,7 +825,6 @@ function roadPay() {
   G.dist += 2*R;
   check(roadXp({boss:true})===1&&near(roadXp(foe),(2*R+(0-2*R)/ROAD_FOES)/R), "A boss is paid for the road, or leaves its walk to the next foe");
   check(pace(0,2*R,20)===1&&pace(CHAPTER_ROAD+100,2*R,20)===1, "Paid outside the regions");
-  S.rank.n=1;check(pace(at,2*R,20)===1, "Paid in a rank");
   return got;
 }
 
@@ -1247,11 +1246,10 @@ function chapterSave() {
   check(!finishChapterSlot(32000) && finishChapterSlot(31500) && !finishChapterSlot(31500),"Victory credit");
   save(); S=load();
   check(!S.chapter.pending && chapterProgress().slot===1,"Victory lost");
-  S.chapter.cleared=32;
-  G.dist=47500;
-  check(beginChapterSlot(47500) && finishChapterSlot(47500),"Finale");
+  S.chapter.cleared=23;
+  for(const at of [37000,37500]){G.dist=at;check(beginChapterSlot(at) && finishChapterSlot(at),"Finale "+at)}
   save(); S=load();
-  check(!S.rank.n && S.chapter.cleared===33 && rankDue(48000),"The finale does not lead to a rank");
+  check(S.chapter.cleared===24&&S.chapter.endless===1&&chapterProgress().cycle===1&&chapterProgress().slot===1,"The finale does not lead to the endless road");
   // A save from when the chapter began at 14.5 km, its fourth boss still standing: that fight, then the chapter's own road.
   localStorage.setItem(KEY,JSON.stringify({stats:{},dist:16010,best:16010,own:{"armour|titan":1},look:{armour:"titan"},chapter:{cleared:3,marks:9,last:15500,pending:16000}}));
   S=load();
@@ -1299,7 +1297,11 @@ async function oldSaves(page,base){
       const now=JSON.parse(localStorage.getItem(KEY)),lost=[];
       const same=(name,a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))lost.push(`${name} ${JSON.stringify(b)} became ${JSON.stringify(a)}`)};
       for(const k of ["lvl","xp"])same(k,now[k],old[k]);
-      for(const k of ["openingKills","graves","graveId","backup","rank"])if(k in old)same(k,now[k],old[k]);
+      // END-01 moved heroes out of ranks to the same metre of the endless road.
+      const road=old.rank?.n?old.rank.road:0;
+      if("rank" in now)lost.push("still in a rank");
+      if(road){old.dist+=road;for(const g of old.graves||[])g.dist+=road;for(const k of ["last","pending"])if(old.chapter?.[k])old.chapter[k]+=road}
+      for(const k of ["openingKills","graves","graveId","backup"])if(k in old)same(k,now[k],old[k]);
       // A reload steps back to just before a boss that still stands (safeDist).
       const dist=old.chapter?.pending?Math.min(old.dist,old.chapter.pending-1):old.dist;
       if(!(now.dist>=dist&&now.dist<dist+5))lost.push(`dist ${dist} became ${now.dist}`);
@@ -2453,7 +2455,7 @@ async function discovery(){
   check(!$("#beast img[data-id=ogre_brute]")&&!$("#beast .record"),"Spoiler");
   S.beast[id]=4;renderBeast();
   const record=()=>$("#beast .record").textContent;
-  check(record().includes("next win")&&record().includes("every rank"),"Missing protection");
+  check(record().includes("next win")&&record().includes("endless road"),"Missing protection");
   S.own[key]=1;renderBeast();
   check(record().includes("Signature owned")&&!$("#beast button, #beast a"),"Picker or wrong ownership");
   $("#gearTab").click();check(!$("#beast").classList.contains("on"),"Trapped in Bestiary");
@@ -3853,7 +3855,7 @@ async function finaleBlock(){
     save();S=load();stats=calc();
     Object.assign(G,{dist:S.dist,nextBoss:nextBossAt(S.dist),nextSpawn:Infinity,enemies:[],shots:[],loot:[],reveal:null,ending:0,hs:"enter",hx:-50,hp:stats.maxHp});
     check(S.chapter.finale===1&&JSON.stringify([S.chapter.marks,S.chapter.cleared,S.chapter.pickups,S.beast])===won,"Interrupted win");
-    check(!chapterBoss(37000)&&G.nextBoss===37500,"The finale came back");
+    check(G.nextBoss===37500&&chapterEncounter(chapterProgress())!=="W9","The finale came back");
   };
   const lines=[],draw=CanvasRenderingContext2D.prototype.fillText;
   const read=dt=>{let t=0;while(!G.ending&&t<9){update(dt);t+=dt}check(G.ending,"No ending");t=0;
@@ -3873,17 +3875,17 @@ async function finaleBlock(){
   S=load();for(let i=0;i<60;i++)update(1/30);check(!G.ending,"Ending came twice");
   // The road goes on.
   G.nextSpawn=G.dist;for(let i=0;i<60&&!G.enemies.length;i++)update(1/30);check(G.enemies.length&&!G.enemies[0].boss,"Empty road");
-  // A veteran in a rank from before the finale meets it there, with its ending. One who has read it only wins again.
+  // A hero from a rank who never met the finale meets it on the endless road, with its ending. One who has read it only wins again.
   const again=finale=>{
-    localStorage.setItem(KEY,JSON.stringify({...S,dist:36999,chapter:{cleared:finale?24:20,marks:0,last:36500,finale},rank:{n:1,road:35500,slot:23}}));
-    S=load();stats=calc();Object.assign(G,{dist:37000,nextBoss:nextBossAt(S.dist),enemies:[],shots:[],loot:[],hs:"home",hx:HX,hp:stats.maxHp});
-    spawnEncounter(.03);const e=G.enemies[0];check(e?.rig==="first_being","Veteran met "+e?.rig);
+    localStorage.setItem(KEY,JSON.stringify({...S,dist:13499,chapter:{cleared:finale?24:23,marks:0,last:0,finale},rank:{n:1,road:35500,slot:3}}));
+    S=load();stats=calc();Object.assign(G,{dist:49000,nextBoss:nextBossAt(S.dist),enemies:[],shots:[],loot:[],hs:"home",hx:HX,hp:stats.maxHp});
+    spawnEncounter(.03);const e=G.enemies[0];check(e?.rig==="first_being","Rank hero met "+e?.rig);
     e.hp=1;e.plate=0;heroHit(e,2);while(G.reveal)update(1/30);G.nextSpawn=Infinity;update(1/30);
-    check(S.chapter.cleared===24&&S.rank.slot===24&&S.chapter.marks>=4,"Veteran win "+JSON.stringify([S.chapter,S.rank]));
+    check(S.chapter.cleared===24&&S.chapter.endless===(finale?24:0)&&S.chapter.marks===(finale?4:3),"Rank hero's win "+JSON.stringify(S.chapter));
     return !!G.ending;
   };
-  check(again(undefined)===true,"Veteran without an ending");G.ending=0;
-  check(again(2)===false,"Veteran read it twice");
+  check(again(undefined)===true,"Rank hero without an ending");G.ending=0;
+  check(again(2)===false,"Rank hero read it twice");
   return {victories,took};
 }
 
@@ -4734,11 +4736,11 @@ async function worldNine(){
   const wins=[],was=structuredClone(S.chapter);
   for(const at of [36500,37000]){
     G.dist=at;check(beginChapterSlot(at),"Slot refused");
-    const n=S.chapter.cleared+(S.rank.n?S.rank.slot:0),e=fight();
+    const n=S.chapter.cleared+S.chapter.endless,e=fight();
     e.chapterAt=at;e.chapterKey="W9";e.hp=-1;killEnemy(e);
     const again=fight();again.chapterAt=at;again.chapterKey="W9";again.hp=-1;G.reveal=null;killEnemy(again); // the resumed copy
     check(!again.dead&&!G.reveal,"Resume won twice");
-    wins.push(S.chapter.cleared+(S.rank.n?S.rank.slot:0)-n);
+    wins.push(S.chapter.cleared+S.chapter.endless-n);
     G.enemies=[];
   }
   Object.assign(S.chapter,was);
@@ -5690,7 +5692,6 @@ function regionStatsCheck(){
     for(const id of small){const p=m.combat[id];check(same(id,ats).startsWith([row.hp*p.health,row.dmg*p.power,row.xp*p.health].map(Math.round).join()+","),id+" in block "+(n+1))}
     chapter.push(Object.values(row).map(Math.round).join());
   }
-  same("ghoul",[CHAPTER_ROAD+(CHAPTER_BLOCKS-1)*CHAPTER_BLOCK,CHAPTER_ROAD+90000]); // the last row holds for good
   for(const [key,id] of Object.entries(CHAPTER_RIGS)){
     const p=m.combat[id],row=chapterRow(p.unlock-1),slot=(p.unlock-CHAPTER_START)/500,tier=key[0]==="W"?REGION_GATE:REGION_MINI,[hp,dmg]=WORLD_TUNE[key]??[1,1];
     check(chapterEncounter({cycle:0,slot})===key,id+" unlock distance");
@@ -5700,59 +5701,55 @@ function regionStatsCheck(){
 }
 // REG-00: whole campaigns on today's game, 12 fixed seeds per profile, sampled every 500 m. Measures only.
 // Real play: no injected XP, HP, kills or distance, and deaths use the game's own setback.
-// REG-18: the road starts again in ranks. The hero keeps rank and place when a release lengthens the chapter.
-function ranksCase() {
+// END-01: after the finale the six blocks return in order for good, each stronger. Walks one loop and the first block of the next.
+function endless() {
   const {check, until} = bot;
   const load1 = save => { localStorage.setItem(KEY, JSON.stringify({stats:{}, ...save})); S = load();
-    Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist), nextSpawn:1e9, enemies:[], shots:[], loot:[], moon:0, dead:0, turn:0, hs:"home", hx:HX}); stats = calc(); G.hp = stats.maxHp; };
-  const turn = () => { until(() => { G.enemies.length = 0; G.hp = stats.maxHp; return G.turn; }); until(() => !G.turn); };
-  const end = chapterEnd(), cleared = chapterLength();
-  // Saves without a rank, or with a broken one, are on the first road.
-  for (const rank of [undefined, null, 5, {n:-1, road:500}, {n:"2", road:9000}]) { load1({dist:9000, rank}); check(JSON.stringify(S.rank) === '{"n":0,"road":0,"slot":0}', "Bad rank kept " + JSON.stringify(rank)); }
-  // The chapter still unfinished: distance alone starts nothing.
-  load1({dist:end-1, chapter:{cleared:cleared-1, last:end-1000}});
-  check(!rankDue(end) && chapterBoss(end), "Rank before the last World boss");
-  const before = makeEnemy(false, "burrhog");
-  load1({dist:end-1, best:end-1, chapter:{cleared, last:end-500, marks:7}, own:{"armour|titan":1}});
-  const last = makeEnemy(false, "burrhog");
-  check(!last.tint && !last.armor && last.maxHp === before.maxHp, "Rank effects on the first road");
-  turn();
-  check(S.rank.n === 1 && S.rank.road === end && G.dist < 5 && G.nextBoss === 500 && S.chapter.cleared === cleared && S.chapter.marks === 7, "Veteran start " + JSON.stringify([S.rank, G.dist, G.nextBoss]));
-  check(JSON.parse(localStorage.getItem(KEY)).rank.n === 1 && roadMetre() >= end && biomeName() === "Emerald Meadows", "Rank not saved or wrong place");
-  // One gentle step up, on every boundary of the rank and into the next one. Every foe wears the tint and the buff.
-  const foe = makeEnemy(false, "burrhog"), ratio = foe.maxHp/last.maxHp;
-  check(ratio > 1 && ratio < 1.2 && foe.tint === RANKS[0].tint && foe.armor > 0, "Veteran foe " + ratio);
-  let row = chapterRow(end-1), most = 0;
-  for (const n of [1,2,3,4]) for (let d = 0; d < end; d += 250) { const next = rankRow(n, d), up = next.hp/row.hp; check(up >= 1 && up < 1.2, "Step at rank " + n + ", " + d); most = Math.max(most, up); row = next; }
-  // A longer chapter: same rank, same metre. The new block is met in this rank and its milestones count.
+    Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist), nextSpawn:1e9, enemies:[], shots:[], loot:[], moon:0, moonIn:1e9, dead:0, hs:"home", hx:HX}); stats = calc(); G.hp = stats.maxHp; };
+  const slots = chapterLength(), end = CHAPTER_START + 500*(slots-1), loop = 500*slots;
+  // Every 2 km adds one gentle step, from the block after the finale on, and nothing else does.
+  const up = at => { const a = chapterRow(at-1), b = chapterRow(at); return ["hp","dmg","xp"].map(k => +(b[k]/a[k]).toFixed(6)).join(); };
+  check(end === 37000 && CHAPTER_ROAD + CHAPTER_BLOCKS*CHAPTER_BLOCK === end, "Chapter end");
+  for (let at = end; at < end+60000; at += 250) check(up(at) === ((at-end)%2000 ? "1,1,1" : Object.values(ENDLESS_STEP).join()), "Step at " + at + " " + up(at));
+  // The walk: real road and spawns, with each boss ended by one blow.
+  load1({dist:end+20, best:end+20, chapter:{cleared:slots, last:end, finale:2}, own:Object.fromEntries(Object.keys(CHAPTER_GEAR).map(k => [k,1]))});
+  const met = [], firsts = {};
+  for (let i = 0; i < slots+4; i++) {
+    until(() => { G.hp = stats.maxHp; G.enemies = G.enemies.filter(e => e.boss && !e.dead); G.shots.length = 0; return G.enemies[0]; }, 60);
+    const boss = G.enemies[0], at = end + 500*(i+1), marks = S.chapter.marks;
+    check(boss.chapterAt === at && G.dist < at+20, "Boss at " + G.dist + ", not " + at);
+    check(S.chapter.pending === at && load().chapter.pending === at, "Not pending " + at);
+    if (i%4 === 3) {
+      check(boss.chapterKey === "W" + CHAPTER_WORLDS[i/4%CHAPTER_WORLDS.length|0], "World boss " + boss.chapterKey + " at " + at);
+      const first = regionStats(boss.rig, boss.p, boss.p.unlock, "boss"), before = firsts[boss.rig] || first;
+      check(boss.maxHp > before[0] && boss.dmg > before[1] && boss.xp > before[2], "No stronger: " + boss.rig);
+      firsts[boss.rig] = [boss.maxHp, boss.dmg, boss.xp];
+    } else check(!boss.chapterKey.startsWith("W"), "World boss too early");
+    boss.hp = -1; killEnemy(boss);
+    check(load().chapter.endless === i+1 && S.chapter.cleared === slots && !S.chapter.pending, "Win " + i);
+    // A loop adds a mark to every win; an owned family pays its one spare mark.
+    const n = 1 + Math.floor(i/slots), pay = boss.chapterKey === "legacy" ? 0 : i%4 === 3 ? 4+n : 1+n;
+    check(S.chapter.marks-marks === pay, "Marks " + (S.chapter.marks-marks) + " at " + at);
+    until(() => !G.reveal); check(!G.ending, "Ending again"); lootFlush();
+    met.push([at, boss.rig, boss.maxHp, boss.dmg, S.chapter.marks]);
+  }
+  check(met.filter((m,i) => i%4 === 3).map(m => m[1]).join() === [...CHAPTER_WORLDS, 1].map(w => CHAPTER_RIGS["W"+w]).join(), "Order");
+  // A hero out of a rank keeps the metre, gear left behind and marks, and goes on at the fight of that block.
+  const rank = (dist, more, r) => load1({dist, best:35500+dist, ...more, rank:{n:1, road:35500, slot:3, ...r}});
+  rank(13480.5, {chapter:{cleared:slots, marks:44, finale:2}, own:{"armour|titan":1}, graves:[{id:1, dist:13700, gear:["armour|titan"]}]});
+  check(!("rank" in S) && S.dist === 48980.5 && S.graves[0].dist === 49200 && G.nextBoss === 49000 && S.chapter.marks === 44, "Rank hero moved");
+  check(chapterProgress().cycle === 1 && chapterEncounter(chapterProgress()) === "W9", "Wrong block " + JSON.stringify(chapterProgress()));
+  check(chapterRow(G.dist).hp > chapterRow(end-1).hp*ENDLESS_STEP.hp**5.9, "Rank hero's block is weak");
+  save(); const text = localStorage.getItem(KEY); S = load(); save(); check(localStorage.getItem(KEY) === text, "Moved twice");
+  rank(27499, {chapter:{cleared:slots, last:27000, pending:27500, finale:2}}); check(G.nextBoss === 63000 && S.chapter.pending === 63000 && chapterEncounter(chapterProgress()) === "W1", "Boss of a rank lost");
+  rank(13480.5, {chapter:{cleared:20}}); check(chapterProgress().cycle === 0 && chapterProgress().slot === 20, "First meetings skipped");
+  for (const bad of [null, 5, {n:-1, road:500}, {n:"2", road:9000}, {n:0, road:0, slot:0}]) { load1({dist:9000, rank:bad}); check(S.dist === 9000 && !("rank" in S), "Bad rank " + JSON.stringify(bad)); }
+  // A World boss added later is met before the loop goes on, at the same metre.
   const nine = CHAPTER_RIGS.W9; delete CHAPTER_RIGS.W9;
-  const short = chapterEnd(), won = chapterLength();
-  load1({dist:12340, chapter:{cleared:won, marks:7}, rank:{n:1, road:short, slot:3}});
-  const old = [S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join();
-  CHAPTER_RIGS.W9 = nine;
-  S = load(); Object.assign(G, {dist:S.dist, nextBoss:nextBossAt(S.dist)});
-  check([S.rank.n, roadMetre(), G.nextBoss, biomeName(), chapterProgress().slot].join() === old, "A longer chapter moved the hero");
-  S.rank.slot = won; G.dist = short; check(end === short+2000 && !rankDue(short) && chapterBoss(short), "New block skipped");
-  check(beginChapterSlot(short) && finishChapterSlot(short) && S.chapter.cleared === won+1 && S.rank.slot === won+1, "New win not counted");
-  // World bosses return with more marks. A win in a rank never adds to milestones already passed.
-  const marks = n => { load1({dist:26999, chapter:{cleared, marks:0}, rank:n ? {n, road:end*n, slot:3} : undefined});
-    if (!n) S.chapter.cleared = 3;
-    G.dist = 27000;
-    check(chapterBoss(27000) === "the_colossus", "World boss missing in rank " + n);
-    S.own = Object.fromEntries(Object.keys(CHAPTER_GEAR).map(k => [k,1])); // an owned family always pays its one spare mark
-    spawnEncounter(0); const boss = G.enemies[0]; check(boss.chapterKey === "W1" && !!boss.tint === n > 0, "Wrong boss");
-    killEnemy(boss); G.reveal = null; if (n) check(S.chapter.cleared === cleared && S.rank.slot === 4, "Win in a rank"); return S.chapter.marks; };
-  const paid = [0,1,2].map(marks); check(paid.join() === "4,5,6", "Marks " + paid);
-  // Death right after the start stays in the rank, and graves count from it.
-  load1({dist:100, rank:{n:1, road:end, slot:0}, chapter:{cleared}, own:{"armour|titan":1}, look:{armour:"titan"}});
-  buryGear(); check(S.rank.n === 1 && G.dist === 0 && S.graves[0].dist === 100, "Death left the rank");
-  // The end of Veteran leads to Ancient, whose foes heal; later ranks are numbered.
-  load1({dist:end-1, chapter:{cleared, last:end-500}, rank:{n:1, road:end, slot:cleared}}); turn();
-  const ancient = makeEnemy(false, "burrhog");
-  check(S.rank.n === 2 && S.rank.road === 2*end && ancient.vampiric && !ancient.armor && ancient.tint === RANKS[1].tint, "Ancient");
-  check([1,2,3,4].map(rankName).join() === "Veteran,Ancient,Ancient 2,Ancient 3", "Names");
+  load1({dist:40100, chapter:{cleared:20, endless:9}}); check(chapterProgress().cycle === 1 && chapterProgress().slot === 9, "Shorter loop");
+  CHAPTER_RIGS.W9 = nine; check(chapterProgress().cycle === 0 && chapterProgress().slot === 20 && G.dist === 40100, "New block skipped");
   localStorage.removeItem(KEY);
-  return {end, ratio:+ratio.toFixed(3), most:+most.toFixed(3), paid};
+  return {met};
 }
 // REG-00: the proposed region table, for the paper check and REGION_TRIAL=1. The game never reads it. The plan is in docs/plans/region-rework.md.
 // Rows are health, damage and XP for a type with multipliers of 1. Pools hold only art that exists, one list per area.
@@ -5857,12 +5854,12 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
       check(S.look[slot]===best,"Equip "+best);
     }
   };
-  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(roadMetre()/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0,aim:0};
+  const bands=[],marks=[],bosses=[],falls=[],band=()=>bands[Math.floor(G.dist/BAND)]??={sec:0,kills:0,xp:0,deaths:0,ttk:0,n:0,foeHp:0,foeDmg:0,foeXp:0,dmgShare:0,hits:0,lost:0,aim:0};
   const mark=()=>marks.push({at:marks.length*BAND,lvl:S.lvl,dmg:+stats.dmg.toFixed(1),hp:Math.round(stats.maxHp),min:+(G.t/60).toFixed(2),gear:LOOK_OPT.filter(s=>S.look[s]&&!gearFree(s,S.look[s])).length,look:LOOK_OPT.map(s=>S.look[s])});
   // "Common" is one ordinary foe: no boss, elite, swarm copy, or large or greater foe.
   const big=new Set(RIG.manifest.enemies.big),common=e=>!e.boss&&!e.elite&&!e.p.greater&&!big.has(e.rig)&&!G.swarm;
   const kill=killEnemy,fall=die,contact=hitHero,gain=addXp,award=awardGear,gear=[];
-  awardGear=(slot,id)=>{if(locked(slot,id))gear.push({at:Math.floor(roadMetre()),slot,id,gate:gate(slot,id),r:gearStats(slot,id).r,boss:Object.hasOwn(RARES,id)});award(slot,id)};
+  awardGear=(slot,id)=>{if(locked(slot,id))gear.push({at:Math.floor(G.dist),slot,id,gate:gate(slot,id),r:gearStats(slot,id).r,boss:Object.hasOwn(RARES,id)});award(slot,id)};
   let killer=null,meter=null;
   addXp=n=>{band().xp+=n;gain(n)};
   hitHero=(amount,src)=>{const hp=G.hp;killer=src?.rig??meter?.rig??null;contact(amount,src);if(G.hp<hp){band().hits++;band().lost+=(hp-G.hp)/stats.maxHp}};
@@ -5870,19 +5867,19 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     const b=band();kill(e);if(!e.dead)return;b.kills++;
     if(e.plain){b.n++;b.aim+=e.aim||0;b.ttk+=(e.aim||0)/e.p.health;b.foeHp+=e.maxHp/e.p.health;b.foeDmg+=e.dmg/e.p.power;b.foeXp+=e.xp/e.p.health;b.dmgShare+=e.dmg/e.p.power/stats.maxHp}
   };
-  die=()=>{band().deaths++;falls.push({at:Math.floor(roadMetre()),killer,boss:G.enemies.find(e=>e.boss)?.rig,foes:G.enemies.filter(e=>!e.dead).map(e=>e.rig+(e.elite?"*":"")),lvl:S.lvl});fall()};
+  die=()=>{band().deaths++;falls.push({at:Math.floor(G.dist),killer,boss:G.enemies.find(e=>e.boss)?.rig,foes:G.enemies.filter(e=>!e.dead).map(e=>e.rig+(e.elite?"*":"")),lvl:S.lvl});fall()};
   const seen=new Set();let best=0,reset=0,since=0,deaths=0,fight=null;
   mark();
   let frame=0;
   // A boss met just short of the goal is still fought out, or its result would be missing.
-  for(;frame<30*60*minutes&&(roadMetre()<end||fight&&fight.won===undefined)&&since<stuck&&!(stopAtWin&&fight?.won);frame++){
+  for(;frame<30*60*minutes&&(G.dist<end||fight&&fight.won===undefined)&&since<stuck&&!(stopAtWin&&fight?.won);frame++){
     if(build&&frame%15===0&&!G.dead){if(free())spend();await wear()}
     for(const e of G.enemies)if(!seen.has(e)){
       seen.add(e);
       const at=REGIONS.findIndex(r=>G.dist<r.end),home=REGIONS.findIndex(r=>r.foes.includes(e.rig));
-      e.fodder??=!S.rank.n&&at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
+      e.fodder??=at>=0&&G.dist>=OPENING.end&&(!!OPENING.foes[e.rig]||home>=0&&home<at);
       e.plain=common(e)&&!e.fodder;
-      if(e.boss){fight={foe:e,at:Math.floor(roadMetre()/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist,e.p)===REGION_GATE};bosses.push(fight)}
+      if(e.boss){fight={foe:e,at:Math.floor(G.dist/BAND)*BAND,rig:e.rig,lvl:S.lvl,start:G.t,hp:e.maxHp,dmg:e.dmg,gate:e.gate??regionBoss(G.dist,e.p)===REGION_GATE};bosses.push(fight)}
     }
     const e=meter=heroTarget(),near=e&&e.x-HX<=heroReach(e);
     if(!G.dead){
@@ -5895,13 +5892,13 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     bot.step();
     if(falls.length>deaths){deaths=falls.length;since++;if(fight&&fight.won===undefined){fight.won=0;fight.left=fight.foe.hp/fight.foe.maxHp;fight.sec=+(G.t-fight.start).toFixed(1)}fight=null}
     if(fight&&fight.won===undefined&&!G.enemies.some(e=>e.boss&&!e.dead)){fight.won=1;fight.sec=+(G.t-fight.start).toFixed(1)}
-    if(roadMetre()>best)best=roadMetre();
+    if(G.dist>best)best=G.dist;
     if(best>reset+50){reset=best;since=0} // only real progress ends a losing streak
-    while(roadMetre()>=marks.length*BAND)mark();
+    while(G.dist>=marks.length*BAND)mark();
   }
   for(const f of bosses){delete f.start;delete f.foe}
   save();
-  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:roadMetre()>=end?"end":since>=stuck?"stuck":stopAtWin&&fight?.won?"won":"time",marks,bands,bosses,falls,gear};
+  return {saved:localStorage.getItem(KEY),best:Math.floor(best),min:+(G.t/60).toFixed(1),lvl:S.lvl,stop:G.dist>=end?"end":since>=stuck?"stuck":stopAtWin&&fight?.won?"won":"time",marks,bands,bosses,falls,gear};
 }
 // Every profile spends points and wears gear except bare. DODGE odds are per attack.
 const REGION_PROFILES={mash:{odds:0,build:true},half:{odds:.5,build:true},perfect:{odds:1,build:true},bare:{odds:.5,build:false},person:{odds:.75,build:"spread",react:[.2,.4],taps:4},
@@ -6015,7 +6012,7 @@ async function regions(page,base){
 }
 // One per line, so parallel tickets merge cleanly.
 const cases = {
-  ranks: ranksCase,
+  endless,
   worldBlows,
   attackSpeed,
   lightAttacks,

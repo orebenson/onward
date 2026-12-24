@@ -107,7 +107,7 @@ function enemyRig(boss){
 // Past the regions the last region's bosses take turns at every 500 m, in road order. `skipped` crossings went to a chapter boss.
 function roadBoss(at,skipped=0){
   const {end,bosses}=REGIONS.at(-1),pool=Object.values(bosses).filter(id=>RIG.chars[id]);
-  return pool[Math.max(0,(at-end)/500-1-skipped)%pool.length]||null;
+  return pool.at(((at-end)/500-1-skipped)%pool.length)||null;
 }
 function enemyLoadout(e){
   const id=e.rig,p=RIG.chars[id].parts;
@@ -221,15 +221,16 @@ const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_ward
   bosses:{500:[320,14,250],1000:[450,14,1220],2000:[1600,80,1600],2500:[1600,42,1664],4000:[4400,260,2464],7000:[9000,460,4392],10000:[12600,7300,5824],13000:[52800,10000,7616],16000:[56000,6300,10492],19000:[116000,9900,13068],22000:[315000,20500,16348],25000:[1180000,41000,18816]}}; // 1, 2, 2.5, 4, 7, 10, 13, 16 and 19 km are tuned to a person who dodges late or misses the cue (owner, 2026-12-22). 22 and 25 km are harder than the formula, which everyone beat first time
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
-// The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km, the last row for good.
-// Every foe there takes the chapter's row, wherever its home is, as in a later rank. World bosses are the gates.
+// The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km.
+// Past the finale each block of the endless road adds the smaller ENDLESS_STEP for good (owner, 2026-12-23): the chapter's steps would
+// soon outgrow any hero. Every foe there takes the chapter's row, wherever its home is. World bosses are the gates.
 const CHAPTER_ROAD=25000; // here and not in save.js, because Rig Studio reads this file only
-const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=9;
+const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=6,ENDLESS_STEP={hp:1.06,dmg:1.05,xp:1.06};
 function chapterRow(at){
-  const n=Math.min(CHAPTER_BLOCKS-1,Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK));
-  return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n]));
+  const block=Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK),n=Math.min(CHAPTER_BLOCKS-1,block);
+  return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n*ENDLESS_STEP[k]**(block-n)]));
 }
-// World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). W5 is meant to stop a hero who never dodges (owner, BUG-37). First road only, ranks keep the plain gate.
+// World bosses, [health, damage] times the gate's, tuned to a person who dodges late or misses the cue (BUG-31, BUG-35). Their first blow can kill, so health sets how many blows in a row must be dodged (BUG-36). W5 is meant to stop a hero who never dodges (owner, BUG-37). They keep this on the endless road.
 const WORLD_TUNE={W1:[.5,6],W2:[.8,6],W3:[.39,7.15],W4:[.3,9.1],W5:[.62,16.8],W9:[.68,48.4]};
 const inChapter=at=>at>=CHAPTER_ROAD&&at<Infinity;
 const regionBoss=(at,p)=>REGIONS.some(r=>r.end===Math.floor(at/500)*500)||inChapter(at)&&p.chapter?.startsWith("W")?REGION_GATE:REGION_MINI; // the last gate stands where the chapter road begins
@@ -248,28 +249,7 @@ function regionStats(id,p,at,kind){
 // Where Practice and Rig Studio meet a type: its home region, or a boss's own crossing. A type with no home yet shows the last region's row.
 function practiceAt(id,p,boss){return boss?p.unlock:(REGIONS.find(r=>r.foes.includes(id))??REGIONS.at(-1)).end-1}
 const REGION_BOSSES=Object.assign({},...REGIONS.map(r=>r.bosses));
-const EFFECT_FROM=Object.assign({},...REGIONS.map(r=>r.effects)),effectOn=k=>S.rank.n>0||G.dist>=EFFECT_FROM[k]; // a rank starts with all of them
-// Ranks: the whole road again after the chapter (see rankState in save.js). The last named rank repeats with a number.
-// Each has one tint and one elite ability that every foe carries, bosses too.
-const RANKS=[{name:"Veteran",tint:"#3f8cff",affix:"shielded",text:"Every foe wears armour"},
-  {name:"Ancient",tint:"#ffb000",affix:"vampiric",text:"Every foe heals with its hits"}];
-const rankOf=(n=S.rank.n)=>n?RANKS[Math.min(n,RANKS.length)-1]:null;
-const rankName=(n=S.rank.n)=>n?rankOf(n).name+(n>RANKS.length?" "+(n-RANKS.length+1):""):"";
-// Every foe takes the stretch's row, one gentle step above the last, starting from the end of the chapter. The regions' own steps
-// (x1.7 health) would outgrow any hero within a rank. A longer chapter raises the start by itself.
-const RANK_STEP={hp:1.06,dmg:1.05,xp:1.06};
-function rankRow(n,at){
-  const end=chapterEnd(),step=d=>{
-    const i=REGIONS.findIndex(r=>d<r.end);
-    return i<0?REGIONS.length+Math.floor((Math.min(d,end-1)-CHAPTER_ROAD)/CHAPTER_BLOCK):i;
-  };
-  const k=(n-1)*(step(end-1)+1)+step(at)+1,last=chapterRow(end-1);
-  return Object.fromEntries(Object.keys(last).map(key=>[key,last[key]*RANK_STEP[key]**k]));
-}
-function rankStats(p,at,boss){
-  const tier=boss?regionBoss(at,p):[1,1,1],row=rankRow(S.rank.n,boss?Math.floor(at/500)*500-1:at); // as in regionStats
-  return [row.hp*p.health*tier[0],row.dmg*p.power*tier[1],row.xp*p.health*tier[2]];
-}
+const EFFECT_FROM=Object.assign({},...REGIONS.map(r=>r.effects)),effectOn=k=>G.dist>=EFFECT_FROM[k];
 // The next boss crossing after a distance, chapters aside.
 function bossAfter(at){
   let next=Math.max(500,(Math.floor(at/500)+1)*500);
@@ -286,8 +266,8 @@ const ARCH={skeleton_guard:"armour",sun_knight:"armour",siege_tortoise:"armour",
 const AFFIXES=["shielded","hasted","vampiric","warded","summoner","unyielding"];
 const AFFIX_NAME={shielded:"SHIELDED",hasted:"HASTED",vampiric:"VAMPIRIC",warded:"WARDED",summoner:"SUMMONER",unyielding:"UNYIELDING"};
 function addAffixes(e){
-  const n=S.rank.n?3:REGIONS.find(r=>G.dist<r.end)?.affixes??3, // past the regions
-    pool=AFFIXES.filter(a=>a!==rankOf()?.affix);e.affix=[]; // the rank's own ability is on every foe already
+  const n=REGIONS.find(r=>G.dist<r.end)?.affixes??3, // past the regions
+    pool=[...AFFIXES];e.affix=[];
   while(e.affix.length<n){const a=pool.splice(rint(0,pool.length-1),1)[0];e.affix.push(a);e[a]=true}
   if(e.shielded)shieldFoe(e,2.2);
   if(e.hasted){e.spd*=1.4;e.haste=.7}
@@ -326,7 +306,7 @@ function makeEnemy(boss,rig=enemyRig(boss),elite=false){
   if(!rig)return null;
   const p=RIG.manifest.combat[rig],size=enemyScale(rig,p,boss);
   const el=elite&&!boss; // elites: tougher normal enemies, worth more XP
-  const at=practice?practiceAt(rig,p,boss):G.dist,rank=practice?null:rankOf(),fixed=rank?rankStats(p,at,boss):regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
+  const at=practice?practiceAt(rig,p,boss):G.dist,fixed=regionStats(rig,p,at,boss?"boss":RIG.manifest.enemies.big.includes(rig)?"large":"");
   const bulk=boss?regionBoss(at,p)[0]:el?2.2:1,might=el?1.35:1;
   const gate=boss&&regionBoss(at,p)===REGION_GATE; // gate bosses are exempt from the Blood Moon (owner, 2026-12-22)
   const moon=G.moon&&!gate?[MOON_HP,MOON_DMG,MOON_XP]:[1,1,1];
@@ -343,7 +323,6 @@ function makeEnemy(boss,rig=enemyRig(boss),elite=false){
   if(e.arch==="armour")e.armor=Math.round(e.maxHp/(ARMOUR_K*bulk)); // about a quarter of an on-curve hit
   if(e.arch==="bruiser")e.pct=boss?BRUISER_BOSS_PCT:BRUISER_PCT;
   if(el&&!practice)addAffixes(e);
-  if(rank){e.tint=rank.tint;e[rank.affix]=true;if(rank.affix==="shielded")shieldFoe(e,2.2*bulk)} // half an armoured foe's: each hit is felt, none is wasted
   // Boss armour plate (plan step 5b, owner delegated the design 2026-12-20): once regions switch it on, a boss wears a plate worth
   // PLATE_HP of its max HP. While it holds, hits do only PLATE_TAKEN of their damage to the boss but wear the plate down in full;
   // breaking it staggers the boss. One generic rule for all 27 bosses, so no per-boss art is needed.
