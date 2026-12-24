@@ -13,7 +13,7 @@ const RULES = [
   [/^rig\//, ["smoke", "contactClock", "lightAttacks"]],
   [/^world\//, ["smoke", "areas"]],
   [/^src\/game\/(audio|music)\.js$/, ["smoke", "mute"]],
-  [/^src\/game\/(save|stats|gear|state)\.js$/, ["smoke", "oldSaves"]],
+  [/^src\/game\/(save|stats|gear|state)\.js$/, ["smoke", "oldSaves", "uncapped"]],
   [/^src\/game\/enemies\.js$/, ["smoke", "regionStats", "regionBosses"]],
   [/^src\/game\/(combat|enemy-combat|campaign)\.js$/, ["smoke", "runBasic"]],
   [/./, ["smoke"]],

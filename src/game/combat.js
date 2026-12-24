@@ -280,7 +280,7 @@ function plateHit(e,d,wear=1){
     if(!reducedEffects)G.shake=Math.max(G.shake,8);
     if(e.atk)breakCast(e);else e.cd=Math.max(e.cd,1);
   }
-  return Math.max(1,Math.round(d*Math.min(1,PLATE_TAKEN+stats.pierce)));
+  return Math.max(1,Math.round(d*Math.min(S.uncapped?Infinity:1,PLATE_TAKEN+stats.pierce)));
 }
 // Called by a Summoner elite, and once by a boss when it enters phase 2 (plan step 5).
 function summon(e){
@@ -437,7 +437,7 @@ function fireMove(id,L,landing=false){
   if(M.s){slowmo(.35,.4);zoomPunch(HX+60,GY-40,M.big?.12:.08)}
   if(M.slow)slowmo(1.2,.45);if(M.inv)G.inv=Math.max(G.inv,M.inv);if(M.buff)G.buff=M.buff;
   if(M.hp)G.hp=Math.min(stats.maxHp,G.hp+stats.maxHp*M.hp*(id==="cataclysm"?alive.length:1)*healGain());
-  const targets=M.a?alive:front?[front]:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?L>>1:0); // arcs: a fixed count that ranks never extend
+  const targets=M.a?alive:front?[front]:alive.slice(0,1),hits=M.arcs??1+(M.n||0)+(M.n?Math.min(L,STAT[id].cap)>>1:0); // arcs: a fixed count that ranks never extend
   for(const e of targets)for(let i=0;i<hits;i++)setTimeout(()=>{if(e.dead>0||G.dead>0)return;
     let d=Math.round(base*rnd(.9,1.1)*(1+stats.moveX)*(e.boss?1+stats.boss:e.elite?1+stats.elite:1));const crit=M.crit||Math.random()<stats.crit;if(crit&&!M.crit)d=Math.round(d*stats.critX*.6);
     e.hp-=e.plate>0?plateHit(e,d,M.wear):d;e.hurt=.15;e.ko=Math.min(60,e.ko+(M.ko||8));
