@@ -5874,8 +5874,10 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     if(ready)queue.splice(0,queue.length,...queue.filter(t=>t>G.t));
     return ready;
   };
-  // Whichever open stat is the least full. Special moves come last: this bot does not cast them, but the caps only go once they are full.
-  const open=()=>STATS.filter(s=>unlocked(s)&&S.stats[s.id]<capOf(s)).sort((a,b)=>(!S.uncapped&&(a.kind==="move")-(b.kind==="move"))||S.stats[a.id]/a.cap-S.stats[b.id]/b.cap)[0]?.id;
+  // Whichever open stat has the fewest points, or is the least full once the caps are gone. By share of the cap before that, Titan
+  // and Reaper waited at 9 of 10 for the 20-point stats, and Bastion and Titan Slayer behind them stayed shut to level 460 (BUG-45).
+  // Special moves come last: this bot does not cast them, but the caps only go once they are full.
+  const open=()=>STATS.filter(s=>unlocked(s)&&S.stats[s.id]<capOf(s)).sort((a,b)=>S.uncapped?S.stats[a.id]/a.cap-S.stats[b.id]/b.cap:(a.kind==="move")-(b.kind==="move")||S.stats[a.id]-S.stats[b.id])[0]?.id;
   const spend=()=>{
     while(focus&&S.uncapped&&free()&&step([...focus].sort((a,b)=>S.stats[a]-S.stats[b])[0],1));
     while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
