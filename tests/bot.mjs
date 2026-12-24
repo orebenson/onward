@@ -2364,6 +2364,15 @@ async function smoke(page, base) {
         throw Error(id+" preview stats "+B.fMax+"/"+B.fDmg+" vs Practice "+fixed);
     }
   },[scales,fixedStats]);
+  // A finished hero is past level 99 and, with every row full, past the caps.
+  await page.evaluate(()=>{
+    const type=(el,v)=>{el.value=v;el.dispatchEvent(new Event("change",{bubbles:true}))};
+    document.querySelector("#smax").click();
+    type(document.querySelector("#lvl"),800);
+    const capped=calc().dmg, str=document.querySelector("#stats .row input");
+    type(str,+str.value+40);
+    if (+document.querySelector("#free").textContent<0 || !(calc().dmg>capped)) throw Error("Sandbox cannot set up a finished hero");
+  });
   await page.goto(base+"world/");
   await page.waitForFunction(()=>document.querySelector("#biome")?.options.length && document.querySelector("#location").textContent);
   return {gear:gear.map(([,id])=>id), reload:true, practice:true, previewSizes:Object.keys(scales).length, fixedStats:Object.keys(fixedStats).length, studios:["rig","world"]};
