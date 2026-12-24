@@ -42,7 +42,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 25 | Orc Warrior | Pass | Level support |
 | 26 | Quarry Guard | Pass | Level support |
 | 27 | Reed Hydra | Pass | Level support |
-| 28 | Reef Widow | Fail | ART-78 · Broaden pointed or dangling ends into pads on one line. |
+| 28 | Reef Widow | Pass | Repaired in ART-78: four flat pads on one line, [phone proof](../../rig/reviews/art-78.png) |
 | 29 | Rime Archer | Pass | Level support |
 | 30 | Rime Guard | Pass | Level support |
 | 31 | Root Ox | Pass | Level support |

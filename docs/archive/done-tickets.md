@@ -139,6 +139,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-13 | P3 | Complete | ART-06 | Opus | Rebuild Crown Sentinel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-31 | P3 | Retired | ART-06, ART-09, ART-11, ART-12, ART-15, ART-18, ART-21, ART-25, ART-27, ART-29, ART-30, ART-07, ART-08, ART-10, ART-13, ART-14, ART-16, ART-17, ART-19, ART-20, ART-22, ART-23, ART-24, ART-26, ART-28 | Sonnet | Audit the 27 redesigned rigs, run the visual and contact matrix and log performance risks. Smoke-test the legacy opponents for regressions. Retain shared render paths they use. Check that decorative layers never affect damage. Future expansion content never blocks ART-31. Verify [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-79 | P3 | Complete | ART-75 | Opus | Flatten hooves and paws for Briar Warden. Give the pointed or rounded feet level soles. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-78 | P3 | Complete | ART-75 | Opus | Plant the tips for Reef Widow. Broaden pointed or dangling ends into pads on one line. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 
 ## Legacy art queue
 

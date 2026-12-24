@@ -47,7 +47,11 @@ for i, (hip, knee, toe) in enumerate([
     p = joint('leg'+str(i), knee, arm.name)
     f = Frame(knee, toe)
     l = f.L
-    p.cel(tube([knee, f(l*.53, -4), toe], [18, 14, 0]), ivory)
+    # The spike narrows to an ankle, then splays into a hoof. Its ink ends on the ground, y 190.
+    x, sole = toe[0], 188.25
+    p.cel(tube([knee, f(l*.53, -4), (x, 182)], [18, 14, 8], False), ivory)
+    p.cel(poly([(x-4, 178), (x, 171), (x+4, 178), (x+11, 184),
+                (x+11, sole), (x-11, sole), (x-11, 184)]), ivory)
     p.cel(poly([f(-9, -7), f(4, -13), f(l*.75, -8), f(l*.5, -2),
                 f(l*.58, 3), f(4, 10), f(-5, 8)]), shell)
     p.fill(poly([f(-4, -6), f(2, -9), f(l*.42, -6), f(6, -3)]), '#efbcff')
