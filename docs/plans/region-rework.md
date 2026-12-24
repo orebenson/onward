@@ -1002,7 +1002,7 @@ BUG-44 (2026-12-24, the agent's choice). On the endless road a blow above 5% of 
 
 - **`half` still passes 37 to 49 km:** 20 of 30 runs, 23 before. Median tries went from 3.5 to 5 at 47 km and from 6 to 7 at 49 km, so it may be a little harder there.
 - **The chapter keeps its fights.** `gates.mjs` calls all six World bosses from 27 to 37 km the same as before. Bent there too, The First Being beat every `person` 12 times: one missed dodge kills, so its fights must stay short.
-- **Tried for `person`:** 2% and 0.2 took 17 to 46 s, 3% and 0.2 11 to 28 s, 5% and 0.2 7 to 20 s.
+- **Tried for `person`:** 2% and 0.2 took 17 to 46 s, 3% and 0.2 10 to 29 s, 5% and 0.2 7 to 20 s.
 
 ## Ranks
 
