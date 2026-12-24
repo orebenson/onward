@@ -4621,6 +4621,46 @@ async function ironPistons(){
   return {phases:2};
 }
 
+async function stoneGrip(){
+  const {check}=bot,rig=RIG.chars.stone_giant;
+  const e=makeEnemy(true,"stone_giant");
+  Object.assign(G,{dist:26500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,rig.colossal);
+  const drawn=(t,b,at)=>RigDetail.point(rig,b,at,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+  const step=()=>{updateEnemy(e,1/30,0,null);heroCombat(null,1/30);bot.draw?.()??render()};
+  const base=[182,221],grip=[200,53]; // the boulder's two bottom corners, and where the claw holds it
+  for(const phase of [1,2]){
+    if(phase===2){e.hp=.5*e.maxHp;updateColossal(e)}
+    beginAttack(e);
+    check(e.warnings.join()===(phase===1?"BOULDER TOSS":"FINGER SWEEP,RETURN SWEEP"),"Warnings "+e.warnings);
+    const [hit,back]=e.hits,target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+    const loose=t=>{const a=drawn(t,"boulder",grip),b=drawn(t,"palm_far",grip);return Math.hypot(a[0]-b[0],a[1]-b[1])};
+    if(phase===1){
+      const ends=base.map(x=>drawn(hit,"boulder",[x,97]));
+      check(ends.every(p=>Math.abs(p[1]-188)<.05),"Boulder not flat on the road "+ends);
+      check(Math.abs((ends[0][0]+ends[1][0])/2-target)<2.5,"Boulder off the hero "+[ends,target]);
+      check(loose(hit*.85)<.05&&loose(hit)>30,"Boulder never left the claw");
+      check(loose(e.end)<.05,"Boulder not picked up again");
+    }else{
+      for(const t of e.hits){const [x,y]=drawn(t,"tip_1",rig.points.wrist);
+        check(Math.abs(x-target)<2.5&&Math.abs(y-134)<.2,"Fingers off the hero "+[x,y,target])}
+      const x=t=>drawn(t,"tip_1",rig.points.wrist)[0];
+      check(x(hit*.88)<target-20&&x(hit+(back-hit)*.86)>target+12&&x(back+.2)<target,"Fingers did not cross both ways");
+    }
+    for(let t=0;t<=e.end;t+=.05)for(const x of [147,208])
+      check(Math.abs(drawn(t,"foot",[x,188])[1]-188)<.05&&Math.abs(drawn(t,"foot",[x,188])[0]-x)<.05,"Foot slid");
+    for(let n=0;n<e.hits.length;n++){
+      while(e.atk<e.hits[n]-.12)step();
+      const ready=G.dodgeT<=-DODGE_REST;dodgeTap();check(ready&&G.hs==="dodge","Dodge not ready "+n);
+      const hp=G.hp;while(e.hit<=n)step();check(G.hp===hp,"Beat landed through a dodge");
+    }
+    while(e.atk)step();
+  }
+  beginAttack(e);while(!e.hit)step();
+  check(G.hp<stats.maxHp,"Sweep missed an idle hero");
+  return {phases:2};
+}
+
 async function moonEclipse(){
   const {check}=bot;
   const e=makeEnemy(true,"hollow_moon"),phases=RIG.chars.hollow_moon.colossal;
@@ -6156,6 +6196,7 @@ const cases = {
   worldFour,
   idolTide,
   ironPistons,
+  stoneGrip,
   golemArcs,
   kingWeapons,
   kingSets,

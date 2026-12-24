@@ -1,0 +1,172 @@
+{
+  "source": "bb6adac74643d67e82f3c890f6bc2c6767532f3ae46090ad1ae4834ed6c05bdc",
+  "framing": {
+    "scale": 1,
+    "height": 28,
+    "chapter": "L2",
+    "points": {
+      "ankle": [
+        188,
+        184
+      ],
+      "wrist": [
+        193,
+        134
+      ]
+    },
+    "phases": [
+      [
+        "ankle",
+        [],
+        {}
+      ],
+      [
+        "wrist",
+        [],
+        {
+          "boulder": "boulder_split",
+          "hand": "hand_worn"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "ca33235c2b0d6d56a63ad1bb77bd56a049adc97ca823c777f3ce25dad16eb7d6",
+      "result": "pass",
+      "notes": "An upright giant with a two-post henge on its back, an arm arching over the head like a crane and separate fingers hanging in front."
+    },
+    "greyscale": {
+      "render": "071d613f1c0a2804c0ea76531224e617db4cbcb80f79041e251823868f38827f",
+      "result": "pass",
+      "notes": "Pale cap stones, the carved shoulder disc and light knuckles separate from the dark crane arm, rear leg and eye recess."
+    },
+    "full": {
+      "render": "0780e1aaac22deb4c3a2875405e13825f95079eb8f0da5d4af675973421a6092",
+      "result": "pass",
+      "notes": "Bedded slabs build the barrel, a lintel sits on two posts, and stone phalanges wrap the banded boulder over the raking hand."
+    },
+    "phone": {
+      "render": "9da9650d98cb799114c655013a52e4ffe331ac424449398bbccd7d85fba68500",
+      "result": "pass",
+      "notes": "The henge, turf mantle, spiral shoulder, lit eyes and hanging fingers all stay readable at phone size."
+    },
+    "before-after": {
+      "render": "26275d77f2f20c6b7f60039467c3f5da0adc735a41959ffacd84acbc7e1f2635",
+      "result": "pass",
+      "notes": "A round golem with mitten fists and pasted gems becomes a walking stone circle with a crane arm and jointed fingers."
+    },
+    "phase-1": {
+      "render": "e18d8b9d20ea55a8268c5fbb7f8c56daf6f05e2801fccbdfdcb1054569b81ac7",
+      "result": "pass",
+      "notes": "Three separate toes with slate nails stand level under a bedded ankle cuff with one lit carved line."
+    },
+    "phase-2": {
+      "render": "d19ea26cbea9db1e101c88c046abe18ef6570c1f633200b9f0296162aceb7d23",
+      "result": "pass",
+      "notes": "Knuckle sockets lead into separate tapering fingers under a chiselled hand plate, with the split boulder glowing above."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "A henge of two posts and a lintel stands on the back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "A3",
+          "what": "A crane arm arches over the head to a hanging claw"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Claw knuckles seat under the palm and wrap the banded boulder"
+        },
+        {
+          "view": "full",
+          "cell": "B2",
+          "what": "Forearm slab passes through a carved slate band to the hand"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Bedded shin drops into an ankle cuff over three toes"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Cap stone and turf overhang a dark recess holding the eyes"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "B1",
+          "what": "Bowed bedding planes run around the sandstone barrel under turf"
+        },
+        {
+          "view": "full",
+          "cell": "A3",
+          "what": "Cool banded granite boulder against warm chipped finger stones"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "C2",
+          "what": "Level toes with slate nails below the ankle cuff"
+        },
+        {
+          "view": "phase-2",
+          "cell": "B2",
+          "what": "Knuckle sockets above separately jointed stone fingers"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Pale hanging fingers point straight down at the road"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "The henge and turf mantle add edges where nothing stood"
+        },
+        {
+          "view": "phone",
+          "cell": "B3",
+          "what": "Jointed fingers and a carved plate replace one plain fist"
+        }
+      ]
+    }
+  }
+}

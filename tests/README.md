@@ -92,6 +92,7 @@ All four heroes to 25 km take about 10 minutes, so run it in the background. For
 - `worldThree` checks the Living Mountain thumb, fault and chin handoffs, decorative pebbles, both fault cues, interrupts, dodges and a safe reveal.
 - `idolTide` dodges every Drowned Idol beat and checks the ground line, hero footing and stage focus never move.
 - `ironPistons` dodges the Iron Behemoth's stomp and both hammers and checks every base lands flat on its lane.
+- `stoneGrip` checks the Stone Giant's boulder leaves the claw, lands flat and is picked up again, and that both sweeps cross the hero.
 - `moonEclipse` dodges every Hollow Moon beat with sound muted and checks the eclipse and lens flare leave the HUD rows unchanged.
 - `sphinxFeint` checks that the Solar Sphinx's paw feint draws no ring and deals no damage, then dodges the swipe, charge and beam with muted labels and strikes.
 - `golemArcs` dodges every Thunder Golem beat with sound muted and checks each label and strike drawing still appears.
