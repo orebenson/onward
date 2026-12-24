@@ -7,16 +7,17 @@ rig = json.loads(path.read_text())
 rig['limbs'] = {'hand': ['arm_far', 'elbow_far']}
 rig['prepare'] = {'cliff': -3, 'head': -5, 'arm_far': -8, 'elbow_far': -8}
 rig['motion'].update(cliff=[.4, 1, 2], head=[.8, 1, 4], chin=[1, 2, 4], crest=[1.4, 2, -5], grove=[1.4, 2, -5])
-swell = lambda n, down=30: [0, 0, -n*down, n]    # grows upwards: down is how far the foot of the part lies below its pivot
+swell = lambda n: [0, 0, -n*30, n]    # the open fault grows upwards: its foot lies 30 below its pivot
 
 
 def seat(pose):
-    """The cliff stands on the road, so its lean [turn, x, y] goes to the head and the wall itself only swells or sinks."""
+    """The cliff stands on the road, so its lean [turn, x, y] goes to the head and the wall only slides.
+    It must not grow either: the slab hand hangs from it and would leave the road."""
     if pose.get('cliff', hit) == hit:
         return pose
     turn, x, y = [*pose['cliff'], 0, 0][:3]
     head = [*pose.get('head', []), 0, 0, 0][:3]
-    return {**pose, 'cliff': swell(-(turn+y)*.006, 18), 'head': [head[0]+turn, head[1]+x+turn*1.33, head[2]+y+turn*.45]}
+    return {**pose, 'cliff': [0, x, 0], 'head': [head[0]+turn, head[1]+turn*1.33, head[2]+y+turn*.45]}
 
 
 hit = [0, 0, 0, 0, 1]
@@ -40,8 +41,9 @@ rig['stage'] = dict(
             [.3, {'hand': [4, 1, -2], 'cliff': [1], 'head': [3]}],
             [.7, {'hand': [-7, -4, -14], 'cliff': [-2, -1, 0], 'head': [-6], 'crest': [5], 'grove': [4]}],
             [.88, {'hand': [-9, -4, -16], 'cliff': [-3, -1, 0], 'head': [-7], 'crest': [6], 'grove': [5]}],
-            [1, {'hand': hit, 'cliff': [2, 1, 1], 'head': [6], 'chin': [-3], 'crest': [-8], 'grove': [-7]}],
-            [1.25, {'hand': hit, 'cliff': [2, 1, 1], 'head': [5], 'crest': [5], 'grove': [4]}], [2, {}]],
+            # The wall lurches after the slab, or the far arm is too short for a hero who stands off the mark.
+            [1, {'hand': hit, 'cliff': [2, 4, 1], 'head': [6], 'chin': [-3], 'crest': [-8], 'grove': [-7]}],
+            [1.25, {'hand': hit, 'cliff': [2, 4, 1], 'head': [5], 'crest': [5], 'grove': [4]}], [2, {}]],
         'FISSURE': [[0, {}],
             [.4, {'cliff': [-1, 0, -1], 'head': [-4], **apart(1)}],
             [.85, {'cliff': [-3, -2, -2], 'head': [-9], 'crest': [6], **apart(3.4)}],

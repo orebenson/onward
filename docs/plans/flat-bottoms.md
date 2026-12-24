@@ -108,3 +108,15 @@ Not added. The check tried was the widest run of pixels within 1 game px of a ri
 | Two 12 px feet, one lifted 3 px | 12 |
 
 A large curve or slight tilt reads as a wider pad than a real small one, and a lifted foot simply drops out. On the 79 audited rigs the best single threshold (13 px) matched 64 verdicts. The failing Coil Archer measured 489 px and the passing Rift Manticore only 6 px. Telling these apart needs every support marked by hand on each pose, which is the same work as looking. Use the [manual check](../../rig/AGENTS.md#flat-bottoms).
+
+## Motion recheck · BUG-46
+
+The idle audit and the passes before ART-18 judged staged bosses at rest. All seven rebuilt before it were recaptured with `capture.mjs --proof`, and every stage key was measured at the foot of each supporting part. Frost Wyrm has no stage keys and was judged from her sheet.
+
+| Rig | Result | Observation |
+|---|---|---|
+| Abyssal One, Drowned Idol, Eternal King, Frost Wyrm, The Colossus | Pass | Supports stay level. Only deliberate lifts of a boot, limb, fist, sword or anchor leave the line. |
+| Living Mountain | Repaired | The cliff turned with every lean and sank up to 4 units below the road. The lean now moves the head and the wall only slides. The lava seam grows upwards. |
+| First Being | Repaired | The mantle turned and lifted one end of its hem by 2 units. It now swells from the hem. |
+
+[Phone proof of both repairs](../../rig/reviews/bug-46.png). Staged bosses still on legacy art were not rechecked.
