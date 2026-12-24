@@ -119,5 +119,4 @@ The rest of the World boss chapter, un-deferred by the owner on 2026-12-22 at th
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| R11 | P4 | Open | R9, END-01, END-02 | Sonnet | Release audit of the finished chapter, including the endless road. Also check that the sandbox, the bestiary and similar menus are up to date with the finished game and work (owner, 2026-12-24). Proof: the audit list in the plan, without its creature build budget, which later decisions replaced. |
 ART-32 to 39 and ART-41 to 48 were dropped and stay dropped.
