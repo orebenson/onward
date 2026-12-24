@@ -92,6 +92,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | BUG-39 | P1 | Complete | ART-51 | Opus | `regionBosses` fails on main: boss heights no longer grow with distance (2.03, 2.37, 3.03, 3.37, 3.7, 5.7, 5.68, …) since ART-51 set Orc Warchief's height to 5.7. Size him between his neighbours; proof: `regionBosses` passes. |
 | BUG-38 | P3 | Complete | ART-50 | Opus | Siege Tortoise: one front shin dips about 4 rig units below the ground at beat 1.36 of its recovery. Keep it on the ground and make its test catch this. |
 | BUG-40 | P1 | Complete | BUG-39 | Sonnet | `lightAttacks` fails on main: it still expects Orc Warchief's size at height 5.7. Proof: `lightAttacks` passes. |
+| BUG-41 | P3 | Complete | None | Sonnet | `regionBosses` fails on main: since ART-70 Tempest Hydra (7 km) stands 6.67 heroes tall, over the limit of 6. Either bring it to 6 or let the test allow it (found in R9; priority proposed by the agent). Proof: `regionBosses`. |
 
 ## Dungeon music queue
 

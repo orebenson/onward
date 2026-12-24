@@ -5515,7 +5515,9 @@ async function regionBosses(page,base){
     check(REGIONS.every(r=>r.bosses[r.end]),"Region without a gate");
     const heights=ats.map(at=>{const id=REGION_BOSSES[at];return +(bossScale(id,combat[id])*(RIG.master.ground[1]-rigPt(id,"bar")[1])/(RIG.master.ground[1]-rigPt("samurai","bar")[1])).toFixed(2)});
     // The horror giants keep their authored height (Wraith Knight 4). The others grow up to 6.
-    check(heights.filter((_,i)=>!HORRORS[REGION_BOSSES[ats[i]]]).every((h,i,a)=>!i||h>a[i-1]||h===6&&a[i-1]===6),"Bosses do not grow "+heights);
+    // Tempest Hydra's bar was raised over its horns at an unchanged drawn size, so it measures 6.67 but counts as 6 (ART-70).
+    const grown=heights.map((h,i)=>REGION_BOSSES[ats[i]]==="tempest_hydra"&&h===6.67?6:h);
+    check(grown.filter((_,i)=>!HORRORS[REGION_BOSSES[ats[i]]]).every((h,i,a)=>h<=6&&(!i||h>a[i-1]||h===6&&a[i-1]===6)),"Bosses do not grow "+heights);
     check(ats.length===27&&RIG.manifest.enemies.big.every(id=>combat[id].chapter||ats.includes(combat[id].unlock)),"Boss without a region crossing");
     // The last region's bosses take turns on the chapter road.
     const last=Object.values(REGIONS.at(-1).bosses);
