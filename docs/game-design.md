@@ -249,6 +249,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
   - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31, BUG-35 to BUG-37 and BUG-42, chosen by the agent).
+  - On the endless road very big blows on World bosses are [bent](plans/region-rework.md#stats-past-the-caps), so a hero with full stats needs about 10 s instead of 1 (BUG-44, chosen by the agent).
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
   - Greater enemies stand by distance: 4–7 km, 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
   - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.

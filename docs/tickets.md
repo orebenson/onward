@@ -72,7 +72,6 @@ Priorities confirmed by the owner on 2026-12-22: soon, once the new enemy stats 
 
 | ID | Pri | State | Requires | Model | Mergeable outcome and proof |
 |---|---|---|---|---|---|
-| BUG-44 | P4 | Open | END-02 | Opus | World bosses fall in 1 to 3 s to a hero with full stats, from the first one on, while heroes at level 330 to 500 need 10 to 40 s ([walk](plans/region-rework.md#stats-past-the-caps)). Titan Slayer, Apex, Plate Breaker, crit damage and finishers all multiply. Proof: `gates.mjs` for the World bosses, and `half` still passes 37 to 49 km. |
 
 ## Dungeon music queue
 

@@ -990,7 +990,19 @@ Walk from saved 36.9 km heroes. `focus` is `person` with every point past the ca
 | `focus` to 150 km | 2 | 600 to 2140 | 0.5, 1.1 at 100 km, 9-10 at 150 km | 4 and 6, from about 126 km |
 
 - **Steps tried.** ×1.06 health and ×1.05 damage: kills took 0.4 s for good. ×1.2 and ×1.2: a wall at 110 to 140 km, and the only `half` hero to pass the first First Being was stuck at the second.
-- **Still soft.** World bosses fall in 1 to 3 s to a hero with full stats, from the first one on (BUG-44).
+
+BUG-44 (2026-12-24, the agent's choice). On the endless road a blow above 5% of a World boss's max HP is bent: 5% x (blow / 5%)^0.3 (`WORLD_HIDE`). More damage always does more, and smaller blows are untouched. More health would have stopped the weaker heroes. Seconds per win, median of saved 36.9 km heroes:
+
+| Hero | 39 km | 41 km | 43 km | 45 km | 47 km | 49 km | Past 49 km |
+|---|---|---|---|---|---|---|---|
+| `person`, 6 runs, before | 7 | 5 | 0.4 | 0.4 | 0.7 | 0.5 | |
+| `person`, 6 runs, after | 14 | 14 | 10 | 9 | 11 | 12 | 5 to 10 up to 85 km |
+| `half`, 30 runs, before | 25 | 38 | 19 | 13 | 25 | 24 | |
+| `half`, 30 runs, after | 28 | 39 | 22 | 15 | 20 | 22 | |
+
+- **`half` still passes 37 to 49 km:** 20 of 30 runs, 23 before. Median tries went from 3.5 to 5 at 47 km and from 6 to 7 at 49 km, so it may be a little harder there.
+- **The chapter keeps its fights.** `gates.mjs` calls all six World bosses from 27 to 37 km the same as before. Bent there too, The First Being beat every `person` 12 times: one missed dodge kills, so its fights must stay short.
+- **Tried for `person`:** 2% and 0.2 took 17 to 46 s, 3% and 0.2 11 to 28 s, 5% and 0.2 7 to 20 s.
 
 ## Ranks
 
