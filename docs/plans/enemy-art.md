@@ -507,3 +507,9 @@ The blade lands where it did before, so his reach, timing, health and damage are
 `ironPistons` checks that each base lands flat on its lane within 2.5 rig units of the hero, rises at least 15 units first and returns to rest, and that planted bases never move. Hit times, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.
 
 Until this ticket, `capture.mjs --proof` drew staged chapter bosses in their rest pose in every frame, so their earlier proof sheets show no motion. It now holds the real pose.
+
+## Stone Giant (ART-19)
+
+[Fight frames and flat-bottom proof](../../rig/reviews/art-19.png) · The round golem is now a walking stone circle, with a henge on its mossy back and a carved spiral on its shoulder. A crane arm carries the boulder in separate stone phalanges. It holds the boulder over the hero while grit runs out between the fingers, drops it flat on the road, then reaches down for it. In phase two the near hand rakes its fingertips past the hero, hooks them and hauls them back. The effects no longer drop a second, enlarged boulder or fist.
+
+`stoneGrip` checks that the boulder stays gripped before release, lands flat within 2.5 rig units of the hero and is picked up again, that both sweeps cross the hero, and that the front foot never moves. Hit times, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.

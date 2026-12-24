@@ -3,6 +3,7 @@
 //        node tools/test_all.mjs --changed [scenario...]   a few for the diff from origin/main, plus yours
 //        node tools/test_all.mjs scenario...   just these. JOBS=n changes the worker count.
 import { execFile, execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 
 const run = args => new Promise(done => execFile("node", ["tests/bot.mjs", ...args], { maxBuffer: 1 << 28 },
@@ -18,13 +19,20 @@ const RULES = [
   [/^src\/game\/(combat|enemy-combat|campaign)\.js$/, ["smoke", "runBasic"]],
   [/./, ["smoke"]],
 ];
+// A boss with its own scenario runs it when its rig changes: the ones that open by making that boss.
+const bossScenarios = files => {
+  const ids = new Set(files.map(f => f.match(/^rig\/characters\/(\w+)\//)?.[1]).filter(Boolean));
+  if (!ids.size) return [];
+  const own = readFileSync("tests/bot.mjs", "utf8").split("\nasync function ").slice(1);
+  return [...ids].flatMap(id => own.filter(f => RegExp(`(const id=|const e=makeEnemy\\(true,)"${id}"`).test(f.slice(0, 400))).map(f => f.match(/^\w+/)[0]));
+};
 let names = process.argv.slice(2);
 if (names[0] === "--changed") {
   const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).split("\n").filter(Boolean);
   const base = git("merge-base", "origin/main", "HEAD")[0];
   const files = [...git("diff", "--name-only", base), ...git("ls-files", "--others", "--exclude-standard")];
   if (files.some(f => /^rig\//.test(f))) execFileSync("python3", ["tools/validate.py"], { cwd: "rig", stdio: "ignore" });
-  names = [...new Set([...files.flatMap(f => RULES.find(([re]) => re.test(f))[1]), ...names.slice(1)])];
+  names = [...new Set([...files.flatMap(f => RULES.find(([re]) => re.test(f))[1]), ...bossScenarios(files), ...names.slice(1)])];
   if (!names.length) { console.log("Only docs or tools changed: no scenarios needed."); process.exit(0); }
   console.log("Running:", names.join(" "));
 } else if (!names.length) {

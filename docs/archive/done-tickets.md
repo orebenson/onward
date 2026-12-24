@@ -146,6 +146,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-81 | P3 | Complete | ART-75 | Opus | Level the hovering silhouette for Fire Wisp. Flatten the lowest contour while preserving flight height and motion. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 | ART-16 | P3 | Complete | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-18 | P3 | Complete | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-19 | P3 | Complete | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 

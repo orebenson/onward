@@ -859,21 +859,7 @@ function drawChapterTell(c,e){
     const last=e.hits[e.hit-1],elapsed=e.atk-last;
     const retract=elapsed>=0&&elapsed<.24;
     if(!retract&&e.hit>=e.hits.length){c.restore();return}
-    if(e.warnings){
-      drawWorldStrike(c,e,e.warnings[retract?e.hit-1:e.hit],retract?1-elapsed/.24:castProgress(e));
-      c.restore();return;
-    }
-    const sweep=phase.pattern==="fingers",part=sweep?"fingers":"boulder";
-    const v=RIG.chars[e.rig].parts[part],im=RIG.imgs[e.rig+"/"+part];
-    const drop=retract?1-elapsed/.24:clamp((castProgress(e)-.72)/.28,0,1);
-    if(sweep){
-      c.translate(HX+540*(1-drop),GY-54);
-      c.rotate(Math.PI/2);c.scale(6,6);
-      c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
-    }else{
-      c.translate(HX,GY-(reducedEffects?260:460)*(1-drop*drop));
-      c.scale(-3,3);c.drawImage(im,-v.size[0]/2,-v.size[1],...v.size);
-    }
+    drawWorldStrike(c,e,e.warnings[retract?e.hit-1:e.hit],retract?1-elapsed/.24:castProgress(e));
   }
   c.restore();
 }

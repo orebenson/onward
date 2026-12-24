@@ -196,4 +196,6 @@ Run `python tools/validate.py --test-close` and `node tests/bot.mjs closeLayers`
 
 For a threatening expression, shape the eye socket and brow around the direction of attack. Keep a small catchlight visible. Use the jaw, horns, tusks or claws to reinforce the pose. Keep teeth grouped and readable. For bites, give the lower jaw its own pivot near the hinge and inspect its overlap with the head throughout the attack. Keep moving crowns and horns attached through the full arc.
 
+In staged rigs, `RigDetail.solve` ignores a parent's growth. Scaling a limb's parent therefore lifts its planted hand or foot, so leave growth off anything above a limb.
+
 In creature rigs, `validate.py` treats any part whose name starts with `fore` as a foot that must touch the ground, so never name a forearm that way.

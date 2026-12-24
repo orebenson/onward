@@ -83,7 +83,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 66 | Siege Tortoise | Pass | Rebuilt in ART-50: four planted clawed feet and a flat shell floor, [phone proof](enemy-art.md#siege-tortoise-art-50) |
 | 67 | Sky Manta | Pass | Repaired in ART-52: level belly plates at hover height, [phone proof](enemy-art.md#sky-manta-art-52) |
 | 68 | Solar Sphinx | Fail | ART-80 · Align raised, uneven or sloping bases with the floor. |
-| 69 | Stone Giant | Pass | Level support |
+| 69 | Stone Giant | Pass | Redrawn by ART-19, flat through every blow |
 | 70 | Storm Roc | Pass | Repaired in ART-60: two level feet at hover height, [phone proof](enemy-art.md#storm-roc-art-60) |
 | 71 | Sunbreaker | Pass | Rebuilt in ART-66: flat feet, [phone proof](enemy-art.md#sunbreaker-art-66) |
 | 72 | Tempest Hydra | Pass | Rebuilt in ART-70: four flat paws, [phone proof](enemy-art.md#tempest-hydra-art-70) |

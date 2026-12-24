@@ -164,6 +164,7 @@ function horrorCast(e){
   if(e.p.chapter==="L5")e.warnings=e.phase===1?["NEEDLE LEG"]:["BITE","BITE"];
   if(e.p.chapter==="L4")e.warnings=e.phase===1?["HEEL SPARKS"]:["FIST","LAVA BURST"];
   if(e.p.chapter==="L1")e.warnings=e.phase===1?["PISTON STOMP"]:["HAMMER","TWIN HAMMER"];
+  if(e.p.chapter==="L2")e.warnings=e.phase===1?["BOULDER TOSS"]:["FINGER SWEEP","RETURN SWEEP"];
   if(e.p.chapter==="L3")e.warnings=e.phase===1?["TAIL RAKE"]:["FROST BREATH","FROST SURGE"];
   if(e.p.chapter==="W1"){
     const names={quake:[["STOMP","QUAKE"],["FIST"]],sweep:[["SWEEP"],["COMBO","COMBO","COMBO"]],

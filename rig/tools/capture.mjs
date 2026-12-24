@@ -3,6 +3,7 @@
 // --proof is the flat-bottom proof: idle, preparation, impact and recovery with the full body, that line and the base enlarged below.
 // It turns boss focus off, so a chapter boss shows its whole body, once per phase.
 // --both joins the fight frames and that proof in one sheet for the pull request, at most 1000 px on its long side.
+// Sheets are saved with a 256-colour palette, about a third of the size.
 // Chapter bosses show every phase, warning, hurt flash and defeat. Others show one attack, stagger and defeat.
 // For those others: --phase2 makes it a boss below half health, --walk and --light add walk and light-attack frames.
 // It plays the real game through a temporary copy of the bot runner, so it needs whatever tests/bot.mjs needs, plus Pillow.
@@ -30,7 +31,7 @@ from PIL import Image
 a,b=[Image.open(f).convert('RGB') for f in sys.argv[1:3]];h=max(a.height,b.height)
 a,b=[i.resize((round(i.width*h/i.height),h),Image.LANCZOS) for i in (a,b)]
 w=Image.new('RGB',(a.width+b.width,h));w.paste(a,(0,0));w.paste(b,(a.width,0));w.thumbnail((1000,1000),Image.LANCZOS)
-w.save(sys.argv[3],optimize=True)`, ...pair, resolve(out)], {stdio: "inherit"});
+w.quantize(256).save(sys.argv[3],optimize=True)`, ...pair, resolve(out)], {stdio: "inherit"});
   } finally {rmSync(dir, {recursive: true, force: true})}
 }
 async function capture(a) {
@@ -137,5 +138,5 @@ f,b=[[Image.open(io.BytesIO(base64.b64decode(x.split(',')[1]))).convert('RGB') f
 n=4 if p else 3;W,H=f[0].size;top=-(-len(f)//n)*(H+4);w=Image.new('RGB',(n*(W+4),top+-(-len(b)//2)*204),'#24243a')
 for i,x in enumerate(f):w.paste(x,(i%n*(W+4)+2,i//n*(H+4)+2))
 for i,x in enumerate(b):w.paste(x,(i%2*788+4,top+i//2*204+2))
-w.save(sys.argv[2],optimize=True)`, join(dir, "frames.json"), resolve(out)], {stdio: "inherit"});
+w.quantize(256).save(sys.argv[2],optimize=True)`, join(dir, "frames.json"), resolve(out)], {stdio: "inherit"});
 } finally {rmSync(dir, {recursive: true, force: true})}
