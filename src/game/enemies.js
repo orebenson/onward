@@ -222,10 +222,10 @@ const OPENING={end:1000,foes:{burrhog:[8,1,6],bandit_raider:[16,2,12],briar_ward
 // Mini-boss and gate boss, times the row and the boss's own multipliers.
 const REGION_MINI=[5,2.2,25],REGION_GATE=[20,12,40];
 // The World boss chapter: fixed too, one gentle step above region 9 and again every block of 2 km.
-// Past the finale each block of the endless road adds the smaller ENDLESS_STEP for good (owner, 2026-12-23): the chapter's steps would
-// soon outgrow any hero. Every foe there takes the chapter's row, wherever its home is. World bosses are the gates.
+// Past the finale each block of the endless road adds ENDLESS_STEP for good (owner, 2026-12-23), tuned in END-02 so heroes past the
+// stat caps still meet a limit and those below them get by: the chapter's own health step would soon outgrow any hero. Every foe there takes the chapter's row, wherever its home is. World bosses are the gates.
 const CHAPTER_ROAD=25000; // here and not in save.js, because Rig Studio reads this file only
-const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=6,ENDLESS_STEP={hp:1.06,dmg:1.05,xp:1.06};
+const CHAPTER_ROW={hp:20000,dmg:235,xp:490},CHAPTER_STEP={hp:1.4,dmg:1.14,xp:1.16},CHAPTER_BLOCK=2000,CHAPTER_BLOCKS=6,ENDLESS_STEP={hp:1.15,dmg:1.15,xp:1.06};
 function chapterRow(at){
   const block=Math.floor((at-CHAPTER_ROAD)/CHAPTER_BLOCK),n=Math.min(CHAPTER_BLOCKS-1,block);
   return Object.fromEntries(Object.keys(CHAPTER_ROW).map(k=>[k,CHAPTER_ROW[k]*CHAPTER_STEP[k]**n*ENDLESS_STEP[k]**(block-n)]));
