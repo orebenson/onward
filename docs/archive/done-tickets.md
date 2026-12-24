@@ -143,6 +143,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-77 | P3 | Complete | ART-75 | Opus | Level the coils for Frost Wyrm. Replace the rounded or tilted resting arc with a straight bearing edge. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 | ART-80 | P3 | Complete | ART-75 | Opus | Seat the bases for Thorn Elder. Align raised, uneven or sloping bases with the floor. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
 | ART-81 | P3 | Complete | ART-75 | Opus | Level the hovering silhouette for Fire Wisp. Flatten the lowest contour while preserving flight height and motion. Recheck any completed reworks first. Supply [flat-bottom proof](../plans/flat-bottoms.md#rework-proof) for each. |
+| ART-16 | P3 | Complete | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 

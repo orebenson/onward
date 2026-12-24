@@ -37,7 +37,7 @@ Capture idle, full preparation, impact and recovery at phone framing with a base
 | 20 | Goblin Scout | Pass | Level support |
 | 21 | Goblin Shaman | Pass | Level support |
 | 22 | Hollow Strider | Pass | Level support |
-| 23 | Lantern Eel | Fail | ART-77 · Replace the rounded or tilted resting arc with a straight bearing edge. |
+| 23 | Lantern Eel | Pass | Rebuilt in ART-16: planted level belly that never turns, [phone proof](../../rig/reviews/art-16.png) in the lower rows |
 | 24 | Moon Duelist | Pass | Level support |
 | 25 | Orc Warrior | Pass | Level support |
 | 26 | Quarry Guard | Pass | Level support |
