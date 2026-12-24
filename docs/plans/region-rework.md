@@ -2,7 +2,7 @@
 
 **Proposed (2026-12-22), plan only, nothing built.** The rules are in [Decided](../game-design.md#regions-and-fixed-enemy-stats), conflicts in [Open](../game-design.md#open), tickets in the [REG queue](../tickets.md#region-rework-queue). Every name, number and roster here is a working target.
 
-**Road** · Nine regions, 25 areas, 25 km, then the World boss chapter, then ranks. "New" means art that does not exist yet.
+**Road** · Nine regions, 25 areas, 25 km, then the World boss chapter, then the [endless road](#endless-road). "New" means art that does not exist yet.
 
 | # | Region | Road | Areas | New areas |
 |---|---|---|---|---:|
@@ -843,7 +843,7 @@ BUG-33 (2026-12-23). The Abyss Leviathan was meant to be softened. The recheck f
 BUG-31 (2026-12-23). Nobody died to a World boss because their damage never counted. They only threw heavy blows, which take 30% of max HP from everyone, and a late hero's Leech heals that within about a second.
 
 - **They now alternate, like the giants.** The sequence that cannot be interrupted is an ordinary blow with a red bar, where damage, guard and HP count. The one that can be interrupted stays heavy, at the same 30%.
-- **New strength** (`WORLD_TUNE`), times the values in the table above. XP is unchanged. Ranks keep the plain gate values and were not tuned.
+- **New strength** (`WORLD_TUNE`), times the values in the table above. XP is unchanged. The endless road keeps them (END-01).
 - **A bigger heavy share does not work.** Up to 69% nobody died. At 102% `person` needed a median of 4 to 11 tries and `mash` lost every fight at 27 km.
 
 One full-road run to 37.6 km, 12 seeds per hero. All 36 arrived, so nobody was stuck:
@@ -951,9 +951,29 @@ First-try wins of 24 (6 saved heroes, 4 fights each) and median tries, same hero
 - **Full road to 25 km, 12 seeds per hero, with and without it:** nobody was stuck, and each gate had at most two more or fewer first-try wins. The `person` median moved from 3 to 1.5 at 19 km and from 2 to 3.5 at 25 km, on one and two more first-try wins, so that is mostly chance.
 - **Several gates read softer than their sections above,** with or without regen: at 16 km `person` took a median of 1.5 tries on main in this run, against 3.5 in BUG-29's.
 
+## Endless road
+
+Built in END-01. It replaces the [ranks](#ranks).
+
+- **Blocks.** From 37 km each 2 km block has two mini-bosses with a region 9 boss between them, then a World boss. The six World bosses return in chapter order. The mini-bosses take turns through all ten.
+- **Stats.** Each block adds ×1.06 health, ×1.05 damage and ×1.06 XP to the last chapter row, by metre (`ENDLESS_STEP`). World bosses keep `WORLD_TUNE`. The rank tints and buffs are gone.
+- **Rewards.** Each loop of six blocks adds one mark per chapter win and 5 points of signature chance, up to 30%.
+- **Saves.** `S.chapter.endless` counts wins past the chapter, `S.chapter.cleared` stops at 24. `S.rank` is gone: such a hero keeps the metre it read on the HUD, its graves and marks, and goes on at the boss of that block. First meetings it has missed come first. By metre the foes are within about three steps of the rank's.
+- **A World boss added later** is met before the loop goes on. Nobody moves.
+
+Walk from saved 36.9 km heroes to 51.6 km, one loop and the first block of the next, six seeds each:
+
+| Hero | Level, 37 to 51.5 km | Seconds per kill | Bosses won first try | The First Being again, tries |
+|---|---|---|---|---|
+| `person` | 579 to 1208 | 0.8-1.4 | all others | 1, 1, 1, 3, 1, 1 |
+| `half` (3 of 6) | 349 to 1046 | 1.0-2.0 | all others | 1, 5, 9 |
+
+- Three `half` heroes were stuck at the first First Being, before this road.
+- The owner's starting steps stay. Kill times hold steady, but the road is easy apart from The First Being. END-02 changes hero power, so tune the steps with it.
+
 ## Ranks
 
-Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.
+History, replaced by the [endless road](#endless-road) in END-01. Built in REG-18. The agent chose the names, buffs and numbers, because the owner asked not to be paused with questions.
 
 - **Start.** A rank begins at the first boss crossing after every released chapter boss is won, now 37.5 km. A dark screen names it, then the road starts again at region 1 and ends with the World boss chapter.
 - **Ranks.** Veteran: blue tint, every foe wears armour. Ancient: gold tint, every foe heals with its hits. After that Ancient 2, Ancient 3 and so on. Buffs do not add up over ranks.
