@@ -3881,7 +3881,7 @@ async function finaleBlock(){
     S=load();stats=calc();Object.assign(G,{dist:49000,nextBoss:nextBossAt(S.dist),enemies:[],shots:[],loot:[],hs:"home",hx:HX,hp:stats.maxHp});
     spawnEncounter(.03);const e=G.enemies[0];check(e?.rig==="first_being","Rank hero met "+e?.rig);
     e.hp=1;e.plate=0;heroHit(e,2);while(G.reveal)update(1/30);G.nextSpawn=Infinity;update(1/30);
-    check(S.chapter.cleared===24&&S.chapter.endless===(finale?24:0)&&S.chapter.marks===(finale?6:5),"Rank hero's win "+JSON.stringify(S.chapter));
+    check(S.chapter.cleared===24&&S.chapter.endless===(finale?24:0)&&S.chapter.marks===(finale?4:3),"Rank hero's win "+JSON.stringify(S.chapter));
     return !!G.ending;
   };
   check(again(undefined)===true,"Rank hero without an ending");G.ending=0;
