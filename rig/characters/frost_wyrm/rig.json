@@ -169,38 +169,38 @@
       ],
       "anchor": [
         60,
-        44
+        50
       ],
       "rotation": 0
     },
     "coil": {
       "bone": "coil",
       "size": [
-        182,
-        66
+        186,
+        67
       ],
       "anchor": [
         108,
-        50
+        51
       ],
       "rotation": 0
     },
     "flank": {
       "bone": "flank",
       "size": [
-        66,
-        86
+        65,
+        94
       ],
       "anchor": [
-        21,
-        67
+        20,
+        68
       ],
       "rotation": 0
     },
     "tail": {
       "bone": "tail",
       "size": [
-        71,
+        72,
         34
       ],
       "anchor": [
@@ -212,23 +212,23 @@
     "tail_mid": {
       "bone": "tail_mid",
       "size": [
-        61,
-        32
+        62,
+        31
       ],
       "anchor": [
         9,
-        21
+        20
       ],
       "rotation": 0
     },
     "tail_tip": {
       "bone": "tail_tip",
       "size": [
-        48,
-        42
+        47,
+        44
       ],
       "anchor": [
-        4,
+        3,
         32
       ],
       "rotation": 0
@@ -345,7 +345,7 @@
     ],
     "loop": [
       80,
-      150
+      156
     ],
     "coil": [
       110,

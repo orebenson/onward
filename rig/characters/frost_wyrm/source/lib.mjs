@@ -75,8 +75,8 @@ export function crystal(a,b,tip,{sh=.55,wide=1.08,ridge=.45,w=2.6,tone=0,chip=0,
  seed=save;
  return form(d,P[1],s,{w});
 }
-// Tube around a centreline. v -1 dorsal, +1 ventral.
-export function tube(ctrl,W,flip=1){
+// Tube around a centreline. v -1 dorsal, +1 ventral. The belly presses flat where it would sink below y floor.
+export function tube(ctrl,W,flip=1,floor=Infinity){
  const pts=[],n=ctrl.length;
  for(let i=0;i<n-1;i++)for(let k=0;k<20;k++){const t=k/20,g=j=>ctrl[Math.max(0,Math.min(n-1,j))],[a,b,c,e]=[g(i-1),g(i),g(i+1),g(i+2)];
   const q=j=>.5*((2*b[j])+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-e[j])*t*t+(-a[j]+3*b[j]-3*c[j]+e[j])*t*t*t);pts.push([q(0),q(1),i+t])}
@@ -88,6 +88,7 @@ export function tube(ctrl,W,flip=1){
  const wid=s=>{const i=Math.min(W.length-2,Math.floor(s));return W[i]+(W[i+1]-W[i])*(s-i)};
  const P=(u,v)=>{const c=at(u),e=.012,a=at(u-e),b=at(u+e),t=V.n([b[0]-a[0],b[1]-a[1]]),h=wid(c[2]);
   const ex=u<0?u*L:u>1?(u-1)*L:0;
+  const drop=-flip*t[0]*h;if(v>0&&drop>0)v*=Math.min(1,(floor-c[1])/drop);
   return [c[0]+t[0]*ex-t[1]*v*h*-flip,c[1]+t[1]*ex+t[0]*v*h*-flip]};
  const edge=(u0,u1,v,n=16)=>Array.from({length:n+1},(_,i)=>P(u0+(u1-u0)*i/n,v));
  const outline=(u0,u1,cap0=.5,cap1=.5)=>{const W0=wid(at(u0)[2])/L,W1=wid(at(u1)[2])/L;

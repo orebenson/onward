@@ -1,9 +1,11 @@
 import {INK,C,lod,setLod,reseed,rnd,poly,smooth,fill,line,lerp,clip,form,il,V,bubbles,crystal,tube,flank,wedges} from './lib.mjs';
 const neck=tube([[94,150],[58,116],[43,74],[52,34],[82,4],[118,4],[143,26],[152,52]],[27,27,24.5,22.5,20.5,19,17.5,15],-1);
 const loopT=tube([[30,128],[56,142],[98,148],[142,142],[168,128],[175,113]],[13,17,18.5,18,14,8],-1);
-const coilT=tube([[15,132],[28,154],[64,167],[108,170],[152,166],[188,152],[202,126],[192,104]],[11,15,17,17.5,18,18,16,9],-1);
+// Bellies rest on the ground: 188.5 plus half the ink reaches y 190.
+const FLOOR=188.5;
+const coilT=tube([[15,132],[26,158],[58,173],[108,174],[156,173],[189,156],[202,126],[192,104]],[11,15,17,17.5,18,18,16,9],-1,FLOOR);
 const backT=tube([[30,150],[60,118],[110,108],[152,112],[172,128]],[14,18,20,18,12],-1);
-const tailT=tube([[92,170],[122,178.5],[152,178],[180,170],[200,157],[211,146]],[12,10,9.5,8.5,7,5],-1);
+const tailT=tube([[92,170],[122,179.5],[156,180],[182,171],[200,157],[211,146]],[12,10,9.5,8.5,7,5],-1,FLOOR);
 const parts={};
 const part=(k,bone,draw,close)=>{parts[k]={bone,draw,close}};
 
@@ -169,13 +171,13 @@ part('shelf',[156,34],()=>{
   for(let i=0;i<14;i++){const x=130+i*5.6;k+=fill(poly([[x,14+rnd(4,9)],[x+2.4,13.6+rnd(6,8)],[x+1.4,19+rnd(3,5)]]),i%2?'#fff':C.iceL)}}
  return s+form(d,C.iceL,k,{w:3,rim:'#fff'})},true);
 
-part('loop',[80,150],()=>{const t=loopT;
+part('loop',[80,156],()=>{const t=loopT;
  return form(t.outline(0,1,.3,.6),C.hideD,flank(t,-.03,1.03,{ribs:8,sd:61,scute:8,lean:-.02}))
  +wedges(t,0,.95,[.5,.4,.66,.45,.7],{sd:62,v:-.3,back:-.25,wide:1.25,tone:i=>i%2,chips:[3]})});
 const flankCut=.72;
 part('coil',[110,174],()=>{const t=coilT;
- return form(t.outline(0,flankCut-.01,.35,.1),C.hideD,flank(t,-.04,flankCut+.08,{ribs:7,sd:71,scute:9,lean:-.018}))
- +wedges(t,-.015,.68,[.62,.5,.74,.42,.6],{sd:72,v:-.3,back:-.25,wide:1.2,tone:i=>i%2,chips:[1]})});
+ return form(t.outline(0,flankCut-.01,.35,.1),C.hideD,flank(t,-.04,flankCut+.08,{ribs:5,sd:71,scute:7,lean:-.018}))
+ +wedges(t,-.015,.68,[.62,.74,.5,.66],{sd:72,v:-.3,back:-.25,wide:1.2,tone:i=>i%2,chips:[1]})});
 part('flank',[176,164],()=>{const t=coilT;
  return form(t.outline(flankCut-.05,1,.2,.6),C.hideD,flank(t,flankCut-.08,1.04,{ribs:4,sd:81,scute:5,lean:-.02}))
  +wedges(t,.70,.98,[.5,.62,.45],{sd:82,v:-.05,back:-.25,wide:1.3,tone:i=>i%2,chips:[1]})},true);
