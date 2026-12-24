@@ -1293,10 +1293,10 @@ async function uncapped(page,base){
     const full=STATS.reduce((n,s)=>n+s.cap,0);
     S.lvl=full+398;S.chapter.cleared=CHAPTER_SLOTS; // 400 points over
     for(const s of STATS)S.stats[s.id]=s.cap;
-    S.stats.jackpot--;renderStats();
+    S.stats.apex--;renderStats();
     check(!S.uncapped&&tap("str",1).disabled&&stats.moveCooldown===1.5&&stats.crit===.75,"Caps gone too early");
     const before={...stats};
-    press("jackpot",1);
+    press("apex",1);
     check(S.uncapped&&!tap("str",1).disabled&&free()===400,"Filling the last stat did not lift the caps, "+free()+" points left");
     for(const k of ["dmg","maxHp","crit","guard","bossGuard","fill","walk"])check(stats[k]>=before[k],k+" fell to "+stats[k]);
     // Every stat still gives something past its cap, and the next point again.
