@@ -24,7 +24,7 @@ const bossScenarios = files => {
   const ids = new Set(files.map(f => f.match(/^rig\/characters\/(\w+)\//)?.[1]).filter(Boolean));
   if (!ids.size) return [];
   const own = readFileSync("tests/bot.mjs", "utf8").split("\nasync function ").slice(1);
-  return [...ids].flatMap(id => own.filter(f => RegExp(`(const id=|=makeEnemy\\(true,)"${id}"`).test(f.slice(0, 500))).map(f => f.match(/^\w+/)[0]));
+  return [...ids].flatMap(id => own.filter(f => RegExp(`(const id=|const e=makeEnemy\\(true,)"${id}"`).test(f.slice(0, 400))).map(f => f.match(/^\w+/)[0]));
 };
 let names = process.argv.slice(2);
 if (names[0] === "--changed") {

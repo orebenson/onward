@@ -34,13 +34,13 @@ def write(rig):
         return {'claw_1': [24*n], 'claw_2': [-6*n], 'claw_3': [-24*n], 'claw_tip_1': [10*n], 'claw_tip_3': [-10*n], 'thumb_far': [18*n]}
 
     # The boulder drops onto the lane: its flat base rests at 97 and the road is 188.
-    across, down, over = -15, 91, 50
+    across, down, over = -12, 91, 50
     carry = lambda dy, r=0: [r, across, dy, 0, 1]
     flinch = {'body': [-2, -1, 0], 'head': [-5], 'jaw': [6], 'henge': [-3], 'finger_1': [9], 'finger_2': [7], 'finger_3': [5]}
     rig['stage'] = dict(
         contact=dict(ankle='foot', wrist='tip_1'), seams=[['boulder', [190, 95]], ['boulder', [212, 95]], ['tip_2', [180, 136]]],
         lands={'BOULDER TOSS': 1},
-        idle=[['breath', {'body': [.4, 0, .6], 'head': [-.6], 'palm_far': [0, 0, .8]}],
+        idle=[['breath', {'body': [.4, 0, .6], 'head': [-.6]}],     # the claw stays still, or the boulder would miss the road
               ['lag', {'henge': [.6], 'jaw': [.8], 'hand': [0, 0, .5], 'finger_1': [2], 'finger_2': [2.6], 'finger_3': [3.2]}]],
         flinch=flinch, stagger=[[0, {}], [.2, flinch], [.7, {'head': [3], 'henge': [1.5]}], [1, {}]],
         enter=[[[0, {'head': [14, 0, 3], 'jaw': [-3], 'body': [2, 0, 3], 'henge': [3]}], [.6, {'head': [-4], 'jaw': [9]}], [1, {}]],

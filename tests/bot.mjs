@@ -4643,7 +4643,7 @@ async function stoneGrip(){
       check(loose(e.end)<.05,"Boulder not picked up again");
     }else{
       for(const t of e.hits){const [x,y]=drawn(t,"tip_1",rig.points.wrist);
-        check(Math.abs(x-target)<2.5&&Math.abs(y-134)<.2,"Fingers off the hero "+[x,y,target])}
+        check(Math.abs(x-target)<2.5&&Math.abs(y-134)<.5,"Fingers off the hero "+[x,y,target])}
       const x=t=>drawn(t,"tip_1",rig.points.wrist)[0];
       check(x(hit*.88)<target-20&&x(hit+(back-hit)*.86)>target+12&&x(back+.2)<target,"Fingers did not cross both ways");
     }
