@@ -5827,16 +5827,17 @@ async function regionRun({odds,build,react=null,first=[],taps=5,flurry,end,stuck
     if(ready)queue.splice(0,queue.length,...queue.filter(t=>t>G.t));
     return ready;
   };
+  const open=()=>STATS.filter(s=>s.kind==="stat"&&S.stats[s.id]<s.cap&&Object.entries(s.req||{}).every(([k,n])=>S.stats[k]>=n)).sort((a,b)=>S.stats[a.id]-S.stats[b.id])[0]?.id; // whichever open stat has the least
   const spend=()=>{
     while(build==="spread"&&free()){ // the cheapest basic stat each time: no plan, no advanced stats
       const id=["str","vit","luck","speed"].filter(k=>S.stats[k]<STAT[k].cap).sort((a,b)=>S.stats[a]-S.stats[b])[0]
-        ??STATS.filter(s=>s.kind==="stat"&&S.stats[s.id]<s.cap&&Object.entries(s.req||{}).every(([k,n])=>S.stats[k]>=n)).sort((a,b)=>S.stats[a.id]-S.stats[b.id])[0]?.id; // all four full at about level 80: whichever open stat has the least
+        ??open(); // all four full at about level 80
       if(!id||!step(id,1))return;
     }
     while(free()){
       const id=first.find(([id,n])=>S.stats[id]<n)?.[0]??(S.stats.str<STAT.str.cap||S.stats.vit<STAT.vit.cap?(S.stats.str<=S.stats.vit?"str":"vit")
         :["luck","crit","guard","fury","bulwark","brutality","execute","sunder","finisher","leech","secondwind","ironwill","titan","executioner","precision","reaper","deadeye","colossus","bastion","overlord"]
-          .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n)));
+          .find(id=>S.stats[id]<STAT[id].cap&&Object.entries(STAT[id].req||{}).every(([k,n])=>S.stats[k]>=n))??open()); // the list is full at about level 250
       if(!id||!step(id,1))break;
     }
   };
