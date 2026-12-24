@@ -49,7 +49,7 @@ const fights = (gate, name, { repeats }) => saved[gate].filter(k => k.startsWith
 async function play(rows, stage) {
   const jobs = rows.flatMap(([gate, name]) => fights(gate, name, stage).flatMap(({ seed, luck }) => sides.flatMap((side, i) => {
     const known = side.done[key(gate, name, seed, luck)]; // a win stands whatever the limit was, a loss only up to its own
-    return known && (known.tries || known.stuck >= stage.stuck) ? [] : [{ root: i, file: gates.indexOf(gate), gate, name, seed, luck, end: gate + 100, stuck: stage.stuck }];
+    return known && (known.tries || known.stuck >= stage.stuck) ? [] : [{ root: i, file: gates.indexOf(gate), gate, name, seed, luck, end: gate + 400, stuck: stage.stuck }];
   })));
   if (!jobs.length) return 0;
   const list = resolve(tmp, 'jobs.json'), raw = resolve(tmp, 'raw.json'), log = resolve(shared, 'gates', 'last.log');
