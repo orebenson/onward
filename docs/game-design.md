@@ -248,7 +248,7 @@ The Celestial Watcher remains a distinct encounter using Hollow Gaze's existing 
 - **Rank names, buffs, steps and save rule (REG-18, chosen by the agent).** [Rules and walk](plans/region-rework.md#ranks).
 - **World boss chapter numbers (REG-17, chosen by the agent).** [Table and test](plans/region-rework.md#world-boss-chapter-from-25-km).
   - Fixed stats in rows of 2 km, one per World boss. Each is a gentle step above the last. World bosses use gate strength, the others mini-boss strength.
-  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31 and BUG-35 to BUG-37, chosen by the agent).
+  - World bosses alternate ordinary and heavy sequences, and have [their own health and damage](plans/region-rework.md#world-bosses-again) (BUG-31, BUG-35 to BUG-37 and BUG-42, chosen by the agent).
   - Every foe in the chapter takes its row, whatever region it comes from, so old types are not one-hit fodder there.
   - Greater enemies stand by distance: 4–7 km, 13–19 km, 22–25 km and all of them in the chapter. From 19 to 22 km the large area foe returns.
   - The first chapter gear shows from 23 km, or anywhere once a chapter boss has fallen.
@@ -462,7 +462,7 @@ Gear rows glide after release: scroll-snap is removed so a flick is not cut shor
 **Everything else**
 
 - Endgame tuning after playtests — confirm chapter gates, power budgets, purchase prices, signature guarantee interval and endless difficulty curve against E01 and R11. Scope and controls are decided.
-- **Abyssal One and half-dodgers (BUG-37).** It now stops most heroes who dodge only half the blows, not just those who never dodge. Recommended: keep it. [Numbers](plans/region-rework.md#world-bosses-again).
+- **Abyssal One and half-dodgers (BUG-37).** It is hard for heroes who dodge only half the blows: a median of 5 tries, and 4 of 36 fights lost 12 times in a row (the earlier 31 of 54 came from a bot that left points unspent, BUG-42). Recommended: keep it. [Numbers](plans/region-rework.md#world-bosses-again).
 
 - [ ] **Improve visual combat and impact.** Develop clearer visual feedback for hits and attacks, including brief impact frames, hit pauses, strong hit flashes or effects, and readable anticipation and follow-through. Special moves should feel distinct and dynamic, with the hero leaping into the air before a dramatic strike and landing impact. Keep effects readable on a portrait phone screen and consistent with the rigged character art.
 - [ ] **Research the opening hook and return loop.** Compare the first minute of three mobile auto-battlers. Note when players make their first choice and see it pay off. Watch new players try Onward and identify the first exciting moment and where attention drops. Propose two experiments, such as an early upgrade with a visible impact on the next fight or a preview of the next boss. Measure how many players continue to the next fight and return the next day.

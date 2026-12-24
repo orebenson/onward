@@ -915,6 +915,20 @@ R9 (2026-12-24, the agent's choice). The First Being (37 km) has 1.36 x health a
 - **`half` never won:** 3 heroes, 9 fights, 12 lost tries each. The owner accepted that for Abyssal One only, so it is in BUG-42.
 - **More health, not more damage.** The longer fight suits a finale and has the shorter losing streaks. The 12-hero run shows it is still a little easy: BUG-42.
 
+BUG-42 (2026-12-24, the agent's choice). The First Being now has 0.68 x health and 48.4 x damage:
+
+| Health x damage | Profile | Fights | First-try wins, median, worst | Stuck | Seconds to win |
+|---|---|---|---|---|---|
+| 1.36 x 26.9, before | `person` | 18 | 44%, 2.5, 5 | 0 | 19 |
+| 1.36 x 26.9, before | `half`, bot corrected | 18 | never | 18 | none |
+| 0.68 x 48.4, chosen | `person` | 36 | 25%, 2.5, 10 | 0 | 8 |
+| 0.68 x 48.4, chosen | `half`, bot corrected | 36 | 8%, over 12 (18 won), over 12 | 18 | 29 |
+
+- **The `half` hero was wrong before this ticket.** Its shopping list ran out at 280 points, about level 250, and the rest lay unused, as [`person` once did](#region-7-cinder-wastes-in-the-game). It now goes on to whichever open stat has the least points, as do the other styles with a list. This made `half` stronger, so its earlier results past level 250 are too pessimistic. The boss change was needed too: at the old strength the corrected hero still lost all 18 fights.
+- **Abyssal One again, unchanged boss.** The corrected `half` wins 11% first time, median 5, stuck in 4 of 36 fights, not 31 of 54. `mash` was not fought again.
+- **Less health, more damage.** One ordinary blow kills `half` either way, so only fewer blows to dodge help it. The damage makes up for that against `person`. The cost is a finale of 8 seconds instead of 19 for `person`.
+- **Longer and softer does not work.** At 1.9 x health and 16.1 x damage `person` won 89% first time and `half` was stuck in 14 of 18 fights.
+
 ### Regen in fights
 
 GAME-11 (2026-12-23). HP regen used to run only on the walk. It now also runs in a fight, at `FIGHT_REGEN` = 0.1 of that rate.
