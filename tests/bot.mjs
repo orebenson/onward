@@ -4621,6 +4621,45 @@ async function ironPistons(){
   return {phases:2};
 }
 
+async function titanVents(){
+  const {check}=bot,rig=RIG.chars.infernal_titan;
+  const e=makeEnemy(true,"infernal_titan");
+  Object.assign(G,{dist:28500,hx:HX,hs:"home",hp:stats.maxHp,inv:0,nextSpawn:Infinity,dodgeT:-9});
+  G.enemies=[e];startColossal(e,rig.colossal);
+  const drawn=(t,b,at)=>RigDetail.point(rig,b,at,{clip:"strike",amp:0,joints:stageJoints(e,t)});
+  // Each base has its own two bottom corners, so a tilt or a missed lane shows.
+  const bases={foot:[111,169],knuckle_1:[173,189.6],knuckle_2:[189.6,206.4],knuckle_3:[206.4,223]};
+  const step=()=>{updateEnemy(e,1/30,0,null);heroCombat(null,1/30);bot.draw?.()??render()};
+  for(const phase of [1,2]){
+    if(phase===2){e.hp=.5*e.maxHp;updateColossal(e)}
+    beginAttack(e);
+    check(e.warnings.join()===(phase===1?"HEEL SPARKS":"FIST,LAVA BURST"),"Warnings "+e.warnings);
+    const blow=phase===1?["foot"]:["knuckle_1","knuckle_2","knuckle_3"],still=phase===1?["knuckle_2"]:["foot"];
+    const [hit,burst]=e.hits,target=RIG.master.ground[0]+(e.x-HX)/foeScale(e);
+    const level=(t,b)=>bases[b].every(x=>Math.abs(drawn(t,b,[x,188])[1]-188)<.05);
+    for(const b of blow){
+      check(level(hit,b)&&level(e.end,b),"Base not flat on the road "+b);
+      check(drawn(hit*.85,b,[bases[b][0],188])[1]<173,"Never lifted "+b);
+    }
+    const at=drawn(hit,phase===1?"foot":"knuckle_2",rig.points[rig.colossal[phase-1].point]);
+    check(Math.abs(at[0]-target)<2.5,"Blow off the hero "+[at,target]);
+    if(phase===1){
+      const gap=t=>drawn(t,"toe_plate",[152.6,172])[0]-drawn(t,"heel_plate",[127,172])[0];
+      check(gap(hit*.88)>gap(hit)+4,"Heel plates never separated");
+    }else for(let t=hit;t<=burst;t+=.05)check(blow.every(b=>level(t,b)),"Fist left the road before the eruption");
+    for(let t=0;t<=e.end;t+=.05)for(const b of still)check(level(t,b),"Resting base left the road "+b);
+    for(let n=0;n<e.hits.length;n++){
+      while(e.atk<e.hits[n]-.12)step();
+      const ready=G.dodgeT<=-DODGE_REST;dodgeTap();check(ready&&G.hs==="dodge","Dodge not ready "+n);
+      const hp=G.hp;while(e.hit<=n)step();check(G.hp===hp,"Beat landed through a dodge");
+    }
+    while(e.atk)step();
+  }
+  beginAttack(e);while(!e.hit)step();
+  check(G.hp<stats.maxHp,"Fist missed an idle hero");
+  return {phases:2};
+}
+
 async function stoneGrip(){
   const {check}=bot,rig=RIG.chars.stone_giant;
   const e=makeEnemy(true,"stone_giant");
@@ -6197,6 +6236,7 @@ const cases = {
   idolTide,
   ironPistons,
   stoneGrip,
+  titanVents,
   golemArcs,
   kingWeapons,
   kingSets,

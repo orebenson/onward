@@ -1,0 +1,171 @@
+{
+  "source": "400dc36cf66b68d4a8286e485b2f98837e482edec062abf652752d25c2628f80",
+  "framing": {
+    "scale": 1,
+    "height": 39,
+    "chapter": "L4",
+    "points": {
+      "heel": [
+        146,
+        184
+      ],
+      "fist": [
+        198,
+        184
+      ]
+    },
+    "phases": [
+      [
+        "heel",
+        [],
+        {}
+      ],
+      [
+        "fist",
+        [],
+        {
+          "fist": "fist_burst"
+        }
+      ]
+    ]
+  },
+  "views": {
+    "silhouette": {
+      "render": "0fe9ff09e6775e18a82efc5d314e6e44254d7a14b3d89c66ac769d626f1489a7",
+      "result": "pass",
+      "notes": "A giant leaning on one long front arm, with a stepped row of columns on its back and a single horn rising from its brow."
+    },
+    "greyscale": {
+      "render": "9de2df949073bd6bcbe5d14436a564d821d8aefcf3097ae2b62618a24d41e6d5",
+      "result": "pass",
+      "notes": "Pale column caps, the ringed shoulder plate, teeth and horn separate clearly from the darker legs, eye recess and upper arm."
+    },
+    "full": {
+      "render": "f087496c084ece7998b31b903f89cb0e5bfce0345119fd5ec93769b73a636ce8",
+      "result": "pass",
+      "notes": "Basalt columns stand round a lava vent, a crusted brow overhangs lit eyes, and a plated arm ends in a fist planted on the road."
+    },
+    "phone": {
+      "render": "e035cc45bc44a5d44132b0b77a81e0285f32f65e0e4b844417241cc82463235c",
+      "result": "pass",
+      "notes": "The vent, shoulder crack, glowing eyes, row of teeth, lit heel seam and separate fist columns stay readable at phone size."
+    },
+    "before-after": {
+      "render": "698c0f34fbc693d875ac6ff4d422f3d9ba82ce67ac5a1678686998d78be6c8a8",
+      "result": "pass",
+      "notes": "A round figure with a flame crown and pasted gems becomes a hunched knuckle walker with columns, a jaw and a jointed striking arm."
+    },
+    "phase-1": {
+      "render": "56e984552be6f675f2e9aa556f3d110be13f29536ac514eea7fc7ff51440e67c",
+      "result": "pass",
+      "notes": "Two basalt shells and a crusted arch plate sit apart over a band of melt on a level, layered sole."
+    },
+    "phase-2": {
+      "render": "475a942be4968bacc2b08d8aa06a0850baa394531bf955954c1552c92f519a22",
+      "result": "pass",
+      "notes": "The crust of the fist is burst open over bright melt, with three cracked finger columns standing below it."
+    }
+  },
+  "tests": {
+    "identity": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "silhouette",
+          "cell": "A1",
+          "what": "Stepped column tops rise from the back"
+        },
+        {
+          "view": "silhouette",
+          "cell": "B3",
+          "what": "One long arm reaches the road ahead of the body with daylight behind it"
+        }
+      ]
+    },
+    "construction": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A2",
+          "what": "Crusted brow slab overhangs the recessed eyes and carries the horn"
+        },
+        {
+          "view": "full",
+          "cell": "B3",
+          "what": "Elbow cap covers the joint where the plated forearm hangs down"
+        },
+        {
+          "view": "full",
+          "cell": "C2",
+          "what": "Shin drops behind separate heel plates that rest over a lava seam"
+        }
+      ]
+    },
+    "depth": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Lava rises between front columns and darker columns behind them"
+        }
+      ]
+    },
+    "material": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "full",
+          "cell": "A1",
+          "what": "Faceted basalt columns with chamfered caps beside smooth glowing melt"
+        },
+        {
+          "view": "full",
+          "cell": "C3",
+          "what": "Rounded burnt crust sits over straight cut finger columns"
+        }
+      ]
+    },
+    "crop": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phase-1",
+          "cell": "C2",
+          "what": "Melt band between the crusted arch plate and the level sole"
+        },
+        {
+          "view": "phase-2",
+          "cell": "B2",
+          "what": "Middle finger column seated under the burst crust"
+        }
+      ]
+    },
+    "readability": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "C3",
+          "what": "The pale fist columns stand straight on the road under the arm"
+        }
+      ]
+    },
+    "gain": {
+      "result": "pass",
+      "examples": [
+        {
+          "view": "phone",
+          "cell": "A1",
+          "what": "Columns and vent add edges where the old shoulder was blank"
+        },
+        {
+          "view": "phone",
+          "cell": "C2",
+          "what": "Separate heel plates and a lava seam replace a plain boot"
+        }
+      ]
+    }
+  }
+}

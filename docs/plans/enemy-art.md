@@ -513,3 +513,9 @@ Until this ticket, `capture.mjs --proof` drew staged chapter bosses in their res
 [Fight frames and flat-bottom proof](../../rig/reviews/art-19.png) · The round golem is now a walking stone circle, with a henge on its mossy back and a carved spiral on its shoulder. A crane arm carries the boulder in separate stone phalanges. It holds the boulder over the hero while grit runs out between the fingers, drops it flat on the road, then reaches down for it. In phase two the near hand rakes its fingertips past the hero, hooks them and hauls them back. The effects no longer drop a second, enlarged boulder or fist.
 
 `stoneGrip` checks that the boulder stays gripped before release, lands flat within 2.5 rig units of the hero and is picked up again, that both sweeps cross the hero, and that the front foot never moves. Hit times, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.
+
+## Infernal Titan (ART-20)
+
+[Fight frames and flat-bottom proof](../../rig/reviews/art-20.png) · The round golem is now a hunched lava vent that leans on one huge fist, with cooled basalt columns along its back. In phase one the heel lifts, its plates part over the melt and the stamp shuts them. In phase two the crust on the fist has burst. Pressure swells from elbow to cuff before the fist falls, then the fist stays in the road while he forces the melt down the arm and a fissure erupts. The effects no longer drop a second, enlarged heel or fist.
+
+`titanVents` checks that the heel and all three finger columns land flat within 2.5 rig units of the hero, that the heel plates part first and that the fist stays down until the eruption. Hit times, damage, rewards and saves are unchanged. Frame cost was not measured and Rig Studio was not opened.

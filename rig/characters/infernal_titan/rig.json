@@ -17,161 +17,610 @@
   },
   "enemy": "big",
   "parts": {
-    "heel_far": {
-      "bone": "heel_far",
-      "size": [
-        77,
-        85
-      ],
-      "anchor": [
-        33,
-        28
-      ],
-      "rotation": 0
-    },
-    "heel_near": {
-      "bone": "heel_near",
-      "size": [
-        77,
-        85
-      ],
-      "anchor": [
-        33,
-        20
-      ],
-      "rotation": 0
-    },
-    "fist_far": {
-      "bone": "fist_far",
+    "arm_far": {
+      "bone": "arm_far",
       "size": [
         70,
+        39
+      ],
+      "anchor": [
+        9,
+        18
+      ],
+      "rotation": 0
+    },
+    "thumb": {
+      "bone": "thumb",
+      "size": [
+        21,
+        37
+      ],
+      "anchor": [
+        15,
+        9
+      ],
+      "rotation": 0
+    },
+    "core": {
+      "bone": "core",
+      "size": [
+        45,
+        28
+      ],
+      "anchor": [
+        22,
+        8
+      ],
+      "rotation": 0
+    },
+    "knuckle_1": {
+      "bone": "knuckle_1",
+      "size": [
+        21,
+        39
+      ],
+      "anchor": [
+        10.300000000000011,
+        9
+      ],
+      "rotation": 0
+    },
+    "knuckle_2": {
+      "bone": "knuckle_2",
+      "size": [
+        22,
+        39
+      ],
+      "anchor": [
+        11.0,
+        9
+      ],
+      "rotation": 0
+    },
+    "knuckle_3": {
+      "bone": "knuckle_3",
+      "size": [
+        21,
+        39
+      ],
+      "anchor": [
+        10.699999999999989,
+        9
+      ],
+      "rotation": 0
+    },
+    "reach_far": {
+      "bone": "reach_far",
+      "size": [
+        45,
+        72
+      ],
+      "anchor": [
+        18,
+        12
+      ],
+      "rotation": 0
+    },
+    "elbow": {
+      "bone": "elbow",
+      "size": [
+        43,
+        51
+      ],
+      "anchor": [
+        20,
+        32
+      ],
+      "rotation": 0
+    },
+    "fist": {
+      "bone": "fist",
+      "size": [
+        56,
+        34
+      ],
+      "anchor": [
+        28,
+        7
+      ],
+      "rotation": 0
+    },
+    "fist_burst": {
+      "bone": "fist",
+      "size": [
+        56,
+        34
+      ],
+      "anchor": [
+        28,
+        7
+      ],
+      "rotation": 0
+    },
+    "cuff": {
+      "bone": "cuff",
+      "size": [
+        43,
+        19
+      ],
+      "anchor": [
+        21,
+        12
+      ],
+      "rotation": 0
+    },
+    "leg_far": {
+      "bone": "leg_far",
+      "size": [
+        61,
+        82
+      ],
+      "anchor": [
+        36,
+        14
+      ],
+      "rotation": 0
+    },
+    "crown": {
+      "bone": "crown",
+      "size": [
+        92,
+        82
+      ],
+      "anchor": [
+        52,
+        56
+      ],
+      "rotation": 0
+    },
+    "body": {
+      "bone": "body",
+      "size": [
+        129,
         97
       ],
       "anchor": [
+        50,
+        78
+      ],
+      "rotation": 0
+    },
+    "thigh": {
+      "bone": "thigh",
+      "size": [
+        63,
+        41
+      ],
+      "anchor": [
+        13,
+        19
+      ],
+      "rotation": 0
+    },
+    "shin": {
+      "bone": "shin",
+      "size": [
         35,
-        20
-      ],
-      "rotation": 0
-    },
-    "chest": {
-      "bone": "chest",
-      "size": [
-        136,
-        101
+        48
       ],
       "anchor": [
-        70,
-        72
+        21,
+        5
       ],
       "rotation": 0
     },
-    "skull": {
-      "bone": "skull",
+    "foot": {
+      "bone": "foot",
       "size": [
-        107,
-        79
+        62,
+        35
       ],
       "anchor": [
-        51,
-        62
+        30,
+        5
       ],
       "rotation": 0
     },
-    "fist_near": {
-      "bone": "fist_near",
+    "heel_plate": {
+      "bone": "heel_plate",
+      "size": [
+        20,
+        22
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "rotation": 0
+    },
+    "toe_plate": {
+      "bone": "toe_plate",
+      "size": [
+        21,
+        18
+      ],
+      "anchor": [
+        7,
+        10
+      ],
+      "rotation": 0
+    },
+    "arch_plate": {
+      "bone": "arch_plate",
+      "size": [
+        23,
+        25
+      ],
+      "anchor": [
+        12,
+        13
+      ],
+      "rotation": 0
+    },
+    "knee": {
+      "bone": "knee",
+      "size": [
+        38,
+        36
+      ],
+      "anchor": [
+        17,
+        21
+      ],
+      "rotation": 0
+    },
+    "head": {
+      "bone": "head",
+      "size": [
+        88,
+        94
+      ],
+      "anchor": [
+        24,
+        71
+      ],
+      "rotation": 0
+    },
+    "jaw": {
+      "bone": "jaw",
       "size": [
         72,
-        117
+        37
+      ],
+      "anchor": [
+        14,
+        11
+      ],
+      "rotation": 0
+    },
+    "arm_near": {
+      "bone": "arm_near",
+      "size": [
+        39,
+        60
+      ],
+      "anchor": [
+        21,
+        9
+      ],
+      "rotation": 0
+    },
+    "reach_near": {
+      "bone": "reach_near",
+      "size": [
+        59,
+        38
+      ],
+      "anchor": [
+        15,
+        19
+      ],
+      "rotation": 0
+    },
+    "hand": {
+      "bone": "hand",
+      "size": [
+        33,
+        38
+      ],
+      "anchor": [
+        10,
+        19
+      ],
+      "rotation": 0
+    },
+    "pauldron": {
+      "bone": "pauldron",
+      "size": [
+        74,
+        54
       ],
       "anchor": [
         37,
-        41
+        26
       ],
       "rotation": 0
     }
   },
   "bones": {
-    "heel_far": [
-      70,
-      133
+    "arm_far": [
+      138,
+      82
     ],
-    "heel_near": [
+    "thumb": [
+      180,
+      152
+    ],
+    "core": [
+      198,
+      162
+    ],
+    "knuckle_1": [
+      181.3,
+      160
+    ],
+    "knuckle_2": [
+      198.0,
+      160
+    ],
+    "knuckle_3": [
+      214.7,
+      160
+    ],
+    "reach_far": [
+      190,
+      86
+    ],
+    "elbow": [
+      190,
+      86
+    ],
+    "fist": [
+      198,
+      142
+    ],
+    "cuff": [
+      198,
+      137
+    ],
+    "leg_far": [
+      74,
+      122
+    ],
+    "crown": [
+      66,
+      66
+    ],
+    "body": [
+      76,
+      124
+    ],
+    "thigh": [
+      102,
+      122
+    ],
+    "shin": [
+      143,
+      128
+    ],
+    "foot": [
       139,
-      125
+      160
     ],
-    "fist_far": [
-      174,
-      61
+    "heel_plate": [
+      121,
+      164
     ],
-    "chest": [
-      110,
-      107
+    "toe_plate": [
+      157,
+      166
     ],
-    "skull": [
-      116,
-      63
+    "arch_plate": [
+      140,
+      162
     ],
-    "fist_near": [
-      50,
-      62
+    "knee": [
+      143,
+      128
+    ],
+    "head": [
+      124,
+      72
+    ],
+    "jaw": [
+      128,
+      84
+    ],
+    "arm_near": [
+      76,
+      82
+    ],
+    "reach_near": [
+      72,
+      124
+    ],
+    "hand": [
+      112,
+      124
+    ],
+    "pauldron": [
+      76,
+      80
     ]
   },
   "draw_order": [
-    "heel_far",
-    "heel_near",
-    "fist_far",
-    "chest",
-    "skull",
-    "fist_near"
+    "arm_far",
+    "thumb",
+    "core",
+    "knuckle_1",
+    "knuckle_2",
+    "knuckle_3",
+    "reach_far",
+    "cuff",
+    "fist",
+    "elbow",
+    "leg_far",
+    "crown",
+    "body",
+    "thigh",
+    "shin",
+    "foot",
+    "heel_plate",
+    "toe_plate",
+    "arch_plate",
+    "knee",
+    "head",
+    "jaw",
+    "arm_near",
+    "reach_near",
+    "hand",
+    "pauldron"
   ],
   "motion": {
-    "heel_far": [
+    "arm_far": [
       0,
-      7,
+      0,
       0
     ],
-    "heel_near": [
+    "thumb": [
       0,
-      -7,
+      0,
       0
     ],
-    "fist_far": [
-      2,
-      6,
-      7
+    "core": [
+      0,
+      0,
+      0
     ],
-    "chest": [
+    "knuckle_1": [
+      0,
+      0,
+      0
+    ],
+    "knuckle_2": [
+      0,
+      0,
+      0
+    ],
+    "knuckle_3": [
+      0,
+      0,
+      0
+    ],
+    "reach_far": [
+      0,
+      0,
+      0
+    ],
+    "elbow": [
+      0,
+      0,
+      0
+    ],
+    "fist": [
+      0,
+      0,
+      0
+    ],
+    "cuff": [
+      0,
+      0,
+      0
+    ],
+    "leg_far": [
+      0,
+      0,
+      0
+    ],
+    "crown": [
+      0.4,
+      0.8,
+      -2
+    ],
+    "body": [
+      0.5,
       1,
-      4,
+      3
+    ],
+    "thigh": [
+      0,
+      0,
+      0
+    ],
+    "shin": [
+      0,
+      0,
+      0
+    ],
+    "foot": [
+      0,
+      0,
+      0
+    ],
+    "heel_plate": [
+      0,
+      0,
+      0
+    ],
+    "toe_plate": [
+      0,
+      0,
+      0
+    ],
+    "arch_plate": [
+      0,
+      0,
+      0
+    ],
+    "knee": [
+      0,
+      0,
+      0
+    ],
+    "head": [
+      0.8,
+      1,
+      5
+    ],
+    "jaw": [
+      0.5,
+      1,
       4
     ],
-    "skull": [
-      2,
-      4,
-      8
+    "arm_near": [
+      0,
+      0,
+      0
     ],
-    "fist_near": [
-      2,
-      -6,
-      -18
+    "reach_near": [
+      0,
+      0,
+      0
+    ],
+    "hand": [
+      0,
+      0,
+      0
+    ],
+    "pauldron": [
+      0,
+      0,
+      0
     ]
   },
   "prepare": {
-    "heel_far": 0,
-    "heel_near": 0,
-    "fist_far": -16,
-    "chest": -2,
-    "skull": -7,
-    "fist_near": 15
+    "body": -3,
+    "head": -5,
+    "jaw": 5
   },
   "points": {
     "heel": [
-      180,
-      182
+      146,
+      184
     ],
     "fist": [
-      205,
-      108
+      198,
+      184
     ]
   },
   "colossal": [
@@ -185,7 +634,1255 @@
       "at": 0.5,
       "point": "fist",
       "pattern": "magma",
-      "label": "LAVA BURST"
+      "label": "LAVA BURST",
+      "swap": {
+        "fist": "fist_burst"
+      }
     }
-  ]
+  ],
+  "parents": {
+    "arm_far": "body",
+    "thumb": "fist",
+    "core": "fist",
+    "knuckle_1": "fist",
+    "knuckle_2": "fist",
+    "knuckle_3": "fist",
+    "reach_far": "arm_far",
+    "elbow": "arm_far",
+    "fist": "reach_far",
+    "cuff": "reach_far",
+    "crown": "body",
+    "thigh": "body",
+    "shin": "thigh",
+    "foot": "shin",
+    "heel_plate": "foot",
+    "toe_plate": "foot",
+    "arch_plate": "foot",
+    "knee": "shin",
+    "head": "body",
+    "jaw": "head",
+    "arm_near": "body",
+    "reach_near": "arm_near",
+    "hand": "reach_near",
+    "pauldron": "body"
+  },
+  "close": {
+    "thumb": {
+      "scale": 22
+    },
+    "core": {
+      "scale": 22
+    },
+    "knuckle_1": {
+      "scale": 22
+    },
+    "knuckle_2": {
+      "scale": 22
+    },
+    "knuckle_3": {
+      "scale": 22
+    },
+    "reach_far": {
+      "scale": 22
+    },
+    "fist": {
+      "scale": 22
+    },
+    "fist_burst": {
+      "scale": 22
+    },
+    "cuff": {
+      "scale": 22
+    },
+    "shin": {
+      "scale": 22
+    },
+    "foot": {
+      "scale": 22
+    },
+    "heel_plate": {
+      "scale": 22
+    },
+    "toe_plate": {
+      "scale": 22
+    },
+    "arch_plate": {
+      "scale": 22
+    },
+    "knee": {
+      "scale": 22
+    }
+  },
+  "limbs": {
+    "foot": [
+      "thigh",
+      "shin"
+    ],
+    "fist": [
+      "arm_far",
+      "reach_far"
+    ]
+  },
+  "stage": {
+    "contact": {
+      "heel": "foot",
+      "fist": "knuckle_2"
+    },
+    "seams": [
+      [
+        "cuff",
+        [
+          198,
+          141
+        ]
+      ],
+      [
+        "arch_plate",
+        [
+          140,
+          172
+        ]
+      ]
+    ],
+    "lands": {
+      "HEEL SPARKS": 1,
+      "FIST": 1,
+      "LAVA BURST": 1
+    },
+    "idle": [
+      [
+        "breath",
+        {
+          "body": [
+            0.4,
+            0,
+            0.6
+          ],
+          "head": [
+            -0.6
+          ]
+        }
+      ],
+      [
+        "lag",
+        {
+          "jaw": [
+            1.2
+          ],
+          "crown": [
+            0.5
+          ],
+          "arch_plate": [
+            0,
+            0,
+            -0.5
+          ]
+        }
+      ],
+      [
+        "beat",
+        {
+          "cuff": [
+            0,
+            0,
+            0,
+            0.05
+          ],
+          "elbow": [
+            0,
+            0,
+            0,
+            0.03
+          ]
+        }
+      ]
+    ],
+    "flinch": {
+      "body": [
+        -2,
+        -1,
+        0
+      ],
+      "head": [
+        -5
+      ],
+      "jaw": [
+        7
+      ],
+      "crown": [
+        -2
+      ],
+      "cuff": [
+        0,
+        0,
+        0,
+        0.12
+      ]
+    },
+    "stagger": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "body": [
+            -2,
+            -1,
+            0
+          ],
+          "head": [
+            -5
+          ],
+          "jaw": [
+            7
+          ],
+          "crown": [
+            -2
+          ],
+          "cuff": [
+            0,
+            0,
+            0,
+            0.12
+          ]
+        }
+      ],
+      [
+        0.7,
+        {
+          "head": [
+            3
+          ],
+          "crown": [
+            1
+          ]
+        }
+      ],
+      [
+        1,
+        {}
+      ]
+    ],
+    "enter": [
+      [
+        [
+          0,
+          {
+            "head": [
+              13,
+              0,
+              3
+            ],
+            "jaw": [
+              -3
+            ],
+            "body": [
+              2,
+              0,
+              3
+            ],
+            "heel_plate": [
+              -6.3,
+              -2.52,
+              -2.0999999999999996
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -3.5
+            ],
+            "toe_plate": [
+              6.3,
+              2.52,
+              -2.0999999999999996
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "head": [
+              -4
+            ],
+            "jaw": [
+              9
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ],
+      [
+        [
+          0,
+          {
+            "body": [
+              3,
+              1,
+              3
+            ],
+            "head": [
+              8
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              0.3
+            ],
+            "knuckle_1": [
+              0,
+              -2.4,
+              0
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              0
+            ],
+            "knuckle_3": [
+              0,
+              2.4,
+              0
+            ],
+            "thumb": [
+              0,
+              -1.6,
+              0
+            ]
+          }
+        ],
+        [
+          0.45,
+          {
+            "body": [
+              -3,
+              -2,
+              0
+            ],
+            "head": [
+              -9
+            ],
+            "jaw": [
+              13
+            ],
+            "crown": [
+              -3
+            ],
+            "elbow": [
+              0,
+              0,
+              0,
+              0.12
+            ],
+            "knuckle_1": [
+              0,
+              -0.96,
+              0
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              0
+            ],
+            "knuckle_3": [
+              0,
+              0.96,
+              0
+            ],
+            "thumb": [
+              0,
+              -0.6400000000000001,
+              0
+            ]
+          }
+        ],
+        [
+          1,
+          {}
+        ]
+      ]
+    ],
+    "collapse": [
+      [
+        0,
+        {}
+      ],
+      [
+        0.2,
+        {
+          "head": [
+            -8
+          ],
+          "jaw": [
+            13
+          ],
+          "body": [
+            -2,
+            -1,
+            0
+          ],
+          "crown": [
+            -3
+          ],
+          "cuff": [
+            0,
+            0,
+            0,
+            0.25
+          ]
+        }
+      ],
+      [
+        0.6,
+        {
+          "body": [
+            4,
+            2,
+            7
+          ],
+          "head": [
+            11,
+            1,
+            4
+          ],
+          "jaw": [
+            9
+          ],
+          "crown": [
+            -7,
+            0,
+            2
+          ],
+          "cuff": [
+            0,
+            0,
+            0,
+            -0.2
+          ]
+        }
+      ],
+      [
+        1,
+        {
+          "body": [
+            6,
+            3,
+            11
+          ],
+          "head": [
+            19,
+            2,
+            8
+          ],
+          "jaw": [
+            3
+          ],
+          "crown": [
+            -12,
+            -1,
+            5
+          ],
+          "cuff": [
+            0,
+            0,
+            0,
+            -0.3
+          ],
+          "heel_plate": [
+            -2.6999999999999997,
+            -1.08,
+            -0.8999999999999999
+          ],
+          "arch_plate": [
+            0,
+            0,
+            -1.5
+          ],
+          "toe_plate": [
+            2.6999999999999997,
+            1.08,
+            -0.8999999999999999
+          ]
+        }
+      ]
+    ],
+    "moves": {
+      "HEEL SPARKS": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.3,
+          {
+            "foot": [
+              0,
+              -1,
+              -4
+            ],
+            "body": [
+              1,
+              1,
+              1
+            ],
+            "head": [
+              4
+            ],
+            "heel_plate": [
+              -2.6999999999999997,
+              -1.08,
+              -0.8999999999999999
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -1.5
+            ],
+            "toe_plate": [
+              2.6999999999999997,
+              1.08,
+              -0.8999999999999999
+            ]
+          }
+        ],
+        [
+          0.7,
+          {
+            "foot": [
+              -6,
+              -4,
+              -19
+            ],
+            "body": [
+              -4,
+              -4,
+              -1
+            ],
+            "head": [
+              -7
+            ],
+            "jaw": [
+              5
+            ],
+            "crown": [
+              -2
+            ],
+            "heel_plate": [
+              -8.1,
+              -3.24,
+              -2.7
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -4.5
+            ],
+            "toe_plate": [
+              8.1,
+              3.24,
+              -2.7
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "foot": [
+              -7,
+              -3,
+              -22
+            ],
+            "body": [
+              -5,
+              -4,
+              -1
+            ],
+            "head": [
+              -8
+            ],
+            "jaw": [
+              9
+            ],
+            "crown": [
+              -2
+            ],
+            "heel_plate": [
+              -9.9,
+              -3.9600000000000004,
+              -3.3000000000000003
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -5.5
+            ],
+            "toe_plate": [
+              9.9,
+              3.9600000000000004,
+              -3.3000000000000003
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "foot": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "body": [
+              3,
+              3,
+              2
+            ],
+            "head": [
+              7
+            ],
+            "jaw": [
+              12
+            ],
+            "crown": [
+              3
+            ],
+            "heel_plate": [
+              0,
+              -0.0,
+              0
+            ],
+            "arch_plate": [
+              0,
+              0,
+              0
+            ],
+            "toe_plate": [
+              0,
+              0.0,
+              0
+            ]
+          }
+        ],
+        [
+          1.2,
+          {
+            "foot": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "body": [
+              4,
+              3,
+              3
+            ],
+            "head": [
+              8
+            ],
+            "jaw": [
+              5
+            ],
+            "crown": [
+              1
+            ],
+            "heel_plate": [
+              -4.05,
+              -1.62,
+              -1.35
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -2.25
+            ],
+            "toe_plate": [
+              4.05,
+              1.62,
+              -1.35
+            ]
+          }
+        ],
+        [
+          1.6,
+          {
+            "body": [
+              1,
+              1,
+              1
+            ],
+            "head": [
+              2
+            ],
+            "heel_plate": [
+              -1.3499999999999999,
+              -0.54,
+              -0.44999999999999996
+            ],
+            "arch_plate": [
+              0,
+              0,
+              -0.75
+            ],
+            "toe_plate": [
+              1.3499999999999999,
+              0.54,
+              -0.44999999999999996
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "FIST": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.25,
+          {
+            "fist": [
+              0,
+              -1,
+              -4
+            ],
+            "elbow": [
+              0,
+              0,
+              0,
+              0.16
+            ],
+            "body": [
+              -1,
+              -1,
+              1
+            ],
+            "head": [
+              3
+            ]
+          }
+        ],
+        [
+          0.6,
+          {
+            "fist": [
+              -7,
+              -4,
+              -18
+            ],
+            "elbow": [
+              0,
+              0,
+              0,
+              0.06
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              0.28
+            ],
+            "body": [
+              -4,
+              -4,
+              0
+            ],
+            "head": [
+              -6
+            ],
+            "jaw": [
+              4
+            ],
+            "knuckle_1": [
+              0,
+              -0.96,
+              0
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              0
+            ],
+            "knuckle_3": [
+              0,
+              0.96,
+              0
+            ],
+            "thumb": [
+              0,
+              -0.6400000000000001,
+              0
+            ]
+          }
+        ],
+        [
+          0.88,
+          {
+            "fist": [
+              -9,
+              -4,
+              -24
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              0.12
+            ],
+            "body": [
+              -5,
+              -5,
+              0
+            ],
+            "head": [
+              -9
+            ],
+            "jaw": [
+              8
+            ],
+            "crown": [
+              -2
+            ],
+            "knuckle_1": [
+              0,
+              -2.4,
+              0
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              0
+            ],
+            "knuckle_3": [
+              0,
+              2.4,
+              0
+            ],
+            "thumb": [
+              0,
+              -1.6,
+              0
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -0.0,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              0.0,
+              -5
+            ],
+            "thumb": [
+              0,
+              -0.0,
+              -5
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              -0.15
+            ],
+            "body": [
+              4,
+              4,
+              2
+            ],
+            "head": [
+              7
+            ],
+            "jaw": [
+              12
+            ],
+            "crown": [
+              3
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -0.0,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              0.0,
+              -5
+            ],
+            "thumb": [
+              0,
+              -0.0,
+              -5
+            ],
+            "body": [
+              4,
+              4,
+              3
+            ],
+            "head": [
+              7
+            ],
+            "jaw": [
+              4
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ],
+      "LAVA BURST": [
+        [
+          0,
+          {}
+        ],
+        [
+          0.25,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -0.0,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              0.0,
+              -5
+            ],
+            "thumb": [
+              0,
+              -0.0,
+              -5
+            ],
+            "elbow": [
+              0,
+              0,
+              0,
+              0.2
+            ],
+            "body": [
+              3,
+              3,
+              2
+            ],
+            "head": [
+              4
+            ],
+            "jaw": [
+              3
+            ]
+          }
+        ],
+        [
+          0.55,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -0.72,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              0.72,
+              -5
+            ],
+            "thumb": [
+              0,
+              -0.48,
+              -5
+            ],
+            "elbow": [
+              0,
+              0,
+              0,
+              0.04
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              0.34
+            ],
+            "body": [
+              4,
+              5,
+              3
+            ],
+            "head": [
+              6
+            ],
+            "jaw": [
+              5
+            ]
+          }
+        ],
+        [
+          0.86,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -2.4,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              2.4,
+              -5
+            ],
+            "thumb": [
+              0,
+              -1.6,
+              -5
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              0.14
+            ],
+            "body": [
+              5,
+              6,
+              4
+            ],
+            "head": [
+              9
+            ],
+            "jaw": [
+              2
+            ],
+            "crown": [
+              2
+            ]
+          }
+        ],
+        [
+          1,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -3.12,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              3.12,
+              -5
+            ],
+            "thumb": [
+              0,
+              -2.08,
+              -5
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              -0.2
+            ],
+            "body": [
+              -2,
+              -2,
+              0
+            ],
+            "head": [
+              -9
+            ],
+            "jaw": [
+              14
+            ],
+            "crown": [
+              -4
+            ]
+          }
+        ],
+        [
+          1.3,
+          {
+            "fist": [
+              0,
+              0,
+              5,
+              0,
+              1
+            ],
+            "knuckle_1": [
+              0,
+              -2.4,
+              -5
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              -5
+            ],
+            "knuckle_3": [
+              0,
+              2.4,
+              -5
+            ],
+            "thumb": [
+              0,
+              -1.6,
+              -5
+            ],
+            "cuff": [
+              0,
+              0,
+              0,
+              -0.1
+            ],
+            "body": [
+              -2,
+              -2,
+              0
+            ],
+            "head": [
+              -7
+            ],
+            "jaw": [
+              9
+            ],
+            "crown": [
+              -2
+            ]
+          }
+        ],
+        [
+          1.65,
+          {
+            "fist": [
+              -3,
+              -2,
+              -6
+            ],
+            "body": [
+              -1,
+              -1,
+              0
+            ],
+            "head": [
+              -2
+            ],
+            "knuckle_1": [
+              0,
+              -0.72,
+              0
+            ],
+            "knuckle_2": [
+              0,
+              0,
+              0
+            ],
+            "knuckle_3": [
+              0,
+              0.72,
+              0
+            ],
+            "thumb": [
+              0,
+              -0.48,
+              0
+            ]
+          }
+        ],
+        [
+          2,
+          {}
+        ]
+      ]
+    }
+  }
 }

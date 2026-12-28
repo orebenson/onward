@@ -147,6 +147,7 @@ Complete and Retired rows, moved here by `node tools/tickets.mjs --write`. They 
 | ART-16 | P3 | Complete | ART-06 | Opus | Rebuild Lantern Eel. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-18 | P3 | Complete | ART-06 | Opus | Rebuild Iron Behemoth. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 | ART-19 | P3 | Complete | ART-06 | Opus | Rebuild Stone Giant. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
+| ART-20 | P3 | Complete | ART-06 | Opus | Rebuild Infernal Titan. Brief in the [creature table](../plans/enemy-art.md#full-enemy-and-boss-art-rework). Show [flat bottoms](../plans/flat-bottoms.md#rework-proof) through motion. |
 
 ## Legacy art queue
 
