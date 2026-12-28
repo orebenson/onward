@@ -15,7 +15,7 @@ def write(rig):
     swell = lambda n: [0, 0, 0, n]
 
     def plates(n):                                 # the heel's shells ride up and apart; 1 is wide open
-        return {'heel_plate': [-9*n, -2.4*n, -3*n], 'arch_plate': [0, 0, -5*n], 'toe_plate': [9*n, 2.4*n, -3*n]}
+        return {'heel_plate': [-9*n, -3.6*n, -3*n], 'arch_plate': [0, 0, -5*n], 'toe_plate': [9*n, 3.6*n, -3*n]}
 
     def fingers(n, up=0):                          # columns slide up into the palm by up, and part to show the core
         return {'knuckle_1': [0, -2.4*n, -up], 'knuckle_2': [0, 0, -up], 'knuckle_3': [0, 2.4*n, -up], 'thumb': [0, -1.6*n, -up]}
@@ -50,8 +50,8 @@ def write(rig):
             # Pressure climbs from elbow to cuff to fingers, then the whole arm falls.
             'FIST': [[0, {}],
                 [.25, {'fist': [0, -1, -4], 'elbow': swell(.16), 'body': [-1, -1, 1], 'head': [3]}],
-                [.6, {'fist': [-8, -5, -24], 'elbow': swell(.06), 'cuff': swell(.28), 'body': [-4, -4, 0], 'head': [-6], 'jaw': [4], **fingers(.4)}],
-                [.88, {'fist': [-10, -5, -31], 'cuff': swell(.12), 'body': [-5, -5, 0], 'head': [-9], 'jaw': [8], 'crown': [-2], **fingers(1)}],
+                [.6, {'fist': [-7, -4, -18], 'elbow': swell(.06), 'cuff': swell(.28), 'body': [-4, -4, 0], 'head': [-6], 'jaw': [4], **fingers(.4)}],
+                [.88, {'fist': [-9, -4, -24], 'cuff': swell(.12), 'body': [-5, -5, 0], 'head': [-9], 'jaw': [8], 'crown': [-2], **fingers(1)}],
                 [1, {**embed(0), 'cuff': swell(-.15), 'body': [4, 4, 2], 'head': [7], 'jaw': [12], 'crown': [3]}],
                 [1.3, {**embed(0), 'body': [4, 4, 3], 'head': [7], 'jaw': [4]}], [2, {}]],
             # The fist stays in the road. He leans on it and forces the melt down the arm until the ground splits.
