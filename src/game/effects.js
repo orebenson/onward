@@ -1056,21 +1056,6 @@ function drawWorldStrike(c,e,move,q){
       c.translate(x,GY-57);c.scale(dir*4,4);
       c.drawImage(RIG.imgs[e.rig+"/"+part],0,-v.size[1]*.5,...v.size);
     }
-  }else if(move==="LAVA BURST"||move==="HEEL SPARKS"){
-    const lava=move==="LAVA BURST";
-    c.strokeStyle="#ff6222";c.lineWidth=4+12*q;
-    c.beginPath();c.ellipse(HX,GY-10,25+q*72,10,0,0,TAU);c.stroke();
-    for(let i=-3;i<=3;i++){
-      const x=HX+i*18;
-      c.fillStyle=i%2?"#ff9a33":"#ffe783";
-      const h=(lava?220:90)*drop+12+(reducedEffects?0:21*Math.sin(i+q*8)**2);
-      c.beginPath();c.moveTo(x-9,GY);c.lineTo(x+i*7,GY-h);c.lineTo(x+9,GY);c.fill();
-    }
-    if(!lava){
-      const v=RIG.chars[e.rig].parts.heel_far;
-      c.translate(HX,GY-540*(1-drop));c.scale(-6,6);
-      c.drawImage(RIG.imgs[e.rig+"/heel_far"],-v.size[0]/2,-v.size[1],...v.size);
-    }
   }else if(move==="TAIL RAKE"){
     drawTailRake(c,e,q,drop); // the rig's own tail lands the blow
   }else if(move.startsWith("FROST")){
@@ -1112,6 +1097,27 @@ function drawStageStrike(c,e){
       const u=live?1:clamp(q*1.4-i*.2,0,1);
       c.globalAlpha=(live?glow:1)*(1-i*.28);c.strokeStyle=i?"#ff8b3a":"#ffd15a";c.lineWidth=(.35-.08*i)*k;
       c.beginPath();c.arc(o.x,o.y,(5+u*(far-5+1.4*i))*k,0,TAU);c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+  if(move==="LAVA BURST"){
+    // The road glows and splits outward from the buried fist while the pressure builds.
+    const w=(3+13*q)*k;
+    for(const [col,h] of [["#241a2c",.9],["#ff6222",.55],["#ffe783",.22]]){
+      c.strokeStyle=col;c.lineWidth=h*k*(.3+.7*q);c.lineJoin="round";c.beginPath();
+      for(let i=-6;i<=6;i++)c.lineTo(HX+i/6*w,GY-4+(i%2?-.4:.3)*k);
+      c.stroke();
+    }
+  }
+  if(since<.5&&(landed==="LAVA BURST"||landed==="HEEL SPARKS")){
+    // Melt jumps out of the fissure, or spits from under the shut heel plates.
+    const lava=landed==="LAVA BURST",u=since/.5,rise=Math.sin(Math.PI*Math.min(1,.3+u*.7)),n=lava?4:3;
+    for(const [col,size] of [["#dd2f1a",1],["#ff9a33",.68],["#ffe783",.34]]){
+      c.fillStyle=col;c.globalAlpha=1-u**3;
+      for(let i=-n;i<=n;i++){
+        const x=HX+i*(lava?2.6:2.2)*k,h=(lava?21:6)*k*rise*(.55+.45*hash(i+9))*(1-Math.abs(i)/(n+3))*(.5+.5*size),r=(lava?1.5:.7)*k*size,lean=i*(lava?.5:1.1)*k;
+        c.beginPath();c.moveTo(x-r,GY);c.quadraticCurveTo(x-r*.8,GY-h*.6,x+lean,GY-h);c.quadraticCurveTo(x+r*1.1,GY-h*.5,x+r,GY);c.fill();
+      }
     }
     c.globalAlpha=1;
   }

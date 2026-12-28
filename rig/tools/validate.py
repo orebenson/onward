@@ -311,7 +311,6 @@ anatomy={
  'thunder_golem':{'leg_far','arm_far','leg_near','torso','head','arm_near'},
  'mountain_troll':{'leg_far','arm_far','leg_near','belly','head','arm_near'},
  'abyssal_spider':{'legs_far','abdomen','legs_near','cephalo','needle','fang'},
- 'infernal_titan':{'heel_far','heel_near','fist_far','chest','skull','fist_near'},
  'frost_wyrm':{'back','coil','flank','loop','breast','neck','throat','spines','skull','shelf','crest','maw','gular','jaw_far','jaw','tail','tail_mid','tail_tip','fan_low','fan_top','fan_mid','cuff'},
  'thorn_elder':{'east','west','bole','bough','palm','bud','inner','outer','inner_finger','outer_finger','crown'},
  'crown_sentinel':{'cape','boot_far','boot_near','arm_far','hips','breast','plate_far','vambrace_far','axe','grip_far','helm','visor','crest','arm','elbow','grip_near','lames','pauldron'},
